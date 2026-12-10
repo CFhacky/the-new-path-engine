@@ -420,6 +420,9 @@ def tabletop_card(f, system):
         "defense": 3 + skill // 2, "initiative": dex, "bab": _bab(ws),
         "saves": {"fort": poor + con, "ref": poor + dex, "will": poor + wis},
         "abilities": abilities, "omitted": omitted, "notes": [FIXTURE_TABLETOP_LABEL],
+        # The printed 1-10 profile, for the translator's WFB tables
+        # (translator_scores.from_wfb).
+        "wfb_profile": {"s": vals["S"], "t": vals["T"], "i": extra["I"], "ld": extra["Ld"]},
     }
     speed = max(5, int(extra["M"] * 7.5 / 5 + 0.5) * 5)
     return card, dict(speed=speed)

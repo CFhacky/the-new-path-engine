@@ -68,6 +68,7 @@ import resource_state  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
+import translator_scores  # noqa: E402
 import roster as r  # noqa: E402
 
 EX = ROOT / "examples" / "characters"
@@ -495,7 +496,9 @@ def sheet(name, pit_cards):
         if name == "retsu":
             # Her ruled spiritual sense for fresh runs (7 December 2026).
             actor["senses"] = retsu_fresh.spiritual_sense()
-        return characters.compile_files(files), actor
+        report = characters.compile_files(files)
+        translator_scores.apply(report)
+        return report, actor
     if name in EDITIONS:
         source, overlay, layout = (EX / p for p in EDITIONS[name])
         return characters.compile_files([source], overlay, layout), {}
@@ -532,6 +535,8 @@ def sheet(name, pit_cards):
         if not found:
             continue
         SERVED[name] = lookup
+        # The six scores, from the campaign's translator tables.
+        translator_scores.apply(found[0])
         if len(found) == 2:
             return found
         report, actor, notes = found
