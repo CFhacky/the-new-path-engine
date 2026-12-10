@@ -435,15 +435,47 @@ fn translated_armour(f: &mut Fighter, label: &str, armour: &J) -> Result<(), Str
                 remove(card, "dex_denial_loss");
             }
         }
+        let proficiency = card.get("armor_proficiency");
+        let training = |category: Option<&J>| -> Option<bool> {
+            let field = category?.as_str()?;
+            let record = proficiency?.get(field)?;
+            match record.get("trained")? {
+                J::Bool(trained) => Some(*trained),
+                _ => None,
+            }
+        };
+        let old_training = training(card.get("armor_category"));
+        let new_training = training(armour.get("category")).or_else(|| (penalty == 0).then_some(true));
+        let changed_nonproficiency = new_training.and_then(|trained| {
+            if old_penalty != 0 && old_training.is_none() {
+                return None;
+            }
+            let old_extra = if old_training == Some(false) { old_penalty } else { 0 };
+            let new_extra = if trained { 0 } else { penalty };
+            Some(new_extra - old_extra)
+        });
+        if let Some(change) = changed_nonproficiency.filter(|change| *change != 0) {
+            card.set("armor_nonproficiency", exact(change)?);
+        }
+        if let Some(category) = armour.get("category") {
+            card.set("armor_category", category.clone());
+        }
         if let Some(skills) = card.get("skills") {
             let mut adjusted = J::Obj(Vec::new());
             for (skill, value) in pairs(Some(skills)) {
                 let lower = skill.to_ascii_lowercase();
                 let affected = ["balance", "climb", "escape artist", "hide", "jump", "move silently",
                                 "sleight of hand", "tumble", "swim"].contains(&lower.as_str());
-                let value = if affected {
+                let change = if affected {
+                    Some((penalty - old_penalty) * if lower == "swim" { 2 } else { 1 })
+                } else if ["open lock", "ride", "use rope"].contains(&lower.as_str()) {
+                    changed_nonproficiency
+                } else {
+                    None
+                };
+                let value = if let Some(delta) = change {
                     let total = value.py_int().ok_or("invalid skill total")?;
-                    exact(total + (penalty - old_penalty) * if lower == "swim" { 2 } else { 1 })?
+                    exact(total + delta)?
                 } else {
                     value
                 };

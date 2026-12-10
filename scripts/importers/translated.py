@@ -127,13 +127,36 @@ def weapon_rule(entry, *, attack, strength_bonus):
 
 ARMOUR_SKILLS = {"balance", "climb", "escape artist", "hide", "jump", "move silently",
                  "sleight of hand", "tumble", "swim"}
+ARMOUR_CATEGORIES = {"light", "medium", "heavy"}
+ADDITIONAL_NONPROFICIENT_SKILLS = {"open lock", "ride", "use rope"}
+
+
+def armour_nonproficiency_change(card, armour):
+    """Return the new minus old penalty, or None for an unresolved fitting.
+
+    The source card's attack, check and skill totals include the old fit.
+    Known zero ACP needs no old training declaration. An absent proficiency
+    receipt never establishes nonproficiency.
+    """
+    receipts = card.get("armor_proficiency", {})
+    new = receipts.get(armour.get("category"))
+    old = receipts.get(card.get("armor_category"))
+    penalty = card["armor_check_penalty"]
+    new_penalty = armour["check_penalty"]
+    if (new is None and new_penalty) or (old is None and penalty):
+        return None
+    old_extra = penalty if old and not old["trained"] else 0
+    new_extra = new_penalty if new and not new["trained"] else 0
+    return new_extra - old_extra
 
 
 def check_armour(armour):
     """The 3.5e replacement chassis and native FFG hit-location values."""
     required = {"ac", "max_dex", "check_penalty", "points", "primitive"}
-    if not isinstance(armour, dict) or not required <= set(armour) <= required | {"save_context"}:
+    if not isinstance(armour, dict) or not required <= set(armour) <= required | {"save_context", "category"}:
         raise ValueError("armour needs an AC chassis and its FFG point map")
+    if "category" in armour and armour["category"] not in ARMOUR_CATEGORIES:
+        raise ValueError("unknown translated armour category")
     contexts = armour.get("save_context", {})
     if not isinstance(contexts, dict) or any(
         not isinstance(tag, str) or not re.fullmatch(r"[a-z][a-z_]*", tag)
@@ -209,12 +232,22 @@ def equip_armour(card, name, armour):
             else:
                 card.pop("dex_denial_loss", None)
         penalty_change = armour["check_penalty"] - old_penalty
+        nonproficiency = armour_nonproficiency_change(card, armour)
         for skill, total in card.get("skills", {}).items():
             key = skill.casefold()
             if key in ARMOUR_SKILLS:
-                if type(total) is not int:
-                    raise ValueError(f"{card['name']}: unresolved {skill} total for armour replacement")
-                card["skills"][skill] = total + penalty_change * (2 if key == "swim" else 1)
+                change = penalty_change * (2 if key == "swim" else 1)
+            elif key in ADDITIONAL_NONPROFICIENT_SKILLS and nonproficiency is not None:
+                change = nonproficiency
+            else:
+                continue
+            if type(total) is not int:
+                raise ValueError(f"{card['name']}: unresolved {skill} total for armour replacement")
+            card["skills"][skill] = total + change
+        if nonproficiency:
+            card["armor_nonproficiency"] = nonproficiency
+        if "category" in armour:
+            card["armor_category"] = armour["category"]
         card["armor_check_penalty"] = armour["check_penalty"]
     for tag, changes in armour.get("save_context", {}).items():
         modifiers = card.setdefault("save_context", {}).setdefault(tag, {})

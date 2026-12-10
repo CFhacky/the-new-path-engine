@@ -267,7 +267,8 @@ const CARD_KEYS: &[&str] = &[
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
     // abilities.dex_ac_term: a cap on Dexterity's AC bonus (D35E maxDexBonus).
-    "max_dex", "armor_bonus", "armor_check_penalty", "equipped_armour",
+    "max_dex", "armor_bonus", "armor_check_penalty", "armor_category", "armor_proficiency",
+    "armor_nonproficiency", "equipped_armour",
     // Copied into the native record by roster.start (abilities.unit).
     "traits",
     // abilities.validate_creature_type; read by the only/except/by_type gate.
@@ -3159,6 +3160,14 @@ impl Turn {
             && card.get("max_dex").map_or(true, is_int)
             && card.get("armor_bonus").map_or(true, is_int)
             && card.get("armor_check_penalty").map_or(true, is_int)
+            && card.get("armor_category").map_or(true, |v| matches!(v.as_str(), Some("light" | "medium" | "heavy")))
+            && card.get("armor_proficiency").map_or(true, |v| v.as_object().is_some_and(|o| o.iter().all(|(key, record)| {
+                matches!(key.as_str(), "light" | "medium" | "heavy") &&
+                record.as_object().is_some_and(|r| r.len() == 2 &&
+                    r.get("trained").is_some_and(Value::is_boolean) &&
+                    r.get("source").and_then(Value::as_str).is_some_and(|s| !s.trim().is_empty()))
+            })))
+            && card.get("armor_nonproficiency").map_or(true, is_int)
             && card.get("equipped_armour").map_or(true, Value::is_string)
             && card.get("characteristics").map_or(true, |c| {
                 c.as_object().is_some_and(|c| {
@@ -4162,7 +4171,12 @@ impl Turn {
     /// abilities.Turn.mod over abilities.mod_total: one stat's active
     /// modifiers, consolidated by bonus type.
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
-        mod_total(self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat))
+        let total = mod_total(self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat));
+        if matches!(stat, "accuracy" | "check.str" | "check.dex") {
+            total + self.sheets[k]["card"]["armor_nonproficiency"].as_i64().unwrap_or(0)
+        } else {
+            total
+        }
     }
     /// abilities.Turn.resistance (ENERGY_RESIST_MOD): k's resistance to one
     /// damage kind, its card's entry raised to its highest "resist.<kind>"

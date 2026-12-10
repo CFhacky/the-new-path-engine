@@ -2542,6 +2542,19 @@ def validate(report):
             integer(c["armor_bonus"], 0)
         if "armor_check_penalty" in c:
             integer(c["armor_check_penalty"], high=0)
+        categories = {"light", "medium", "heavy"}
+        if "armor_category" in c:
+            require(c["armor_category"] in categories, "invalid armour category")
+        if "armor_proficiency" in c:
+            proficiencies = c["armor_proficiency"]
+            require(isinstance(proficiencies, dict) and not set(proficiencies) - categories,
+                    "armour proficiency names light, medium or heavy")
+            for record in proficiencies.values():
+                require(isinstance(record, dict) and set(record) == {"trained", "source"}
+                        and type(record["trained"]) is bool and isinstance(record["source"], str)
+                        and bool(record["source"].strip()), "armour proficiency needs explicit sourced status")
+        if "armor_nonproficiency" in c:
+            integer(c["armor_nonproficiency"])
         if "equipped_armour" in c:
             require(isinstance(c["equipped_armour"], str) and bool(c["equipped_armour"].strip()),
                     "invalid equipped armour")
@@ -3320,7 +3333,10 @@ class Turn:
         return x
 
     def mod(self, i, k):
-        return mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
+        total = mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
+        if k in ("accuracy", "check.str", "check.dex"):
+            total += self.c[i].get("armor_nonproficiency", 0)
+        return total
 
     def resistance(self, j, kind):
         """j's resistance to damage of one kind: its card's entry, raised to
