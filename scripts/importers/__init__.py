@@ -45,10 +45,17 @@ def ordered():
 
 
 def status(edition, family, book, name):
-    """Return (status, gap) for a Codex row no earlier adapter covers.
+    """Return (status, gap) for a Codex row.
     A converter with ``codex_status`` names its own status (a non-combat
     record is "<module>_noncombat", and a "_partial" binding also returns
-    its remaining mechanics)."""
+    its remaining mechanics). A matching, pinned translation records open
+    source mechanics even if another adapter already supplies a fight rule."""
+    from . import translated
+
+    if (translated.codex_status(edition, family, book, name) == "translated_partial"
+            and translated.codex_converted(edition, family, book, name)):
+        return "translated_partial", translated.codex_gap(edition, family, book, name)
+
     gaps = []
     for module in ordered():
         gap = getattr(module, "codex_gap", None)

@@ -74,6 +74,9 @@ class Table(unittest.TestCase):
         )
         self.assertEqual(status, "translated_noncombat")
         self.assertIsNone(gap)
+        status, gap = coverage_status("wfrp", "wfrp_mutation", "WFRP: Tome of Corruption", "Transparent Skin")
+        self.assertEqual(status, "translated_partial")
+        self.assertIn("First actual sight", gap)
 
     def test_same_name_rules_require_source_choice(self):
         rows = [

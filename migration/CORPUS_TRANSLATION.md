@@ -365,11 +365,27 @@ photon flash. The test exercises the tagged defense gate. The actual
 grenade blindness effect, thermal identification, applicable craftsmanship
 disguises and acquisition costs remain open in the relevant receipts.
 
+## WFRP Fear from cosmetic mutations
+
+Four [Tome of Corruption receipts](../scripts/importers/data/translated/wfrp-fear-mutations.json)
+cover Crown of Flesh (rank 118), Limb Transference (198), Rearranged Face
+(246), and Transparent Skin (278). Each uses the ordinary `mutation-`
+loader and the source's cumulative Fear rules. The Fear 1 tier grants
+Menacing and its bonuses to Intimidate and Torture. The checked 3.5e and
+GURPS values are +2 and +1. Stacking two Fear points replaces Menacing
+with Unsettling.
+
+Transparent Skin's retained fight used the opening d100 Willpower test
+and the repeated save that cleared the penalty on success. All-enemy first
+sight, sight-loss expiration, and target-system saves remain open.
+Crown of Flesh and Rearranged Face carry the full acquisition charts for
+GM resolution. Limb Transference retains its printed 36–44 gap.
+
 ## Current queue coverage
 
-These batches cover 78 of the 2,763 distinct saved keys, including seven
-Almanac weapon boons. There are 2,685 keys outside these batches, including
-the two original partial drafts.
+These batches cover 82 of the 2,763 distinct saved keys, including seven
+Almanac weapon boons and four WFRP Fear mutations. There are 2,681 keys
+outside these batches, including the two original partial drafts.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes
 the receipt's unfinished mechanics in that row's `gap` field. The
@@ -383,5 +399,5 @@ installed and tested part remains available to the fight or scene loader.
 | 40K talents | 549 | 23 | 526 |
 | D&D 5e | 423 | 7 | 416 |
 | Other editions | 341 | 0 | 341 |
-| WFRP | 296 | 8 | 288 |
-| **Total** | **2,763** | **78** | **2,685** |
+| WFRP | 296 | 12 | 284 |
+| **Total** | **2,763** | **82** | **2,681** |
