@@ -101,6 +101,12 @@
    "reference": "A permanent HP loss counter must be a nonnegative integer. The source injury and handoff transfer change it using measured loss, separately from temporary Constitution."
   },
   {
+   "id": "ffg-focus-hit",
+   "match": "^invalid 40K focus hit$",
+   "scope": "input guard",
+   "reference": "A source-bound Focus hit names its damage type, Penetration, armour location policy and any explicit Fatigue addition. The reference validates the same record before resolution."
+  },
+  {
    "id": "defender-flags",
    "match": "^defender\\ \\{k\\}$",
    "context": "all_out",

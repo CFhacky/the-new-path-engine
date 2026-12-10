@@ -208,6 +208,60 @@ respiratory failure. Deathwatch lists Exceptional lungs and covers power
 armour air failure as well. Deliberately concealed implants still need
 discovery and scanner resolution.
 
+## Seven Fettered 40K attack powers
+
+The [source receipts](../scripts/importers/data/translated/40k-psychic-focus.json)
+pin seven distinct entries from the 386-key psychic/adversary queue. The
+construction 1.0.0 receipts use the Corpus Mass Translator pipeline and
+System Translator's FFG source, category, exchange-rate and calibration
+references. In all three source editions this Fettered slice halves base
+Psy Rating rounded up. The Focus Power Test adds +5 per effective point
+to Willpower, plus the individual power's modifier. A roll of 91 or higher
+fails. The source’s safe Fettered strength carries no Psychic Phenomena.
+
+| Rank | Entry and PDF page | Action | Source hit | Pen |
+|---:|---|---|---|---:|
+| 32 | Only War Assail, 235 | Half | 1d10 + PR Impact | 2 |
+| 60 | Black Crusade Bolt of Change, 219 | Half | PR d10 Energy | 9 |
+| 63 | Navis Primer Breathstealing Barrage, 95–96 | Full | 1d10 + PR Energy per bolt | 4 + target Fatigue |
+| 85 | Only War Crush, 235 | Half | 1d10 + PR Impact to Body after opposed Toughness | 2 |
+| 105 | Black Crusade Doombolt, 214 | Half | 1d10 + PR Energy per bolt | 8 |
+| 135 | Black Crusade Force Bolt, 226 | Half | 1d10 + 2 + 2 × PR Impact | 0 |
+| 136 | Rogue Trader Force Bolt, 172 | Half | 1d10 + 2 + 2 × PR Impact | 0 |
+
+A `translated_focus` sheet ability names the spell and exact `book` from
+the receipts, with `psy_rating` giving base PR. Half actions use the usual
+3.5e main action and Full actions use a stationary full-round action. The
+move, sight and range checks remain live. Assail and Black Crusade Force
+Bolt add +10 to Focus. The Rogue Trader edition of Force Bolt uses the
+unmodified check beyond the common rating bonus. The separate 3.5e weapon
+calibration doubles damage dice and flat damage additions while retaining
+the source's Armor Points and Toughness scale. On a valid direct hit,
+Penetration subtracts from Armour Points and leaves the target's remaining
+DR intact. Crush uses the body location. Other hits use the standing
+location chart when declared Armour Points differ by location. Aggregate
+DR with no armour breakdown is preserved and tagged in the trace.
+
+The barrage uses the source edition's degree convention and the effective
+rating cap. The currently supported route assigns successive bolts to the
+primary target. The Doom test retains two hits after a five on Focus would
+otherwise yield more. The Navis test adds two observed Fatigue to Pen 4,
+reduces Armour 7 to 1, leaves 3 other DR and deals 8 per packet. Bolt of
+Change at effective PR 3 rolls six calibrated dice. The retained test lands
+21 raw damage, reduces Armour 5 to zero and applies 18 after other DR.
+
+The receipts also give adjudicated GURPS Will/HT checks, a 1d+2 equivalent
+for each source d10's mean, typed packets, and source action distinctions.
+All seven rows remain open for their recorded scopes. The principal gaps
+are Unfettered and Push, active Dodge, assignment across several targets,
+secondary saves and conditions, the original location-roll convention,
+and GURPS advantage or reserve costing. Rogue Trader p. 231 uses complete
+ten-point margins. Only War p. 31 and Black Crusade p. 37 count the initial
+success as a degree. Earlier Betrayal of Flesh requires distinct Machine
+and Daemonic exclusions and its target-centred area. Weirdboy Frazzle
+cannot use Fettered strength (Only War printed p. 368, PDF p. 369).
+[Focus Power regressions](../tests/test_40k_psychic_focus.py)
+
 ## Seven weapon boons from the Almanac
 
 The 5e queue's Mordenkainen’s Almanac of Adventurers spells below were

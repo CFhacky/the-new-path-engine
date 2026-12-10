@@ -42,8 +42,8 @@ import tempfile
 NAME = "translated"
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data" / "translated"
-KINDS = ("creature", "rule", "weapon", "armour", "noncombat", "weapon_boon", "mutation")
-ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor", "record", "armour", "boon"}
+KINDS = ("creature", "rule", "weapon", "armour", "noncombat", "weapon_boon", "mutation", "psychic_focus")
+ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor", "record", "armour", "boon", "focus"}
 # A weapon entry: the 3.5e weapon. "attack" is its own attack modifier
 # (enhancement, masterwork); the wielder supplies the rest (weapon_rule).
 WEAPON_KEYS = {"dice", "bonus", "attack", "strength", "critical", "multiplier", "ranged", "max_range",
@@ -138,6 +138,59 @@ def compile_boon(name, *, book, spell_level, cost, concentration):
     return rule, dict(name=written.split("|")[2], level=spell_level, rounds=10,
                       source=written, sha256=entry["sha256"][0],
                       omitted=entry["omitted"]), None
+
+
+def focus_rule(entry, psy_rating):
+    """Compile a Fettered attack with the source edition's focus and barrage arithmetic."""
+    from scripts.importers.codex_wh40krp_lib.idioms import DAMAGE_SCALE, FEET_PER_METRE
+
+    spec = entry["focus"]
+    fields = {"dice_per_pr", "dice", "bonus_per_pr", "bonus", "minimum_rating", "reach_per_pr", "focus_modifier",
+              "action", "dos", "shape", "damage_type", "pen", "fatigue_pen", "location"}
+    if not fields <= set(spec) <= fields | {"opposed"}:
+        raise ValueError("incomplete Focus Power source profile")
+    if type(psy_rating) is not int or not spec["minimum_rating"] <= psy_rating:
+        raise ValueError("Psy Rating does not meet the power's prerequisite")
+    pr = (psy_rating + 1) // 2
+    focus_modifier = spec["focus_modifier"] + 5 * pr
+    if focus_modifier > 200:
+        raise ValueError("Focus Power modifier exceeds the engine's characteristic check range")
+    dice = DAMAGE_SCALE * (spec["dice"] + pr * spec["dice_per_pr"])
+    bonus = DAMAGE_SCALE * (spec["bonus"] + pr * spec["bonus_per_pr"])
+    hit = dict(pen=spec["pen"], location=spec["location"])
+    if spec["fatigue_pen"]:
+        hit["fatigue_pen"] = True
+    packet = dict(op="energy", target="other", kind=spec["damage_type"],
+                  value=f"{dice}d10{bonus:+d}" if bonus else f"{dice}d10", ffg_hit=hit)
+    focus = dict(op="test", kind="focus_power", stat="wp", modifier=focus_modifier, fail_on=91,
+                 dos=spec["dos"], max_range=round(spec["reach_per_pr"] * pr * FEET_PER_METRE))
+    if "opposed" in spec:
+        focus["opposed"] = {"stat": spec["opposed"]}
+    if spec["shape"] == "barrage":
+        first = int(spec["dos"] == "plus_one")
+        focus["degrees"] = [dict(min=first + 2 * (n - 1), effects=[dict(packet, packets=n) if n > 1 else packet])
+                            for n in range(1, pr + 1)]
+    elif spec["shape"] == "single":
+        focus["effects"] = [packet]
+    else:
+        raise ValueError("unsupported Focus Power attack shape")
+    if spec["action"] not in ("half", "full"):
+        raise ValueError("invalid Focus Power action")
+    rule = dict(time="main", manual=True, needs_sight=True, effects=[focus])
+    if spec["action"] == "full":
+        rule["full_round"] = True
+    validate_rule(rule, {})
+    return rule
+
+
+def compile_focus(name, *, book, psy_rating):
+    key = row_key("wh40krp_psychic", book, name)
+    if not valid(key) or table()[key][1]["kind"] != "psychic_focus" or not source_matches(key):
+        raise ValueError(f"unavailable source-bound Focus Power {name}")
+    written, entry = table()[key]
+    rule = focus_rule(entry, psy_rating)
+    return rule, dict(name=written.split("|")[2], level=(psy_rating + 1) // 2, rounds=0,
+                      source=written, sha256=entry["sha256"][0], omitted=entry["omitted"]), None
 
 
 def weapon_rule(entry, *, attack, strength_bonus):
@@ -339,6 +392,8 @@ def check(entry):
             raise ValueError("mutation needs a descriptive record with its Fear points and occurrence")
     elif entry["kind"] == "weapon_boon":
         boon_rule(entry, spell_level=entry["boon"]["level"], cost={"slot": 1}, concentration=0)
+    elif entry["kind"] == "psychic_focus":
+        focus_rule(entry, entry["focus"]["minimum_rating"])
     else:
         rules = entry.get("rules")
         if not isinstance(rules, dict) or not rules:
@@ -476,7 +531,8 @@ def convert_rules():
     """Rows for fight.py's ADDABLE: one per rule of every rule entry."""
     out = []
     for key, (written, entry) in sorted(table().items()):
-        if entry.get("kind") in ("creature", "weapon_boon", "mutation") or not valid(key) or not source_matches(key):
+        if (entry.get("kind") in ("creature", "weapon_boon", "mutation", "psychic_focus")
+                or not valid(key) or not source_matches(key)):
             continue
         family, book, name = written.split("|", 2)
         receipt = dict(source=written, sha256=entry["sha256"], pools=entry.get("pools", {}),

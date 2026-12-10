@@ -150,6 +150,11 @@ def _translated_boon(name, params, raw):
     return translated.compile_boon(name, book=raw.get("book"), **params)
 
 
+def _translated_focus(name, params, raw):
+    from . import translated
+    return translated.compile_focus(name, book=raw.get("book"), **params)
+
+
 def _codex_spell(name, params, raw):
     from . import codex_dnd35_spell
     params = dict(params)
@@ -191,6 +196,7 @@ SHEET_KEYS = {
     "5e_spell": (_dnd5e_spell, set(), False),
     "5e_weapon": (_dnd5e_weapon, set(), False),
     "translated_boon": (_translated_boon, {"book"}, True),
+    "translated_focus": (_translated_focus, {"book"}, True),
     "gurps_trait": (_gcs("trait"), set(), False),
     "gurps_gear": (_gcs("gear"), set(), False),
     "gurps_skill": (_gcs("skill"), set(), False),
