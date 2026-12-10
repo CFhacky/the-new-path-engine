@@ -62,58 +62,56 @@ The remaining 5e rows need a coded source for those books, and none is open. The
 |---|---:|---:|---:|---:|
 | equipment | 237 | 34 | 187 | 16 |
 | magic-items | 362 | 0 | 362 | 0 |
-| monsters | 334 | 304 | 8 | 22 |
-| spells | 319 | 18 | 253 | 48 |
+| monsters | 334 | 309 | 7 | 18 |
+| spells | 319 | 18 | 254 | 47 |
 
 | Rank | Missing primitive or idiom | Entries blocked | Examples |
 |---:|---|---:|---|
 | 1 | damage over a duration | 23 | Arcane Sword; Black Tentacles; Blade Barrier; Chill Touch |
 | 2 | needs primitive: flat damage without dice | 19 | Badger; Bat; Blowgun; Cat |
 | 3 | needs primitive: worn armour item (AC, Dex cap) | 13 | Breastplate; Chain Mail; Chain Shirt; Half Plate Armor |
-| 4 | needs primitive: attack damage type necrotic | 5 | Inflict Wounds; Shadow; Specter; Violet Fungus |
-| 5 | casting time 1 bonus action | 3 | Healing Word; Mass Healing Word; Spiritual Weapon |
-| 6 | multiple damage parts | 3 | Flame Strike; Ice Storm; Meteor Swarm |
-| 7 | needs primitive: cube area | 3 | Disintegrate; Fire Storm; Thunderwave |
-| 8 | needs primitive: several attacks or targets from one spell | 3 | Chain Lightning; Eldritch Blast; Scorching Ray |
-| 9 | casting time 1 minute | 2 | Dream; Regenerate |
-| 10 | healing over a duration | 2 | Aid; False Life |
-| 11 | ranged healing of allies | 2 | Heal; Mass Heal |
-| 12 | special weapon property (rule only in description) | 2 | Lance; Net |
-| 13 | area healing of allies | 1 | Mass Cure Wounds |
-| 14 | casting time 1 reaction | 1 | Hellish Rebuke |
-| 15 | casting time 10 minutes | 1 | Prayer of Healing |
-| 16 | needs primitive: damage that cannot reduce below 1 hit point | 1 | Harm |
-| 17 | needs primitive: no effect on undead or constructs | 1 | Blight |
-| 18 | physical damage from a spell | 1 | Prismatic Spray |
+| 4 | casting time 1 bonus action | 3 | Healing Word; Mass Healing Word; Spiritual Weapon |
+| 5 | multiple damage parts | 3 | Flame Strike; Ice Storm; Meteor Swarm |
+| 6 | needs primitive: cube area | 3 | Disintegrate; Fire Storm; Thunderwave |
+| 7 | needs primitive: several attacks or targets from one spell | 3 | Chain Lightning; Eldritch Blast; Scorching Ray |
+| 8 | casting time 1 minute | 2 | Dream; Regenerate |
+| 9 | healing over a duration | 2 | Aid; False Life |
+| 10 | ranged healing of allies | 2 | Heal; Mass Heal |
+| 11 | special weapon property (rule only in description) | 2 | Lance; Net |
+| 12 | area healing of allies | 1 | Mass Cure Wounds |
+| 13 | casting time 1 reaction | 1 | Hellish Rebuke |
+| 14 | casting time 10 minutes | 1 | Prayer of Healing |
+| 15 | needs primitive: damage that cannot reduce below 1 hit point | 1 | Harm |
+| 16 | needs primitive: no effect on undead or constructs | 1 | Blight |
+| 17 | physical damage from a spell | 1 | Prismatic Spray |
 
 Features left out of converted monsters (each monster counted once per feature, listed in its card's `omitted`):
 
 | Rank | Left out | Monsters |
 |---:|---|---:|
-| 1 | special ability | 253 |
-| 2 | movement mode fly | 93 |
-| 3 | condition immunity | 84 |
-| 4 | needs primitive: halving damage resistance | 65 |
-| 5 | source: effect only in description | 63 |
+| 1 | special ability | 258 |
+| 2 | movement mode fly | 96 |
+| 3 | condition immunity | 89 |
+| 4 | source: effect only in description | 65 |
+| 5 | needs primitive: halving physical damage resistance | 56 |
 | 6 | movement mode swim | 53 |
-| 7 | source: save effect only in description | 40 |
+| 7 | source: save effect only in description | 41 |
 | 8 | movement mode climb | 33 |
 | 9 | multiattack: multiattack choice between options | 33 |
 | 10 | legendary action | 31 |
 | 11 | immunity to physical damage | 28 |
 | 12 | movement mode burrow | 20 |
 | 13 | damage option choice | 14 |
-| 14 | needs primitive: damage vulnerability | 14 |
-| 15 | reaction | 11 |
-| 16 | source: area or target only in description | 8 |
+| 14 | reaction | 11 |
+| 15 | source: area or target only in description | 8 |
+| 16 | needs primitive: physical damage vulnerability | 5 |
 | 17 | source: attack without damage | 5 |
 | 18 | multiattack: names an unconverted action | 3 |
 | 19 | physical damage rider | 3 |
 | 20 | conditional damage part | 2 |
-| 21 | multiattack: needs primitive: attack count from a variable | 1 |
+| 21 | multiattack: needs primitive: attack count from a variable | 2 |
 | 22 | needs primitive: Strength saving throw | 1 |
-| 23 | needs primitive: attack damage type necrotic | 1 |
-| 24 | save rider on an attack | 1 |
+| 23 | save rider on an attack | 1 |
 
 Converted spells: Acid Arrow, Acid Splash, Burning Hands, Circle of Death, Cone of Cold, Cure Wounds, Finger of Death, Fire Bolt, Fireball, Freezing Sphere, Lightning Bolt, Poison Spray, Ray of Frost, Sacred Flame, Shatter, Shocking Grasp, Sunburst, Vicious Mockery.
 

@@ -627,6 +627,40 @@
    "shatters on a d20 of 10 or less after each use"
   ]
  },
+ "dnd5e_item|Baldur's Gate: Items and Encounters (5e, 3pp)|Husk-Maker": {
+  "sha256": "975eee7bf45514401a6edbf4b1272d1a3f4348840b9e542cc596ed67e467aa12",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "damage_kind": "necrotic",
+     "power_category": "light"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack"
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus"
+   }
+  ],
+  "activation": "attack",
+  "scope": "dagger dealing necrotic instead of piercing damage: the wielder's attack and damage bonus",
+  "base": "Dagger",
+  "omitted": [
+   "creating and wearing a husk disguise from a corpse (no combat effect)"
+  ]
+ },
  "dnd5e_item|Baldur's Gate: Items and Encounters (5e, 3pp)|Knight": {
   "sha256": "66faf8116a56416121464f6ede82ad19b159ff0b67d6519a0c0cfbc71279df46",
   "rule": {
@@ -775,6 +809,64 @@
    "+2 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
    "spellcasting focus",
    "curse: disadvantage on Strength saving throws and Strength checks (needs primitive: advantage or disadvantage)"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Infernal Plate Armor": {
+  "sha256": "045e067981690e999a89ce18f04651c9f495526eb2a42448d4e434e155a60b3f",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 2,
+     "until": "encounter",
+     "group": "infernal plate.ac"
+    },
+    {
+     "op": "mod",
+     "stat": "vulnerable.force",
+     "value": 1,
+     "until": "encounter",
+     "group": "infernal plate.vulnerable.force"
+    },
+    {
+     "op": "mod",
+     "stat": "vulnerable.electricity",
+     "value": 1,
+     "until": "encounter",
+     "group": "infernal plate.vulnerable.electricity"
+    },
+    {
+     "op": "mod",
+     "stat": "vulnerable.psychic",
+     "value": 1,
+     "until": "encounter",
+     "group": "infernal plate.vulnerable.psychic"
+    },
+    {
+     "op": "mod",
+     "stat": "vulnerable.radiant",
+     "value": 1,
+     "until": "encounter",
+     "group": "infernal plate.vulnerable.radiant"
+    },
+    {
+     "op": "mod",
+     "stat": "vulnerable.sonic",
+     "value": 1,
+     "until": "encounter",
+     "group": "infernal plate.vulnerable.sonic"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "+2 AC over plate; the wearer is vulnerable to force, lightning, psychic, radiant and thunder damage (lightning is electricity, thunder sonic)",
+  "omitted": [
+   "the curse: the armour cannot be removed (no combat effect)",
+   "item corruption (the book's corruption section)",
+   "the armour's own AC (the sheet's)"
   ]
  },
  "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Ranseur of Torture": {
@@ -1312,6 +1404,27 @@
   "scope": "while worn, for the encounter",
   "omitted": [
    "reaction: extra 1d6 fire on a melee hit, proficiency-bonus times per day"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Abyssal Tattoo Ink": {
+  "sha256": "879e2a29994d3fab22c158c5e76611ad2cfb699778a13b92f7a1ff2ed7507e67",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.poison",
+     "value": 1,
+     "until": "encounter",
+     "group": "abyssal tattoo.halve.poison"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "the tattooed creature, 24 hours (applied before the fight): resistance to poison damage",
+  "omitted": [
+   "one use (the tattoo fades after 24 hours)"
   ]
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Abyssal Warding Shield": {
@@ -1852,6 +1965,49 @@
    "the armour's own AC (the sheet's)"
   ]
  },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Demonhide Cloak": {
+  "sha256": "4b177f49ed3b8b049fa3778e910f5dca6eeeb73dd9bcb59947810e8b542ff0f9",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.fire",
+     "value": 1,
+     "until": "encounter",
+     "group": "demonhide cloak.halve.fire"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "the wearer: resistance to fire damage",
+  "omitted": [
+   "illusory flames: advantage on Charisma (Intimidation) checks for 1 minute, 1/dawn (no combat effect)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Demonic Chainmail": {
+  "sha256": "41e8be77e772a29a821564692dc2051311ef8bc98d64476362b43be3eb06e93f",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.necrotic",
+     "value": 1,
+     "until": "encounter",
+     "group": "demonic chainmail.halve.necrotic"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "the wearer: resistance to necrotic damage",
+  "omitted": [
+   "advantage on saving throws against being poisoned (needs primitive: advantage on saves against one condition)",
+   "the armour's own AC (the sheet's)"
+  ]
+ },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Demonic Vambraces": {
   "sha256": "25417f32cd73bd952d9bdfd8980515d238b2cd72a334cc40af92c7c6c55e79c6",
   "rule": {
@@ -1871,6 +2027,37 @@
   "scope": "only while wearing no armour (the sheet's responsibility)",
   "omitted": [
    "once per day reaction parry +4 AC"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Demon’s Blood Vial": {
+  "sha256": "efb798c5e6e19695ba708066486bc2c0ce7594e5ff59348c89e582de50ef5b35",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Demon's Blood Vial": 1
+   },
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.poison",
+     "value": 1,
+     "until": "encounter",
+     "group": "demons blood vial.halve.poison"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Demon's Blood Vial": {
+    "max": 1,
+    "reset": "manual"
+   }
+  },
+  "scope": "the drinker, 10 minutes: resistance to poison damage",
+  "omitted": [
+   "immunity to the poisoned condition (needs primitive: condition immunity)",
+   "casting the vile blood cantrip (+3 spellcasting modifier) for the duration (needs converter: the cantrip's own row)"
   ]
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Demon’s Maw": {
@@ -2054,6 +2241,27 @@
    "extra necrotic damage equal to twice the spell's level on necrotic spells"
   ]
  },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Fiendish Skin Oil": {
+  "sha256": "bf4f47154230ca7d7e05ab19e8a80c5b1d73a5e996d5f68f5eb06460c61526b8",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.fire",
+     "value": 1,
+     "until": "encounter",
+     "group": "fiendish skin oil.halve.fire"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "the oiled creature, 8 hours (applied before the fight; 10 minutes to apply): resistance to fire damage",
+  "omitted": [
+   "one use"
+  ]
+ },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Fiend’s Hunger": {
   "sha256": "a318ef76852d48750ff34e11c8858ff70b2683d15fa3d675688a9500e4c982fb",
   "rule": {
@@ -2137,6 +2345,28 @@
    "+2 the spell attack bonus (needs primitive: spell attack roll modifier; the sheet's spell attack total)",
    "spells once a day each (casting a spell from an item)",
    "Fiendish Conduit and the further abilities"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellbound Breastplate": {
+  "sha256": "4e3c5a64135cddd01f80f34ebe0edbd1c0d08944ec908b141b7d661d02372a76",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.fire",
+     "value": 1,
+     "until": "encounter",
+     "group": "hellbound breastplate.halve.fire"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "the wearer: resistance to fire damage",
+  "omitted": [
+   "action: temporary hit points equal to character level + Constitution modifier for 1 hour, 1/dawn (needs primitive: temporary hit points)",
+   "the armour's own AC (the sheet's)"
   ]
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellforged Buckler": {
@@ -2299,6 +2529,27 @@
    "3 charges of spells (casting a spell from an item)"
   ]
  },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellish Mantle of Resistance": {
+  "sha256": "343a25c517b255e0feb3d52eda4ce89919a57b612642dfd8f4cb7b8d1eac8525",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.fire",
+     "value": 1,
+     "until": "encounter",
+     "group": "hellish mantle.halve.fire"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "the wearer: resistance to fire damage",
+  "omitted": [
+   "reaction on taking fire damage: no damage and temporary hit points equal to it, 1/dawn (needs primitive: reaction absorbing damage as temporary hit points)"
+  ]
+ },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Hellish Reaver": {
   "sha256": "60b88496f93c2637c255a0a078398d6160c64004e088f9312c46818d6fab0c8d",
   "rule": {
@@ -2436,6 +2687,61 @@
   "scope": "while worn, for the encounter",
   "omitted": [
    "immune to being charmed"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Horn of the Balor": {
+  "sha256": "e8e760b88827561aa28966df5a8a33ce327aba53dadd92d575f35c77314ef2ec",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "Horn of the Balor": 1
+   },
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.cold",
+     "value": 1,
+     "until": "encounter",
+     "group": "horn of the balor.halve.cold"
+    },
+    {
+     "op": "mod",
+     "stat": "halve.electricity",
+     "value": 1,
+     "until": "encounter",
+     "group": "horn of the balor.halve.electricity"
+    },
+    {
+     "op": "mod",
+     "stat": "immune.fire",
+     "value": 1,
+     "until": "encounter",
+     "group": "horn of the balor.immune.fire"
+    },
+    {
+     "op": "mod",
+     "stat": "immune.poison",
+     "value": 1,
+     "until": "encounter",
+     "group": "horn of the balor.immune.poison"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Horn of the Balor": {
+    "max": 1,
+    "reset": "manual"
+   }
+  },
+  "scope": "the user, 10 minutes: resistance to cold and lightning damage, immunity to fire and poison damage",
+  "omitted": [
+   "creatures of the user's choice within 30 feet gain the same (needs primitive: effects on allies)",
+   "Constitution +4, to at most 24 (needs primitive: ability score modifier)",
+   "resistance to non-magical bludgeoning, piercing and slashing (needs primitive: halving physical damage resistance)",
+   "immunity to the poisoned condition, truesight 60 feet, advantage on saves against spells",
+   "recharges weekly (pool reset is manual)"
   ]
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Horn of the Inferno": {
@@ -3540,7 +3846,7 @@
   "scope": "reaction when attacked, once a day: half cover (+2 AC) against the triggering attack",
   "omitted": [
    "the half cover lasts until the end of the wearer's next turn (the rule applies it to the triggering attack)",
-   "resistance to bludgeoning, piercing and slashing damage until then (needs primitive: halving damage resistance)"
+   "resistance to bludgeoning, piercing and slashing damage until then (needs primitive: halving physical damage resistance)"
   ]
  },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Twin Moons": {
@@ -3777,6 +4083,28 @@
    "the scream lasts until the shutters close (the rule: 600 rounds)"
   ]
  },
+ "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Water Cloak": {
+  "sha256": "282b23cc983fea2df6c34e6488f615ef0f5ca0b53b1327114873d3fbbfc06d3d",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.fire",
+     "value": 1,
+     "until": "encounter",
+     "group": "water cloak.halve.fire"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "the wearer: resistance to fire damage",
+  "omitted": [
+   "action: extinguish a non-magical flame within 60 feet (no combat effect)",
+   "reaction: a fire spell of 3rd level or lower being cast fails, 1/dawn (needs primitive: counterspell reaction)"
+  ]
+ },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|BABA YAGA'S MORTAR AND PESTLE": {
   "sha256": "377500c7b339933e41caeb11e2341cc09665d4ade1a7effd2408daa889d7f8bb",
   "rule": {
@@ -3878,6 +4206,27 @@
   "base": "Flail",
   "omitted": [
    "healing incense once per day"
+  ]
+ },
+ "dnd5e_item|Tasha's Cauldron of Everything (5e)|LIFEWELL TATTOO": {
+  "sha256": "e8380392839b4d331458dd50f9f31aab420c0d0512625abd5564cf98064a9f36",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.necrotic",
+     "value": 1,
+     "until": "encounter",
+     "group": "lifewell tattoo.halve.necrotic"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "the tattooed creature: resistance to necrotic damage",
+  "omitted": [
+   "Life Ward: reduced to 0 hit points, drop to 1 instead, 1/dawn (needs primitive: dropping to 1 hit point instead of 0)"
   ]
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|REVELER'S CONCERTINA": {
@@ -4264,6 +4613,32 @@
    "advantage underwater",
    "charges"
   ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Belt of Diabolic Ward": {
+  "sha256": "fedf27c64c580191470a042f3942f842c85399da4b6a255d89e98ac8a029d1c7",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.fire",
+     "value": 1,
+     "until": "encounter",
+     "group": "belt of diabolic ward.halve.fire"
+    },
+    {
+     "op": "mod",
+     "stat": "halve.necrotic",
+     "value": 1,
+     "until": "encounter",
+     "group": "belt of diabolic ward.halve.necrotic"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "passive",
+  "scope": "the wearer: resistance to fire and necrotic damage",
+  "omitted": []
  },
  "dnd5e_item|Treasures of Avernus (5e, 3pp)|Circlet of Hellforged Iron": {
   "sha256": "48d10047a2977cf65df70f14312d41327b58a2acf5153d3e25369ab4fe67a5c8",
@@ -4847,6 +5222,52 @@
    "the row's text after the item belongs to the next entries (Conjure Lesser and Greater Devil spells)"
   ]
  },
+ "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Demonflesh": {
+  "sha256": "40381b33fe7fa28972cca324ee7b65ffdeed0cb4dfcd34c37ea4a573d62d0165",
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.cold",
+     "value": 1,
+     "until": "encounter",
+     "group": "demonflesh.halve.cold"
+    },
+    {
+     "op": "mod",
+     "stat": "halve.fire",
+     "value": 1,
+     "until": "encounter",
+     "group": "demonflesh.halve.fire"
+    },
+    {
+     "op": "mod",
+     "stat": "halve.electricity",
+     "value": 1,
+     "until": "encounter",
+     "group": "demonflesh.halve.electricity"
+    },
+    {
+     "op": "mod",
+     "stat": "immune.poison",
+     "value": 1,
+     "until": "encounter",
+     "group": "demonflesh.immune.poison"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "spell",
+  "scope": "the caster (a willing creature touched), concentration up to 1 hour: resistance to cold, fire and lightning damage, immunity to poison damage",
+  "needs_cost": true,
+  "spell_level": 6,
+  "omitted": [
+   "another willing creature touched (the engine casts it on the caster)"
+  ]
+ },
  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Lunar Manifestation": {
   "sha256": "42a994154c25b04eed8db42909af8c0bdf1bb0640be7a52238742fc06ab602ae",
   "rule": {
@@ -5277,6 +5698,49 @@
    "concentration"
   ]
  },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Demonic Touch": {
+  "sha256": "ea7fdade78837382c602eb471fedd417bd868a67693540db08c2e073859d5413",
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": "$damage",
+     "bonus": 0,
+     "damage_kind": "necrotic",
+     "fury": false,
+     "ranged": false
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "attack",
+    "input": "attack"
+   },
+   {
+    "name": "damage",
+    "input": "level",
+    "dice": "d6",
+    "steps": [
+     5,
+     11,
+     17
+    ],
+    "plus": 1
+   }
+  ],
+  "activation": "spell",
+  "scope": "melee spell attack against one creature within reach: 1d6 necrotic (2d6 at 5th level, 3d6 at 11th, 4d6 at 17th)",
+  "needs_cost": true,
+  "spell_level": 0,
+  "omitted": [
+   "poisoned until the end of the target's next turn on a failed Constitution save (needs primitive: poisoned condition)"
+  ]
+ },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Fel Explosion": {
   "sha256": "0bb97d2c6aaabf033ff8744a1ec2308343e1c7e96b9daf20e820f5cfeaf9599a",
   "rule": {
@@ -5633,6 +6097,72 @@
   "spell_level": 1,
   "omitted": [
    "the trigger is being hit by an attack; the rule fires when the caster takes damage"
+  ]
+ },
+ "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Saintly Smite": {
+  "sha256": "12c7563eecb670580e03ed4d30d4e2655ce36ed140be47296fd5045debbec5f8",
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": "$damage",
+     "bonus": 0,
+     "damage_kind": "radiant",
+     "fury": false,
+     "ranged": true,
+     "max_range": 60
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "attack",
+    "input": "attack"
+   },
+   {
+    "name": "damage",
+    "input": "slot_level",
+    "dice": "d6",
+    "times": 2,
+    "plus": 2
+   }
+  ],
+  "activation": "spell",
+  "scope": "ranged attack against one creature within 60 feet: 6d6 radiant, 2d6 more per slot level above 2nd",
+  "needs_cost": true,
+  "spell_level": 2,
+  "omitted": [
+   "blinded until the end of the caster's next turn (needs primitive: blinded condition)"
+  ]
+ },
+ "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Intellect Fortress": {
+  "sha256": "244e92a24487b5e68240fdd329fc8a3b94fcdc9da93ffdbb737610a04e9fbb05",
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "halve.psychic",
+     "value": 1,
+     "until": "encounter",
+     "group": "intellect fortress.halve.psychic"
+    }
+   ]
+  },
+  "params": [],
+  "activation": "spell",
+  "scope": "the caster, concentration up to 1 hour: resistance to psychic damage",
+  "needs_cost": true,
+  "spell_level": 3,
+  "omitted": [
+   "advantage on Intelligence, Wisdom and Charisma saving throws (needs primitive: advantage or disadvantage)",
+   "another willing creature within 30 feet, and one more per slot level above 3rd (the engine casts it on the caster)"
   ]
  },
  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Tasha's Mind Whip": {

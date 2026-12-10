@@ -487,6 +487,18 @@ def compile_row(row, spec):
         if "worn" not in kinds:
             kinds.append("worn")
 
+    # Continuous energy immunity (abilities DAMAGE_RESPONSE): "immune":
+    # [kind] while worn or carried, an "immune.<kind>" modifier each.
+    if spec.get("immune"):
+        worn = name + " (worn)" if rules and name + " (worn)" in rules or (rules and name in rules
+                                                                         and rules[name]["time"] != "initial") else name
+        for kind in spec["immune"]:
+            effect = dict(op="mod", stat="immune." + kind, value=1, until="encounter",
+                          group=f"{group}.immune.{kind}")
+            rules.setdefault(worn, dict(time="initial", effects=[]))["effects"].append(effect)
+        if "worn" not in kinds:
+            kinds.append("worn")
+
     # Activated powers.
     shared = spec.get("pool")
     if spec.get("powers"):

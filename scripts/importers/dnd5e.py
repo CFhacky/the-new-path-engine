@@ -35,8 +35,9 @@ The idiom mappings (all code, none per entry):
   and force are themselves; necrotic, radiant, poison and psychic are carried
   under their 5e names (typed energy the target resists by that name);
 * 5e damage immunity to a typed kind is the engine's "immune" resistance; 5e
-  resistance (halving) and vulnerability have no engine primitive and are
-  listed as omitted.
+  resistance (halving) and vulnerability to a typed kind are an initial rule
+  of "halve.<kind>" / "vulnerable.<kind>" modifiers (abilities
+  DAMAGE_RESPONSE); to physical damage they are listed as omitted.
 
 Usage:
     python scripts/importers/dnd5e.py [--json | --markdown]
@@ -134,8 +135,34 @@ DICE = re.compile(r"([1-9][0-9]?)d([1-9][0-9]{0,3})(?:([+-])([0-9]{1,5}))?")
 KIND = {"acid": "acid", "cold": "cold", "fire": "fire", "force": "force",
         "lightning": "electricity", "thunder": "sonic",
         "necrotic": "necrotic", "radiant": "radiant", "poison": "poison", "psychic": "psychic"}
-PROFILE_KINDS = {"acid", "cold", "electricity", "fire", "force", "sonic"}
+PROFILE_KINDS = {"acid", "cold", "electricity", "fire", "force", "sonic", "necrotic", "radiant", "poison",
+                 "psychic"}
 PHYSICAL = {"bludgeoning", "piercing", "slashing"}
+
+
+def damage_responses(resistances, vulnerabilities, gaps, omitted):
+    """A 5e creature's resistances and vulnerabilities to typed kinds as one
+    initial rule of "halve.<kind>" / "vulnerable.<kind>" modifiers for the
+    encounter (abilities DAMAGE_RESPONSE: half, then double). An entry that
+    names physical damage (bludgeoning, piercing, slashing, "from nonmagical
+    attacks") is not a typed kind and stays omitted. Returns the rule or None."""
+    effects = []
+    for texts, response, tag, label in (
+            (resistances, "halve", "needs primitive: halving physical damage resistance",
+             "resists (half): "),
+            (vulnerabilities, "vulnerable", "needs primitive: physical damage vulnerability",
+             "vulnerable: ")):
+        for text in texts:
+            kind = KIND.get(key(text))
+            if kind in PROFILE_KINDS:
+                effects.append(dict(op="mod", stat=f"{response}.{kind}", value=1,
+                                    group=f"5e.{response}.{kind}", until="encounter"))
+            else:
+                gaps[tag] += 1
+                omitted.append(label + text)
+    return dict(time="initial", effects=effects) if effects else None
+
+
 SAVE = {"con": "fort", "dex": "ref", "wis": "will", "int": "will", "cha": "will"}
 
 
@@ -751,12 +778,10 @@ def overlay_from_record(row, *, reviewed=False, source):
         else:
             gaps["immunity to physical damage"] += 1
             omitted.append("immune: " + text)
-    for text in row.get("damage_resistances", []):
-        gaps["needs primitive: halving damage resistance"] += 1
-        omitted.append("resists (half): " + text)
-    for text in row.get("damage_vulnerabilities", []):
-        gaps["needs primitive: damage vulnerability"] += 1
-        omitted.append("vulnerable: " + text)
+    responses = damage_responses(row.get("damage_resistances", []),
+                                 row.get("damage_vulnerabilities", []), gaps, omitted)
+    if responses:
+        abilities["Damage resistances and vulnerabilities"] = responses
     for item in row.get("condition_immunities", []):
         gaps["condition immunity"] += 1
         omitted.append("condition immunity: " + item["name"])

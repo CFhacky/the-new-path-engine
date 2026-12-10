@@ -274,7 +274,9 @@ class Parity(unittest.TestCase):
             for key in keys:
                 report = cx.creature_report(key)
                 self.assertTrue(report["ready"], (key, report["errors"]))
-                labels = list(report["card"]["abilities"])
+                # Main actions (the damage-response rule is initial).
+                labels = [k for k, v in report["card"]["abilities"].items()
+                          if v.get("time") != "initial"]
                 for label in labels:
                     with self.subTest(row=key, rule=label):
                         state = r.start(

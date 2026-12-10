@@ -98,14 +98,14 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 447 | 74 | 928 |
-| epic_item | 130 | 9 | 12 | 109 |
+| magic_item | 1449 | 448 | 74 | 927 |
+| epic_item | 130 | 15 | 12 | 103 |
 
 | Rule kind | Rows |
 |---|---:|
 | weapon | 219 |
-| worn | 87 |
-| activated | 76 |
+| worn | 93 |
+| activated | 77 |
 | property | 31 |
 | spell | 25 |
 | metamagic | 18 |
@@ -127,7 +127,6 @@ be identical on the Python reference and the Rust kernel. With
 | no combat effect: utility | 10 |
 | needs primitive: ability score modifier | 9 |
 | needs primitive: modifier limited by target type or alignment | 8 |
-| needs primitive: energy immunity modifier | 7 |
 | needs primitive: extra spell slots granted by an item | 5 |
 | needs feature: turn or rebuke undead | 5 |
 | needs primitive: wall (persistent area of effect) | 5 |
@@ -138,4 +137,5 @@ be identical on the Python reference and the Rust kernel. With
 | spell Dimension Door: needs primitive: teleportation | 4 |
 | needs primitive: suppressing a magic item's functions | 3 |
 | spell Spell Turning: needs primitive: spell turning | 3 |
+| needs primitive: uncontrolled summoned creatures | 3 |
 <!-- end generated -->

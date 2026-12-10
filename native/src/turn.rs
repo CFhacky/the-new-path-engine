@@ -495,12 +495,20 @@ fn mod_stat(stat: &str) -> R<()> {
         || SPELL_STATS.iter().any(|p| spell(p))
         || stat.strip_prefix("overcome.").is_some_and(|p| DR_PROPERTIES.contains(&p))
         || stat.strip_prefix("aligned_d6.").is_some_and(|p| ALIGNMENT_COMPONENTS.contains(&p))
-        || stat.strip_prefix("resist.").is_some_and(|p| RESIST_ENERGIES.contains(&p));
+        || stat.strip_prefix("resist.").is_some_and(|p| RESIST_ENERGIES.contains(&p))
+        || stat.split_once('.').is_some_and(|(h, k)| DAMAGE_RESPONSES.contains(&h) && TYPED_KINDS.contains(&k));
     if known { Ok(()) } else { unsupported(format!("modifier stat {stat}")) }
 }
 /// abilities.RESIST_ENERGIES (ENERGY_RESIST_MOD): the energy types a
 /// "resist.<type>" modifier names.
 const RESIST_ENERGIES: &[&str] = &["acid", "cold", "electricity", "fire", "sonic"];
+/// abilities.DAMAGE_RESPONSES and TYPED_KINDS (DAMAGE_RESPONSE): an
+/// "immune.<kind>", "halve.<kind>" or "vulnerable.<kind>" modifier.
+const DAMAGE_RESPONSES: &[&str] = &["immune", "halve", "vulnerable"];
+const TYPED_KINDS: &[&str] = &[
+    "acid", "cold", "electricity", "fire", "sonic", "force", "positive", "negative", "necrotic", "radiant", "poison",
+    "psychic",
+];
 /// abilities.SPELL_STATS: a caster's modifiers to the save DC and to the
 /// caster level check against spell resistance of effects that carry
 /// "spell" tags; "<stat>.<tag>" applies to effects with that tag.
@@ -4166,7 +4174,11 @@ impl Turn {
     /// modifier; "immune" stays immune.
     fn resistance(&self, k: usize, kind: &str) -> Value {
         let card = self.sheets[k]["card"].get("resistance").and_then(|r| r.get(kind)).cloned().unwrap_or(json!(0));
-        if card == json!("immune") || !RESIST_ENERGIES.contains(&kind) {
+        if card == json!("immune") || self.responds(k, "immune", kind) {
+            // DAMAGE_RESPONSE: an "immune.<kind>" modifier.
+            return json!("immune");
+        }
+        if !RESIST_ENERGIES.contains(&kind) {
             return card;
         }
         let stat = format!("resist.{kind}");
@@ -4182,6 +4194,28 @@ impl Turn {
             (None, Some(b)) => json!(b),
             _ => card,
         }
+    }
+    /// abilities.Turn.responds: whether k holds a live "<response>.<kind>"
+    /// modifier (DAMAGE_RESPONSE).
+    fn responds(&self, k: usize, response: &str, kind: &str) -> bool {
+        let stat = format!("{response}.{kind}");
+        self.s["units"][k]["mods"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|m| m["stat"] == stat.as_str() && truthy(&m["value"]))
+    }
+    /// abilities.Turn.respond: typed damage after k's halving, then
+    /// vulnerability (DAMAGE_RESPONSE).
+    fn respond(&self, k: usize, kind: &str, applied: i64) -> i64 {
+        let mut applied = applied;
+        if self.responds(k, "halve", kind) {
+            applied = applied.div_euclid(2);
+        }
+        if self.responds(k, "vulnerable", kind) {
+            applied *= 2;
+        }
+        applied
     }
     /// abilities.Turn.dr_parts: k's DR against a strike with DR properties
     /// props, less every entry they overcome (DR_BYPASS), and those entries.
@@ -9070,6 +9104,7 @@ impl Turn {
                     resistance = json!("immune");
                 }
                 value = self.typed(value, &resistance)?;
+                value = self.respond(j, kind, value);
                 let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": value}))?;
                 self.set_nat(j, "hp", hp);
                 self.survive(j)?;
@@ -10686,6 +10721,7 @@ impl Turn {
                     self.resistance(j, kind)
                 };
                 let applied = self.typed(packet, &resistance)?;
+                let applied = self.respond(j, kind, applied);
                 x.insert("base_packet".into(), json!({"kind": kind, "raw": packet, "applied": applied}));
                 packet = applied;
             }
@@ -10745,6 +10781,7 @@ impl Turn {
                         resistance = json!("immune");
                     }
                     let applied = self.typed(raw, &resistance)?;
+                    let applied = self.respond(j, &kind, applied);
                     let mut rider = json!({"kind": kind, "raw": raw, "applied": applied});
                     if part.get("critical") == Some(&json!(true)) {
                         rider["critical"] = json!(true);

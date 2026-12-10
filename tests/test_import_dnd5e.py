@@ -86,7 +86,7 @@ class Spells(unittest.TestCase):
 
     def test_gaps_are_named(self):
         for name, tag in (("Thunderwave", "needs primitive: cube area"),
-                          ("Inflict Wounds", "needs primitive: attack damage type necrotic"),
+                          ("Inflict Wounds", "source: rules text not reviewed"),
                           ("Hellish Rebuke", "casting time 1 reaction"),
                           ("Magic Missile", "source: delivery only in description"),
                           ("Harm", "needs primitive: damage that cannot reduce below 1 hit point"),
@@ -298,7 +298,8 @@ class KernelParity(unittest.TestCase):
             report = d.creature_report(item["name"], reviewed=True)
             self.assertTrue(report["ready"], (item["name"], report["errors"]))
             card = report["card"]
-            labels = list(card["abilities"])
+            # Main actions (the damage-response rule is initial).
+            labels = [k for k, v in card["abilities"].items() if v.get("time") != "initial"]
             for label in labels:
                 with self.subTest(monster=item["name"], action=label):
                     state = r.start(

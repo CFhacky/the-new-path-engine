@@ -538,7 +538,7 @@
     "Secure Memory: special ability"
    ]
   },
-  "fighter": "crokek-toeck-5ex"
+  "fighter": "5e-crokek-toeck"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|DUKE THALAMRA VANTHAMPUR": {
   "sha256": "e349d64b1c975de1662ec0007f5472d251963574f428d4c08dfc0075a7b1ea97",
@@ -1446,7 +1446,7 @@
     "Hunger-Driven: special ability"
    ]
   },
-  "fighter": "nupperibo-5ex-2"
+  "fighter": "5e-nupperibo"
  },
  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|Pas AMRIK VANTHAMPUR": {
   "sha256": "a6c18c3ec83b19c764c804412aee391cad103d3c8abebbb9166bddcb84893530",
@@ -11704,7 +11704,112 @@
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Greater Tyrant Shadow": {
   "sha256": "298ce4538455966100d5189a53701bd03633ce0efef0b6d0e7786fb814ac1275",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Gargantuan",
+   "type": "aberration",
+   "alignment": "Lawful Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 18
+    }
+   ],
+   "hit_points": 372,
+   "hit_dice": "24d20",
+   "strength": 25,
+   "dexterity": 15,
+   "constitution": 20,
+   "intelligence": 24,
+   "wisdom": 16,
+   "charisma": 22,
+   "proficiency_bonus": 7,
+   "challenge_rating": "22",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 14
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 10
+    }
+   ],
+   "damage_immunities": [
+    "bludgeoning from nonmagical attacks",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "poison",
+    "psychic",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_resistances": [
+    "fire"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "blinded"
+    },
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Claw",
+     "desc": "Melee Weapon Attack: +14 to hit, reach 5 ft., one target.",
+     "attack_bonus": 14,
+     "damage": [
+      {
+       "damage_dice": "4d6+7",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      },
+      {
+       "damage_dice": "3d6",
+       "damage_type": {
+        "index": "psychic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Claw",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Cloak of Shadows: effect only in the action's prose",
+    "Empathic Link: effect only in the action's prose",
+    "Shadows of Death: effect only in the action's prose",
+    "Shadow Blink: legendary action",
+    "Shapeshift: legendary action",
+    "Mind Spike: legendary action",
+    "Undying Connection: special ability"
+   ]
+  },
+  "fighter": "5e-greater-tyrant-shadow"
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Halog": {
   "sha256": "3dad2e9d3b1c8a4aa63028b07267f8c04d28ef07280f9319a596ed5e3e57164d",
@@ -11889,15 +11994,291 @@
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Jenevere": {
   "sha256": "f7a693975e9f4a7e703578ed4a352cf0d878394fe9652a98ff6198319e066496",
-  "gap": "needs primitive: attack damage type radiant"
+  "record": {
+   "size": "Large",
+   "type": "celestial",
+   "alignment": "Lawful Good",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 20
+    }
+   ],
+   "hit_points": 216,
+   "hit_dice": "16d10",
+   "strength": 18,
+   "dexterity": 22,
+   "constitution": 26,
+   "intelligence": 18,
+   "wisdom": 20,
+   "charisma": 24,
+   "proficiency_bonus": 6,
+   "challenge_rating": "17",
+   "speed": {
+    "walk": "40 ft.",
+    "fly": "120 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 10
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 11
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 13
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "piercing from nonmagical attacks",
+    "radiant",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Radiant Touch",
+     "desc": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target.",
+     "attack_bonus": 12,
+     "damage": [
+      {
+       "damage_dice": "6d8+6",
+       "damage_type": {
+        "index": "radiant"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Radiant Touch",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Forgiveness: effect only in the action's prose",
+    "Spellcasting: effect only in the action's prose",
+    "At will: effect only in the action's prose"
+   ]
+  },
+  "fighter": "5e-jenevere"
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Koh Tam": {
   "sha256": "e0ecf5de229c59d80684e96f17703d122bf38a45fed1df2b0486997129314a24",
-  "gap": "needs primitive: attack damage type radiant"
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "Lawful Neutral",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 17
+    }
+   ],
+   "hit_points": 143,
+   "hit_dice": "22d8",
+   "strength": 16,
+   "dexterity": 12,
+   "constitution": 15,
+   "intelligence": 19,
+   "wisdom": 20,
+   "charisma": 15,
+   "proficiency_bonus": 4,
+   "challenge_rating": "10",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 9
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 6
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Arbiter's Touch",
+     "desc": "Melee Spell Attack: +9 to hit, reach 5 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "2d6+5",
+       "damage_type": {
+        "index": "radiant"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Arbiter's Light",
+     "desc": "Ranged Spell Attack: +9 to hit, range 120 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "10d12+5",
+       "damage_type": {
+        "index": "radiant"
+       }
+      }
+     ],
+     "usage": {
+      "type": "recharge on roll",
+      "dice": "1d6",
+      "min_value": 4
+     }
+    }
+   ],
+   "_omitted": [
+    "Judgement: effect only in the action's prose",
+    "Spellcasting: effect only in the action's prose",
+    "At will: effect only in the action's prose"
+   ]
+  },
+  "fighter": "5e-koh-tam"
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Lesser Tyrant Shadow": {
   "sha256": "0229b01219e464662f47e61e6f33d2ecaed0091b2489d9a8742549779f0dc962",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "aberration",
+   "alignment": "Lawful Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 20
+    }
+   ],
+   "hit_points": 114,
+   "hit_dice": "12d8",
+   "strength": 20,
+   "dexterity": 18,
+   "constitution": 20,
+   "intelligence": 18,
+   "wisdom": 16,
+   "charisma": 18,
+   "proficiency_bonus": 4,
+   "challenge_rating": "10",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 8
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 7
+    }
+   ],
+   "damage_immunities": [
+    "bludgeoning from nonmagical attacks",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "poison",
+    "psychic",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_resistances": [
+    "fire"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "blinded"
+    },
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Claw",
+     "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "2d6+5",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      },
+      {
+       "damage_dice": "1d6",
+       "damage_type": {
+        "index": "psychic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Claw",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Cloak of Shadows: effect only in the action's prose",
+    "Empathic Link: effect only in the action's prose",
+    "Undying Connection: special ability"
+   ]
+  },
+  "fighter": "5e-lesser-tyrant-shadow"
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Levistus": {
   "sha256": "248dae3cac58e01c9a695c16516ff0d43a045f07703095dcb305a56b53f693bb",
@@ -13365,11 +13746,180 @@
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Tiax": {
   "sha256": "3eaaa0283f089d7f0e297686cfd51c8b7f7c07cfe1e92400a6d74d3c2bd03984",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Small",
+   "type": "humanoid",
+   "alignment": "Chaotic Neutral",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 13
+    }
+   ],
+   "hit_points": 110,
+   "hit_dice": "20d6",
+   "strength": 11,
+   "dexterity": 16,
+   "constitution": 14,
+   "intelligence": 15,
+   "wisdom": 19,
+   "charisma": 18,
+   "proficiency_bonus": 4,
+   "challenge_rating": "9",
+   "speed": {
+    "walk": "25 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 8
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 8
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Touch of Decay",
+     "desc": "Melee Spell Attack: +8 to hit, reach 5 ft., one target.",
+     "attack_bonus": 8,
+     "damage": [
+      {
+       "damage_dice": "6d10+4",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Unholy Firebolt: effect only in the action's prose",
+    "Spellcasting: effect only in the action's prose",
+    "At will: effect only in the action's prose",
+    "Heal: bonus action",
+    "Special Equipment: special ability"
+   ]
+  },
+  "fighter": "5e-tiax"
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Tyrant Shadow": {
   "sha256": "f23587bed6dc23029be95fba0680b7c8716f1138ee27059d1b7ac97edabfe9d7",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Huge",
+   "type": "aberration",
+   "alignment": "Lawful Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 19
+    }
+   ],
+   "hit_points": 207,
+   "hit_dice": "18d12",
+   "strength": 22,
+   "dexterity": 16,
+   "constitution": 20,
+   "intelligence": 20,
+   "wisdom": 16,
+   "charisma": 20,
+   "proficiency_bonus": 6,
+   "challenge_rating": "17",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 11
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 9
+    }
+   ],
+   "damage_immunities": [
+    "bludgeoning from nonmagical attacks",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "poison",
+    "psychic",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_resistances": [
+    "fire"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "blinded"
+    },
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Claw",
+     "desc": "Melee Weapon Attack: +12 to hit, reach 5 ft., one target.",
+     "attack_bonus": 12,
+     "damage": [
+      {
+       "damage_dice": "3d6+6",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      },
+      {
+       "damage_dice": "2d6",
+       "damage_type": {
+        "index": "psychic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Claw",
+       "count": 3,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Cloak of Shadows: effect only in the action's prose",
+    "Empathic Link: effect only in the action's prose",
+    "Shadows of Death: effect only in the action's prose",
+    "Shadow Blink: legendary action",
+    "Shapeshift: legendary action",
+    "Mind Spike: legendary action",
+    "Undying Connection: special ability"
+   ]
+  },
+  "fighter": "5e-tyrant-shadow"
  },
  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Vorvolaka": {
   "sha256": "a38b35ca98e0654394135b773384494db3fd6383988d319ad4af4be40c28ee4a",
@@ -15662,7 +16212,69 @@
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Damned Soul": {
   "sha256": "0d2bce8348e2093578e0780b0ca49f8b1b0f15d1b404928e24679622275a44d6",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 22,
+   "hit_dice": "4d8",
+   "strength": 10,
+   "dexterity": 14,
+   "constitution": 12,
+   "intelligence": 6,
+   "wisdom": 8,
+   "charisma": 7,
+   "proficiency_bonus": 2,
+   "challenge_rating": "1",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "necrotic"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Spectral Touch",
+     "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target.",
+     "attack_bonus": 4,
+     "damage": [
+      {
+       "damage_dice": "2d6+2",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Terrifying Gaze: effect only in the action's prose",
+    "Soul Drain: effect only in the action's prose",
+    "Undead Fortitude: special ability",
+    "Horrifying Presence: special ability",
+    "Soul Wail: special ability"
+   ]
+  },
+  "fighter": "5e-damned-soul"
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Darkness": {
   "sha256": "a2582cc26f0e95b319fdb419cffacdfb8682309e21559bf304a943042661b173",
@@ -17731,7 +18343,98 @@
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Hungry Specter": {
   "sha256": "373c1afe665bdda962e1a02dc172a4d5ca755527589840ae804becd0f2fe1283",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "neutral evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 71,
+   "hit_dice": "11d8",
+   "strength": 10,
+   "dexterity": 16,
+   "constitution": 14,
+   "intelligence": 12,
+   "wisdom": 11,
+   "charisma": 15,
+   "proficiency_bonus": 2,
+   "challenge_rating": "3",
+   "speed": {
+    "walk": "0 ft.",
+    "fly": "40 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "necrotic",
+    "poison"
+   ],
+   "damage_resistances": [
+    "acid",
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks",
+    "thunder"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "grappled"
+    },
+    {
+     "name": "paralyzed"
+    },
+    {
+     "name": "petrified"
+    },
+    {
+     "name": "poisoned"
+    },
+    {
+     "name": "prone"
+    },
+    {
+     "name": "restrained"
+    },
+    {
+     "name": "unconscious"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Spectral Touch",
+     "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "4d6+6",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Frightful Moan: effect only in the action's prose",
+    "Ethereal Sight: special ability",
+    "Incorporeal Movement: special ability",
+    "Invisibility: special ability"
+   ]
+  },
+  "fighter": "5e-hungry-specter"
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Ice Spider": {
   "sha256": "d338b3db640e1cbaa642581b42fed4f1eb75e979c73944cbe41f41db0233b13f",
@@ -18356,7 +19059,93 @@
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Lamenting Specter": {
   "sha256": "680172ec87b75eeb84bcaaf3c20fe70838f4ef071952491a63a78ec2a714424f",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "neutral evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 13
+    }
+   ],
+   "hit_points": 39,
+   "hit_dice": "6d8",
+   "strength": 6,
+   "dexterity": 16,
+   "constitution": 14,
+   "intelligence": 10,
+   "wisdom": 12,
+   "charisma": 15,
+   "proficiency_bonus": 2,
+   "challenge_rating": "2",
+   "speed": {
+    "walk": "0 ft.",
+    "fly": "40 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "cold",
+    "necrotic",
+    "poison"
+   ],
+   "damage_resistances": [
+    "acid",
+    "bludgeoning from nonmagical attacks",
+    "fire",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks",
+    "thunder"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Life Drain",
+     "desc": "Melee Spell Attack: +5 to hit, reach 5 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "3d6",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 12,
+      "success_type": "none"
+     }
+    }
+   ],
+   "_omitted": [
+    "Wail of Despair: effect only in the action's prose",
+    "Etherealness: effect only in the action's prose",
+    "Appearance: effect only in the action's prose",
+    "Ethereal Sight: special ability",
+    "Incorporeal Movement: special ability",
+    "Sunlight Sensitivity: special ability",
+    "Lamenting Aura: special ability"
+   ]
+  },
+  "fighter": "5e-lamenting-specter"
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Lord of Fury": {
   "sha256": "4259241e654c1cf9f0908e94c74b142a0c58787226e795bd61932bcb7e52c3da",
@@ -19828,7 +20617,73 @@
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Shadow Wraith": {
   "sha256": "7715d89f20aef9002fb48d370acf77658cde947c74addc305475d0ff5ac9b822",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "neutral evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 14
+    }
+   ],
+   "hit_points": 68,
+   "hit_dice": "12d8",
+   "strength": 6,
+   "dexterity": 18,
+   "constitution": 14,
+   "intelligence": 10,
+   "wisdom": 12,
+   "charisma": 11,
+   "proficiency_bonus": 2,
+   "challenge_rating": "4",
+   "speed": {
+    "walk": "0 ft.",
+    "fly": "40 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Shadowy Touch",
+     "desc": "Melee Spell Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "3d6+5",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Shadow Form: effect only in the action's prose",
+    "Shadow Stealth: special ability",
+    "Incorporeal Movement: special ability",
+    "Sunlight Sensitivity: special ability",
+    "Shadow Drain: special ability"
+   ]
+  },
+  "fighter": "5e-shadow-wraith"
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Shadowed Fiend": {
   "sha256": "9971e098bc64e137c6acc50f17cabb0e935c803d75283e8f9b45c83e7cb4d2e7",
@@ -20745,7 +21600,74 @@
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Tormenting Shadow": {
   "sha256": "2c68df0068f49792975fd78583f9326c9c4ca4eac8e7dbcc5b14536aae56eb05",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "neutral evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 14
+    }
+   ],
+   "hit_points": 97,
+   "hit_dice": "13d8",
+   "strength": 8,
+   "dexterity": 16,
+   "constitution": 16,
+   "intelligence": 12,
+   "wisdom": 12,
+   "charisma": 14,
+   "proficiency_bonus": 3,
+   "challenge_rating": "5",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Shadowy Touch",
+     "desc": "Melee Spell Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "3d8",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Shadowy Form: effect only in the action's prose",
+    "Create Spawn: effect only in the action's prose",
+    "Shadow Stealth: special ability",
+    "Sunlight Weakness: special ability",
+    "Shadow Glide: special ability",
+    "Incorporeal Movement: special ability",
+    "Shadowy Embrace: special ability"
+   ]
+  },
+  "fighter": "5e-tormenting-shadow"
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Torture Fiend": {
   "sha256": "f6aa4ce1cb675ff91514ed3a6c45d2c371cf64d350411523738f1dc0da443317",
@@ -20966,11 +21888,177 @@
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Vengeful Phantom": {
   "sha256": "daab8430bd56bb4a0b74939e3d8816b916e72bacfd3d80e8019714e9b75112ca",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "neutral evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 13
+    }
+   ],
+   "hit_points": 78,
+   "hit_dice": "12d8",
+   "strength": 7,
+   "dexterity": 17,
+   "constitution": 14,
+   "intelligence": 12,
+   "wisdom": 10,
+   "charisma": 16,
+   "proficiency_bonus": 3,
+   "challenge_rating": "7",
+   "speed": {
+    "walk": "0 ft.",
+    "fly": "50 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Ghostly Fire Touch",
+     "desc": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "3d6+1",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Spectral Drain: effect only in the action's prose",
+    "Etherealness: effect only in the action's prose",
+    "Ethereal Sight: special ability",
+    "Incorporeal Movement: special ability",
+    "Malevolent Presence: special ability",
+    "Sunlight Sensitivity: special ability"
+   ]
+  },
+  "fighter": "5e-vengeful-phantom"
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Vengeful Shadows": {
   "sha256": "16a6d941039fcd17775c8bd3b4ec13c674adafb23d7bca3ebdee769b234cc004",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 16
+    }
+   ],
+   "hit_points": 145,
+   "hit_dice": "17d8",
+   "strength": 14,
+   "dexterity": 20,
+   "constitution": 18,
+   "intelligence": 12,
+   "wisdom": 14,
+   "charisma": 15,
+   "proficiency_bonus": 4,
+   "challenge_rating": "10",
+   "speed": {
+    "walk": "40 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "necrotic",
+    "poison"
+   ],
+   "damage_resistances": [
+    "acid",
+    "bludgeoning from nonmagical attacks",
+    "fire",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks",
+    "thunder"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Shadow Claw",
+     "desc": "Melee Weapon Attack: +9 to hit, reach 5 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "3d8+2",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Shadow Drain",
+     "desc": "Melee Spell Attack: +9 to hit, reach 5 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "4d8",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 15,
+      "success_type": "none"
+     }
+    }
+   ],
+   "_omitted": [
+    "Shadow Veil: effect only in the action's prose",
+    "Soul Shriek: needs primitive: save damage in a other area",
+    "Shadow Stealth: special ability",
+    "Sunlight Sensitivity: special ability",
+    "Incorporeal Movement: special ability",
+    "Shadow Spawn: special ability"
+   ]
+  },
+  "fighter": "5e-vengeful-shadows"
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Vicious Tempter": {
   "sha256": "45734af007d442e4b73b6545784171c64284ff04cb596e43472de6fe220fe04b",
@@ -21087,11 +22175,159 @@
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Wailing Banshee": {
   "sha256": "8ba61a2de1282e7ad397d04f0f95e0cf1467eac9145b8b5eed2287e05c3efe32",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 15
+    }
+   ],
+   "hit_points": 66,
+   "hit_dice": "12d8",
+   "strength": 6,
+   "dexterity": 18,
+   "constitution": 12,
+   "intelligence": 14,
+   "wisdom": 12,
+   "charisma": 16,
+   "proficiency_bonus": 3,
+   "challenge_rating": "5",
+   "speed": {
+    "walk": "0 ft.",
+    "fly": "40 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [],
+   "damage_resistances": [],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Withering Touch",
+     "desc": "Melee Spell Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "4d6+3",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Banshee's Keen: effect only in the action's prose",
+    "Invisible Passage: effect only in the action's prose",
+    "Teleport: effect only in the action's prose",
+    "Ethereal Jaunt: special ability",
+    "Incorporeal Movement: special ability",
+    "Eerie Visage: special ability"
+   ]
+  },
+  "fighter": "5e-wailing-banshee"
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Wandering Specter": {
   "sha256": "0b48e01259795881d68afbc07f7b8ae5ac53f0c07eba27e8173f47d50166e392",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "undead",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 39,
+   "hit_dice": "6d8",
+   "strength": 6,
+   "dexterity": 16,
+   "constitution": 14,
+   "intelligence": 10,
+   "wisdom": 12,
+   "charisma": 11,
+   "proficiency_bonus": 2,
+   "challenge_rating": "1",
+   "speed": {
+    "walk": "0 ft.",
+    "fly": "40 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "cold",
+    "necrotic",
+    "poison"
+   ],
+   "damage_resistances": [
+    "acid",
+    "bludgeoning from nonmagical attacks",
+    "fire",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks",
+    "thunder"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "paralyzed"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Life Drain",
+     "desc": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target.",
+     "attack_bonus": 5,
+     "damage": [
+      {
+       "damage_dice": "3d6",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 10,
+      "success_type": "none"
+     }
+    }
+   ],
+   "_omitted": [
+    "Etherealness: effect only in the action's prose",
+    "Incorporeal Movement: special ability",
+    "Sunlight Sensitivity: special ability"
+   ]
+  },
+  "fighter": "5e-wandering-specter"
  },
  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Whiplasher Demon": {
   "sha256": "8c358f0549e849b2f1a734061917a3f4d9b5bf755dcefd56460078248dd98f7a",
@@ -23923,7 +25159,70 @@
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Abyssal Sorcerer": {
   "sha256": "55d6d225070cb6f82577455673ce913b225223539296dab16fb68038b0b7a2f3",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 27,
+   "hit_dice": "5d8",
+   "strength": 10,
+   "dexterity": 14,
+   "constitution": 12,
+   "intelligence": 16,
+   "wisdom": 12,
+   "charisma": 18,
+   "proficiency_bonus": 2,
+   "challenge_rating": "3",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Necrotic Touch",
+     "desc": "Melee Spell Attack: +6 to hit, reach 5 ft., one target.",
+     "attack_bonus": 6,
+     "damage": [
+      {
+       "damage_dice": "2d12+4",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Life Drain: reaction",
+    "Chaotic Magic: special ability",
+    "Magic Resistance: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-abyssal-sorcerer"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Abyssal Steed": {
   "sha256": "e5cb82f86223d9bf1ce271aebc8b4d2f565346970fc0793c5bcfb0525dbc80aa",
@@ -27236,7 +28535,70 @@
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Greater Abyssal Sorcerer": {
   "sha256": "7e92c226bce121444542d002fdb82a193441fc328ca8ae71a8ba4a8ab8511ce2",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 14
+    }
+   ],
+   "hit_points": 144,
+   "hit_dice": "17d8",
+   "strength": 12,
+   "dexterity": 19,
+   "constitution": 18,
+   "intelligence": 20,
+   "wisdom": 16,
+   "charisma": 25,
+   "proficiency_bonus": 5,
+   "challenge_rating": "14",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "necrotic",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Necrotic Touch",
+     "desc": "Melee Spell Attack: +12 to hit, reach 5 ft., one target.",
+     "attack_bonus": 12,
+     "damage": [
+      {
+       "damage_dice": "3d12+7",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Life Drain: reaction",
+    "Chaotic Magic: special ability",
+    "Magic Resistance: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-greater-abyssal-sorcerer"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Greater Abyssal Steed": {
   "sha256": "6cb460ed7cccf78b998ea4f8d1823cf8f62e8c5bc62bbb4921618fb5aa925fba",
@@ -28262,7 +29624,108 @@
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Greater Umbrath": {
   "sha256": "def81894e5c1e80f6c0e4de856589bc23d41223a75fbeb1e01d147056bff9009",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 15
+    }
+   ],
+   "hit_points": 85,
+   "hit_dice": "10d8",
+   "strength": 6,
+   "dexterity": 18,
+   "constitution": 18,
+   "intelligence": 8,
+   "wisdom": 12,
+   "charisma": 14,
+   "proficiency_bonus": 3,
+   "challenge_rating": "6",
+   "speed": {
+    "walk": "20 ft.",
+    "fly": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "fire",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "grappled"
+    },
+    {
+     "name": "paralyzed"
+    },
+    {
+     "name": "poisoned"
+    },
+    {
+     "name": "prone"
+    },
+    {
+     "name": "restrained"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Shadow Tendrils",
+     "desc": "Melee Weapon Attack: +7 to hit, reach 10 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "2d8+4",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 15,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Shadow Tendrils",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Wave of Darkness: effect only in the action's prose",
+    "Darkness Surge: effect only in the action's prose",
+    "Aura of Deep Darkness: special ability",
+    "Life Drain: special ability",
+    "Shadow Stealth: special ability"
+   ]
+  },
+  "fighter": "5e-greater-umbrath"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Green Devil": {
   "sha256": "ed081d5fe0c49acec052a59ef31d64bde295c1bd62228ead1d621d02798bd411",
@@ -28612,7 +30075,70 @@
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|High Abyssal Sorcerer": {
   "sha256": "ba14c8ecb2079f16012e3345d5cc7c98914ed2ac697a33c206d4c25781e1a62a",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 13
+    }
+   ],
+   "hit_points": 58,
+   "hit_dice": "9d8",
+   "strength": 10,
+   "dexterity": 17,
+   "constitution": 14,
+   "intelligence": 18,
+   "wisdom": 14,
+   "charisma": 22,
+   "proficiency_bonus": 3,
+   "challenge_rating": "7",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Necrotic Touch",
+     "desc": "Melee Spell Attack: +9 to hit, reach 5 ft., one target.",
+     "attack_bonus": 9,
+     "damage": [
+      {
+       "damage_dice": "2d12+6",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Life Drain: reaction",
+    "Chaotic Magic: special ability",
+    "Magic Resistance: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-high-abyssal-sorcerer"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Hulking Nalfeshnee": {
   "sha256": "4ebfdae382b7f6eea724af3662afb3e2d52b47d1ce69b71c48372521e1c46e29",
@@ -31248,7 +32774,118 @@
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Malakaar, the Netherlord": {
   "sha256": "f79e2bc4272c0f2b5669cf3882a65f4d732952b91bee0c9b7fdcb38420f77d9a",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 17
+    }
+   ],
+   "hit_points": 345,
+   "hit_dice": "30d8",
+   "strength": 18,
+   "dexterity": 24,
+   "constitution": 24,
+   "intelligence": 26,
+   "wisdom": 22,
+   "charisma": 30,
+   "proficiency_bonus": 8,
+   "challenge_rating": "25",
+   "speed": {
+    "walk": "40 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-dex"
+     },
+     "value": 15
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-con"
+     },
+     "value": 15
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 14
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-cha"
+     },
+     "value": 18
+    }
+   ],
+   "damage_immunities": [
+    "fire",
+    "necrotic",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Necrotic Touch",
+     "desc": "Melee Spell Attack: +18 to hit, reach 30 ft., one target.",
+     "attack_bonus": 18,
+     "damage": [
+      {
+       "damage_dice": "5d12+10",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Necrotic Touch",
+       "count": 1,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Abyssal Disruption: reaction",
+    "Abyssal Power Overflow: special ability",
+    "Arcane Devourer: special ability",
+    "Chaotic Magic: special ability",
+    "Chaotic Wellspring: special ability",
+    "Legendary Resistance: special ability",
+    "Magic Resistance: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-malakaar-the-netherlord"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Necrothrax": {
   "sha256": "cbbbdf86c9bc2a0bd010ec0e0f45495c7a4ab060964d9abc28fcff3252786258",
@@ -32290,7 +33927,79 @@
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Shadow Quasit": {
   "sha256": "e2e1526a99b93e28efdf2349ceaec4649303f238850610f86f68558d282214c3",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Tiny",
+   "type": "fiend",
+   "alignment": "shapechanger), chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 13
+    }
+   ],
+   "hit_points": 10,
+   "hit_dice": "4d4",
+   "strength": 5,
+   "dexterity": 17,
+   "constitution": 10,
+   "intelligence": 7,
+   "wisdom": 10,
+   "charisma": 10,
+   "proficiency_bonus": 2,
+   "challenge_rating": "1",
+   "speed": {
+    "walk": "40 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Necrotic Claws",
+     "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target.",
+     "attack_bonus": 4,
+     "damage": [
+      {
+       "damage_dice": "1d4+3",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 10,
+      "success_type": "none"
+     }
+    }
+   ],
+   "_omitted": [
+    "Necrotic Claws: qualifier (Bite in Beast Form) not applied",
+    "Scare: effect only in the action's prose",
+    "Invisibility: effect only in the action's prose",
+    "Shapechanger: special ability",
+    "Magic Resistance: special ability",
+    "Shadowmeld: special ability"
+   ]
+  },
+  "fighter": "5e-shadow-quasit"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Shadowspawn": {
   "sha256": "4ef18c73d489d7c529968ca191c8ebe36fe317a88ce502d05ab038fb34f2d991",
@@ -32654,7 +34363,117 @@
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Soulwraith": {
   "sha256": "f6eba5d2c28a14e1c103d15b519e7d1be339cefbb85854fb426fd5810cde787c",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Large",
+   "type": "undead",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 15
+    }
+   ],
+   "hit_points": 110,
+   "hit_dice": "13d10",
+   "strength": 6,
+   "dexterity": 20,
+   "constitution": 17,
+   "intelligence": 14,
+   "wisdom": 13,
+   "charisma": 18,
+   "proficiency_bonus": 3,
+   "challenge_rating": "8",
+   "speed": {
+    "walk": "0 ft.",
+    "fly": "60 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "necrotic",
+    "poison"
+   ],
+   "damage_resistances": [
+    "acid",
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks",
+    "thunder"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "charmed"
+    },
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "grappled"
+    },
+    {
+     "name": "paralyzed"
+    },
+    {
+     "name": "petrified"
+    },
+    {
+     "name": "poisoned"
+    },
+    {
+     "name": "prone"
+    },
+    {
+     "name": "restrained"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Life Draining Touch",
+     "desc": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target.",
+     "attack_bonus": 8,
+     "damage": [
+      {
+       "damage_dice": "5d8+5",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 16,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Life Draining Touch",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Screams of the Damned: effect only in the action's prose",
+    "Soul Rebound: reaction",
+    "Fragmented Torment: special ability",
+    "Incorporeal Movement: special ability",
+    "Soul Drain Aura: special ability"
+   ]
+  },
+  "fighter": "5e-soulwraith"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Spawn of Cerberus": {
   "sha256": "5275bbea82ee1561922801ccc1cf5c81421c1930d92a697d3392e6c9436ae22c",
@@ -32832,7 +34651,71 @@
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Supreme Abyssal Sorcerer": {
   "sha256": "0058d30e4dbd4cfcbf78c53bf213551c4de19b7ab4bf5479975585c90749e889",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 15
+    }
+   ],
+   "hit_points": 209,
+   "hit_dice": "22d8",
+   "strength": 14,
+   "dexterity": 21,
+   "constitution": 20,
+   "intelligence": 22,
+   "wisdom": 18,
+   "charisma": 27,
+   "proficiency_bonus": 6,
+   "challenge_rating": "20",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "necrotic",
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "poisoned"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Necrotic Touch",
+     "desc": "Melee Spell Attack: +14 to hit, reach 5 ft., one target.",
+     "attack_bonus": 14,
+     "damage": [
+      {
+       "damage_dice": "4d12+8",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Life Drain: reaction",
+    "Abyssal Power Overflow: special ability",
+    "Chaotic Magic: special ability",
+    "Magic Resistance: special ability",
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-supreme-abyssal-sorcerer"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Supreme Abyssal Vessel": {
   "sha256": "9ee8c3417e9bac8fbf4379322b8e09c8c25474730ab0a8809e97a66437b45058",
@@ -33218,7 +35101,94 @@
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Umbrath": {
   "sha256": "e81bd49679bf414dd83353cd03559e1decfbe0c06ff75fc8d6ec2bea4fc93979",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Tiny",
+   "type": "fiend",
+   "alignment": "chaotic evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 13
+    }
+   ],
+   "hit_points": 7,
+   "hit_dice": "2d4",
+   "strength": 4,
+   "dexterity": 15,
+   "constitution": 12,
+   "intelligence": 6,
+   "wisdom": 10,
+   "charisma": 8,
+   "proficiency_bonus": 2,
+   "challenge_rating": "1/4",
+   "speed": {
+    "walk": "20 ft."
+   },
+   "proficiencies": [],
+   "damage_immunities": [
+    "poison"
+   ],
+   "damage_resistances": [
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "fire",
+    "necrotic",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [
+    {
+     "name": "exhaustion"
+    },
+    {
+     "name": "frightened"
+    },
+    {
+     "name": "grappled"
+    },
+    {
+     "name": "paralyzed"
+    },
+    {
+     "name": "poisoned"
+    },
+    {
+     "name": "prone"
+    },
+    {
+     "name": "restrained"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Shadow Tendrils",
+     "desc": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target.",
+     "attack_bonus": 4,
+     "damage": [
+      {
+       "damage_dice": "1d6+2",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 12,
+      "success_type": "none"
+     }
+    }
+   ],
+   "_omitted": [
+    "Shadow Meld: effect only in the action's prose",
+    "Aura of Shadows: special ability",
+    "Shadow Stealth: special ability"
+   ]
+  },
+  "fighter": "5e-umbrath"
  },
  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Vaelorax, the Golden Terror": {
   "sha256": "bddee160a923888afed12e8c40acea9f8a66c3a4bb103e618258fda7ad49370f",
@@ -34829,7 +36799,7 @@
     "Standing Leap: special ability"
    ]
   },
-  "fighter": "5e-crokek-toeck"
+  "fighter": "crokek-toeck-5ex"
  },
  "dnd5e_creature|Encounters in Avernus (5e, 3pp)|Enchanter": {
   "sha256": "baf3673b309b6b7274e40302a2b604055db4f6f8d78e347eeb128ae6714bf876",
@@ -35533,7 +37503,7 @@
     "Hunger-Driven: special ability"
    ]
   },
-  "fighter": "5e-nupperibo"
+  "fighter": "nupperibo-5ex"
  },
  "dnd5e_creature|Encounters in Avernus (5e, 3pp)|Orthon": {
   "sha256": "3711cd9784c7b39738edf2b12ed28ce9d8f543fc4cef08945da43420925fabf8",
@@ -39684,7 +41654,70 @@
  },
  "dnd5e_creature|Pipyap's Guide to the Nine Hells (5e, 3pp)|Necromancer": {
   "sha256": "ec80dba4b5dc3bcc9f4395c9027908863133b87b013926fc39eb7393175c7a48",
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "humanoid",
+   "alignment": "any alignment",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 12
+    }
+   ],
+   "hit_points": 66,
+   "hit_dice": "12d8",
+   "strength": 9,
+   "dexterity": 14,
+   "constitution": 12,
+   "intelligence": 17,
+   "wisdom": 12,
+   "charisma": 11,
+   "proficiency_bonus": 4,
+   "challenge_rating": "9",
+   "speed": {
+    "walk": "30 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 7
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 5
+    }
+   ],
+   "damage_immunities": [],
+   "damage_resistances": [
+    "necrotic"
+   ],
+   "damage_vulnerabilities": [],
+   "condition_immunities": [],
+   "actions": [
+    {
+     "name": "Withering Touch",
+     "desc": "Melee Spell Attack: +7 to hit, reach 5 ft., one target.",
+     "attack_bonus": 7,
+     "damage": [
+      {
+       "damage_dice": "2d4",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Spellcasting: special ability",
+    "Cantrips: special ability"
+   ]
+  },
+  "fighter": "5e-necromancer"
  },
  "dnd5e_creature|Pipyap's Guide to the Nine Hells (5e, 3pp)|Nupperibo": {
   "sha256": "02c29d306fd3bfd15b2bcaf0f5e5922bac3f194d91593949f83213df36d000c8",
@@ -39758,7 +41791,7 @@
     "Hunger-Driven: special ability"
    ]
   },
-  "fighter": "nupperibo-5ex"
+  "fighter": "nupperibo-5ex-2"
  },
  "dnd5e_creature|Pipyap's Guide to the Nine Hells (5e, 3pp)|Orthon": {
   "sha256": "38b22288b30bd6cf03ab0af6802ff7392a03a0792ddd854d4f7e864676151d29",
@@ -40508,7 +42541,122 @@
    "sha256": "ec207ab1f224144a1de65ebd8f490fa259ad59fdeb4055737fc36f71bc34ec83",
    "source": "The Book of Many Things.pdf page 154 (read from the page image; row OCR garbles the hit dice)"
   },
-  "gap": "needs primitive: attack damage type necrotic"
+  "record": {
+   "size": "Medium",
+   "type": "aberration",
+   "alignment": "Typically Chaotic Evil",
+   "armor_class": [
+    {
+     "type": "natural",
+     "value": 18
+    }
+   ],
+   "hit_points": 157,
+   "hit_dice": "21d8",
+   "strength": 5,
+   "dexterity": 18,
+   "constitution": 16,
+   "intelligence": 11,
+   "wisdom": 15,
+   "charisma": 20,
+   "proficiency_bonus": 5,
+   "challenge_rating": "14",
+   "speed": {
+    "walk": "0 ft.",
+    "fly": "60 ft."
+   },
+   "proficiencies": [
+    {
+     "proficiency": {
+      "index": "saving-throw-int"
+     },
+     "value": 5
+    },
+    {
+     "proficiency": {
+      "index": "saving-throw-wis"
+     },
+     "value": 7
+    }
+   ],
+   "damage_immunities": [
+    "poison",
+    "radiant"
+   ],
+   "damage_resistances": [
+    "acid",
+    "bludgeoning from nonmagical attacks",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing from nonmagical attacks",
+    "slashing from nonmagical attacks",
+    "thunder"
+   ],
+   "damage_vulnerabilities": [
+    "necrotic"
+   ],
+   "condition_immunities": [
+    {
+     "name": "grappled"
+    },
+    {
+     "name": "paralyzed"
+    },
+    {
+     "name": "petrified"
+    },
+    {
+     "name": "poisoned"
+    },
+    {
+     "name": "prone"
+    },
+    {
+     "name": "restrained"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Enervating Claw",
+     "desc": "Melee Weapon Attack: +10 to hit, reach 5 ft., one target.",
+     "attack_bonus": 10,
+     "damage": [
+      {
+       "damage_dice": "2d6+5",
+       "damage_type": {
+        "index": "necrotic"
+       }
+      }
+     ],
+     "dc": {
+      "dc_type": {
+       "index": "con"
+      },
+      "dc_value": 18,
+      "success_type": "none"
+     }
+    },
+    {
+     "name": "Multiattack",
+     "multiattack_type": "actions",
+     "actions": [
+      {
+       "action_name": "Enervating Claw",
+       "count": 2,
+       "type": "melee"
+      }
+     ]
+    }
+   ],
+   "_omitted": [
+    "Drink Breath: effect only in the action's prose",
+    "Invisibility: effect only in the action's prose",
+    "Incorporeal Movement: special ability",
+    "Radiant Absorption: special ability"
+   ]
+  },
+  "fighter": "5e-bnnerh-dnrxrnn"
  },
  "dnd5e_creature|The Book of Many Things (5e)|Bnusrpna": {
   "sha256": "b5361f97c7862b071a74ce8d41532cf2d8c42e0e8729f2c5e0bbe37a047875e7",
