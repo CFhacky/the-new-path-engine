@@ -452,12 +452,14 @@ def check_35e(label: str, dc: int, modifier: int = 0) -> Dict[str, Any]:
     return result
 
 
-def check_gurps(label: str, skill: int, modifier: int = 0) -> Dict[str, Any]:
+def check_gurps(label: str, skill: int, modifier: int = 0, *, apply_auto_results: bool = False) -> Dict[str, Any]:
     """GURPS quick check: roll 3d6, succeed if roll <= (skill + modifier),
     margin of success/failure = (skill + modifier) - roll."""
     total, rolls = roll_3d6()
     effective_skill = skill + modifier
     success = total <= effective_skill
+    if apply_auto_results:
+        success = total <= 4 or (total <= 16 and success)
     margin = effective_skill - total
     result = {
         "mode": "check",

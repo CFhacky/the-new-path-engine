@@ -1191,8 +1191,8 @@ EXTRA = {
         "line_width",
         "max_range",
     },
-    "native_check": {"skill", "modifier", "effects", "context"},
-    "quick_contest": {"skill", "modifier", "resist", "resist_modifier", "effects"},
+    "native_check": {"skill", "modifier", "effects", "context", "max_range"},
+    "quick_contest": {"skill", "modifier", "resist", "resist_modifier", "effects", "max_range", "resisted_ability"},
     "opposed": {"modifier", "opponent", "effects"},
     "heal": {"value", "from_pool", "empower", "maximize", "fate_recovery"},
     "mod": {"stat", "value", "until", "turns", "stack", "group", "bonus", "empower", "maximize",
@@ -1512,7 +1512,8 @@ def immobile(u):
 # C31R07.gcs:252-256; GCS spell rows name the resisting attribute in "resist",
 # vendor/gcs-library/Library/Magic/Magic Spells.spl:484).
 RESIST = ("st", "dx", "iq", "ht", "will")
-QUICK_CONTEST_KEYS = {"op", "target", "skill", "modifier", "resist", "resist_modifier", "effects"}
+QUICK_CONTEST_KEYS = {"op", "target", "skill", "modifier", "resist", "resist_modifier", "effects", "max_range",
+                      "resisted_ability"}
 
 
 def validate_quick_contest(e):
@@ -1521,6 +1522,7 @@ def validate_quick_contest(e):
     integer(e["skill"])
     integer(e.get("resist_modifier", 0))
     require(e["resist"] in RESIST, "invalid resisting attribute")
+    require(type(e.get("resisted_ability", False)) is bool, "resisted_ability is a boolean")
 
 
 def gurps_success(total, target):
@@ -2142,9 +2144,14 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         validate_power_roll(e, pools, depth)
     if op in ("check", "opposed", "native_check", "quick_contest"):
         integer(e.get("modifier", 0))
+        if "max_range" in e:
+            require(direct_cast and depth == 0, "a ranged native check must be cast directly")
+            integer(e["max_range"], 0)
         if "context" in e:
             require(e["context"] == "night_visual_perception" or (
-                op == "native_check" and e["context"] in ("nonpenetrating_toxin_or_disease", "olfactory_fear")
+                op == "native_check" and e["context"] in (
+                    "nonpenetrating_toxin_or_disease", "olfactory_fear", "fettered_focus",
+                )
             ), "unknown check context")
         if op == "check":
             integer(e["dc"])
@@ -2659,7 +2666,7 @@ def validate(report):
                 # Converters in scripts/importers/ (PRC8, TemplePlus, 5e, GCS).
                 try:
                     rules, receipt, casting = importers.compile_sheet_entry(
-                        label, raw, c.get("system")
+                        label, raw, c.get("system"), native_attributes=c.get("native_attributes"),
                     )
                 except (KeyError, ValueError) as exc:
                     raise ValueError(f"{label}: {exc}") from None
@@ -4446,7 +4453,11 @@ class Turn:
                 # Basic Set B360: an adjusted Fright Check cannot exceed 13.
                 modifier = min(modifier, 13 - e["skill"])
             if op == "native_check":
-                result = skill_check.check_gurps(label, e["skill"], modifier)
+                if context == "fettered_focus":
+                    label = "Fettered Focus"
+                result = skill_check.check_gurps(
+                    label, e["skill"], modifier, apply_auto_results=context == "fettered_focus",
+                )
             else:
                 dc = e["dc"] if op == "check" else f.roll_d20() + e["opponent"] + 1
                 result = skill_check.check_35e(label, dc, modifier)
@@ -4729,7 +4740,7 @@ class Turn:
             event["capped_from"] = skill
         if not success:
             event["result"] = "failed"
-        elif critical:
+        elif critical and not e.get("resisted_ability"):
             event["result"] = "critical"
         else:
             against = [self.die(6) for _ in range(3)]

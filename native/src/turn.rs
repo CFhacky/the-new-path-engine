@@ -129,7 +129,8 @@ fn aligned_entries(e: &Value, mods: &Value) -> Vec<Value> {
 const ALIGNMENT_COMPONENTS: &[&str] = &["lawful", "chaotic", "good", "evil"];
 /// abilities.RESIST and abilities.QUICK_CONTEST_KEYS: a GURPS resisted spell.
 const RESIST: [&str; 5] = ["st", "dx", "iq", "ht", "will"];
-const QUICK_CONTEST_KEYS: [&str; 7] = ["op", "target", "skill", "modifier", "resist", "resist_modifier", "effects"];
+const QUICK_CONTEST_KEYS: [&str; 9] = ["op", "target", "skill", "modifier", "resist", "resist_modifier", "effects", "max_range",
+                                       "resisted_ability"];
 
 /// abilities.gurps_success: (success, critical success) of a 3d6 roll
 /// against `target` (GURPS Basic Set 3e revised p. 45 and p. 86).
@@ -3415,10 +3416,13 @@ impl Turn {
                     let number = |k: &str| e.get(k).is_some_and(is_int);
                     let ok = e.get("target").map_or(true, |t| t == "self")
                         && e.get("modifier").map_or(true, is_int)
+                        && e.get("max_range").map_or(true, |v| {
+                            op == "native_check" && depth == 0 && v.as_u64().is_some()
+                        })
                         && e.get("context").map_or(true, |v| {
                             (op != "opposed" && v == "night_visual_perception")
                                 || (op == "native_check" && matches!(v.as_str(),
-                                    Some("nonpenetrating_toxin_or_disease" | "olfactory_fear")))
+                                    Some("nonpenetrating_toxin_or_disease" | "olfactory_fear" | "fettered_focus")))
                         })
                         && match op {
                             "check" => number("dc"),
@@ -3509,7 +3513,9 @@ impl Turn {
                     let ok = e.keys().all(|k| QUICK_CONTEST_KEYS.contains(&k.as_str()))
                         && e.get("target") == Some(&json!("other"))
                         && e.get("skill").is_some_and(is_int)
+                        && e.get("max_range").map_or(true, |v| depth == 0 && v.as_u64().is_some())
                         && e.get("modifier").map_or(true, is_int)
+                        && e.get("resisted_ability").map_or(true, Value::is_boolean)
                         && e.get("resist_modifier").map_or(true, is_int)
                         && e.get("resist").and_then(Value::as_str).is_some_and(|r| RESIST.contains(&r));
                     let Some(subs) = e.get("effects").and_then(Value::as_array).filter(|_| ok) else {
@@ -7487,7 +7493,7 @@ impl Turn {
             }
             let max_range = e.get("max_range").and_then(Value::as_f64);
             match e["op"].as_str() {
-                Some("energy" | "area" | "test")
+                Some("energy" | "area" | "test" | "native_check" | "quick_contest")
                     if e.get("max_range").is_some()
                         && (max_range.is_some_and(|m| distance > m) || !self.clear(&at, &there, &["solid", "barrier"])) =>
                 {
@@ -9008,7 +9014,7 @@ impl Turn {
         }
         let result = if !success {
             "failed"
-        } else if critical {
+        } else if critical && e.get("resisted_ability") != Some(&json!(true)) {
             "critical"
         } else {
             let against = [self.die(6)?, self.die(6)?, self.die(6)?];
@@ -9520,6 +9526,7 @@ impl Turn {
                         modifier += self.best_mod(j, "olfactory_fright_will");
                         "olfactory Fright Check"
                     }
+                    Some("fettered_focus") => "Fettered Focus",
                     _ => "ability",
                 };
                 let Some(subs) = e.get("effects").and_then(Value::as_array).cloned() else {
@@ -9535,7 +9542,11 @@ impl Turn {
                     let rolls = [self.die(6)?, self.die(6)?, self.die(6)?];
                     let total: i64 = rolls.iter().sum();
                     let effective = skill + modifier;
-                    let success = total <= effective;
+                    let success = if context == Some("fettered_focus") {
+                        gurps_success(total, effective).0
+                    } else {
+                        total <= effective
+                    };
                     let margin = effective - total;
                     let header = format!(
                         "═══ SKILL CHECK: {label} (GURPS) ═══\n3d6 roll: [{}, {}, {}] = {total}  vs target {effective} (skill {modifier:+} applied)\nRESULT: {}",

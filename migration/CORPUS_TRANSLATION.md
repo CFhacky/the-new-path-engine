@@ -262,6 +262,28 @@ and Daemonic exclusions and its target-centred area. Weirdboy Frazzle
 cannot use Fettered strength (Only War printed p. 368, PDF p. 369).
 [Focus Power regressions](../tests/test_40k_psychic_focus.py)
 
+### GURPS single-hit Focus
+
+A `gurps4` sheet with the same `translated_focus` selection now plays
+Assail, Bolt of Change, Crush, and both Force Bolt editions. It reads
+the caster's Will, with IQ as the sheet fallback, and applies
+`floor((source modifier + 5 × effective Psy Rating) / 10)`. Fettered
+uses half base Psy Rating rounded up. A source d10 becomes 1d6+2
+with the same 5.5 mean. The source's flat additions and Penetration
+remain in points. The retained single-hit route applies damage to
+Body armour and preserves other DR. A successful Assail test rolled
+5 on 1d6+5, reduced Body armour from 5 to 3 and dealt 4 HP after 3
+additional DR. A 17 on activation failed at effective Will 22.
+
+Crush uses Will against HT as a resisted ability. Basic Set B348–349
+and Powers p. 158 retain the defender's roll even on a critical
+activation. The retained test resisted a casting roll of 3 with an
+HT 16 resistance roll of 3. A separate successful contest dealt 4 HP.
+Both casts enforce source range and line of effect. The stationary
+action is playable. The GURPS Concentrate Step, other hit locations,
+barrage maneuvers, active Dodge, and downstream source riders remain
+in the open scopes. [GURPS Focus regressions](../tests/test_gurps_psychic_focus.py)
+
 ## Seven weapon boons from the Almanac
 
 The 5e queue's Mordenkainen’s Almanac of Adventurers spells below were

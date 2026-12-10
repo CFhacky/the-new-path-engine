@@ -183,14 +183,55 @@ def focus_rule(entry, psy_rating):
     return rule
 
 
-def compile_focus(name, *, book, psy_rating):
+def native_focus_rule(entry, psy_rating, will):
+    """Compile the adjudicated GURPS single-hit Fettered Focus route."""
+    from scripts.importers.codex_wh40krp_lib.idioms import FEET_PER_METRE
+
+    spec = entry["focus"]
+    if spec["shape"] != "single" or spec["action"] != "half":
+        raise ValueError("GURPS Focus barrage and longer concentration are open mechanics")
+    if type(psy_rating) is not int or psy_rating < spec["minimum_rating"]:
+        raise ValueError("Psy Rating does not meet the power's prerequisite")
+    if type(will) is not int:
+        raise ValueError("GURPS Focus needs the caster's Will or IQ on the sheet")
+    pr = (psy_rating + 1) // 2
+    dice = spec["dice"] + pr * spec["dice_per_pr"]
+    bonus = 2 * dice + spec["bonus"] + pr * spec["bonus_per_pr"]
+    packet = dict(op="energy", target="other", kind=spec["damage_type"], value=f"{dice}d6+{bonus}",
+                  ffg_hit=dict(pen=spec["pen"], location="body"))
+    focus = dict(op="native_check", skill=will, modifier=(spec["focus_modifier"] + 5 * pr) // 10,
+                 max_range=round(spec["reach_per_pr"] * pr * FEET_PER_METRE), effects=[packet],
+                 context="fettered_focus")
+    if "opposed" in spec:
+        if spec["opposed"] != "t":
+            raise ValueError("GURPS Focus resistance lacks a source conversion")
+        focus.pop("context")
+        focus.update(op="quick_contest", target="other", resist="ht", resisted_ability=True)
+    rule = dict(time="main", manual=True, needs_sight=True, full_round=True, effects=[focus])
+    validate_rule(rule, {})
+    return rule
+
+
+def _focus_source(name, book):
     key = row_key("wh40krp_psychic", book, name)
     if not valid(key) or table()[key][1]["kind"] != "psychic_focus" or not source_matches(key):
         raise ValueError(f"unavailable source-bound Focus Power {name}")
-    written, entry = table()[key]
+    return table()[key]
+
+
+def compile_focus(name, *, book, psy_rating):
+    written, entry = _focus_source(name, book)
     rule = focus_rule(entry, psy_rating)
     return rule, dict(name=written.split("|")[2], level=(psy_rating + 1) // 2, rounds=0,
                       source=written, sha256=entry["sha256"][0], omitted=entry["omitted"]), None
+
+
+def compile_native_focus(name, *, book, psy_rating, will):
+    written, entry = _focus_source(name, book)
+    rule = native_focus_rule(entry, psy_rating, will)
+    omitted = [*entry["omitted"], "GURPS Concentrate Step and non-Body hit locations remain open."]
+    return rule, dict(name=written.split("|")[2], level=(psy_rating + 1) // 2, rounds=0,
+                      source=written, sha256=entry["sha256"][0], omitted=omitted), None
 
 
 def weapon_rule(entry, *, attack, strength_bonus):

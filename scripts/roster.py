@@ -1278,7 +1278,7 @@ class Turn(a.Turn):
                 return self.reject("cone requires a nonzero direction")
             if e.get("line") and self.people[j]["position"] == x["position"]:
                 return self.reject("line requires a nonzero direction")
-            if e["op"] in ("energy", "area", "test") and "max_range" in e and (
+            if e["op"] in ("energy", "area", "test", "native_check", "quick_contest") and "max_range" in e and (
                 dist > e["max_range"] or not terrain.clear(
                     self.zones, x["position"], self.people[j]["position"], {"solid", "barrier"}
                 )
