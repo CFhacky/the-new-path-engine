@@ -70,6 +70,12 @@
    "known": []
   },
   {
+   "id": "fate-recovery-effect",
+   "match": "^invalid Fate recovery$",
+   "scope": "input guard",
+   "reference": "Both engines accept the source-bound heal effect carrying the true fate_recovery flag and the 1d5 source roll. The reference validator rejects other shapes."
+  },
+  {
    "id": "defender-flags",
    "match": "^defender\\ \\{k\\}$",
    "context": "all_out",
