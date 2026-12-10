@@ -17,14 +17,15 @@ retain the four source receipts.
 
 | Edition | 3.5e command scope | Additional effect |
 |---|---|---|
-| Black Crusade core, p. 119 | 10 × (Cha modifier + 3) | +1 loyalty for the commander's present minions |
-| Black Crusade Tome of Excess, p. 64 | Same base talent | +1 to the command check in a social conflict |
-| Only War core, p. 141 | 100 × (Cha modifier + 3) | Own squad orders extend 330 ft |
-| Rogue Trader core, p. 95 | 1d10 + Cha modifier + 3 | No additional bonus |
+| Black Crusade core, printed p. 118 (PDF p. 119) | 10 × (Cha modifier + 3) | +1 loyalty for the commander's present minions |
+| Black Crusade Tome of Excess, printed p. 63 (PDF p. 64) | Same base talent | +1 to the command check in a social conflict |
+| Only War core, printed p. 140 (PDF p. 141) | 100 × (Cha modifier + 3) | Own squad orders extend 330 ft |
+| Rogue Trader core, printed p. 94 (PDF p. 95) | 1d10 + Cha modifier + 3 | No additional bonus |
 
 Use Diplomacy or Intimidate to command in 3.5e and Leadership in GURPS.
-The GURPS records use IQ − 7 as the characteristic term and 1d6+2 for
-the Rogue Trader audience die. The eligibility threshold is Cha or IQ 10.
+The GURPS records use IQ − 7 as the characteristic term. The saved Rogue
+Trader conversion changes the audience die to 1d6+2, preserving the mean
+with a narrower distribution. The eligibility threshold is Cha or IQ 10.
 The command applies only to non-hostile NPCs. The listener's actual
 response remains a table decision.
 
