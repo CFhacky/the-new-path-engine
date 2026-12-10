@@ -267,7 +267,7 @@ const CARD_KEYS: &[&str] = &[
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
     // abilities.dex_ac_term: a cap on Dexterity's AC bonus (D35E maxDexBonus).
-    "max_dex",
+    "max_dex", "armor_bonus", "armor_check_penalty", "equipped_armour",
     // Copied into the native record by roster.start (abilities.unit).
     "traits",
     // abilities.validate_creature_type; read by the only/except/by_type gate.
@@ -428,7 +428,7 @@ const RULE_TIMES: &[&str] = &[
 /// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
     "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
-    "charge_accuracy", "blind_fighting", "catfall",
+    "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload",
@@ -3157,6 +3157,9 @@ impl Turn {
             && card.get("dex_denial_loss").map_or(true, int_or_null)
             && card.get("stunned_dex_loss").map_or(true, is_int)
             && card.get("max_dex").map_or(true, is_int)
+            && card.get("armor_bonus").map_or(true, is_int)
+            && card.get("armor_check_penalty").map_or(true, is_int)
+            && card.get("equipped_armour").map_or(true, Value::is_string)
             && card.get("characteristics").map_or(true, |c| {
                 c.as_object().is_some_and(|c| {
                     c.iter().all(|(k, v)| CHARACTERISTICS.contains(&k.as_str()) && is_int(v) && v.as_i64().is_some_and(|v| v >= 0))
@@ -7302,6 +7305,14 @@ impl Turn {
         if effects.iter().any(|e| e.get("from_pool").and_then(Value::as_str).is_some_and(|p| self.left(k, p) == 0)) {
             return no("empty effect pool");
         }
+        if effects.iter().any(|e| e["fate_recovery"] == json!(true)) {
+            if self.fate_left(k) <= 0 {
+                return no("no Fate point available");
+            }
+            if !is_int(&self.sheets[k]["card"]["attributes"]["con"]) {
+                return no("missing Constitution for Fate recovery");
+            }
+        }
         if effects.iter().any(|e| e.get("max_range").and_then(Value::as_f64).is_some_and(|m| distance > m)) {
             return no("range");
         }
@@ -8495,6 +8506,15 @@ impl Turn {
         self.sheets[j]["card"].get("fate").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(j, "fate")
             - self.s["units"][j].get("fate_spent").and_then(Value::as_i64).unwrap_or(0)
     }
+    fn spend_fate(&mut self, j: usize) -> R<i64> {
+        let available = self.fate_left(j);
+        if available <= 0 {
+            return reject("no Fate point available");
+        }
+        let spent = self.s["units"][j].get("fate_spent").and_then(Value::as_i64).unwrap_or(0);
+        self.s["units"][j]["fate_spent"] = json!(spent + 1);
+        Ok(available - 1)
+    }
     /// abilities.Turn.d100_roll: one tester's d100 test, its event fields
     /// under ``prefix``; (success, degrees, roll or None).
     #[allow(clippy::too_many_arguments)]
@@ -8520,8 +8540,7 @@ impl Turn {
             let free = names.iter().any(|n| self.mod_sum(j, &format!("test_reroll.{n}")) > 0);
             if free || self.fate_left(j) > 0 {
                 if !free {
-                    let spent = self.s["units"][j].get("fate_spent").and_then(Value::as_i64).unwrap_or(0);
-                    self.s["units"][j]["fate_spent"] = json!(spent + 1);
+                    self.spend_fate(j)?;
                 }
                 event[format!("{prefix}first_roll")] = json!(face);
                 event[format!("{prefix}reroll")] = json!(if free { "talent" } else { "fate" });
@@ -9036,6 +9055,13 @@ impl Turn {
         ) {
             return unsupported(format!("{op} effect"));
         }
+        if let Some(fate) = e.get("fate_recovery") {
+            if fate != &json!(true) || op != "heal" || e["value"] != json!("1d5")
+                || e.as_object().is_none_or(|spec| spec.len() != 3)
+            {
+                return unsupported("invalid Fate recovery");
+            }
+        }
         let raw = match e.get("value") {
             None => 0,
             Some(v) if is_int(v) => v.as_i64().unwrap_or(0),
@@ -9086,6 +9112,21 @@ impl Turn {
             }
             "heal" => {
                 let pool = e.get("from_pool").and_then(Value::as_str).map(String::from);
+                if e["fate_recovery"] == json!(true) {
+                    let constitution = effective_score(
+                        &self.sheets[j]["card"], &self.s["units"][j]["mods"], "con",
+                    )?;
+                    let toughness_bonus = (score_modifier(constitution) + 3).clamp(0, 7);
+                    let remaining = self.spend_fate(j)?;
+                    let fatigue = self.s["units"][j]["fatigue"].as_i64().unwrap_or(0);
+                    let restored = fatigue.min(1);
+                    self.s["units"][j]["fatigue"] = json!(fatigue - restored);
+                    self.event(json!({
+                        "actor": j, "fate_recovery": true, "wounds_roll": value,
+                        "toughness_bonus": toughness_bonus, "fatigue_removed": restored, "fate_left": remaining,
+                    }));
+                    value = 4 * (value + toughness_bonus);
+                }
                 let left = pool.as_ref().map(|p| self.left(j, p));
                 let out = self.op(
                     "heal",

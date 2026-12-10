@@ -1,0 +1,311 @@
+{
+ "wh40krp_gear|Black Crusade \u00e2\u20ac\u201d Core Rulebook|Bionic Respiratory System": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "9f1c21fe68f60c1fa900c6730043419b44946f9a2be70a022bf578d5bbbe3b10"
+  ],
+  "record": {
+   "name": "Bionic Respiratory System",
+   "family": "wh40krp_gear",
+   "book": "Black Crusade \u00e2\u20ac\u201d Core Rulebook",
+   "page": "193",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Use the installed respirator's source grade for airborne resistance, exertion and backup oxygen."
+   ],
+   "fields": {
+    "respiratory_mode": "bionic",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "life_support_quality": "good",
+    "source_availability": "Rare",
+    "poor_d20_stealth": -4,
+    "poor_3d6_stealth": -2,
+    "poor_d20_exertion": -2,
+    "poor_3d6_exertion": -1,
+    "poor_general_stealth": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Black Crusade \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Bionic Respiratory System",
+    "sha256": "9f1c21fe68f60c1fa900c6730043419b44946f9a2be70a022bf578d5bbbe3b10"
+   }
+  },
+  "gurps": {
+   "trait": "Bionic respiratory system (installed equipment)",
+   "fields": {
+    "respiratory_mode": "bionic",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "life_support_quality": "good",
+    "source_availability": "Rare",
+    "poor_d20_stealth": -4,
+    "poor_3d6_stealth": -2,
+    "poor_d20_exertion": -2,
+    "poor_3d6_exertion": -1,
+    "poor_general_stealth": false
+   }
+  },
+  "basis": [
+   "Black Crusade \u00e2\u20ac\u201d Core Rulebook, PDF page 193, gear queue rank 29. Tier 5 specialist implanted equipment.",
+   "Ordinary lungs preserve ordinary breathing. FFG +20 against airborne toxins or gas weapons maps to +4 Fortitude or +2 HT using the 40K idiom table.",
+   "Life support applies during respiratory failure for the specified grade. It maintains blood oxygenation.",
+   "Poor inherits the common protection, adds -4 d20 / -2 3d6 to the source's stealth skill and a one-step strenuous penalty of -2 d20 / -1 3d6."
+  ],
+  "omitted": [
+   "Discovery of a deliberately concealed Good implant."
+  ]
+ },
+ "wh40krp_gear|Dark Heresy \u00e2\u20ac\u201d Core Rulebook|Bionic Respiratory System": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "b41d3ca659af81b7f9897d9e2a4ba8dcc0bc84c80e0a186f05ace3a1ad49186f"
+  ],
+  "record": {
+   "name": "Bionic Respiratory System",
+   "family": "wh40krp_gear",
+   "book": "Dark Heresy \u00e2\u20ac\u201d Core Rulebook",
+   "page": "154",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Use the installed respirator's source grade for airborne resistance, exertion and backup oxygen."
+   ],
+   "fields": {
+    "respiratory_mode": "bionic",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "life_support_quality": "good",
+    "source_availability": "Rare",
+    "poor_d20_stealth": -4,
+    "poor_3d6_stealth": -2,
+    "poor_d20_exertion": -2,
+    "poor_3d6_exertion": -1,
+    "poor_general_stealth": false,
+    "source_cost_thrones": 800
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Dark Heresy \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Bionic Respiratory System",
+    "sha256": "b41d3ca659af81b7f9897d9e2a4ba8dcc0bc84c80e0a186f05ace3a1ad49186f"
+   }
+  },
+  "gurps": {
+   "trait": "Bionic respiratory system (installed equipment)",
+   "fields": {
+    "respiratory_mode": "bionic",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "life_support_quality": "good",
+    "source_availability": "Rare",
+    "poor_d20_stealth": -4,
+    "poor_3d6_stealth": -2,
+    "poor_d20_exertion": -2,
+    "poor_3d6_exertion": -1,
+    "poor_general_stealth": false,
+    "source_cost_thrones": 800
+   }
+  },
+  "basis": [
+   "Dark Heresy \u00e2\u20ac\u201d Core Rulebook, PDF page 154, gear queue rank 30. Tier 5 specialist implanted equipment.",
+   "Ordinary lungs preserve ordinary breathing. FFG +20 against airborne toxins or gas weapons maps to +4 Fortitude or +2 HT using the 40K idiom table.",
+   "Life support applies during respiratory failure for the specified grade. It maintains blood oxygenation.",
+   "Poor inherits the common protection, adds -4 d20 / -2 3d6 to the source's stealth skill and a one-step strenuous penalty of -2 d20 / -1 3d6."
+  ],
+  "omitted": [
+   "Discovery of a deliberately concealed Good implant."
+  ]
+ },
+ "wh40krp_gear|Deathwatch \u00e2\u20ac\u201d Core Rulebook|Bionic Respiratory System": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "884d7dae5b9c1f9ff41c19375e1c877aab566f994a7b2012b29718dabc1623fb"
+  ],
+  "record": {
+   "name": "Bionic Respiratory System",
+   "family": "wh40krp_gear",
+   "book": "Deathwatch \u00e2\u20ac\u201d Core Rulebook",
+   "page": "179",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Use the installed respirator's source grade for airborne resistance, exertion and backup oxygen."
+   ],
+   "fields": {
+    "respiratory_mode": "bionic",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "life_support_quality": "exceptional",
+    "armour_air_backup": true,
+    "source_requisition": 10
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Deathwatch \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Bionic Respiratory System",
+    "sha256": "884d7dae5b9c1f9ff41c19375e1c877aab566f994a7b2012b29718dabc1623fb"
+   }
+  },
+  "gurps": {
+   "trait": "Bionic respiratory system (installed equipment)",
+   "fields": {
+    "respiratory_mode": "bionic",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "life_support_quality": "exceptional",
+    "armour_air_backup": true,
+    "source_requisition": 10
+   }
+  },
+  "basis": [
+   "Deathwatch \u00e2\u20ac\u201d Core Rulebook, PDF page 179, gear queue rank 31. Tier 5 specialist implanted equipment.",
+   "Ordinary lungs preserve ordinary breathing. FFG +20 against airborne toxins or gas weapons maps to +4 Fortitude or +2 HT using the 40K idiom table.",
+   "Life support applies during respiratory failure for the specified grade. It maintains blood oxygenation.",
+   "Exceptional is Deathwatch's listed grade covering respiratory failure and loss of power armour air support."
+  ],
+  "omitted": [
+   "Scanner concealment for deliberately concealed Exceptional lungs."
+  ]
+ },
+ "wh40krp_gear|Only War \u00e2\u20ac\u201d Core Rulebook|Bionic Respiratory System": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "2e794318e8a2cb9ca939b2405c9f5ef680f572f17422c82dc1728523e31b01b9"
+  ],
+  "record": {
+   "name": "Bionic Respiratory System",
+   "family": "wh40krp_gear",
+   "book": "Only War \u00e2\u20ac\u201d Core Rulebook",
+   "page": "205",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Use the installed respirator's source grade for airborne resistance, exertion and backup oxygen."
+   ],
+   "fields": {
+    "respiratory_mode": "bionic",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "life_support_quality": "good",
+    "source_availability": "Rare",
+    "poor_d20_stealth": -4,
+    "poor_3d6_stealth": -2,
+    "poor_d20_exertion": -2,
+    "poor_3d6_exertion": -1,
+    "poor_general_stealth": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Only War \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Bionic Respiratory System",
+    "sha256": "2e794318e8a2cb9ca939b2405c9f5ef680f572f17422c82dc1728523e31b01b9"
+   }
+  },
+  "gurps": {
+   "trait": "Bionic respiratory system (installed equipment)",
+   "fields": {
+    "respiratory_mode": "bionic",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "life_support_quality": "good",
+    "source_availability": "Rare",
+    "poor_d20_stealth": -4,
+    "poor_3d6_stealth": -2,
+    "poor_d20_exertion": -2,
+    "poor_3d6_exertion": -1,
+    "poor_general_stealth": true
+   }
+  },
+  "basis": [
+   "Only War \u00e2\u20ac\u201d Core Rulebook, PDF page 205, gear queue rank 32. Tier 5 specialist implanted equipment.",
+   "Ordinary lungs preserve ordinary breathing. FFG +20 against airborne toxins or gas weapons maps to +4 Fortitude or +2 HT using the 40K idiom table.",
+   "Life support applies during respiratory failure for the specified grade. It maintains blood oxygenation.",
+   "Poor inherits the common protection, adds -4 d20 / -2 3d6 to the source's stealth skill and a one-step strenuous penalty of -2 d20 / -1 3d6."
+  ],
+  "omitted": [
+   "Discovery of a deliberately concealed Good implant."
+  ]
+ },
+ "wh40krp_gear|Rogue Trader \u00e2\u20ac\u201d Core Rulebook|Bionic Respiratory System": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "2227c2ab21e2b503a615ec55b1bd4ef08cbbc6bbc3efd32080a52f103de7f3e7"
+  ],
+  "record": {
+   "name": "Bionic Respiratory System",
+   "family": "wh40krp_gear",
+   "book": "Rogue Trader \u00e2\u20ac\u201d Core Rulebook",
+   "page": "153",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Use the installed respirator's source grade for airborne resistance, exertion and backup oxygen."
+   ],
+   "fields": {
+    "respiratory_mode": "bionic",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "life_support_quality": "good",
+    "source_availability": "Rare",
+    "poor_d20_stealth": -4,
+    "poor_3d6_stealth": -2,
+    "poor_d20_exertion": -2,
+    "poor_3d6_exertion": -1,
+    "poor_general_stealth": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Rogue Trader \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Bionic Respiratory System",
+    "sha256": "2227c2ab21e2b503a615ec55b1bd4ef08cbbc6bbc3efd32080a52f103de7f3e7"
+   }
+  },
+  "gurps": {
+   "trait": "Bionic respiratory system (installed equipment)",
+   "fields": {
+    "respiratory_mode": "bionic",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "life_support_quality": "good",
+    "source_availability": "Rare",
+    "poor_d20_stealth": -4,
+    "poor_3d6_stealth": -2,
+    "poor_d20_exertion": -2,
+    "poor_3d6_exertion": -1,
+    "poor_general_stealth": false
+   }
+  },
+  "basis": [
+   "Rogue Trader \u00e2\u20ac\u201d Core Rulebook, PDF page 153, gear queue rank 33. Tier 5 specialist implanted equipment.",
+   "Ordinary lungs preserve ordinary breathing. FFG +20 against airborne toxins or gas weapons maps to +4 Fortitude or +2 HT using the 40K idiom table.",
+   "Life support applies during respiratory failure for the specified grade. It maintains blood oxygenation.",
+   "Poor inherits the common protection, adds -4 d20 / -2 3d6 to the source's stealth skill and a one-step strenuous penalty of -2 d20 / -1 3d6."
+  ],
+  "omitted": [
+   "Discovery of a deliberately concealed Good implant."
+  ]
+ }
+}

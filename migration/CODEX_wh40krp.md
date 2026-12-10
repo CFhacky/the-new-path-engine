@@ -9,6 +9,46 @@ row carries a gap naming what is missing.
 
 ## Hybrid corpus conversion checkpoint
 
+### Fate talents at queue ranks 1–2
+
+**Abiding Resilience** is Tier 4. Only War: Hammer of the Emperor,
+printed p. 96 (PDF p. 97), requires Toughness 40. Only War core p. 33
+establishes that the Fate recovery option applies to ordinary Damage.
+The private export row digest is
+`afa05eb37a9672908e059806d91b16f694f7cfcbffb8d5a50dba2a321434dbe0`.
+
+In 3.5e the trained fighter may spend one of their existing Fate-equivalent
+points on a swift recovery action while injured. Keep the 1d5 from the
+source and heal four HP per Wound rolled, plus four times their live
+Toughness Bonus. The approved attribute band anchors the adjudicated
+Toughness Bonus at Constitution modifier +3, with a floor of zero and
+cap of seven. Reduce tracked fatigue by one, to a floor of zero.
+Healing leaves persistent critical consequences in place and cannot
+raise HP past maximum. No save or spell resistance applies.
+
+GURPS 4e uses the 5-point adjudicated recovery power-up. Spend an
+existing Destiny Point or Luck use, roll 1d with six rerolled, and
+restore that many HP plus HT minus seven (minimum zero, maximum
+seven bonus HP), alongside 3 FP up to maximum.
+
+The effect shares the point balance used by native Fate rerolls.
+A character or scene must already declare the points, and the talent
+does not create a source of Fate. An encounter handoff records the
+spent count and preserves it in the next encounter. The existing GM
+adjustment can reflect a separately adjudicated replenishment.
+[Sourcebook](https://studylib.net/doc/28197155/only-war---hammer-of-the-emperor)
+[Fate balance tests](../tests/test_fate_recovery.py)
+
+**Abhor the Witch** remains open. Deathwatch core printed p. 113
+(PDF p. 114) requires spending one specific point before the mission
+and independently testing Will against each warp effect that targets
+the Marine, including helpful powers, area effects, and powers without
+a normal save. The private export p. 110 summary digest is
+`00f1605c7586cdeb346c9a5276f6cdcd1453366357de2d82f4a394c4fda6ee5f`.
+The separate mission activation and a common effect-origin tag, retained
+through multi-packet and persistent areas, are still needed. The old
+re-roll on a failed Will save remains outside the registered table.
+
 ### Air of Authority
 
 The first recoverable leadership subgroup, ranks 3–6, uses the saved
@@ -86,6 +126,39 @@ attack, and returns to 15 at the start of its following turn. Starting
 within reach produces ordinary +2 attacks. A 9-ft charge is rejected
 with the input checkpoint intact.
 [Behavior regression](../tests/test_berserk_charge.py)
+
+### Autosanguine, queue ranks 26–27
+
+The Dark Heresy and Rogue Trader talents use the same Tier 5 effect.
+An implanted character recovers ordinary injury at their lightly wounded
+rate, with two Damage recovered per day instead of one. The source
+describes the character's implants and has no characteristic minimum.
+
+In D&D 3.5e, double natural HP recovery. A night of rest restores two
+HP per character level and full bed rest restores four. The trait is
+permanent, extraordinary and personal. It costs no action or resource
+and uses no save or spell resistance. The normal roster turns do not
+restore HP from the talent. The next encounter handoff applies the
+higher rate to an explicit rest and carries the resulting injury record.
+[Dark Heresy core PDF p. 114](https://www.christophedia.com/Repository/DarkHeresy/Dark%20Heresy%201st%20Edition/Whitespace%20Dark%20Heresy%2040k.pdf#page=114)
+
+In GURPS 4e, Regeneration (Slow) costs 10 points and restores one HP
+per 12 hours in addition to ordinary healing. Both conversions restore
+ordinary HP up to maximum and leave persistent injury consequences in
+place.
+[GURPS Basic Set p. B80](https://www.pinpointcommercial.com/assets/pdf/GURPS%20-%204th%20Edition%20-%20Basic%20Set.pdf#page=82)
+
+| Rank | Source | Codex PDF page | Talent printed/PDF page | SHA-256 of the private Codex block |
+|---:|---|---:|---|---|
+| 26 | Dark Heresy core | 111 | 113 / 114 | `736c560424fe918cb84bc2293a75901623b01646f412d77f5ee235d471220afb` |
+| 27 | Rogue Trader core | 95 | 94 / 95 | `b1f52f1a553f73edf838731b6308cb28cf509f20a8bc9609b2a7c40eb43c07b2` |
+
+At level 4 and 10 HP, the source-qualified talents preserved 10 HP
+during a Rust roster turn and restored eight HP after an eight-hour
+night, against the control's four. A short rest preserved the same HP.
+Full bed rest restored sixteen. The same encounter handoff preserved
+the restored HP and original crippled hand in the next encounter.
+[Behavior regression](../tests/test_autosanguine.py)
 
 ### Blind Fighting, queue ranks 55–59
 
