@@ -239,7 +239,7 @@
   ],
   "omitted": [
    "Integrated rebreather supply, elapsed use and recharge",
-   "movement speed associated with the armour frame",
+   "Saved 20 ft movement speed for the medium armour frame",
    "Full GURPS Gadget cost remains open"
   ]
  },
@@ -519,7 +519,9 @@
    "The source specifies a built-in photo-visor. Dark Heresy Core Rulebook printed p. 147 gives photo-visors the Dark Sight trait. The saved Shroud conversion uses 60 ft of ordinary darkvision from the 3.5e Goggles of Night analogue, equivalent to 20 yd in the shared GURPS roster. The item's source does not specify Good quality or photon-flash immunity."
   ],
   "omitted": [
-   "conditional native AP against corrosion, the all-tests Agility penalty and integrated rebreather supply, elapsed use and recharge",
+   "Native AP 6 against source-tagged fire, acid and corrosive packets",
+   "Bulk applies -10 to native Agility Tests, mapped to -1 on 3.5e Dexterity checks and Dexterity-based skills or GURPS DX-based rolls",
+   "Integrated rebreather supply, elapsed use and recharge",
    "Full GURPS Gadget cost remains open"
   ],
   "rules": {
