@@ -145,10 +145,16 @@ def d35e_sheet(pack, name):
     return report, dict(speed=land or 30), notes
 
 
-def print_d35e_notes():
+def print_d35e_notes(state=None):
     # A --count run builds the fighters once a seed: each note prints once.
     for note in dict.fromkeys(TRANSLATION_NOTES):
         print("Translated source: " + note)
+    if state is not None:
+        for actor, sheet in zip(state["actors"], state["sheets"]):
+            for label, record in sheet["card"].get("noncombat", {}).items():
+                fields = record["fields"]
+                if fields.get("appearance_rolls"):
+                    print(f"{actor['id']} recorded {label} appearance as {fields['appearance']}")
     for note in dict.fromkeys(TABLE_NOTES):
         print("GM applies at the table: " + note)
     for name, notes in sorted(D35E_NOTES.items()):
@@ -452,8 +458,6 @@ def graft_mutation(report, donor_name):
             label = f"{name} ({number})"
         card.setdefault("noncombat", {})[label] = record
         note_translation(name, source)
-        if declaration:
-            TABLE_NOTES.append(f"{name} appearance recorded as {appearance}")
     else:
         LEFT_OUT.extend(f"{rows[0]['name']}: {x}" for x in receipt.get("omitted", []))
     return added
@@ -1174,7 +1178,7 @@ def main(argv=None):
         trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python, gap=args.gap)
         if skipped:
             print("unresolved, skipped: " + "; ".join(skipped))
-        print_d35e_notes()
+        print_d35e_notes(final)
         if args.gm and TABLE_NOTES:
             input("Apply the table-resolved effects above, then press Enter for the fight log. ")
         print(f"{title}, seed {args.seed}, on the {engine}\n")
@@ -1182,6 +1186,7 @@ def main(argv=None):
         print(f"\nWinner: {winner(trace, final)}")
         return 0
     wins, seconds, engines, skipped = Counter(), [], Counter(), set()
+    final = None
     for seed in range(args.seed, args.seed + args.count):
         start = time.perf_counter()
         trace, final, unresolved, engine = run(side_a, side_b, seed, args.python, gap=args.gap)
@@ -1191,7 +1196,7 @@ def main(argv=None):
         skipped.update(unresolved)
     if skipped:
         print("unresolved, skipped: " + "; ".join(sorted(skipped)))
-    print_d35e_notes()
+    print_d35e_notes(final)
     print(f"{title}, seeds {args.seed}-{args.seed + args.count - 1}\n")
     print("| Winner | Fights | Share |\n|---|---:|---:|")
     for name, n in wins.most_common():
