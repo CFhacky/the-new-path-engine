@@ -34,7 +34,8 @@ class TranslatedArmour(unittest.TestCase):
                 slug = "tr-" + translated.slug(identity.split("|")[2])
                 report, _actor = fight.sheet(f"{WEARER}+{slug}", {})
                 original_bonus = 4
-                d = min(3, entry["armour"]["max_dex"]) - 3
+                cap = entry["armour"]["max_dex"]
+                d = min(3, cap) - 3 if cap is not None else 0
                 expected_ac = 19 + entry["armour"]["ac"] - original_bonus + d
                 self.assertEqual(report["card"]["ac"], expected_ac)
                 self.assertEqual(report["card"]["touch"], 13 + d)
@@ -45,6 +46,20 @@ class TranslatedArmour(unittest.TestCase):
                 self.assertEqual(report["card"]["skills"]["Listen"], 2)
                 fitted += 1
         self.assertGreaterEqual(fitted, 13)
+
+    def test_holo_and_mecronid_use_the_saved_distinct_dexterity_frames(self):
+        for item, ac, touch, cap in (
+            ("holo-armour", 22, 16, 6),
+            ("mecronid-armour", 28, 19, None),
+        ):
+            with self.subTest(item=item):
+                report, _ = fight.sheet(WEARER, {})
+                card = report["card"]
+                card["attributes"]["dex"] = 28
+                card["max_dex"] = 3
+                fight.graft(report, "tr-" + item)
+                self.assertEqual((card["ac"], card["touch"], card.get("max_dex")), (ac, touch, cap))
+                self.assertEqual(card["armor_check_penalty"], 0)
 
     def test_reject_legacy_aggregate_ac_and_two_suits(self):
         with self.assertRaisesRegex(SystemExit, "armour AC.*must be sourced"):

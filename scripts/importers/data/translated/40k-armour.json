@@ -130,8 +130,8 @@
   "kind": "armour",
   "armour": {
    "ac": 4,
-   "max_dex": 4,
-   "check_penalty": -3,
+   "max_dex": 6,
+   "check_penalty": 0,
    "points": {
     "head": 4,
     "arms": 4,
@@ -149,11 +149,11 @@
    "FFG Dark Heresy — The Radical's Handbook, printed p. 202, PDF p. 203. The retained Codex row is pinned above.",
    "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
-   "The AP 4 chassis is passive. The other source effects depend on motion or perception.",
+   "The AP 4 chassis is passive. The saved 3.5e mithral-shirt frame uses a +6 Dexterity cap and a zero armour-check penalty.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects."
   ],
   "omitted": [
-   "motion-dependent attack and detail-perception penalties, and the distinct exterior Awareness check",
+   "motion-dependent attack and detail-perception penalties, the distinct exterior Awareness check, and 10% arcane spell failure",
    "3.5 armour proficiency consequences and full GURPS Gadget cost remain open"
   ]
  },
@@ -201,8 +201,8 @@
   "kind": "armour",
   "armour": {
    "ac": 7,
-   "max_dex": 3,
-   "check_penalty": -4,
+   "max_dex": null,
+   "check_penalty": 0,
    "points": {
     "head": 7,
     "arms": 7,
@@ -220,7 +220,7 @@
    "FFG Dark Heresy — The Radical's Handbook, printed p. 202, PDF p. 203. The retained Codex row is pinned above.",
    "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
-   "Table AP 7 supports the conscious equipment chassis; descriptive rule spelled out on printed p. 201.",
+   "Table AP 7 supports the conscious equipment chassis on printed p. 201. The saved 3.5e living-skin frame has no Dexterity cap or armour-check penalty.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects."
   ],
   "omitted": [

@@ -142,10 +142,13 @@ def check_armour(armour):
         for tag, saves in contexts.items()
     ):
         raise ValueError("armour save context needs names and integer save modifiers")
-    for name in ("ac", "max_dex", "check_penalty"):
+    for name in ("ac", "check_penalty"):
         if type(armour[name]) is not int:
             raise ValueError(f"invalid armour {name}")
-    if armour["ac"] < 0 or armour["max_dex"] < 0 or armour["check_penalty"] > 0:
+    cap = armour["max_dex"]
+    if cap is not None and (type(cap) is not int or cap < 0):
+        raise ValueError("invalid armour max_dex")
+    if armour["ac"] < 0 or armour["check_penalty"] > 0:
         raise ValueError("invalid armour chassis")
     points = armour["points"]
     if not isinstance(points, dict) or set(points) != {"head", "arms", "body", "legs"}:
@@ -187,12 +190,16 @@ def equip_armour(card, name, armour):
             raise ValueError(f"{card['name']}: armour AC, check penalty, Dexterity and touch AC must be sourced")
         dexterity = (dex - 10) // 2
         old_dex = min(dexterity, card.get("max_dex", dexterity))
-        new_dex = min(dexterity, armour["max_dex"])
+        cap = armour["max_dex"]
+        new_dex = min(dexterity, cap) if cap is not None else dexterity
         dex_change = new_dex - old_dex
         card["ac"] += armour["ac"] - old_bonus + dex_change
         card["touch"] += dex_change
         card["armor_bonus"] = armour["ac"]
-        card["max_dex"] = armour["max_dex"]
+        if cap is None:
+            card.pop("max_dex", None)
+        else:
+            card["max_dex"] = cap
         # Preserve an explicit denial exception (for example Uncanny Dodge).
         old_loss = card.get("dex_denial_loss")
         if old_loss != 0:

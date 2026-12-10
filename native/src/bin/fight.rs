@@ -409,14 +409,22 @@ fn translated_armour(f: &mut Fighter, label: &str, armour: &J) -> Result<(), Str
         let old_ac = number(card, "ac").ok_or("invalid defender AC")?;
         let dexterity = (dex - 10).div_euclid(2);
         let old_dex = dexterity.min(number(card, "max_dex").unwrap_or(dexterity));
-        let cap = number(armour, "max_dex").ok_or("invalid translated Max Dex")?;
-        let new_dex = dexterity.min(cap);
+        let cap = match armour.get("max_dex") {
+            Some(J::Null) => None,
+            Some(cap) => Some(cap.py_int().filter(|n| *n >= 0).ok_or("invalid translated Max Dex")?),
+            None => return Err("missing translated Max Dex".into()),
+        };
+        let new_dex = cap.map_or(dexterity, |n| dexterity.min(n));
         let change = new_dex - old_dex;
         let bonus = number(armour, "ac").ok_or("invalid translated armour bonus")?;
         let penalty = number(armour, "check_penalty").ok_or("invalid translated armour check penalty")?;
         card.set("ac", exact(old_ac + bonus - old_bonus + change)?);
         card.set("touch", exact(touch + change)?);
-        card.set("max_dex", exact(cap)?);
+        if let Some(n) = cap {
+            card.set("max_dex", exact(n)?);
+        } else {
+            remove(card, "max_dex");
+        }
         card.set("armor_bonus", exact(bonus)?);
         let denied = number(card, "dex_denial_loss");
         if denied != Some(0) {
