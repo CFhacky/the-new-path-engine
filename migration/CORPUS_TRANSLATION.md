@@ -195,3 +195,13 @@ protection ending at the stated boundary, and a gap in protection during
 canister changes. The GM supplies the played reload actions and available
 canisters. The four rebreathers remain open for charging those actions in an
 automated fight.
+
+The [bionic lung records](../scripts/importers/data/translated/40k-bionic-respiratory.json)
+cover ranks 29–33. Common lungs give Fortitude +4 / HT +2 against inhaled gas
+and airborne toxins. Where the source lists Poor lungs, their breathing
+penalty is −2 on 3.5e or −1 on GURPS strenuous checks. Their noisy mechanism
+adds −4 / −2 to the source's stealth skill. Only War applies this to its
+combined Stealth skill. Good lungs keep the wearer oxygenated through
+respiratory failure. Deathwatch lists Exceptional lungs and covers power
+armour air failure as well. Deliberately concealed implants still need
+discovery and scanner resolution.

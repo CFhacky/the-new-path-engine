@@ -87,4 +87,10 @@ check supply its `resolve_key`. Set `use_reroll: false` to decline a mask's retr
 Rolls are shown in `resolved_check.attempts`. Apply downstream hazard effects
 using the source rule, then record the checked key to prevent replay.
 
+Bionic respiratory systems use the same procedure. Use `respiratory_failure`
+for failure of the wearer's breathing and `armour_air_failure` for failure
+of the sealed suit's air. Deathwatch's source grade is `exceptional`. For
+poor lungs on a skill check, call `noncombat.check` with
+`bionic_lungs_quality="poor"` and declare `strenuous=True` where applicable.
+
 Played memory lives in the local journal. It has no authority to rewrite sources, read secrets into a civilian's head, post to Notion, spend resources or change XP. Promote campaign-level consequences through the existing change recorder. Run `python -m unittest discover -s tests -p "test_gm*.py" -v` for the integration suite, including a real MCP client restart when the SDK is installed.
