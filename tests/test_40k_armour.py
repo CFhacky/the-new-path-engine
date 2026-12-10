@@ -84,6 +84,51 @@ class TranslatedArmour(unittest.TestCase):
                 hit = next(e["armour"] for e in log["events"] if "armour" in e)
                 self.assertEqual(hit, dict(expected, location_d100=face))
 
+    def test_talax_changes_only_the_tabled_two_handed_concussive_save(self):
+        base, _ = fight.sheet(WEARER, {})
+        # The attacker sets down the constructed fixture's shield.
+        base["card"]["ac"] -= 2
+        fight.graft(base, "tr-accursed-crozius")
+        weapon = base["rules"]["Accursed Crozius"]["effects"][0]
+        self.assertEqual(weapon["power_category"], "two_hand")
+        self.assertEqual(weapon["contact"][0]["contexts"], ["concussive"])
+        self.assertEqual(weapon["bonus"], 7)  # source frame +4, two-handed Strength +3
+
+        people = [
+            dict(id="Striker", team="a", position=[0, 0, 0]),
+            dict(id="Wearer", team="b", position=[5, 0, 0]),
+        ]
+        for fitted, concussive, expected_bonus, stunned in (
+            (False, True, 3, True),
+            (True, True, 4, False),
+            (True, False, 3, True),
+        ):
+            with self.subTest(fitted=fitted, concussive=concussive):
+                attacker = copy.deepcopy(base)
+                if not concussive:
+                    # An unrelated Fortitude test on the same contact.
+                    attacker["rules"]["Accursed Crozius"]["effects"][0]["contact"][0]["contexts"] = ["unrelated"]
+                spec = f"{WEARER}+tr-talax-hide-armour" if fitted else WEARER
+                defender, _ = fight.sheet(spec, {})
+                state = roster.start([attacker, defender], people, 0, scoped=True)
+                state.update(order=[0, 1], tape=[[20, 18], [6, 6], [6, 6], [6, 6],
+                                                  [8, 3], [8, 3], [20, 11]], cursor=0)
+                plan = {"main": "Accursed Crozius"}
+                reference, log = roster.step(copy.deepcopy(state), plan)
+                with bridge.native(self.exe, "replay"):
+                    native, native_log = bridge.turn(copy.deepcopy(state), plan)
+                self.assertEqual(native, reference)
+                self.assertEqual(json.dumps(native_log, sort_keys=True), json.dumps(log, sort_keys=True))
+                self.assertEqual(reference["cursor"], 7)
+                save = next(e for e in log["events"] if e.get("save") == "fort")
+                self.assertEqual((save["roll"], save["bonus"], save["dc"]), (11, expected_bonus, 15))
+                self.assertEqual(any(m["group"] == "stun.skip" for m in reference["units"][1]["mods"]), stunned)
+                self.assertEqual(reference["units"][1]["native"]["hp"], 7)
+                if stunned:
+                    after, skipped = roster.step(reference, {})
+                    self.assertTrue(skipped["skipped"])
+                    self.assertFalse(any(m["group"] == "stun.skip" for m in after["units"][1]["mods"]))
+
     def test_normal_and_standalone_fights_agree_for_the_same_armoured_sheet(self):
         fitted = f"{WEARER}+tr-hospitaller-carapace"
         args = ["hobgoblin", fitted, "--seed", "0"]

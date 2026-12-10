@@ -386,7 +386,12 @@
     "body": 6,
     "legs": 6
    },
-   "primitive": false
+   "primitive": false,
+   "save_context": {
+    "concussive": {
+     "fort": 1
+    }
+   }
   },
   "gurps": {
    "name": "Talax Hide Armour",
@@ -398,10 +403,10 @@
    "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
    "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
    "Source AP 6 is uniform.",
-   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects."
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Tome of Blood printed p. 43 and Black Crusade core printed p. 148. The source +10 on Concussive Toughness tests maps to +1 to the targeted 3.5 Fortitude save and +1 to the GURPS HT resistance. It leaves separate damage-triggered prone untouched."
   ],
   "omitted": [
-   "+10 on the specific Concussive Toughness test. Concussive prone is separate from that test",
    "3.5 armour proficiency consequences and full GURPS Gadget cost remain open"
   ]
  },

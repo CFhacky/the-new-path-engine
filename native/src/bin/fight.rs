@@ -445,6 +445,14 @@ fn translated_armour(f: &mut Fighter, label: &str, armour: &J) -> Result<(), Str
         }
         card.set("armor_check_penalty", exact(penalty)?);
     }
+    for (tag, changes) in pairs(armour.get("save_context")) {
+        let contexts = mapping(card, "save_context");
+        let modifiers = mapping(contexts, &tag);
+        for (save, value) in pairs(Some(&changes)) {
+            let added = value.py_int().ok_or("invalid armour contextual save modifier")?;
+            modifiers.set(&save, exact(number(modifiers, &save).unwrap_or(0) + added)?);
+        }
+    }
     card.set("equipped_armour", J::s(label));
     Ok(())
 }

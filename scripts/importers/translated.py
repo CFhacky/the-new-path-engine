@@ -47,7 +47,7 @@ ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gu
 # A weapon entry: the 3.5e weapon. "attack" is its own attack modifier
 # (enhancement, masterwork); the wielder supplies the rest (weapon_rule).
 WEAPON_KEYS = {"dice", "bonus", "attack", "strength", "critical", "multiplier", "ranged", "max_range",
-               "power_category", "enhancement", "overcomes", "aligned_dice", "extra_dice"}
+               "power_category", "enhancement", "overcomes", "aligned_dice", "extra_dice", "contact"}
 
 
 def _scripts(name):
@@ -131,8 +131,17 @@ ARMOUR_SKILLS = {"balance", "climb", "escape artist", "hide", "jump", "move sile
 
 def check_armour(armour):
     """The 3.5e replacement chassis and native FFG hit-location values."""
-    if not isinstance(armour, dict) or set(armour) != {"ac", "max_dex", "check_penalty", "points", "primitive"}:
+    required = {"ac", "max_dex", "check_penalty", "points", "primitive"}
+    if not isinstance(armour, dict) or not required <= set(armour) <= required | {"save_context"}:
         raise ValueError("armour needs an AC chassis and its FFG point map")
+    contexts = armour.get("save_context", {})
+    if not isinstance(contexts, dict) or any(
+        not isinstance(tag, str) or not re.fullmatch(r"[a-z][a-z_]*", tag)
+        or not isinstance(saves, dict) or not saves or set(saves) - {"fort", "ref", "will"}
+        or any(type(value) is not int for value in saves.values())
+        for tag, saves in contexts.items()
+    ):
+        raise ValueError("armour save context needs names and integer save modifiers")
     for name in ("ac", "max_dex", "check_penalty"):
         if type(armour[name]) is not int:
             raise ValueError(f"invalid armour {name}")
@@ -200,6 +209,10 @@ def equip_armour(card, name, armour):
                     raise ValueError(f"{card['name']}: unresolved {skill} total for armour replacement")
                 card["skills"][skill] = total + penalty_change * (2 if key == "swim" else 1)
         card["armor_check_penalty"] = armour["check_penalty"]
+    for tag, changes in armour.get("save_context", {}).items():
+        modifiers = card.setdefault("save_context", {}).setdefault(tag, {})
+        for save, value in changes.items():
+            modifiers[save] = modifiers.get(save, 0) + value
     card["equipped_armour"] = name
 
 
