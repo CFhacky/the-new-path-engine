@@ -58,13 +58,13 @@ class PsychicFocus(unittest.TestCase):
         return check, hits
 
     def test_assail_and_two_force_bolt_editions_keep_their_distinct_focus_modifiers(self):
-        rolls = [[100, 32], [10, 2], [10, 4]]
-        for name, book, rating, target, raw, pen, dr, hp in (
-            ("Assail", OW, 5, 80, 12, 2, 6, 94),
-            ("Force Bolt", BC, 2, 70, 14, 0, 8, 94),
-            ("Force Bolt", RT, 2, 60, 14, 0, 8, 94),
+        for name, book, rating, face, target, raw, pen, dr, hp in (
+            ("Assail", OW, 5, 61, 80, 12, 2, 6, 94),
+            ("Force Bolt", BC, 2, 41, 70, 14, 0, 8, 94),
+            ("Force Bolt", RT, 2, 32, 60, 14, 0, 8, 94),
         ):
             with self.subTest(name=name, book=book):
+                rolls = [[100, face], [10, 2], [10, 4]]
                 state = self.fixture(name, book, rating, rolls)
                 final, log = self.both(state)
                 check, [hit] = self.observed(log)
@@ -72,6 +72,7 @@ class PsychicFocus(unittest.TestCase):
                 self.assertEqual((hit["focus_hit"], hit["kind"], hit["pen"], hit["dr"]), (raw, "impact", pen, dr))
                 self.assertEqual(final["units"][1]["native"]["hp"], hp)
                 self.assertEqual(log["dice"], rolls)
+                self.assertFalse(final["units"][1].get("prone", False))
 
     def test_bolt_of_change_rolls_effective_rating_dice_and_leaves_non_armour_dr(self):
         tape = [[100, 31]] + [[10, n] for n in range(1, 7)]
@@ -110,10 +111,10 @@ class PsychicFocus(unittest.TestCase):
                 self.assertEqual(final["units"][1]["native"]["hp"], 100 - damage)
 
     def test_fettered_automatic_failure_and_exact_compiled_range(self):
-        accepted = self.fixture("Assail", OW, 20, [[100, 90], [10, 2], [10, 4]])
+        accepted = self.fixture("Assail", OW, 14, [[100, 90], [10, 2], [10, 4]])
         final, log = self.both(accepted)
         check, hits = self.observed(log)
-        self.assertEqual((check["result"], len(hits), final["units"][1]["native"]["hp"]), ("success", 1, 80))
+        self.assertEqual((check["result"], len(hits), final["units"][1]["native"]["hp"]), ("success", 1, 86))
         state = self.fixture("Assail", OW, 20, [[100, 91]])
         final, log = self.both(state)
         check, hits = self.observed(log)
@@ -140,7 +141,7 @@ class PsychicFocus(unittest.TestCase):
             self.assertEqual(state, before)
 
     def test_retained_focus_replay_and_unsplit_protection_receipt(self):
-        state = self.fixture("Assail", OW, 5, [[100, 32], [10, 2], [10, 4]])
+        state = self.fixture("Assail", OW, 5, [[100, 61], [10, 2], [10, 4]])
         del state["sheets"][1]["card"]["armour"]
         after, log = self.both(state)
         _, [hit] = self.observed(log)
@@ -152,8 +153,40 @@ class PsychicFocus(unittest.TestCase):
 
     def test_rolled_location_changes_armour_points_but_not_other_dr(self):
         armour = dict(head=1, arms=3, body=5, legs=7)
-        tape = [[100, 32], [10, 2], [10, 4], [100, 5]]
+        tape = [[100, 61], [10, 2], [10, 4], [100, 5]]
         final, log = self.both(self.fixture("Assail", OW, 5, tape, armour=armour))
         _, [hit] = self.observed(log)
         self.assertEqual((hit["location"], hit["location_d100"], hit["points"], hit["dr"]), ("head", 5, 0, 3))
         self.assertEqual(final["units"][1]["native"]["hp"], 91)
+
+    def test_assail_and_force_bolts_use_their_source_knockback_threshold(self):
+        for name, book, rating, face, degrees in (
+            ("Assail", OW, 5, 60, 3), ("Force Bolt", BC, 2, 40, 4), ("Force Bolt", RT, 2, 30, 3),
+        ):
+            with self.subTest(name=name, book=book):
+                tape = [[100, face], [10, 2], [10, 4], [5, 3]]
+                state = self.fixture(name, book, rating, tape)
+                final, log = self.both(state)
+                check, [_] = self.observed(log)
+                self.assertEqual(check["degrees"], degrees)
+                move = next(e for e in log["events"] if "telekinetic_knockback" in e)
+                self.assertEqual((move["telekinetic_knockback"], move["origin"], move["destination"]),
+                                 (3, [30, 0, 0], [39.84, 0, 0]))
+                self.assertTrue(final["units"][1]["prone"])
+                self.assertEqual(final["actors"][1]["position"], [39.84, 0, 0])
+                self.assertEqual(log["dice"], tape)
+
+    def test_declared_large_target_exception_and_blocked_route_are_separate(self):
+        tape = [[100, 60], [10, 2], [10, 4]]
+        immune = self.fixture("Assail", OW, 5, tape)
+        immune["sheets"][1]["card"]["effect_immunities"] = ["telekinetic knockback"]
+        blocked = self.fixture("Assail", OW, 5, tape + [[5, 3]])
+        blocked["zones"] = [dict(min=[34, -2, 0], max=[35, 2, 2], tags=["barrier"])]
+        for state, detail in ((immune, "immune"), (blocked, "blocked forced route")):
+            with self.subTest(detail=detail):
+                final, log = self.both(state)
+                move = next(e for e in log["events"] if "telekinetic_knockback" in e)
+                self.assertEqual(move.get("reason", move["telekinetic_knockback"]), detail)
+                self.assertEqual(final["units"][1]["native"]["hp"], 94)
+                self.assertFalse(final["units"][1].get("prone", False))
+                self.assertEqual(final["actors"][1]["position"], [30, 0, 0])

@@ -19,7 +19,11 @@
    "damage_type": "impact",
    "pen": 2,
    "fatigue_pen": false,
-   "location": "rolled"
+   "location": "rolled",
+   "knockback": {
+    "degrees": 3,
+    "large_target_exception": true
+   }
   },
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
@@ -27,20 +31,23 @@
    "roll": "Will with modifier floor((source difficulty + 5 × effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
    "damage": "1d+2 + Psy Rating Impact",
    "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source’s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
-   "cost_status": "Power advantage and ER costing remain open."
+   "cost_status": "Power advantage and ER costing remain open.",
+   "knockback": "At the mapped 3-degree threshold, roll an equal-probability 1–5 metres (d6 with 6 rerolled). A successful displacement leaves target prone. Use the source large-target exception where listed."
   },
   "basis": [
    "Rank 32, source Only War — Core Rulebook (WH40K Roleplay) p. 234 (PDF p. 235) and matching private Codex digest.",
    "Only War Core, printed pp. 224–226 (PDF pp. 225–227)",
    "No listed prerequisite.",
    "Source damage is 1d10 + Psy Rating Impact, Pen 2. Range is 20 metres × effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
-   "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point."
+   "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point.",
+   "At 3 or more Degrees of Success the effective hit rolls 1d5 metres of clear-ground displacement away from the attacker and makes the target prone. Apply the existing 3.28 feet per metre scale.",
+   "The large-target discretionary exception uses the existing effect_immunities declaration for telekinetic knockback. The engine applies the damage even when the declaration stops the displacement."
   ],
   "omitted": [
    "Unfettered and Push are still open, including their phenomena, Perils, sustained-power interactions and actor-specific strength modifiers.",
    "The hit uses declared armour points and separate remaining DR. The standing hit-location table is used when a rolled location is needed; an original Focus-face reversal and the exact per-shot location sequence are open.",
    "Defender optional Dodge and its reaction cost remain open. The currently bound damage is the successful Focus result when the defender does not attempt the optional evasion.",
-   "At three degrees the surviving hit also throws the target 1d5 metres and knocks it prone, subject to large-creature immunity."
+   "Telekinetic knockback is live for clear ground. Blocked paths, partial or vertical movement, restraints, and their accompanying prone outcome remain open."
   ]
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Bolt of Change": {
@@ -242,7 +249,11 @@
    "damage_type": "impact",
    "pen": 0,
    "fatigue_pen": false,
-   "location": "rolled"
+   "location": "rolled",
+   "knockback": {
+    "degrees": 4,
+    "large_target_exception": true
+   }
   },
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
@@ -250,21 +261,24 @@
    "roll": "Will with modifier floor((source difficulty + 5 × effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
    "damage": "1d+2 + 2 + 2 × Psy Rating Impact",
    "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source’s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
-   "cost_status": "Power advantage and ER costing remain open."
+   "cost_status": "Power advantage and ER costing remain open.",
+   "knockback": "At the mapped 4-degree threshold, roll an equal-probability 1–5 metres (d6 with 6 rerolled). A successful displacement leaves target prone. Use the source large-target exception where listed."
   },
   "basis": [
    "Rank 135, source Black Crusade — Core Rulebook (WH40K Roleplay) p. 225 (PDF p. 226) and matching private Codex digest.",
    "Black Crusade Core, printed pp. 207–209 (PDF pp. 208–210)",
    "Mind over Matter is the listed prerequisite.",
    "Source damage is 1d10 + 2 + 2 × Psy Rating Impact, Pen 0. Range is 10 metres × effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
-   "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point."
+   "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point.",
+   "At 4 or more Degrees of Success the effective hit rolls 1d5 metres of clear-ground displacement away from the attacker and makes the target prone. Apply the existing 3.28 feet per metre scale.",
+   "The large-target discretionary exception uses the existing effect_immunities declaration for telekinetic knockback. The engine applies the damage even when the declaration stops the displacement."
   ],
   "omitted": [
    "Unfettered and Push are still open, including their phenomena, Perils, sustained-power interactions and actor-specific strength modifiers.",
    "The hit uses declared armour points and separate remaining DR. The standing hit-location table is used when a rolled location is needed; an original Focus-face reversal and the exact per-shot location sequence are open.",
    "Defender optional Dodge and its reaction cost remain open. The currently bound damage is the successful Focus result when the defender does not attempt the optional evasion.",
    "Only the initial power declaration carries ownership; the named source prerequisite or patron is verified in the ability’s acquisition outside this encounter path.",
-   "On a qualifying four-degree hit, 1d5-metre shove and prone are open, including the source’s discretionary immunity for especially large targets."
+   "Telekinetic knockback is live for clear ground. Blocked paths, partial or vertical movement, restraints, and their accompanying prone outcome remain open."
   ]
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Force Bolt": {
@@ -287,7 +301,11 @@
    "damage_type": "impact",
    "pen": 0,
    "fatigue_pen": false,
-   "location": "rolled"
+   "location": "rolled",
+   "knockback": {
+    "degrees": 3,
+    "large_target_exception": false
+   }
   },
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
@@ -295,20 +313,22 @@
    "roll": "Will with modifier floor((source difficulty + 5 × effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
    "damage": "1d+2 + 2 + 2 × Psy Rating Impact",
    "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source’s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
-   "cost_status": "Power advantage and ER costing remain open."
+   "cost_status": "Power advantage and ER costing remain open.",
+   "knockback": "At the mapped 3-degree threshold, roll an equal-probability 1–5 metres (d6 with 6 rerolled). A successful displacement leaves target prone. Use the source large-target exception where listed."
   },
   "basis": [
    "Rank 136, source Rogue Trader — Core Rulebook (WH40K Roleplay) p. 171 (PDF p. 172) and matching private Codex digest.",
    "Rogue Trader Core incl. 1.4 errata, printed pp. 157–158 (PDF pp. 158–159)",
    "No listed prerequisite. The telekinesis discipline’s default activation is Half Action.",
    "Source damage is 1d10 + 2 + 2 × Psy Rating Impact, Pen 0. Range is 10 metres × effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
-   "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point."
+   "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point.",
+   "At 3 or more Degrees of Success the effective hit rolls 1d5 metres of clear-ground displacement away from the attacker and makes the target prone. Apply the existing 3.28 feet per metre scale."
   ],
   "omitted": [
    "Unfettered and Push are still open, including their phenomena, Perils, sustained-power interactions and actor-specific strength modifiers.",
    "The hit uses declared armour points and separate remaining DR. The standing hit-location table is used when a rolled location is needed; an original Focus-face reversal and the exact per-shot location sequence are open.",
    "Defender optional Dodge and its reaction cost remain open. The currently bound damage is the successful Focus result when the defender does not attempt the optional evasion.",
-   "On a qualifying three-degree hit, 1d5-metre shove and prone remain open."
+   "Telekinetic knockback is live for clear ground. Blocked paths, partial or vertical movement, restraints, and their accompanying prone outcome remain open."
   ]
  }
 }

@@ -147,7 +147,7 @@ def focus_rule(entry, psy_rating):
     spec = entry["focus"]
     fields = {"dice_per_pr", "dice", "bonus_per_pr", "bonus", "minimum_rating", "reach_per_pr", "focus_modifier",
               "action", "dos", "shape", "damage_type", "pen", "fatigue_pen", "location"}
-    if not fields <= set(spec) <= fields | {"opposed"}:
+    if not fields <= set(spec) <= fields | {"opposed", "knockback"}:
         raise ValueError("incomplete Focus Power source profile")
     if type(psy_rating) is not int or not spec["minimum_rating"] <= psy_rating:
         raise ValueError("Psy Rating does not meet the power's prerequisite")
@@ -171,7 +171,18 @@ def focus_rule(entry, psy_rating):
         focus["degrees"] = [dict(min=first + 2 * (n - 1), effects=[dict(packet, packets=n) if n > 1 else packet])
                             for n in range(1, pr + 1)]
     elif spec["shape"] == "single":
-        focus["effects"] = [packet]
+        knockback = spec.get("knockback")
+        if knockback is None:
+            focus["effects"] = [packet]
+        else:
+            if (set(knockback) != {"degrees", "large_target_exception"}
+                    or type(knockback["degrees"]) is not int or knockback["degrees"] < 1
+                    or type(knockback["large_target_exception"]) is not bool):
+                raise ValueError("invalid telekinetic knockback source profile")
+            amplified = dict(packet, ffg_hit=dict(hit, knockback={
+                "large_target_exception": knockback["large_target_exception"],
+            }))
+            focus["degrees"] = [dict(min=0, effects=[packet]), dict(min=knockback["degrees"], effects=[amplified])]
     else:
         raise ValueError("unsupported Focus Power attack shape")
     if spec["action"] not in ("half", "full"):

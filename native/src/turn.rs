@@ -3539,10 +3539,15 @@ impl Turn {
                 Some("energy") => {
                     if let Some(hit) = e.get("ffg_hit") {
                         if hit.as_object().is_none_or(|r| {
-                            r.len() != 2 + usize::from(r.contains_key("fatigue_pen"))
+                            r.len() != 2 + usize::from(r.contains_key("fatigue_pen")) + usize::from(r.contains_key("knockback"))
                                 || !r.get("pen").and_then(Value::as_i64).is_some_and(|p| (0..=100000).contains(&p))
                                 || !matches!(r.get("location").and_then(Value::as_str), Some("body" | "rolled"))
                                 || r.get("fatigue_pen").is_some_and(|v| !v.is_boolean())
+                                || r.get("knockback").is_some_and(|v| {
+                                    e.get("kind") != Some(&json!("impact")) || v.as_object().is_none_or(|move_spec| {
+                                        move_spec.len() != 1 || !move_spec.get("large_target_exception").is_some_and(Value::is_boolean)
+                                    })
+                                })
                         }) || e.get("target") != Some(&json!("other"))
                             || !matches!(e.get("kind").and_then(Value::as_str), Some("impact" | "energy" | "rending")) {
                             return unsupported("invalid 40K focus hit");
@@ -5974,20 +5979,34 @@ impl Turn {
     }
 
     fn thunder_boon_contact(&mut self, i: usize, j: usize, effect: &Value) -> R<bool> {
+        if !self.displace_ground(i, j, 5.0, json!({"thunder_push": 5}))? {
+            return Ok(false);
+        }
+        let reach = if effect["ranged"] == json!(true) {
+            effect["max_range"].as_f64().unwrap_or(f64::INFINITY)
+        } else {
+            self.reach(i)
+        };
+        Ok(self.dist(i, j) > reach)
+    }
+
+    fn displace_ground(&mut self, i: usize, j: usize, feet: f64, mut event: Value) -> R<bool> {
         if !self.present(j) {
             return Ok(false);
         }
         let (a, b) = (self.pos(i), self.pos(j));
         let length = dist(a, b);
         let origin = self.s["actors"][j]["position"].clone();
-        let mut event = json!({"actor": i, "target": j, "thunder_push": 5, "origin": origin});
+        event["actor"] = json!(i);
+        event["target"] = json!(j);
+        event["origin"] = origin.clone();
         if length == 0.0 || a[2] != 0.0 || b[2] != 0.0 || !self.same_plane(i, j)
             || ["held_by", "holding", "entangled"].iter().any(|k| self.s["units"][j].get(*k).is_some()) {
             event["reason"] = json!("unresolved forced movement");
             self.event(event);
             return Ok(false);
         }
-        let dest = [0, 1, 2].map(|k| py_round3(b[k] + 5.0 * (b[k] - a[k]) / length));
+        let dest = [0, 1, 2].map(|k| py_round3(b[k] + feet * (b[k] - a[k]) / length));
         let destination = json!(dest);
         if self.occupied_passages(j, &origin, std::slice::from_ref(&destination), false).is_err() {
             event["reason"] = json!("occupied forced route");
@@ -6004,12 +6023,25 @@ impl Turn {
         event["destination"] = destination.clone();
         self.event(event);
         self.enter_areas(j, &origin, &destination)?;
-        let reach = if effect["ranged"] == json!(true) {
-            effect["max_range"].as_f64().unwrap_or(f64::INFINITY)
-        } else {
-            self.reach(i)
-        };
-        Ok(self.dist(i, j) > reach)
+        Ok(true)
+    }
+
+    fn telekinetic_knockback(&mut self, i: usize, j: usize, spec: &Value) -> R<()> {
+        if !self.present(j) {
+            return Ok(());
+        }
+        if spec["large_target_exception"] == json!(true)
+            && self.sheets[j]["card"]["effect_immunities"].as_array()
+                .is_some_and(|items| items.contains(&json!("telekinetic knockback"))) {
+            self.event(json!({"actor": i, "target": j, "telekinetic_knockback": "immune"}));
+            return Ok(());
+        }
+        let metres = self.die(5)?;
+        if self.displace_ground(i, j, metres as f64 * 3.28, json!({"telekinetic_knockback": metres}))? {
+            self.s["units"][j]["prone"] = json!(true);
+            self.event(json!({"actor": j, "prone": true, "source": "telekinetic knockback"}));
+        }
+        Ok(())
     }
 
     fn necrotic_boon_maximum(&mut self, j: usize, damage: i64, event: &mut Map<String, Value>) {
@@ -9641,6 +9673,11 @@ impl Turn {
             }
         }
         self.event(json!({"actor": i, "target": j, "effect": op, "value": value}));
+        if op == "energy" {
+            if let Some(knockback) = e["ffg_hit"].get("knockback") {
+                self.telekinetic_knockback(i, j, knockback)?;
+            }
+        }
         Ok(())
     }
 

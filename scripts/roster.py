@@ -536,16 +536,23 @@ class Turn(a.Turn):
 
     def weapon_boon_contact(self, i, j, effect):
         """A Thunder Boon hit displaces its target along the incoming ground line."""
+        if not self.displace_ground(i, j, 5, {"thunder_push": 5}):
+            return False
+        reach = effect.get("max_range", math.inf) if effect.get("ranged") else self.people[i].get("reach", 5)
+        return self.distance(i) > reach
+
+    def displace_ground(self, i, j, feet, details):
+        """Push on the source–target ground line and apply genuine area entry."""
         if not self.present(j):
             return False
         attacker, origin = self.people[i]["position"], self.people[j]["position"]
         length = math.dist(attacker, origin)
-        event = dict(actor=i, target=j, thunder_push=5, origin=list(origin))
+        event = dict(actor=i, target=j, origin=list(origin), **details)
         if (not length or attacker[2] or origin[2] or not self.same_plane(i, j)
                 or any(k in self.u[j] for k in ("held_by", "holding", "entangled"))):
             self.events.append(dict(event, reason="unresolved forced movement"))
             return False
-        destination = [round(end + 5 * (end - start) / length, 3) for start, end in zip(attacker, origin)]
+        destination = [round(end + feet * (end - start) / length, 3) for start, end in zip(attacker, origin)]
         try:
             self.occupied_passages(j, origin, [destination], False)
         except ValueError:
@@ -560,8 +567,18 @@ class Turn(a.Turn):
         self.people[j]["position"] = destination
         self.events.append(dict(event, destination=destination))
         self.enter_areas(j, origin, destination)
-        reach = effect.get("max_range", math.inf) if effect.get("ranged") else self.people[i].get("reach", 5)
-        return self.distance(i) > reach
+        return True
+
+    def telekinetic_knockback(self, i, j, spec):
+        if not self.present(j):
+            return
+        if spec["large_target_exception"] and "telekinetic knockback" in self.c[j].get("effect_immunities", []):
+            self.events.append(dict(actor=i, target=j, telekinetic_knockback="immune"))
+            return
+        metres = self.die(5)
+        if self.displace_ground(i, j, metres * 3.28, {"telekinetic_knockback": metres}):
+            self.u[j]["prone"] = True
+            self.events.append(dict(actor=j, prone=True, source="telekinetic knockback"))
 
     def weapon_boon_maximum(self, j, event):
         """Necrotic Boon uses this strike's settled damage against a distinct HP track."""

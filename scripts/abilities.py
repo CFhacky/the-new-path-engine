@@ -2016,11 +2016,16 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         require(isinstance(e.get("kind"), str), "energy requires a type")
         if "ffg_hit" in e:
             hit = e["ffg_hit"]
-            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen"}
+            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback"}
                     and hit["location"] in ("body", "rolled") and type(hit.get("fatigue_pen", False)) is bool
                     and e.get("target") == "other" and e["kind"] in ("impact", "energy", "rending"),
                     "invalid 40K focus hit")
             integer(hit["pen"], 0)
+            if "knockback" in hit:
+                move = hit["knockback"]
+                require(e["kind"] == "impact" and isinstance(move, dict)
+                        and set(move) == {"large_target_exception"} and type(move["large_target_exception"]) is bool,
+                        "invalid telekinetic knockback")
         if "weapon_blast" in e:
             require(e["weapon_blast"] in ("individual", "shared") and e.get("center") == "other"
                     and type(e.get("radius")) is int and e["radius"] > 0
@@ -3440,6 +3445,9 @@ class Turn:
         self.events.append(event)
         return standing
 
+    def telekinetic_knockback(self, i, j, spec):
+        raise ValueError("telekinetic knockback requires the spatial roster")
+
     def spell_mod(self, i, e, stat):
         """Caster i's spellcasting modifiers (SPELL_STATS) that apply to
         effect e: the plain stat and each of the effect's spell tags."""
@@ -4484,6 +4492,8 @@ class Turn:
                 u["mods"].append(record)
             self.sync_scores(j)
         self.events.append(dict(actor=i, target=j, effect=op, value=value))
+        if op == "energy" and "knockback" in e.get("ffg_hit", {}):
+            self.telekinetic_knockback(i, j, e["ffg_hit"]["knockback"])
 
     def afflict(self, i, j, e, saved):
         """Damage over time on j. A successful save negates it, or leaves

@@ -250,6 +250,15 @@ reduces Armour 7 to 1, leaves 3 other DR and deals 8 per packet. Bolt of
 Change at effective PR 3 rolls six calibrated dice. The retained test lands
 21 raw damage, reduces Armour 5 to zero and applies 18 after other DR.
 
+Assail and the two Force Bolt editions now resolve knockback at 3, 4, and
+3 Degrees of Success respectively. A qualifying hit rolls 1d5 metres,
+moves the target away from the attacker along the clear ground line, and
+leaves it prone. A three-metre roll from 30 ft moves the target to 39.84 ft.
+Only War Assail and Black Crusade Force Bolt honor the source's discretionary
+large-target immunity when the scene declares it. The damage still resolves.
+Blocked paths, partial displacement, vertical paths, and restrained targets
+carry explicit movement gaps.
+
 The receipts also give adjudicated GURPS Will/HT checks, a 1d+2 equivalent
 for each source d10's mean, typed packets, and source action distinctions.
 All seven rows remain open for their recorded scopes. The principal gaps
