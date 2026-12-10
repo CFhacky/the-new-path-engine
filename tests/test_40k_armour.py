@@ -15,6 +15,7 @@ import kernel_bridge as bridge  # noqa: E402
 import roster  # noqa: E402
 from scripts.importers import translated  # noqa: E402
 from native_gate import kernel  # noqa: E402
+from test_native_turn import refusal  # noqa: E402
 
 WEARER = "examples/characters/controls/armour-wearer.json"
 SAVED_SPELL_FAILURE = {
@@ -54,6 +55,93 @@ class TranslatedArmour(unittest.TestCase):
                 self.assertEqual(report["card"]["skills"]["Listen"], 2)
                 fitted += 1
         self.assertGreaterEqual(fitted, 13)
+
+    def test_hospitaller_resists_only_nonpenetrating_toxins_disease_and_olfactory_fear(self):
+        for fitted in (False, True):
+            for kind, save, contexts, bonus in (
+                ("contact toxin", "fort", ["nonpenetrating_toxin_or_disease"], 2),
+                ("inhaled disease", "fort", ["nonpenetrating_toxin_or_disease"], 2),
+                ("penetrating toxin", "fort", ["injury_poison"], 0),
+                ("ordinary illness save", "fort", [], 0),
+                ("fear from a smell", "will", ["olfactory_fear"], 1),
+                ("visual fear", "will", ["visual_fear"], 0),
+            ):
+                with self.subTest(fitted=fitted, kind=kind):
+                    defender = WEARER + ("+tr-hospitaller-carapace" if fitted else "")
+                    state, _ = fight.build(["hobgoblin"], [defender], 0)
+                    state.update(order=[0, 1], tape=[[20, 11]], cursor=0)
+                    base = state["sheets"][1]["card"]["saves"][save]
+                    rule = dict(time="main", effects=[
+                        dict(op="mod", stat="dazed", target="other", value=1,
+                             save=save, dc=12 + base, contexts=contexts),
+                    ])
+                    fight._add_rule(state["sheets"][0], kind, rule, {})
+                    plan = {"main": kind, "swift": "pass"}
+                    expected, log = roster.step(copy.deepcopy(state), plan)
+                    with bridge.native(self.exe, "replay"):
+                        native, replay = bridge.turn(copy.deepcopy(state), plan)
+                    self.assertEqual((native, replay), (expected, log))
+                    event = next(e for e in replay["events"] if e.get("save") == save)
+                    self.assertEqual((event["roll"], event["bonus"]), (11, base + (bonus if fitted else 0)))
+                    dazed = any(m["stat"] == "dazed" for m in native["units"][1]["mods"])
+                    self.assertEqual(dazed, not (fitted and bonus))
+
+    def test_hospitaller_gurps_resistance_and_fright_cap(self):
+        for fitted in (False, True):
+            for context, skill, rolls, effective in (
+                ("nonpenetrating_toxin_or_disease", 11, [4, 4, 4], 13 if fitted else 11),
+                ("olfactory_fear", 12, [4, 4, 5], 13 if fitted else 12),
+                ("olfactory_fear", 17, [4, 5, 5], 13),
+                (None, 11, [4, 4, 4], 11),
+            ):
+                with self.subTest(fitted=fitted, context=context, skill=skill):
+                    wearer = WEARER + ("+tr-hospitaller-carapace" if fitted else "")
+                    state, _ = fight.build([wearer], ["hobgoblin"], 0)
+                    state.update(order=[0, 1], tape=[[6, face] for face in rolls], cursor=0)
+                    check = dict(op="native_check", skill=skill, effects=[])
+                    if context is not None:
+                        check["context"] = context
+                    fight._add_rule(state["sheets"][0], "Check exposure",
+                                    dict(time="main", effects=[check]), {})
+                    plan = {"main": "Check exposure", "swift": "pass"}
+                    expected = roster.step(copy.deepcopy(state), plan)
+                    with bridge.native(self.exe, "replay"):
+                        actual = bridge.turn(copy.deepcopy(state), plan)
+                    self.assertEqual(actual, expected)
+                    roll = next(e for e in actual[1]["events"] if e.get("system") == "GURPS")
+                    self.assertEqual((roll["roll_3d6"], roll["effective_skill"]), (sum(rolls), effective))
+                    self.assertEqual(roll["success"], sum(rolls) <= effective)
+
+    def test_volcanis_photo_visor_and_existing_energy_resistance_are_separate(self):
+        for fitted in (False, True):
+            for lighting in (["dark"], ["dark", "light"]):
+                with self.subTest(fitted=fitted, lighting=lighting):
+                    wearer = WEARER + ("+tr-volcanis-shroud" if fitted else "")
+                    state, _ = fight.build([wearer], ["hobgoblin"], 0, gap=30)
+                    observer, target = state["actors"]
+                    state.update(order=[0, 1], tape=[], cursor=0, zones=[
+                        dict(min=[-1, -1, -1], max=[31, 1, 1], tags=lighting),
+                    ])
+                    state["fixes"] = {observer["id"]: {target["id"]: target["position"]}}
+                    effects = [dict(op="mod", stat="ac", value=0, target="other")]
+                    fight._add_rule(state["sheets"][0], "Read target",
+                                    dict(time="main", needs_sight=True, effects=effects), {})
+                    plan = {"main": "Read target", "swift": "pass", "target": target["id"]}
+                    if fitted or "light" in lighting:
+                        expected = roster.step(copy.deepcopy(state), plan)
+                        with bridge.native(self.exe, "replay"):
+                            actual = bridge.turn(copy.deepcopy(state), plan)
+                        self.assertEqual(actual, expected)
+                        self.assertIn("Read target", [e.get("ability") for e in actual[1]["events"]])
+                    else:
+                        with bridge.native(self.exe, "replay"):
+                            failure, unchanged = refusal(bridge.turn, state, plan)
+                        self.assertTrue(unchanged)
+                        self.assertIn("requires sight of the target", failure)
+                    skin = roster.Turn(copy.deepcopy(state))
+                    self.assertEqual([skin.resistance(0, k) for k in ("fire", "acid", "cold")],
+                                     [3, 3, 0] if fitted else [0, 0, 0])
+                    self.assertFalse(skin.best_mod(0, "photon_flash_immune"))
 
     def test_holo_and_mecronid_use_the_saved_distinct_dexterity_frames(self):
         for item, ac, touch, cap in (

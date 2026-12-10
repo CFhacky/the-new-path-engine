@@ -380,6 +380,8 @@ MODS = {
     "optical_infravision",
     "night_visual_spot",
     "night_visual_vision",
+    "sealed_toxin_disease_ht",
+    "olfactory_fright_will",
     "night_visual_percentile",
     "photon_flash_immune",
     # d100 points (D100_TEST): Fate points to spend on re-rolls, and the
@@ -2100,6 +2102,7 @@ def validate_effect(e, pools, depth=0):
         if e["stat"] in ("concealment", "force_field", "field_overload"):
             integer(e["value"], 1, 100)
         if e["stat"] in ("optical_darkvision", "optical_infravision", "night_visual_spot",
+                         "sealed_toxin_disease_ht", "olfactory_fright_will",
                          "night_visual_vision", "night_visual_percentile", "photon_flash_immune"):
             integer(e["value"], 1)
         if e["stat"] in ("force_field", "field_overload"):
@@ -2126,7 +2129,9 @@ def validate_effect(e, pools, depth=0):
     if op in ("check", "opposed", "native_check", "quick_contest"):
         integer(e.get("modifier", 0))
         if "context" in e:
-            require(e["context"] == "night_visual_perception", "unknown check context")
+            require(e["context"] == "night_visual_perception" or (
+                op == "native_check" and e["context"] in ("nonpenetrating_toxin_or_disease", "olfactory_fear")
+            ), "unknown check context")
         if op == "check":
             integer(e["dc"])
         if op == "opposed":
@@ -4377,11 +4382,20 @@ class Turn:
             value = int(self.relocate(i, j, e))
         elif op in ("check", "native_check", "opposed"):
             modifier = e.get("modifier", 0)
-            night_vision = e.get("context") == "night_visual_perception"
-            if night_vision:
+            context = e.get("context")
+            label = "ability"
+            if context == "night_visual_perception":
                 stat = "night_visual_vision" if op == "native_check" else "night_visual_spot"
                 modifier += self.best_mod(j, stat)
-            label = "night visual perception" if night_vision else "ability"
+                label = "night visual perception"
+            elif context == "nonpenetrating_toxin_or_disease":
+                modifier += self.best_mod(j, "sealed_toxin_disease_ht")
+                label = "nonpenetrating toxin or disease"
+            elif context == "olfactory_fear":
+                modifier += self.best_mod(j, "olfactory_fright_will")
+                label = "olfactory Fright Check"
+                # Basic Set B360: an adjusted Fright Check cannot exceed 13.
+                modifier = min(modifier, 13 - e["skill"])
             if op == "native_check":
                 result = skill_check.check_gurps(label, e["skill"], modifier)
             else:

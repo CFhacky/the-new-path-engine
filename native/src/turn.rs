@@ -437,6 +437,7 @@ const MOD_STATS: &[&str] = &[
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload",
     "optical_darkvision", "optical_infravision", "night_visual_spot", "night_visual_vision",
+    "sealed_toxin_disease_ht", "olfactory_fright_will",
     "night_visual_percentile", "photon_flash_immune",
     // abilities.MODS DR_BYPASS: the wielder's enhancement against DR.
     "enhancement",
@@ -3410,7 +3411,9 @@ impl Turn {
                     let ok = e.get("target").map_or(true, |t| t == "self")
                         && e.get("modifier").map_or(true, is_int)
                         && e.get("context").map_or(true, |v| {
-                            op != "opposed" && v == "night_visual_perception"
+                            (op != "opposed" && v == "night_visual_perception")
+                                || (op == "native_check" && matches!(v.as_str(),
+                                    Some("nonpenetrating_toxin_or_disease" | "olfactory_fear")))
                         })
                         && match op {
                             "check" => number("dc"),
@@ -3528,6 +3531,7 @@ impl Turn {
                         mod_stat(stat)?;
                     }
                     if matches!(stat, "optical_darkvision" | "optical_infravision" | "night_visual_spot" | "night_visual_vision"
+                        | "sealed_toxin_disease_ht" | "olfactory_fright_will"
                         | "night_visual_percentile" | "photon_flash_immune")
                         && !e.get("value").and_then(Value::as_i64).is_some_and(|v| v > 0) {
                         return unsupported(format!("{stat} modifier on {name}"));
@@ -9405,12 +9409,22 @@ impl Turn {
                     None => 0,
                     Some(_) => int("modifier").ok_or_else(|| Stop::Unsupported(format!("{op} record")))?,
                 };
-                let label = if e.get("context") == Some(&json!("night_visual_perception")) {
-                    let stat = if op == "native_check" { "night_visual_vision" } else { "night_visual_spot" };
-                    modifier += self.best_mod(j, stat);
-                    "night visual perception"
-                } else {
-                    "ability"
+                let context = e.get("context").and_then(Value::as_str);
+                let label = match context {
+                    Some("night_visual_perception") => {
+                        let stat = if op == "native_check" { "night_visual_vision" } else { "night_visual_spot" };
+                        modifier += self.best_mod(j, stat);
+                        "night visual perception"
+                    }
+                    Some("nonpenetrating_toxin_or_disease") => {
+                        modifier += self.best_mod(j, "sealed_toxin_disease_ht");
+                        "nonpenetrating toxin or disease"
+                    }
+                    Some("olfactory_fear") => {
+                        modifier += self.best_mod(j, "olfactory_fright_will");
+                        "olfactory Fright Check"
+                    }
+                    _ => "ability",
                 };
                 let Some(subs) = e.get("effects").and_then(Value::as_array).cloned() else {
                     return unsupported(format!("{op} record"));
@@ -9419,6 +9433,9 @@ impl Turn {
                     let Some(skill) = int("skill") else {
                         return unsupported(format!("{op} record"));
                     };
+                    if context == Some("olfactory_fear") {
+                        modifier = modifier.min(13i64.saturating_sub(skill));
+                    }
                     let rolls = [self.die(6)?, self.die(6)?, self.die(6)?];
                     let total: i64 = rolls.iter().sum();
                     let effective = skill + modifier;

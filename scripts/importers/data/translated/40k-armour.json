@@ -190,12 +190,41 @@
    },
    "primitive": false,
    "category": "medium",
-   "spell_failure": 30
+   "spell_failure": 30,
+   "save_context": {
+    "nonpenetrating_toxin_or_disease": {
+     "fort": 2
+    },
+    "olfactory_fear": {
+     "will": 1
+    }
+   }
   },
   "gurps": {
    "name": "Hospitaller Carapace",
    "DR": "head 4, arms 5, torso 5, legs 5",
    "equipment_rule": "+2 HT against nonpenetrating toxins and disease; +1 Will against smell-based Fear. Helmet rebreather."
+  },
+  "rules": {
+   "Hospitaller Carapace": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "sealed_toxin_disease_ht",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.hospitaller.seal"
+     },
+     {
+      "op": "mod",
+      "stat": "olfactory_fright_will",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.hospitaller.incense"
+     }
+    ]
+   }
   },
   "basis": [
    "FFG Dark Heresy — Blood of Martyrs, printed p. 118, PDF p. 119. The retained Codex row is pinned above.",
@@ -204,10 +233,12 @@
    "AP 4 on the head, AP 5 elsewhere.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
    "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
-   "Saved per-item conversion 40k-arms/Hospitaller_Carapace.md: the worn armour contributes 30% arcane spell failure."
+   "Saved per-item conversion 40k-arms/Hospitaller_Carapace.md: the worn armour contributes 30% arcane spell failure.",
+   "Blood of Martyrs printed p. 118: +20 to resist nonpenetrating toxin or disease and +10 to Fear tests with a smell component. The saved item applies +2 Fortitude and +1 Will respectively, or +2 HT and +1 to a GURPS Fright Check. Both bindings require explicit contexts. An injury poison delivered through armour receives no protection from the seal.",
+   "GURPS Basic Set B360 caps adjusted Fright Check Will at 13. The contextual native check applies the cap after the armour's +1."
   ],
   "omitted": [
-   "resistance against nonpenetrating toxins/disease, smell-based Fear and rebreather",
+   "Integrated rebreather supply, elapsed use and recharge",
    "movement speed associated with the armour frame",
    "Full GURPS Gadget cost remains open"
   ]
@@ -484,10 +515,11 @@
    "Source AP 6 against fire or corrosives. The approved armour chassis difference is 3, used for fire and acid resistance.",
    "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
    "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
-   "Saved per-item conversion 40k-arms/Volcanis_Shroud.md: the worn armour contributes 20% arcane spell failure."
+   "Saved per-item conversion 40k-arms/Volcanis_Shroud.md: the worn armour contributes 20% arcane spell failure.",
+   "The source specifies a built-in photo-visor. Dark Heresy Core Rulebook printed p. 147 gives photo-visors the Dark Sight trait. The saved Shroud conversion uses 60 ft of ordinary darkvision from the 3.5e Goggles of Night analogue, equivalent to 20 yd in the shared GURPS roster. The item's source does not specify Good quality or photon-flash immunity."
   ],
   "omitted": [
-   "conditional native AP against corrosion, the all-tests Agility penalty and rebreather/photo-visor",
+   "conditional native AP against corrosion, the all-tests Agility penalty and integrated rebreather supply, elapsed use and recharge",
    "Full GURPS Gadget cost remains open"
   ],
   "rules": {
@@ -507,6 +539,13 @@
       "value": 3,
       "until": "encounter",
       "group": "tr.volcanis_shroud.acid"
+     },
+     {
+      "op": "mod",
+      "stat": "optical_darkvision",
+      "value": 60,
+      "until": "encounter",
+      "group": "tr.volcanis_shroud.photo_visor"
      }
     ]
    }
