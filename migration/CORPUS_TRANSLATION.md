@@ -254,8 +254,11 @@ All seven entries remain open. Current scope is one weapon in the caster's
 own hands and attacks that identify it. Additional weapons, another bearer,
 weapon-bound reaction coverage, cross-spell concentration exclusions, and
 GURPS point costing remain open. Necrotic additionally needs permanent
-maximum-HP loss equal to the whole hit's damage. Thunder needs a 5-ft push
-away from the strike on each hit, without a separate save.
+maximum-HP loss equal to the whole hit's damage. A Thunder hit on a clear
+ground path moves the target five feet directly away from the weapon
+strike without a separate save. The push checks the terrain and enters
+areas. Remaining swings stop if the target is out of reach. Collision,
+partial displacement, vertical direction and restraint cases remain open.
 [Weapon boon regressions](../tests/test_weapon_boons.py)
 
 ## Armour replacement, Fate, and natural healing

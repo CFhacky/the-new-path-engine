@@ -532,7 +532,36 @@ class Turn(a.Turn):
                 or any(forms[form].get("item") != item for form in rule["forms"])
                 or any(key in effect for key in ("spell", "touch", "damage_kind", "check_bonus"))):
             return None
-        return dict(kind=boon["kind"], value=boon["value"])
+        return {k: boon[k] for k in ("kind", "value", "hit_effect") if k in boon}
+
+    def weapon_boon_contact(self, i, j, effect):
+        """A Thunder Boon hit displaces its target along the incoming ground line."""
+        if not self.present(j):
+            return False
+        attacker, origin = self.people[i]["position"], self.people[j]["position"]
+        length = math.dist(attacker, origin)
+        event = dict(actor=i, target=j, thunder_push=5, origin=list(origin))
+        if (not length or attacker[2] or origin[2] or not self.same_plane(i, j)
+                or any(k in self.u[j] for k in ("held_by", "holding", "entangled"))):
+            self.events.append(dict(event, reason="unresolved forced movement"))
+            return False
+        destination = [round(end + 5 * (end - start) / length, 3) for start, end in zip(attacker, origin)]
+        try:
+            self.occupied_passages(j, origin, [destination], False)
+        except ValueError:
+            self.events.append(dict(event, reason="occupied forced route"))
+            return False
+        if not terrain.clear(self.zones, origin, destination, {"solid", "barrier"}) or any(
+            k != j and self.present(k) and self.same_plane(j, k) and self.people[k]["position"] == destination
+            for k in range(len(self.people))
+        ):
+            self.events.append(dict(event, reason="blocked forced route"))
+            return False
+        self.people[j]["position"] = destination
+        self.events.append(dict(event, destination=destination))
+        self.enter_areas(j, origin, destination)
+        reach = effect.get("max_range", math.inf) if effect.get("ranged") else self.people[i].get("reach", 5)
+        return self.distance(i) > reach
 
     def maintain_weapon_boons(self):
         for i, unit in enumerate(self.u):
@@ -2569,6 +2598,8 @@ class Turn(a.Turn):
             self.u[i]["weapon_boon"] = dict(item=item, rule=name, until=self.round + e["rounds"],
                                            kind=e["kind"], value=e["value"], level=e["level"],
                                            concentration=e["concentration"])
+            if "hit_effect" in e:
+                self.u[i]["weapon_boon"]["hit_effect"] = e["hit_effect"]
             self.d[i].watch = []
             self.events.append(dict(actor=i, weapon_boon=name, item=item, kind=e["kind"], value=e["value"]))
             return

@@ -1156,7 +1156,7 @@ def target_matches(card, m):
         not by_alignment
         or any(x in m["alignments"] for x in alignment_components(card.get("alignment") or "")))
 EXTRA = {
-    "weapon_boon": {"kind", "value", "rounds", "level", "concentration"},
+    "weapon_boon": {"kind", "value", "rounds", "level", "concentration", "hit_effect"},
     "summon": {"duration", "count", "concentration"},
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift",
              "seek"},
@@ -1883,9 +1883,11 @@ def validate_effect(e, pools, depth=0):
         require(e == {"op": "disarm", "target": "other"}, "disarm requires a selected opponent")
     if op == "weapon_boon":
         require(depth == 0, "a weapon boon must be cast directly")
-        require(set(e) == {"op", "kind", "value", "rounds", "level", "concentration"}
+        required = {"op", "kind", "value", "rounds", "level", "concentration"}
+        require(required <= set(e) <= required | {"hit_effect"}
                 and e["kind"] in ("fire", "cold", "electricity", "force", "negative", "psychic", "sonic")
-                and re.fullmatch(r"[1-5]d[68]", e["value"]) is not None,
+                and re.fullmatch(r"[1-5]d[68]", e["value"]) is not None
+                and ("hit_effect" not in e or e["kind"] == "sonic" and e["hit_effect"] == "push_5"),
                 "invalid typed weapon boon")
         integer(e["rounds"], 1, 10)
         integer(e["level"], 1, 9)
@@ -3810,6 +3812,9 @@ class Turn:
     def weapon_boon_rider(self, i, rule, effect):
         return None
 
+    def weapon_boon_contact(self, i, j, effect):
+        return False
+
     def start_effects(self, i):
         pass
 
@@ -5425,6 +5430,8 @@ class Turn:
             if event.get("defense_rolled") and "casting" in self.u[j]:
                 self.u[j]["casting"]["distracted"] = True
             self.struck(i, j, event, e)
+            displaced = ("dmg_rolls" in event and e.get("_boon_rider", {}).get("hit_effect") == "push_5"
+                         and self.weapon_boon_contact(i, j, e))
             if self.adaptive(j):
                 u["incoming"] = u.get("incoming", 0) + 1
             if self.form(j).get("limb") in t.crippled:
@@ -5514,6 +5521,8 @@ class Turn:
                         )
                     else:
                         self.profile(j, reply)
+            if displaced:
+                break
 
     def after_drop(self, i, j, e, bonus):
         # Two-actor encounters have no second target.

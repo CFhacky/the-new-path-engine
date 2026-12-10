@@ -1280,6 +1280,9 @@ fn valid_boon_damage(boon: &Map<String, Value>) -> bool {
             .is_some_and(|(n, sides, bonus)| (1..=5).contains(&n) && matches!(sides, 6 | 8) && bonus == 0)
         && boon.get("level").and_then(Value::as_i64).is_some_and(|n| (1..=9).contains(&n))
         && boon.get("concentration").and_then(Value::as_i64).is_some_and(|n| (-100000..=100000).contains(&n))
+        && boon.get("hit_effect").map_or(true, |value| {
+            value == "push_5" && boon.get("kind") == Some(&json!("sonic"))
+        })
 }
 
 fn truthy(v: &Value) -> bool {
@@ -3514,7 +3517,7 @@ impl Turn {
                     if depth != 0 {
                         return unsupported("a weapon boon must be cast directly");
                     }
-                    if e.len() != 6 || !valid_boon_damage(e)
+                    if e.len() != 6 + usize::from(e.contains_key("hit_effect")) || !valid_boon_damage(e)
                         || !e.get("rounds").and_then(Value::as_i64).is_some_and(|n| (1..=10).contains(&n)) {
                         return unsupported("weapon boon effect");
                     }
@@ -3814,7 +3817,9 @@ impl Turn {
             return unsupported("GURPS regeneration progress");
         }
         if let Some(boon) = u.get("weapon_boon") {
-            if boon.as_object().is_none_or(|record| record.len() != 7 || !valid_boon_damage(record))
+            if boon.as_object().is_none_or(|record| {
+                record.len() != 7 + usize::from(record.contains_key("hit_effect")) || !valid_boon_damage(record)
+            })
                 || !boon["until"].as_i64().is_some_and(|n| n >= 0)
                 || ["item", "rule"].iter().any(|key| boon[*key].as_str().is_none_or(py_blank)) {
                 return unsupported("weapon boon record");
@@ -5908,6 +5913,9 @@ impl Turn {
             "kind": effect["kind"], "value": effect["value"], "level": effect["level"],
             "concentration": effect["concentration"],
         });
+        if let Some(hit) = effect.get("hit_effect") {
+            self.s["units"][i]["weapon_boon"]["hit_effect"] = hit.clone();
+        }
         self.watch[i] = Some(Vec::new());
         self.event(json!({"actor": i, "weapon_boon": name, "item": item,
                            "kind": effect["kind"], "value": effect["value"]}));
@@ -5927,7 +5935,50 @@ impl Turn {
             || ["spell", "touch", "damage_kind", "check_bonus"].iter().any(|key| effect.get(*key).is_some()) {
             return None;
         }
-        Some(json!({"kind": boon["kind"], "value": boon["value"]}))
+        let mut part = json!({"kind": boon["kind"], "value": boon["value"]});
+        if let Some(hit) = boon.get("hit_effect") {
+            part["hit_effect"] = hit.clone();
+        }
+        Some(part)
+    }
+
+    fn thunder_boon_contact(&mut self, i: usize, j: usize, effect: &Value) -> R<bool> {
+        if !self.present(j) {
+            return Ok(false);
+        }
+        let (a, b) = (self.pos(i), self.pos(j));
+        let length = dist(a, b);
+        let origin = self.s["actors"][j]["position"].clone();
+        let mut event = json!({"actor": i, "target": j, "thunder_push": 5, "origin": origin});
+        if length == 0.0 || a[2] != 0.0 || b[2] != 0.0 || !self.same_plane(i, j)
+            || ["held_by", "holding", "entangled"].iter().any(|k| self.s["units"][j].get(*k).is_some()) {
+            event["reason"] = json!("unresolved forced movement");
+            self.event(event);
+            return Ok(false);
+        }
+        let dest = [0, 1, 2].map(|k| py_round3(b[k] + 5.0 * (b[k] - a[k]) / length));
+        let destination = json!(dest);
+        if self.occupied_passages(j, &origin, std::slice::from_ref(&destination), false).is_err() {
+            event["reason"] = json!("occupied forced route");
+            self.event(event);
+            return Ok(false);
+        }
+        if !self.clear(&origin, &destination, &["solid", "barrier"])
+            || (0..self.n).any(|k| k != j && self.present(k) && self.same_plane(j, k) && self.pos(k) == dest) {
+            event["reason"] = json!("blocked forced route");
+            self.event(event);
+            return Ok(false);
+        }
+        self.s["actors"][j]["position"] = destination.clone();
+        event["destination"] = destination.clone();
+        self.event(event);
+        self.enter_areas(j, &origin, &destination)?;
+        let reach = if effect["ranged"] == json!(true) {
+            effect["max_range"].as_f64().unwrap_or(f64::INFINITY)
+        } else {
+            self.reach(i)
+        };
+        Ok(self.dist(i, j) > reach)
     }
 
     fn maintain_weapon_boons(&mut self) -> R<()> {
@@ -11180,6 +11231,8 @@ impl Turn {
             }
         }
         self.struck(i, j, &x, e);
+        let displaced = x.contains_key("dmg_rolls") && e["_boon_rider"]["hit_effect"] == json!("push_5")
+            && self.thunder_boon_contact(i, j, e)?;
         if self.adaptive[j] {
             let incoming = self.s["units"][j].get("incoming").and_then(Value::as_i64).unwrap_or(0);
             self.s["units"][j]["incoming"] = json!(incoming + 1);
@@ -11293,7 +11346,7 @@ impl Turn {
                 }
             }
         }
-        Ok(true)
+        Ok(!displaced)
     }
 
     /// abilities.roll for a value that may be an int or a dice expression.

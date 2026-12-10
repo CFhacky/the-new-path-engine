@@ -145,3 +145,24 @@ class WeaponBoons(unittest.TestCase):
         rules["Sword"]["effects"][0]["on_hit"] = [boon]
         with self.assertRaisesRegex(fight.kernel_bridge.Unsupported, "cast directly"):
             fight.kernel_bridge.default_step(state, WAIT)
+
+    def test_thunder_hit_pushes_five_feet_and_stops_later_melee_swings(self):
+        tape = ORDINARY_HIT + [[6, 2]]
+        state = self.fixture(tape, spell="Thunder Boon", level=2)
+        state["sheets"][0]["rules"]["Sword"]["effects"][0]["offsets"] = [0, 0]
+        final, log = self.both(state, dict(main="Sword", swift="Cast Boon", target="Guard"))
+        pushed = next(e for e in log["events"] if "thunder_push" in e)
+        self.assertEqual((pushed["origin"], pushed["destination"]), ([5, 0, 0], [10, 0, 0]))
+        self.assertEqual(final["actors"][1]["position"], [10, 0, 0])
+        self.assertEqual(final["units"][1]["native"]["hp"], 93)
+        self.assertEqual(sum("damage_dealt" in e for e in log["events"]), 1)
+        self.assertEqual(log["dice"], tape)
+
+    def test_thunder_leaves_a_blocked_route_explicit_in_the_trace(self):
+        state = self.fixture(ORDINARY_HIT + [[6, 2]], spell="Thunder Boon", level=2)
+        state["zones"] = [dict(min=[7, -2, 0], max=[8, 2, 2], tags=["solid"])]
+        final, log = self.both(state, dict(main="Sword", swift="Cast Boon", target="Guard"))
+        pushed = next(e for e in log["events"] if "thunder_push" in e)
+        self.assertEqual(pushed["reason"], "blocked forced route")
+        self.assertEqual(final["actors"][1]["position"], [5, 0, 0])
+        self.assertEqual(final["units"][1]["native"]["hp"], 93)
