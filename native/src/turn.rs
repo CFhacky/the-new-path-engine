@@ -340,6 +340,8 @@ const UNIT_KEYS: &[&str] = &[
     "tb_dr",
     // abilities.Turn.d100_roll: Fate points spent on re-rolls.
     "fate_spent",
+    // encounter_handoff: a measured partial GURPS regeneration interval.
+    "gurps_regeneration_hours",
     // abilities RETEST: failed tests the tester rolls again each turn.
     "retests",
 ];
@@ -429,7 +431,7 @@ const RULE_TIMES: &[&str] = &[
 /// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
     "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
-    "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate", "ambush",
+    "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate", "gurps_regeneration_interval", "ambush",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload",
@@ -3779,6 +3781,9 @@ impl Turn {
         }
         if !u.get("form").is_some_and(|f| f.is_null() || f.is_string()) {
             return unsupported("form name");
+        }
+        if !u.get("gurps_regeneration_hours").map_or(true, |hours| hours.as_u64().is_some_and(|n| n > 0)) {
+            return unsupported("GURPS regeneration progress");
         }
         let mods = match u.get("mods").and_then(Value::as_array) {
             Some(m) => m,

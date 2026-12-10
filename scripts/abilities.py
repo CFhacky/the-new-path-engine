@@ -343,6 +343,7 @@ MODS = {
     "blind_fighting",
     "catfall",
     "natural_healing_rate",
+    "gurps_regeneration_interval",
     "ambush",
     "invisible",
     "trackless",
@@ -2083,6 +2084,8 @@ def validate_effect(e, pools, depth=0):
             require(not e.get("half"), "a score replacement cannot be halved")
         if e["stat"] == "dr":
             integer(e["value"], 0)
+        if e["stat"] == "gurps_regeneration_interval":
+            integer(e["value"], 1)
         if e["stat"] in ("concealment", "force_field", "field_overload"):
             integer(e["value"], 1, 100)
         if e["stat"] in ("optical_darkvision", "optical_infravision", "night_visual_spot",

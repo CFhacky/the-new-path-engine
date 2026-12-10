@@ -549,6 +549,13 @@
       "value": 2,
       "until": "encounter",
       "group": "tr.autosanguine.healing"
+     },
+     {
+      "op": "mod",
+      "stat": "gurps_regeneration_interval",
+      "value": 12,
+      "until": "encounter",
+      "group": "tr.autosanguine.dark_heresy.gurps"
      }
     ]
    }
@@ -556,14 +563,15 @@
   "gurps": {
    "trait": "Regeneration (Slow)",
    "points": 10,
-   "note": "Basic Set B80: restore 1 HP per 12 hours in addition to ordinary healing, to maximum HP. Persistent injury consequences remain."
+   "note": "Basic Set B80: the timed Regeneration effect restores 1 ordinary HP per 12 hours, to maximum HP, in addition to any separately resolved normal healing. Apply it on an explicit GURPS handoff with measured time and confirmed viability. Persistent injury consequences remain."
   },
   "basis": [
    "Dark Heresy Core Rulebook, printed p. 113 (PDF p. 114), indexed in the private Codex at PDF p. 111.",
    "Tier 5 baseline, no printed characteristic prerequisite. The source describes established implants.",
    "The source recovers at the lightly wounded rate and doubles its natural healing from one to two Damage per day.",
    "3.5e PH p. 146: double natural HP regained. One HP per level after a night becomes two; a full day of bed rest restores four per level. No accelerated per-turn healing, no extra nonlethal recovery, no removal of persistent injury consequences.",
-   "GURPS Basic Set B80: Slow Regeneration at 10 points recovers one HP per 12 hours."
+   "GURPS Basic Set B80: Slow Regeneration at 10 points recovers one HP per 12 hours.",
+   "The timed binding uses a GM-recorded GURPS rest interval. It carries the partial interval and does not resolve ordinary GURPS recovery, the bundled Rapid Healing HT bonus, or Regrowth. Basic Set B419 sets the automatic-death bound at minus five times maximum HP."
   ],
   "omitted": ["Timed GURPS Slow Regeneration across encounter handoffs."]
  },
@@ -583,6 +591,13 @@
       "value": 2,
       "until": "encounter",
       "group": "tr.autosanguine.healing"
+     },
+     {
+      "op": "mod",
+      "stat": "gurps_regeneration_interval",
+      "value": 12,
+      "until": "encounter",
+      "group": "tr.autosanguine.rogue_trader.gurps"
      }
     ]
    }
@@ -590,14 +605,15 @@
   "gurps": {
    "trait": "Regeneration (Slow)",
    "points": 10,
-   "note": "Basic Set B80: restore 1 HP per 12 hours in addition to ordinary healing, to maximum HP. Persistent injury consequences remain."
+   "note": "Basic Set B80: the timed Regeneration effect restores 1 ordinary HP per 12 hours, to maximum HP, in addition to any separately resolved normal healing. Apply it on an explicit GURPS handoff with measured time and confirmed viability. Persistent injury consequences remain."
   },
   "basis": [
    "Rogue Trader Core Rulebook, printed p. 94 (PDF p. 95), indexed in the private Codex at PDF p. 95.",
    "Tier 5 baseline, no printed characteristic prerequisite. The source describes established implants.",
    "The source recovers at the lightly wounded rate and doubles its natural healing from one to two Damage per day.",
    "3.5e PH p. 146: double natural HP regained. One HP per level after a night becomes two; a full day of bed rest restores four per level. No accelerated per-turn healing, no extra nonlethal recovery, no removal of persistent injury consequences.",
-   "GURPS Basic Set B80: Slow Regeneration at 10 points recovers one HP per 12 hours."
+   "GURPS Basic Set B80: Slow Regeneration at 10 points recovers one HP per 12 hours.",
+   "The timed binding uses a GM-recorded GURPS rest interval. It carries the partial interval and does not resolve ordinary GURPS recovery, the bundled Rapid Healing HT bonus, or Regrowth. Basic Set B419 sets the automatic-death bound at minus five times maximum HP."
   ],
   "omitted": ["Timed GURPS Slow Regeneration across encounter handoffs."]
  },
