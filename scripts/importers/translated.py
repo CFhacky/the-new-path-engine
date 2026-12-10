@@ -153,10 +153,14 @@ def armour_nonproficiency_change(card, armour):
 def check_armour(armour):
     """The 3.5e replacement chassis and native FFG hit-location values."""
     required = {"ac", "max_dex", "check_penalty", "points", "primitive"}
-    if not isinstance(armour, dict) or not required <= set(armour) <= required | {"save_context", "category"}:
+    if not isinstance(armour, dict) or not required <= set(armour) <= required | {"save_context", "category", "spell_failure"}:
         raise ValueError("armour needs an AC chassis and its FFG point map")
     if "category" in armour and armour["category"] not in ARMOUR_CATEGORIES:
         raise ValueError("unknown translated armour category")
+    if "spell_failure" in armour:
+        chance = armour["spell_failure"]
+        if type(chance) is not int or not 0 <= chance <= 100 or "category" not in armour:
+            raise ValueError("spell failure requires a percentage and an armour category")
     contexts = armour.get("save_context", {})
     if not isinstance(contexts, dict) or any(
         not isinstance(tag, str) or not re.fullmatch(r"[a-z][a-z_]*", tag)
@@ -246,9 +250,12 @@ def equip_armour(card, name, armour):
             card["skills"][skill] = total + change
         if nonproficiency:
             card["armor_nonproficiency"] = nonproficiency
-        if "category" in armour:
-            card["armor_category"] = armour["category"]
         card["armor_check_penalty"] = armour["check_penalty"]
+    if "category" in armour:
+        card["armor_category"] = armour["category"]
+    card.pop("armor_spell_failure", None)
+    if "spell_failure" in armour:
+        card["armor_spell_failure"] = armour["spell_failure"]
     for tag, changes in armour.get("save_context", {}).items():
         modifiers = card.setdefault("save_context", {}).setdefault(tag, {})
         for save, value in changes.items():

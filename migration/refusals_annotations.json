@@ -76,6 +76,13 @@
    "reference": "Both engines accept the source-bound heal effect carrying the true fate_recovery flag and the 1d5 source roll. The reference validator rejects other shapes."
   },
   {
+   "id": "vision-equipment-modifier",
+   "match": "^\\{stat\\} modifier on \\{name\\}$",
+   "context": "optical_darkvision",
+   "scope": "input guard",
+   "reference": "The source-bound optical range, night visual bonus and photon flash protection require positive integers. Both engines validate those fields before play."
+  },
+  {
    "id": "defender-flags",
    "match": "^defender\\ \\{k\\}$",
    "context": "all_out",

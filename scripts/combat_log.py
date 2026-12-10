@@ -462,6 +462,10 @@ def line(trace, entry, bound=None):
         verdict = "keeps" if e["concentration"] >= e["dc"] else "loses"
         return (f"{name(trace, e.get('actor'))} Concentration {e['concentration']} vs DC {e['dc']}: "
                 f"{verdict} {e.get('interrupted') or 'the casting'}")
+    if "spell_failure" in e:
+        outcome = "spell lost" if e["failed"] else "casting continues"
+        return (f"{name(trace, e['actor'])} casts {e['spell_failure']} in armour. "
+                f"Arcane spell failure roll {e['roll']} against {e['chance']}% ({outcome})")
     if "cancelled" in e:
         why = f" ({e['reason']})" if e.get("reason") else ""
         return f"{name(trace, e.get('actor'))}'s {e['cancelled']} is lost{why}"

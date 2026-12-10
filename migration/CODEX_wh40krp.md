@@ -187,6 +187,9 @@ ordinary HP up to maximum and leave persistent injury consequences in
 place.
 [GURPS Basic Set p. B80](https://www.pinpointcommercial.com/assets/pdf/GURPS%20-%204th%20Edition%20-%20Basic%20Set.pdf#page=82)
 
+The exercised handoff uses the 3.5e rest rule. The GURPS elapsed-time
+binding for the 12-hour recovery interval remains open.
+
 | Rank | Source | Codex PDF page | Talent printed/PDF page | SHA-256 of the private Codex block |
 |---:|---|---:|---|---|
 | 26 | Dark Heresy core | 111 | 113 / 114 | `736c560424fe918cb84bc2293a75901623b01646f412d77f5ee235d471220afb` |

@@ -240,7 +240,10 @@ def _casting(receipt):
     receipt = receipt or {}
     level = receipt.get("spell_level", receipt.get("power_level"))  # psionic powers
     if level is not None and "concentration" in receipt:
-        return dict(level=level, concentration=receipt["concentration"])
+        info = dict(level=level, concentration=receipt["concentration"])
+        if "armor_casting" in receipt:
+            info["armor_casting"] = receipt["armor_casting"]
+        return info
     return None
 
 
@@ -280,7 +283,7 @@ def _add_rule(report, label, rule, receipt):
     if rule.get("manual"):
         # Converters mark spells manual (cast only when chosen); like the
         # Codex spell converter, let the fighter's own tactics choose it.
-        rule["adaptive_use"] = True
+        rule.setdefault("adaptive_use", True)
     pools = dict(card.get("pools") or {})
     declared_pools = (receipt or {}).get("pools", {})
     for pool, spec in declared_pools.items():
@@ -296,6 +299,44 @@ def _add_rule(report, label, rule, receipt):
     if casting:
         report.setdefault("castings", {})[label] = casting
     card["policy"] = first_or_last(card.get("policy") or [], [label], report["rules"])
+
+
+def configure_rebreather(report, label, *, system, quality, spares, air_remaining):
+    """Bind played replacement actions to the stock on a compiled fight card."""
+    from scripts.exposure_gear import QUALITIES, SYSTEM_ACTION_SECONDS, canister_profile
+
+    record = (report["card"].get("noncombat") or {}).get(label, {})
+    profile = record.get("fields", {})
+    if profile.get("respiratory_mode") != "supply":
+        raise ValueError("A source-qualified rebreather is required")
+    if system not in SYSTEM_ACTION_SECONDS or quality not in QUALITIES:
+        raise ValueError("Use 3.5e or GURPS and a recorded craftsmanship grade")
+
+    capacity, turns = canister_profile(profile, quality)
+    if type(spares) is not int or spares < 0:
+        raise ValueError("Supply the number of available spare canisters")
+    if type(air_remaining) is not int or not 0 <= air_remaining <= capacity:
+        raise ValueError("Supply the actual remaining air in seconds")
+
+    air_pool = "rebreather.air"
+    spare_pool = "rebreather.spares"
+    current = report["card"].get("pools") or {}
+    if air_pool in current or spare_pool in current:
+        raise ValueError("A rebreather is already configured on this report")
+    source = {"name": f"{record['book']}, canister replacement", "sha256": record["text"]["sha256"]}
+    pools = {
+        air_pool: {"max": capacity, "current": air_remaining, "reset": "manual", "reset_source": source},
+        spare_pool: {"max": spares, "current": spares, "reset": "manual", "reset_source": source},
+    }
+    rule = dict(time="main", manual=True, adaptive_use=False, cost={spare_pool: 1},
+                effects=[dict(op="restore", pool=air_pool, value=capacity)])
+    if system == "3.5e":
+        rule["full_round"] = True
+    if turns > 1:
+        rule.update(seconds=turns, ready_time=True)
+    action = "Replace Canister"
+    _add_rule(report, action, rule, {"pools": pools})
+    return action
 
 
 TABLE_NOTES = []
