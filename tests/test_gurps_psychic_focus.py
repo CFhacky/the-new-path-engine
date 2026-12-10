@@ -93,3 +93,9 @@ class GurpsFocus(unittest.TestCase):
         for name, book in (("Doombolt", BC), ("Breathstealing Barrage", NAVIS)):
             with self.assertRaisesRegex(ValueError, "GURPS Focus barrage"):
                 translated.compile_native_focus(name, book=book, psy_rating=5, will=12)
+
+    def test_new_psychic_bolts_keep_their_unsupported_gurps_binding_open(self):
+        for name, book in (("Psychic Scream", BC), ("Psychic Scream", RT), ("Psychic Shriek", OW),
+                           ("Spontaneous Combustion", OW)):
+            with self.assertRaisesRegex(ValueError, "GURPS Focus is open"):
+                translated.compile_native_focus(name, book=book, psy_rating=5, will=12)

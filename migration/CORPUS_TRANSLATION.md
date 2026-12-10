@@ -259,9 +259,29 @@ Unnatural Toughness points, and the remaining 5 soak reduces a 21-point
 hit to 16. The Apostate Paragon's single Unnatural Toughness point caps
 that same Felling at 1. Older cards without the trait breakdown retain
 their standing soak and report the missing Felling input. Saved packets
-without Felling still replay with their original soak. The source's separate
-psychic bypass of Daemonic Toughness (printed p. 140, PDF p. 141), temporary
-Unnatural Toughness modifiers, and living-target Corruption remain open.
+without Felling still replay with their original soak. Temporary Unnatural
+Toughness modifiers and living-target Corruption remain open.
+
+The Black Crusade Daemonic trait excludes only its own Toughness bonus when
+the attack is psychic (printed p. 140, PDF p. 141). The stat-block importer
+now carries the separately named rank from 22 matching private export rows,
+20 with live soak bindings. The Mutilator still has no executable source
+weapon profile. The Burning Man (Tome of Fate printed p. 103, PDF p. 104)
+lists T 46, Unnatural Toughness (5), and Daemonic (2), which sum to 11,
+while its printed Total TB is 9. Its standing soak keeps that printed 9
+and the conflicting Daemonic contribution stays open.
+Ax’senaea (printed p. 359, PDF p. 360) has T 62, Unnatural Toughness (5),
+Daemonic (3), and 8 AP except the head. Bolt of Change at effective PR 3
+removes 8 AP with Pen 9, bypasses Daemonic 3, and removes 3 of the 5 Unnatural
+points with Felling. Base Toughness 6 and the remaining 2 Unnatural points
+reduce the retained 21-point hit to 13. Force Bolt with Pen 0 confirms that
+body AP 8 still applies and the unarmoured head has zero AP. Saved packets
+without the psychic marker retain their existing soak. The separate force
+weapon, holy attack, and Daemonic-attacker bypass cases remain open.
+The Warp Talon (Tome of Excess printed p. 109, PDF p. 110) has body AP 10,
+8 AP elsewhere, base Toughness 4, Unnatural Toughness 4 and Daemonic 2.
+The same Bolt of Change leaves 1 AP, 4 base Toughness and 1 Unnatural
+Toughness. The 21-point hit deals 15 damage.
 
 Only War Crush applies Snare rated half effective Psy Rating rounded down
 after the foe fails its opposed Toughness test (printed p. 234, PDF p. 235).
@@ -321,6 +341,67 @@ Both casts enforce source range and line of effect. The stationary
 action is playable. The GURPS Concentrate Step, other hit locations,
 barrage maneuvers, active Dodge, and downstream source riders remain
 in the open scopes. [GURPS Focus regressions](../tests/test_gurps_psychic_focus.py)
+
+## Follow-up single-target psychic bolts
+
+These source-pinned powers use the same 3.5e Fettered Focus check, half
+action, and 40K damage calibration. The Rogue Trader entry's Half Action
+comes from Table 6–4 (PDF p. 164). The edition-qualified spell selector
+keeps the two same-named Psychic Screams distinct.
+
+| Rank | Source and PDF page | Willpower modifier before PR | Source damage | Armour |
+|---:|---|---:|---|---|
+| 255 | Black Crusade Psychic Scream, 225 | −20 | 1d10 + 2 × PR Explosive | Always head, ordinary AP bypassed, warded AP retained |
+| 256 | Rogue Trader Psychic Scream, 165 | +0 | 1d10 + PR Impact | Worn AP bypassed |
+| 258 | Only War Psychic Shriek, 238 | +0 | 1d10 + 2 + 2 × PR Explosive | Pen 0 |
+| 308 | Only War Spontaneous Combustion, 235 | +10 | 1d10 + 2 + 2 × PR Energy | Pen 0 |
+
+Black Crusade Warp Weapon (PDF p. 153) preserves warded armour and
+Toughness. At effective PR 3 against head AP 8 and 3 non-armour DR, the
+retained 20-point Black Crusade hit deals 17 through ordinary armour and
+9 through warded armour. A hit that also triggers the engine's critical
+resolver keeps the same head location. The Rogue Trader hit has unqualified armour
+bypass and retains 3 non-armour DR on its own 14-point Impact packet.
+The two Only War packets roll the same calibrated `2d10+16` at effective
+PR 3 and keep their distinct damage types and Focus modifiers. Each
+entry retains its exact secondary rules in the
+[source receipts](../scripts/importers/data/translated/40k-psychic-focus.json).
+Black Crusade Shocking (printed p. 151, PDF p. 152) checks Toughness at
+−5 per effective Psy Rating immediately after contact, even if armour
+absorbs the damage. The printed Stunned condition (PDF p. 258) denies
+actions and reactions while keeping the target distinct from Helpless.
+At effective PR 3 against Toughness 45, a 44 against the modified 30
+fails by two degrees and the target loses two turns. The retained follow-up
+weapon hit verifies suppression of its active defense. The duration uses
+the existing target-turn boundary. Missing percentile Toughness is recorded
+while the primary damage still resolves. The incoming +20 WS/BS rule needs a
+source-tagged attack adapter and remains open, as does GURPS Shocking.
+
+Only War Psychic Shriek's Concussive (1) quality (PDF p. 170) tests
+Toughness at −10. The source-profile Chaos Space Marine's Toughness 48
+produces a target of 38. A roll of 57 causes two target turns of Stun.
+The Chaos Space Marine's matched stat block now imports its printed
+location armour (PDF p. 116) from the source-pinned repair. Body AP 10 plus
+TB 8 leaves 18 soak and takes 6 from the retained 24-point hit. The same
+attack to the head uses AP 8 plus TB 8 and deals 8. A positive hit records
+the independent Prone comparison as unresolved.
+It needs the target's effective source Strength Bonus including Unnatural
+Strength, and the source damage boundary with doubled dice and unscaled DR.
+
+Rogue Trader Psychic Scream (PDF p. 165) also tests Toughness at −5 per
+effective PR. Rogue Trader counts full 10-point failure margins (PDF
+p. 232) and adds one round of Stun on any failure. Against effective
+Toughness 30, a 31 has zero failure degrees and removes one turn. A 40
+has one failure degree and removes two turns. The retained fights verify
+both durations. The Rogue Trader Stunned rule (PDF p. 262) uses the same
+action and reaction suppression. Its incoming +20 WS/BS modifier is open.
+
+Flame ignition and vehicle effects remain open. Warp Weapon's
+separate force-field and cover-AP interactions also remain open.
+Rogue Trader's awareness-only targeting alternative remains open. Black
+Crusade and Only War require line of sight for these Psychic Bolts.
+The receipts provide GURPS equivalents. Live GURPS bindings for this
+group remain open.
 
 ## Seven weapon boons from the Almanac
 
@@ -551,14 +632,125 @@ weapon damage to zero, and that a miss or successful Parry gives no heat.
 The heat resolves in the same strike, including the strike that ends the
 encounter. A Noble critical tripled 9 physical damage and added the fire
 die's 5 once, for 32.
+Shiere's tested Magic Missile immunity prevents the SRD spell without
+rolling damage. A separate force packet still deals its 3 damage.
 The receipts include GURPS builds and preserve exceptional abilities,
 alternative weapons and sizes as open mechanics.
 
+### Rilmani, Tso, and elemental homunculi
+
+The [Rilmani and Tso receipts](../scripts/importers/data/translated/planescape-rilmani-tso.json)
+cover Argenach (rank 18), Aurumach (19), and Tso (29). Argenach uses one
++12 sword strike for 1d8+10 or one +12 fist strike for 1d10. Aurumach
+has three +17 sword attacks at 1d10+11 or three +14 fists at 2d8. The
+weapon enhancement is counted once in the printed bonuses. The AC 19
+Tso staff variant has two claws, a bite, and its staff in one full-round
+action. The retained damage sequence was 2, 3, 4, and 5. Its shield
+loadout and poison and paralysis remain open, as do exceptional Rilmani
+defences and powers.
+
+Shiere takes half cold damage and both Rilmani take half acid damage.
+The native resolver applies that fraction after saves and the strongest
+flat resistance. A 15-point cold packet saved to 7, lost 3 to flat
+resistance, then halved to 2. The source-specific checks also confirmed
+that the converse elements stay at full damage and electrical immunity
+still applies. GURPS limited Injury Tolerance pricing and execution
+remain open.
+
+The [elemental homunculus receipts](../scripts/importers/data/translated/planescape-elemental-homunculi.json)
+cover the Breather (rank 8) and Skin (9). The declared ash Breather
+protects breathing while held by the mouth. A fire-keyed worn Skin
+suppresses fire exposure damage to the wearer and leaves AC and DR
+unchanged. The scene tests verify the declared active interval and
+preserve exposure rolls after it ends. Alternate elemental variants,
+life and repair tracking, other Breather media, and the Skin's hit
+interception and exposure of outer equipment remain open.
+
+## Armour-Monger daily service
+
+The [Armour-Monger receipts](../scripts/importers/data/translated/40k-armour-monger.json)
+cover Black Crusade (talent rank 11), Deathwatch (12), and Only War (13).
+Each requires at least 60 minutes of the wearer's own daily maintenance.
+Black Crusade and Deathwatch improve normally protected locations by 2 AP.
+Only War improves them by 1 AP. A source-qualified `tr-armour-monger`
+selector accepts `=60` to record the opening day's service time.
+
+The tests compared 59 and 60 minutes separately for all three versions.
+At 60 minutes, Black Crusade Body AP 5 became 7, while the unprotected
+head stayed at zero. The retained Rust fight reduced the enhanced Body
+7 to 5 with Pen 2 and preserved 3 other DR, for total soak 8. A separate
+GURPS sheet applied Only War's +1 to worn DR and preserved its AC.
+Daily completion tracking, acquisition gates and GURPS pricing are open.
+
+## Infernal ammunition
+
+The [ammunition receipts](../scripts/importers/data/translated/5e-infernal-arrows.json)
+cover Arrow of Detonation (5e rank 58) and Arrow of Hellfire (59). A
+`translated_ammunition` sheet ability names the source, the equipped
+Medium bow form, pre-enhancement attack and damage totals, bow enhancement,
+and the stock pool. The shot consumes one arrow on either a hit or a miss.
+The higher bow or arrow enhancement applies once.
+
+Hellfire adds 2d8 fire on a hit. Detonation adds 3d8 sonic to the target
+and rolls a shared 2d8 sonic burst within 10 ft. The campaign dictionary
+maps the item's source Constitution save to Fortitude DC 15. A successful
+save halves the burst. In the retained fight, a 28-point direct hit was
+followed by a 15-point burst. The target failed its save and the ally
+exactly 10 ft away took 7 on success. The creature 15 ft away took no burst damage.
+The manual stock pool retained the spent arrow across the encounter handoff.
+
+The GURPS receipts price Accuracy and Puissance at 25 energy each for
+Hellfire and 100 each for Detonation (Magic p. 65, missile rate). They
+preserve the mean of each damage packet and the radius. Runtime GURPS,
+payload pricing, other bow variants, longer range penalties, and object
+impacts remain open.
+
+Arrow of Hellish Wailing (rank 60) triggers a separate Will DC 15 save for
+the target and each creature within 10 ft, including allies. The source
+specifies Wisdom DC 14. The campaign dictionary supplies the converted
+item save. A failed save gives the fear penalty, blocks declared movement
+segments toward the archer, and expires at the end of that creature's next
+own turn. The demonstrated case used Will rolls of 8 and 14. The affected
+creatures lost 2 on attacks while the fear lasted, and spent stock stayed
+at zero after replay. Compulsory escape planning, special escape actions,
+escalating fear conditions, persistence across encounters, and the GURPS
+binding remain open.
+
+## Conventional 40K melee weapons
+
+The [source receipts](../scripts/importers/data/translated/40k-conventional-melee.json)
+cover 12 ranked weapon entries from seven armoury tables. The two Axes and
+three Swords keep their edition-specific selectors. The hybrid fixture
+doubles the printed dice count, damage adds, and the Strength Bonus analogue.
+GURPS profiles use the vendored Basic Set weapon swing and add each source
+weapon's printed grade. The GURPS sheet uses its own ST and the declared
+weapon skill. The resulting attack runs under the existing hybrid skill
+band conversion.
+
+The Inquisitor's Handbook gives the two-handed Fervious Long-Sabre an
+explicit table-specific rule. Pen 2 applies only to Primitive armour. On
+modern armour the weapon doubles AP 4 to 8. On Primitive armour it reduces
+AP 4 to 2. In both cases the target's 3 other DR remains. The Dark Heresy
+Core erratum's general doubling rule stays available on other profiles.
+The Deathwatch Ceremonial Sword and Rogue Trader Ork Choppa use Pen 2. The
+provisional GURPS armour divisor (2) matches that reduction at reference
+DR 4. Strength minimums, alternate attacks, weapon-specific Parry,
+GURPS wounding multipliers, and edition-specific prerequisites are listed
+in the receipts. The Duelling Tulwar's free attack on Defensive Stance is
+still open. The tier and both target-system weapon profiles are provisional.
+
+Eleven higher-priority chain-weapon entries have matching recovered
+source blocks. Their existing source-scale importer can roll and discard
+the low Tearing die. The doubled-dice fixture has no adjudicated Tearing
+rule. The source-strength version and the conversion's doubled version
+have different roll distributions. Keep those eleven keys open pending the
+roll convention before using the scaled profile.
+
 ## Current queue coverage
 
-These batches cover 95 of the 2,763 distinct saved keys. There are 2,668
+These batches cover 122 of the 2,763 distinct saved keys. There are 2,641
 keys outside these batches, including the two original partial drafts.
-Of these 95 source-bound entries, 55 have an open mechanic recorded in
+Of these 122 source-bound entries, 82 have an open mechanic recorded in
 their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -568,11 +760,11 @@ installed and tested part remains available to the fight or scene loader.
 
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
-| 40K arms and armour | 493 | 16 | 477 |
+| 40K arms and armour | 493 | 28 | 465 |
 | 40K gear | 275 | 24 | 251 |
-| 40K psychic powers and adversaries | 386 | 7 | 379 |
-| 40K talents | 549 | 23 | 526 |
-| D&D 5e | 423 | 7 | 416 |
-| Other editions | 341 | 3 | 338 |
+| 40K psychic powers and adversaries | 386 | 11 | 375 |
+| 40K talents | 549 | 26 | 523 |
+| D&D 5e | 423 | 10 | 413 |
+| Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **95** | **2,668** |
+| **Total** | **2,763** | **122** | **2,641** |

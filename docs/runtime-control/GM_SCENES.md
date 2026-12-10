@@ -100,4 +100,16 @@ of the sealed suit's air. Deathwatch's source grade is `exceptional`. For
 poor lungs on a skill check, call `noncombat.check` with
 `bionic_lungs_quality="poor"` and declare `strenuous=True` where applicable.
 
+For a Planescape elemental homunculus, add `facts.elemental_homunculus` to
+the exposure procedure. Give the compiled `card` and its full `gear` label,
+the hazard's `route` and `medium`, and `active_from` on the exposure clock.
+Set `active_until` to the first tick when the item is no longer alive or in
+use. Omit it when the observed use continues through the preview tick.
+The Ash Breather selector `tr-homunculus-elemental-breather` protects
+`route="breathing", medium="ash"` while held near the mouth. The fire Skin
+selector `tr-homunculus-elemental-skin` protects
+`route="elemental_damage", medium="fire"` while worn. These are wearer
+exposure windows in either target system. Track damage to the Skin and any
+outer armour with the encounter rules.
+
 Played memory lives in the local journal. It has no authority to rewrite sources, read secrets into a civilian's head, post to Notion, spend resources or change XP. Promote campaign-level consequences through the existing change recorder. Run `python -m unittest discover -s tests -p "test_gm*.py" -v` for the integration suite, including a real MCP client restart when the SDK is installed.

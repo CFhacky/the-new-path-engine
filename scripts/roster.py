@@ -1618,6 +1618,14 @@ class Turn(a.Turn):
             for segment, dest in enumerate(route):
                 point(dest)
                 prev = x["position"]
+                for m in self.u[i]["mods"]:
+                    source = m["value"]
+                    if (m["stat"] != "frightened_source" or source == i or not 0 <= source < len(self.people)
+                            or not self.present(source) or not self.same_plane(i, source)):
+                        continue
+                    fear_at = self.people[source]["position"]
+                    towards = sum((a - f) * (b - a) for a, b, f in zip(prev, dest, fear_at)) < -1e-9
+                    require(not towards, "frightened creature cannot move closer to its source")
                 mode = "fly" if dest[2] or prev[2] else "speed"
                 speed = travel.get(mode, x.get(mode, 0))
                 if mode == "speed" and any(m["group"] == "haste.extra" for m in self.u[i]["mods"]):
@@ -2668,14 +2676,14 @@ class Turn(a.Turn):
         if e["op"] == "area":
             self.area(i, e)
             return
-        if e["op"] == "energy" and "radius" in e:
+        if e["op"] in ("energy", "frighten") and "radius" in e:
             primary = self.other(i)
-            center = self.people[primary if e.get("center") == "other" else i]["position"]
+            frightening = e["op"] == "frighten"
+            center = self.people[primary if frightening or e.get("center") == "other" else i]["position"]
             old = getattr(self, "pair", None)
             blast = e.get("weapon_blast")
-            if blast:
-                # FFG Blast hits each creature in the radius. Buy only one
-                # protection roll per hit, regardless of who aimed the weapon.
+            if blast or frightening:
+                # Contact bursts can reach allies as well as opponents.
                 candidates = [j for j in self.s["order"] if self.present(j) and self.same_plane(i, j)]
             else:
                 candidates = self.enemies(i)
@@ -2695,6 +2703,9 @@ class Turn(a.Turn):
                     if blast and self.force_field_miss(i, j):
                         continue
                     self.pair = {i: j, j: i}
+                    if frightening:
+                        self.frighten(i, j, e["dc"])
+                        continue
                     sub = dict(e)
                     sub.pop("radius")
                     sub.pop("weapon_blast", None)
@@ -2716,6 +2727,21 @@ class Turn(a.Turn):
         super().effect(i, e)
         if e["op"] == "dream_call":
             self.u[i]["dreams"][self.ids[self.other(i)]] = self.u[i]["dream"]
+
+    def frighten(self, i, j, dc):
+        card = self.c[j]
+        if (set(card.get("effect_immunities", ())) & {"fear", "frightened", "mind_affecting"}
+                or card.get("type", {}).get("type") in ("undead", "construct", "ooze", "plant", "vermin")):
+            self.events.append(dict(actor=j, immune="fear"))
+            return
+        if self.save(j, "will", dc, ("fear",)):
+            return
+        group = f"frightened.{i}"
+        unit = self.u[j]
+        unit["mods"] = [m for m in unit["mods"] if m["group"] != group]
+        expiry = a.mod_expiry(unit["turns"], 1, "end", False)
+        unit["mods"].append(dict(stat="frightened_source", value=i, group=group, until="end", expiry=expiry))
+        self.events.append(dict(actor=i, frightened=j, expires_at_own_turn_end=expiry))
 
     def lethal_trigger(self, j):
         available = [
@@ -2769,7 +2795,7 @@ class Turn(a.Turn):
                 saved = self.save(k, binding["save"], binding["dc"])
                 evade = False
                 halve = saved
-                if binding["success"] == "half" and binding["save"] == "ref" and not self.helpless(k):
+                if binding["success"] == "half" and binding["save"] == "ref" and not self.evasion_blocked(k):
                     improved = self.mod(k, "improved_evasion") > 0
                     evade = saved and (improved or self.mod(k, "evasion") > 0)
                     halve = saved or improved

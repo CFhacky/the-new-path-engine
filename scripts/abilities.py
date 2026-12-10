@@ -339,6 +339,7 @@ def power_exchange(amount, e):
 
 
 MODS = {
+    "frightened_source",
     "charge_accuracy",
     "blind_fighting",
     "catfall",
@@ -364,6 +365,7 @@ MODS = {
     "will",
     "skip",
     "dazed",
+    "ffg_stunned",
     "phase",
     "extra",
     # Initiative modifiers (Improved Initiative): read once, when the
@@ -1005,6 +1007,7 @@ KEYS = {
     "opportunity_exemption",
 }
 OPS = {
+    "frighten",
     "reflect",
     "inspect_resistance",
     "substitute",
@@ -1088,12 +1091,13 @@ def validate_creature_type(record):
 
 def validate_armour(card):
     """A card's "armour": {"points": n | {head, arms, body, legs: n},
-    "table": "40k" | "wfrp" (with a map), "primitive": bool}. The card's
+    "table": "40k" | "wfrp" (with a map), "primitive": bool,
+    "warp_warded": bool}. The card's
     "dr" already counts the body's points (fused_round.location_armour);
     a profile's pen and primitive act on them."""
     a = card["armour"]
     require(isinstance(a, dict) and "points" in a
-            and set(a) <= {"points", "table", "primitive"}, "invalid armour record")
+            and set(a) <= {"points", "table", "primitive", "warp_warded"}, "invalid armour record")
     points = a["points"]
     if isinstance(points, dict):
         require(set(points) == set(f.ARMOUR_LOCATIONS), "armour map names head, arms, body, legs")
@@ -1106,6 +1110,7 @@ def validate_armour(card):
         require("table" not in a, "uniform armour takes no hit location table")
         reference = points
     require(type(a.get("primitive", False)) is bool, "primitive must be boolean")
+    require(type(a.get("warp_warded", False)) is bool, "warp_warded must be boolean")
     require(integer(card.get("dr", 0), 0) >= reference, "dr must count the body's Armour Points")
 
 
@@ -1156,6 +1161,7 @@ def target_matches(card, m):
         not by_alignment
         or any(x in m["alignments"] for x in alignment_components(card.get("alignment") or "")))
 EXTRA = {
+    "frighten": {"radius"},
     "weapon_boon": {"kind", "value", "rounds", "level", "concentration", "hit_effect", "mind_affecting"},
     "summon": {"duration", "count", "concentration"},
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift",
@@ -1245,6 +1251,7 @@ EXTRA = {
         "requires_limb",
         "pen",
         "primitive",
+        "primitive_pen_only",
         "drop_lowest",
         "overcomes",
         "enhancement",
@@ -1918,6 +1925,10 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
     if "save" in e:
         require(e["save"] in ("fort", "ref", "will"), "invalid save")
         integer(e["dc"])
+    if op == "frighten":
+        require(set(e) == {"op", "target", "radius", "save", "dc"}
+                and e["target"] == "other" and e["save"] == "will", "invalid frightened burst")
+        integer(e["radius"], 1)
     if op == "summon":
         integer(e["duration"], 1)
         # SUMMON_COUNT: how many declared creatures one casting brings, an
@@ -2018,11 +2029,18 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         require(isinstance(e.get("kind"), str), "energy requires a type")
         if "ffg_hit" in e:
             hit = e["ffg_hit"]
-            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback", "felling", "snare"}
-                    and hit["location"] in ("body", "rolled") and type(hit.get("fatigue_pen", False)) is bool
-                    and e.get("target") == "other" and e["kind"] in ("impact", "energy", "rending"),
+            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback", "felling", "snare", "psychic", "ignore_armour", "stun_test"}
+                    and hit["location"] in ("body", "head", "rolled") and type(hit.get("fatigue_pen", False)) is bool
+                    and ("ignore_armour" not in hit or hit["ignore_armour"] in ("all", "mundane"))
+                    and type(hit.get("psychic", False)) is bool
+                    and e.get("target") == "other" and e["kind"] in ("impact", "energy", "rending", "explosive"),
                     "invalid 40K focus hit")
             integer(hit["pen"], 0)
+            if "stun_test" in hit:
+                stun = hit["stun_test"]
+                require(isinstance(stun, dict) and set(stun) == {"kind", "modifier"}
+                        and stun["kind"] in ("shocking", "concussive", "psychic_scream_stun"), "invalid 40K focus hit")
+                integer(stun["modifier"], -200, 0)
             if "felling" in hit:
                 integer(hit["felling"], 0)
             if "snare" in hit:
@@ -2261,12 +2279,15 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
                     or (type(d) is float and d in (0.5, 0.2, 0.1)), "invalid armor divisor")
             require("ray_cl" not in e and "damage_kind" not in e,
                     "an armor divisor acts on DR; this profile skips it")
-        if "pen" in e or "primitive" in e:
+        if "pen" in e or "primitive" in e or "primitive_pen_only" in e:
             # 40K Roleplay Penetration and the Primitive quality act on the
             # target card's "armour" (validate_armour), so not on a packet
             # that skips armour.
             integer(e.get("pen", 0), 0)
             require(type(e.get("primitive", False)) is bool, "primitive must be boolean")
+            if "primitive_pen_only" in e:
+                require(e["primitive_pen_only"] is True and e.get("primitive") and e.get("pen", 0) > 0,
+                        "Primitive-only Pen needs a Primitive weapon with positive Pen")
             require("ray_cl" not in e and "damage_kind" not in e,
                     "penetration and Primitive act on armour; this profile skips it")
         if "damage_kind" in e:
@@ -2773,18 +2794,20 @@ def validate(report):
             validate_armour(c)
         except (ValueError, KeyError, TypeError) as exc:
             errors.append("armour: " + str(exc))
-    if "unnatural_toughness" in c:
-        trait = c["unnatural_toughness"]
+    traits = [(name, c[name]) for name in ("unnatural_toughness", "daemonic_toughness") if name in c]
+    if traits:
         armour = c.get("armour")
         points = armour.get("points", 0) if isinstance(armour, dict) else 0
-        body = points["body"] if isinstance(points, dict) and "body" in points else points
+        body = points.get("body", 0) if isinstance(points, dict) else points
         try:
-            require(isinstance(trait, dict) and set(trait) == {"bonus", "source"}
-                    and isinstance(trait["source"], str) and bool(trait["source"].strip()),
-                    "Unnatural Toughness needs a sourced contribution to DR")
-            integer(trait["bonus"], 0, c.get("dr", 0) - body)
+            remaining = c.get("dr", 0) - body
+            for name, trait in traits:
+                require(isinstance(trait, dict) and set(trait) == {"bonus", "source"}
+                        and isinstance(trait["source"], str) and bool(trait["source"].strip()),
+                        f"{name.replace('_', ' ').title()} needs a sourced contribution to DR")
+                remaining -= integer(trait["bonus"], 0, remaining)
         except (ValueError, TypeError) as exc:
-            errors.append("Unnatural Toughness: " + str(exc))
+            errors.append("Toughness contributions: " + str(exc))
     if "alignment" in c:
         validate_alignment(c["alignment"])
     if "dr_bypass" in c:
@@ -3204,6 +3227,9 @@ def validate(report):
     for key, value in c.get("resistance", {}).items():
         if value != "immune":
             integer(value, 0)
+    half_damage = c.get("half_damage", [])
+    require(isinstance(half_damage, list) and all(kind in RESIST_ENERGIES for kind in half_damage)
+            and len(half_damage) == len(set(half_damage)), "invalid half-damage energy types")
     for k in ("repeat", "dodge", "touch", "sr", "reactions", "prepared_limit"):
         if k in c:
             integer(c[k], 0)
@@ -3421,6 +3447,9 @@ class Turn:
         total = mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
         if k in ("accuracy", "check.str", "check.dex"):
             total += self.c[i].get("armor_nonproficiency", 0)
+        if k in ("accuracy", "fort", "ref", "will", "skill.*", "check.*"):
+            if any(m["stat"] == "frightened_source" for m in self.u[i]["mods"]):
+                total -= 2
         return total
 
     def best_mod(self, i, stat):
@@ -3428,12 +3457,12 @@ class Turn:
         return max((m["value"] for m in self.u[i]["mods"] if m["stat"] == stat), default=0)
 
     def resistance(self, j, kind):
-        """j's resistance to damage of one kind: its card's entry, raised to
-        its highest "resist.<kind>" modifier (ENERGY_RESIST_MOD)."""
+        """j's resistance to one damage kind, plus its sourced half-damage rule."""
         card = self.c[j].get("resistance", {}).get(kind, 0)
         if card == "immune" or kind not in RESIST_ENERGIES:
             return card
-        return max([card] + [m["value"] for m in self.u[j]["mods"] if m["stat"] == "resist." + kind])
+        flat = max([card] + [m["value"] for m in self.u[j]["mods"] if m["stat"] == "resist." + kind])
+        return {"flat": flat, "half": True} if kind in self.c[j].get("half_damage", ()) else flat
 
     def focus_hit_soak(self, i, j, value, effect):
         """Keep AP separate from the target's non-armour DR on a Focus hit."""
@@ -3443,24 +3472,37 @@ class Turn:
         event = dict(actor=i, target=j, focus_hit=value, pen=pen, kind=effect["kind"])
         armour = self.c[j].get("armour")
         ap = reference = 0
+        if hit["location"] == "head":
+            event["location"] = "head"
         if armour is None:
             event.update({"armour_unresolved": True} if standing else {"points": 0})
         else:
             points = armour["points"]
-            face = None
+            face = lookup = None
             if isinstance(points, dict):
-                if hit["location"] == "body":
+                if hit["location"] == "body" or (hit["location"] == "rolled" and hit.get("ignore_armour") == "all"):
                     points = points["body"]
+                elif hit["location"] == "head":
+                    lookup = 1
                 else:
-                    face = self.die(100)
+                    face = lookup = self.die(100)
             location, ap, reference = f.location_armour(
-                points, armour.get("table"), face, pen, False, bool(armour.get("primitive")))
+                points, armour.get("table"), lookup, pen, False, bool(armour.get("primitive")))
+            mode = hit.get("ignore_armour")
+            if mode == "all" or (mode == "mundane" and not armour.get("warp_warded")):
+                event["armour_bypassed"] = True
+                ap = 0
             event["points"] = ap
             if face is not None:
                 event.update(location=location, location_d100=face)
             elif hit["location"] == "body":
                 event["location"] = "body"
         other = max(0, standing - reference)
+        daemonic = self.c[j].get("daemonic_toughness")
+        if hit.get("psychic") and daemonic is not None:
+            bypass = min(daemonic["bonus"], other)
+            other -= bypass
+            event["daemonic_toughness_bypassed"] = bypass
         if "felling" in hit:
             event["felling"] = hit["felling"]
             trait = self.c[j].get("unnatural_toughness")
@@ -3554,8 +3596,11 @@ class Turn:
         return characteristic_bonus_delta(self.c[i], mods, "s") if e["sb_damage"] else 0
 
     def disabled(self, i):
-        """No actions: helpless, or dazed (DAZED above)."""
-        return self.helpless(i) or self.mod(i, "dazed") > 0
+        """No actions while helpless, stunned, or dazed."""
+        return self.evasion_blocked(i) or self.mod(i, "dazed") > 0
+
+    def evasion_blocked(self, i):
+        return self.helpless(i) or self.mod(i, "ffg_stunned") > 0
 
     def helpless(self, i, *, ignoring_snare=False):
         """Turn suppression that also takes the defenses (evasion)."""
@@ -3768,7 +3813,7 @@ class Turn:
         if (self.disabled(i) and not (w in ("save", "pre_save") and a.get("free"))) or self.done():
             if self.d[i].incapacitated:
                 return self.reject("critical turn suppression")
-            if self.mod(i, "skip") or self.mod(i, "dazed"):
+            if self.mod(i, "skip") or self.mod(i, "dazed") or self.mod(i, "ffg_stunned"):
                 return self.reject("turn suppressed by active effect")
             return self.reject("encounter ended")
         if any(e.get("from_pool") and not u["left"][e["from_pool"]] for e in a["effects"]):
@@ -4388,7 +4433,7 @@ class Turn:
             self.events.append(dict(actor=i, adapted=saved))
             return
         window = bool(op == "energy" and e.get("half") and e.get("save") == "ref"
-                      and not self.helpless(j))
+                      and not self.evasion_blocked(j))
         outcome = save_outcome(bool(saved), bool(e.get("half")), window,
                                window and self.mod(j, "evasion") > 0,
                                window and self.mod(j, "improved_evasion") > 0)
@@ -4422,7 +4467,10 @@ class Turn:
             if value and j != i:
                 self.s["score"][i] += 1
             if d.hp <= 0 and not d.critical_immune and not self.form(j).get("critical_immune"):
-                loc, _ = f.draw_location(d)
+                if e.get("ffg_hit", {}).get("location") == "head" and not d.no_head:
+                    loc = "Head"
+                else:
+                    loc, _ = f.draw_location(d)
                 severity = f.roll_die(6)
                 consequence = f.critical_consequence(loc, severity, value, d.max_hp, d.no_brain)
                 d.apply_consequence(consequence)
@@ -4524,8 +4572,12 @@ class Turn:
         self.events.append(dict(actor=i, target=j, effect=op, value=value))
         if op == "energy" and "knockback" in e.get("ffg_hit", {}):
             self.telekinetic_knockback(i, j, e["ffg_hit"]["knockback"])
-        if op == "energy" and "snare" in e.get("ffg_hit", {}) and self.present(j) and d.hp > 0 and not u["conceded"]:
-            self.snare(i, j, e["ffg_hit"]["snare"])
+        if op == "energy" and self.present(j) and d.hp > 0 and not u["conceded"]:
+            hit = e.get("ffg_hit", {})
+            if "snare" in hit:
+                self.snare(i, j, hit["snare"])
+            if "stun_test" in hit:
+                self.ffg_stun(i, j, hit["stun_test"], value)
 
     def afflict(self, i, j, e, saved):
         """Damage over time on j. A successful save negates it, or leaves
@@ -4845,6 +4897,36 @@ class Turn:
         event[prefix + "result"] = "success" if success else "failure"
         event[prefix + "degrees"] = degrees
         return success, degrees, target, face
+
+    def ffg_stun(self, i, j, spec, damage):
+        """A source Toughness test that suppresses actions and active defenses."""
+        kind = spec["kind"]
+        event = dict(actor=i, tester=j, test="t", kind=kind, modifier=spec["modifier"])
+        if kind == "concussive" and damage > 0:
+            event["prone_check_unresolved"] = True
+        if "stun" in self.c[j].get("effect_immunities", []):
+            event["result"] = "immune"
+        elif "t" not in self.c[j].get("characteristics", {}):
+            event["result"] = "missing Toughness"
+        else:
+            rogue_trader = kind == "psychic_scream_stun"
+            style = "tens" if rogue_trader else "plus_one"
+            success, degrees, _, _ = self.d100_roll(j, "t", kind, spec["modifier"], style, event)
+            if not success:
+                rounds = degrees + int(rogue_trader)
+                self.apply_ffg_stun(j, rounds)
+                event["stunned_rounds"] = rounds
+        self.events.append(event)
+
+    def apply_ffg_stun(self, j, rounds):
+        unit = self.u[j]
+        current = j == self.i and self.s.get("stun_duration") == "current"
+        expiry = mod_expiry(unit["turns"], rounds, "end", current)
+        previous = next((m for m in unit["mods"] if m["group"] == "40k.stunned"), None)
+        if previous is None:
+            unit["mods"].append(dict(stat="ffg_stunned", value=1, group="40k.stunned", until="end", expiry=expiry))
+        else:
+            previous["expiry"] = max(previous["expiry"], expiry)
 
     def snare(self, i, j, rating):
         scores = self.c[j].get("characteristics", {})
@@ -5230,9 +5312,10 @@ class Turn:
                     return
                 points = armour["points"]
                 face = f.roll_die(100) if isinstance(points, dict) else None
+                primitive_armour = bool(armour.get("primitive"))
+                pen = e.get("pen", 0) if primitive_armour or not e.get("primitive_pen_only") else 0
                 location, ap, reference = f.location_armour(
-                    points, armour.get("table"), face, e.get("pen", 0),
-                    bool(e.get("primitive")), bool(armour.get("primitive")))
+                    points, armour.get("table"), face, pen, bool(e.get("primitive")), primitive_armour)
                 t.dr = divide_dr(max(0, standing_dr - reference + ap), divisor)
                 armour_hit = dict(points=ap, dr=t.dr)
                 if face is not None:
@@ -5496,7 +5579,8 @@ class Turn:
             old_immune = t.critical_immune
             t.critical_immune = old_immune or self.form(j).get("critical_immune", False)
             was = t.all_out
-            t.all_out = was or bool(self.mod(j, "skip"))
+            ffg_stunned = self.mod(j, "ffg_stunned") > 0
+            t.all_out = was or bool(self.mod(j, "skip")) or ffg_stunned
             # resolve_strike reads the defender's DR; an active "dr"
             # modifier raises it for this strike only.
             card_dr = t.dr
@@ -5511,6 +5595,8 @@ class Turn:
                 )
             finally:
                 t.dr = card_dr
+            if ffg_stunned and event.get("defense_note", "").startswith(f"{t.name} is All-Out this round"):
+                event["defense_note"] = f"{t.name} is Stunned - no active defenses."
             if armour_hit is not None:
                 event["armour"] = armour_hit
             if overcome and "dr_applied" in event:
@@ -5576,7 +5662,7 @@ class Turn:
                 and e.get("contact")
             ):
                 for sub in e["contact"]:
-                    if not self.done():
+                    if sub["op"] == "frighten" or not self.done():
                         self.effect(i, sub)
             damaging = event["damage_dealt"] + event.get("fury", {}).get("bonus_damage", 0) > 0
             if declared is not None and not damaging:
@@ -5823,7 +5909,8 @@ class Turn:
                 u["left"][k] = n
             recharge_rolls(i, self.rules[i], u, self.events)
             cannot_act = (actor.begin_own_turn() or self.helpless(i, ignoring_snare=True)
-                          or self.mod(i, "dazed") > 0 or bool(self.mod(i, "forgo_turn")))
+                          or self.mod(i, "dazed") > 0 or self.mod(i, "ffg_stunned") > 0
+                          or bool(self.mod(i, "forgo_turn")))
             skipped = cannot_act or "snare" in u
             if skipped and self.s.get("trace_choices"):
                 causes = ["incapacitated"] if actor.incapacitated else []
@@ -5832,7 +5919,7 @@ class Turn:
                 causes.extend(
                     m["group"]
                     for m in u["mods"]
-                    if m["stat"] in ("skip", "dazed", "forgo_turn") and m["value"] > 0
+                    if m["stat"] in ("skip", "dazed", "ffg_stunned", "forgo_turn") and m["value"] > 0
                 )
                 self.events.append(dict(actor=i, turn_suppression=sorted(set(causes))))
             if skipped and "casting" in u:
