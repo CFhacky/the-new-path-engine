@@ -343,6 +343,7 @@ MODS = {
     "blind_fighting",
     "catfall",
     "natural_healing_rate",
+    "gurps_regeneration_interval",
     "ambush",
     "invisible",
     "trackless",
@@ -1032,6 +1033,7 @@ OPS = {
     "cancel",
     "remove",
     "relocate",
+    "weapon_boon",
     "summon",
     "dismiss",
     "area",
@@ -1152,6 +1154,7 @@ def target_matches(card, m):
         not by_alignment
         or any(x in m["alignments"] for x in alignment_components(card.get("alignment") or "")))
 EXTRA = {
+    "weapon_boon": {"kind", "value", "rounds", "level", "concentration"},
     "summon": {"duration", "count", "concentration"},
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift",
              "seek"},
@@ -1876,6 +1879,15 @@ def validate_effect(e, pools, depth=0):
     require(e.get("target", "self") in ("self", "other"), "invalid target")
     if op == "disarm":
         require(e == {"op": "disarm", "target": "other"}, "disarm requires a selected opponent")
+    if op == "weapon_boon":
+        require(depth == 0, "a weapon boon must be cast directly")
+        require(set(e) == {"op", "kind", "value", "rounds", "level", "concentration"}
+                and e["kind"] in ("fire", "cold", "electricity", "force", "negative", "psychic", "sonic")
+                and re.fullmatch(r"[1-5]d[68]", e["value"]) is not None,
+                "invalid typed weapon boon")
+        integer(e["rounds"], 1, 10)
+        integer(e["level"], 1, 9)
+        integer(e["concentration"])
     if "reflect_tag" in e:
         require(
             e["reflect_tag"] in ("charm", "fear", "command")
@@ -2083,6 +2095,8 @@ def validate_effect(e, pools, depth=0):
             require(not e.get("half"), "a score replacement cannot be halved")
         if e["stat"] == "dr":
             integer(e["value"], 0)
+        if e["stat"] == "gurps_regeneration_interval":
+            integer(e["value"], 1)
         if e["stat"] in ("concealment", "force_field", "field_overload"):
             integer(e["value"], 1, 100)
         if e["stat"] in ("optical_darkvision", "optical_infravision", "night_visual_spot",
@@ -3788,6 +3802,9 @@ class Turn:
     def begin_effects(self, i, name):
         return True
 
+    def weapon_boon_rider(self, i, rule, effect):
+        return None
+
     def start_effects(self, i):
         pass
 
@@ -3992,10 +4009,14 @@ class Turn:
                 e = dict(e, groups=[purge_group])
             if w == "main" and i == self.i and getattr(self, "charge_attack", None) == name:
                 e = dict(e, accuracy=e["accuracy"] + 2 + self.mod(i, "charge_accuracy"), offsets=[0])
-            if e["op"] == "summon":
+            if e["op"] in ("summon", "weapon_boon"):
                 # The record keeps the rule that fired: its spell level sets
                 # the casting's Concentration DC and a dismissal names it.
                 e = dict(e, _rule=name)
+            if e["op"] == "profile":
+                boon = self.weapon_boon_rider(i, a, e)
+                if boon:
+                    e = dict(e, _boon_rider=boon)
             self.effect(i, dict(e, _spent_slot=True) if "opening" in a else e)
         if a.get("fatigue"):
             u["fatigue"] = u.get("fatigue", 0) + a["fatigue"]
@@ -4125,6 +4146,7 @@ class Turn:
         op = e["op"]
         require(op != "disarm", "weapon disarm requires the spatial roster")
         require(op not in ("summon", "dismiss"), "summoning requires the spatial roster")
+        require(op != "weapon_boon", "weapon boons require the spatial roster")
         j = self.other(i) if e.get("target") == "other" else i
         u = self.u[j]
         d = self.d[j]
@@ -5120,6 +5142,8 @@ class Turn:
             def riders():
                 packets = []
                 parts = list(e.get("riders", []))
+                if e.get("_boon_rider"):
+                    parts.append(e["_boon_rider"])
                 if punishing:
                     parts.append(dict(kind="physical", value="1d6"))
                 if precision:
@@ -5139,7 +5163,7 @@ class Turn:
                     parts += crit_rider_parts(e)
                 for part in parts:
                     kind = part["kind"]
-                    raw = max(0, roll(part["value"]) - int(beyond_close and part is e["riders"][0]))
+                    raw = max(0, roll(part["value"]) - int(beyond_close and part is (e.get("riders") or [None])[0]))
                     resistance = self.resistance(j, kind)
                     if (
                         kind == "electricity"
@@ -5255,6 +5279,7 @@ class Turn:
                     and (
                         punishing
                         or e.get("riders")
+                        or e.get("_boon_rider")
                         or e.get("crit_riders")
                         or e.get("precision")
                         or self.mod(i, "sovereignty")

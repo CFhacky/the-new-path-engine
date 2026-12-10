@@ -1,0 +1,209 @@
+{
+ "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Fire Boon": {
+  "sha256": [
+   "d2f6b3f64e4dd861e72e6c8b0fd2f2a315708633ae0ae39fac60ec4c3cc82374"
+  ],
+  "tier": 5,
+  "kind": "weapon_boon",
+  "boon": {
+   "level": 1,
+   "damage_type": "fire",
+   "die": 6
+  },
+  "gurps": {
+   "trait": "Imbue analogue [ADJUDICATED]",
+   "manoeuvre": "Concentrate and touch the subject weapon; maintain for up to 60 seconds.",
+   "damage": "1d burning",
+   "application": "Use the campaign’s Follow-Up (+0%) damage structure on a hit by the selected carrier weapon. Each two additional ritual levels adds one carrier and one additional damage unit. One d8 maps to 1d+1 by mean. See Power-Ups 1: Imbuements for the chosen-weapon anchor.",
+   "cost_status": "Per-spell advantage or ritual-point costing remains open."
+  },
+  "basis": [
+   "Queue rank 377. Mordenkainen’s Almanac of Adventurers chapter 7, printed p. 80, PDF p. 82, and matching private Codex block digest.",
+   "The source uses a bonus action, touch, verbal and somatic components, and weapon-specific extra damage for up to one minute. The 3.5e conversion uses a swift cast and ten rounds.",
+   "Spend one supplied slot of at least level 1. Deal 1d6 extra fire damage per successful hit, and add one die per two effective slot levels above the base. This is a separate typed damage rider and uses the 3.5e extra-damage convention on critical hits.",
+   "For the transferred duration use 3.5e Concentration with DC 10 + damage taken + effective spell level. Keep only the most recent weapon boon for the caster. This conversion preserves attacking during the spell’s lifespan."
+  ],
+  "omitted": [
+   "Spells may affect other wielders and additional weapons. The engine currently supports one sourced weapon presently equipped by the caster.",
+   "Weapon-bound reactions and transfer to a different bearer remain open. The translated duration uses an active one-boon limit; the roster does not identify every other concentration effect for mutual exclusion."
+  ]
+ },
+ "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Force Boon": {
+  "sha256": [
+   "d5d15e0b3b766e9c6c2bad275769f19fa306b073326714daaade0cda9553024d"
+  ],
+  "tier": 4,
+  "kind": "weapon_boon",
+  "boon": {
+   "level": 3,
+   "damage_type": "force",
+   "die": 8
+  },
+  "gurps": {
+   "trait": "Imbue analogue [ADJUDICATED]",
+   "manoeuvre": "Concentrate and touch the subject weapon; maintain for up to 60 seconds.",
+   "damage": "1d+1 crushing force with Armor Divisor (2)",
+   "application": "Use the campaign’s Follow-Up (+0%) damage structure on a hit by the selected carrier weapon. Each two additional ritual levels adds one carrier and one additional damage unit. One d8 maps to 1d+1 by mean. See Power-Ups 1: Imbuements for the chosen-weapon anchor.",
+   "cost_status": "Per-spell advantage or ritual-point costing remains open."
+  },
+  "basis": [
+   "Queue rank 381. Mordenkainen’s Almanac of Adventurers chapter 7, printed p. 80, PDF p. 82, and matching private Codex block digest.",
+   "The source uses a bonus action, touch, verbal and somatic components, and weapon-specific extra damage for up to one minute. The 3.5e conversion uses a swift cast and ten rounds.",
+   "Spend one supplied slot of at least level 3. Deal 1d8 extra force damage per successful hit, and add one die per two effective slot levels above the base. This is a separate typed damage rider and uses the 3.5e extra-damage convention on critical hits.",
+   "For the transferred duration use 3.5e Concentration with DC 10 + damage taken + effective spell level. Keep only the most recent weapon boon for the caster. This conversion preserves attacking during the spell’s lifespan."
+  ],
+  "omitted": [
+   "Spells may affect other wielders and additional weapons. The engine currently supports one sourced weapon presently equipped by the caster.",
+   "Weapon-bound reactions and transfer to a different bearer remain open. The translated duration uses an active one-boon limit; the roster does not identify every other concentration effect for mutual exclusion."
+  ]
+ },
+ "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|IcE BOON": {
+  "sha256": [
+   "8b920ca4fe5bd26ea33a3bfdcfebf4916719f56edddfa81e6bb417a2b352f790"
+  ],
+  "tier": 5,
+  "kind": "weapon_boon",
+  "boon": {
+   "level": 1,
+   "damage_type": "cold",
+   "die": 6
+  },
+  "gurps": {
+   "trait": "Imbue analogue [ADJUDICATED]",
+   "manoeuvre": "Concentrate and touch the subject weapon; maintain for up to 60 seconds.",
+   "damage": "1d cold burning",
+   "application": "Use the campaign’s Follow-Up (+0%) damage structure on a hit by the selected carrier weapon. Each two additional ritual levels adds one carrier and one additional damage unit. One d8 maps to 1d+1 by mean. See Power-Ups 1: Imbuements for the chosen-weapon anchor.",
+   "cost_status": "Per-spell advantage or ritual-point costing remains open."
+  },
+  "basis": [
+   "Queue rank 387. Mordenkainen’s Almanac of Adventurers chapter 7, printed p. 80, PDF p. 82, and matching private Codex block digest.",
+   "The source uses a bonus action, touch, verbal and somatic components, and weapon-specific extra damage for up to one minute. The 3.5e conversion uses a swift cast and ten rounds.",
+   "Spend one supplied slot of at least level 1. Deal 1d6 extra cold damage per successful hit, and add one die per two effective slot levels above the base. This is a separate typed damage rider and uses the 3.5e extra-damage convention on critical hits.",
+   "For the transferred duration use 3.5e Concentration with DC 10 + damage taken + effective spell level. Keep only the most recent weapon boon for the caster. This conversion preserves attacking during the spell’s lifespan."
+  ],
+  "omitted": [
+   "Spells may affect other wielders and additional weapons. The engine currently supports one sourced weapon presently equipped by the caster.",
+   "Weapon-bound reactions and transfer to a different bearer remain open. The translated duration uses an active one-boon limit; the roster does not identify every other concentration effect for mutual exclusion."
+  ]
+ },
+ "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Lightning Boon": {
+  "sha256": [
+   "cd554f442df987dffb071518237fdeafe5082e39fa12eed66f09dfd3fd48b621"
+  ],
+  "tier": 5,
+  "kind": "weapon_boon",
+  "boon": {
+   "level": 1,
+   "damage_type": "electricity",
+   "die": 6
+  },
+  "gurps": {
+   "trait": "Imbue analogue [ADJUDICATED]",
+   "manoeuvre": "Concentrate and touch the subject weapon; maintain for up to 60 seconds.",
+   "damage": "1d electrical burning",
+   "application": "Use the campaign’s Follow-Up (+0%) damage structure on a hit by the selected carrier weapon. Each two additional ritual levels adds one carrier and one additional damage unit. One d8 maps to 1d+1 by mean. See Power-Ups 1: Imbuements for the chosen-weapon anchor.",
+   "cost_status": "Per-spell advantage or ritual-point costing remains open."
+  },
+  "basis": [
+   "Queue rank 391. Mordenkainen’s Almanac of Adventurers chapter 7, printed p. 80, PDF p. 82, and matching private Codex block digest.",
+   "The source uses a bonus action, touch, verbal and somatic components, and weapon-specific extra damage for up to one minute. The 3.5e conversion uses a swift cast and ten rounds.",
+   "Spend one supplied slot of at least level 1. Deal 1d6 extra electricity damage per successful hit, and add one die per two effective slot levels above the base. This is a separate typed damage rider and uses the 3.5e extra-damage convention on critical hits.",
+   "For the transferred duration use 3.5e Concentration with DC 10 + damage taken + effective spell level. Keep only the most recent weapon boon for the caster. This conversion preserves attacking during the spell’s lifespan."
+  ],
+  "omitted": [
+   "Spells may affect other wielders and additional weapons. The engine currently supports one sourced weapon presently equipped by the caster.",
+   "Weapon-bound reactions and transfer to a different bearer remain open. The translated duration uses an active one-boon limit; the roster does not identify every other concentration effect for mutual exclusion."
+  ]
+ },
+ "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Necrotic Boon": {
+  "sha256": [
+   "af0c5b0df9c3929083307c90e444c62254e5a95747dcf54b1b26ec8a65821c9a"
+  ],
+  "tier": 5,
+  "kind": "weapon_boon",
+  "boon": {
+   "level": 2,
+   "damage_type": "negative",
+   "die": 6
+  },
+  "gurps": {
+   "trait": "Imbue analogue [ADJUDICATED]",
+   "manoeuvre": "Concentrate and touch the subject weapon; maintain for up to 60 seconds.",
+   "damage": "1d toxic necrosis",
+   "application": "Use the campaign’s Follow-Up (+0%) damage structure on a hit by the selected carrier weapon. Each two additional ritual levels adds one carrier and one additional damage unit. One d8 maps to 1d+1 by mean. See Power-Ups 1: Imbuements for the chosen-weapon anchor.",
+   "cost_status": "Per-spell advantage or ritual-point costing remains open.",
+   "source_gap": "The campaign’s generic necrotic rule includes Cyclic for repeating damage. This boon deals one packet on each weapon hit and additionally reduces maximum HP permanently. The separate lasting-injury build remains open."
+  },
+  "basis": [
+   "Queue rank 396. Mordenkainen’s Almanac of Adventurers chapter 7, printed p. 80, PDF p. 82, and matching private Codex block digest.",
+   "The source uses a bonus action, touch, verbal and somatic components, and weapon-specific extra damage for up to one minute. The 3.5e conversion uses a swift cast and ten rounds.",
+   "Spend one supplied slot of at least level 2. Deal 1d6 extra negative damage per successful hit, and add one die per two effective slot levels above the base. This is a separate typed damage rider and uses the 3.5e extra-damage convention on critical hits.",
+   "For the transferred duration use 3.5e Concentration with DC 10 + damage taken + effective spell level. Keep only the most recent weapon boon for the caster. This conversion preserves attacking during the spell’s lifespan."
+  ],
+  "omitted": [
+   "Spells may affect other wielders and additional weapons. The engine currently supports one sourced weapon presently equipped by the caster.",
+   "Weapon-bound reactions and transfer to a different bearer remain open. The translated duration uses an active one-boon limit; the roster does not identify every other concentration effect for mutual exclusion.",
+   "The total damage of this hit permanently reduces the struck creature’s maximum HP; that lasting max-HP change is not bound."
+  ]
+ },
+ "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|PsycHIc BOON": {
+  "sha256": [
+   "2d4c60dded475ae92390ab1de4ff40296ccc58e3bbe10ec2285284534c6ddc0d"
+  ],
+  "tier": 4,
+  "kind": "weapon_boon",
+  "boon": {
+   "level": 3,
+   "damage_type": "psychic",
+   "die": 8
+  },
+  "gurps": {
+   "trait": "Imbue analogue [ADJUDICATED]",
+   "manoeuvre": "Concentrate and touch the subject weapon; maintain for up to 60 seconds.",
+   "damage": "1d+1 psychic toxic",
+   "application": "Use the campaign’s Follow-Up (+0%) damage structure on a hit by the selected carrier weapon. Each two additional ritual levels adds one carrier and one additional damage unit. One d8 maps to 1d+1 by mean. See Power-Ups 1: Imbuements for the chosen-weapon anchor.",
+   "cost_status": "Per-spell advantage or ritual-point costing remains open."
+  },
+  "basis": [
+   "Queue rank 398. Mordenkainen’s Almanac of Adventurers chapter 7, printed p. 81, PDF p. 83, and matching private Codex block digest.",
+   "The source uses a bonus action, touch, verbal and somatic components, and weapon-specific extra damage for up to one minute. The 3.5e conversion uses a swift cast and ten rounds.",
+   "Spend one supplied slot of at least level 3. Deal 1d8 extra psychic damage per successful hit, and add one die per two effective slot levels above the base. This is a separate typed damage rider and uses the 3.5e extra-damage convention on critical hits.",
+   "For the transferred duration use 3.5e Concentration with DC 10 + damage taken + effective spell level. Keep only the most recent weapon boon for the caster. This conversion preserves attacking during the spell’s lifespan."
+  ],
+  "omitted": [
+   "Spells may affect other wielders and additional weapons. The engine currently supports one sourced weapon presently equipped by the caster.",
+   "Weapon-bound reactions and transfer to a different bearer remain open. The translated duration uses an active one-boon limit; the roster does not identify every other concentration effect for mutual exclusion."
+  ]
+ },
+ "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Thunder Boon": {
+  "sha256": [
+   "ba73892ec82285f5f0e2f1d800a275cbd6d88207dde252ea18c49e69882b43ca"
+  ],
+  "tier": 5,
+  "kind": "weapon_boon",
+  "boon": {
+   "level": 2,
+   "damage_type": "sonic",
+   "die": 6
+  },
+  "gurps": {
+   "trait": "Imbue analogue [ADJUDICATED]",
+   "manoeuvre": "Concentrate and touch the subject weapon; maintain for up to 60 seconds.",
+   "damage": "1d sonic crushing",
+   "application": "Use the campaign’s Follow-Up (+0%) damage structure on a hit by the selected carrier weapon. Each two additional ritual levels adds one carrier and one additional damage unit. One d8 maps to 1d+1 by mean. See Power-Ups 1: Imbuements for the chosen-weapon anchor.",
+   "cost_status": "Per-spell advantage or ritual-point costing remains open.",
+   "source_gap": "A fixed 5-ft displacement is separate from the sonic packet. Ordinary variable crushing knockback does not model it."
+  },
+  "basis": [
+   "Queue rank 417. Mordenkainen’s Almanac of Adventurers chapter 7, printed p. 81, PDF p. 83, and matching private Codex block digest.",
+   "The source uses a bonus action, touch, verbal and somatic components, and weapon-specific extra damage for up to one minute. The 3.5e conversion uses a swift cast and ten rounds.",
+   "Spend one supplied slot of at least level 2. Deal 1d6 extra sonic damage per successful hit, and add one die per two effective slot levels above the base. This is a separate typed damage rider and uses the 3.5e extra-damage convention on critical hits.",
+   "For the transferred duration use 3.5e Concentration with DC 10 + damage taken + effective spell level. Keep only the most recent weapon boon for the caster. This conversion preserves attacking during the spell’s lifespan."
+  ],
+  "omitted": [
+   "Spells may affect other wielders and additional weapons. The engine currently supports one sourced weapon presently equipped by the caster.",
+   "Weapon-bound reactions and transfer to a different bearer remain open. The translated duration uses an active one-boon limit; the roster does not identify every other concentration effect for mutual exclusion.",
+   "Every qualifying hit pushes the creature 5 feet directly away from the strike, without a save. Forced movement remains open."
+  ]
+ }
+}

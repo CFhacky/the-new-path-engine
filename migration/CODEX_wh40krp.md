@@ -187,8 +187,11 @@ ordinary HP up to maximum and leave persistent injury consequences in
 place.
 [GURPS Basic Set p. B80](https://www.pinpointcommercial.com/assets/pdf/GURPS%20-%204th%20Edition%20-%20Basic%20Set.pdf#page=82)
 
-The exercised handoff uses the 3.5e rest rule. The GURPS elapsed-time
-binding for the 12-hour recovery interval remains open.
+The GURPS handoff uses recorded elapsed time with a viability ruling.
+Eight hours carried through save, load and a Rust replay. Four additional
+hours restored one HP, with the original crippled hand, fatigue and
+nonlethal damage intact. Ordinary GURPS healing and the underlying Rapid
+Healing HT bonus remain separate from the timed recovery path.
 
 | Rank | Source | Codex PDF page | Talent printed/PDF page | SHA-256 of the private Codex block |
 |---:|---|---:|---|---|

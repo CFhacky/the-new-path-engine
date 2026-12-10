@@ -138,11 +138,13 @@ MARKDOWN_PRIVATE = [
 ALIAS = ("owlbear-d35e", "owlbear")
 UNCONVERTED = "allip"
 SHEET = ROOT / "examples" / "characters" / "retsu.json"
+RESPIRATORY = "hobgoblin+tr-rebreather-from-only-war-core-rulebook-wh40krp-gear dire-rat"
 TRANSLATED = [
     "arik+tr-power-sword troll",
     "hobgoblin troll+tr-refractor-field",
     "hobgoblin+tr-extra-fingers-or-toes troll",
     "hobgoblin+tr-berserk-charge-from-rogue-trader-core-rulebook-wh40krp-talent dire-rat",
+    RESPIRATORY,
 ]
 
 
@@ -307,6 +309,12 @@ class RustFight(unittest.TestCase):
         cut = lambda t: t.split(" Time: ")[0]  # noqa: E731
         self.assertEqual(cut(done.stdout.decode("utf8")), cut(want.getvalue()))
         self.assertEqual(want.getvalue().count("Left out: Towering Oak"), 1)
+
+    def test_translated_table_gear_reports_its_source_and_open_mechanics(self):
+        self.assertTrue(self.exported(RESPIRATORY))
+        stdout = python(RESPIRATORY.split(), 0)
+        self.assertIn("Translated source: wh40krp_gear|Only War", stdout)
+        self.assertIn("Left out: Rebreather: Automatic air-use countdown", stdout)
 
     def test_a_fight_fight_py_stops_is_stopped_with_the_same_message(self):
         ran = 0

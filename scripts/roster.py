@@ -518,6 +518,45 @@ class Turn(a.Turn):
         for key, record in self.s.get("summons", {}).items():
             if record["state"] == "casting" or self.held(key):
                 self.d[self.ids.index(record["by"])].watch = []
+        for i, unit in enumerate(self.u):
+            if unit.get("weapon_boon", {}).get("until", 0) > self.round:
+                self.d[i].watch = []
+
+    def weapon_boon_rider(self, i, rule, effect):
+        boon = self.u[i].get("weapon_boon")
+        if not boon or boon["until"] <= self.round or not self.alive(i) or self.helpless(i):
+            return None
+        forms = self.c[i].get("forms", {})
+        item = self.form(i).get("item")
+        if (boon["item"] != item or not rule.get("forms")
+                or any(forms[form].get("item") != item for form in rule["forms"])
+                or any(key in effect for key in ("spell", "touch", "damage_kind", "check_bonus"))):
+            return None
+        return dict(kind=boon["kind"], value=boon["value"])
+
+    def maintain_weapon_boons(self):
+        for i, unit in enumerate(self.u):
+            boon = unit.get("weapon_boon")
+            if not boon:
+                continue
+            reason = None
+            if self.round >= boon["until"]:
+                reason = "duration"
+            elif not self.alive(i) or self.helpless(i):
+                reason = "incapacitated"
+            else:
+                for damage in getattr(self.d[i], "watch", []):
+                    dc = 10 + damage + boon["level"]
+                    skill_mod = self.skill_mod(i, "concentration")
+                    total = self.die(20) + boon["concentration"] + skill_mod
+                    event = dict(actor=i, concentration=total, dc=dc, maintained=boon["rule"])
+                    self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
+                    if total < dc:
+                        reason = "concentration"
+                        break
+            if reason:
+                del unit["weapon_boon"]
+                self.events.append(dict(actor=i, weapon_boon_ended=boon["rule"], reason=reason))
 
     def held(self, key):
         """A creature its caster is still concentrating on: active, within
@@ -2401,6 +2440,7 @@ class Turn(a.Turn):
         if self.sensing_active():
             self.record_activity(i, log)
         with a.f.using_dice(self.die):
+            self.maintain_weapon_boons()
             self.casting_concentration()
         if self.timeline:
             held = self.s["held"].get(self.ids[i])
@@ -2520,6 +2560,18 @@ class Turn(a.Turn):
             self.disarm_contest(defender, attacker, self.disarm_feat(defender), counter=True)
 
     def effect(self, i, e):
+        if e["op"] == "weapon_boon":
+            name = e.get("_rule")
+            require(isinstance(name, str) and bool(name.strip()), "a weapon boon must be cast directly")
+            form = self.form(i)
+            item = form.get("item")
+            require(item and form.get("item_source"), "weapon boon requires a sourced equipped weapon")
+            self.u[i]["weapon_boon"] = dict(item=item, rule=name, until=self.round + e["rounds"],
+                                           kind=e["kind"], value=e["value"], level=e["level"],
+                                           concentration=e["concentration"])
+            self.d[i].watch = []
+            self.events.append(dict(actor=i, weapon_boon=name, item=item, kind=e["kind"], value=e["value"]))
+            return
         if e["op"] == "summon":
             self.summon(i, e)
             return

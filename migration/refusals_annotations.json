@@ -83,6 +83,18 @@
    "reference": "The source-bound optical range, night visual bonus and photon flash protection require positive integers. Both engines validate those fields before play."
   },
   {
+   "id": "gurps-regeneration-progress",
+   "match": "^GURPS regeneration progress$",
+   "scope": "input guard",
+   "reference": "A source-qualified GURPS recovery clock must carry a valid trait group, interval, and remainder. The handoff writes only validated clock records."
+  },
+  {
+   "id": "targeted-weapon-boon",
+   "match": "^(?:weapon boon (?:effect|record)|a weapon boon must be cast directly)$",
+   "scope": "input guard",
+   "reference": "Active Almanac weapon boons carry typed damage, bounded duration, the source action, and a resolved physical weapon identity. Both engines constrain the effect and validate the saved state. The source action must cast the boon directly."
+  },
+  {
    "id": "defender-flags",
    "match": "^defender\\ \\{k\\}$",
    "context": "all_out",

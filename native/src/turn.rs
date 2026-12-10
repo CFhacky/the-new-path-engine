@@ -290,6 +290,7 @@ const CARD_KEYS: &[&str] = &[
     "fate",
 ];
 const UNIT_KEYS: &[&str] = &[
+    "weapon_boon",
     "prone",
     "holding",
     "held_by",
@@ -340,6 +341,8 @@ const UNIT_KEYS: &[&str] = &[
     "tb_dr",
     // abilities.Turn.d100_roll: Fate points spent on re-rolls.
     "fate_spent",
+    // encounter_handoff: a measured partial GURPS regeneration interval.
+    "gurps_regeneration_hours",
     // abilities RETEST: failed tests the tester rolls again each turn.
     "retests",
 ];
@@ -429,7 +432,7 @@ const RULE_TIMES: &[&str] = &[
 /// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
     "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
-    "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate", "ambush",
+    "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate", "gurps_regeneration_interval", "ambush",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload",
@@ -1270,6 +1273,14 @@ fn grappled(u: &Value) -> bool {
 }
 
 /// Python truthiness of a JSON value (None, False, 0, "", [] and {} are false).
+fn valid_boon_damage(boon: &Map<String, Value>) -> bool {
+    matches!(boon.get("kind").and_then(Value::as_str), Some("fire" | "cold" | "electricity" | "force" | "negative" | "psychic" | "sonic"))
+        && boon.get("value").and_then(Value::as_str).and_then(parse_dice)
+            .is_some_and(|(n, sides, bonus)| (1..=5).contains(&n) && matches!(sides, 6 | 8) && bonus == 0)
+        && boon.get("level").and_then(Value::as_i64).is_some_and(|n| (1..=9).contains(&n))
+        && boon.get("concentration").and_then(Value::as_i64).is_some_and(|n| (-100000..=100000).contains(&n))
+}
+
 fn truthy(v: &Value) -> bool {
     match v {
         Value::Null => false,
@@ -2949,6 +2960,11 @@ impl Turn {
                 }
             }
         }
+        for (i, watched) in watch.iter_mut().enumerate() {
+            if s["units"][i]["weapon_boon"]["until"].as_i64().is_some_and(|end| end > round) {
+                *watched = Some(Vec::new());
+            }
+        }
         let mut key_order = key_order;
         let sense_order = key_order.as_object_mut().and_then(|m| m.remove("senses"));
         let (summon_keys, summon_rules) = Turn::key_order(&s, sh, &ids, key_order)?;
@@ -3491,6 +3507,16 @@ impl Turn {
                     continue;
                 }
                 Some("profile") => {}
+                Some("weapon_boon") => {
+                    if depth != 0 {
+                        return unsupported("a weapon boon must be cast directly");
+                    }
+                    if e.len() != 6 || !valid_boon_damage(e)
+                        || !e.get("rounds").and_then(Value::as_i64).is_some_and(|n| (1..=10).contains(&n)) {
+                        return unsupported("weapon boon effect");
+                    }
+                    continue;
+                }
                 // Turn::energy refuses a shape it does not resolve when it fires.
                 Some("energy") => continue,
                 // An unknown skill or ability check is refused here
@@ -3779,6 +3805,16 @@ impl Turn {
         }
         if !u.get("form").is_some_and(|f| f.is_null() || f.is_string()) {
             return unsupported("form name");
+        }
+        if !u.get("gurps_regeneration_hours").map_or(true, |hours| hours.as_u64().is_some_and(|n| n > 0)) {
+            return unsupported("GURPS regeneration progress");
+        }
+        if let Some(boon) = u.get("weapon_boon") {
+            if boon.as_object().is_none_or(|record| record.len() != 7 || !valid_boon_damage(record))
+                || !boon["until"].as_i64().is_some_and(|n| n >= 0)
+                || ["item", "rule"].iter().any(|key| boon[*key].as_str().is_none_or(py_blank)) {
+                return unsupported("weapon boon record");
+            }
         }
         let mods = match u.get("mods").and_then(Value::as_array) {
             Some(m) => m,
@@ -5626,6 +5662,7 @@ impl Turn {
         if self.sensing {
             self.record_activity(i);
         }
+        self.maintain_weapon_boons()?;
         self.casting_concentration()?;
         if self.s.get("timeline").is_some() {
             let held = self.s["held"].get(&self.ids[i]).cloned();
@@ -5849,6 +5886,77 @@ impl Turn {
                 self.event(json!({"actor": i, "summon_failed": key}));
             }
         }
+    }
+
+    fn bind_weapon_boon(&mut self, i: usize, effect: &Value) -> R<()> {
+        let Some(name) = effect["_rule"].as_str().filter(|name| !py_blank(name)) else {
+            return reject("a weapon boon must be cast directly");
+        };
+        let form = self.form(i);
+        let Some(item) = form.get("item").filter(|item| truthy(item)).cloned() else {
+            return reject("weapon boon requires a sourced equipped weapon");
+        };
+        if form.get("item_source").is_none() {
+            return reject("weapon boon requires a sourced equipped weapon");
+        }
+        self.s["units"][i]["weapon_boon"] = json!({
+            "item": item, "rule": name, "until": self.round + effect["rounds"].as_i64().unwrap_or(10),
+            "kind": effect["kind"], "value": effect["value"], "level": effect["level"],
+            "concentration": effect["concentration"],
+        });
+        self.watch[i] = Some(Vec::new());
+        self.event(json!({"actor": i, "weapon_boon": name, "item": item,
+                           "kind": effect["kind"], "value": effect["value"]}));
+        Ok(())
+    }
+
+    fn weapon_boon_rider(&mut self, i: usize, rule: &Value, effect: &Value) -> Option<Value> {
+        if self.s["units"][i]["weapon_boon"]["until"].as_i64()? <= self.round
+            || !self.alive(i) || self.helpless(i) {
+            return None;
+        }
+        let boon = &self.s["units"][i]["weapon_boon"];
+        let item = self.form(i).get("item").cloned()?;
+        let forms = rule["forms"].as_array()?;
+        if boon["item"] != item || forms.is_empty()
+            || forms.iter().any(|f| self.sheets[i]["card"]["forms"][f.as_str().unwrap_or("")]["item"] != item)
+            || ["spell", "touch", "damage_kind", "check_bonus"].iter().any(|key| effect.get(*key).is_some()) {
+            return None;
+        }
+        Some(json!({"kind": boon["kind"], "value": boon["value"]}))
+    }
+
+    fn maintain_weapon_boons(&mut self) -> R<()> {
+        for i in 0..self.n {
+            let boon = self.s["units"][i]["weapon_boon"].clone();
+            let Some(until) = boon["until"].as_i64() else { continue; };
+            let mut reason = if self.round >= until {
+                Some("duration")
+            } else if !self.alive(i) || self.helpless(i) {
+                Some("incapacitated")
+            } else { None };
+            if reason.is_none() {
+                for damage in self.watch[i].clone().unwrap_or_default() {
+                    let dc = 10 + damage + boon["level"].as_i64().expect("validated slot level");
+                    let skill_mod = self.skill_mod(i, "concentration");
+                    let total = self.die(20)? + boon["concentration"].as_i64().expect("validated concentration") + skill_mod;
+                    let mut event = json!({"actor": i, "concentration": total, "dc": dc, "maintained": boon["rule"]});
+                    if skill_mod != 0 {
+                        event["skill_mod"] = json!(skill_mod);
+                    }
+                    self.event(event);
+                    if total < dc {
+                        reason = Some("concentration");
+                        break;
+                    }
+                }
+            }
+            if let Some(reason) = reason {
+                self.s["units"][i].as_object_mut().expect("unit").remove("weapon_boon");
+                self.event(json!({"actor": i, "weapon_boon_ended": boon["rule"], "reason": reason}));
+            }
+        }
+        Ok(())
     }
 
     /// roster.Turn.casting_concentration: damage while a 1-round casting is
@@ -8069,9 +8177,14 @@ impl Turn {
                 e["accuracy"] = json!(e["accuracy"].as_i64().expect("charge attack accuracy") + 2 + self.mod_sum(k, "charge_accuracy"));
                 e["offsets"] = json!([0]);
             }
-            if e["op"] == json!("summon") {
+            if matches!(e["op"].as_str(), Some("summon" | "weapon_boon")) {
                 // abilities.Turn.fire: the record keeps the rule that fired.
                 e["_rule"] = json!(name);
+            }
+            if e["op"] == json!("profile") {
+                if let Some(boon) = self.weapon_boon_rider(k, &rule, &e) {
+                    e["_boon_rider"] = boon;
+                }
             }
             if rule.get("opening").is_some() {
                 let mut e = e.clone();
@@ -8151,6 +8264,7 @@ impl Turn {
         };
         // roster.Turn.effect: summons, disarms and areas first.
         match op.as_str() {
+            "weapon_boon" => return self.bind_weapon_boon(i, e),
             "summon" => return self.summon(i, e),
             "dismiss" => return self.dismiss(i, e),
             "disarm" => {
@@ -10855,10 +10969,14 @@ impl Turn {
             // The riders hook.
             let dreaming = self.dream(i);
             let has_riders = !substituted
-                && (punishing || truthy(e.get("riders")) || truthy(e.get("crit_riders")) || truthy(e.get("precision")) || favored
+                && (punishing || truthy(e.get("riders")) || e.get("_boon_rider").is_some()
+                    || truthy(e.get("crit_riders")) || truthy(e.get("precision")) || favored
                     || dreaming["precision"] == json!(true));
             if has_riders {
                 let mut parts: Vec<Value> = e.get("riders").and_then(Value::as_array).cloned().unwrap_or_default();
+                if let Some(boon) = e.get("_boon_rider") {
+                    parts.push(boon.clone());
+                }
                 if punishing {
                     parts.push(json!({"kind": "physical", "value": "1d6"}));
                 }

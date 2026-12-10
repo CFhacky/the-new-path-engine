@@ -118,6 +118,13 @@ def external_spent(snapshot, before):
     }
 
 
+def regeneration_trait(report):
+    """Fastest permanent regeneration grant and its source-qualified group."""
+    return min(((a.integer(m["value"], 1), m["group"]) for m in a.initial_modifiers(report["rules"])
+                if m["stat"] == "gurps_regeneration_interval"),
+               default=(None, None))
+
+
 def export(trace, initial, final, *, authority, encounter, field=None):
     """The committed result of one encounter as a handoff record."""
     require(authority in AUTHORITIES, "authority must be one of " + ", ".join(AUTHORITIES))
@@ -142,6 +149,13 @@ def export(trace, initial, final, *, authority, encounter, field=None):
         rate = max((m["value"] for m in unit.get("mods", []) if m["stat"] == "natural_healing_rate"), default=1)
         if rate > 1:
             entry["natural_healing_rate"] = rate
+        interval, group = regeneration_trait(report)
+        if interval is not None and "shared_hp" not in actor:
+            progress = a.integer(unit.get("gurps_regeneration_hours", 0), 0, interval - 1)
+            entry["gurps_regeneration"] = dict(
+                group=group, interval_hours=interval,
+                elapsed_hours=progress if native["hp"] < native["max_hp"] else 0,
+            )
         entry["spent"] = dict(
             external=external_spent(entry["resources"], before),
             encounter_local=local_spent(report, before, unit),
@@ -188,6 +202,17 @@ def export(trace, initial, final, *, authority, encounter, field=None):
 # ---------------------------------------------------------------- GM interventions
 
 
+def check_regeneration_rest(entry, detail):
+    require(not {"level", "bed", "restore"} & detail.keys(),
+            "GURPS time does not take 3.5e rest fields")
+    require(detail.get("viable") is True, "GURPS recovery needs confirmed viability")
+    source = detail.get("source")
+    require(isinstance(source, str) and source.strip(), "GURPS recovery needs an elapsed-time source")
+    require("gurps_regeneration" in entry, "GURPS recovery needs the actor's regeneration trait")
+    injury = entry["injury"]
+    require(injury["hp"] > -5 * injury["max_hp"], "GURPS recovery cannot heal a dead actor")
+
+
 def intervene(record, *, by, kind, actor, note, **detail):
     """Append one GM intervention. The committed result is not changed.
 
@@ -196,7 +221,9 @@ def intervene(record, *, by, kind, actor, note, **detail):
     ``lose`` rule on a left-behind ``item``; ``expire`` and ``keep`` rule on
     an open ``effect``; ``rest`` declares elapsed ``hours`` of rest for a
     character of ``level`` (``bed`` for complete bed rest) and names the
-    daily or manual pools the GM rules restored (``restore``); ``restore``
+    daily or manual pools the GM rules restored (``restore``). With explicit
+    ``system="GURPS"``, measured hours, ``viable=True`` and a ``source``,
+    it advances only the actor's timed Regeneration. ``restore``
     records a separate repair or recharge of a manual pool, with its source;
     ``ruling`` records a decision with no state change.
     """
@@ -223,13 +250,18 @@ def intervene(record, *, by, kind, actor, note, **detail):
                 "no such open effect")
     elif kind == "rest":
         require(type(detail.get("hours")) is int and detail["hours"] > 0, "rest needs hours")
-        require(type(detail.get("level")) is int and detail["level"] > 0,
-                "rest needs the character level")
-        require(isinstance(detail.setdefault("bed", False), bool), "bed is true or false")
-        restore = detail.setdefault("restore", [])
-        require(isinstance(restore, list)
-                and all(name in entry["resources"]["pools"] for name in restore),
-                "restore names daily or manual pools of this actor")
+        system = detail.get("system", "3.5e")
+        require(system in ("3.5e", "GURPS"), "rest needs 3.5e or GURPS")
+        if system == "GURPS":
+            check_regeneration_rest(actors(resolved(record))[actor], detail)
+        else:
+            require(type(detail.get("level")) is int and detail["level"] > 0,
+                    "rest needs the character level")
+            require(isinstance(detail.setdefault("bed", False), bool), "bed is true or false")
+            restore = detail.setdefault("restore", [])
+            require(isinstance(restore, list)
+                    and all(name in entry["resources"]["pools"] for name in restore),
+                    "restore names daily or manual pools of this actor")
     elif kind == "restore":
         name = detail.get("pool")
         pool = entry["resources"]["pools"].get(name) if isinstance(name, str) else None
@@ -277,6 +309,19 @@ def resolved(record):
                     e["kept"] = True
         elif x["kind"] == "rest":
             injury = entry["injury"]
+            system = x.get("system", "3.5e")
+            require(system in ("3.5e", "GURPS"), "rest needs 3.5e or GURPS")
+            if system == "GURPS":
+                check_regeneration_rest(entry, x)
+                hours = a.integer(x.get("hours"), 1)
+                regen = entry["gurps_regeneration"]
+                interval = a.integer(regen["interval_hours"], 1)
+                elapsed = a.integer(regen["elapsed_hours"], 0, interval - 1)
+                healed, partial = divmod(elapsed + hours, interval)
+                if injury["hp"] < injury["max_hp"]:
+                    injury["hp"] = min(injury["max_hp"], injury["hp"] + healed)
+                regen["elapsed_hours"] = partial if injury["hp"] < injury["max_hp"] else 0
+                continue
             rate = a.integer(entry.get("natural_healing_rate", 1), 1)
             # Natural healing is proportional to level. Apply the recovery
             # rate to the HP calculation independently of the character sheet.
@@ -292,6 +337,8 @@ def resolved(record):
         elif x["kind"] == "restore":
             pool = entry["resources"]["pools"][x["pool"]]
             pool["current"] = pool["max"]
+        if "gurps_regeneration" in entry and entry["injury"]["hp"] >= entry["injury"]["max_hp"]:
+            entry["gurps_regeneration"]["elapsed_hours"] = 0
     return out
 
 
@@ -344,6 +391,17 @@ def load(record, state, *, authority, same_field=False):
             unit["left"][name] = checked["pools"][name]["current"]
         # Sync a field's initial effects after restoring its manual balance.
         a.restore_field_modifiers(report, unit)
+        if "gurps_regeneration" in entry:
+            regen = entry["gurps_regeneration"]
+            interval = a.integer(regen["interval_hours"], 1)
+            require("shared_hp" not in out["actors"][i]
+                    and regeneration_trait(report) == (interval, regen["group"]),
+                    f"{entry['id']}: changed GURPS regeneration trait")
+            elapsed = a.integer(regen["elapsed_hours"], 0, interval - 1)
+            if elapsed:
+                unit["gurps_regeneration_hours"] = elapsed
+            else:
+                unit.pop("gurps_regeneration_hours", None)
         unit["native"].update(deepcopy(entry["injury"]))
         unit["fatigue"] = entry["fatigue"]
         if "fate_spent" in entry:
@@ -437,6 +495,9 @@ def injury_text(entry):
         parts.append(f"fatigue {entry['fatigue']}")
     if entry.get("fate_spent"):
         parts.append(f"Fate points spent {entry['fate_spent']}")
+    regen = entry.get("gurps_regeneration", {})
+    if regen.get("elapsed_hours"):
+        parts.append(f"Regeneration {regen['elapsed_hours']}/{regen['interval_hours']} hours")
     return "; ".join(parts)
 
 
