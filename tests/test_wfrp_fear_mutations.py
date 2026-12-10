@@ -63,13 +63,43 @@ class MutationReviews(unittest.TestCase):
                     self.assertIn("Fear points 2: Unsettling", report["rules"])
 
     def test_crown_is_repeatable_and_face_is_single(self):
-        crown = "+mutation-crown-of-flesh"
         face = "+mutation-rearranged-face"
-        report, _ = fight.sheet("bandit-wfrp" + crown * 2, {})
+        spec = "bandit-wfrp+mutation-crown-of-flesh=1+mutation-crown-of-flesh=10"
+        report, _ = fight.sheet(spec, {})
         self.assertIn("Fear points 2: Unsettling", report["rules"])
-        self.assertEqual(list(report["card"]["noncombat"]), ["Crown of Flesh", "Crown of Flesh (2)"])
+        records = report["card"]["noncombat"]
+        self.assertEqual(list(records), ["Crown of Flesh", "Crown of Flesh (2)"])
+        self.assertEqual([r["fields"]["appearance"] for r in records.values()], ["ears", "tentacles"])
+        self.assertEqual([r["fields"]["appearance_rolls"] for r in records.values()], ["1", "10"])
+        rebuilt, _ = fight.sheet(spec, {})
+        self.assertEqual(rebuilt["card"]["noncombat"], records)
         with self.assertRaisesRegex(SystemExit, "Rearranged Face can occur only once"):
             fight.sheet("bandit-wfrp" + face * 2, {})
+
+    def test_face_primary_and_front_rolls_are_resolved_independently(self):
+        prefix = "bandit-wfrp+mutation-rearranged-face="
+        roll = "left eye:1,right eye:2/9,nose:4/10,mouth:10"
+        report, _ = fight.sheet(prefix + roll, {})
+        receipt = report["card"]["noncombat"]["Rearranged Face"]["fields"]
+        self.assertEqual(receipt["appearance_rolls"], roll)
+        self.assertEqual(receipt["appearance"],
+                         "left eye to top, right eye to front (middle), nose to front (normal), mouth to neck")
+        for invalid in ("nose:2", "nose:1/9", "nose:2/11", "nose:10,nose:5", "nose:1/"):
+            with self.subTest(invalid=invalid), self.assertRaises(SystemExit):
+                fight.sheet(prefix + invalid, {})
+
+    def test_limb_rolls_follow_the_printed_intervals_and_leave_undefined_faces_open(self):
+        prefix = "bandit-wfrp+mutation-limb-transference="
+        spec = "2:35/10,45/11"
+        report, _ = fight.sheet(prefix + spec, {})
+        receipt = report["card"]["noncombat"]["Limb Transference"]["fields"]
+        self.assertEqual(receipt["appearance_rolls"], spec)
+        self.assertEqual(receipt["appearance"], "left hand to head, right arm to chest")
+        for face in (36, 44, 100):
+            with self.subTest(face=face), self.assertRaisesRegex(SystemExit, "needs a GM ruling"):
+                fight.sheet(prefix + f"1:{face}/20", {})
+        with self.assertRaisesRegex(SystemExit, "resolved number of parts"):
+            fight.sheet(prefix + "2:35/10", {})
 
 
 @unittest.skipUnless(NATIVE and wfrp.available(), "needs Rust and the private Codex export")
@@ -116,6 +146,32 @@ class MutationTurns(unittest.TestCase):
         self.assertEqual((retest["roll"], retest["result"]), (12, "success"))
         self.assertNotIn("retests", done["units"][1])
         self.assertEqual(done["cursor"], 2)
+
+    def test_unsettling_requires_the_enemy_to_see_the_mutant(self):
+        state, _ = fight.build(["bandit-wfrp+mutation-transparent-skin"], ["bandit-wfrp"], 0)
+        state.update(order=[0, 1], tape=[], cursor=0)
+        state["actors"][0]["invisible"] = True
+        state["actors"][1]["senses"] = {"blindsight": {"range": 20, "source": "control sense"}}
+        turn = roster.Turn(copy.deepcopy(state))
+        self.assertTrue(turn.sees(1, 0))
+        self.assertFalse(turn.sees(1, 0, visual_only=True))
+        after, log = self.turn(state, dict(PASS, target=state["actors"][1]["id"]))
+        self.assertFalse(any(e.get("kind") == "unsettling" for e in log["events"]))
+        self.assertNotIn("retests", after["units"][1])
+        self.assertEqual(after["cursor"], 0)
+
+    def test_unsettling_ends_without_a_roll_if_the_enemy_loses_sight(self):
+        state, _ = fight.build(["bandit-wfrp+mutation-transparent-skin"], ["bandit-wfrp"], 0)
+        state.update(order=[0, 1], tape=[[100, 97]], cursor=0)
+        after, _ = self.turn(state, dict(PASS, target=state["actors"][1]["id"]))
+        self.assertIn("retests", after["units"][1])
+        after["actors"][0]["invisible"] = True
+        done, log = self.turn(after, PASS)
+        event, = [e for e in log["events"] if e.get("retest_ended")]
+        self.assertEqual(event["reason"], "lost sight")
+        self.assertNotIn("retests", done["units"][1])
+        self.assertFalse(any(m["group"].startswith("unsettling.") for m in done["units"][1]["mods"]))
+        self.assertEqual(done["cursor"], 1)
 
 
 if __name__ == "__main__":

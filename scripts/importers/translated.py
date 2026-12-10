@@ -147,7 +147,7 @@ def focus_rule(entry, psy_rating):
     spec = entry["focus"]
     fields = {"dice_per_pr", "dice", "bonus_per_pr", "bonus", "minimum_rating", "reach_per_pr", "focus_modifier",
               "action", "dos", "shape", "damage_type", "pen", "fatigue_pen", "location"}
-    if not fields <= set(spec) <= fields | {"opposed"}:
+    if not fields <= set(spec) <= fields | {"opposed", "knockback"}:
         raise ValueError("incomplete Focus Power source profile")
     if type(psy_rating) is not int or not spec["minimum_rating"] <= psy_rating:
         raise ValueError("Psy Rating does not meet the power's prerequisite")
@@ -171,7 +171,18 @@ def focus_rule(entry, psy_rating):
         focus["degrees"] = [dict(min=first + 2 * (n - 1), effects=[dict(packet, packets=n) if n > 1 else packet])
                             for n in range(1, pr + 1)]
     elif spec["shape"] == "single":
-        focus["effects"] = [packet]
+        knockback = spec.get("knockback")
+        if knockback is None:
+            focus["effects"] = [packet]
+        else:
+            if (set(knockback) != {"degrees", "large_target_exception"}
+                    or type(knockback["degrees"]) is not int or knockback["degrees"] < 1
+                    or type(knockback["large_target_exception"]) is not bool):
+                raise ValueError("invalid telekinetic knockback source profile")
+            amplified = dict(packet, ffg_hit=dict(hit, knockback={
+                "large_target_exception": knockback["large_target_exception"],
+            }))
+            focus["degrees"] = [dict(min=0, effects=[packet]), dict(min=knockback["degrees"], effects=[amplified])]
     else:
         raise ValueError("unsupported Focus Power attack shape")
     if spec["action"] not in ("half", "full"):
@@ -183,14 +194,55 @@ def focus_rule(entry, psy_rating):
     return rule
 
 
-def compile_focus(name, *, book, psy_rating):
+def native_focus_rule(entry, psy_rating, will):
+    """Compile the adjudicated GURPS single-hit Fettered Focus route."""
+    from scripts.importers.codex_wh40krp_lib.idioms import FEET_PER_METRE
+
+    spec = entry["focus"]
+    if spec["shape"] != "single" or spec["action"] != "half":
+        raise ValueError("GURPS Focus barrage and longer concentration are open mechanics")
+    if type(psy_rating) is not int or psy_rating < spec["minimum_rating"]:
+        raise ValueError("Psy Rating does not meet the power's prerequisite")
+    if type(will) is not int:
+        raise ValueError("GURPS Focus needs the caster's Will or IQ on the sheet")
+    pr = (psy_rating + 1) // 2
+    dice = spec["dice"] + pr * spec["dice_per_pr"]
+    bonus = 2 * dice + spec["bonus"] + pr * spec["bonus_per_pr"]
+    packet = dict(op="energy", target="other", kind=spec["damage_type"], value=f"{dice}d6+{bonus}",
+                  ffg_hit=dict(pen=spec["pen"], location="body"))
+    focus = dict(op="native_check", skill=will, modifier=(spec["focus_modifier"] + 5 * pr) // 10,
+                 max_range=round(spec["reach_per_pr"] * pr * FEET_PER_METRE), effects=[packet],
+                 context="fettered_focus")
+    if "opposed" in spec:
+        if spec["opposed"] != "t":
+            raise ValueError("GURPS Focus resistance lacks a source conversion")
+        focus.pop("context")
+        focus.update(op="quick_contest", target="other", resist="ht", resisted_ability=True)
+    rule = dict(time="main", manual=True, needs_sight=True, full_round=True, effects=[focus])
+    validate_rule(rule, {})
+    return rule
+
+
+def _focus_source(name, book):
     key = row_key("wh40krp_psychic", book, name)
     if not valid(key) or table()[key][1]["kind"] != "psychic_focus" or not source_matches(key):
         raise ValueError(f"unavailable source-bound Focus Power {name}")
-    written, entry = table()[key]
+    return table()[key]
+
+
+def compile_focus(name, *, book, psy_rating):
+    written, entry = _focus_source(name, book)
     rule = focus_rule(entry, psy_rating)
     return rule, dict(name=written.split("|")[2], level=(psy_rating + 1) // 2, rounds=0,
                       source=written, sha256=entry["sha256"][0], omitted=entry["omitted"]), None
+
+
+def compile_native_focus(name, *, book, psy_rating, will):
+    written, entry = _focus_source(name, book)
+    rule = native_focus_rule(entry, psy_rating, will)
+    omitted = [*entry["omitted"], "GURPS Concentrate Step and non-Body hit locations remain open."]
+    return rule, dict(name=written.split("|")[2], level=(psy_rating + 1) // 2, rounds=0,
+                      source=written, sha256=entry["sha256"][0], omitted=omitted), None
 
 
 def weapon_rule(entry, *, attack, strength_bonus):
@@ -385,11 +437,15 @@ def check(entry):
             raise ValueError("non-combat record has an unpinned source")
         if entry["kind"] == "mutation" and (
             record["family"] != "wfrp_mutation" or type(record["fields"].get("fear_points")) is not int
-            or not 1 <= record["fields"]["fear_points"] <= 4
+            or not 0 <= record["fields"]["fear_points"] <= 4
             or record["fields"].get("occurrence") not in ("single", "multiple")
             or record["effects"]
         ):
             raise ValueError("mutation needs a descriptive record with its Fear points and occurrence")
+        if entry["kind"] == "mutation" and "movement_increase" in record["fields"]:
+            increase = record["fields"]["movement_increase"]
+            if type(increase) is not int or increase <= 0:
+                raise ValueError("movement mutation needs a positive increase to WFRP Movement")
     elif entry["kind"] == "weapon_boon":
         boon_rule(entry, spell_level=entry["boon"]["level"], cost={"slot": 1}, concentration=0)
     elif entry["kind"] == "psychic_focus":
@@ -497,6 +553,57 @@ def mutation_review(row, fear):
     if entry["record"]["fields"]["fear_points"] != fear:
         raise ValueError("mutation review disagrees with the source Fear points")
     return entry["record"], dict(source=source, sha256=[digest], omitted=entry.get("omitted", []))
+
+
+def mutation_chart(table, roll, sides):
+    """Read a played face against the source receipt's ordered ranges."""
+    if not re.fullmatch(r"[0-9]+", roll) or not 1 <= int(roll) <= sides:
+        raise ValueError(f"appearance needs a played d{sides} face")
+    face = int(roll)
+    for row in table.rstrip(".").split(", "):
+        numbers, result = row.split(" ", 1)
+        first, _, last = numbers.partition("-")
+        if int(first) <= face <= int(last or first):
+            return result
+    raise ValueError(f"appearance table does not define {face}")
+
+
+def mutation_appearance(record, rolls):
+    """Resolve a source chart from recorded acquisition dice without re-rolling."""
+    fields, name = record["fields"], record["name"]
+    if name == "Crown of Flesh":
+        return mutation_chart(fields["crown"], rolls, 10)
+    if name == "Rearranged Face":
+        resolved = {}
+        for entry in rolls.split(","):
+            feature, _, faces = entry.partition(":")
+            feature = " ".join(feature.casefold().split())
+            if not re.fullmatch(r"[a-z][a-z -]{0,39}", feature) or feature in resolved:
+                raise ValueError("declare each rearranged feature once")
+            face, subroll, front = faces.partition("/")
+            place = mutation_chart(fields["location"], face, 10)
+            if place == "front":
+                front_place = mutation_chart(fields["front"], front, 10)
+                place = f"front ({front_place})"
+            elif subroll:
+                raise ValueError("a second d10 is only used on a front-face result")
+            resolved[feature] = place
+        return ", ".join(f"{feature} to {place}" for feature, place in resolved.items())
+    if name == "Limb Transference":
+        count, _, series = rolls.partition(":")
+        pairs = series.split(",")
+        if not re.fullmatch(r"[1-5]", count) or int(count) != len(pairs):
+            raise ValueError("declare the resolved number of parts and one roll pair per part")
+        resolved = []
+        for pair in pairs:
+            body, _, arrival = pair.partition("/")
+            part = mutation_chart(fields["part"], body, 100)
+            if part in ("undefined", "GM choice"):
+                raise ValueError(f"body-part roll {body} needs a GM ruling")
+            place = mutation_chart(fields["arrival"], arrival, 100)
+            resolved.append(f"{part} to {place}")
+        return ", ".join(resolved)
+    raise ValueError("this mutation has no executable appearance chart")
 
 
 # Fighters (fight.py CONVERTED_FIGHTERS) and rules to give with + (ADDABLE).

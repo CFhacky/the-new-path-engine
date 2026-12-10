@@ -129,7 +129,8 @@ fn aligned_entries(e: &Value, mods: &Value) -> Vec<Value> {
 const ALIGNMENT_COMPONENTS: &[&str] = &["lawful", "chaotic", "good", "evil"];
 /// abilities.RESIST and abilities.QUICK_CONTEST_KEYS: a GURPS resisted spell.
 const RESIST: [&str; 5] = ["st", "dx", "iq", "ht", "will"];
-const QUICK_CONTEST_KEYS: [&str; 7] = ["op", "target", "skill", "modifier", "resist", "resist_modifier", "effects"];
+const QUICK_CONTEST_KEYS: [&str; 9] = ["op", "target", "skill", "modifier", "resist", "resist_modifier", "effects", "max_range",
+                                       "resisted_ability"];
 
 /// abilities.gurps_success: (success, critical success) of a 3d6 roll
 /// against `target` (GURPS Basic Set 3e revised p. 45 and p. 86).
@@ -3415,10 +3416,13 @@ impl Turn {
                     let number = |k: &str| e.get(k).is_some_and(is_int);
                     let ok = e.get("target").map_or(true, |t| t == "self")
                         && e.get("modifier").map_or(true, is_int)
+                        && e.get("max_range").map_or(true, |v| {
+                            op == "native_check" && depth == 0 && v.as_u64().is_some()
+                        })
                         && e.get("context").map_or(true, |v| {
                             (op != "opposed" && v == "night_visual_perception")
                                 || (op == "native_check" && matches!(v.as_str(),
-                                    Some("nonpenetrating_toxin_or_disease" | "olfactory_fear")))
+                                    Some("nonpenetrating_toxin_or_disease" | "olfactory_fear" | "fettered_focus")))
                         })
                         && match op {
                             "check" => number("dc"),
@@ -3509,7 +3513,9 @@ impl Turn {
                     let ok = e.keys().all(|k| QUICK_CONTEST_KEYS.contains(&k.as_str()))
                         && e.get("target") == Some(&json!("other"))
                         && e.get("skill").is_some_and(is_int)
+                        && e.get("max_range").map_or(true, |v| depth == 0 && v.as_u64().is_some())
                         && e.get("modifier").map_or(true, is_int)
+                        && e.get("resisted_ability").map_or(true, Value::is_boolean)
                         && e.get("resist_modifier").map_or(true, is_int)
                         && e.get("resist").and_then(Value::as_str).is_some_and(|r| RESIST.contains(&r));
                     let Some(subs) = e.get("effects").and_then(Value::as_array).filter(|_| ok) else {
@@ -3533,10 +3539,15 @@ impl Turn {
                 Some("energy") => {
                     if let Some(hit) = e.get("ffg_hit") {
                         if hit.as_object().is_none_or(|r| {
-                            r.len() != 2 + usize::from(r.contains_key("fatigue_pen"))
+                            r.len() != 2 + usize::from(r.contains_key("fatigue_pen")) + usize::from(r.contains_key("knockback"))
                                 || !r.get("pen").and_then(Value::as_i64).is_some_and(|p| (0..=100000).contains(&p))
                                 || !matches!(r.get("location").and_then(Value::as_str), Some("body" | "rolled"))
                                 || r.get("fatigue_pen").is_some_and(|v| !v.is_boolean())
+                                || r.get("knockback").is_some_and(|v| {
+                                    e.get("kind") != Some(&json!("impact")) || v.as_object().is_none_or(|move_spec| {
+                                        move_spec.len() != 1 || !move_spec.get("large_target_exception").is_some_and(Value::is_boolean)
+                                    })
+                                })
                         }) || e.get("target") != Some(&json!("other"))
                             || !matches!(e.get("kind").and_then(Value::as_str), Some("impact" | "energy" | "rending")) {
                             return unsupported("invalid 40K focus hit");
@@ -4532,6 +4543,9 @@ impl Turn {
     /// otherwise terrain.visible decides, with the creature invisible while
     /// it is flagged or modified invisible and not outlined.
     fn sees(&self, a: usize, b: usize) -> bool {
+        self.sees_with_senses(a, b, true)
+    }
+    fn sees_with_senses(&self, a: usize, b: usize, include_senses: bool) -> bool {
         if a == b {
             return true;
         }
@@ -4545,7 +4559,7 @@ impl Turn {
                 return false;
             }
         }
-        if self.sense_sees(a, b) {
+        if include_senses && self.sense_sees(a, b) {
             return true;
         }
         self.visible(a, b, hidden && !self.outlined(b))
@@ -5965,20 +5979,34 @@ impl Turn {
     }
 
     fn thunder_boon_contact(&mut self, i: usize, j: usize, effect: &Value) -> R<bool> {
+        if !self.displace_ground(i, j, 5.0, json!({"thunder_push": 5}))? {
+            return Ok(false);
+        }
+        let reach = if effect["ranged"] == json!(true) {
+            effect["max_range"].as_f64().unwrap_or(f64::INFINITY)
+        } else {
+            self.reach(i)
+        };
+        Ok(self.dist(i, j) > reach)
+    }
+
+    fn displace_ground(&mut self, i: usize, j: usize, feet: f64, mut event: Value) -> R<bool> {
         if !self.present(j) {
             return Ok(false);
         }
         let (a, b) = (self.pos(i), self.pos(j));
         let length = dist(a, b);
         let origin = self.s["actors"][j]["position"].clone();
-        let mut event = json!({"actor": i, "target": j, "thunder_push": 5, "origin": origin});
+        event["actor"] = json!(i);
+        event["target"] = json!(j);
+        event["origin"] = origin.clone();
         if length == 0.0 || a[2] != 0.0 || b[2] != 0.0 || !self.same_plane(i, j)
             || ["held_by", "holding", "entangled"].iter().any(|k| self.s["units"][j].get(*k).is_some()) {
             event["reason"] = json!("unresolved forced movement");
             self.event(event);
             return Ok(false);
         }
-        let dest = [0, 1, 2].map(|k| py_round3(b[k] + 5.0 * (b[k] - a[k]) / length));
+        let dest = [0, 1, 2].map(|k| py_round3(b[k] + feet * (b[k] - a[k]) / length));
         let destination = json!(dest);
         if self.occupied_passages(j, &origin, std::slice::from_ref(&destination), false).is_err() {
             event["reason"] = json!("occupied forced route");
@@ -5995,12 +6023,25 @@ impl Turn {
         event["destination"] = destination.clone();
         self.event(event);
         self.enter_areas(j, &origin, &destination)?;
-        let reach = if effect["ranged"] == json!(true) {
-            effect["max_range"].as_f64().unwrap_or(f64::INFINITY)
-        } else {
-            self.reach(i)
-        };
-        Ok(self.dist(i, j) > reach)
+        Ok(true)
+    }
+
+    fn telekinetic_knockback(&mut self, i: usize, j: usize, spec: &Value) -> R<()> {
+        if !self.present(j) {
+            return Ok(());
+        }
+        if spec["large_target_exception"] == json!(true)
+            && self.sheets[j]["card"]["effect_immunities"].as_array()
+                .is_some_and(|items| items.contains(&json!("telekinetic knockback"))) {
+            self.event(json!({"actor": i, "target": j, "telekinetic_knockback": "immune"}));
+            return Ok(());
+        }
+        let metres = self.die(5)?;
+        if self.displace_ground(i, j, metres as f64 * 3.28, json!({"telekinetic_knockback": metres}))? {
+            self.s["units"][j]["prone"] = json!(true);
+            self.event(json!({"actor": j, "prone": true, "source": "telekinetic knockback"}));
+        }
+        Ok(())
     }
 
     fn necrotic_boon_maximum(&mut self, j: usize, damage: i64, event: &mut Map<String, Value>) {
@@ -7487,7 +7528,7 @@ impl Turn {
             }
             let max_range = e.get("max_range").and_then(Value::as_f64);
             match e["op"].as_str() {
-                Some("energy" | "area" | "test")
+                Some("energy" | "area" | "test" | "native_check" | "quick_contest")
                     if e.get("max_range").is_some()
                         && (max_range.is_some_and(|m| distance > m) || !self.clear(&at, &there, &["solid", "barrier"])) =>
                 {
@@ -8878,6 +8919,9 @@ impl Turn {
             return unsupported("test record");
         };
         let kind = e.get("kind").and_then(Value::as_str).map(str::to_string);
+        if kind.as_deref() == Some("unsettling") && !self.sees_with_senses(j, i, false) {
+            return Ok(());
+        }
         let modifier = e.get("modifier").and_then(Value::as_i64).unwrap_or(0);
         let mut event = json!({"actor": i, "tester": j, "test": stat});
         if let Some(kind) = &kind {
@@ -9008,7 +9052,7 @@ impl Turn {
         }
         let result = if !success {
             "failed"
-        } else if critical {
+        } else if critical && e.get("resisted_ability") != Some(&json!(true)) {
             "critical"
         } else {
             let against = [self.die(6)?, self.die(6)?, self.die(6)?];
@@ -9520,6 +9564,7 @@ impl Turn {
                         modifier += self.best_mod(j, "olfactory_fright_will");
                         "olfactory Fright Check"
                     }
+                    Some("fettered_focus") => "Fettered Focus",
                     _ => "ability",
                 };
                 let Some(subs) = e.get("effects").and_then(Value::as_array).cloned() else {
@@ -9535,7 +9580,11 @@ impl Turn {
                     let rolls = [self.die(6)?, self.die(6)?, self.die(6)?];
                     let total: i64 = rolls.iter().sum();
                     let effective = skill + modifier;
-                    let success = total <= effective;
+                    let success = if context == Some("fettered_focus") {
+                        gurps_success(total, effective).0
+                    } else {
+                        total <= effective
+                    };
                     let margin = effective - total;
                     let header = format!(
                         "═══ SKILL CHECK: {label} (GURPS) ═══\n3d6 roll: [{}, {}, {}] = {total}  vs target {effective} (skill {modifier:+} applied)\nRESULT: {}",
@@ -9624,6 +9673,11 @@ impl Turn {
             }
         }
         self.event(json!({"actor": i, "target": j, "effect": op, "value": value}));
+        if op == "energy" {
+            if let Some(knockback) = e["ffg_hit"].get("knockback") {
+                self.telekinetic_knockback(i, j, knockback)?;
+            }
+        }
         Ok(())
     }
 
@@ -10084,15 +10138,23 @@ impl Turn {
                 keep.push(record);
                 continue;
             }
-            let stat = record["stat"].as_str().unwrap_or("").to_string();
             let kind = record.get("kind").and_then(Value::as_str).map(str::to_string);
-            let style = record["dos"].as_str().unwrap_or("tens").to_string();
-            let modifier = record["modifier"].as_i64().unwrap_or(0);
-            let mut event = json!({"actor": j, "tester": j, "test": stat, "retest": record["groups"][0]});
-            if let Some(kind) = &kind {
-                event["kind"] = json!(kind);
-            }
-            let (success, _, _) = self.d100_roll(j, &stat, kind.as_deref(), modifier, &style, &mut event, "", 101)?;
+            let lost_sight = kind.as_deref() == Some("unsettling")
+                && record["source"].as_u64()
+                    .is_some_and(|i| i < self.n as u64 && !self.sees_with_senses(j, i as usize, false));
+            let (event, success) = if lost_sight {
+                (json!({"actor": j, "retest_ended": record["groups"][0], "reason": "lost sight"}), true)
+            } else {
+                let stat = record["stat"].as_str().unwrap_or("").to_string();
+                let style = record["dos"].as_str().unwrap_or("tens").to_string();
+                let modifier = record["modifier"].as_i64().unwrap_or(0);
+                let mut event = json!({"actor": j, "tester": j, "test": stat, "retest": record["groups"][0]});
+                if let Some(kind) = &kind {
+                    event["kind"] = json!(kind);
+                }
+                let (success, _, _) = self.d100_roll(j, &stat, kind.as_deref(), modifier, &style, &mut event, "", 101)?;
+                (event, success)
+            };
             self.event(event);
             if success {
                 let groups = record["groups"].as_array().cloned().unwrap_or_default();

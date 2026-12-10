@@ -1191,8 +1191,8 @@ EXTRA = {
         "line_width",
         "max_range",
     },
-    "native_check": {"skill", "modifier", "effects", "context"},
-    "quick_contest": {"skill", "modifier", "resist", "resist_modifier", "effects"},
+    "native_check": {"skill", "modifier", "effects", "context", "max_range"},
+    "quick_contest": {"skill", "modifier", "resist", "resist_modifier", "effects", "max_range", "resisted_ability"},
     "opposed": {"modifier", "opponent", "effects"},
     "heal": {"value", "from_pool", "empower", "maximize", "fate_recovery"},
     "mod": {"stat", "value", "until", "turns", "stack", "group", "bonus", "empower", "maximize",
@@ -1512,7 +1512,8 @@ def immobile(u):
 # C31R07.gcs:252-256; GCS spell rows name the resisting attribute in "resist",
 # vendor/gcs-library/Library/Magic/Magic Spells.spl:484).
 RESIST = ("st", "dx", "iq", "ht", "will")
-QUICK_CONTEST_KEYS = {"op", "target", "skill", "modifier", "resist", "resist_modifier", "effects"}
+QUICK_CONTEST_KEYS = {"op", "target", "skill", "modifier", "resist", "resist_modifier", "effects", "max_range",
+                      "resisted_ability"}
 
 
 def validate_quick_contest(e):
@@ -1521,6 +1522,7 @@ def validate_quick_contest(e):
     integer(e["skill"])
     integer(e.get("resist_modifier", 0))
     require(e["resist"] in RESIST, "invalid resisting attribute")
+    require(type(e.get("resisted_ability", False)) is bool, "resisted_ability is a boolean")
 
 
 def gurps_success(total, target):
@@ -2014,11 +2016,16 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         require(isinstance(e.get("kind"), str), "energy requires a type")
         if "ffg_hit" in e:
             hit = e["ffg_hit"]
-            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen"}
+            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback"}
                     and hit["location"] in ("body", "rolled") and type(hit.get("fatigue_pen", False)) is bool
                     and e.get("target") == "other" and e["kind"] in ("impact", "energy", "rending"),
                     "invalid 40K focus hit")
             integer(hit["pen"], 0)
+            if "knockback" in hit:
+                move = hit["knockback"]
+                require(e["kind"] == "impact" and isinstance(move, dict)
+                        and set(move) == {"large_target_exception"} and type(move["large_target_exception"]) is bool,
+                        "invalid telekinetic knockback")
         if "weapon_blast" in e:
             require(e["weapon_blast"] in ("individual", "shared") and e.get("center") == "other"
                     and type(e.get("radius")) is int and e["radius"] > 0
@@ -2142,9 +2149,14 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         validate_power_roll(e, pools, depth)
     if op in ("check", "opposed", "native_check", "quick_contest"):
         integer(e.get("modifier", 0))
+        if "max_range" in e:
+            require(direct_cast and depth == 0, "a ranged native check must be cast directly")
+            integer(e["max_range"], 0)
         if "context" in e:
             require(e["context"] == "night_visual_perception" or (
-                op == "native_check" and e["context"] in ("nonpenetrating_toxin_or_disease", "olfactory_fear")
+                op == "native_check" and e["context"] in (
+                    "nonpenetrating_toxin_or_disease", "olfactory_fear", "fettered_focus",
+                )
             ), "unknown check context")
         if op == "check":
             integer(e["dc"])
@@ -2659,7 +2671,7 @@ def validate(report):
                 # Converters in scripts/importers/ (PRC8, TemplePlus, 5e, GCS).
                 try:
                     rules, receipt, casting = importers.compile_sheet_entry(
-                        label, raw, c.get("system")
+                        label, raw, c.get("system"), native_attributes=c.get("native_attributes"),
                     )
                 except (KeyError, ValueError) as exc:
                     raise ValueError(f"{label}: {exc}") from None
@@ -3432,6 +3444,9 @@ class Turn:
                 event["location"] = "body"
         self.events.append(event)
         return standing
+
+    def telekinetic_knockback(self, i, j, spec):
+        raise ValueError("telekinetic knockback requires the spatial roster")
 
     def spell_mod(self, i, e, stat):
         """Caster i's spellcasting modifiers (SPELL_STATS) that apply to
@@ -4446,7 +4461,11 @@ class Turn:
                 # Basic Set B360: an adjusted Fright Check cannot exceed 13.
                 modifier = min(modifier, 13 - e["skill"])
             if op == "native_check":
-                result = skill_check.check_gurps(label, e["skill"], modifier)
+                if context == "fettered_focus":
+                    label = "Fettered Focus"
+                result = skill_check.check_gurps(
+                    label, e["skill"], modifier, apply_auto_results=context == "fettered_focus",
+                )
             else:
                 dc = e["dc"] if op == "check" else f.roll_d20() + e["opponent"] + 1
                 result = skill_check.check_35e(label, dc, modifier)
@@ -4473,6 +4492,8 @@ class Turn:
                 u["mods"].append(record)
             self.sync_scores(j)
         self.events.append(dict(actor=i, target=j, effect=op, value=value))
+        if op == "energy" and "knockback" in e.get("ffg_hit", {}):
+            self.telekinetic_knockback(i, j, e["ffg_hit"]["knockback"])
 
     def afflict(self, i, j, e, saved):
         """Damage over time on j. A successful save negates it, or leaves
@@ -4679,6 +4700,10 @@ class Turn:
         if keep:
             self.u[j]["dots"] = keep
 
+    def sees_unsettling_source(self, j, source):
+        # Pair encounters without a roster have no sight geometry.
+        return True
+
     def retest_tick(self, j):
         """Start of j's turn: each pending RETEST rolls again, in order; a
         pass removes the modifier groups its failure left."""
@@ -4687,11 +4712,15 @@ class Turn:
             if self.done() or not self.present(j):
                 keep.append(record)
                 continue
-            event = dict(actor=j, tester=j, test=record["stat"], retest=record["groups"][0])
-            if "kind" in record:
-                event["kind"] = record["kind"]
-            success, _, _, _ = self.d100_roll(
-                j, record["stat"], record.get("kind"), record["modifier"], record["dos"], event)
+            if record.get("kind") == "unsettling" and not self.sees_unsettling_source(j, record["source"]):
+                event = dict(actor=j, retest_ended=record["groups"][0], reason="lost sight")
+                success = True
+            else:
+                event = dict(actor=j, tester=j, test=record["stat"], retest=record["groups"][0])
+                if "kind" in record:
+                    event["kind"] = record["kind"]
+                success, _, _, _ = self.d100_roll(
+                    j, record["stat"], record.get("kind"), record["modifier"], record["dos"], event)
             self.events.append(event)
             if success:
                 u = self.u[j]
@@ -4729,7 +4758,7 @@ class Turn:
             event["capped_from"] = skill
         if not success:
             event["result"] = "failed"
-        elif critical:
+        elif critical and not e.get("resisted_ability"):
             event["result"] = "critical"
         else:
             against = [self.die(6) for _ in range(3)]
@@ -4787,6 +4816,8 @@ class Turn:
 
     def d100_test(self, i, j, e):
         """A d100 test by j (D100_TEST); outcomes act from i."""
+        if e.get("kind") == "unsettling" and not self.sees_unsettling_source(j, i):
+            return
         style = e.get("dos", "tens")
         event = dict(actor=i, tester=j, test=e["stat"])
         if "kind" in e:

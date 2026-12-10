@@ -281,17 +281,26 @@ def sheet_key(raw):
     return keys[0] if keys else None
 
 
-def compile_sheet_entry(label, raw, system):
+def compile_sheet_entry(label, raw, system, *, native_attributes=None):
     """Compile one sheet ability. Returns ({label: rule, ...}, receipt, casting)."""
     key = sheet_key(raw)
     fn, extra, native = SHEET_KEYS[key]
-    if native and system not in ("35", "hybrid"):
+    is_native_focus = key == "translated_focus" and system == "gurps4"
+    if native and system not in ("35", "hybrid") and not is_native_focus:
         raise ValueError(f"{key} requires a 3.5 or hybrid sheet")
     unexpected = set(raw) - {key, "params", "metamagic", "listed_level"} - extra
     if unexpected:
         raise ValueError(f"unexpected {key} override: " + ", ".join(sorted(unexpected)))
     params = dict(raw.get("params", {}))
-    result, receipt, casting = fn(raw[key], params, raw)
+    if is_native_focus:
+        from . import translated
+        attributes = native_attributes or {}
+        will = attributes.get("will", attributes.get("iq"))
+        result, receipt, casting = translated.compile_native_focus(
+            raw[key], book=raw.get("book"), will=will, **params,
+        )
+    else:
+        result, receipt, casting = fn(raw[key], params, raw)
     if raw.get("metamagic"):
         # params name the altered spell: spell_level is the slot it uses and
         # dc the unaltered spell's save DC (Heighten raises it).

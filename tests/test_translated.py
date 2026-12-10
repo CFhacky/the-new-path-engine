@@ -60,8 +60,8 @@ class Table(unittest.TestCase):
         counts = t.summary()
         self.assertGreaterEqual(counts["wfrp_creature", "open-mechanics"], 1)
         self.assertGreaterEqual(counts["wh40krp_weapon", "open-mechanics"], 1)
-        self.assertEqual(counts["wfrp_mutation", "bound"], 8)
-        self.assertGreaterEqual(counts["wfrp_mutation", "open-mechanics"], 4)
+        self.assertEqual(counts["wfrp_mutation", "bound"], 10)
+        self.assertGreaterEqual(counts["wfrp_mutation", "open-mechanics"], 2)
 
     def test_corpus_coverage_reports_runnable_rows_with_their_open_mechanics(self):
         book = next(written.split("|", 2)[1] for written, _ in t.table().values()

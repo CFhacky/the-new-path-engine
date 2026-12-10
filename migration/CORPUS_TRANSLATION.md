@@ -250,6 +250,15 @@ reduces Armour 7 to 1, leaves 3 other DR and deals 8 per packet. Bolt of
 Change at effective PR 3 rolls six calibrated dice. The retained test lands
 21 raw damage, reduces Armour 5 to zero and applies 18 after other DR.
 
+Assail and the two Force Bolt editions now resolve knockback at 3, 4, and
+3 Degrees of Success respectively. A qualifying hit rolls 1d5 metres,
+moves the target away from the attacker along the clear ground line, and
+leaves it prone. A three-metre roll from 30 ft moves the target to 39.84 ft.
+Only War Assail and Black Crusade Force Bolt honor the source's discretionary
+large-target immunity when the scene declares it. The damage still resolves.
+Blocked paths, partial displacement, vertical paths, and restrained targets
+carry explicit movement gaps.
+
 The receipts also give adjudicated GURPS Will/HT checks, a 1d+2 equivalent
 for each source d10's mean, typed packets, and source action distinctions.
 All seven rows remain open for their recorded scopes. The principal gaps
@@ -261,6 +270,28 @@ success as a degree. Earlier Betrayal of Flesh requires distinct Machine
 and Daemonic exclusions and its target-centred area. Weirdboy Frazzle
 cannot use Fettered strength (Only War printed p. 368, PDF p. 369).
 [Focus Power regressions](../tests/test_40k_psychic_focus.py)
+
+### GURPS single-hit Focus
+
+A `gurps4` sheet with the same `translated_focus` selection now plays
+Assail, Bolt of Change, Crush, and both Force Bolt editions. It reads
+the caster's Will, with IQ as the sheet fallback, and applies
+`floor((source modifier + 5 × effective Psy Rating) / 10)`. Fettered
+uses half base Psy Rating rounded up. A source d10 becomes 1d6+2
+with the same 5.5 mean. The source's flat additions and Penetration
+remain in points. The retained single-hit route applies damage to
+Body armour and preserves other DR. A successful Assail test rolled
+5 on 1d6+5, reduced Body armour from 5 to 3 and dealt 4 HP after 3
+additional DR. A 17 on activation failed at effective Will 22.
+
+Crush uses Will against HT as a resisted ability. Basic Set B348–349
+and Powers p. 158 retain the defender's roll even on a critical
+activation. The retained test resisted a casting roll of 3 with an
+HT 16 resistance roll of 3. A separate successful contest dealt 4 HP.
+Both casts enforce source range and line of effect. The stationary
+action is playable. The GURPS Concentrate Step, other hit locations,
+barrage maneuvers, active Dodge, and downstream source riders remain
+in the open scopes. [GURPS Focus regressions](../tests/test_gurps_psychic_focus.py)
 
 ## Seven weapon boons from the Almanac
 
@@ -429,19 +460,38 @@ Menacing and its bonuses to Intimidate and Torture. The checked 3.5e and
 GURPS values are +2 and +1. Stacking two Fear points replaces Menacing
 with Unsettling.
 
-Transparent Skin's retained fight used the opening d100 Willpower test
-and the repeated save that cleared the penalty on success. All-enemy first
-sight, sight-loss expiration, and target-system saves remain open.
-Crown of Flesh and Rearranged Face carry the full acquisition charts for
-GM resolution. Limb Transference retains its printed 36–44 gap.
+Transparent Skin tests the selected enemy's d100 Willpower on opening
+visual contact. Its next turn clears the penalty without a reroll if it
+has lost visual contact. Blindsight alone does not trigger the effect.
+All-enemy first sight, expiration between turn boundaries, and target-system
+saves remain open.
+Crown of Flesh and Rearranged Face resolve the original appearance charts
+from retained d10 faces, including each independent face feature and the
+conditional front-face roll. `mutation-rearranged-face=eye:2/7,nose:10`
+resolves the eye at front middle and the nose at the neck. The fight
+reports the result without a GM prompt when those faces are supplied.
+Limb Transference resolves declared body and destination pairs, retaining
+the printed 36–44 gap, roll 100, and unresolved odd-count rounding.
+
+### WFRP Movement mutations
+
+The [Movement receipts](../scripts/importers/data/translated/wfrp-movement-mutations.json)
+pin all eight source variants for Animalistic Legs (rank 85), Fast (160),
+and Long Legs (199). The mutation reads the printed Movement value from
+the source-matched fighter and increments it by 1 before applying the
+existing conversion table. A bandit goes from M4 and 30 ft to M5 and
+40 ft. A second acquisition of Fast gives M6 and 45 ft. Tests reject
+movement past the resulting limit and verify that changes to Movement
+preserve each entry's Fear rating and acquisition limits.
+GURPS records +1 Basic Move [5] as an adjudicated equivalent. Its combat
+binding and Animalistic Legs' alternate acquisition roll remain open.
 
 ## Current queue coverage
 
-These batches cover 89 of the 2,763 distinct saved keys, including seven
-Almanac weapon boons, four WFRP Fear mutations, and seven Fettered 40K
-powers. There are 2,674 keys outside these batches, including the two
-original partial drafts. Of the 89 source-bound entries in these batches,
-51 have an open mechanic recorded in their receipts. The other 38 have no
+These batches cover 92 of the 2,763 distinct saved keys. There are 2,671
+keys outside these batches, including the two original partial drafts.
+Of these 92 source-bound entries, 52 have an open mechanic recorded in
+their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes
@@ -456,5 +506,5 @@ installed and tested part remains available to the fight or scene loader.
 | 40K talents | 549 | 23 | 526 |
 | D&D 5e | 423 | 7 | 416 |
 | Other editions | 341 | 0 | 341 |
-| WFRP | 296 | 12 | 284 |
-| **Total** | **2,763** | **89** | **2,674** |
+| WFRP | 296 | 15 | 281 |
+| **Total** | **2,763** | **92** | **2,671** |

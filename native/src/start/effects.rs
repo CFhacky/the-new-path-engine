@@ -50,8 +50,8 @@ fn extra(op: &str) -> &'static [&'static str] {
             "value", "empower", "maximize", "kind", "bypass", "radius", "secondary", "limit", "center",
             "ignore_immunity", "packets", "cone", "line", "line_width", "max_range",
         ],
-        "native_check" => &["skill", "modifier", "effects"],
-        "quick_contest" => &["skill", "modifier", "resist", "resist_modifier", "effects"],
+        "native_check" => &["skill", "modifier", "effects", "context", "max_range"],
+        "quick_contest" => &["skill", "modifier", "resist", "resist_modifier", "effects", "max_range", "resisted_ability"],
         "opposed" => &["modifier", "opponent", "effects"],
         "heal" => &["value", "from_pool", "empower", "maximize"],
         "mod" => &["stat", "value", "until", "turns", "stack", "group", "bonus", "empower", "maximize", "dr_bypass"],
@@ -1134,7 +1134,8 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
         require(e.get("bonus").map_or(true, |b| b.as_str().is_some_and(bonus_type)), "invalid bonus type")?;
     }
     if op == "quick_contest" {
-        const KEYS: [&str; 7] = ["op", "target", "skill", "modifier", "resist", "resist_modifier", "effects"];
+        const KEYS: [&str; 9] = ["op", "target", "skill", "modifier", "resist", "resist_modifier", "effects", "max_range",
+                                  "resisted_ability"];
         require(
             keys(e).iter().all(|k| KEYS.contains(k)) && is(e, "target", "other"),
             "a quick contest names only its subject, skill, resistance and effects",
@@ -1145,6 +1146,7 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
             idx(e, "resist")?.as_str().is_some_and(|s| ["st", "dx", "iq", "ht", "will"].contains(&s)),
             "invalid resisting attribute",
         )?;
+        require(e.get("resisted_ability").map_or(true, |v| matches!(v, J::Bool(_))), "resisted_ability is a boolean")?;
     }
     if op == "test" {
         test(e, pools, depth)?;
@@ -1154,6 +1156,13 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
     }
     if ["check", "opposed", "native_check", "quick_contest"].contains(&op) {
         integer(e.get("modifier").unwrap_or(&J::int(0)), -BIG, BIG)?;
+        require(!e.has("max_range"), "a ranged native check must be cast directly")?;
+        if let Some(context) = e.get("context") {
+            require(context.as_str().is_some_and(|v| {
+                v == "night_visual_perception" || (op == "native_check" &&
+                    ["nonpenetrating_toxin_or_disease", "olfactory_fear", "fettered_focus"].contains(&v))
+            }), "unknown check context")?;
+        }
         if op == "check" {
             integer(idx(e, "dc")?, -BIG, BIG)?;
         }
