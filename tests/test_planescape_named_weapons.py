@@ -54,10 +54,10 @@ class NamedWeaponFight(unittest.TestCase):
     def setUpClass(cls):
         cls.exe = kernel()
 
-    def attack(self, attacker, tape, defender="hobgoblin", dr=0, action=None):
+    def attack(self, attacker, tape, defender="hobgoblin", dr=0, action=None, defender_hp=80):
         state, _ = fight.build([attacker], [defender], seed=0, gap=5)
         state.update(order=[0, 1], tape=tape, cursor=0)
-        control = {"hp": 80, "max_hp": 80, "dr": dr}
+        control = {"hp": defender_hp, "max_hp": defender_hp, "dr": dr}
         state["sheets"][1]["card"].update(control)
         state["units"][1]["native"].update(control)
         chosen = action or state["sheets"][0]["card"]["policy"][0]
@@ -70,37 +70,54 @@ class NamedWeaponFight(unittest.TestCase):
         self.assertEqual(outcome["cursor"], len(tape))
         events = record["events"]
         strikes = [e for e in events if "hit_chassis" in e]
-        fire = [e["value"] for e in events if e.get("effect") == "energy"]
-        return strikes, fire, outcome["units"][1]["native"]["hp"]
+        return strikes, outcome["units"][1]["native"]["hp"]
 
     def test_lesser_and_noble_spears_add_their_own_contact_fire(self):
         contact = [[20, 17], [6, 6], [6, 6], [6, 6], [6, 3]]
         cases = ((LESSER, contact, 1, 3, 2), (NOBLE, contact + [[6, 5]], 13, 9, 5))
         for attacker, tape, attack_bonus, physical, heat in cases:
             with self.subTest(attacker=attacker):
-                strikes, fire, hp = self.attack(attacker, tape)
-                self.assertEqual([(e["to_hit_mod"], e["damage_dealt"]) for e in strikes], [(attack_bonus, physical)])
-                self.assertEqual((fire, hp), ([heat], 80 - physical - heat))
-        strikes, fire, hp = self.attack(LESSER, contact, dr=20)
-        self.assertEqual((strikes[0]["damage_dealt"], fire, hp), (0, [2], 78))
+                strikes, hp = self.attack(attacker, tape)
+                self.assertEqual([(e["to_hit_mod"], e["damage_after_dr"]) for e in strikes],
+                                 [(attack_bonus, physical)])
+                self.assertEqual(strikes[0]["riders"], [{"kind": "fire", "raw": heat, "applied": heat}])
+                self.assertEqual(hp, 80 - physical - heat)
+        strikes, hp = self.attack(LESSER, contact, dr=20)
+        self.assertEqual((strikes[0]["damage_after_dr"], strikes[0]["damage_dealt"], hp), (0, 2, 78))
+
+    def test_contact_fire_is_included_once_in_a_critical_or_ending_strike(self):
+        critical = [[20, 20], [20, 17], [6, 3], [6, 5], [10, 5], [6, 2]]
+        strikes, hp = self.attack(NOBLE, critical)
+        strike = strikes[0]
+        self.assertTrue(strike["confirmed_crit"])
+        self.assertEqual((strike["damage_after_dr"], strike["multiplier"]), (9, 3))
+        self.assertEqual((strike["damage_dealt"], hp), (32, 48))
+
+        final = [[20, 17], [6, 6], [6, 6], [6, 6], [6, 3], [10, 5], [6, 2]]
+        strikes, hp = self.attack(LESSER, final, defender_hp=2)
+        self.assertEqual(strikes[0]["riders"], [{"kind": "fire", "raw": 2, "applied": 2}])
+        self.assertEqual(hp, -3)
 
     def test_fire_immunity_miss_and_defense_are_distinct(self):
         contact = [[20, 19], [6, 6], [6, 6], [6, 6], [6, 3]]
-        strikes, fire, hp = self.attack(LESSER, contact, defender=NOBLE)
-        self.assertEqual((strikes[0]["damage_dealt"], fire, hp), (3, [0], 77))
-        strikes, fire, hp = self.attack(LESSER, [[20, 2]])
+        strikes, hp = self.attack(LESSER, contact, defender=NOBLE)
+        self.assertEqual(strikes[0]["riders"], [{"kind": "fire", "raw": 2, "applied": 0}])
+        self.assertEqual((strikes[0]["damage_dealt"], hp), (3, 77))
+        strikes, hp = self.attack(LESSER, [[20, 2]])
         self.assertFalse(strikes[0]["hit_chassis"])
-        self.assertEqual((fire, hp), ([], 80))
-        strikes, fire, hp = self.attack(LESSER, [[20, 17], [6, 2], [6, 2], [6, 2]])
+        self.assertNotIn("riders", strikes[0])
+        self.assertEqual(hp, 80)
+        strikes, hp = self.attack(LESSER, [[20, 17], [6, 2], [6, 2], [6, 2]])
         self.assertTrue(strikes[0]["defended"])
-        self.assertEqual((fire, hp), ([], 80))
+        self.assertNotIn("riders", strikes[0])
+        self.assertEqual(hp, 80)
 
     def test_shiere_has_equal_full_attacks_and_one_standard_attack(self):
         contact = [[20, 17], [6, 6], [6, 6], [6, 6]]
         first, second = contact + [[8, 3]], contact + [[8, 4]]
-        strikes, fire, hp = self.attack(SHIERE, first + second)
+        strikes, hp = self.attack(SHIERE, first + second)
         self.assertEqual([(e["to_hit_mod"], e["damage_dealt"]) for e in strikes], [(10, 12), (10, 13)])
-        self.assertEqual((fire, hp), ([], 55))
-        strikes, fire, hp = self.attack(SHIERE, first, action="+3 Longsword")
+        self.assertEqual(hp, 55)
+        strikes, hp = self.attack(SHIERE, first, action="+3 Longsword")
         self.assertEqual(len(strikes), 1)
-        self.assertEqual((fire, hp), ([], 68))
+        self.assertEqual(hp, 68)

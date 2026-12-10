@@ -165,10 +165,8 @@
        "critical": 20,
        "multiplier": 3,
        "power_category": "two_hand",
-       "contact": [
+       "riders": [
         {
-         "op": "energy",
-         "target": "other",
          "kind": "fire",
          "value": 2
         }
@@ -236,7 +234,6 @@
   "omitted": [
    "Cold adds 1 damage per die. The sleep, hold and charm immunities are specific to spells.",
    "The alternative iron sword, axe, dagger and mace.",
-   "Contact heat when the physical strike alone ends the encounter, because the shared contact resolver stops once the encounter ends.",
    "The separate Table 44 damage versus Large targets. This equipped fixture uses the original damage for Small and Medium targets.",
    "Applied GURPS traits for the exceptional mechanics and the final complete point cost."
   ]
@@ -278,10 +275,8 @@
        "multiplier": 3,
        "power_category": "two_hand",
        "enhancement": 2,
-       "contact": [
+       "riders": [
         {
-         "op": "energy",
-         "target": "other",
          "kind": "fire",
          "value": "1d6"
         }
@@ -351,7 +346,6 @@
    "Unarmed tail grip and 2d8+4 physical plus 1d6 fire each round while held.",
    "Minimum +2 incoming weapon enchantment, including the AD&D DMG monster-equivalence rule. Magic resistance 25% and immunity to sleep, hold and charm spells.",
    "The source-listed alternate +3 spear.",
-   "Contact heat when the physical strike alone ends the encounter, because the shared contact resolver stops once the encounter ends.",
    "Six fire spells three times daily as a 10th-level wizard, daily conjure fire elemental, and the daily fire-protection removal for 2d4 rounds.",
    "The separate Table 44 damage versus Large targets. This equipped fixture uses the original damage for Small and Medium targets.",
    "Applied GURPS traits for the exceptional mechanics and the final complete point cost."
