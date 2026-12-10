@@ -10,7 +10,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
 
 import fight
 from native_gate import NATIVE, kernel
-from scripts.importers import translated
+from scripts.importers import codex_wh40krp, translated
 from test_characters import card
 
 
@@ -27,7 +27,7 @@ class PsychicFocus(unittest.TestCase):
     def setUpClass(cls):
         os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
 
-    def fixture(self, name, book, rating, tape, *, armour=5, toughness=45, gap=30, fatigue=0):
+    def fixture(self, name, book, rating, tape, *, armour=5, toughness=45, gap=30, fatigue=0, source_target=None):
         caster = card("Psyker", hp=60, characteristics={"wp": 55}, abilities={
             "Cast": {"translated_focus": name, "book": book, "params": {"psy_rating": rating}},
         })
@@ -36,9 +36,13 @@ class PsychicFocus(unittest.TestCase):
         suit = {"points": armour}
         if isinstance(armour, dict):
             suit["table"] = "40k"
-        guard, _ = fight.sheet("hobgoblin", {})
-        guard["card"].update(hp=100, max_hp=100, characteristics={"t": toughness},
-                             dr=expected + 3, armour=suit)
+        if source_target is None:
+            guard, _ = fight.sheet("hobgoblin", {})
+            guard["card"].update(hp=100, max_hp=100, characteristics={"t": toughness},
+                                 dr=expected + 3, armour=suit)
+        else:
+            guard, _ = codex_wh40krp.creature_report(source_target, reviewed=True)
+            self.assertTrue(guard["ready"], guard["errors"])
         actors = [dict(id="Psyker", team="a", position=[0, 0, 0]),
                   dict(id="Guard", team="b", position=[gap, 0, 0])]
         state = fight.r.start([caster, guard], actors, 0, scoped=True)
@@ -80,8 +84,37 @@ class PsychicFocus(unittest.TestCase):
         final, log = self.both(state)
         _, [hit] = self.observed(log)
         self.assertEqual((hit["focus_hit"], hit["kind"], hit["pen"], hit["points"], hit["dr"]), (21, "energy", 9, 0, 3))
+        self.assertTrue(hit["felling_unresolved"])
         self.assertEqual(final["units"][1]["native"]["hp"], 82)
         self.assertEqual(log["dice"], tape)
+
+    def test_felling_is_capped_and_only_removes_sourced_unnatural_toughness(self):
+        tape = [[100, 31]] + [[10, n] for n in range(1, 7)]
+        cases = (("flayed one", 14, 4, 3, 5, 16), ("apostate paragon", 12, 1, 1, 4, 17))
+        for name, record_dr, unnatural, removed, other_dr, damage in cases:
+            with self.subTest(name=name):
+                state = self.fixture("Bolt of Change", BC, 5, tape,
+                                     source_target="wh40krp_adversary|black crusade core rulebook|" + name)
+                card = state["sheets"][1]["card"]
+                trait = card["unnatural_toughness"]
+                self.assertEqual((card["dr"], trait["bonus"], trait["source"]), (record_dr, unnatural, card["source"]))
+                original = state["units"][1]["native"]["hp"]
+                final, log = self.both(state)
+                _, [hit] = self.observed(log)
+                self.assertEqual((hit["felling"], hit["unnatural_toughness_reduced"], hit["dr"]), (3, removed, other_dr))
+                self.assertEqual(final["units"][1]["native"]["hp"], original - damage)
+                self.assertEqual(final["sheets"][1]["card"]["dr"], record_dr)
+                self.assertEqual(final["units"][1]["native"]["dr"], record_dr)
+
+    def test_old_focus_packet_still_replays_with_unmodified_soak(self):
+        tape = [[100, 31]] + [[10, n] for n in range(1, 7)]
+        state = self.fixture("Bolt of Change", BC, 5, tape,
+                             source_target="wh40krp_adversary|black crusade core rulebook|flayed one")
+        packet = state["sheets"][0]["rules"]["Cast"]["effects"][0]["effects"][0]
+        del packet["ffg_hit"]["felling"]
+        trace, final, initial = fight.combat_log.record(state, lambda *_: [CAST], limit=1, retained=True)
+        self.assertEqual(final["units"][1]["native"]["hp"], state["units"][1]["native"]["hp"] - 13)
+        self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
 
     def test_crush_only_hits_after_opposed_toughness_and_targets_body_ap(self):
         suit = dict(head=13, arms=9, body=5, legs=11)

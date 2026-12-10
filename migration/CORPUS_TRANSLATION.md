@@ -250,6 +250,19 @@ reduces Armour 7 to 1, leaves 3 other DR and deals 8 per packet. Bolt of
 Change at effective PR 3 rolls six calibrated dice. The retained test lands
 21 raw damage, reduces Armour 5 to zero and applies 18 after other DR.
 
+Black Crusade Core printed p. 149 (PDF p. 150) caps Felling at the target's
+Unnatural Toughness contribution for the current hit. Bolt of Change uses
+effective Psy Rating for this cap. The source-backed Flayed One card
+(printed p. 369, PDF p. 370) has T 45, Unnatural Toughness (4), and AP 6.
+At effective PR 3, Pen 9 removes all 6 AP, Felling removes 3 of the 4
+Unnatural Toughness points, and the remaining 5 soak reduces a 21-point
+hit to 16. The Apostate Paragon's single Unnatural Toughness point caps
+that same Felling at 1. Older cards without the trait breakdown retain
+their standing soak and report the missing Felling input. Saved packets
+without Felling still replay with their original soak. The source's separate
+psychic bypass of Daemonic Toughness (printed p. 140, PDF p. 141), temporary
+Unnatural Toughness modifiers, and living-target Corruption remain open.
+
 Assail and the two Force Bolt editions now resolve knockback at 3, 4, and
 3 Degrees of Success respectively. A qualifying hit rolls 1d5 metres,
 moves the target away from the attacker along the clear ground line, and

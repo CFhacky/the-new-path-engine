@@ -2016,11 +2016,13 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         require(isinstance(e.get("kind"), str), "energy requires a type")
         if "ffg_hit" in e:
             hit = e["ffg_hit"]
-            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback"}
+            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback", "felling"}
                     and hit["location"] in ("body", "rolled") and type(hit.get("fatigue_pen", False)) is bool
                     and e.get("target") == "other" and e["kind"] in ("impact", "energy", "rending"),
                     "invalid 40K focus hit")
             integer(hit["pen"], 0)
+            if "felling" in hit:
+                integer(hit["felling"], 0)
             if "knockback" in hit:
                 move = hit["knockback"]
                 require(e["kind"] == "impact" and isinstance(move, dict)
@@ -2767,6 +2769,18 @@ def validate(report):
             validate_armour(c)
         except (ValueError, KeyError, TypeError) as exc:
             errors.append("armour: " + str(exc))
+    if "unnatural_toughness" in c:
+        trait = c["unnatural_toughness"]
+        armour = c.get("armour")
+        points = armour.get("points", 0) if isinstance(armour, dict) else 0
+        body = points["body"] if isinstance(points, dict) and "body" in points else points
+        try:
+            require(isinstance(trait, dict) and set(trait) == {"bonus", "source"}
+                    and isinstance(trait["source"], str) and bool(trait["source"].strip()),
+                    "Unnatural Toughness needs a sourced contribution to DR")
+            integer(trait["bonus"], 0, c.get("dr", 0) - body)
+        except (ValueError, TypeError) as exc:
+            errors.append("Unnatural Toughness: " + str(exc))
     if "alignment" in c:
         validate_alignment(c["alignment"])
     if "dr_bypass" in c:
@@ -3424,8 +3438,9 @@ class Turn:
         pen = hit["pen"] + (self.u[j].get("fatigue", 0) if hit.get("fatigue_pen") else 0)
         event = dict(actor=i, target=j, focus_hit=value, pen=pen, kind=effect["kind"])
         armour = self.c[j].get("armour")
+        ap = reference = 0
         if armour is None:
-            event.update(dr=standing, **({"armour_unresolved": True} if standing else {"points": 0}))
+            event.update({"armour_unresolved": True} if standing else {"points": 0})
         else:
             points = armour["points"]
             face = None
@@ -3436,14 +3451,24 @@ class Turn:
                     face = self.die(100)
             location, ap, reference = f.location_armour(
                 points, armour.get("table"), face, pen, False, bool(armour.get("primitive")))
-            standing = max(0, standing - reference) + ap
-            event.update(points=ap, dr=standing)
+            event["points"] = ap
             if face is not None:
                 event.update(location=location, location_d100=face)
             elif hit["location"] == "body":
                 event["location"] = "body"
+        other = max(0, standing - reference)
+        if "felling" in hit:
+            event["felling"] = hit["felling"]
+            trait = self.c[j].get("unnatural_toughness")
+            if trait is None:
+                event["felling_unresolved"] = True
+            else:
+                reduction = min(hit["felling"], trait["bonus"], other)
+                other -= reduction
+                event["unnatural_toughness_reduced"] = reduction
+        event["dr"] = other + ap
         self.events.append(event)
-        return standing
+        return event["dr"]
 
     def telekinetic_knockback(self, i, j, spec):
         raise ValueError("telekinetic knockback requires the spatial roster")
