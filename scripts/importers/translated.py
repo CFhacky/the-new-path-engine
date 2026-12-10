@@ -280,10 +280,12 @@ def summary():
     for key, (written, entry) in table().items():
         if not valid(key):
             status = "invalid"
-        elif source_matches(key):
-            status = "converted"
-        else:
+        elif not source_matches(key):
             status = "source-mismatch"
+        elif entry.get("omitted") or entry.get("sheet", {}).get("omitted"):
+            status = "open-mechanics"
+        else:
+            status = "bound"
         counts[written.split("|", 1)[0], status] += 1
     return counts
 
@@ -291,7 +293,8 @@ def summary():
 def main():
     counts = summary()
     print(json.dumps({f"{f} {s}": n for (f, s), n in sorted(counts.items())}, indent=2))
-    print("total converted:", sum(n for (_, s), n in counts.items() if s == "converted"))
+    print("total bound:", sum(n for (_, s), n in counts.items() if s == "bound"))
+    print("total with open mechanics:", sum(n for (_, s), n in counts.items() if s == "open-mechanics"))
     return 0
 
 

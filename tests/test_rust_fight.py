@@ -138,12 +138,12 @@ MARKDOWN_PRIVATE = [
 ALIAS = ("owlbear-d35e", "owlbear")
 UNCONVERTED = "allip"
 SHEET = ROOT / "examples" / "characters" / "retsu.json"
-TRANSLATED = (
+TRANSLATED = [
     "arik+tr-power-sword troll",
     "hobgoblin troll+tr-refractor-field",
     "hobgoblin+tr-extra-fingers-or-toes troll",
     "hobgoblin+tr-berserk-charge-from-rogue-trader-core-rulebook-wh40krp-talent dire-rat",
-)
+]
 
 
 def python(words, seed, *options):

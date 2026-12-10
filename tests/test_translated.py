@@ -53,6 +53,12 @@ class Table(unittest.TestCase):
             self.assertTrue(t.summary())
             self.assertTrue(all(status == "source-mismatch" for _, status in t.summary()))
 
+    def test_summary_keeps_partial_translations_open(self):
+        counts = t.summary()
+        self.assertGreaterEqual(counts["wfrp_creature", "open-mechanics"], 1)
+        self.assertGreaterEqual(counts["wh40krp_weapon", "open-mechanics"], 1)
+        self.assertEqual(counts["wfrp_mutation", "bound"], 8)
+
     def test_same_name_rules_require_source_choice(self):
         rows = [
             dict(name="Shared Talent", status="converted", rule={"edition": n}, qualifier=f"Book {n}")
