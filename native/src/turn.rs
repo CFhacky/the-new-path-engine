@@ -3574,7 +3574,7 @@ impl Turn {
                                 || r.get("psychic").is_some_and(|v| !v.is_boolean())
                                 || r.get("ignore_armour").is_some_and(|v| !matches!(v.as_str(), Some("all" | "mundane")))
                                 || r.get("stun_test").is_some_and(|v| v.as_object().is_none_or(|stun| {
-                                    stun.len() != 2 || !matches!(stun.get("kind").and_then(Value::as_str), Some("shocking" | "concussive"))
+                                    stun.len() != 2 || !matches!(stun.get("kind").and_then(Value::as_str), Some("shocking" | "concussive" | "psychic_scream_stun"))
                                         || !stun.get("modifier").and_then(Value::as_i64).is_some_and(|n| (-200..=0).contains(&n))
                                 }))
                                 || r.get("felling").is_some_and(|v| !v.as_i64().is_some_and(|n| (0..=100000).contains(&n)))
@@ -9015,10 +9015,13 @@ impl Turn {
         } else if self.sheets[j]["card"]["characteristics"].get("t").is_none() {
             event["result"] = json!("missing Toughness");
         } else {
-            let (success, degrees, _) = self.d100_roll(j, "t", Some(kind), modifier, "plus_one", &mut event, "", 101)?;
+            let rogue_trader = kind == "psychic_scream_stun";
+            let style = if rogue_trader { "tens" } else { "plus_one" };
+            let (success, degrees, _) = self.d100_roll(j, "t", Some(kind), modifier, style, &mut event, "", 101)?;
             if !success {
-                self.apply_ffg_stun(j, degrees)?;
-                event["stunned_rounds"] = json!(degrees);
+                let rounds = degrees + i64::from(rogue_trader);
+                self.apply_ffg_stun(j, rounds)?;
+                event["stunned_rounds"] = json!(rounds);
             }
         }
         self.event(event);

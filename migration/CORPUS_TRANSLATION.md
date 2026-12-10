@@ -388,8 +388,15 @@ the independent Prone comparison as unresolved.
 It needs the target's effective source Strength Bonus including Unnatural
 Strength, and the source damage boundary with doubled dice and unscaled DR.
 
-Rogue Trader's separate Stun check and Flame ignition and vehicle effects
-remain open. Warp Weapon's
+Rogue Trader Psychic Scream (PDF p. 165) also tests Toughness at −5 per
+effective PR. Rogue Trader counts full 10-point failure margins (PDF
+p. 232) and adds one round of Stun on any failure. Against effective
+Toughness 30, a 31 has zero failure degrees and removes one turn. A 40
+has one failure degree and removes two turns. The retained fights verify
+both durations. The Rogue Trader Stunned rule (PDF p. 262) uses the same
+action and reaction suppression. Its incoming +20 WS/BS modifier is open.
+
+Flame ignition and vehicle effects remain open. Warp Weapon's
 separate force-field and cover-AP interactions also remain open.
 Rogue Trader's awareness-only targeting alternative remains open. Black
 Crusade and Only War require line of sight for these Psychic Bolts.

@@ -2031,7 +2031,7 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
             if "stun_test" in hit:
                 stun = hit["stun_test"]
                 require(isinstance(stun, dict) and set(stun) == {"kind", "modifier"}
-                        and stun["kind"] in ("shocking", "concussive"), "invalid 40K focus hit")
+                        and stun["kind"] in ("shocking", "concussive", "psychic_scream_stun"), "invalid 40K focus hit")
                 integer(stun["modifier"], -200, 0)
             if "felling" in hit:
                 integer(hit["felling"], 0)
@@ -4895,10 +4895,13 @@ class Turn:
         elif "t" not in self.c[j].get("characteristics", {}):
             event["result"] = "missing Toughness"
         else:
-            success, degrees, _, _ = self.d100_roll(j, "t", kind, spec["modifier"], "plus_one", event)
+            rogue_trader = kind == "psychic_scream_stun"
+            style = "tens" if rogue_trader else "plus_one"
+            success, degrees, _, _ = self.d100_roll(j, "t", kind, spec["modifier"], style, event)
             if not success:
-                self.apply_ffg_stun(j, degrees)
-                event["stunned_rounds"] = degrees
+                rounds = degrees + int(rogue_trader)
+                self.apply_ffg_stun(j, rounds)
+                event["stunned_rounds"] = rounds
         self.events.append(event)
 
     def apply_ffg_stun(self, j, rounds):

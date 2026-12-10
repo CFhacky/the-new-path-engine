@@ -408,7 +408,8 @@
    "pen": 0,
    "fatigue_pen": false,
    "location": "rolled",
-   "ignore_armour": "all"
+   "ignore_armour": "all",
+   "scream_stun_at_pr": true
   },
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
@@ -429,7 +430,7 @@
    "Unfettered and Push, their phenomena, Perils and actor-specific strength adjustments remain open.",
    "The technique and its focus table give no Dodge window. Eligibility to acquire this power is validated outside the encounter route.",
    "Rogue Trader Core PDF p. 159 permits targeting by awareness without line of sight. The current route checks sight and range. The awareness-only path remains open.",
-   "Toughness at -5 x effective Psy Rating, with 1 round of Stun plus full Degrees of Failure, remains open."
+   "The bound Toughness test takes -5 x effective Psy Rating. On a failure the target loses 1 turn plus one per full 10-point failure margin. The printed incoming WS/BS +20 and GURPS Stun remain open."
   ]
  },
  "wh40krp_psychic|Only War \u2014 Core Rulebook (WH40K Roleplay)|Psychic Shriek": {

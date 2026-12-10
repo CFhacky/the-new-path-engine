@@ -181,8 +181,7 @@ class PsychicFocus(unittest.TestCase):
         ):
             with self.subTest(book=book, warded=warded):
                 tape = [[100, number], [10, 3], [10, 5]]
-                if book == BC:
-                    tape.append([100, 30])
+                tape.append([100, 30])
                 state = self.fixture("Psychic Scream", book, 5, tape, armour=armour, warp_warded=warded)
                 final, log = self.both(state)
                 check, [hit] = self.observed(log)
@@ -192,10 +191,38 @@ class PsychicFocus(unittest.TestCase):
                 self.assertEqual(hit.get("armour_bypassed", False), not warded or book == RT)
                 self.assertEqual(final["units"][1]["native"]["hp"], 100 - raw + dr)
                 self.assertEqual(log["dice"], tape)
-                if book == BC:
-                    shock = next(e for e in log["events"] if e.get("kind") == "shocking")
-                    self.assertEqual((shock["target_number"], shock["result"]), (30, "success"))
-                    self.assertFalse(any(m["stat"] == "ffg_stunned" for m in final["units"][1]["mods"]))
+                kind = "shocking" if book == BC else "psychic_scream_stun"
+                stun = next(e for e in log["events"] if e.get("kind") == kind)
+                self.assertEqual((stun["target_number"], stun["result"]), (30, "success"))
+                self.assertFalse(any(m["stat"] == "ffg_stunned" for m in final["units"][1]["mods"]))
+
+    def test_rogue_trader_scream_counts_full_tens_and_adds_one_stunned_turn(self):
+        rest = {"main": "pass", "swift": "pass"}
+        for face, degrees, rounds in ((31, 0, 1), (40, 1, 2)):
+            with self.subTest(roll=face):
+                tape = [[100, 70], [10, 3], [10, 5], [100, face]]
+                state = self.fixture("Psychic Scream", RT, 5, tape)
+                final, log = self.both(state)
+                stun = next(e for e in log["events"] if e.get("kind") == "psychic_scream_stun")
+                self.assertEqual((stun["target_number"], stun["degrees"], stun["stunned_rounds"]), (30, degrees, rounds))
+                skipped = []
+                for _ in range(2 * rounds + 1):
+                    final, log = self.both(final, rest)
+                    if log["actor"] == 1:
+                        skipped.append(log["skipped"])
+                self.assertEqual(skipped, [True] * rounds + [False])
+                plans = (CAST,) + (rest,) * (2 * rounds + 1)
+                trace, end, initial = fight.combat_log.record(
+                    state, lambda view, *_: [plans[view["index"]]], limit=len(plans), retained=True)
+                self.assertFalse(any(m["stat"] == "ffg_stunned" for m in end["units"][1]["mods"]))
+                self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
+
+        legacy = self.fixture("Psychic Scream", RT, 5, [[100, 70], [10, 3], [10, 5]])
+        packet = legacy["sheets"][0]["rules"]["Cast"]["effects"][0]["effects"][0]
+        del packet["ffg_hit"]["stun_test"]
+        trace, final, initial = fight.combat_log.record(legacy, lambda *_: [CAST], limit=1, retained=True)
+        self.assertEqual(final["units"][1]["native"]["hp"], 89)
+        self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
 
     def test_shocking_applies_on_zero_damage_and_skips_exactly_two_target_turns(self):
         tape = [[100, 50], [10, 3], [10, 5], [100, 44], [20, 12], [6, 4]]
