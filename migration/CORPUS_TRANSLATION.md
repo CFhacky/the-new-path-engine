@@ -544,11 +544,27 @@ die's 5 once, for 32.
 The receipts include GURPS builds and preserve exceptional abilities,
 alternative weapons and sizes as open mechanics.
 
+## Armour-Monger daily service
+
+The [Armour-Monger receipts](../scripts/importers/data/translated/40k-armour-monger.json)
+cover Black Crusade (talent rank 11), Deathwatch (12), and Only War (13).
+Each requires at least 60 minutes of the wearer's own daily maintenance.
+Black Crusade and Deathwatch improve normally protected locations by 2 AP.
+Only War improves them by 1 AP. A source-qualified `tr-armour-monger`
+selector accepts `=60` to record the opening day's service time.
+
+The tests compared 59 and 60 minutes separately for all three versions.
+At 60 minutes, Black Crusade Body AP 5 became 7, while the unprotected
+head stayed at zero. The retained Rust fight reduced the enhanced Body
+7 to 5 with Pen 2 and preserved 3 other DR, for total soak 8. A separate
+GURPS sheet applied Only War's +1 to worn DR and preserved its AC.
+Daily completion tracking, acquisition gates and GURPS pricing are open.
+
 ## Current queue coverage
 
-These batches cover 95 of the 2,763 distinct saved keys. There are 2,668
+These batches cover 98 of the 2,763 distinct saved keys. There are 2,665
 keys outside these batches, including the two original partial drafts.
-Of these 95 source-bound entries, 55 have an open mechanic recorded in
+Of these 98 source-bound entries, 58 have an open mechanic recorded in
 their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -561,8 +577,8 @@ installed and tested part remains available to the fight or scene loader.
 | 40K arms and armour | 493 | 16 | 477 |
 | 40K gear | 275 | 24 | 251 |
 | 40K psychic powers and adversaries | 386 | 7 | 379 |
-| 40K talents | 549 | 23 | 526 |
+| 40K talents | 549 | 26 | 523 |
 | D&D 5e | 423 | 7 | 416 |
 | Other editions | 341 | 3 | 338 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **95** | **2,668** |
+| **Total** | **2,763** | **98** | **2,665** |

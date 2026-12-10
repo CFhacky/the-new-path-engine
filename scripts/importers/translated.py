@@ -333,6 +333,29 @@ def check_armour(armour):
     })
 
 
+def apply_armour_service(card):
+    """Credit a declared day's work to the wearer's currently fitted armour."""
+    for record in card.get("noncombat", {}).values():
+        fields = record["fields"]
+        if "service_minutes" not in fields or "armour_service_bonus" not in fields or "service_applied" in fields:
+            continue
+        fields["service_applied"] = 0
+        armour = card.get("armour")
+        if not armour or fields["service_minutes"] < fields["daily_service_required"]:
+            continue
+        points = armour["points"]
+        bonus = fields["armour_service_bonus"]
+        if isinstance(points, dict):
+            enhanced = {location: value + bonus if value else value for location, value in points.items()}
+            body_change = enhanced["body"] - points["body"]
+        else:
+            body_change = bonus if points else 0
+            enhanced = points + body_change
+        card["armour"] = dict(armour, points=enhanced)
+        card["dr"] += body_change
+        fields["service_applied"] = bonus if enhanced != points else 0
+
+
 def equip_armour(card, name, armour):
     """Replace one worn chassis, preserving non-armour AC and DR.
 
