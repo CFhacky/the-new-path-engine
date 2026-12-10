@@ -355,7 +355,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
             if "cl" in spec:
                 a.integer(spec["cl"], 0)
             for e in spec["effects"]:
-                a.validate_effect(e, reports[i]["card"].get("pools", {}))
+                a.validate_effect(e, reports[i]["card"].get("pools", {}), direct_cast=False)
         if "exit" in x:
             point(x["exit"])
         if "known" in x:
