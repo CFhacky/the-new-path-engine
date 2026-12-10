@@ -520,11 +520,35 @@ fight command also works for the GURPS Focus conversions. GURPS encumbrance
 recalculation and Animalistic Legs' target-system Fear and alternate
 acquisition roll remain open.
 
+## Planescape named weapon variants
+
+The first [Other Editions receipts](../scripts/importers/data/translated/planescape-named-weapons.json)
+cover Shiere (rank 4) and the Lesser and Noble Salamanders (ranks 21–22).
+The source entries specify weapon-dependent attacks, and the tested
+variants choose documented equipment. Descending AC and THAC0 use
+the existing AD&D intake thresholds. Hit points use the named average
+d8 fixture, and weapon dice use the 2e table for a small or medium target.
+
+| Entry | Source page | Tested variant | AC / HP / move |
+|---|---:|---|---|
+| Shiere | Appendix II 35 | +3 longsword, two attacks at +10 with 1d8+9 | 24 / 48 / 40 ft |
+| Lesser Salamander | Appendix III 92 | Iron spear at +1 for 1d6, plus 2 fire on contact | 12 / 11 / 30 ft |
+| Noble Salamander | Appendix III 92 | +2 spear at +13 for 1d6+6, plus 1d6 fire on contact | 20 / 54 / 45 ft |
+
+The retained Rust fight includes all three fighters. Separate tests
+proved that a contacted hit can deal heat after physical DR reduces the
+weapon damage to zero, and that a miss or successful Parry gives no heat.
+The heat resolves in the same strike, including the strike that ends the
+encounter. A Noble critical tripled 9 physical damage and added the fire
+die's 5 once, for 32.
+The receipts include GURPS builds and preserve exceptional abilities,
+alternative weapons and sizes as open mechanics.
+
 ## Current queue coverage
 
-These batches cover 92 of the 2,763 distinct saved keys. There are 2,671
+These batches cover 95 of the 2,763 distinct saved keys. There are 2,668
 keys outside these batches, including the two original partial drafts.
-Of these 92 source-bound entries, 52 have an open mechanic recorded in
+Of these 95 source-bound entries, 55 have an open mechanic recorded in
 their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -539,6 +563,6 @@ installed and tested part remains available to the fight or scene loader.
 | 40K psychic powers and adversaries | 386 | 7 | 379 |
 | 40K talents | 549 | 23 | 526 |
 | D&D 5e | 423 | 7 | 416 |
-| Other editions | 341 | 0 | 341 |
+| Other editions | 341 | 3 | 338 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **92** | **2,671** |
+| **Total** | **2,763** | **95** | **2,668** |
