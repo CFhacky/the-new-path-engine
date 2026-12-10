@@ -7,6 +7,55 @@ War): adversaries, weapons, talents and psychic powers. A row counts as
 converted only when its rule validates in `scripts/abilities.py`; every other
 row carries a gap naming what is missing.
 
+## Hybrid corpus conversion checkpoint
+
+The resumed talent queue contains 549 source rows. This batch reconstructs
+ranks 37–41, the five book versions of Berserk Charge, as one shared,
+source-checked talent. The first four rows replace an unconditional first-turn
+accuracy modifier. Rogue Trader adds the previously missing fifth row.
+In this lane, 544 source rows remain outside this checkpoint, including the
+ten other provisional engine rows and 26 paper translations in the first pass.
+
+Tier 5, baseline extraordinary talent, personal and passive. No cost,
+separate save or spell resistance. The 3.5e version adds +1 to the charge's
+single melee attack, bringing its total charge bonus from +2 to +3 while
+retaining the -2 AC penalty through the start of the charger's next turn.
+It gives zero bonus to ordinary opening or later attacks. Ground movement
+must reach the nearest attack distance along a clear line of at least 10 ft.
+It uses up to double speed, or one move at speed if the actor can take only
+one action because of staggering. Existing movement handles opportunities
+and interruptions. A flying charge still has no declaration here.
+[SRD Charge](https://www.d20srd.org/srd/combat/specialAttacks.htm#charge)
+
+The GURPS 4e version is an adjudicated Hard technique costing 2 points for
+one level over the default. It gives +1 on the qualifying attack after at
+least 4 straight yards on a Move and Attack or slam. The Move and Attack
+cap continues to apply. The technique grants no bonus to an ordinary
+attack and has no separate action or resource cost.
+[GURPS Update, p. 23](https://www.sjgames.com/gurps/resources/4eupdate.pdf#page=23)
+
+The table records source selection and the private export digests used by
+the importer. Each row is sourced from its own edition and points to the
+consolidated runtime table. Full FFG talent entries were checked in all
+five source PDFs.
+[Runtime table](../scripts/importers/data/translated/40k-talents.json)
+
+| Queue rank | FFG source | Codex PDF page | Full rule PDF page | Source charge adjustment | SHA-256 of the private Codex block |
+|---:|---|---:|---:|---|---|
+| 37 | Black Crusade Core Rulebook | 120 | 120 | +20 to +30 | `a77824f619861eacdb577c7834c082f2ad00b177cf127a236912b4d91316c5be` |
+| 38 | Dark Heresy Core Rulebook | 111 | 114 | +10 to +20 | `d755f5c08b9637014dd09370e63e62f5dae64bfc02deeaac9cf3eb1c60f8a65e` |
+| 39 | Deathwatch Core Rulebook | 110 | 115 | +10 to +20 | `bd2ec331bef064cef1883348ab6401a9bbd9c016c93990a7bcc46858bce16b3e` |
+| 40 | Only War Core Rulebook | 142 | 142 | +20 to +30 | `85ba09148f6be284075e6f3b65b4e99fa87b49e8500cf2ab5476ad50589f2417` |
+| 41 | Rogue Trader Core Rulebook | 95 | 95 | +10 to +20 | `6833520770c5401139a408e89ad4b8a82c4e9af603a5a74246df144b54377d5e` |
+
+For the behavior receipt, run `python fight.py hobgoblin+tr-berserk-charge-from-rogue-trader-core-rulebook-wh40krp-talent dire-rat --seed 0 --gap 65`.
+The hobgoblin charges 30 ft and attempts one attack at +5 total (+2
+baseline and +3 from the talented charge). Its AC is 13 against the next
+attack, and returns to 15 at the start of its following turn. Starting
+within reach produces ordinary +2 attacks. A 9-ft charge is rejected
+with the input checkpoint intact.
+[Behavior regression](../tests/test_berserk_charge.py)
+
 ## What runs
 
 * **Adversaries become fighters.** Every converted stat block fights in

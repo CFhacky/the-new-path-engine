@@ -731,25 +731,34 @@ def approach(state, history):
     gap = math.dist(here, there)
     if gap <= reach + 1e-3:
         return [target, {}]
+    speed = people[i].get("speed", 30)
     # Stop a hair inside reach so rounding never leaves the fighter short.
-    travel = min(gap - reach + 0.01, people[i].get("speed", 30))
+    travel = min(gap - reach + 0.01, speed)
     dest = [round(a + (b - a) * travel / gap, 3) for a, b in zip(here, there)]
-    return [dict(target, move=dest), dict(move=dest), {}]
+    options = [dict(target, move=dest), dict(move=dest), {}]
+    if t.mod(i, "charge_accuracy") > 0 and 10 <= gap - reach <= 2 * speed:
+        policy = t.c[i].get("policy", t.rules[i])
+        main = next((name for name in policy if t.charge_rule(i, name)), None)
+        if main:
+            travel = min(gap - reach + 1e-7, 2 * speed)
+            end = [a + (b - a) * travel / gap for a, b in zip(here, there)]
+            options.insert(0, dict(target, move=end, main=main, charge=True))
+    return options
 
 
 def pit_pair(side_a, side_b):
     return sorted(side_a + side_b) == ["arik", "rilvyr"] and side_a[0] == "arik"
 
 
-def run(side_a, side_b, seed, python=False):
+def run(side_a, side_b, seed, python=False, *, gap=5):
     """(trace, final state, unresolved list, engine used)."""
-    if pit_pair(side_a, side_b):
+    if gap == 5 and pit_pair(side_a, side_b):
         setup = dict(combat_log.SAMPLE, seed=seed)
         state, skipped = combat_log.pit_state(setup), []
         planner = combat_log.pit_planner(setup["mode"], 200)
     else:
         setup = None
-        state, skipped = build(side_a, side_b, seed)
+        state, skipped = build(side_a, side_b, seed, gap=gap)
         planner = approach
     try:
         if python:
@@ -1020,6 +1029,8 @@ def main(argv=None):
     p.add_argument("fighters", nargs="*")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--count", type=int, default=1)
+    p.add_argument("--gap", type=int, default=5, metavar="FEET",
+                   help="opening distance between the two sides (default: 5)")
     p.add_argument("--markdown", action="store_true", help="the full combat-log page")
     p.add_argument("--python", action="store_true", help="the Python reference instead of the kernel")
     p.add_argument("--list", action="store_true")
@@ -1032,6 +1043,8 @@ def main(argv=None):
     p.add_argument("--gm", action="store_true",
                    help="pause before the fight so the GM can apply table-resolved effects")
     args = p.parse_args(argv)
+    if args.gap < 1:
+        p.error("--gap must be positive")
     if args.sheet and args.export_fighters is None:
         p.error("--sheet goes with --export-fighters")
     # Each run prints only its own notes (the tests call main() repeatedly).
@@ -1056,7 +1069,7 @@ def main(argv=None):
     side_a, side_b = teams([x if x.endswith(".json") else x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
     if args.count == 1:
-        trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python)
+        trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python, gap=args.gap)
         if skipped:
             print("unresolved, skipped: " + "; ".join(skipped))
         print_d35e_notes()
@@ -1069,7 +1082,7 @@ def main(argv=None):
     wins, seconds, engines, skipped = Counter(), [], Counter(), set()
     for seed in range(args.seed, args.seed + args.count):
         start = time.perf_counter()
-        trace, final, unresolved, engine = run(side_a, side_b, seed, args.python)
+        trace, final, unresolved, engine = run(side_a, side_b, seed, args.python, gap=args.gap)
         seconds.append(time.perf_counter() - start)
         wins[winner(trace, final)] += 1
         engines[engine.split(" (")[0]] += 1

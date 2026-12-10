@@ -437,6 +437,8 @@ def line(trace, entry, bound=None):
         return None
     if "target_id" in e:
         return None
+    if "charge" in e:
+        return f"{name(trace, e.get('actor'))} charges {e['charge']} ({e['attack_bonus']:+d} attack)"
     if "origin" in e and "move" in e:
         return (f"{name(trace, e.get('actor'))} moves {e['origin']} → {e['move']} "
                 f"({e.get('feet', 0):.1f} ft)")

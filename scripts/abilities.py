@@ -339,6 +339,7 @@ def power_exchange(amount, e):
 
 
 MODS = {
+    "charge_accuracy",
     "invisible",
     "trackless",
     "forgo_turn",
@@ -3889,6 +3890,8 @@ class Turn:
                 break
             if purge_group is not None and e["op"] == "purge":
                 e = dict(e, groups=[purge_group])
+            if w == "main" and i == self.i and getattr(self, "charge_attack", None) == name:
+                e = dict(e, accuracy=e["accuracy"] + 2 + self.mod(i, "charge_accuracy"), offsets=[0])
             if e["op"] == "summon":
                 # The record keeps the rule that fired: its spell level sets
                 # the casting's Concentration DC and a dismissal names it.

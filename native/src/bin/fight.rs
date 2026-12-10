@@ -536,7 +536,7 @@ fn refused(what: &str, why: &str) -> String {
 }
 
 /// fight.build: the opening state, and the effects left out for want of a ruling.
-fn build(dir: &Path, side_a: &[String], side_b: &[String], seed: i64) -> Result<Opening, String> {
+fn build(dir: &Path, side_a: &[String], side_b: &[String], seed: i64, gap: i64) -> Result<Opening, String> {
     let mut reports: Vec<J> = Vec::new();
     let mut people: Vec<J> = Vec::new();
     let mut ratified: Vec<J> = Vec::new();
@@ -545,7 +545,7 @@ fn build(dir: &Path, side_a: &[String], side_b: &[String], seed: i64) -> Result<
     let mut no_dodge = BTreeSet::new();
     let mut printed = String::new();
     let (mut left_out, mut table_notes) = (Vec::new(), Vec::new());
-    for (team, side, x) in [("a", side_a, 0i64), ("b", side_b, 5i64)] {
+    for (team, side, x) in [("a", side_a, 0i64), ("b", side_b, gap)] {
         let mut row = 0i64;
         for spec in side {
             let mut words = spec.split('@');
@@ -831,9 +831,31 @@ fn approach(state: &Value, sheets: &Rc<Value>, order: &Value) -> Result<Vec<Map<
         (0..3).map(|c| json!(turn::round3(here[c] + (there[c] - here[c]) * travel / gap))).collect();
     let mut advance = Map::new();
     advance.insert("move".into(), Value::Array(dest));
-    let mut strike = target;
+    let mut strike = target.clone();
     strike.extend(advance.clone());
-    Ok(vec![strike, advance, Map::new()])
+    let mut options = vec![strike, advance, Map::new()];
+    let unit = &state["units"][i];
+    let talented = unit["mods"].as_array().is_some_and(|mods| mods.iter().any(|m| {
+        m["stat"] == "charge_accuracy" && m["value"].as_i64().unwrap_or(0) > 0
+    }));
+    if talented && (10.0..=2.0 * speed).contains(&(gap - reach)) {
+        let sheet = &sheets[i];
+        if let Some(main) = sheet["card"]["policy"].as_array().and_then(|policy| {
+            policy.iter().filter_map(Value::as_str)
+                .find(|name| turn::charge_rule(&sheet["rules"][*name], unit))
+        }).or_else(|| {
+            sheet["rules"].as_object()?.iter()
+                .find(|(_, rule)| turn::charge_rule(rule, unit)).map(|(name, _)| name.as_str())
+        }) {
+            let travel = (gap - reach + 1e-7).min(2.0 * speed);
+            let end: Vec<Value> = (0..3).map(|c| json!(here[c] + (there[c] - here[c]) * travel / gap)).collect();
+            target.insert("move".into(), Value::Array(end));
+            target.insert("main".into(), json!(main));
+            target.insert("charge".into(), json!(true));
+            options.insert(0, target);
+        }
+    }
+    Ok(options)
 }
 
 // ------------------------------------------------------------ pit.choose
@@ -1453,6 +1475,12 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
     }
     if has("decision") || has("target_id") {
         return None;
+    }
+    if has("charge") {
+        return Some(format!(
+            "{} charges {} ({} attack)",
+            name(ids, get("actor")), text(e, "charge"), signed(&e["attack_bonus"]),
+        ));
     }
     if has("origin") && has("move") {
         let feet = get("feet").and_then(Value::as_f64).unwrap_or(0.0);
@@ -2719,7 +2747,7 @@ fn chronicle(opening: &J, title: &str, planner: Planner) -> Result<(String, Stri
 
 // ------------------------------------------------------------ command line
 
-const USAGE: &str = "usage: new-path-fight [--fighters DIR] A B [vs ...] [--seed N] [--count K] [--markdown] [--gm]\n\
+const USAGE: &str = "usage: new-path-fight [--fighters DIR] A B [vs ...] [--seed N] [--count K] [--gap FEET] [--markdown] [--gm]\n\
        new-path-fight [--fighters DIR] --list\n\
 Names before vs fight names after it; without vs the first name fights the rest.\n\
 A+spell gives a fighter a spell, power, maneuver or feat from --list (several with more +);\n\
@@ -2754,6 +2782,7 @@ struct Args {
     fighters: Vec<String>,
     seed: i64,
     count: i64,
+    gap: i64,
     list: bool,
     markdown: bool,
     gm: bool,
@@ -2767,6 +2796,7 @@ fn arguments() -> Result<Args, String> {
         fighters: Vec::new(),
         seed: 0,
         count: 1,
+        gap: 5,
         list: false,
         markdown: false,
         gm: false,
@@ -2783,6 +2813,7 @@ fn arguments() -> Result<Args, String> {
         match flag.as_str() {
             "--seed" => args.seed = value("--seed")?.parse().map_err(|_| "--seed needs a whole number")?,
             "--count" => args.count = value("--count")?.parse().map_err(|_| "--count needs a whole number")?,
+            "--gap" => args.gap = value("--gap")?.parse().map_err(|_| "--gap needs a positive whole number")?,
             "--fighters" => dir = Some(PathBuf::from(value("--fighters")?)),
             "--pit-plan" => args.plan = Some(PathBuf::from(value("--pit-plan")?)),
             "-h" | "--help" => return Err(USAGE.into()),
@@ -2795,6 +2826,9 @@ fn arguments() -> Result<Args, String> {
             f if f.starts_with("--") => return Err(format!("unknown option {f}\n{USAGE}")),
             _ => args.fighters.push(if word.ends_with(".json") { word } else { word.to_lowercase() }),
         }
+    }
+    if args.gap < 1 {
+        return Err("--gap must be positive".into());
     }
     args.dir = dir.unwrap_or_else(default_dir);
     Ok(args)
@@ -2891,9 +2925,9 @@ fn fight(args: &Args) -> Result<String, String> {
     let mut both = [side_a.clone(), side_b.clone()].concat();
     both.sort();
     // fight.pit_pair: the dated measured pit with its scripted choices.
-    let pit = both == CAMPAIGN && side_a[0] == "arik";
+    let pit = args.gap == 5 && both == CAMPAIGN && side_a[0] == "arik";
     let planner = if pit { Planner::Pit } else { Planner::Approach };
-    let open = |seed: i64| if pit { pit_opening(&args.dir, seed) } else { build(&args.dir, &side_a, &side_b, seed) };
+    let open = |seed: i64| if pit { pit_opening(&args.dir, seed) } else { build(&args.dir, &side_a, &side_b, seed, args.gap) };
     let title = format!("{} vs {}", side_a.join(" and "), side_b.join(" and "));
     let mut out = String::new();
     if args.count == 1 {
