@@ -434,6 +434,7 @@ const RULE_TIMES: &[&str] = &[
 /// reads; evasion only matters on area saves (refused) and trackless only
 /// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
+    "frightened_source",
     "skip", "dazed", "ffg_stunned", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
     "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate", "gurps_regeneration_interval", "ambush",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
@@ -3439,6 +3440,15 @@ impl Turn {
                 return unsupported(format!("nested {op} on {name}"));
             }
             match Some(op) {
+                Some("frighten") => {
+                    let valid = e.len() == 5 && e.get("target") == Some(&json!("other"))
+                        && e.get("save") == Some(&json!("will")) && e.get("dc").is_some_and(is_int)
+                        && e.get("radius").and_then(Value::as_u64).is_some_and(|r| r > 0);
+                    if !valid {
+                        return unsupported(format!("effect on {name}"));
+                    }
+                    continue;
+                }
                 Some("check" | "native_check" | "opposed") => {
                     let number = |k: &str| e.get(k).is_some_and(is_int);
                     let ok = e.get("target").map_or(true, |t| t == "self")
@@ -4310,12 +4320,17 @@ impl Turn {
     /// abilities.Turn.mod over abilities.mod_total: one stat's active
     /// modifiers, consolidated by bonus type.
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
-        let total = mod_total(self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat));
+        let mods = self.s["units"][k]["mods"].as_array().into_iter().flatten();
+        let mut total = mod_total(mods.clone().filter(|m| m["stat"] == stat));
         if matches!(stat, "accuracy" | "check.str" | "check.dex") {
-            total + self.sheets[k]["card"]["armor_nonproficiency"].as_i64().unwrap_or(0)
-        } else {
-            total
+            total += self.sheets[k]["card"]["armor_nonproficiency"].as_i64().unwrap_or(0);
         }
+        if matches!(stat, "accuracy" | "fort" | "ref" | "will" | "skill.*" | "check.*")
+            && mods.clone().any(|m| m["stat"] == "frightened_source")
+        {
+            total -= 2;
+        }
+        total
     }
     /// abilities.Turn.best_mod: equipment uses the highest active benefit.
     fn best_mod(&self, k: usize, stat: &str) -> i64 {
@@ -6743,6 +6758,17 @@ impl Turn {
                     return reject("expected finite [x,y,z]");
                 }
                 let start = self.pos(i);
+                let sources = self.s["units"][i]["mods"].as_array().into_iter().flatten()
+                    .filter(|m| m["stat"] == "frightened_source").filter_map(|m| m["value"].as_u64());
+                for source in sources.map(|s| s as usize).filter(|&s| s != i && s < self.ids.len()) {
+                    if self.present(source) && self.same_plane(i, source) {
+                        let fear_at = self.pos(source);
+                        let towards: f64 = (0..3).map(|k| (start[k] - fear_at[k]) * (end[k] - start[k])).sum();
+                        if towards < -1e-9 {
+                            return reject("frightened creature cannot move closer to its source");
+                        }
+                    }
+                }
                 let from = self.s["actors"][i]["position"].clone();
                 let kinds_se = (kinds(&from), kinds(dest));
                 let fly = end[2] != 0.0 || start[2] != 0.0;
@@ -8524,7 +8550,7 @@ impl Turn {
             }
             return self.line(i, e);
         }
-        if op == "energy" && e.get("radius").is_some() {
+        if matches!(op.as_str(), "energy" | "frighten") && e.get("radius").is_some() {
             return self.burst(i, e);
         }
         if op == "area" {
@@ -8748,9 +8774,11 @@ impl Turn {
         let Some(radius) = e["radius"].as_f64() else {
             return unsupported("area radius");
         };
-        let center = self.pos(if e.get("center") == Some(&json!("other")) { primary } else { i });
+        let frightening = e["op"] == "frighten";
+        let center_actor = if frightening || e.get("center") == Some(&json!("other")) { primary } else { i };
+        let center = self.pos(center_actor);
         let blast = e.get("weapon_blast").and_then(Value::as_str);
-        let mut targets = if e.get("weapon_blast").is_some() {
+        if e.get("weapon_blast").is_some() {
             let valid = matches!(blast, Some("individual" | "shared"))
                 && e["center"] == "other" && e["target"] == "other" && radius > 0.0
                 && !["secondary", "limit", "packets", "only", "except", "by_type"]
@@ -8758,6 +8786,8 @@ impl Turn {
             if !valid {
                 return unsupported("weapon blast");
             }
+        }
+        let mut targets = if blast.is_some() || frightening {
             self.s["order"].as_array().expect("checked roster order").iter()
                 .filter_map(Value::as_u64).map(|j| j as usize)
                 .filter(|&j| self.present(j) && self.same_plane(i, j)).collect()
@@ -8777,12 +8807,19 @@ impl Turn {
         let old = self.pair;
         let mut count = 0;
         let mut shared = None;
-        let centre_at = self.s["actors"][if e.get("center") == Some(&json!("other")) { primary } else { i }]["position"].clone();
+        let centre_at = self.s["actors"][center_actor]["position"].clone();
         for j in targets {
             if dist(center, self.pos(j)) > radius || !self.clear(&centre_at, &self.s["actors"][j]["position"], &["solid", "barrier"]) {
                 continue;
             }
             if blast.is_some() && self.force_field_miss(i, j)? {
+                continue;
+            }
+            if frightening {
+                self.pair = Some((i, j));
+                let result = self.frighten(i, j, e["dc"].as_i64().expect("checked frightened DC"));
+                self.pair = old;
+                result?;
                 continue;
             }
             let mut sub = e.clone();
@@ -8823,6 +8860,26 @@ impl Turn {
             }
         }
         self.pair = old;
+        Ok(())
+    }
+
+    fn frighten(&mut self, i: usize, j: usize, dc: i64) -> R<()> {
+        let card = &self.sheets[j]["card"];
+        if card["effect_immunities"].as_array().is_some_and(|tags| tags.iter().any(|tag| {
+            matches!(tag.as_str(), Some("fear" | "frightened" | "mind_affecting"))
+        })) || matches!(card["type"]["type"].as_str(), Some("undead" | "construct" | "ooze" | "plant" | "vermin")) {
+            self.event(json!({"actor": j, "immune": "fear"}));
+            return Ok(());
+        }
+        if self.save(j, "will", dc, &[json!("fear")])? {
+            return Ok(());
+        }
+        let group = format!("frightened.{i}");
+        let expiry = self.s["units"][j]["turns"].as_i64().expect("checked turn count") + 1;
+        let mods = self.s["units"][j]["mods"].as_array_mut().expect("checked modifiers");
+        mods.retain(|m| m["group"] != group);
+        mods.push(json!({"stat": "frightened_source", "value": i, "group": group, "until": "end", "expiry": expiry}));
+        self.event(json!({"actor": i, "frightened": j, "expires_at_own_turn_end": expiry}));
         Ok(())
     }
 
@@ -11531,7 +11588,7 @@ impl Turn {
             && !matches!(x.get("result").and_then(Value::as_str), Some("phase" | "negated after defense"));
         if hit_through {
             for sub in e.get("contact").and_then(Value::as_array).cloned().unwrap_or_default() {
-                if !self.done() {
+                if sub["op"] == "frighten" || !self.done() {
                     self.effect(i, &sub)?;
                 }
             }

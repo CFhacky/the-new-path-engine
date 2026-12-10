@@ -339,6 +339,7 @@ def power_exchange(amount, e):
 
 
 MODS = {
+    "frightened_source",
     "charge_accuracy",
     "blind_fighting",
     "catfall",
@@ -1006,6 +1007,7 @@ KEYS = {
     "opportunity_exemption",
 }
 OPS = {
+    "frighten",
     "reflect",
     "inspect_resistance",
     "substitute",
@@ -1159,6 +1161,7 @@ def target_matches(card, m):
         not by_alignment
         or any(x in m["alignments"] for x in alignment_components(card.get("alignment") or "")))
 EXTRA = {
+    "frighten": {"radius"},
     "weapon_boon": {"kind", "value", "rounds", "level", "concentration", "hit_effect", "mind_affecting"},
     "summon": {"duration", "count", "concentration"},
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift",
@@ -1921,6 +1924,10 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
     if "save" in e:
         require(e["save"] in ("fort", "ref", "will"), "invalid save")
         integer(e["dc"])
+    if op == "frighten":
+        require(set(e) == {"op", "target", "radius", "save", "dc"}
+                and e["target"] == "other" and e["save"] == "will", "invalid frightened burst")
+        integer(e["radius"], 1)
     if op == "summon":
         integer(e["duration"], 1)
         # SUMMON_COUNT: how many declared creatures one casting brings, an
@@ -3436,6 +3443,9 @@ class Turn:
         total = mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
         if k in ("accuracy", "check.str", "check.dex"):
             total += self.c[i].get("armor_nonproficiency", 0)
+        if k in ("accuracy", "fort", "ref", "will", "skill.*", "check.*"):
+            if any(m["stat"] == "frightened_source" for m in self.u[i]["mods"]):
+                total -= 2
         return total
 
     def best_mod(self, i, stat):
@@ -5647,7 +5657,7 @@ class Turn:
                 and e.get("contact")
             ):
                 for sub in e["contact"]:
-                    if not self.done():
+                    if sub["op"] == "frighten" or not self.done():
                         self.effect(i, sub)
             damaging = event["damage_dealt"] + event.get("fury", {}).get("bonus_damage", 0) > 0
             if declared is not None and not damaging:

@@ -158,14 +158,16 @@ def ammunition_rule(entry, *, form, bow, attack, damage_bonus, bow_enhancement, 
     if any(type(value) is not int for value in (attack, damage_bonus, bow_enhancement)) or bow_enhancement < 0:
         raise ValueError("declare whole bow totals before enhancement and a nonnegative bow enhancement")
     spec = entry["ammunition"]
-    required = {"enhancement", "damage_type", "extra"}
-    if not required <= set(spec) <= required | {"burst"} or type(spec["enhancement"]) is not int or spec["enhancement"] < 1:
+    payload = set(spec) - {"enhancement"}
+    if (payload not in ({"damage_type", "extra"}, {"damage_type", "extra", "burst"}, {"frighten"})
+            or type(spec.get("enhancement")) is not int or spec["enhancement"] < 1):
         raise ValueError("invalid source ammunition enhancement and damage profile")
     bonus = max(bow_enhancement, spec["enhancement"])
     dice, reach = medium_bows[bow]
     profile = dict(op="profile", accuracy=attack + bonus, bonus=damage_bonus + bonus,
-                   dice=dice, enhancement=bonus, multiplier=3, ranged=True, max_range=reach,
-                   riders=[dict(kind=spec["damage_type"], value=spec["extra"])])
+                   dice=dice, enhancement=bonus, multiplier=3, ranged=True, max_range=reach)
+    if "extra" in spec:
+        profile["riders"] = [dict(kind=spec["damage_type"], value=spec["extra"])]
     if "burst" in spec:
         burst = spec["burst"]
         if not isinstance(burst, dict) or set(burst) != {"feet", "damage", "fort_dc"}:
@@ -173,6 +175,12 @@ def ammunition_rule(entry, *, form, bow, attack, damage_bonus, bow_enhancement, 
         profile["contact"] = [dict(op="energy", target="other", center="other", kind=spec["damage_type"],
                                    radius=burst["feet"], value=burst["damage"], save="fort", dc=burst["fort_dc"],
                                    half=True, weapon_blast="shared")]
+    if "frighten" in spec:
+        fear = spec["frighten"]
+        if not isinstance(fear, dict) or set(fear) != {"feet", "will_dc"}:
+            raise ValueError("source ammunition fear needs radius and Will DC")
+        profile["contact"] = [dict(op="frighten", target="other", radius=fear["feet"], save="will",
+                                   dc=fear["will_dc"])]
     rule = dict(time="main", manual=True, forms=[form], cost={pool: 1}, effects=[profile])
     validate_rule(rule, {})
     return rule

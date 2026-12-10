@@ -681,7 +681,7 @@ The compiled sheet's shape: card keys, pools, forms, rules and effect records as
 | `check_sheet` | `rule timing on {name}` | 1 | no |
 | `check_sheet` | `rule numbers on {name}` | 1 | no |
 | `check_sheet` | `rule {name} without effects` | 1 | no |
-| `check_effects` | `effect on {name}` | 1 | no |
+| `check_effects` | `effect on {name}` | 2 | no |
 | `check_effects` | `effects nested too deeply on {name}` | 1 | no |
 | `check_effects` | `nested {op} on {name}` | 1 | no |
 | `check_effects` | `{op} record on {name}` | 1 | no |
@@ -873,9 +873,9 @@ The translated weapon blast validator requires a target-centered positive radius
 
 ## Totals
 
-Sites: 328.
+Sites: 329.
 
 - M2 explicit refusal: 16
-- input guard: 296
+- input guard: 297
 - per value: 5
 - reference failure: 11

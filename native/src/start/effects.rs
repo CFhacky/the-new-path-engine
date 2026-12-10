@@ -8,11 +8,11 @@
 
 use super::*;
 
-const OPS: [&str; 38] = [
+const OPS: [&str; 39] = [
     "reflect", "inspect_resistance", "substitute", "save_bonus", "purge", "hold", "release", "trip", "disarm",
     "dream_call", "guard", "adapt", "energy", "native_check", "quick_contest", "opposed", "heal", "mod",
     "restore", "recover", "profile", "pass", "reroll", "replace_ac", "dodge_ac", "concede", "check", "cancel",
-    "remove", "relocate", "summon", "dismiss", "area", "dot", "entangle", "test", "power_roll", "weapon_boon",
+    "remove", "relocate", "summon", "dismiss", "area", "dot", "entangle", "test", "power_roll", "weapon_boon", "frighten",
 ];
 const COMMON: [&str; 14] = [
     "reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl", "only", "except",
@@ -34,6 +34,7 @@ const DR_PROPERTIES: [&str; 12] = [
 /// abilities.EXTRA: the fields an op takes besides COMMON.
 fn extra(op: &str) -> &'static [&'static str] {
     match op {
+        "frighten" => &["radius"],
         "summon" => &["duration", "count", "concentration"],
         "weapon_boon" => &["kind", "value", "rounds", "level", "concentration", "hit_effect", "mind_affecting"],
         "area" => &["radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift", "seek"],
@@ -966,6 +967,11 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
             e.has("save") && ["heal", "mod", "restore", "energy"].contains(&op),
             "half requires a numeric saved effect",
         )?;
+    }
+    if op == "frighten" {
+        require(keys(e).len() == 5 && is(e, "target", "other") && is(e, "save", "will") && e.has("dc"),
+                "invalid frightened burst")?;
+        integer(idx(e, "radius")?, 1, BIG)?;
     }
     if op == "guard" {
         let ok = depth == 0
