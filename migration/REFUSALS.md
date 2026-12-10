@@ -165,6 +165,16 @@ Active Almanac weapon boons carry typed damage, bounded duration, the source act
 | `check_effects` | `weapon boon effect` | 1 | no |
 | `check_unit` | `weapon boon record` | 1 | no |
 
+### permanent-hit-point-loss
+
+Scope: **input guard**.
+
+A permanent HP loss counter must be a nonnegative integer. The source injury and handoff transfer change it using measured loss, separately from temporary Constitution.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_unit` | `invalid permanent HP loss` | 1 | no |
+
 ### defender-flags
 
 Scope: **input guard**.
@@ -843,9 +853,9 @@ The translated weapon blast validator requires a target-centered positive radius
 
 ## Totals
 
-Sites: 325.
+Sites: 326.
 
 - M2 explicit refusal: 16
-- input guard: 293
+- input guard: 294
 - per value: 5
 - reference failure: 11

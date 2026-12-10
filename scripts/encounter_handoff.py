@@ -125,6 +125,16 @@ def regeneration_trait(report):
                default=(None, None))
 
 
+def permanent_hp_loss(loss):
+    """Validate the cumulative loss at both ends of an encounter."""
+    require(isinstance(loss, dict) and set(loss) == {"before", "after"},
+            "permanent HP loss needs before and after totals")
+    before, after = loss["before"], loss["after"]
+    require(type(before) is int and type(after) is int and 0 <= before <= after,
+            "permanent HP loss totals must be nonnegative and cannot decrease")
+    return before, after
+
+
 def export(trace, initial, final, *, authority, encounter, field=None):
     """The committed result of one encounter as a handoff record."""
     require(authority in AUTHORITIES, "authority must be one of " + ", ".join(AUTHORITIES))
@@ -146,6 +156,12 @@ def export(trace, initial, final, *, authority, encounter, field=None):
         )
         if unit.get("fate_spent", 0):
             entry["fate_spent"] = unit["fate_spent"]
+        if "permanent_hp_loss" in before or "permanent_hp_loss" in unit:
+            loss = dict(before=before.get("permanent_hp_loss", 0),
+                        after=unit.get("permanent_hp_loss", 0))
+            _, total = permanent_hp_loss(loss)
+            if total:
+                entry["permanent_hp_loss"] = loss
         rate = max((m["value"] for m in unit.get("mods", []) if m["stat"] == "natural_healing_rate"), default=1)
         if rate > 1:
             entry["natural_healing_rate"] = rate
@@ -406,6 +422,9 @@ def load(record, state, *, authority, same_field=False):
         unit["fatigue"] = entry["fatigue"]
         if "fate_spent" in entry:
             unit["fate_spent"] = a.integer(entry["fate_spent"], 0)
+        if "permanent_hp_loss" in entry:
+            # The copied injury snapshot already reflects the lower maximum.
+            _, unit["permanent_hp_loss"] = permanent_hp_loss(entry["permanent_hp_loss"])
     return out
 
 
@@ -415,11 +434,13 @@ def load(record, state, *, authority, same_field=False):
 def apply_to_sheet(record, actor, sheet):
     """Apply one actor's resolved result to a ``character_state`` sheet, on a copy.
 
-    Sets current HP, nonlethal damage and crippled locations, and adds sourced
-    awards: ``CP`` to the sheet's CP ledger, any other unit to its ``xp``
-    ledger. A sheet without an ``authority`` field is a campaign sheet
-    (``actual-play``); a simulation record never reaches one. A record is
-    applied once per sheet.
+    Sets current HP, nonlethal damage and crippled locations. The sheet's
+    intrinsic maximum loses only the permanent injury incurred in this
+    encounter. The encounter maximum can include temporary Constitution
+    changes. Adds sourced ``CP`` awards to the sheet's CP ledger and other
+    units to its ``xp`` ledger. A sheet without an ``authority`` field is a
+    campaign sheet (``actual-play``); a simulation record never reaches one.
+    A record is applied once per sheet.
     """
     require(record.get("schema") == SCHEMA and record.get("canon") is False,
             "not an encounter handoff record")
@@ -433,8 +454,18 @@ def apply_to_sheet(record, actor, sheet):
     applied = out.setdefault("handoffs", [])
     require(key not in applied, "this record is already applied to the sheet")
     injury = entry["injury"]
-    out["base"]["hp_cur"] = injury["hp"]
-    out["base"]["nonlethal"] = injury["nonlethal"]
+    base = out["base"]
+    base["hp_cur"] = injury["hp"]
+    if "permanent_hp_loss" in entry:
+        before, after = permanent_hp_loss(entry["permanent_hp_loss"])
+        if after > before:
+            maximum = base.get("hp_max")
+            require(type(maximum) is int, "applying permanent HP loss needs an intrinsic maximum")
+            maximum -= after - before
+            require(maximum > 0, "permanent HP loss to a nonpositive sheet maximum needs a GM ruling")
+            base["hp_max"] = maximum
+            base["hp_cur"] = min(base["hp_cur"], maximum)
+    base["nonlethal"] = injury["nonlethal"]
     out["injuries"] = list(injury["crippled"])
     for award in record["progression"]:
         if award["actor"] != actor:
@@ -487,6 +518,9 @@ def check_pair(record, trace):
 def injury_text(entry):
     x = entry["injury"]
     parts = [f"HP {x['hp']}/{x['max_hp']}"]
+    if "permanent_hp_loss" in entry:
+        before, after = permanent_hp_loss(entry["permanent_hp_loss"])
+        parts.append(f"permanent maximum HP loss {after - before} this encounter ({after} total)")
     if x["nonlethal"]:
         parts.append(f"nonlethal {x['nonlethal']}")
     if x["crippled"]:

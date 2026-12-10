@@ -253,9 +253,15 @@ The +1 on the GURPS d6 form of the 5e d8 retains the original die's mean.
 All seven entries remain open. Current scope is one weapon in the caster's
 own hands and attacks that identify it. Additional weapons, another bearer,
 weapon-bound reaction coverage, cross-spell concentration exclusions, and
-GURPS point costing remain open. Necrotic additionally needs permanent
-maximum-HP loss equal to the whole hit's damage. Thunder needs a 5-ft push
-away from the strike on each hit, without a separate save.
+GURPS point costing remain open. Necrotic now decreases a separate target's
+maximum by the whole applied lethal hit, including its physical damage.
+The measured permanent loss survives the handoff and is distinct from
+temporary Constitution when applying the record to a character sheet.
+Shared HP tracks, nonlethal hits, and a maximum reaching zero remain open.
+A Thunder hit on a clear ground path moves the target five feet directly
+away from the weapon strike without a separate save. The push checks the terrain and enters
+areas. Remaining swings stop if the target is out of reach. Collision,
+partial displacement, vertical direction and restraint cases remain open.
 [Weapon boon regressions](../tests/test_weapon_boons.py)
 
 ## Armour replacement, Fate, and natural healing
@@ -316,6 +322,14 @@ a roll of 11 failing with Fortitude +3 and succeeding with Talax at +4.
 The same unrelated save stays at +3. The Crozius still needs its full
 degree-dependent duration, prone clause, and other source qualities.
 Talax still needs its GURPS Gadget cost.
+
+Hospitaller Carapace now applies the saved +2 Fortitude or HT to
+nonpenetrating toxins and disease. Its +1 Will or GURPS Fright Check
+modifier applies only to smell-based fear, with the GURPS cap intact.
+Volcanis Shroud uses its built-in 60 ft photo-visor in the same sight
+resolver as the separately converted gear. The item receipts retain
+the remaining rebreather details, movement, native AP and Agility
+effects.
 
 Only War's Abiding Resilience (*Hammer of the Emperor*) spends one point from the actual Fate
 reserve, rolls the source d5 with live Toughness, and removes one fatigue

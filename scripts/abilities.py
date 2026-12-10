@@ -380,6 +380,8 @@ MODS = {
     "optical_infravision",
     "night_visual_spot",
     "night_visual_vision",
+    "sealed_toxin_disease_ht",
+    "olfactory_fright_will",
     "night_visual_percentile",
     "photon_flash_immune",
     # d100 points (D100_TEST): Fate points to spend on re-rolls, and the
@@ -1154,7 +1156,7 @@ def target_matches(card, m):
         not by_alignment
         or any(x in m["alignments"] for x in alignment_components(card.get("alignment") or "")))
 EXTRA = {
-    "weapon_boon": {"kind", "value", "rounds", "level", "concentration"},
+    "weapon_boon": {"kind", "value", "rounds", "level", "concentration", "hit_effect"},
     "summon": {"duration", "count", "concentration"},
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift",
              "seek"},
@@ -1881,9 +1883,12 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         require(e == {"op": "disarm", "target": "other"}, "disarm requires a selected opponent")
     if op == "weapon_boon":
         require(direct_cast and depth == 0, "a weapon boon must be cast directly")
-        require(set(e) == {"op", "kind", "value", "rounds", "level", "concentration"}
+        required = {"op", "kind", "value", "rounds", "level", "concentration"}
+        secondary = {"sonic": "push_5", "negative": "max_hp_loss"}
+        require(required <= set(e) <= required | {"hit_effect"}
                 and e["kind"] in ("fire", "cold", "electricity", "force", "negative", "psychic", "sonic")
-                and re.fullmatch(r"[1-5]d[68]", e["value"]) is not None,
+                and re.fullmatch(r"[1-5]d[68]", e["value"]) is not None
+                and ("hit_effect" not in e or e["kind"] in secondary and secondary[e["kind"]] == e["hit_effect"]),
                 "invalid typed weapon boon")
         integer(e["rounds"], 1, 10)
         integer(e["level"], 1, 9)
@@ -2100,6 +2105,7 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         if e["stat"] in ("concealment", "force_field", "field_overload"):
             integer(e["value"], 1, 100)
         if e["stat"] in ("optical_darkvision", "optical_infravision", "night_visual_spot",
+                         "sealed_toxin_disease_ht", "olfactory_fright_will",
                          "night_visual_vision", "night_visual_percentile", "photon_flash_immune"):
             integer(e["value"], 1)
         if e["stat"] in ("force_field", "field_overload"):
@@ -2126,7 +2132,9 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
     if op in ("check", "opposed", "native_check", "quick_contest"):
         integer(e.get("modifier", 0))
         if "context" in e:
-            require(e["context"] == "night_visual_perception", "unknown check context")
+            require(e["context"] == "night_visual_perception" or (
+                op == "native_check" and e["context"] in ("nonpenetrating_toxin_or_disease", "olfactory_fear")
+            ), "unknown check context")
         if op == "check":
             integer(e["dc"])
         if op == "opposed":
@@ -3805,6 +3813,12 @@ class Turn:
     def weapon_boon_rider(self, i, rule, effect):
         return None
 
+    def weapon_boon_contact(self, i, j, effect):
+        return False
+
+    def weapon_boon_maximum(self, j, event):
+        pass
+
     def start_effects(self, i):
         pass
 
@@ -4377,11 +4391,20 @@ class Turn:
             value = int(self.relocate(i, j, e))
         elif op in ("check", "native_check", "opposed"):
             modifier = e.get("modifier", 0)
-            night_vision = e.get("context") == "night_visual_perception"
-            if night_vision:
+            context = e.get("context")
+            label = "ability"
+            if context == "night_visual_perception":
                 stat = "night_visual_vision" if op == "native_check" else "night_visual_spot"
                 modifier += self.best_mod(j, stat)
-            label = "night visual perception" if night_vision else "ability"
+                label = "night visual perception"
+            elif context == "nonpenetrating_toxin_or_disease":
+                modifier += self.best_mod(j, "sealed_toxin_disease_ht")
+                label = "nonpenetrating toxin or disease"
+            elif context == "olfactory_fear":
+                modifier += self.best_mod(j, "olfactory_fright_will")
+                label = "olfactory Fright Check"
+                # Basic Set B360: an adjusted Fright Check cannot exceed 13.
+                modifier = min(modifier, 13 - e["skill"])
             if op == "native_check":
                 result = skill_check.check_gurps(label, e["skill"], modifier)
             else:
@@ -5402,6 +5425,9 @@ class Turn:
                 event["defense_note"] = method + " " + event["defense_note"].split(" ", 1)[1]
             if slot in e.get("flurry_slots", []):
                 event["flurry"] = True
+            boon_hit = e.get("_boon_rider", {}).get("hit_effect") if "dmg_rolls" in event else None
+            if boon_hit == "max_hp_loss":
+                self.weapon_boon_maximum(j, event)
             self.survive(j)
             t.all_out = was
             t.critical_immune = old_immune
@@ -5411,6 +5437,7 @@ class Turn:
             if event.get("defense_rolled") and "casting" in self.u[j]:
                 self.u[j]["casting"]["distracted"] = True
             self.struck(i, j, event, e)
+            displaced = boon_hit == "push_5" and self.weapon_boon_contact(i, j, e)
             if self.adaptive(j):
                 u["incoming"] = u.get("incoming", 0) + 1
             if self.form(j).get("limb") in t.crippled:
@@ -5500,6 +5527,8 @@ class Turn:
                         )
                     else:
                         self.profile(j, reply)
+            if displaced:
+                break
 
     def after_drop(self, i, j, e, bonus):
         # Two-actor encounters have no second target.
