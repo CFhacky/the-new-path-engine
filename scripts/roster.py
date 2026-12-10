@@ -214,7 +214,8 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
             require(existing == field, "conflicting field " + label)
         for label, casting in reports[i].get("castings", {}).items():
             existing = x.setdefault("spells", {}).setdefault(label, deepcopy(casting))
-            require(existing == casting, "conflicting casting data " + label)
+            require(isinstance(existing, dict) and all(existing.get(key) == value for key, value in casting.items()),
+                    "conflicting casting data " + label)
         require(scoped or reports[i]["coverage"] != "scoped", "use --scoped for restricted sheets")
         require(
             not set(x)
@@ -334,6 +335,13 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
         for spec in x.get("spells", {}).values():
             a.integer(spec["level"], 0)
             a.integer(spec["concentration"])
+            if "armor_casting" in spec:
+                facts = spec["armor_casting"]
+                require(isinstance(facts, dict) and set(facts) == {"tradition", "somatic", "source"}
+                        and facts["tradition"] in ("arcane", "bard", "divine")
+                        and type(facts["somatic"]) is bool
+                        and isinstance(facts["source"], str) and bool(facts["source"].strip()),
+                        "invalid sourced armour spellcasting facts")
         for spec in x.get("fields", {}).values():
             require(all(v >= 0 for v in point(spec["half"])), "negative extent")
             a.integer(spec["rounds"], 1)
@@ -1920,6 +1928,16 @@ class Turn(a.Turn):
 
     def begin_effects(self, i, name):
         x = self.people[i]
+        card = self.c[i]
+        chance = card.get("armor_spell_failure", 0)
+        casting = x.get("spells", {}).get(name, {}).get("armor_casting", {})
+        if (chance and casting.get("somatic") and casting["tradition"] != "divine"
+                and not (casting["tradition"] == "bard" and card.get("armor_category") == "light")):
+            roll = self.die(100)
+            failed = roll <= chance
+            self.events.append(dict(actor=i, spell_failure=name, chance=chance, roll=roll, failed=failed))
+            if failed:
+                return False
         if self.breaks_concealment(i, name):
             self.end_ordinary_invisibility(i, name)
         spec = x.get("sustain", {}).get(name)

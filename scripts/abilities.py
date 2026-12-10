@@ -2542,6 +2542,9 @@ def validate(report):
             integer(c["armor_bonus"], 0)
         if "armor_check_penalty" in c:
             integer(c["armor_check_penalty"], high=0)
+        if "armor_spell_failure" in c:
+            integer(c["armor_spell_failure"], 0, 100)
+            require("armor_category" in c, "armour spell failure needs its armour category")
         categories = {"light", "medium", "heavy"}
         if "armor_category" in c:
             require(c["armor_category"] in categories, "invalid armour category")
@@ -2657,6 +2660,8 @@ def validate(report):
                 report.setdefault("castings", {})[label] = dict(
                     level=receipt["spell_level"], concentration=receipt["concentration"],
                 )
+                if "armor_casting" in receipt:
+                    report["castings"][label]["armor_casting"] = receipt["armor_casting"]
                 del requested[label]
                 continue
             if name not in field_spells.SUPPORTED:
@@ -2669,6 +2674,11 @@ def validate(report):
             report.setdefault("spell_sources", []).append(receipt)
             if field:
                 report.setdefault("fields", {})[label] = field
+            if "armor_casting" in receipt:
+                report.setdefault("castings", {})[label] = dict(
+                    level=receipt["spell_level"], concentration=receipt["concentration"],
+                    armor_casting=receipt["armor_casting"],
+                )
             del requested[label]
         mapped = qualification.passive(c) + transcribed.expand(c) + repertoire_sources
         pins = c.get("reference_pins", {})

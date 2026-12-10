@@ -267,7 +267,7 @@ const CARD_KEYS: &[&str] = &[
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
     // abilities.dex_ac_term: a cap on Dexterity's AC bonus (D35E maxDexBonus).
-    "max_dex", "armor_bonus", "armor_check_penalty", "armor_category", "armor_proficiency",
+    "max_dex", "armor_bonus", "armor_check_penalty", "armor_category", "armor_proficiency", "armor_spell_failure",
     "armor_nonproficiency", "equipped_armour",
     // Copied into the native record by roster.start (abilities.unit).
     "traits",
@@ -2604,9 +2604,15 @@ impl Turn {
                 s.as_object().is_some_and(|s| {
                     s.values().all(|x| {
                         x.as_object().is_some_and(|x| {
-                            x.len() == 2
+                            x.len() == 2 + usize::from(x.contains_key("armor_casting"))
                                 && x.get("level").is_some_and(is_int)
                                 && x.get("concentration").is_some_and(is_int)
+                                && x.get("armor_casting").map_or(true, |v| v.as_object().is_some_and(|facts| {
+                                    facts.len() == 3
+                                        && matches!(facts.get("tradition").and_then(Value::as_str), Some("arcane" | "bard" | "divine"))
+                                        && facts.get("somatic").is_some_and(Value::is_boolean)
+                                        && facts.get("source").and_then(Value::as_str).is_some_and(|s| !py_blank(s))
+                                }))
                         })
                     })
                 })
@@ -3160,6 +3166,9 @@ impl Turn {
             && card.get("max_dex").map_or(true, is_int)
             && card.get("armor_bonus").map_or(true, is_int)
             && card.get("armor_check_penalty").map_or(true, is_int)
+            && card.get("armor_spell_failure").map_or(true, |v| {
+                card.get("armor_category").is_some() && v.as_i64().is_some_and(|n| (0..=100).contains(&n))
+            })
             && card.get("armor_category").map_or(true, |v| matches!(v.as_str(), Some("light" | "medium" | "heavy")))
             && card.get("armor_proficiency").map_or(true, |v| v.as_object().is_some_and(|o| o.iter().all(|(key, record)| {
                 matches!(key.as_str(), "light" | "medium" | "heavy") &&
@@ -7944,6 +7953,19 @@ impl Turn {
         }
         let cost = rule.get("cost").cloned().unwrap_or(json!({}));
         self.event(json!({"actor": k, "ability": name, "time": window, "cost": cost}));
+        let card = &self.sheets[k]["card"];
+        let chance = card["armor_spell_failure"].as_i64().unwrap_or(0);
+        let casting = &self.s["actors"][k]["spells"][&name]["armor_casting"];
+        let tradition = casting["tradition"].as_str();
+        if chance > 0 && casting["somatic"] == json!(true) && tradition != Some("divine")
+            && !(tradition == Some("bard") && card["armor_category"] == json!("light")) {
+            let roll = self.die(100)?;
+            let failed = roll <= chance;
+            self.event(json!({"actor": k, "spell_failure": name, "chance": chance, "roll": roll, "failed": failed}));
+            if failed {
+                return Ok(true);
+            }
+        }
         // roster.Turn.begin_effects: a hostile action ends ordinary
         // invisibility before it resolves.
         if self.breaks_concealment(k, &name) {

@@ -240,7 +240,10 @@ def _casting(receipt):
     receipt = receipt or {}
     level = receipt.get("spell_level", receipt.get("power_level"))  # psionic powers
     if level is not None and "concentration" in receipt:
-        return dict(level=level, concentration=receipt["concentration"])
+        info = dict(level=level, concentration=receipt["concentration"])
+        if "armor_casting" in receipt:
+            info["armor_casting"] = receipt["armor_casting"]
+        return info
     return None
 
 

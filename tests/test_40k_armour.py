@@ -17,6 +17,12 @@ from scripts.importers import translated  # noqa: E402
 from native_gate import kernel  # noqa: E402
 
 WEARER = "examples/characters/controls/armour-wearer.json"
+SAVED_SPELL_FAILURE = {
+    "Astartes Power Armour": 35, "Augmetic Engine-Plate": 40, "Cameleoline Combat Armour": 25,
+    "Holo-Armour": 10, "Hospitaller Carapace": 30, "Mecronid Armour": 0, "Obsidian Armour": 25,
+    "Sanctif ed Chain Coat": 20, "Scale Armour": 20, "Shock Carapace": 35, "Talax Hide Armour": 15,
+    "Volcanis Shroud": 20, "Wind Armour": 20,
+}
 
 
 class TranslatedArmour(unittest.TestCase):
@@ -39,6 +45,8 @@ class TranslatedArmour(unittest.TestCase):
                 expected_ac = 19 + entry["armour"]["ac"] - original_bonus + d
                 self.assertEqual(report["card"]["ac"], expected_ac)
                 self.assertEqual(report["card"]["touch"], 13 + d)
+                self.assertEqual(report["card"].get("armor_spell_failure"),
+                                 SAVED_SPELL_FAILURE.get(identity.split("|")[2]))
                 self.assertEqual(report["card"]["dr"], 0)
                 delta = entry["armour"]["check_penalty"] + 2
                 self.assertEqual(report["card"]["skills"]["Move Silently"], 1 + delta)

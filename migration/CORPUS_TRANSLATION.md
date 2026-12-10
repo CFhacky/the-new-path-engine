@@ -223,6 +223,41 @@ wearer's attack. Open Lock changes from +2 to +1 for the untrained wearer.
 Changing to Holo-Armour or Mecronid removes a known prior nonproficiency
 penalty because both saved frames have zero check penalty.
 
+The worn suit contributes its saved 3.5e spell failure percentage. The
+engine checks it once when a known arcane spell with somatic components
+has paid its slot and action. A roll at or below the listed percentage
+ruins the casting before any spell effect. Divine spells, spells without
+somatic components, and bard spells in light armour omit the roll.
+[SRD armour](https://www.d20srd.org/srd/equipment/armor.htm#arcaneSpellFailure)
+
+| Saved 40K armour records | Arcane spell failure |
+|---|---:|
+| Mecronid Armour | 0% |
+| Holo-Armour | 10% |
+| Talax Hide Armour | 15% |
+| Sanctified Chain Coat, Scale Armour, Volcanis Shroud, Wind Armour | 20% |
+| Cameleoline Combat Armour, Obsidian Armour | 25% |
+| Hospitaller Carapace | 30% |
+| Astartes Power Armour, Shock Carapace | 35% |
+| Augmetic Engine-Plate | 40% |
+
+An SRD transcription can declare `caster_class` in its parameters. For
+a field spell, declare `activation: spell`, its effective spell level,
+and its Concentration bonus as well. The compiler checks the class and
+components against the spell's SRD record. An older casting with neither
+class nor effective component evidence keeps its previous behavior.
+Shield failure and spells whose effective components change need their
+own equipment or casting facts. The table only supplies body armour.
+[Behaviour regressions](../tests/test_armour_spell_failure.py)
+
+The retained Talax trace spends the slot on a wizard's Magic Missile and
+records a 15 as a ruined spell before spell resistance or damage. A 16
+resolves the missile. The tests also use wizard Darkness, which has no
+somatic component, and cleric Cure Light Wounds, which is divine.
+[Magic Missile](https://www.d20srd.org/srd/spells/magicMissile.htm)
+[Darkness](https://www.d20srd.org/srd/spells/darkness.htm)
+[Cure Light Wounds](https://www.d20srd.org/srd/spells/cureLightWounds.htm)
+
 The recovered Talax Hide Armour receipt gives +1 Fortitude in 3.5e and +1 HT
 in GURPS for the Concussive resistance test. The source targets that test
 only. The [Accursed Crozius receipt](../scripts/importers/data/translated/40k-concussive.json)
@@ -230,7 +265,7 @@ identifies the two-handed source contact at rank 39. The retained trace shows
 a roll of 11 failing with Fortitude +3 and succeeding with Talax at +4.
 The same unrelated save stays at +3. The Crozius still needs its full
 degree-dependent duration, prone clause, and other source qualities.
-Talax still needs its 15% arcane spell failure and GURPS Gadget costing.
+Talax still needs its GURPS Gadget cost.
 
 Only War's Abiding Resilience (*Hammer of the Emperor*) spends one point from the actual Fate
 reserve, rolls the source d5 with live Toughness, and removes one fatigue
