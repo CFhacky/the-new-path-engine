@@ -2031,7 +2031,7 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
             if "stun_test" in hit:
                 stun = hit["stun_test"]
                 require(isinstance(stun, dict) and set(stun) == {"kind", "modifier"}
-                        and stun["kind"] == "shocking", "invalid 40K focus hit")
+                        and stun["kind"] in ("shocking", "concussive"), "invalid 40K focus hit")
                 integer(stun["modifier"], -200, 0)
             if "felling" in hit:
                 integer(hit["felling"], 0)
@@ -4563,7 +4563,7 @@ class Turn:
             if "snare" in hit:
                 self.snare(i, j, hit["snare"])
             if "stun_test" in hit:
-                self.ffg_stun(i, j, hit["stun_test"])
+                self.ffg_stun(i, j, hit["stun_test"], value)
 
     def afflict(self, i, j, e, saved):
         """Damage over time on j. A successful save negates it, or leaves
@@ -4884,10 +4884,12 @@ class Turn:
         event[prefix + "degrees"] = degrees
         return success, degrees, target, face
 
-    def ffg_stun(self, i, j, spec):
+    def ffg_stun(self, i, j, spec, damage):
         """A source Toughness test that suppresses actions and active defenses."""
         kind = spec["kind"]
         event = dict(actor=i, tester=j, test="t", kind=kind, modifier=spec["modifier"])
+        if kind == "concussive" and damage > 0:
+            event["prone_check_unresolved"] = True
         if "stun" in self.c[j].get("effect_immunities", []):
             event["result"] = "immune"
         elif "t" not in self.c[j].get("characteristics", {}):

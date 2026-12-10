@@ -452,7 +452,8 @@
    "damage_type": "explosive",
    "pen": 0,
    "fatigue_pen": false,
-   "location": "rolled"
+   "location": "rolled",
+   "concussive": 1
   },
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
@@ -472,7 +473,7 @@
   "omitted": [
    "Unfettered and Push, their phenomena, Perils and actor-specific strength adjustments remain open.",
    "Optional defender evasion and its reaction cost remain open. Eligibility to acquire this power is validated outside the encounter route.",
-   "Concussive (1) tests Toughness at -10 and causes one round of Stun per Degree of Failure. Applied Damage greater than the target Strength Bonus also causes Prone. Both remain open.",
+   "Concussive (1) tests Toughness at -10 and causes one round of Stun per Degree of Failure. The independent Prone rule requires source-scale applied damage greater than effective Strength Bonus. Positive damage records this as unresolved while the mixed damage scale and Unnatural Strength inputs remain open. The source Stunned WS/BS modifier and GURPS Concussive remain open.",
    "The standing location chart is used for varying armour. Original Focus-face reversal remains open."
   ]
  },

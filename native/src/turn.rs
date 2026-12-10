@@ -3574,7 +3574,7 @@ impl Turn {
                                 || r.get("psychic").is_some_and(|v| !v.is_boolean())
                                 || r.get("ignore_armour").is_some_and(|v| !matches!(v.as_str(), Some("all" | "mundane")))
                                 || r.get("stun_test").is_some_and(|v| v.as_object().is_none_or(|stun| {
-                                    stun.len() != 2 || stun.get("kind") != Some(&json!("shocking"))
+                                    stun.len() != 2 || !matches!(stun.get("kind").and_then(Value::as_str), Some("shocking" | "concussive"))
                                         || !stun.get("modifier").and_then(Value::as_i64).is_some_and(|n| (-200..=0).contains(&n))
                                 }))
                                 || r.get("felling").is_some_and(|v| !v.as_i64().is_some_and(|n| (0..=100000).contains(&n)))
@@ -9003,10 +9003,13 @@ impl Turn {
         Ok((success, degrees, Some(face)))
     }
 
-    fn ffg_stun(&mut self, i: usize, j: usize, spec: &Value) -> R<()> {
+    fn ffg_stun(&mut self, i: usize, j: usize, spec: &Value, damage: i64) -> R<()> {
         let kind = spec["kind"].as_str().expect("validated FFG Stun kind");
         let modifier = spec["modifier"].as_i64().expect("validated FFG Stun modifier");
         let mut event = json!({"actor": i, "tester": j, "test": "t", "kind": kind, "modifier": modifier});
+        if kind == "concussive" && damage > 0 {
+            event["prone_check_unresolved"] = json!(true);
+        }
         if self.sheets[j]["card"]["effect_immunities"].as_array().is_some_and(|xs| xs.contains(&json!("stun"))) {
             event["result"] = json!("immune");
         } else if self.sheets[j]["card"]["characteristics"].get("t").is_none() {
@@ -9830,7 +9833,7 @@ impl Turn {
                     self.snare(i, j, rating)?;
                 }
                 if let Some(stun) = e["ffg_hit"].get("stun_test") {
-                    self.ffg_stun(i, j, stun)?;
+                    self.ffg_stun(i, j, stun, value)?;
                 }
             }
         }

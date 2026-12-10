@@ -373,8 +373,17 @@ the existing target-turn boundary. Missing percentile Toughness is recorded
 while the primary damage still resolves. The incoming +20 WS/BS rule needs a
 source-tagged attack adapter and remains open, as does GURPS Shocking.
 
-Rogue Trader's separate Stun check, Concussive's Stun and Prone, and Flame
-ignition and vehicle effects remain open. Warp Weapon's
+Only War Psychic Shriek's Concussive (1) quality (PDF p. 170) tests
+Toughness at −10. The source-profile Chaos Space Marine's Toughness 48
+produces a target of 38. A roll of 57 causes two target turns of Stun.
+The retained hit uses the printed body AP 10 and TB 8 (PDF p. 116) as an
+explicit fixture, since the armour-map importer repair remains open. A
+positive hit records the independent Prone comparison as unresolved.
+It needs the target's effective source Strength Bonus including Unnatural
+Strength, and the source damage boundary with doubled dice and unscaled DR.
+
+Rogue Trader's separate Stun check and Flame ignition and vehicle effects
+remain open. Warp Weapon's
 separate force-field and cover-AP interactions also remain open.
 Rogue Trader's awareness-only targeting alternative remains open. Black
 Crusade and Only War require line of sight for these Psychic Bolts.

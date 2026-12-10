@@ -194,7 +194,7 @@ def focus_rule(entry, psy_rating):
     spec = entry["focus"]
     fields = {"dice_per_pr", "dice", "bonus_per_pr", "bonus", "minimum_rating", "reach_per_pr", "focus_modifier",
               "action", "dos", "shape", "damage_type", "pen", "fatigue_pen", "location"}
-    if not fields <= set(spec) <= fields | {"opposed", "knockback", "felling_per_pr", "snare_half_pr", "ignore_armour", "shocking_at_pr"}:
+    if not fields <= set(spec) <= fields | {"opposed", "knockback", "felling_per_pr", "snare_half_pr", "ignore_armour", "shocking_at_pr", "concussive"}:
         raise ValueError("incomplete Focus Power source profile")
     if type(psy_rating) is not int or not spec["minimum_rating"] <= psy_rating:
         raise ValueError("Psy Rating does not meet the power's prerequisite")
@@ -211,6 +211,11 @@ def focus_rule(entry, psy_rating):
         if spec["shocking_at_pr"] is not True:
             raise ValueError("Shocking must explicitly scale with effective Psy Rating")
         hit["stun_test"] = {"kind": "shocking", "modifier": -5 * pr}
+    if "concussive" in spec:
+        rating = spec["concussive"]
+        if type(rating) is not int or not 0 <= rating <= 20 or "stun_test" in hit:
+            raise ValueError("invalid Concussive rank or conflicting Stun quality")
+        hit["stun_test"] = {"kind": "concussive", "modifier": -10 * rating}
     if spec["fatigue_pen"]:
         hit["fatigue_pen"] = True
     if "felling_per_pr" in spec:

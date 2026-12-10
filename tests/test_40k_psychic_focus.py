@@ -231,6 +231,8 @@ class PsychicFocus(unittest.TestCase):
         ):
             with self.subTest(name=name):
                 tape = [[100, face], [10, 3], [10, 5], [100, 55]]
+                if name == "Psychic Shriek":
+                    tape.append([100, 35])
                 state = self.fixture(name, OW, 5, tape, armour=armour)
                 rule = state["sheets"][0]["rules"]["Cast"]
                 self.assertEqual((rule["time"], rule["effects"][0]["max_range"]), ("main", reach))
@@ -240,8 +242,39 @@ class PsychicFocus(unittest.TestCase):
                 self.assertEqual((hit["focus_hit"], hit["kind"], hit["location"], hit["dr"]), (24, kind, "body", 8))
                 self.assertEqual(final["units"][1]["native"]["hp"], 84)
                 self.assertEqual(log["dice"], tape)
+                if name == "Psychic Shriek":
+                    concussive = next(e for e in log["events"] if e.get("kind") == "concussive")
+                    self.assertEqual((concussive["modifier"], concussive["target_number"], concussive["result"]),
+                                     (-10, 35, "success"))
         with self.assertRaisesRegex(ValueError, "Psy Rating does not meet"):
             translated.compile_focus("Psychic Shriek", book=OW, psy_rating=2)
+
+    def test_only_war_concussive_failure_skips_two_turns_and_records_prone_gap(self):
+        source = "wh40krp_adversary|only war enemies of the imperium|chaos space marine"
+        tape = [[100, 70], [10, 3], [10, 5], [100, 55], [100, 57]]
+        state = self.fixture("Psychic Shriek", OW, 5, tape, source_target=source)
+        # The printed PDF p. 116 puts the location AP after Total TB. Supply
+        # that sourced map explicitly while the importer keeps this repair open.
+        points = dict(head=8, arms=8, body=10, legs=8)
+        state["sheets"][1]["card"].update(armour=dict(points=points, table="40k"), dr=18)
+        state["units"][1]["native"]["dr"] = 18
+        final, log = self.both(state)
+        concussive = next(e for e in log["events"] if e.get("kind") == "concussive")
+        self.assertEqual((concussive["characteristic"], concussive["target_number"],
+                          concussive["roll"], concussive["stunned_rounds"]), (48, 38, 57, 2))
+        self.assertTrue(concussive["prone_check_unresolved"])
+        self.assertEqual(final["units"][1]["native"]["hp"], 139)
+        rest = {"main": "pass", "swift": "pass"}
+        plans = (CAST, rest, rest, rest, rest, rest)
+        trace, _, initial = fight.combat_log.record(
+            state, lambda view, *_: [plans[view["index"]]], limit=len(plans), retained=True)
+        self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
+        outcomes = []
+        for _ in range(5):
+            final, log = self.both(final, rest)
+            if log["actor"] == 1:
+                outcomes.append(log["skipped"])
+        self.assertEqual(outcomes, [True, True, False])
 
     def test_black_crusade_scream_critical_retains_the_fixed_head_location(self):
         tape = [[100, 50], [10, 3], [10, 5], [6, 5]]
