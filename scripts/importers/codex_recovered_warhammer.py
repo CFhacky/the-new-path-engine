@@ -957,6 +957,7 @@ def _sentences(text):
 # Frightening and Terrifying "cause Fear" and "cause terror", whose test is in
 # the WFRP 2e core rulebook, not in the export.
 FEAR_LABEL = re.compile(r"^Fear points (\d+): ")
+MENACING = "Fear points 1: Menacing"
 FEAR_GAP = ("needs primitive: Fear and Terror tests (Frightening and Terrifying; "
             "the WFRP 2e core rule is not in the export)")
 
@@ -974,7 +975,7 @@ def fear_talent(total):
     if total >= 5:
         raise Unsupported(FEAR_GAP, str(total))
     if total == 1:
-        return "Fear points 1: Menacing", dict(time="initial", effects=[
+        return MENACING, dict(time="initial", effects=[
             dict(op="mod", stat="test." + k, value=10, until="encounter", group="menacing." + k)
             for k in ("intimidate", "torture")])
     return f"Fear points {total}: Unsettling", dict(time="start", when="first_turn", effects=[dict(

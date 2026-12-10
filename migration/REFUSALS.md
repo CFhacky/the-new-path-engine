@@ -175,6 +175,16 @@ A permanent HP loss counter must be a nonnegative integer. The source injury and
 | --- | --- | --- | --- |
 | `check_unit` | `invalid permanent HP loss` | 1 | no |
 
+### ffg-focus-hit
+
+Scope: **input guard**.
+
+A source-bound Focus hit names its damage type, Penetration, armour location policy and any explicit Fatigue addition. The reference validates the same record before resolution.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `invalid 40K focus hit` | 1 | no |
+
 ### defender-flags
 
 Scope: **input guard**.
@@ -853,9 +863,9 @@ The translated weapon blast validator requires a target-centered positive radius
 
 ## Totals
 
-Sites: 326.
+Sites: 327.
 
 - M2 explicit refusal: 16
-- input guard: 294
+- input guard: 295
 - per value: 5
 - reference failure: 11

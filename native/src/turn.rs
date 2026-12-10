@@ -3449,8 +3449,12 @@ impl Turn {
                         }) && e.get("target").map_or(true, |t| t == "self")
                     });
                     let ok = e.keys().all(|k| matches!(k.as_str(), "op" | "target" | "stat" | "modifier" | "kind" | "dos"
-                            | "effects" | "fail" | "degrees" | "fail_degrees" | "opposed" | "fail_on" | "retest"))
+                            | "effects" | "fail" | "degrees" | "fail_degrees" | "opposed" | "fail_on" | "retest" | "max_range"))
                         && (e.get("retest").is_none() || retest_ok(&Value::Object(e.clone())))
+                        && e.get("max_range").map_or(true, |v| {
+                            e.get("kind") == Some(&json!("focus_power"))
+                                && v.as_i64().is_some_and(|n| (1..=100000).contains(&n))
+                        })
                         && e.get("fail_on").map_or(true, |f| is_int(f) && f.as_i64().is_some_and(|f| (2..=100).contains(&f)))
                         && e.get("target").map_or(true, |t| t == "self" || t == "other")
                         && e.get("stat").and_then(Value::as_str).is_some_and(|k| CHARACTERISTICS.contains(&k))
@@ -3526,7 +3530,20 @@ impl Turn {
                     continue;
                 }
                 // Turn::energy refuses a shape it does not resolve when it fires.
-                Some("energy") => continue,
+                Some("energy") => {
+                    if let Some(hit) = e.get("ffg_hit") {
+                        if hit.as_object().is_none_or(|r| {
+                            r.len() != 2 + usize::from(r.contains_key("fatigue_pen"))
+                                || !r.get("pen").and_then(Value::as_i64).is_some_and(|p| (0..=100000).contains(&p))
+                                || !matches!(r.get("location").and_then(Value::as_str), Some("body" | "rolled"))
+                                || r.get("fatigue_pen").is_some_and(|v| !v.is_boolean())
+                        }) || e.get("target") != Some(&json!("other"))
+                            || !matches!(e.get("kind").and_then(Value::as_str), Some("impact" | "energy" | "rending")) {
+                            return unsupported("invalid 40K focus hit");
+                        }
+                    }
+                    continue;
+                }
                 // An unknown skill or ability check is refused here
                 // (mod_stat); other stats are resolved, or refused, by
                 // Turn::effect.
@@ -7470,7 +7487,7 @@ impl Turn {
             }
             let max_range = e.get("max_range").and_then(Value::as_f64);
             match e["op"].as_str() {
-                Some("energy" | "area")
+                Some("energy" | "area" | "test")
                     if e.get("max_range").is_some()
                         && (max_range.is_some_and(|m| distance > m) || !self.clear(&at, &there, &["solid", "barrier"])) =>
                 {
@@ -9377,10 +9394,11 @@ impl Turn {
                 let Some(kind) = e.get("kind").and_then(Value::as_str) else {
                     return unsupported("energy without a kind");
                 };
-                if kind == "physical" {
+                if e.get("ffg_hit").is_some() || kind == "physical" {
+                    let dr = if e.get("ffg_hit").is_some() { self.focus_hit_soak(i, j, value, e)? } else { self.dr(j)? };
                     let armor = self.op(
                         "armor_damage",
-                        json!({"raw": value, "dr": self.dr(j)?, "ignores_armor": false, "multiplier": 1}),
+                        json!({"raw": value, "dr": dr, "ignores_armor": false, "multiplier": 1}),
                     )?;
                     value = armor["final"].as_i64().unwrap_or(0);
                 }
@@ -11378,6 +11396,49 @@ impl Turn {
             }
         }
         Ok(!displaced)
+    }
+
+    /// Penetration applies to the target's Armour Points, separately from other DR.
+    fn focus_hit_soak(&mut self, i: usize, j: usize, value: i64, effect: &Value) -> R<i64> {
+        let hit = &effect["ffg_hit"];
+        let mut dr = self.dr(j)?;
+        let mut pen = hit["pen"].as_i64().expect("validated Focus penetration");
+        if hit["fatigue_pen"] == json!(true) {
+            pen += self.s["units"][j]["fatigue"].as_i64().unwrap_or(0);
+        }
+        let mut event = json!({"actor": i, "target": j, "focus_hit": value, "pen": pen, "kind": effect["kind"]});
+        if let Some(armour) = self.sheets[j]["card"].get("armour").cloned() {
+            let mut points = armour["points"].clone();
+            let body = hit["location"] == json!("body");
+            let face = if points.is_object() {
+                if body {
+                    points = points["body"].clone();
+                    None
+                } else {
+                    Some(self.die(100)?)
+                }
+            } else { None };
+            let result = self.op("location_armour", json!({
+                "points": points, "table": armour["table"], "roll": face, "pen": pen,
+                "primitive_weapon": false, "primitive_armour": armour["primitive"] == json!(true),
+            }))?;
+            let points = result["points"].as_i64().unwrap_or(0);
+            dr = (dr - result["reference"].as_i64().unwrap_or(0)).max(0) + points;
+            event["points"] = json!(points);
+            if let Some(face) = face {
+                event["location"] = result["location"].clone();
+                event["location_d100"] = json!(face);
+            } else if body {
+                event["location"] = json!("body");
+            }
+        } else if dr > 0 {
+            event["armour_unresolved"] = json!(true);
+        } else {
+            event["points"] = json!(0);
+        }
+        event["dr"] = json!(dr);
+        self.event(event);
+        Ok(dr)
     }
 
     /// abilities.roll for a value that may be an int or a dice expression.

@@ -1185,6 +1185,7 @@ EXTRA = {
         "ignore_immunity",
         "packets",
         "weapon_blast",
+        "ffg_hit",
         "cone",
         "line",
         "line_width",
@@ -1253,7 +1254,7 @@ EXTRA = {
     "dodge_ac": {"value"},
     "check": {"modifier", "effects", "context"},
     "test": {"stat", "modifier", "kind", "dos", "effects", "fail", "degrees", "fail_degrees", "retest",
-             "opposed", "fail_on"},
+             "opposed", "fail_on", "max_range"},
     "power_roll": {"dice", "bonus", "threshold", "step", "effects", "fail", "degrees"},
     "remove": {"group"},
     "relocate": {
@@ -1574,7 +1575,7 @@ def gurps_success(total, target):
 TEST_STATS = ("test", "test_reroll", "test_pass")
 TEST_NAME = re.compile(r"[a-z][a-z_]*")
 DOS_STYLES = ("tens", "plus_one")
-TEST_KEYS = {"op", "target", "stat", "modifier", "kind", "dos", "effects", "fail", "degrees",
+TEST_KEYS = {"op", "target", "stat", "modifier", "kind", "dos", "effects", "fail", "degrees", "max_range",
              "fail_degrees", "opposed", "fail_on", "retest"}
 
 
@@ -1594,6 +1595,9 @@ def validate_test(e, pools, depth):
     require(set(e) <= TEST_KEYS, "a test names its tester, characteristic, modifier and effects")
     require(e["stat"] in CHARACTERISTICS, "a test rolls against a characteristic")
     integer(e.get("modifier", 0), -200, 200)
+    if "max_range" in e:
+        require(e.get("kind") == "focus_power", "test range requires a Focus Power test")
+        integer(e["max_range"], 1)
     if "kind" in e:
         require(isinstance(e["kind"], str) and TEST_NAME.fullmatch(e["kind"]) is not None
                 and e["kind"] not in CHARACTERISTICS and e["kind"] != "all", "invalid test kind")
@@ -2008,6 +2012,13 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         )
     if op == "energy":
         require(isinstance(e.get("kind"), str), "energy requires a type")
+        if "ffg_hit" in e:
+            hit = e["ffg_hit"]
+            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen"}
+                    and hit["location"] in ("body", "rolled") and type(hit.get("fatigue_pen", False)) is bool
+                    and e.get("target") == "other" and e["kind"] in ("impact", "energy", "rending"),
+                    "invalid 40K focus hit")
+            integer(hit["pen"], 0)
         if "weapon_blast" in e:
             require(e["weapon_blast"] in ("individual", "shared") and e.get("center") == "other"
                     and type(e.get("radius")) is int and e["radius"] > 0
@@ -3394,6 +3405,34 @@ class Turn:
             return card
         return max([card] + [m["value"] for m in self.u[j]["mods"] if m["stat"] == "resist." + kind])
 
+    def focus_hit_soak(self, i, j, value, effect):
+        """Keep AP separate from the target's non-armour DR on a Focus hit."""
+        hit = effect["ffg_hit"]
+        standing = self.dr(j)
+        pen = hit["pen"] + (self.u[j].get("fatigue", 0) if hit.get("fatigue_pen") else 0)
+        event = dict(actor=i, target=j, focus_hit=value, pen=pen, kind=effect["kind"])
+        armour = self.c[j].get("armour")
+        if armour is None:
+            event.update(dr=standing, **({"armour_unresolved": True} if standing else {"points": 0}))
+        else:
+            points = armour["points"]
+            face = None
+            if isinstance(points, dict):
+                if hit["location"] == "body":
+                    points = points["body"]
+                else:
+                    face = self.die(100)
+            location, ap, reference = f.location_armour(
+                points, armour.get("table"), face, pen, False, bool(armour.get("primitive")))
+            standing = max(0, standing - reference) + ap
+            event.update(points=ap, dr=standing)
+            if face is not None:
+                event.update(location=location, location_d100=face)
+            elif hit["location"] == "body":
+                event["location"] = "body"
+        self.events.append(event)
+        return standing
+
     def spell_mod(self, i, e, stat):
         """Caster i's spellcasting modifiers (SPELL_STATS) that apply to
         effect e: the plain stat and each of the effect's spell tags."""
@@ -4324,8 +4363,9 @@ class Turn:
         if op in ("heal", "restore", "energy"):
             require(value >= 0, "negative restoration")
         if op == "energy":
-            if e["kind"] == "physical":
-                value = f.armor_damage(value, self.dr(j), False, 1)[1]
+            if "ffg_hit" in e or e["kind"] == "physical":
+                protection = self.focus_hit_soak(i, j, value, e) if "ffg_hit" in e else self.dr(j)
+                value = f.armor_damage(value, protection, False, 1)[1]
             resistance = 0 if e.get("bypass") else self.resistance(j, e["kind"])
             if resistance == "immune" and e.get("ignore_immunity"):
                 resistance = 0

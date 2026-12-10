@@ -19,6 +19,7 @@ import fight  # noqa: E402
 import noncombat  # noqa: E402
 import skill_check  # noqa: E402
 from importers import translated as t  # noqa: E402
+from importers import status as coverage_status  # noqa: E402
 from native_gate import kernel  # noqa: E402
 
 
@@ -60,6 +61,22 @@ class Table(unittest.TestCase):
         self.assertGreaterEqual(counts["wfrp_creature", "open-mechanics"], 1)
         self.assertGreaterEqual(counts["wh40krp_weapon", "open-mechanics"], 1)
         self.assertEqual(counts["wfrp_mutation", "bound"], 8)
+        self.assertGreaterEqual(counts["wfrp_mutation", "open-mechanics"], 4)
+
+    def test_corpus_coverage_reports_runnable_rows_with_their_open_mechanics(self):
+        book = next(written.split("|", 2)[1] for written, _ in t.table().values()
+                    if written.endswith("|Rebreather") and "Only War" in written)
+        status, gap = coverage_status("wh40k roleplay", "wh40krp_gear", book, "Rebreather")
+        self.assertEqual(status, "translated_partial")
+        self.assertIn("Automatic air-use countdown", gap)
+        status, gap = coverage_status(
+            "wh40k roleplay", "wh40krp_gear", book, "Filtration Plugs",
+        )
+        self.assertEqual(status, "translated_noncombat")
+        self.assertIsNone(gap)
+        status, gap = coverage_status("wfrp", "wfrp_mutation", "WFRP: Tome of Corruption", "Transparent Skin")
+        self.assertEqual(status, "translated_partial")
+        self.assertIn("First actual sight", gap)
 
     def test_same_name_rules_require_source_choice(self):
         rows = [

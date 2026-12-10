@@ -45,16 +45,25 @@ def ordered():
 
 
 def status(edition, family, book, name):
-    """Return (status, gap) for a Codex row no earlier adapter covers.
+    """Return (status, gap) for a Codex row.
     A converter with ``codex_status`` names its own status (a non-combat
-    record is "<module>_noncombat", kept apart from "_converted")."""
+    record is "<module>_noncombat", and a "_partial" binding also returns
+    its remaining mechanics). A matching, pinned translation records open
+    source mechanics even if another adapter already supplies a fight rule."""
+    from . import translated
+
+    if (translated.codex_status(edition, family, book, name) == "translated_partial"
+            and translated.codex_converted(edition, family, book, name)):
+        return "translated_partial", translated.codex_gap(edition, family, book, name)
+
     gaps = []
     for module in ordered():
+        gap = getattr(module, "codex_gap", None)
         if module.codex_converted(edition, family, book, name):
             named = getattr(module, "codex_status", None)
             label = named(edition, family, book, name) if named else None
-            return label or f"{module.NAME}_converted", None
-        gap = getattr(module, "codex_gap", None)
+            reason = gap(edition, family, book, name) if gap and label and label.endswith("_partial") else None
+            return label or f"{module.NAME}_converted", reason
         reason = gap(edition, family, book, name) if gap else None
         if reason:
             gaps.append(f"{module.NAME}: {reason}")
@@ -141,6 +150,11 @@ def _translated_boon(name, params, raw):
     return translated.compile_boon(name, book=raw.get("book"), **params)
 
 
+def _translated_focus(name, params, raw):
+    from . import translated
+    return translated.compile_focus(name, book=raw.get("book"), **params)
+
+
 def _codex_spell(name, params, raw):
     from . import codex_dnd35_spell
     params = dict(params)
@@ -182,6 +196,7 @@ SHEET_KEYS = {
     "5e_spell": (_dnd5e_spell, set(), False),
     "5e_weapon": (_dnd5e_weapon, set(), False),
     "translated_boon": (_translated_boon, {"book"}, True),
+    "translated_focus": (_translated_focus, {"book"}, True),
     "gurps_trait": (_gcs("trait"), set(), False),
     "gurps_gear": (_gcs("gear"), set(), False),
     "gurps_skill": (_gcs("skill"), set(), False),
