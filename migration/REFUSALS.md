@@ -123,6 +123,16 @@ Effect ops in abilities.OPS (abilities.py:447) that the kernel's base_effect doe
 | --- | --- | --- | --- |
 | `base_effect` | `{op} effect` | 1 | no |
 
+### fate-recovery-effect
+
+Scope: **input guard**.
+
+Both engines accept the source-bound heal effect carrying the true fate_recovery flag and the 1d5 source roll. The reference validator rejects other shapes.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `base_effect` | `invalid Fate recovery` | 1 | no |
+
 ### defender-flags
 
 Scope: **input guard**.
@@ -801,9 +811,9 @@ The translated weapon blast validator requires a target-centered positive radius
 
 ## Totals
 
-Sites: 319.
+Sites: 320.
 
 - M2 explicit refusal: 16
-- input guard: 287
+- input guard: 288
 - per value: 5
 - reference failure: 11

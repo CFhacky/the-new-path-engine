@@ -230,6 +230,39 @@ class SceneTests(unittest.TestCase):
                 for route in ("contact", "injury", "ingested", "submersion"):
                     facts["respiratory"]["route"] = route
                     self.assertEqual(len(self.proc("exposure", 6, **facts)["due"]), 1)
+    def test_bionic_lungs_apply_each_editions_backup_oxygen(self):
+        from scripts import noncombat
+
+        for book in ("black-crusade-core-rulebook", "dark-heresy-core-rulebook",
+                     "deathwatch-core-rulebook", "only-war-core-rulebook",
+                     "rogue-trader-core-rulebook"):
+            with self.subTest(book=book):
+                facts = self.respiratory_facts(book, "Bionic Respiratory System",
+                                               route="airborne_contaminant")
+                equipment = facts["respiratory"]
+                deathwatch = book.startswith("deathwatch")
+                self.assertEqual(self.proc("exposure", 6, **facts)["due"][0]["resistance_bonus"], 4)
+                equipment.update(system="GURPS", quality="poor")
+                self.assertEqual(self.proc("exposure", 6, **facts)["due"][0]["resistance_bonus"], 2)
+                card = equipment["card"]
+                with patch("scripts.skill_check.roll_3d6", return_value=(10, [3, 3, 4])):
+                    check = noncombat.check(card, "Stealth", 12, "GURPS",
+                                            bionic_lungs_quality="poor", strenuous=True)
+                    self.assertEqual(check["effective_skill"], 12 if deathwatch else 9)
+                with patch("scripts.skill_check.roll_d20", return_value=10):
+                    check = noncombat.check(card, "Hide", 15, base=5, bionic_lungs_quality="poor")
+                    self.assertEqual(check["total"], 11 if book.startswith("only-war") else 15)
+                    check = noncombat.check(card, "Move Silently", 15, base=5,
+                                            bionic_lungs_quality="poor", strenuous=True)
+                    self.assertEqual(check["total"], 15 if deathwatch else 9)
+
+                equipment.update(quality="exceptional" if deathwatch else "good",
+                                 route="respiratory_failure")
+                self.assertFalse(self.proc("exposure", 6, **facts)["due"])
+                equipment["route"] = "armour_air_failure"
+                self.assertEqual(len(self.proc("exposure", 6, **facts)["due"]), 0 if deathwatch else 1)
+                equipment["route"] = "contact"
+                self.assertEqual(len(self.proc("exposure", 6, **facts)["due"]), 1)
     def test_pursuit_and_planes(self):
         self.assertEqual(self.proc("pursuit",fleeing=True,pursuer_follows=False)["status"],"inactive")
         q=dict(fleeing=True,pursuer_follows=True,lead=4,elapsed=2,continuous_contact=False,last_known="fork",routes=["east","west"])

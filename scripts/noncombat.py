@@ -207,12 +207,14 @@ def modifier(card, check, system=None):
     return total, sources
 
 
-def check(card, label, target, system="3.5e", base=0):
+def check(card, label, target, system="3.5e", base=0, *, bionic_lungs_quality="common",
+          strenuous=False):
     """Roll an out-of-fight check with the card's non-combat modifiers of the
     same system: 3.5e and 5e d20 + base + modifiers against DC ``target``;
     GURPS 3d6 against ``target`` (effective skill) + modifiers; d100 (40K
     Roleplay, WFRP) a percentile roll at or under ``target`` (the
-    characteristic or skill) + modifiers."""
+    characteristic or skill) + modifiers. Declare strenuous checks and any
+    installed poor bionic lungs to apply their source-specific penalties."""
     try:
         from . import skill_check
     except ImportError:
@@ -221,6 +223,23 @@ def check(card, label, target, system="3.5e", base=0):
     if system not in SYSTEMS:
         raise ValueError("unknown check system " + str(system))
     mod, sources = modifier(card, label, system)
+    implant = (card.get("noncombat") or {}).get("Bionic Respiratory System", {})
+    profile = implant.get("fields", {})
+    if profile.get("respiratory_mode") == "bionic" and bionic_lungs_quality == "poor":
+        skill = _fold(label)
+        penalty = 0
+        prefix = {"3.5e": "d20", "GURPS": "3d6"}.get(system)
+        if prefix is not None and strenuous:
+            penalty += profile.get(f"poor_{prefix}_exertion", 0)
+        if prefix is not None:
+            stealth = {"move silently", "silent move"} if system == "3.5e" else {"stealth"}
+            if profile.get("poor_general_stealth"):
+                stealth.update(("hide", "stealth"))
+            if skill in stealth:
+                penalty += profile.get(f"poor_{prefix}_stealth", 0)
+        if penalty:
+            mod += penalty
+            sources.append("Bionic Respiratory System")
     if system == "GURPS":
         result = skill_check.check_gurps(label, target, mod)
     elif system == "d100":

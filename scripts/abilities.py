@@ -342,6 +342,8 @@ MODS = {
     "charge_accuracy",
     "blind_fighting",
     "catfall",
+    "natural_healing_rate",
+    "ambush",
     "invisible",
     "trackless",
     "forgo_turn",
@@ -1180,7 +1182,7 @@ EXTRA = {
     "native_check": {"skill", "modifier", "effects"},
     "quick_contest": {"skill", "modifier", "resist", "resist_modifier", "effects"},
     "opposed": {"modifier", "opponent", "effects"},
-    "heal": {"value", "from_pool", "empower", "maximize"},
+    "heal": {"value", "from_pool", "empower", "maximize", "fate_recovery"},
     "mod": {"stat", "value", "until", "turns", "stack", "group", "bonus", "empower", "maximize",
             "dr_bypass"},
     "restore": {"pool", "value"},
@@ -1974,6 +1976,12 @@ def validate_effect(e, pools, depth=0):
         integer(e["value"], 1)
     if op == "heal" and "from_pool" in e:
         require(e["from_pool"] in pools, "missing healing pool")
+    if op == "heal" and "fate_recovery" in e:
+        require(
+            e["fate_recovery"] is True and set(e) == {"op", "value", "fate_recovery"}
+            and e["value"] == "1d5",
+            "invalid Fate recovery",
+        )
     if op == "energy":
         require(isinstance(e.get("kind"), str), "energy requires a type")
         if "weapon_blast" in e:
@@ -2530,6 +2538,26 @@ def validate(report):
         integer(c.get("stunned_dex_loss", 0), 0)
         if "max_dex" in c:
             integer(c["max_dex"], 0)
+        if "armor_bonus" in c:
+            integer(c["armor_bonus"], 0)
+        if "armor_check_penalty" in c:
+            integer(c["armor_check_penalty"], high=0)
+        categories = {"light", "medium", "heavy"}
+        if "armor_category" in c:
+            require(c["armor_category"] in categories, "invalid armour category")
+        if "armor_proficiency" in c:
+            proficiencies = c["armor_proficiency"]
+            require(isinstance(proficiencies, dict) and not set(proficiencies) - categories,
+                    "armour proficiency names light, medium or heavy")
+            for record in proficiencies.values():
+                require(isinstance(record, dict) and set(record) == {"trained", "source"}
+                        and type(record["trained"]) is bool and isinstance(record["source"], str)
+                        and bool(record["source"].strip()), "armour proficiency needs explicit sourced status")
+        if "armor_nonproficiency" in c:
+            integer(c["armor_nonproficiency"])
+        if "equipped_armour" in c:
+            require(isinstance(c["equipped_armour"], str) and bool(c["equipped_armour"].strip()),
+                    "invalid equipped armour")
         if "characteristics" in c:
             require(isinstance(c["characteristics"], dict)
                     and set(c["characteristics"]) <= set(CHARACTERISTICS),
@@ -3305,7 +3333,10 @@ class Turn:
         return x
 
     def mod(self, i, k):
-        return mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
+        total = mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
+        if k in ("accuracy", "check.str", "check.dex"):
+            total += self.c[i].get("armor_nonproficiency", 0)
+        return total
 
     def resistance(self, j, kind):
         """j's resistance to damage of one kind: its card's entry, raised to
@@ -3408,6 +3439,10 @@ class Turn:
 
     def struck(self, i, j, event, effect):
         """Hook after a strike resolves. The pair engine has no sensing."""
+
+    def declares_unaware(self, observer, attacker):
+        """The pair engine has no directional perception declaration."""
+        return False
 
     def concealment(self, i, j):
         """The pair engine has no sight: only j's concealment modifiers."""
@@ -3606,6 +3641,11 @@ class Turn:
             return self.reject("encounter ended")
         if any(e.get("from_pool") and not u["left"][e["from_pool"]] for e in a["effects"]):
             return self.reject("empty effect pool")
+        if any(e.get("fate_recovery") for e in a["effects"]):
+            if self.fate_left(i) <= 0:
+                return self.reject("no Fate point available")
+            if type(self.c[i].get("attributes", {}).get("con")) is not int:
+                return self.reject("missing Constitution for Fate recovery")
         if any("max_range" in e and self.distance(i) > e["max_range"] for e in a["effects"]):
             return self.reject("range")
         if "forms" in a and u.get("form") not in a["forms"]:
@@ -4245,6 +4285,17 @@ class Turn:
                 )
         elif op == "heal":
             key = e.get("from_pool")
+            if e.get("fate_recovery"):
+                constitution = effective_score(self.c[j], u["mods"], "con")
+                toughness_bonus = max(0, min(7, score_modifier(constitution) + 3))
+                remaining = self.spend_fate(j)
+                fatigue = min(1, u["fatigue"])
+                u["fatigue"] -= fatigue
+                self.events.append(dict(
+                    actor=j, fate_recovery=True, wounds_roll=value,
+                    toughness_bonus=toughness_bonus, fatigue_removed=fatigue, fate_left=remaining,
+                ))
+                value = 4 * (value + toughness_bonus)
             d.hp, left = heal_amount(d.hp, d.max_hp, value, u["left"][key] if key else None)
             if key:
                 u["left"][key] = left
@@ -4579,6 +4630,12 @@ class Turn:
     def fate_left(self, j):
         return self.c[j].get("fate", 0) + self.mod(j, "fate") - self.u[j].get("fate_spent", 0)
 
+    def spend_fate(self, j):
+        available = self.fate_left(j)
+        require(available > 0, "no Fate point available")
+        self.u[j]["fate_spent"] = self.u[j].get("fate_spent", 0) + 1
+        return available - 1
+
     def d100_roll(self, j, k, kind, modifier, style, event, prefix="", fail_on=101):
         """One tester's d100 test (D100_TEST): (success, degrees, target, roll)."""
         names = [k] + ([kind] if kind else [])
@@ -4596,7 +4653,7 @@ class Turn:
             free = any(self.mod(j, "test_reroll." + n) > 0 for n in names)
             if free or self.fate_left(j) > 0:
                 if not free:
-                    self.u[j]["fate_spent"] = self.u[j].get("fate_spent", 0) + 1
+                    self.spend_fate(j)
                 event[prefix + "first_roll"] = face
                 event[prefix + "reroll"] = "talent" if free else "fate"
                 face = self.die(100)
@@ -5175,6 +5232,9 @@ class Turn:
                 nonlethal_fury="fury" in e.get("nonlethal_packets", []),
                 strike_multiplier=focus_multiplier,
                 extra_weapon_damage=extra_hook,
+                ambush=bool(self.mod(i, "ambush") and not substituted
+                            and not any(e.get(k) for k in ("spell", "touch", "damage_kind"))
+                            and self.declares_unaware(j, i)),
             )
             if "ray_cl" in e:
 

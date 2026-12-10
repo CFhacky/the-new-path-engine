@@ -498,5 +498,143 @@
    "[ADJUDICATED] Dexterity check DC 15 as the landing threshold. The initial success and each two points of margin award one increment, maximum ten."
   ],
   "omitted": []
+ },
+ "wh40krp_talent|Only War: Hammer of the Emperor|Abiding Resilience": {
+  "sha256": [
+   "afa05eb37a9672908e059806d91b16f694f7cfcbffb8d5a50dba2a321434dbe0"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Abiding Resilience": {
+    "time": "swift",
+    "when": "injured",
+    "effects": [
+     {
+      "op": "heal",
+      "value": "1d5",
+      "fate_recovery": true
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Abiding Resilience (Fate recovery power-up)",
+   "points": 5,
+   "note": "[ADJUDICATED] Spend one existing Fate-equivalent Destiny Point or Luck use to recover ordinary injury. Roll 1d, rerolling six, and regain that many HP plus max(0, HT−7), with a maximum bonus of 7 HP. Also regain 3 FP, up to maximum. This improves an existing Fate-equivalent spend."
+  },
+  "basis": [
+   "Only War: Hammer of the Emperor, printed p. 96 (PDF p. 97): actual Fate-point spend, 1d5 Wounds plus Toughness Bonus, remove one Fatigue level.",
+   "Only War Core Rulebook, p. 33 (printed): Fate recovery removes ordinary Damage; this talent does not repair Critical injury tracks.",
+   "Tier 4: Toughness 40 prerequisite, corresponding to Constitution 12 at the top of the approved 31–40 percentile band. GURPS HT is the corresponding score.",
+   "[ADJUDICATED] The ordinary 1d5 roll is retained and each Wound restores four 3.5e HP (the low end of the translator 4–6 HP range).",
+   "[ADJUDICATED] The live Constitution modifier plus 3 estimates the source Toughness Bonus, capped at 7 as in the saved translation. Fate-equivalent use is a 3.5e swift action, removing one existing fatigue level; in GURPS the fatigue relief is 3 FP.",
+   "The shared Fate balance is supplied by the fighter or scene. The talent grants zero extra points and uses the same spend operation as Fate-funded test rerolls."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Autosanguine": {
+  "sha256": [
+   "736c560424fe918cb84bc2293a75901623b01646f412d77f5ee235d471220afb"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Autosanguine": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "natural_healing_rate",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.autosanguine.healing"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Regeneration (Slow)",
+   "points": 10,
+   "note": "Basic Set B80: restore 1 HP per 12 hours in addition to ordinary healing, to maximum HP. Persistent injury consequences remain."
+  },
+  "basis": [
+   "Dark Heresy Core Rulebook, printed p. 113 (PDF p. 114), indexed in the private Codex at PDF p. 111.",
+   "Tier 5 baseline, no printed characteristic prerequisite. The source describes established implants.",
+   "The source recovers at the lightly wounded rate and doubles its natural healing from one to two Damage per day.",
+   "3.5e PH p. 146: double natural HP regained. One HP per level after a night becomes two; a full day of bed rest restores four per level. No accelerated per-turn healing, no extra nonlethal recovery, no removal of persistent injury consequences.",
+   "GURPS Basic Set B80: Slow Regeneration at 10 points recovers one HP per 12 hours."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Autosanguine": {
+  "sha256": [
+   "b1f52f1a553f73edf838731b6308cb28cf509f20a8bc9609b2a7c40eb43c07b2"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Autosanguine": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "natural_healing_rate",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.autosanguine.healing"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Regeneration (Slow)",
+   "points": 10,
+   "note": "Basic Set B80: restore 1 HP per 12 hours in addition to ordinary healing, to maximum HP. Persistent injury consequences remain."
+  },
+  "basis": [
+   "Rogue Trader Core Rulebook, printed p. 94 (PDF p. 95), indexed in the private Codex at PDF p. 95.",
+   "Tier 5 baseline, no printed characteristic prerequisite. The source describes established implants.",
+   "The source recovers at the lightly wounded rate and doubles its natural healing from one to two Damage per day.",
+   "3.5e PH p. 146: double natural HP regained. One HP per level after a night becomes two; a full day of bed rest restores four per level. No accelerated per-turn healing, no extra nonlethal recovery, no removal of persistent injury consequences.",
+   "GURPS Basic Set B80: Slow Regeneration at 10 points recovers one HP per 12 hours."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War: Hammer of the Emperor|Ambush": {
+  "sha256": [
+   "3e68381b8b2b23ddf099b0f1667535202dd86564aac7b34c7501d101895aa12f"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Ambush": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "ambush",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.ambush.damage"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Ambush (limited Striking ST power-up)",
+   "points": 4,
+   "note": "[ADJUDICATED] Striking ST +4 (unaware target -60%, scales with margin -20%). Add one flat damage per two full attack-success margin points beyond the first, to a maximum of four. A target unaware of the attack has no active defense."
+  },
+  "basis": [
+   "Only War: Hammer of the Emperor, printed p. 96 (PDF p. 97): Tier 1, Stealth prerequisite, +1 Damage per two Degrees of Success beyond the first against an Unaware Target, melee or ranged.",
+   "Only War Core Rulebook, printed p. 255 (PDF p. 256): the target has no idea an attack is imminent. Surprise is one way to meet that condition.",
+   "Tier 5 baseline, 3.5e extraordinary. Hide or Move Silently 1 rank is the translated Stealth prerequisite. Passive weapon rider, no resource, save or spell resistance.",
+   "[ADJUDICATED] Two d20 margin points or one GURPS skill margin point per FFG degree, with 1:1 flat damage. The 3.5e bonus starts at AC+6, increases at AC+10 and AC+14, and reaches the saved +4 cap at AC+18.",
+   "The hybrid weapon rider uses the attack's final Armor Class and the target's explicit roster perception facts before that specific swing. A located attacker, relevant sight sense, or positive knowledge of the attacker prevents activation."
+  ],
+  "omitted": [
+   "Ambush outside an explicitly declared unperceived target-attacker relation, including awareness of an imminent attack by a perceived actor, lacks a roster fact or inference. Native GURPS active-defense adjudication for that source condition remains a separate table decision."
+  ]
  }
 }

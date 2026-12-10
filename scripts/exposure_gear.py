@@ -3,8 +3,12 @@
 from . import fused_round, noncombat, skill_check
 
 
-ROUTES = {"inhaled_gas", "airborne_contaminant", "submersion", "contact", "injury", "ingested"}
-MODES = {"filter", "supply", "resist"}
+ROUTES = {
+    "inhaled_gas", "airborne_contaminant", "submersion", "contact", "injury", "ingested",
+    "respiratory_failure", "armour_air_failure",
+}
+MODES = {"filter", "supply", "resist", "bionic"}
+QUALITIES = {"common", "poor", "good", "best", "exceptional"}
 WINDOW_FIELDS = {"worn_from", "worn_until", "prior_use_seconds", "reload_starts", "spares"}
 CHECK_FIELDS = {"target", "base", "resolve_key", "use_reroll"}
 FIELDS = WINDOW_FIELDS | CHECK_FIELDS | {"card", "gear", "route", "system", "quality", "rated_depth"}
@@ -77,11 +81,14 @@ def schedule(facts, now):
     if mode not in MODES:
         raise ValueError("Equipped item has no translated respiratory profile")
     quality = params.get("quality", "common")
-    if quality not in ("common", "poor", "good", "best"):
+    if quality not in QUALITIES:
         raise ValueError("Unknown craftsmanship")
 
     windows, replacements = _windows(params, profile, quality, system, now)
     protects = mode in ("filter", "supply") and route in ("inhaled_gas", "airborne_contaminant")
+    life_support = mode == "bionic" and quality == profile.get("life_support_quality")
+    if life_support and route in ("respiratory_failure", "armour_air_failure"):
+        protects = route == "respiratory_failure" or profile.get("armour_air_backup", False)
     if mode == "supply" and route == "submersion":
         rated = params.get("rated_depth")
         if profile.get("depth_limited") and type(rated) is not bool:
@@ -94,7 +101,8 @@ def schedule(facts, now):
     if quality == "good":
         bonus += profile.get(f"good_{stat}_bonus", 0)
     reroll = bool(profile.get("gas_reroll"))
-    if route != "inhaled_gas":
+    resistible = route == "inhaled_gas" or (mode == "bionic" and route == "airborne_contaminant")
+    if not resistible or life_support:
         bonus, reroll = 0, False
     scheduler_facts = {key: value for key, value in facts.items() if key != "respiratory"}
     if protects:

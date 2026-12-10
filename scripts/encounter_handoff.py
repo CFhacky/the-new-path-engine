@@ -55,7 +55,7 @@ KINDS = ("adjust", "award", "recover", "lose", "expire", "keep", "rest", "restor
 # Native fields that persist after the encounter closes. Turn counters,
 # stances and pending critical windows belong to the encounter.
 INJURY = ("hp", "max_hp", "nonlethal", "crippled", "no_brain", "no_head", "no_neck")
-ADJUSTABLE = {"hp", "nonlethal", "crippled", "fatigue"}
+ADJUSTABLE = {"hp", "nonlethal", "crippled", "fatigue", "fate_spent"}
 # Paths a handoff may never be written to: dated Notion mirrors and the vault.
 FORBIDDEN = ("mirrors/notion", "archivist of baen")
 
@@ -137,6 +137,11 @@ def export(trace, initial, final, *, authority, encounter, field=None):
             form=unit.get("form"),
             resources=resource_state.export(report, unit),
         )
+        if unit.get("fate_spent", 0):
+            entry["fate_spent"] = unit["fate_spent"]
+        rate = max((m["value"] for m in unit.get("mods", []) if m["stat"] == "natural_healing_rate"), default=1)
+        if rate > 1:
+            entry["natural_healing_rate"] = rate
         entry["spent"] = dict(
             external=external_spent(entry["resources"], before),
             encounter_local=local_spent(report, before, unit),
@@ -204,6 +209,8 @@ def intervene(record, *, by, kind, actor, note, **detail):
     if kind == "adjust":
         require(detail.get("field") in ADJUSTABLE, "adjust one of " + ", ".join(sorted(ADJUSTABLE)))
         require("value" in detail, "adjust needs a value")
+        if detail["field"] == "fate_spent":
+            a.integer(detail["value"], 0)
     elif kind == "award":
         require(type(detail.get("amount")) is int and detail["amount"] > 0, "award needs an amount")
         require(isinstance(detail.get("source"), str) and detail["source"].strip(),
@@ -250,8 +257,8 @@ def resolved(record):
     for x in record["interventions"]:
         entry = table[x["actor"]]
         if x["kind"] == "adjust":
-            if x["field"] == "fatigue":
-                entry["fatigue"] = x["value"]
+            if x["field"] in ("fatigue", "fate_spent"):
+                entry[x["field"]] = x["value"]
             else:
                 entry["injury"][x["field"]] = deepcopy(x["value"])
         elif x["kind"] in ("recover", "lose"):
@@ -270,8 +277,11 @@ def resolved(record):
                     e["kept"] = True
         elif x["kind"] == "rest":
             injury = entry["injury"]
+            rate = a.integer(entry.get("natural_healing_rate", 1), 1)
+            # Natural healing is proportional to level. Apply the recovery
+            # rate to the HP calculation independently of the character sheet.
             injury["hp"] = character_state.natural_healing(
-                injury["hp"], injury["max_hp"], x["level"], x["hours"], x["bed"])
+                injury["hp"], injury["max_hp"], x["level"] * rate, x["hours"], x["bed"])
             injury["nonlethal"] = character_state.nonlethal_recovery(
                 injury["nonlethal"], x["level"], x["hours"])
             for name in x["restore"]:
@@ -336,6 +346,8 @@ def load(record, state, *, authority, same_field=False):
         a.restore_field_modifiers(report, unit)
         unit["native"].update(deepcopy(entry["injury"]))
         unit["fatigue"] = entry["fatigue"]
+        if "fate_spent" in entry:
+            unit["fate_spent"] = a.integer(entry["fate_spent"], 0)
     return out
 
 
@@ -423,6 +435,8 @@ def injury_text(entry):
         parts.append("crippled " + ", ".join(x["crippled"]))
     if entry["fatigue"]:
         parts.append(f"fatigue {entry['fatigue']}")
+    if entry.get("fate_spent"):
+        parts.append(f"Fate points spent {entry['fate_spent']}")
     return "; ".join(parts)
 
 

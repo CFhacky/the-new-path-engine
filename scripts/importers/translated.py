@@ -16,6 +16,7 @@ JSON object keyed "family|book|name":
      "sheet": {...},             # creature: a 3.5 sheet (examples/characters/controls)
      "rules": {label: rule},     # rule: abilities.py rules a fighter is given
      "weapon": {...},            # weapon: dice, bonus, attack, strength (1, 1.5 or 0), critical...
+     "armour": {...},            # armour: replacement AC and skill chassis, and the source AP map
      "pools": {pool: {...}},     # rule: the pools its costs spend, when any
      "gurps": {...},             # the GURPS 4e block (ST, DX, IQ, HT, HP, DR, attacks, points)
      "basis": [...],             # the exchange-rate lines used
@@ -41,12 +42,12 @@ import tempfile
 NAME = "translated"
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data" / "translated"
-KINDS = ("creature", "rule", "weapon", "noncombat")
-ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor", "record"}
+KINDS = ("creature", "rule", "weapon", "armour", "noncombat")
+ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor", "record", "armour"}
 # A weapon entry: the 3.5e weapon. "attack" is its own attack modifier
 # (enhancement, masterwork); the wielder supplies the rest (weapon_rule).
 WEAPON_KEYS = {"dice", "bonus", "attack", "strength", "critical", "multiplier", "ranged", "max_range",
-               "power_category", "enhancement", "overcomes", "aligned_dice", "extra_dice"}
+               "power_category", "enhancement", "overcomes", "aligned_dice", "extra_dice", "contact"}
 
 
 def _scripts(name):
@@ -124,6 +125,137 @@ def weapon_rule(entry, *, attack, strength_bonus):
     return rule
 
 
+ARMOUR_SKILLS = {"balance", "climb", "escape artist", "hide", "jump", "move silently",
+                 "sleight of hand", "tumble", "swim"}
+ARMOUR_CATEGORIES = {"light", "medium", "heavy"}
+ADDITIONAL_NONPROFICIENT_SKILLS = {"open lock", "ride", "use rope"}
+
+
+def armour_nonproficiency_change(card, armour):
+    """Return the new minus old penalty, or None for an unresolved fitting.
+
+    The source card's attack, check and skill totals include the old fit.
+    Known zero ACP needs no old training declaration. An absent proficiency
+    receipt never establishes nonproficiency.
+    """
+    receipts = card.get("armor_proficiency", {})
+    new = receipts.get(armour.get("category"))
+    old = receipts.get(card.get("armor_category"))
+    penalty = card["armor_check_penalty"]
+    new_penalty = armour["check_penalty"]
+    if (new is None and new_penalty) or (old is None and penalty):
+        return None
+    old_extra = penalty if old and not old["trained"] else 0
+    new_extra = new_penalty if new and not new["trained"] else 0
+    return new_extra - old_extra
+
+
+def check_armour(armour):
+    """The 3.5e replacement chassis and native FFG hit-location values."""
+    required = {"ac", "max_dex", "check_penalty", "points", "primitive"}
+    if not isinstance(armour, dict) or not required <= set(armour) <= required | {"save_context", "category"}:
+        raise ValueError("armour needs an AC chassis and its FFG point map")
+    if "category" in armour and armour["category"] not in ARMOUR_CATEGORIES:
+        raise ValueError("unknown translated armour category")
+    contexts = armour.get("save_context", {})
+    if not isinstance(contexts, dict) or any(
+        not isinstance(tag, str) or not re.fullmatch(r"[a-z][a-z_]*", tag)
+        or not isinstance(saves, dict) or not saves or set(saves) - {"fort", "ref", "will"}
+        or any(type(value) is not int for value in saves.values())
+        for tag, saves in contexts.items()
+    ):
+        raise ValueError("armour save context needs names and integer save modifiers")
+    for name in ("ac", "check_penalty"):
+        if type(armour[name]) is not int:
+            raise ValueError(f"invalid armour {name}")
+    cap = armour["max_dex"]
+    if cap is not None and (type(cap) is not int or cap < 0):
+        raise ValueError("invalid armour max_dex")
+    if armour["ac"] < 0 or armour["check_penalty"] > 0:
+        raise ValueError("invalid armour chassis")
+    points = armour["points"]
+    if not isinstance(points, dict) or set(points) != {"head", "arms", "body", "legs"}:
+        raise ValueError("translated armour needs four hit locations")
+    _scripts("abilities").validate_armour({
+        "armour": {"points": points, "table": "40k", "primitive": armour["primitive"]},
+        "dr": points["body"],
+    })
+
+
+def equip_armour(card, name, armour):
+    """Replace one worn chassis, preserving non-armour AC and DR.
+
+    A 3.5e sheet needs the worn armour component already included in its
+    totals. A native FFG card already tracks armour points inside DR. Keep
+    that mode instead of applying the 3.5e AC bonus a second time.
+    """
+    if card.get("equipped_armour"):
+        raise ValueError(f"{card['name']} already has a translated armour suit")
+    if any("ac" in form for form in card.get("forms", {}).values()):
+        raise ValueError(f"{card['name']}: armour contribution to form AC is unresolved")
+    old_armour = card.get("armour")
+    if old_armour:
+        old_points = old_armour["points"]
+        old_body = old_points["body"] if isinstance(old_points, dict) else old_points
+        new_points = armour["points"]
+        card["dr"] += new_points["body"] - old_body
+        armour_record = {"points": dict(new_points), "table": old_armour.get("table", "40k"),
+                         "primitive": armour["primitive"]}
+        if type(old_points) is int and len(set(new_points.values())) == 1:
+            armour_record["points"] = new_points["body"]
+            del armour_record["table"]
+        card["armour"] = armour_record
+    else:
+        old_bonus = card.get("armor_bonus")
+        old_penalty = card.get("armor_check_penalty")
+        dex = (card.get("attributes") or {}).get("dex")
+        if any(type(value) is not int for value in (old_bonus, old_penalty, dex, card.get("touch"))):
+            raise ValueError(f"{card['name']}: armour AC, check penalty, Dexterity and touch AC must be sourced")
+        dexterity = (dex - 10) // 2
+        old_dex = min(dexterity, card.get("max_dex", dexterity))
+        cap = armour["max_dex"]
+        new_dex = min(dexterity, cap) if cap is not None else dexterity
+        dex_change = new_dex - old_dex
+        card["ac"] += armour["ac"] - old_bonus + dex_change
+        card["touch"] += dex_change
+        card["armor_bonus"] = armour["ac"]
+        if cap is None:
+            card.pop("max_dex", None)
+        else:
+            card["max_dex"] = cap
+        # Preserve an explicit denial exception (for example Uncanny Dodge).
+        old_loss = card.get("dex_denial_loss")
+        if old_loss != 0:
+            denied = (old_dex if old_loss is None else old_loss) + dex_change
+            if denied > 0:
+                card["dex_denial_loss"] = denied
+            else:
+                card.pop("dex_denial_loss", None)
+        penalty_change = armour["check_penalty"] - old_penalty
+        nonproficiency = armour_nonproficiency_change(card, armour)
+        for skill, total in card.get("skills", {}).items():
+            key = skill.casefold()
+            if key in ARMOUR_SKILLS:
+                change = penalty_change * (2 if key == "swim" else 1)
+            elif key in ADDITIONAL_NONPROFICIENT_SKILLS and nonproficiency is not None:
+                change = nonproficiency
+            else:
+                continue
+            if type(total) is not int:
+                raise ValueError(f"{card['name']}: unresolved {skill} total for armour replacement")
+            card["skills"][skill] = total + change
+        if nonproficiency:
+            card["armor_nonproficiency"] = nonproficiency
+        if "category" in armour:
+            card["armor_category"] = armour["category"]
+        card["armor_check_penalty"] = armour["check_penalty"]
+    for tag, changes in armour.get("save_context", {}).items():
+        modifiers = card.setdefault("save_context", {}).setdefault(tag, {})
+        for save, value in changes.items():
+            modifiers[save] = modifiers.get(save, 0) + value
+    card["equipped_armour"] = name
+
+
 def check(entry):
     """Raise ValueError unless the entry is a complete, valid translation."""
     if not isinstance(entry, dict) or set(entry) - ENTRY_KEYS:
@@ -145,6 +277,13 @@ def check(entry):
             raise ValueError("sheet does not compile: " + "; ".join(report.get("errors", []))[:300])
     elif entry["kind"] == "weapon":
         weapon_rule(entry, attack=0, strength_bonus=0)
+    elif entry["kind"] == "armour":
+        check_armour(entry["armour"])
+        side_rule = entry.get("rules") or {}
+        if len(side_rule) > 1:
+            raise ValueError("armour attaches at most one compiled side rule")
+        for rule in side_rule.values():
+            validate_rule(rule, entry.get("pools") or {})
     elif entry["kind"] == "noncombat":
         record = entry["record"]
         _scripts("noncombat").validate_record(record, record["name"])
@@ -274,6 +413,11 @@ def convert_rules():
             continue
         if entry["kind"] == "weapon":
             out.append(dict(name=name, status="converted", weapon=entry, rule={"weapon": True},
+                            qualifier=qualifier, receipt=receipt))
+            continue
+        if entry["kind"] == "armour":
+            out.append(dict(name=name, status="converted", armour=entry["armour"],
+                            rule=next(iter((entry.get("rules") or {}).values()), None),
                             qualifier=qualifier, receipt=receipt))
             continue
         for label, rule in entry["rules"].items():

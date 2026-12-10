@@ -212,7 +212,7 @@ def addable(prefix):
     if prefix not in _ADDABLE:
         rows = [row for row in next(fn for p, _t, fn in ADDABLE if p == prefix)()
                 if isinstance(row, dict) and row.get("status") == "converted"
-                and (row.get("rule") or row.get("table"))]
+                and (row.get("rule") or row.get("table") or row.get("armour"))]
         counts = Counter(slug(row["name"]) for row in rows)
         _ADDABLE[prefix] = {}
         for row in rows:
@@ -416,7 +416,13 @@ def graft(report, donor_name):
                 if type(strength) is not int:
                     LEFT_OUT.append(f"{row['name']}: Strength bonus to damage ({card['name']} has no Strength score)")
                 row = dict(row, rule=translated.weapon_rule(row["weapon"], attack=best, strength_bonus=bonus))
-            _add_rule(report, row["name"], row["rule"], row.get("receipt"))
+            if "armour" in row:
+                try:
+                    translated.equip_armour(report["card"], row["name"], row["armour"])
+                except ValueError as exc:
+                    raise SystemExit(str(exc)) from exc
+            if row["rule"] is not None:
+                _add_rule(report, row["name"], row["rule"], row.get("receipt"))
             receipt = row.get("receipt") or {}
             if prefix == "tr-" and receipt.get("source"):
                 TRANSLATION_NOTES.append(receipt["source"])
@@ -883,6 +889,10 @@ def addition_records(names=None):
                     continue
                 if row.get("weapon"):
                     record["weapon"] = row["weapon"]["weapon"]
+                elif row.get("armour"):
+                    record["armour"] = row["armour"]
+                    if row["rule"] is not None:
+                        record["rule"] = row["rule"]
                 else:
                     record["rule"] = row["rule"]
                 receipt = row.get("receipt") or {}
