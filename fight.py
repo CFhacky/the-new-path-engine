@@ -210,7 +210,8 @@ def addable(prefix):
     """{name: converted result} for one ADDABLE converter (cached)."""
     if prefix not in _ADDABLE:
         rows = [row for row in next(fn for p, _t, fn in ADDABLE if p == prefix)()
-                if isinstance(row, dict) and row.get("status") == "converted" and row.get("rule")]
+                if isinstance(row, dict) and row.get("status") == "converted"
+                and (row.get("rule") or row.get("table"))]
         counts = Counter(slug(row["name"]) for row in rows)
         _ADDABLE[prefix] = {}
         for row in rows:
@@ -389,6 +390,14 @@ def graft(report, donor_name):
                     if variants:
                         raise SystemExit(f"{donor_name} has multiple source entries; choose {', '.join(variants)}")
                 continue
+            if row.get("table"):
+                card = report["card"]
+                records = card.setdefault("noncombat", {})
+                if row["name"] in records:
+                    raise SystemExit(f"{card['name']} already has a record named {row['name']}")
+                records[row["name"]] = copy.deepcopy(row["table"])
+                TABLE_NOTES.append(card["name"] + ": " + row["note"])
+                return [row["name"]]
             if row.get("weapon"):
                 # A translated weapon: the fighter swings it with its own best
                 # attack total and Strength bonus (when its card has a score).
@@ -854,7 +863,11 @@ def addition_records(names=None):
             continue
         for name, row in addable(prefix).items():
             if names is None or name in names:
-                record = dict(format=FIGHTER_FORMAT, name=row["name"], rule=row["rule"])
+                record = dict(format=FIGHTER_FORMAT, name=row["name"])
+                if row.get("table"):
+                    out[name] = dict(record, table=row["table"], note=": " + row["note"])
+                    continue
+                record["rule"] = row["rule"]
                 casting = _casting(row.get("receipt"))
                 if casting:
                     record["casting"] = casting

@@ -92,6 +92,24 @@ class Parity(unittest.TestCase):
             dict(str=10, dex=11, con=11, int=10, wis=11, cha=10),
         )
 
+    def test_wfrp_cosmetic_batch_keeps_traits_without_changing_the_fight(self):
+        variants = ("bizarre-coloration", "brightly-patterned-skin",
+                    "extra-fingers-or-toes", "feathered-hide", "fur", "head-crest",
+                    "minor-cosmetic-change", "uncanny-resemblance")
+        selector = "+".join("tr-" + name for name in variants)
+        fighter = "hobgoblin+" + selector
+        report, _ = fight.sheet(fighter, {})
+        records = report["card"]["noncombat"]
+        self.assertEqual(len(records), len(variants))
+        self.assertTrue(all(not record["effects"] for record in records.values()))
+        self.assertEqual(records["Extra Fingers or Toes"]["fields"]["digits_per_extremity"], "1d10")
+        self.assertEqual(records["Minor Cosmetic Change"]["fields"]["occurrence"], "multiple")
+        baseline, _, _, _ = fight.run(["hobgoblin"], ["troll"], 2)
+        translated, _, _, engine = fight.run([fighter], ["troll"], 2)
+        self.assertEqual(engine, "Rust kernel")
+        for key in ("ids", "attempts", "tape"):
+            self.assertEqual(translated[key], baseline[key])
+
     def test_translated_creatures_fight_identically(self):
         names = sorted(t.creature_names())
         self.assertTrue(names)

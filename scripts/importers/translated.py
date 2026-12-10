@@ -41,8 +41,8 @@ import tempfile
 NAME = "translated"
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data" / "translated"
-KINDS = ("creature", "rule", "weapon")
-ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor"}
+KINDS = ("creature", "rule", "weapon", "noncombat")
+ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor", "record"}
 # A weapon entry: the 3.5e weapon. "attack" is its own attack modifier
 # (enhancement, masterwork); the wielder supplies the rest (weapon_rule).
 WEAPON_KEYS = {"dice", "bonus", "attack", "strength", "critical", "multiplier", "ranged", "max_range",
@@ -129,7 +129,7 @@ def check(entry):
     if not isinstance(entry, dict) or set(entry) - ENTRY_KEYS:
         raise ValueError("unknown entry field")
     if entry.get("kind") not in KINDS:
-        raise ValueError("kind must be creature or rule")
+        raise ValueError("unknown translation kind")
     if type(entry.get("tier")) is not int or not 0 <= entry["tier"] <= 6:
         raise ValueError("tier 0-6 required")
     digests = entry.get("sha256")
@@ -145,6 +145,11 @@ def check(entry):
             raise ValueError("sheet does not compile: " + "; ".join(report.get("errors", []))[:300])
     elif entry["kind"] == "weapon":
         weapon_rule(entry, attack=0, strength_bonus=0)
+    elif entry["kind"] == "noncombat":
+        record = entry["record"]
+        _scripts("noncombat").validate_record(record, record["name"])
+        if record["text"]["sha256"] not in digests:
+            raise ValueError("non-combat record has an unpinned source")
     else:
         rules = entry.get("rules")
         if not isinstance(rules, dict) or not rules:
@@ -159,7 +164,12 @@ def valid(key):
     if found is None:
         return False
     try:
-        check(found[1])
+        entry = found[1]
+        check(entry)
+        if entry["kind"] == "noncombat":
+            record = entry["record"]
+            if row_key(record["family"], record["book"], record["name"]) != key:
+                raise ValueError("non-combat record belongs to a different source row")
     except (ValueError, KeyError, TypeError):
         return False
     return True
@@ -188,7 +198,11 @@ def source_matches(key):
     digests = _export_digests()
     if digests is None:
         return True  # No private export in packaged builds or public CI.
-    return bool(digests.get(key, set()).intersection(table()[key][1]["sha256"]))
+    entry = table()[key][1]
+    actual = digests.get(key, set())
+    if entry["kind"] == "noncombat":
+        return entry["record"]["text"]["sha256"] in actual
+    return bool(actual.intersection(entry["sha256"]))
 
 
 def codex_converted(edition, family, book, name):
@@ -238,12 +252,18 @@ def convert_rules():
     """Rows for fight.py's ADDABLE: one per rule of every rule entry."""
     out = []
     for key, (written, entry) in sorted(table().items()):
-        if entry.get("kind") not in ("rule", "weapon") or not valid(key) or not source_matches(key):
+        if entry.get("kind") == "creature" or not valid(key) or not source_matches(key):
             continue
         family, book, name = written.split("|", 2)
         receipt = dict(source=written, sha256=entry["sha256"], pools=entry.get("pools", {}),
                        omitted=entry.get("omitted", []))
         qualifier = f"{book} {family}"
+        if entry["kind"] == "noncombat":
+            record = entry["record"]
+            out.append(dict(name=name, status="converted", table=record,
+                            note=f"{name}: {record['verdict'][0]}", qualifier=qualifier,
+                            receipt=receipt))
+            continue
         if entry["kind"] == "weapon":
             out.append(dict(name=name, status="converted", weapon=entry, rule={"weapon": True},
                             qualifier=qualifier, receipt=receipt))

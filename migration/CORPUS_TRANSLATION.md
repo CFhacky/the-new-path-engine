@@ -69,3 +69,36 @@ Source-qualified selectors distinguish same-name rules from different books.
 See `python fight.py --list` for the exact selectors. The fight receipt prints
 the chosen source and any open omissions. The private source, conversion
 receipt and observed fight behavior are separate acceptance evidence.
+
+## WFRP cosmetic mutations
+
+Tier 6. Eight existing worklist keys describe mutations with Fear 0 and no
+combat effect. The relevant worklist order is Bizarre Coloration,
+Brightly Patterned Skin, Extra Fingers or Toes, Feathered Hide, Fur,
+Head Crest, Minor Cosmetic Change, Uncanny Resemblance.
+The main mutation table and the applicable patron tables agree on the
+effect and differ in acquisition rolls. The
+[batch table](../scripts/importers/data/translated/wfrp-cosmetic.json)
+retains all 25 independent source receipts. Source rules come from
+*Tome of Corruption*, pp. 31–33, 37–40 and 53–56. The digit-location chart continues
+onto p. 38.
+
+| Mutation | D&D 3.5e and GURPS 4e effect |
+|---|---|
+| Bizarre Coloration | Repeatable. Roll the affected area and colour separately. |
+| Brightly Patterned Skin | Repeatable. Roll the pattern and use the patron's palette or the GM's choice. A camouflage-like pattern grants no concealment bonus. |
+| Extra Fingers or Toes | One acquisition. Roll the affected extremities, then 1d10 digits separately for each. Fit gloves and footwear to the changed extremities. |
+| Feathered Hide | One acquisition. Feathers and a skin membrane with no flight or natural armour. |
+| Fur | One acquisition. Short fur, discomfort in clothing and a tendency to purr. No natural armour. |
+| Head Crest | One acquisition. Bony crest without an armour effect. |
+| Minor Cosmetic Change | Repeatable. Record each small appearance change without an appearance penalty. |
+| Uncanny Resemblance | One acquisition. The GM names the prominent person whose face the bearer resembles. |
+
+In 3.5e these are permanent descriptive traits. In GURPS each is a
+zero-point feature. Fitting gear and adjudicating a disguise remain
+table decisions. The engine attaches the descriptive
+records through the existing noncombat card contract.
+`python fight.py hobgoblin+tr-extra-fingers-or-toes troll --seed 2`
+loads an example. The regression loads all eight at once and compares the
+Rust fight's attempts and dice tape with the same encounter without the
+traits.
