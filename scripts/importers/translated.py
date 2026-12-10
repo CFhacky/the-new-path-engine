@@ -395,9 +395,18 @@ def codex_converted(edition, family, book, name):
 def codex_status(edition, family, book, name):
     key = row_key(family, book, name)
     found = table().get(key)
-    if found and found[1]["kind"] == "noncombat":
+    if not found:
+        return None
+    entry = found[1]
+    if omissions(entry):
+        return "translated_partial"
+    if entry["kind"] == "noncombat":
         return "translated_noncombat"
     return None
+
+
+def omissions(entry):
+    return [*entry.get("omitted", []), *entry.get("sheet", {}).get("omitted", [])]
 
 
 def codex_gap(edition, family, book, name):
@@ -407,6 +416,9 @@ def codex_gap(edition, family, book, name):
             return "translated entry does not validate"
         if not source_matches(key):
             return "translated entry source digest does not match the private export"
+        gaps = omissions(table()[key][1])
+        if gaps:
+            return "; ".join(gaps)
     return None
 
 
@@ -477,7 +489,7 @@ def summary():
             status = "invalid"
         elif not source_matches(key):
             status = "source-mismatch"
-        elif entry.get("omitted") or entry.get("sheet", {}).get("omitted"):
+        elif omissions(entry):
             status = "open-mechanics"
         else:
             status = "bound"

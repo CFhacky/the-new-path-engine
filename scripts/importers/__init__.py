@@ -47,14 +47,16 @@ def ordered():
 def status(edition, family, book, name):
     """Return (status, gap) for a Codex row no earlier adapter covers.
     A converter with ``codex_status`` names its own status (a non-combat
-    record is "<module>_noncombat", kept apart from "_converted")."""
+    record is "<module>_noncombat", and a "_partial" binding also returns
+    its remaining mechanics)."""
     gaps = []
     for module in ordered():
+        gap = getattr(module, "codex_gap", None)
         if module.codex_converted(edition, family, book, name):
             named = getattr(module, "codex_status", None)
             label = named(edition, family, book, name) if named else None
-            return label or f"{module.NAME}_converted", None
-        gap = getattr(module, "codex_gap", None)
+            reason = gap(edition, family, book, name) if gap and label and label.endswith("_partial") else None
+            return label or f"{module.NAME}_converted", reason
         reason = gap(edition, family, book, name) if gap else None
         if reason:
             gaps.append(f"{module.NAME}: {reason}")

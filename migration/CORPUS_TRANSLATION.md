@@ -371,6 +371,9 @@ These batches cover 78 of the 2,763 distinct saved keys, including seven
 Almanac weapon boons. There are 2,685 keys outside these batches, including
 the two original partial drafts.
 Each receipt describes any unfinished portion of its source rules.
+The corpus coverage command reports `translated_partial` and includes
+the receipt's unfinished mechanics in that row's `gap` field. The
+installed and tested part remains available to the fight or scene loader.
 
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
