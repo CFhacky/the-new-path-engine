@@ -230,7 +230,7 @@ The same unrelated save stays at +3. The Crozius still needs its full
 degree-dependent duration, prone clause, and other source qualities.
 Talax still needs its 15% arcane spell failure and GURPS Gadget costing.
 
-Black Crusade Abiding Resilience spends one point from the actual Fate
+Only War's Abiding Resilience (*Hammer of the Emperor*) spends one point from the actual Fate
 reserve, rolls the source d5 with live Toughness, and removes one fatigue
 level. The saved handoff preserves the expenditure. Dark Heresy and Rogue
 Trader Autosanguine both double natural recovery after the rest required by
