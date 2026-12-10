@@ -3070,7 +3070,16 @@ fn arguments() -> Result<Args, String> {
                 return Err(format!("{flag} is python fight.py's; this command runs a named fight on the kernel"))
             }
             f if f.starts_with("--") => return Err(format!("unknown option {f}\n{USAGE}")),
-            _ => args.fighters.push(if word.ends_with(".json") { word } else { word.to_lowercase() }),
+            _ => {
+                let fighter = if word.ends_with(".json") {
+                    word
+                } else if let Some((base, additions)) = word.split_once('+').filter(|(base, _)| base.ends_with(".json")) {
+                    format!("{base}+{}", additions.to_lowercase())
+                } else {
+                    word.to_lowercase()
+                };
+                args.fighters.push(fighter);
+            }
         }
     }
     if args.gap < 1 {

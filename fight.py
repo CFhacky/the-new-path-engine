@@ -1230,7 +1230,16 @@ def main(argv=None):
     if args.list or not args.fighters:
         print(list_text(), end="")
         return 0
-    side_a, side_b = teams([x if x.partition("+")[0].endswith(".json") else x.lower() for x in args.fighters])
+    fighters = []
+    for name in args.fighters:
+        base, separator, additions = name.partition("+")
+        if name.endswith(".json"):
+            fighters.append(name)
+        elif base.endswith(".json"):
+            fighters.append(base + separator + additions.lower())
+        else:
+            fighters.append(name.lower())
+    side_a, side_b = teams(fighters)
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
     if args.count == 1:
         trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python, gap=args.gap)
