@@ -498,5 +498,39 @@
    "[ADJUDICATED] Dexterity check DC 15 as the landing threshold. The initial success and each two points of margin award one increment, maximum ten."
   ],
   "omitted": []
+ },
+ "wh40krp_talent|Only War: Hammer of the Emperor|Abiding Resilience": {
+  "sha256": [
+   "afa05eb37a9672908e059806d91b16f694f7cfcbffb8d5a50dba2a321434dbe0"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Abiding Resilience": {
+    "time": "swift",
+    "when": "injured",
+    "effects": [
+     {
+      "op": "heal",
+      "value": "1d5",
+      "fate_recovery": true
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Abiding Resilience (Fate recovery power-up)",
+   "points": 5,
+   "note": "[ADJUDICATED] Spend one existing Fate-equivalent Destiny Point or Luck use to recover ordinary injury. Roll 1d, rerolling six, and regain that many HP plus max(0, HT−7), with a maximum bonus of 7 HP. Also regain 3 FP, up to maximum. This improves an existing Fate-equivalent spend."
+  },
+  "basis": [
+   "Only War: Hammer of the Emperor, printed p. 96 (PDF p. 97): actual Fate-point spend, 1d5 Wounds plus Toughness Bonus, remove one Fatigue level.",
+   "Only War Core Rulebook, p. 33 (printed): Fate recovery removes ordinary Damage; this talent does not repair Critical injury tracks.",
+   "Tier 4: Toughness 40 prerequisite, corresponding to Constitution 12 at the top of the approved 31–40 percentile band. GURPS HT is the corresponding score.",
+   "[ADJUDICATED] The ordinary 1d5 roll is retained and each Wound restores four 3.5e HP (the low end of the translator 4–6 HP range).",
+   "[ADJUDICATED] The live Constitution modifier plus 3 estimates the source Toughness Bonus, capped at 7 as in the saved translation. Fate-equivalent use is a 3.5e swift action, removing one existing fatigue level; in GURPS the fatigue relief is 3 FP.",
+   "The shared Fate balance is supplied by the fighter or scene. The talent grants zero extra points and uses the same spend operation as Fate-funded test rerolls."
+  ],
+  "omitted": []
  }
 }

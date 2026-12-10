@@ -9,6 +9,46 @@ row carries a gap naming what is missing.
 
 ## Hybrid corpus conversion checkpoint
 
+### Fate talents at queue ranks 1–2
+
+**Abiding Resilience** is Tier 4. Only War: Hammer of the Emperor,
+printed p. 96 (PDF p. 97), requires Toughness 40. Only War core p. 33
+establishes that the Fate recovery option applies to ordinary Damage.
+The private export row digest is
+`afa05eb37a9672908e059806d91b16f694f7cfcbffb8d5a50dba2a321434dbe0`.
+
+In 3.5e the trained fighter may spend one of their existing Fate-equivalent
+points on a swift recovery action while injured. Keep the 1d5 from the
+source and heal four HP per Wound rolled, plus four times their live
+Toughness Bonus. The approved attribute band anchors the adjudicated
+Toughness Bonus at Constitution modifier +3, with a floor of zero and
+cap of seven. Reduce tracked fatigue by one, to a floor of zero.
+Healing leaves persistent critical consequences in place and cannot
+raise HP past maximum. No save or spell resistance applies.
+
+GURPS 4e uses the 5-point adjudicated recovery power-up. Spend an
+existing Destiny Point or Luck use, roll 1d with six rerolled, and
+restore that many HP plus HT minus seven (minimum zero, maximum
+seven bonus HP), alongside 3 FP up to maximum.
+
+The effect shares the point balance used by native Fate rerolls.
+A character or scene must already declare the points, and the talent
+does not create a source of Fate. An encounter handoff records the
+spent count and preserves it in the next encounter. The existing GM
+adjustment can reflect a separately adjudicated replenishment.
+[Sourcebook](https://studylib.net/doc/28197155/only-war---hammer-of-the-emperor)
+[Fate balance tests](../tests/test_fate_recovery.py)
+
+**Abhor the Witch** remains open. Deathwatch core printed p. 113
+(PDF p. 114) requires spending one specific point before the mission
+and independently testing Will against each warp effect that targets
+the Marine, including helpful powers, area effects, and powers without
+a normal save. The private export p. 110 summary digest is
+`00f1605c7586cdeb346c9a5276f6cdcd1453366357de2d82f4a394c4fda6ee5f`.
+The separate mission activation and a common effect-origin tag, retained
+through multi-packet and persistent areas, are still needed. The old
+re-roll on a failed Will save remains outside the registered table.
+
 ### Air of Authority
 
 The first recoverable leadership subgroup, ranks 3–6, uses the saved

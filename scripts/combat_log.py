@@ -439,6 +439,10 @@ def line(trace, entry, bound=None):
         return None
     if "charge" in e:
         return f"{name(trace, e.get('actor'))} charges {e['charge']} ({e['attack_bonus']:+d} attack)"
+    if "fate_recovery" in e:
+        return (f"{name(trace, e.get('actor'))} spends 1 Fate point ({e['fate_left']} left), "
+                f"rolls {e['wounds_roll']}+{e['toughness_bonus']} Wounds to recover, "
+                f"and removes {e['fatigue_removed']} fatigue")
     if "origin" in e and "move" in e:
         return (f"{name(trace, e.get('actor'))} moves {e['origin']} → {e['move']} "
                 f"({e.get('feet', 0):.1f} ft)")

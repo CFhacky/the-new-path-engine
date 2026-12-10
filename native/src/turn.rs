@@ -7302,6 +7302,14 @@ impl Turn {
         if effects.iter().any(|e| e.get("from_pool").and_then(Value::as_str).is_some_and(|p| self.left(k, p) == 0)) {
             return no("empty effect pool");
         }
+        if effects.iter().any(|e| e["fate_recovery"] == json!(true)) {
+            if self.fate_left(k) <= 0 {
+                return no("no Fate point available");
+            }
+            if !is_int(&self.sheets[k]["card"]["attributes"]["con"]) {
+                return no("missing Constitution for Fate recovery");
+            }
+        }
         if effects.iter().any(|e| e.get("max_range").and_then(Value::as_f64).is_some_and(|m| distance > m)) {
             return no("range");
         }
@@ -8495,6 +8503,15 @@ impl Turn {
         self.sheets[j]["card"].get("fate").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(j, "fate")
             - self.s["units"][j].get("fate_spent").and_then(Value::as_i64).unwrap_or(0)
     }
+    fn spend_fate(&mut self, j: usize) -> R<i64> {
+        let available = self.fate_left(j);
+        if available <= 0 {
+            return reject("no Fate point available");
+        }
+        let spent = self.s["units"][j].get("fate_spent").and_then(Value::as_i64).unwrap_or(0);
+        self.s["units"][j]["fate_spent"] = json!(spent + 1);
+        Ok(available - 1)
+    }
     /// abilities.Turn.d100_roll: one tester's d100 test, its event fields
     /// under ``prefix``; (success, degrees, roll or None).
     #[allow(clippy::too_many_arguments)]
@@ -8520,8 +8537,7 @@ impl Turn {
             let free = names.iter().any(|n| self.mod_sum(j, &format!("test_reroll.{n}")) > 0);
             if free || self.fate_left(j) > 0 {
                 if !free {
-                    let spent = self.s["units"][j].get("fate_spent").and_then(Value::as_i64).unwrap_or(0);
-                    self.s["units"][j]["fate_spent"] = json!(spent + 1);
+                    self.spend_fate(j)?;
                 }
                 event[format!("{prefix}first_roll")] = json!(face);
                 event[format!("{prefix}reroll")] = json!(if free { "talent" } else { "fate" });
@@ -9036,6 +9052,13 @@ impl Turn {
         ) {
             return unsupported(format!("{op} effect"));
         }
+        if let Some(fate) = e.get("fate_recovery") {
+            if fate != &json!(true) || op != "heal" || e["value"] != json!("1d5")
+                || e.as_object().is_none_or(|spec| spec.len() != 3)
+            {
+                return unsupported("invalid Fate recovery");
+            }
+        }
         let raw = match e.get("value") {
             None => 0,
             Some(v) if is_int(v) => v.as_i64().unwrap_or(0),
@@ -9086,6 +9109,21 @@ impl Turn {
             }
             "heal" => {
                 let pool = e.get("from_pool").and_then(Value::as_str).map(String::from);
+                if e["fate_recovery"] == json!(true) {
+                    let constitution = effective_score(
+                        &self.sheets[j]["card"], &self.s["units"][j]["mods"], "con",
+                    )?;
+                    let toughness_bonus = (score_modifier(constitution) + 3).clamp(0, 7);
+                    let remaining = self.spend_fate(j)?;
+                    let fatigue = self.s["units"][j]["fatigue"].as_i64().unwrap_or(0);
+                    let restored = fatigue.min(1);
+                    self.s["units"][j]["fatigue"] = json!(fatigue - restored);
+                    self.event(json!({
+                        "actor": j, "fate_recovery": true, "wounds_roll": value,
+                        "toughness_bonus": toughness_bonus, "fatigue_removed": restored, "fate_left": remaining,
+                    }));
+                    value = 4 * (value + toughness_bonus);
+                }
                 let left = pool.as_ref().map(|p| self.left(j, p));
                 let out = self.op(
                     "heal",

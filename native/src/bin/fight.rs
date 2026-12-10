@@ -1576,6 +1576,13 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             name(ids, get("actor")), text(e, "charge"), signed(&e["attack_bonus"]),
         ));
     }
+    if has("fate_recovery") {
+        return Some(format!(
+            "{} spends 1 Fate point ({} left), rolls {}+{} Wounds to recover, and removes {} fatigue",
+            name(ids, get("actor")), text(e, "fate_left"), text(e, "wounds_roll"),
+            text(e, "toughness_bonus"), text(e, "fatigue_removed"),
+        ));
+    }
     if has("origin") && has("move") {
         let feet = get("feet").and_then(Value::as_f64).unwrap_or(0.0);
         return Some(format!(
