@@ -116,6 +116,120 @@ class SceneTests(unittest.TestCase):
         a=self.proc("exposure",15,**q);self.assertEqual([v["at"] for v in a["due"]],[10,15])
         self.event("receipt","effect",10,key=a["due"][0]["key"]);self.assertEqual([v["at"] for v in self.proc("exposure",15,**q)["due"]],[15])
         q["actor"]="B";q["protected"]=[];self.assertEqual(len(self.proc("exposure",15,**q)["due"]),3);q["end"]=12;self.assertIsNone(self.proc("exposure",25,**q)["next_boundary"])
+    def respiratory_facts(self, book, gear, **overrides):
+        import fight
+        from scripts.importers.translated import slug
+
+        short_selector = "tr-" + slug(gear)
+        selector = short_selector + "-from-" + book + "-wh40krp-gear"
+        if selector not in fight.addable("tr-"):
+            selector = short_selector
+        report, _ = fight.sheet("hobgoblin+" + selector, {})
+        self.assertEqual(slug(report["card"]["noncombat"][gear]["book"]), book)
+        equipment = dict(card=report["card"], gear=gear, worn_from=0, route="inhaled_gas",
+                         system="3.5e", target=16, base=4)
+        equipment.update(overrides)
+        return dict(actor="A", hazard="test exposure", clock="seconds", start=0, interval=6,
+                    protected=[], check="resist exposure", respiratory=equipment)
+
+    def test_respiratory_gear_preserves_edition_and_route(self):
+        for book in ("black-crusade-core-rulebook", "dark-heresy-core-rulebook",
+                     "only-war-core-rulebook", "rogue-trader-core-rulebook"):
+            with self.subTest(book=book):
+                facts = self.respiratory_facts(book, "Filtration Plugs", quality="good")
+                result = self.proc("exposure", 6, **facts)
+                extended = book.startswith(("black-crusade", "only-war"))
+                self.assertEqual(result["due"][0]["resistance_bonus"], 6 if extended else 4)
+                facts["respiratory"]["system"] = "GURPS"
+                result = self.proc("exposure", 6, **facts)
+                self.assertEqual(result["due"][0]["resistance_bonus"], 3 if extended else 2)
+                facts["respiratory"].update(quality="poor", prior_use_seconds=18000 - 7)
+                result = self.proc("exposure", 12, **facts)
+                self.assertEqual([check["resistance_bonus"] for check in result["due"]],
+                                 [2, 0 if extended else 2])
+                for route in ("contact", "injury", "ingested", "submersion"):
+                    facts["respiratory"]["route"] = route
+                    self.assertEqual(self.proc("exposure", 6, **facts)["due"][0]["resistance_bonus"], 0)
+
+    def test_gas_mask_uses_failed_save_retry_and_respects_receipt(self):
+        for book in ("black-crusade-core-rulebook", "only-war-core-rulebook",
+                     "rogue-trader-core-rulebook"):
+            with self.subTest(book=book):
+                mask = self.respiratory_facts(book, "Respirator/Gas Mask", quality="good")
+                check = self.proc("exposure", 6, **mask)["due"][0]
+                extended = not book.startswith("rogue-trader")
+                self.assertEqual((check["resistance_bonus"], check["may_reroll"]),
+                                 (8 if extended else 6, True))
+                mask["respiratory"].update(quality="poor", prior_use_seconds=36000 - 6)
+                check = self.proc("exposure", 6, **mask)["due"][0]
+                self.assertEqual((check["resistance_bonus"], check["may_reroll"]),
+                                 (0, False) if extended else (6, True))
+        facts = self.respiratory_facts("only-war-core-rulebook", "Respirator/Gas Mask",
+                                       quality="good")
+        before = self.proc("exposure", 6, **facts)
+        self.assertEqual(before["rolls_made"], 0)
+        key = before["due"][0]["key"]
+        facts["respiratory"]["resolve_key"] = key
+        with patch("scripts.skill_check.roll_d20", side_effect=[1, 4]) as dice:
+            result = self.proc("exposure", 6, **facts)["resolved_check"]
+        self.assertEqual(dice.call_count, 2)
+        self.assertEqual([attempt["success"] for attempt in result["attempts"]], [False, True])
+        self.assertEqual(result["attempts"][1]["modifier"], 12)
+        facts["respiratory"].update(system="GURPS", target=15)
+        with patch("scripts.skill_check.roll_3d6", side_effect=[(17, [5, 6, 6]), (10, [3, 3, 4])]):
+            result = self.proc("exposure", 6, **facts)["resolved_check"]
+        self.assertEqual([attempt["success"] for attempt in result["attempts"]], [False, True])
+        self.assertEqual(result["attempts"][1]["effective_skill"], 19)
+        facts["respiratory"].update(use_reroll=False)
+        with patch("scripts.skill_check.roll_3d6", return_value=(18, [6, 6, 6])) as dice:
+            self.assertFalse(self.proc("exposure", 6, **facts)["resolved_check"]["success"])
+        dice.assert_called_once()
+        self.event("gas-6", "effect", 6, key=key)
+        with self.assertRaisesRegex(ValueError, "no longer due"):
+            self.proc("exposure", 6, **facts)
+
+    def test_rebreather_reload_opens_real_gaps(self):
+        for book in ("black-crusade-core-rulebook", "dark-heresy-core-rulebook",
+                     "only-war-core-rulebook", "rogue-trader-core-rulebook"):
+            with self.subTest(book=book):
+                name = "Re-Breather" if book.startswith("dark-heresy") else "Rebreather"
+                apparatus = self.respiratory_facts(book, name, prior_use_seconds=3594)
+                check = self.proc("exposure", 6, **apparatus)
+                self.assertEqual([item["at"] for item in check["due"]], [6])
+                apparatus["respiratory"]["prior_use_seconds"] = 3593
+                self.assertFalse(self.proc("exposure", 6, **apparatus)["due"])
+        facts = self.respiratory_facts("black-crusade-core-rulebook", "Rebreather",
+                                       quality="poor", prior_use_seconds=3594,
+                                       spares=1, reload_starts=[6])
+        result = self.proc("exposure", 18, **facts)
+        self.assertEqual([item["at"] for item in result["due"]], [6, 12])
+        self.assertEqual(result["respiratory"]["replacements"], [{"start": 6, "ready_at": 18, "actions": 2}])
+        self.assertEqual(result["respiratory"]["spares_remaining"], 0)
+        facts["respiratory"]["system"] = "GURPS"
+        result = self.proc("exposure", 18, **facts)
+        self.assertEqual([item["at"] for item in result["due"]], [6])
+        self.assertEqual(result["respiratory"]["replacements"][0]["ready_at"], 8)
+        facts["respiratory"].update(route="submersion", rated_depth=False)
+        self.assertEqual(len(self.proc("exposure", 18, **facts)["due"]), 3)
+        facts["respiratory"].update(rated_depth=True)
+        self.assertEqual(len(self.proc("exposure", 18, **facts)["due"]), 1)
+        facts["respiratory"].update(quality="good", prior_use_seconds=7194, reload_starts=[])
+        self.assertEqual([item["at"] for item in self.proc("exposure", 6, **facts)["due"]], [6])
+        facts["respiratory"].update(prior_use_seconds=7193)
+        self.assertFalse(self.proc("exposure", 6, **facts)["due"])
+
+    def test_implant_immunity_preserves_other_routes(self):
+        for book in ("only-war-core-rulebook", "rogue-trader-core-rulebook"):
+            with self.subTest(book=book):
+                facts = self.respiratory_facts(book, "Respiratory Filter Implant")
+                for route in ("inhaled_gas", "airborne_contaminant"):
+                    facts["respiratory"]["route"] = route
+                    result = self.proc("exposure", 6, **facts)
+                    self.assertFalse(result["due"])
+                    self.assertEqual(result["rolls_made"], 0)
+                for route in ("contact", "injury", "ingested", "submersion"):
+                    facts["respiratory"]["route"] = route
+                    self.assertEqual(len(self.proc("exposure", 6, **facts)["due"]), 1)
     def test_pursuit_and_planes(self):
         self.assertEqual(self.proc("pursuit",fleeing=True,pursuer_follows=False)["status"],"inactive")
         q=dict(fleeing=True,pursuer_follows=True,lead=4,elapsed=2,continuous_contact=False,last_known="fork",routes=["east","west"])

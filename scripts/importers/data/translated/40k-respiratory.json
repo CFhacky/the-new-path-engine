@@ -1,0 +1,703 @@
+{
+ "wh40krp_gear|Black Crusade \u00e2\u20ac\u201d Core Rulebook|Filtration Plugs": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "fa8a6403d4ec21fd81d9da31e10a5000a43ffd0f9b9a3858091b5f781bf6215e"
+  ],
+  "record": {
+   "name": "Filtration Plugs",
+   "family": "wh40krp_gear",
+   "book": "Black Crusade \u00e2\u20ac\u201d Core Rulebook",
+   "page": "182",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Worn plugs improve resistance to inhaled gas."
+   ],
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "source_availability": "Common",
+    "good_fort_bonus": 2,
+    "good_ht_bonus": 1,
+    "poor_use_seconds": 18000
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Black Crusade \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Filtration Plugs",
+    "sha256": "fa8a6403d4ec21fd81d9da31e10a5000a43ffd0f9b9a3858091b5f781bf6215e"
+   }
+  },
+  "gurps": {
+   "trait": "Equipment: bonus to inhaled gas HT resistance",
+   "points": 0,
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "source_availability": "Common",
+    "good_fort_bonus": 2,
+    "good_ht_bonus": 1,
+    "poor_use_seconds": 18000
+   }
+  },
+  "basis": [
+   "Black Crusade \u00e2\u20ac\u201d Core Rulebook, PDF page 182, gear queue rank 87; tier 5 function-limited equipment.",
+   "Good adds +2 Fortitude or +1 HT; Poor clogs after five cumulative hours.",
+   "FFG +20 Toughness gives +4 Fortitude or +2 HT against inhaled gas. Per +10 source modifier, the 40K idiom table uses +2 on d20 and +1 on 3d6."
+  ],
+  "omitted": []
+ },
+ "wh40krp_gear|Dark Heresy \u00e2\u20ac\u201d Core Rulebook|Filtration Plugs": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "1c499a56b0fe78ddcb6055b0d49748db15b8bdbcddd8c45865a3d8e1a5544272"
+  ],
+  "record": {
+   "name": "Filtration Plugs",
+   "family": "wh40krp_gear",
+   "book": "Dark Heresy \u00e2\u20ac\u201d Core Rulebook",
+   "page": "147",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Worn plugs improve resistance to inhaled gas."
+   ],
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "source_availability": "Common",
+    "source_cost_thrones": 15
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Dark Heresy \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Filtration Plugs",
+    "sha256": "1c499a56b0fe78ddcb6055b0d49748db15b8bdbcddd8c45865a3d8e1a5544272"
+   }
+  },
+  "gurps": {
+   "trait": "Equipment: bonus to inhaled gas HT resistance",
+   "points": 0,
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "source_availability": "Common",
+    "source_cost_thrones": 15
+   }
+  },
+  "basis": [
+   "Dark Heresy \u00e2\u20ac\u201d Core Rulebook, PDF page 147, gear queue rank 88; tier 5 function-limited equipment.",
+   "FFG +20 Toughness gives +4 Fortitude or +2 HT against inhaled gas. Per +10 source modifier, the 40K idiom table uses +2 on d20 and +1 on 3d6."
+  ],
+  "omitted": []
+ },
+ "wh40krp_gear|Only War \u00e2\u20ac\u201d Core Rulebook|Filtration Plugs": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "ccdde9f05e5f026b917c9075bd494c40c54afcef010fda1af53b1f23d9883509"
+  ],
+  "record": {
+   "name": "Filtration Plugs",
+   "family": "wh40krp_gear",
+   "book": "Only War \u00e2\u20ac\u201d Core Rulebook",
+   "page": "198",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Worn plugs improve resistance to inhaled gas."
+   ],
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "source_availability": "Common",
+    "good_fort_bonus": 2,
+    "good_ht_bonus": 1,
+    "poor_use_seconds": 18000
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Only War \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Filtration Plugs",
+    "sha256": "ccdde9f05e5f026b917c9075bd494c40c54afcef010fda1af53b1f23d9883509"
+   }
+  },
+  "gurps": {
+   "trait": "Equipment: bonus to inhaled gas HT resistance",
+   "points": 0,
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "source_availability": "Common",
+    "good_fort_bonus": 2,
+    "good_ht_bonus": 1,
+    "poor_use_seconds": 18000
+   }
+  },
+  "basis": [
+   "Only War \u00e2\u20ac\u201d Core Rulebook, PDF page 198, gear queue rank 89; tier 5 function-limited equipment.",
+   "Good adds +2 Fortitude or +1 HT; Poor clogs after five cumulative hours.",
+   "FFG +20 Toughness gives +4 Fortitude or +2 HT against inhaled gas. Per +10 source modifier, the 40K idiom table uses +2 on d20 and +1 on 3d6."
+  ],
+  "omitted": []
+ },
+ "wh40krp_gear|Rogue Trader \u00e2\u20ac\u201d Core Rulebook|Filtration Plugs": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "77c49efb9083bfbff7c2102e3300790008c7f4ddfea4a28a84ddaaa2736dedc0"
+  ],
+  "record": {
+   "name": "Filtration Plugs",
+   "family": "wh40krp_gear",
+   "book": "Rogue Trader \u00e2\u20ac\u201d Core Rulebook",
+   "page": "141",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Worn plugs improve resistance to inhaled gas."
+   ],
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "source_availability": "Common"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Rogue Trader \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Filtration Plugs",
+    "sha256": "77c49efb9083bfbff7c2102e3300790008c7f4ddfea4a28a84ddaaa2736dedc0"
+   }
+  },
+  "gurps": {
+   "trait": "Equipment: bonus to inhaled gas HT resistance",
+   "points": 0,
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 4,
+    "gas_ht_bonus": 2,
+    "source_availability": "Common"
+   }
+  },
+  "basis": [
+   "Rogue Trader \u00e2\u20ac\u201d Core Rulebook, PDF page 141, gear queue rank 90; tier 5 function-limited equipment.",
+   "FFG +20 Toughness gives +4 Fortitude or +2 HT against inhaled gas. Per +10 source modifier, the 40K idiom table uses +2 on d20 and +1 on 3d6."
+  ],
+  "omitted": []
+ },
+ "wh40krp_gear|Black Crusade \u00e2\u20ac\u201d Core Rulebook|Rebreather": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "7e5ed6b26de59c74b36ab888cdd2fe17ddedcedcefce4137e83806680c36e9ab"
+  ],
+  "record": {
+   "name": "Rebreather",
+   "family": "wh40krp_gear",
+   "book": "Black Crusade \u00e2\u20ac\u201d Core Rulebook",
+   "page": "182",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "A sealed canister supplies air and prevents inhaled gas exposure during its rated interval."
+   ],
+   "fields": {
+    "respiratory_mode": "supply",
+    "air_seconds": 3600,
+    "depth_limited": true,
+    "source_weight_kg": 1,
+    "source_availability": "Scarce",
+    "good_air_seconds": 7200,
+    "poor_reload_actions": 2,
+    "canister_source_availability": "Scarce"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Black Crusade \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Rebreather",
+    "sha256": "7e5ed6b26de59c74b36ab888cdd2fe17ddedcedcefce4137e83806680c36e9ab"
+   }
+  },
+  "gurps": {
+   "trait": "Equipment: supplied air (limited duration)",
+   "points": 0,
+   "fields": {
+    "respiratory_mode": "supply",
+    "air_seconds": 3600,
+    "depth_limited": true,
+    "source_weight_kg": 1,
+    "source_availability": "Scarce",
+    "good_air_seconds": 7200,
+    "poor_reload_actions": 2,
+    "canister_source_availability": "Scarce"
+   }
+  },
+  "basis": [
+   "Black Crusade \u00e2\u20ac\u201d Core Rulebook, PDF page 182, gear queue rank 188; tier 5 function-limited equipment.",
+   "Good lasts two hours; Poor requires two reload actions. Use the GM's depth ruling for the stated limit.",
+   "The active canister provides air underwater and prevents inhaled gas exposure for about an hour. GURPS Basic Set B49 and B430 distinguish supplied air and the respiratory route.",
+   "One FFG Full Action reload becomes one 3.5e full-round action or one GURPS Ready. The scene clock uses six or one seconds per action, respectively."
+  ],
+  "omitted": [
+   "Automatic expenditure of played canister reload actions in the fight turn planner."
+  ]
+ },
+ "wh40krp_gear|Dark Heresy \u00e2\u20ac\u201d Core Rulebook|Re-Breather": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "b6205a64785c178c7e3382a56680ec1584cd787cee1b04936e4b96c6f401f094"
+  ],
+  "record": {
+   "name": "Re-Breather",
+   "family": "wh40krp_gear",
+   "book": "Dark Heresy \u00e2\u20ac\u201d Core Rulebook",
+   "page": "147",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "A sealed canister supplies air and prevents inhaled gas exposure during its rated interval."
+   ],
+   "fields": {
+    "respiratory_mode": "supply",
+    "air_seconds": 3600,
+    "depth_limited": false,
+    "source_weight_kg": 1,
+    "source_availability": "Scarce",
+    "source_cost_thrones": 50,
+    "canister_source_cost_thrones": 25,
+    "canister_source_availability": "Scarce"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Dark Heresy \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Re-Breather",
+    "sha256": "b6205a64785c178c7e3382a56680ec1584cd787cee1b04936e4b96c6f401f094"
+   }
+  },
+  "gurps": {
+   "trait": "Equipment: supplied air (limited duration)",
+   "points": 0,
+   "fields": {
+    "respiratory_mode": "supply",
+    "air_seconds": 3600,
+    "depth_limited": false,
+    "source_weight_kg": 1,
+    "source_availability": "Scarce",
+    "source_cost_thrones": 50,
+    "canister_source_cost_thrones": 25,
+    "canister_source_availability": "Scarce"
+   }
+  },
+  "basis": [
+   "Dark Heresy \u00e2\u20ac\u201d Core Rulebook, PDF page 147, gear queue rank 189; tier 5 function-limited equipment.",
+   "The active canister provides air underwater and prevents inhaled gas exposure for about an hour. GURPS Basic Set B49 and B430 distinguish supplied air and the respiratory route.",
+   "One FFG Full Action reload becomes one 3.5e full-round action or one GURPS Ready. The scene clock uses six or one seconds per action, respectively."
+  ],
+  "omitted": [
+   "Automatic expenditure of played canister reload actions in the fight turn planner."
+  ]
+ },
+ "wh40krp_gear|Only War \u00e2\u20ac\u201d Core Rulebook|Rebreather": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "0d9dd433a32844926cccea25c54280a2c405480956b26625123020d117839d8b"
+  ],
+  "record": {
+   "name": "Rebreather",
+   "family": "wh40krp_gear",
+   "book": "Only War \u00e2\u20ac\u201d Core Rulebook",
+   "page": "198",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "A sealed canister supplies air and prevents inhaled gas exposure during its rated interval."
+   ],
+   "fields": {
+    "respiratory_mode": "supply",
+    "air_seconds": 3600,
+    "depth_limited": true,
+    "source_weight_kg": 1,
+    "source_availability": "Scarce",
+    "good_air_seconds": 7200,
+    "poor_reload_actions": 2,
+    "canister_source_availability": "Scarce"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Only War \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Rebreather",
+    "sha256": "0d9dd433a32844926cccea25c54280a2c405480956b26625123020d117839d8b"
+   }
+  },
+  "gurps": {
+   "trait": "Equipment: supplied air (limited duration)",
+   "points": 0,
+   "fields": {
+    "respiratory_mode": "supply",
+    "air_seconds": 3600,
+    "depth_limited": true,
+    "source_weight_kg": 1,
+    "source_availability": "Scarce",
+    "good_air_seconds": 7200,
+    "poor_reload_actions": 2,
+    "canister_source_availability": "Scarce"
+   }
+  },
+  "basis": [
+   "Only War \u00e2\u20ac\u201d Core Rulebook, PDF page 198, gear queue rank 190; tier 5 function-limited equipment.",
+   "Good lasts two hours; Poor requires two reload actions. Use the GM's depth ruling for the stated limit.",
+   "The active canister provides air underwater and prevents inhaled gas exposure for about an hour. GURPS Basic Set B49 and B430 distinguish supplied air and the respiratory route.",
+   "One FFG Full Action reload becomes one 3.5e full-round action or one GURPS Ready. The scene clock uses six or one seconds per action, respectively."
+  ],
+  "omitted": [
+   "Automatic expenditure of played canister reload actions in the fight turn planner."
+  ]
+ },
+ "wh40krp_gear|Rogue Trader \u00e2\u20ac\u201d Core Rulebook|Rebreather": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "680059ef094eeb3daa8e2531713dd249295e7640f76099618854240cba73e6fb"
+  ],
+  "record": {
+   "name": "Rebreather",
+   "family": "wh40krp_gear",
+   "book": "Rogue Trader \u00e2\u20ac\u201d Core Rulebook",
+   "page": "141",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "A sealed canister supplies air and prevents inhaled gas exposure during its rated interval."
+   ],
+   "fields": {
+    "respiratory_mode": "supply",
+    "air_seconds": 3600,
+    "depth_limited": false,
+    "source_weight_kg": 1,
+    "source_availability": "Scarce"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Rogue Trader \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Rebreather",
+    "sha256": "680059ef094eeb3daa8e2531713dd249295e7640f76099618854240cba73e6fb"
+   }
+  },
+  "gurps": {
+   "trait": "Equipment: supplied air (limited duration)",
+   "points": 0,
+   "fields": {
+    "respiratory_mode": "supply",
+    "air_seconds": 3600,
+    "depth_limited": false,
+    "source_weight_kg": 1,
+    "source_availability": "Scarce"
+   }
+  },
+  "basis": [
+   "Rogue Trader \u00e2\u20ac\u201d Core Rulebook, PDF page 141, gear queue rank 191; tier 5 function-limited equipment.",
+   "The active canister provides air underwater and prevents inhaled gas exposure for about an hour. GURPS Basic Set B49 and B430 distinguish supplied air and the respiratory route.",
+   "One FFG Full Action reload becomes one 3.5e full-round action or one GURPS Ready. The scene clock uses six or one seconds per action, respectively."
+  ],
+  "omitted": [
+   "Automatic expenditure of played canister reload actions in the fight turn planner."
+  ]
+ },
+ "wh40krp_gear|Black Crusade \u00e2\u20ac\u201d Core Rulebook|Respirator/Gas Mask": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "07300c6edeaf5b53627eb27dac088c465d658780d4f59c2119cf8b72c222d78c"
+  ],
+  "record": {
+   "name": "Respirator/Gas Mask",
+   "family": "wh40krp_gear",
+   "book": "Black Crusade \u00e2\u20ac\u201d Core Rulebook",
+   "page": "182",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "A worn mask gives resistance and one optional retry against inhaled gas."
+   ],
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 6,
+    "gas_ht_bonus": 3,
+    "gas_reroll": true,
+    "source_weight_kg": 0.5,
+    "source_availability": "Average",
+    "good_fort_bonus": 2,
+    "good_ht_bonus": 1,
+    "poor_use_seconds": 36000
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Black Crusade \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Respirator/Gas Mask",
+    "sha256": "07300c6edeaf5b53627eb27dac088c465d658780d4f59c2119cf8b72c222d78c"
+   }
+  },
+  "gurps": {
+   "trait": "Equipment: bonus and retry on inhaled gas HT resistance",
+   "points": 0,
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 6,
+    "gas_ht_bonus": 3,
+    "gas_reroll": true,
+    "source_weight_kg": 0.5,
+    "source_availability": "Average",
+    "good_fort_bonus": 2,
+    "good_ht_bonus": 1,
+    "poor_use_seconds": 36000
+   }
+  },
+  "basis": [
+   "Black Crusade \u00e2\u20ac\u201d Core Rulebook, PDF page 182, gear queue rank 195; tier 5 function-limited equipment.",
+   "Good adds +2 Fortitude or +1 HT; Poor clogs after ten cumulative hours.",
+   "FFG +30 Toughness gives +6 Fortitude or +3 HT against inhaled gas. Per +10 source modifier, the 40K idiom table uses +2 on d20 and +1 on 3d6.",
+   "A failed save may be retried once. Apply the same modifier and retain the second result."
+  ],
+  "omitted": []
+ },
+ "wh40krp_gear|Only War \u00e2\u20ac\u201d Core Rulebook|Respirator/Gas Mask": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "3ee65313b4112c9120f638740de36e0661df6751202ab00c3b96398f38d0d6d7"
+  ],
+  "record": {
+   "name": "Respirator/Gas Mask",
+   "family": "wh40krp_gear",
+   "book": "Only War \u00e2\u20ac\u201d Core Rulebook",
+   "page": "198",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "A worn mask gives resistance and one optional retry against inhaled gas."
+   ],
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 6,
+    "gas_ht_bonus": 3,
+    "gas_reroll": true,
+    "source_weight_kg": 0.5,
+    "source_availability": "Average",
+    "good_fort_bonus": 2,
+    "good_ht_bonus": 1,
+    "poor_use_seconds": 36000
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Only War \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Respirator/Gas Mask",
+    "sha256": "3ee65313b4112c9120f638740de36e0661df6751202ab00c3b96398f38d0d6d7"
+   }
+  },
+  "gurps": {
+   "trait": "Equipment: bonus and retry on inhaled gas HT resistance",
+   "points": 0,
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 6,
+    "gas_ht_bonus": 3,
+    "gas_reroll": true,
+    "source_weight_kg": 0.5,
+    "source_availability": "Average",
+    "good_fort_bonus": 2,
+    "good_ht_bonus": 1,
+    "poor_use_seconds": 36000
+   }
+  },
+  "basis": [
+   "Only War \u00e2\u20ac\u201d Core Rulebook, PDF page 198, gear queue rank 196; tier 5 function-limited equipment.",
+   "Good adds +2 Fortitude or +1 HT; Poor clogs after ten cumulative hours.",
+   "FFG +30 Toughness gives +6 Fortitude or +3 HT against inhaled gas. Per +10 source modifier, the 40K idiom table uses +2 on d20 and +1 on 3d6.",
+   "A failed save may be retried once. Apply the same modifier and retain the second result."
+  ],
+  "omitted": []
+ },
+ "wh40krp_gear|Rogue Trader \u00e2\u20ac\u201d Core Rulebook|Respirator/Gas Mask": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "03a41e16c10dfb65c56432e2244cc6f51762b3334f391fde88d50e319f183f8b"
+  ],
+  "record": {
+   "name": "Respirator/Gas Mask",
+   "family": "wh40krp_gear",
+   "book": "Rogue Trader \u00e2\u20ac\u201d Core Rulebook",
+   "page": "141",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "A worn mask gives resistance and one optional retry against inhaled gas."
+   ],
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 6,
+    "gas_ht_bonus": 3,
+    "gas_reroll": true,
+    "source_weight_kg": 0.5,
+    "source_availability": "Average"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Rogue Trader \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Respirator/Gas Mask",
+    "sha256": "03a41e16c10dfb65c56432e2244cc6f51762b3334f391fde88d50e319f183f8b"
+   }
+  },
+  "gurps": {
+   "trait": "Equipment: bonus and retry on inhaled gas HT resistance",
+   "points": 0,
+   "fields": {
+    "respiratory_mode": "resist",
+    "gas_fort_bonus": 6,
+    "gas_ht_bonus": 3,
+    "gas_reroll": true,
+    "source_weight_kg": 0.5,
+    "source_availability": "Average"
+   }
+  },
+  "basis": [
+   "Rogue Trader \u00e2\u20ac\u201d Core Rulebook, PDF page 141, gear queue rank 197; tier 5 function-limited equipment.",
+   "FFG +30 Toughness gives +6 Fortitude or +3 HT against inhaled gas. Per +10 source modifier, the 40K idiom table uses +2 on d20 and +1 on 3d6.",
+   "A failed save may be retried once. Apply the same modifier and retain the second result."
+  ],
+  "omitted": []
+ },
+ "wh40krp_gear|Only War \u00e2\u20ac\u201d Core Rulebook|Respiratory Filter Implant": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "c6d824434e221536c0590662877c1ff7356b3c582cd0dfe1ef3d2f0ffd3a6861"
+  ],
+  "record": {
+   "name": "Respiratory Filter Implant",
+   "family": "wh40krp_gear",
+   "book": "Only War \u00e2\u20ac\u201d Core Rulebook",
+   "page": "205",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "The fitted implant filters inhaled gases and atmospheric contaminants."
+   ],
+   "fields": {
+    "respiratory_mode": "filter",
+    "source_availability": "Rare"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Only War \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Respiratory Filter Implant",
+    "sha256": "c6d824434e221536c0590662877c1ff7356b3c582cd0dfe1ef3d2f0ffd3a6861"
+   }
+  },
+  "gurps": {
+   "trait": "Filter Lungs",
+   "points": 5,
+   "fields": {
+    "respiratory_mode": "filter",
+    "source_availability": "Rare"
+   }
+  },
+  "basis": [
+   "Only War \u00e2\u20ac\u201d Core Rulebook, PDF page 205, gear queue rank 198; tier 5 function-limited equipment.",
+   "GURPS Basic Set B55 Filter Lungs [5] and 3.5e extraordinary protection cover inhaled toxic gas and contaminants. The implant uses ambient air."
+  ],
+  "omitted": []
+ },
+ "wh40krp_gear|Rogue Trader \u00e2\u20ac\u201d Core Rulebook|Respiratory Filter Implant": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "707b25f676364c1c107da1d924eafa68a348ebe093a69f0fc9b0723aa55f61fd"
+  ],
+  "record": {
+   "name": "Respiratory Filter Implant",
+   "family": "wh40krp_gear",
+   "book": "Rogue Trader \u00e2\u20ac\u201d Core Rulebook",
+   "page": "153",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "The fitted implant filters inhaled gases and atmospheric contaminants."
+   ],
+   "fields": {
+    "respiratory_mode": "filter",
+    "source_availability": "Rare"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Rogue Trader \u00e2\u20ac\u201d Core Rulebook",
+    "name": "Respiratory Filter Implant",
+    "sha256": "707b25f676364c1c107da1d924eafa68a348ebe093a69f0fc9b0723aa55f61fd"
+   }
+  },
+  "gurps": {
+   "trait": "Filter Lungs",
+   "points": 5,
+   "fields": {
+    "respiratory_mode": "filter",
+    "source_availability": "Rare"
+   }
+  },
+  "basis": [
+   "Rogue Trader \u00e2\u20ac\u201d Core Rulebook, PDF page 153, gear queue rank 199; tier 5 function-limited equipment.",
+   "GURPS Basic Set B55 Filter Lungs [5] and 3.5e extraordinary protection cover inhaled toxic gas and contaminants. The implant uses ambient air."
+  ],
+  "omitted": []
+ }
+}

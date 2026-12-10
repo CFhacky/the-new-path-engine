@@ -58,7 +58,7 @@ The [wharf fixture](../../examples/gm_tools/wharf_area.json) includes an ordinar
 | --- | --- |
 | first_contact | Supply physical cues for each observer and any outstanding checks. Keep pinpointing separate from identity. Set opening_rule to dmg35_surprise only when the core surprise procedure governs. Update the encounter roster with the resolved observations. |
 | divination | Supply the declared effect, answering source, reach and ward rulings, and only the answer the effect permits. Missing evidence stays unknown. |
-| exposure | Use local ticks, the first exposure boundary, interval, and half-open protection windows. This schedule tests protection at each due check. Use the source's schedule for interrupted or cumulative exposure. Roll separately and remember a successful resolution as an effect keyed by the returned key. Leaving the area stops future checks. |
+| exposure | Use local ticks, the first exposure boundary, interval, and half-open protection windows. Use the source's schedule for interrupted or cumulative exposure. Roll separately or supply the translated respiratory profile below. Remember a resolved check as an effect keyed by the returned key. Leaving the area stops future checks. |
 | pursuit | Supply a current lead, elapsed ticks, and movement in consistent units during uninterrupted pursuit. Loss of contact opens a search with the last known position. Do not infer which branch the quarry took. |
 | planar_arrival | For a forced crossing, use the existing roster displacement ruling. Entry and destination traits are evaluated separately. Only supplied traits and known return routes can be used. |
 | unusual_action | Establish feasibility, intent, cause of uncertainty, rule, difficulty, failure stakes and retries before calling the roller. |
@@ -68,5 +68,23 @@ The [wharf fixture](../../examples/gm_tools/wharf_area.json) includes an ordinar
 | local_market | Supply current stock, commitments, dated supply leads and buyer funds. A solvent buyer and an available lot are independent conditions. |
 | item_work | Reveal only clues and this holder's identifications. Review maker, funding, prerequisites, work and completion separately when commissioning. |
 | social_advancement | Forward the concrete ask, risk and loyalties to the NPC decision or brief. Training checks apply only when adopted. Eligibility does not grant advancement. |
+
+For respiratory hazards, use second ticks and supply `facts.respiratory` with
+the compiled actor `card`, the `gear` label in that card, the exposure
+`route`, `system` (`3.5e` or `GURPS`), and `target` (Fortitude DC or
+effective HT before gear). In 3.5e supply the actor's Fortitude bonus as `base`.
+Set `worn_from` and, if removed, `worn_until`. Use `prior_use_seconds` for
+the same gear's accumulated use before this interval. The default quality is
+`common`. `poor`, `good` and `best` apply only the changes in that source profile.
+
+Give a rebreather's available `spares` before any replacements in this interval
+and each played reload's start tick in `reload_starts`. The result gives the
+protection windows, completion ticks, and remaining supply. Underwater, supply
+`rated_depth` when the source specifies a depth limit.
+
+The preview gives due check keys, bonuses, and reroll eligibility. For a played
+check supply its `resolve_key`. Set `use_reroll: false` to decline a mask's retry.
+Rolls are shown in `resolved_check.attempts`. Apply downstream hazard effects
+using the source rule, then record the checked key to prevent replay.
 
 Played memory lives in the local journal. It has no authority to rewrite sources, read secrets into a civilian's head, post to Notion, spend resources or change XP. Promote campaign-level consequences through the existing change recorder. Run `python -m unittest discover -s tests -p "test_gm*.py" -v` for the integration suite, including a real MCP client restart when the SDK is installed.

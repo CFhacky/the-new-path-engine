@@ -110,7 +110,14 @@ def decide_npc(lane:str,subject:str,at:int,ask:dict,area:dict|None=None,role:str
 def run_gm_procedure(procedure:str,lane:str,subject:str,at:int,facts:dict)->dict:
     """Run a registered DMG procedure in GM-only preview, returning scoped observations where applicable."""
     if procedure not in PROCEDURES:raise ValueError("Unknown procedure. Use scene_tool_index")
-    result=engine(procedure,at=at,facts=facts,episodes=rows(lane,subject,at))
+    history=rows(lane,subject,at)
+    if procedure=="exposure" and "respiratory" in facts:
+        from . import exposure_gear
+        source_facts, scheduled=exposure_gear.schedule(facts,at)
+        result=engine(procedure,at=at,facts=source_facts,episodes=history)
+        exposure_gear.apply_checks(result,facts["respiratory"],scheduled)
+    else:
+        result=engine(procedure,at=at,facts=facts,episodes=history)
     return {"procedure":procedure,"lane":lane,"subject":subject,"at":at,"source":facts.get("source"),**result}
 def prepare_witness_statement(lane:str, subject:str, at:int, topics:list[str]|None=None, draft:str="", document_id:str|None=None)->dict:
     """Omit topics to discover the witness's known topics privately. Select topics to compose wording or check a pasted draft. Never signs or writes."""

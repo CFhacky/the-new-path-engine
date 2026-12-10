@@ -171,3 +171,27 @@ and a runnable binding still leave any listed omitted mechanics open.
 | Non-entry armour table heading | 1 |
 | No accepted draft or translation receipt | 2,662 |
 | **Total outside these batches** | **2,734** |
+
+## Respiratory gear
+
+The [translated records](../scripts/importers/data/translated/40k-respiratory.json)
+cover 13 source keys in the 275-row 40K gear queue. Each record pins the Codex
+attachment and PDF page, gives the 3.5e and GURPS 4e rulings, and retains any
+source price, weight and scarcity given in the row. All are Tier 5 equipment.
+The flat modifiers use the existing provisional
+[40K conversion idiom table](CODEX_wh40krp.md#idiom-table-labelled-fixture-awaiting-owner-ruling).
+
+| Queue ranks | Source item | 3.5e / GURPS 4e |
+|---:|---|---|
+| 87–90 | Filtration Plugs | Against inhaled gas, Fortitude +4 / HT +2. In Black Crusade and Only War, Good gives +6 / +3 and Poor clogs after 5 hours of worn use. |
+| 188–191 | Rebreather or Re-Breather | One hour of air and protection against inhaled gas. Replacing a canister requires a full round / Ready. Black Crusade and Only War Good canisters last two hours and Poor replacements require twice the actions. Those two editions require a depth ruling for underwater use. |
+| 195–197 | Respirator/Gas Mask | Against inhaled gas, Fortitude +6 / HT +3 and one optional failed-save retry. In Black Crusade and Only War, Good gives +8 / +4 and Poor clogs after 10 hours of worn use. |
+| 198–199 | Respiratory Filter Implant | Ignores inhaled toxic gas and airborne contaminants. Extraordinary protection / Filter Lungs [5]. Requires ambient air. |
+
+The normal fight loader attaches these edition-qualified records to the card.
+The [exposure procedure](../docs/runtime-control/GM_SCENES.md#dmg-procedures-and-recall)
+uses the card to resolve due checks. Tests exercise failed saves and retries,
+protection ending at the stated boundary, and a gap in protection during
+canister changes. The GM supplies the played reload actions and available
+canisters. The four rebreathers remain open for charging those actions in an
+automated fight.
