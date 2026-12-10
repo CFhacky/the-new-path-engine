@@ -111,13 +111,18 @@ def run_gm_procedure(procedure:str,lane:str,subject:str,at:int,facts:dict)->dict
     """Run a registered DMG procedure in GM-only preview, returning scoped observations where applicable."""
     if procedure not in PROCEDURES:raise ValueError("Unknown procedure. Use scene_tool_index")
     history=rows(lane,subject,at)
-    if procedure=="exposure" and "respiratory" in facts:
+    source_facts, homunculus, respiratory = facts, None, None
+    if procedure=="exposure" and {"elemental_homunculus", "respiratory"}.intersection(facts):
         from . import exposure_gear
-        source_facts, scheduled=exposure_gear.schedule(facts,at)
-        result=engine(procedure,at=at,facts=source_facts,episodes=history)
-        exposure_gear.apply_checks(result,facts["respiratory"],scheduled)
-    else:
-        result=engine(procedure,at=at,facts=facts,episodes=history)
+        if "elemental_homunculus" in facts:
+            source_facts, homunculus = exposure_gear.homunculus_schedule(source_facts, at)
+        if "respiratory" in facts:
+            source_facts, respiratory = exposure_gear.schedule(source_facts, at)
+    result=engine(procedure,at=at,facts=source_facts,episodes=history)
+    if respiratory is not None:
+        exposure_gear.apply_checks(result,facts["respiratory"],respiratory)
+    if homunculus is not None and "error" not in result:
+        result["elemental_homunculus"] = homunculus
     return {"procedure":procedure,"lane":lane,"subject":subject,"at":at,"source":facts.get("source"),**result}
 def prepare_witness_statement(lane:str, subject:str, at:int, topics:list[str]|None=None, draft:str="", document_id:str|None=None)->dict:
     """Omit topics to discover the witness's known topics privately. Select topics to compose wording or check a pasted draft. Never signs or writes."""

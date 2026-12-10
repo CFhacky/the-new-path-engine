@@ -1088,12 +1088,13 @@ def validate_creature_type(record):
 
 def validate_armour(card):
     """A card's "armour": {"points": n | {head, arms, body, legs: n},
-    "table": "40k" | "wfrp" (with a map), "primitive": bool}. The card's
+    "table": "40k" | "wfrp" (with a map), "primitive": bool,
+    "warp_warded": bool}. The card's
     "dr" already counts the body's points (fused_round.location_armour);
     a profile's pen and primitive act on them."""
     a = card["armour"]
     require(isinstance(a, dict) and "points" in a
-            and set(a) <= {"points", "table", "primitive"}, "invalid armour record")
+            and set(a) <= {"points", "table", "primitive", "warp_warded"}, "invalid armour record")
     points = a["points"]
     if isinstance(points, dict):
         require(set(points) == set(f.ARMOUR_LOCATIONS), "armour map names head, arms, body, legs")
@@ -1106,6 +1107,7 @@ def validate_armour(card):
         require("table" not in a, "uniform armour takes no hit location table")
         reference = points
     require(type(a.get("primitive", False)) is bool, "primitive must be boolean")
+    require(type(a.get("warp_warded", False)) is bool, "warp_warded must be boolean")
     require(integer(card.get("dr", 0), 0) >= reference, "dr must count the body's Armour Points")
 
 
@@ -2018,9 +2020,11 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         require(isinstance(e.get("kind"), str), "energy requires a type")
         if "ffg_hit" in e:
             hit = e["ffg_hit"]
-            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback", "felling", "snare"}
-                    and hit["location"] in ("body", "rolled") and type(hit.get("fatigue_pen", False)) is bool
-                    and e.get("target") == "other" and e["kind"] in ("impact", "energy", "rending"),
+            require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback", "felling", "snare", "psychic", "ignore_armour"}
+                    and hit["location"] in ("body", "head", "rolled") and type(hit.get("fatigue_pen", False)) is bool
+                    and ("ignore_armour" not in hit or hit["ignore_armour"] in ("all", "mundane"))
+                    and type(hit.get("psychic", False)) is bool
+                    and e.get("target") == "other" and e["kind"] in ("impact", "energy", "rending", "explosive"),
                     "invalid 40K focus hit")
             integer(hit["pen"], 0)
             if "felling" in hit:
@@ -2773,18 +2777,20 @@ def validate(report):
             validate_armour(c)
         except (ValueError, KeyError, TypeError) as exc:
             errors.append("armour: " + str(exc))
-    if "unnatural_toughness" in c:
-        trait = c["unnatural_toughness"]
+    traits = [(name, c[name]) for name in ("unnatural_toughness", "daemonic_toughness") if name in c]
+    if traits:
         armour = c.get("armour")
         points = armour.get("points", 0) if isinstance(armour, dict) else 0
-        body = points["body"] if isinstance(points, dict) and "body" in points else points
+        body = points.get("body", 0) if isinstance(points, dict) else points
         try:
-            require(isinstance(trait, dict) and set(trait) == {"bonus", "source"}
-                    and isinstance(trait["source"], str) and bool(trait["source"].strip()),
-                    "Unnatural Toughness needs a sourced contribution to DR")
-            integer(trait["bonus"], 0, c.get("dr", 0) - body)
+            remaining = c.get("dr", 0) - body
+            for name, trait in traits:
+                require(isinstance(trait, dict) and set(trait) == {"bonus", "source"}
+                        and isinstance(trait["source"], str) and bool(trait["source"].strip()),
+                        f"{name.replace('_', ' ').title()} needs a sourced contribution to DR")
+                remaining -= integer(trait["bonus"], 0, remaining)
         except (ValueError, TypeError) as exc:
-            errors.append("Unnatural Toughness: " + str(exc))
+            errors.append("Toughness contributions: " + str(exc))
     if "alignment" in c:
         validate_alignment(c["alignment"])
     if "dr_bypass" in c:
@@ -3443,24 +3449,37 @@ class Turn:
         event = dict(actor=i, target=j, focus_hit=value, pen=pen, kind=effect["kind"])
         armour = self.c[j].get("armour")
         ap = reference = 0
+        if hit["location"] == "head":
+            event["location"] = "head"
         if armour is None:
             event.update({"armour_unresolved": True} if standing else {"points": 0})
         else:
             points = armour["points"]
-            face = None
+            face = lookup = None
             if isinstance(points, dict):
-                if hit["location"] == "body":
+                if hit["location"] == "body" or (hit["location"] == "rolled" and hit.get("ignore_armour") == "all"):
                     points = points["body"]
+                elif hit["location"] == "head":
+                    lookup = 1
                 else:
-                    face = self.die(100)
+                    face = lookup = self.die(100)
             location, ap, reference = f.location_armour(
-                points, armour.get("table"), face, pen, False, bool(armour.get("primitive")))
+                points, armour.get("table"), lookup, pen, False, bool(armour.get("primitive")))
+            mode = hit.get("ignore_armour")
+            if mode == "all" or (mode == "mundane" and not armour.get("warp_warded")):
+                event["armour_bypassed"] = True
+                ap = 0
             event["points"] = ap
             if face is not None:
                 event.update(location=location, location_d100=face)
             elif hit["location"] == "body":
                 event["location"] = "body"
         other = max(0, standing - reference)
+        daemonic = self.c[j].get("daemonic_toughness")
+        if hit.get("psychic") and daemonic is not None:
+            bypass = min(daemonic["bonus"], other)
+            other -= bypass
+            event["daemonic_toughness_bypassed"] = bypass
         if "felling" in hit:
             event["felling"] = hit["felling"]
             trait = self.c[j].get("unnatural_toughness")
@@ -4422,7 +4441,10 @@ class Turn:
             if value and j != i:
                 self.s["score"][i] += 1
             if d.hp <= 0 and not d.critical_immune and not self.form(j).get("critical_immune"):
-                loc, _ = f.draw_location(d)
+                if e.get("ffg_hit", {}).get("location") == "head" and not d.no_head:
+                    loc = "Head"
+                else:
+                    loc, _ = f.draw_location(d)
                 severity = f.roll_die(6)
                 consequence = f.critical_consequence(loc, severity, value, d.max_hp, d.no_brain)
                 d.apply_consequence(consequence)

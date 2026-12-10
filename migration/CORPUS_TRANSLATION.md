@@ -259,9 +259,25 @@ Unnatural Toughness points, and the remaining 5 soak reduces a 21-point
 hit to 16. The Apostate Paragon's single Unnatural Toughness point caps
 that same Felling at 1. Older cards without the trait breakdown retain
 their standing soak and report the missing Felling input. Saved packets
-without Felling still replay with their original soak. The source's separate
-psychic bypass of Daemonic Toughness (printed p. 140, PDF p. 141), temporary
-Unnatural Toughness modifiers, and living-target Corruption remain open.
+without Felling still replay with their original soak. Temporary Unnatural
+Toughness modifiers and living-target Corruption remain open.
+
+The Black Crusade Daemonic trait excludes only its own Toughness bonus when
+the attack is psychic (printed p. 140, PDF p. 141). The stat-block importer
+now carries the separately named rank from 21 matching private export rows,
+19 with live soak bindings. The Mutilator still has no executable source
+weapon profile. The Burning Man (Tome of Fate printed p. 103, PDF p. 104)
+lists T 46, Unnatural Toughness (5), and Daemonic (2), which sum to 11,
+while its printed Total TB is 9. Its standing soak keeps that printed 9
+and the conflicting Daemonic contribution stays open.
+Ax’senaea (printed p. 359, PDF p. 360) has T 62, Unnatural Toughness (5),
+Daemonic (3), and 8 AP except the head. Bolt of Change at effective PR 3
+removes 8 AP with Pen 9, bypasses Daemonic 3, and removes 3 of the 5 Unnatural
+points with Felling. Base Toughness 6 and the remaining 2 Unnatural points
+reduce the retained 21-point hit to 13. Force Bolt with Pen 0 confirms that
+body AP 8 still applies and the unarmoured head has zero AP. Saved packets
+without the psychic marker retain their existing soak. The separate force
+weapon, holy attack, and Daemonic-attacker bypass cases remain open.
 
 Only War Crush applies Snare rated half effective Psy Rating rounded down
 after the foe fails its opposed Toughness test (printed p. 234, PDF p. 235).
@@ -321,6 +337,38 @@ Both casts enforce source range and line of effect. The stationary
 action is playable. The GURPS Concentrate Step, other hit locations,
 barrage maneuvers, active Dodge, and downstream source riders remain
 in the open scopes. [GURPS Focus regressions](../tests/test_gurps_psychic_focus.py)
+
+## Follow-up single-target psychic bolts
+
+These source-pinned powers use the same 3.5e Fettered Focus check, half
+action, and 40K damage calibration. The Rogue Trader entry's Half Action
+comes from Table 6–4 (PDF p. 164). The edition-qualified spell selector
+keeps the two same-named Psychic Screams distinct.
+
+| Rank | Source and PDF page | Willpower modifier before PR | Source damage | Armour |
+|---:|---|---:|---|---|
+| 255 | Black Crusade Psychic Scream, 225 | −20 | 1d10 + 2 × PR Explosive | Always head, ordinary AP bypassed, warded AP retained |
+| 256 | Rogue Trader Psychic Scream, 165 | +0 | 1d10 + PR Impact | Worn AP bypassed |
+| 258 | Only War Psychic Shriek, 238 | +0 | 1d10 + 2 + 2 × PR Explosive | Pen 0 |
+| 308 | Only War Spontaneous Combustion, 235 | +10 | 1d10 + 2 + 2 × PR Energy | Pen 0 |
+
+Black Crusade Warp Weapon (PDF p. 153) preserves warded armour and
+Toughness. At effective PR 3 against head AP 8 and 3 non-armour DR, the
+retained 20-point Black Crusade hit deals 17 through ordinary armour and
+9 through warded armour. A hit that also triggers the engine's critical
+resolver keeps the same head location. The Rogue Trader hit has unqualified armour
+bypass and retains 3 non-armour DR on its own 14-point Impact packet.
+The two Only War packets roll the same calibrated `2d10+16` at effective
+PR 3 and keep their distinct damage types and Focus modifiers. Each
+entry retains its exact secondary rules in the
+[source receipts](../scripts/importers/data/translated/40k-psychic-focus.json).
+Shocking, Rogue Trader's separate Stun check, Concussive's Stun and Prone,
+and Flame ignition and vehicle effects remain open. Warp Weapon's
+separate force-field and cover-AP interactions also remain open.
+Rogue Trader's awareness-only targeting alternative remains open. Black
+Crusade and Only War require line of sight for these Psychic Bolts.
+The receipts provide GURPS equivalents. Live GURPS bindings for this
+group remain open.
 
 ## Seven weapon boons from the Almanac
 
@@ -551,14 +599,53 @@ weapon damage to zero, and that a miss or successful Parry gives no heat.
 The heat resolves in the same strike, including the strike that ends the
 encounter. A Noble critical tripled 9 physical damage and added the fire
 die's 5 once, for 32.
+Shiere's tested Magic Missile immunity prevents the SRD spell without
+rolling damage. A separate force packet still deals its 3 damage.
 The receipts include GURPS builds and preserve exceptional abilities,
 alternative weapons and sizes as open mechanics.
 
+### Rilmani, Tso, and elemental homunculi
+
+The [Rilmani and Tso receipts](../scripts/importers/data/translated/planescape-rilmani-tso.json)
+cover Argenach (rank 18), Aurumach (19), and Tso (29). Argenach uses one
++12 sword strike for 1d8+10 or one +12 fist strike for 1d10. Aurumach
+has three +17 sword attacks at 1d10+11 or three +14 fists at 2d8. The
+weapon enhancement is counted once in the printed bonuses. The AC 19
+Tso staff variant has two claws, a bite, and its staff in one full-round
+action. The retained damage sequence was 2, 3, 4, and 5. Its shield
+loadout and poison and paralysis remain open, as do exceptional Rilmani
+defences and powers.
+
+The [elemental homunculus receipts](../scripts/importers/data/translated/planescape-elemental-homunculi.json)
+cover the Breather (rank 8) and Skin (9). The declared ash Breather
+protects breathing while held by the mouth. A fire-keyed worn Skin
+suppresses fire exposure damage to the wearer and leaves AC and DR
+unchanged. The scene tests verify the declared active interval and
+preserve exposure rolls after it ends. Alternate elemental variants,
+life and repair tracking, other Breather media, and the Skin's hit
+interception and exposure of outer equipment remain open.
+
+## Armour-Monger daily service
+
+The [Armour-Monger receipts](../scripts/importers/data/translated/40k-armour-monger.json)
+cover Black Crusade (talent rank 11), Deathwatch (12), and Only War (13).
+Each requires at least 60 minutes of the wearer's own daily maintenance.
+Black Crusade and Deathwatch improve normally protected locations by 2 AP.
+Only War improves them by 1 AP. A source-qualified `tr-armour-monger`
+selector accepts `=60` to record the opening day's service time.
+
+The tests compared 59 and 60 minutes separately for all three versions.
+At 60 minutes, Black Crusade Body AP 5 became 7, while the unprotected
+head stayed at zero. The retained Rust fight reduced the enhanced Body
+7 to 5 with Pen 2 and preserved 3 other DR, for total soak 8. A separate
+GURPS sheet applied Only War's +1 to worn DR and preserved its AC.
+Daily completion tracking, acquisition gates and GURPS pricing are open.
+
 ## Current queue coverage
 
-These batches cover 95 of the 2,763 distinct saved keys. There are 2,668
+These batches cover 107 of the 2,763 distinct saved keys. There are 2,656
 keys outside these batches, including the two original partial drafts.
-Of these 95 source-bound entries, 55 have an open mechanic recorded in
+Of these 107 source-bound entries, 67 have an open mechanic recorded in
 their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -570,9 +657,9 @@ installed and tested part remains available to the fight or scene loader.
 |---|---:|---:|---:|
 | 40K arms and armour | 493 | 16 | 477 |
 | 40K gear | 275 | 24 | 251 |
-| 40K psychic powers and adversaries | 386 | 7 | 379 |
-| 40K talents | 549 | 23 | 526 |
+| 40K psychic powers and adversaries | 386 | 11 | 375 |
+| 40K talents | 549 | 26 | 523 |
 | D&D 5e | 423 | 7 | 416 |
-| Other editions | 341 | 3 | 338 |
+| Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **95** | **2,668** |
+| **Total** | **2,763** | **107** | **2,656** |

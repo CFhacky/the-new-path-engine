@@ -1,0 +1,511 @@
+{
+ "ad2e_monster|Planescape Monstrous Compendium Appendix II|Rilmani, Argenach": {
+  "kind": "creature",
+  "tier": 3,
+  "sha256": [
+   "f659525b4a73044fa263589fd0f03cfb3773064360ac2c703159189f217ae6ee"
+  ],
+  "sheet": {
+   "hp": 40,
+   "max_hp": 40,
+   "ac": 21,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 9,
+   "saves": {
+    "fort": 3,
+    "ref": 3,
+    "will": 3
+   },
+   "system": "35",
+   "name": "Rilmani, Argenach",
+   "reviewed": false,
+   "abilities": {
+    "+3 Broad Sword": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 12,
+       "dice": "1d8",
+       "bonus": 10,
+       "critical": 19,
+       "multiplier": 2,
+       "enhancement": 3,
+       "power_category": "one_hand"
+      }
+     ]
+    },
+    "Bare Fist": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 12,
+       "dice": "1d10",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2
+      }
+     ]
+    }
+   },
+   "policy": [
+    "+3 Broad Sword",
+    "Bare Fist"
+   ],
+   "source": "Planescape Monstrous Compendium Appendix II, printed p. 87 (PDF p. 88), Rilmani, Argenach, SHA-256 f659525b4a73044fa263589fd0f03cfb3773064360ac2c703159189f217ae6ee",
+   "status": "translated from AD&D 2e",
+   "scope": "Tier 3 with source melee routines.",
+   "resistance": {
+    "electricity": "immune"
+   }
+  },
+  "actor": {
+   "speed": 40
+  },
+  "gurps": {
+   "ST": 18,
+   "DX": 14,
+   "IQ": 15,
+   "HT": 13,
+   "HP": 18,
+   "Will": 16,
+   "Per": 16,
+   "Move": 7,
+   "DR": 0,
+   "costs": {
+    "ST": 80,
+    "DX": 80,
+    "IQ": 100,
+    "HT": 30,
+    "Will": 5,
+    "Per": 5,
+    "Move": 5,
+    "Broadsword": 8,
+    "Brawling": 2
+   },
+   "attacks": [
+    {
+     "name": "+3 broad sword",
+     "skill": "Broadsword 16, effective attack 19",
+     "damage": "sw+1 cut plus 3 Puissance",
+     "reach": "1",
+     "parry": 11
+    },
+    {
+     "name": "Bare fist",
+     "skill": "Brawling 15",
+     "damage": "thr-1 cr",
+     "reach": "C",
+     "parry": 10
+    }
+   ],
+   "tactics": "Use the named sword if armed or one bare fist if unarmed.",
+   "priced_subtotal": 315,
+   "build_scope": "Adjudicated attributes, mundane attacks and named traits. Exceptional powers, immunities and complete GURPS character cost remain open."
+  },
+  "basis": [
+   "Other Editions queue rank 18. Tier 3 (adjudicated CR 11). Appendix II printed p. 87 (PDF p. 88).",
+   "The source lists AC -1, HD 9, MV 15 and THAC0 11. Its melee variants are one 1d8+10 broad sword or one 1d10 fist.",
+   "The printed armed prose states +3 to hit. Use that explicit modifier once. The listed +10 physical damage includes the +3 weapon and +7 Strength damage.",
+   "For the unarmed rule, AD&D Player\u2019s Handbook Table 1 (revised printed p. 19) grants +3 to hit for the stated Strength 19. The source fist damage stands at 1d10.",
+   "Use the printed monster damage. The 3.5e SRD longsword supplies the 19\u201320 threat range and \u00d72 critical multiplier for the wide sword analogue.",
+   "The engine AD&D 2e fixture uses AC 20 minus descending AC, BAB 20 minus THAC0, floor mean d8 HP, poor saves BAB divided by three rounded down, and movement multiplied by 2.5 feet with half ties rounded up to 5 feet.",
+   "The rilmani family table on printed pp. 84-85 (PDF pp. 85-86) gives electrical immunity. The table also halves incoming acid, gas and poison damage. Those half-damage rules remain open.",
+   "[ADJUDICATED] GURPS Basic Set B182, B271 and B376 give Brawling, broadsword and Parry. GURPS Magic pp. 65-66 gives Accuracy to hit and Puissance to damage."
+  ],
+  "omitted": [
+   "The alternative long-handled axe and equipment state for choosing the armed versus bare-fist routine.",
+   "Two 1d20 rays at up to 60 yards, with an energy form chosen to exploit the recipient\u2019s vulnerability.",
+   "The +3 incoming weapon threshold including AD&D monster equivalence, 55% magic resistance, and inherited acid, gas and poison half-damage and telepathic-psionics immunity.",
+   "The source spell-like repertoire, healing once per day up to 36 HP, daily planar ally gate and shared rilmani travel or communication mechanics.",
+   "Exceptional powers, immunities and complete GURPS character cost remain open."
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix II|Rilmani, Aurumach": {
+  "kind": "creature",
+  "tier": 2,
+  "sha256": [
+   "68d955031e5205e734a92e51acc9427c262b2ac8cd32589d80896252c4c88954"
+  ],
+  "sheet": {
+   "hp": 54,
+   "max_hp": 54,
+   "ac": 27,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 11,
+   "saves": {
+    "fort": 3,
+    "ref": 3,
+    "will": 3
+   },
+   "system": "35",
+   "name": "Rilmani, Aurumach",
+   "reviewed": false,
+   "abilities": {
+    "+3 Great Sword full attack": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 17,
+       "dice": "1d10",
+       "bonus": 11,
+       "critical": 19,
+       "multiplier": 2,
+       "enhancement": 3,
+       "power_category": "two_hand",
+       "offsets": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "full_round": true
+    },
+    "+3 Great Sword": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 17,
+       "dice": "1d10",
+       "bonus": 11,
+       "critical": 19,
+       "multiplier": 2,
+       "enhancement": 3,
+       "power_category": "two_hand"
+      }
+     ]
+    },
+    "Bare Fist full attack": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 14,
+       "dice": "2d8",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "offsets": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "full_round": true
+    },
+    "Bare Fist": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 14,
+       "dice": "2d8",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2
+      }
+     ]
+    }
+   },
+   "policy": [
+    "+3 Great Sword full attack",
+    "+3 Great Sword",
+    "Bare Fist full attack",
+    "Bare Fist"
+   ],
+   "source": "Planescape Monstrous Compendium Appendix II, printed p. 88 (PDF p. 89), Rilmani, Aurumach, SHA-256 68d955031e5205e734a92e51acc9427c262b2ac8cd32589d80896252c4c88954",
+   "status": "translated from AD&D 2e",
+   "scope": "Tier 2 with source melee routines.",
+   "resistance": {
+    "electricity": "immune"
+   }
+  },
+  "actor": {
+   "speed": 40
+  },
+  "gurps": {
+   "ST": 20,
+   "DX": 15,
+   "IQ": 17,
+   "HT": 14,
+   "HP": 20,
+   "Will": 18,
+   "Per": 18,
+   "Move": 8,
+   "DR": "7 on torso and groin as a heavy steel corselet analogue",
+   "costs": {
+    "ST": 100,
+    "DX": 100,
+    "IQ": 140,
+    "HT": 40,
+    "Will": 5,
+    "Per": 5,
+    "Move": 5,
+    "Two-Handed Sword": 12,
+    "Brawling": 2,
+    "Extra Attack 2 (Multi-Strike +20%)": 60
+   },
+   "attacks": [
+    {
+     "name": "+3 great sword",
+     "skill": "Two-Handed Sword 18, effective attack 21",
+     "damage": "sw+3 cut plus 3 Puissance",
+     "reach": "1,2",
+     "parry": 12
+    },
+    {
+     "name": "Bare fist",
+     "skill": "Brawling 16",
+     "damage": "thr-1 cr",
+     "reach": "C",
+     "parry": 11
+    }
+   ],
+   "tactics": "Repeat the armed or unarmed attack three times. The unpriced aura and spells are separate.",
+   "priced_subtotal": 469,
+   "build_scope": "Adjudicated attributes, mundane attacks and named traits. Exceptional powers, immunities and complete GURPS character cost remain open."
+  },
+  "basis": [
+   "Other Editions queue rank 19. Tier 2 (adjudicated CR 15). Appendix II printed p. 88 (PDF p. 89).",
+   "The source lists natural AC -3 and fitted AC -7. Use its equipped field-plate +4 variant. HD 12, MV 15 and THAC0 9 are unchanged source choices.",
+   "The printed prose gives +6 to hit with the named +3 sword. It already includes enhancement and Strength. The source 1d10+11 damage already includes the +3 sword and +8 Strength damage.",
+   "The printed attack count of three covers the unqualified armed and bare alternatives. Bare fists use the printed 2d8 and the PHB Table 1 Strength 20 +3 adjustment to hit (revised printed p. 19).",
+   "Use the printed monster damage. The 3.5e SRD greatsword supplies the 19\u201320 threat range and \u00d72 critical multiplier.",
+   "The engine AD&D 2e fixture uses AC 20 minus descending AC, BAB 20 minus THAC0, floor mean d8 HP, poor saves BAB divided by three rounded down, and movement multiplied by 2.5 feet with half ties rounded up to 5 feet.",
+   "The rilmani family table on printed pp. 84-85 (PDF pp. 85-86) gives electrical immunity. The table also halves incoming acid, gas and poison damage. Those half-damage rules remain open.",
+   "[ADJUDICATED] GURPS Basic Set B182, B274, B283 and B376 supply Brawling, greatsword, corselet and Parry. Magic pp. 65-66 supplies the weapon bonuses. Powers p. 49 allows both 25-point Extra Attacks to repeat the same implement with Multi-Strike +20%."
+  ],
+  "omitted": [
+   "Natural AC -3 when the plate is absent, alternate maces, instant equipment materialization, and immunity to disarm or surprise tied to that materialization.",
+   "The named sword\u2019s vorpal special quality. The engine binds its basic +3 attack profile.",
+   "Fifteen-foot selectively hostile halo, 2d12 vulnerability-matched damage on a failed save, globe effect and missile stoppage.",
+   "The +4 incoming weapon threshold including AD&D monster equivalence, 65% magic resistance, and inherited acid, gas and poison half-damage and telepathic-psionics immunity.",
+   "Magical and invisible detection, spells, three daily combined heal/regeneration/restoration touches, ally gating and shared rilmani travel or communication.",
+   "Exceptional powers, immunities and complete GURPS character cost remain open."
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix II|Tso": {
+  "kind": "creature",
+  "tier": 4,
+  "sha256": [
+   "3d1ecf6b74dc2e3c02d80bcdfc7f3a8dffa655abd55b8f93d71a1cb47bcdce85"
+  ],
+  "sheet": {
+   "hp": 31,
+   "max_hp": 31,
+   "ac": 19,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 7,
+   "saves": {
+    "fort": 2,
+    "ref": 2,
+    "will": 2
+   },
+   "system": "35",
+   "name": "Tso",
+   "reviewed": false,
+   "abilities": {
+    "Claws, Bite and Quarterstaff": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d4",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d8",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2
+      },
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "two_hand"
+      }
+     ],
+     "full_round": true
+    },
+    "Quarterstaff": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "two_hand"
+      }
+     ]
+    },
+    "Claws and Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d4",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d8",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2
+      }
+     ],
+     "full_round": true
+    },
+    "Claw": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d4",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2
+      }
+     ]
+    },
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d8",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2
+      }
+     ]
+    }
+   },
+   "policy": [
+    "Claws, Bite and Quarterstaff",
+    "Quarterstaff",
+    "Claws and Bite",
+    "Claw",
+    "Bite"
+   ],
+   "source": "Planescape Monstrous Compendium Appendix II, printed pp. 116-117 (PDF pp. 117-118), Tso, SHA-256 3d1ecf6b74dc2e3c02d80bcdfc7f3a8dffa655abd55b8f93d71a1cb47bcdce85",
+   "status": "translated from AD&D 2e",
+   "scope": "Tier 4 with source melee routines."
+  },
+  "actor": {
+   "speed": 25
+  },
+  "gurps": {
+   "ST": 14,
+   "DX": 11,
+   "IQ": 12,
+   "HT": 11,
+   "HP": 14,
+   "Will": 12,
+   "Per": 12,
+   "Move": 4,
+   "DR": 2,
+   "costs": {
+    "ST": 40,
+    "DX": 20,
+    "IQ": 40,
+    "HT": 10,
+    "Move": -5,
+    "DR": 10,
+    "Extra Arms 2": 20,
+    "Extra Legs (four legs)": 5,
+    "Ambidexterity": 5,
+    "Extra Attack 3": 75,
+    "Sharp Claws": 5,
+    "Fangs": 2,
+    "Staff": 8,
+    "Brawling": 2,
+    "Close Combat (Staff)": 5
+   },
+   "attacks": [
+    {
+     "name": "Quarterstaff",
+     "skill": "Staff 13, Close Combat (Staff) 9",
+     "damage": "sw+2 cr or thr+2 cr",
+     "reach": "1,2",
+     "parry": 11,
+     "close_combat": "At reach C, use thrust+2 cr. A swung attack loses 2 damage."
+    },
+    {
+     "name": "Claw",
+     "skill": "Brawling 12",
+     "damage": "thr-1 cut",
+     "reach": "C",
+     "parry": 9
+    },
+    {
+     "name": "Fangs",
+     "skill": "Brawling 12",
+     "damage": "thr-1 imp",
+     "reach": "C"
+    }
+   ],
+   "tactics": "The two upper claws, bite and staff use distinct implements. At reach C apply the staff Close Combat technique if using the Martial Arts rule.",
+   "priced_subtotal": 242,
+   "build_scope": "Adjudicated attributes, mundane attacks and named traits. Exceptional powers, immunities and complete GURPS character cost remain open."
+  },
+  "basis": [
+   "Other Editions queue rank 29. Tier 4 (adjudicated CR 6). Appendix II printed pp. 116-117 (PDF pp. 117-118).",
+   "The stat table lists AC 1 (0), HD 7, MV 9 plus climb 3, THAC0 13 and 3 natural attacks plus one weapon. The staff variant retains descending AC 1. AC 0 belongs to the weapon-and-shield mode.",
+   "Bind two 1d4 claws and one 1d8 bite followed by the named staff choice. Revised AD&D Player\u2019s Handbook Table 44 (printed p. 95/PDF p. 96) gives quarterstaff 1d6 against both Small/Medium and Large targets.",
+   "The engine AD&D 2e fixture uses AC 20 minus descending AC, BAB 20 minus THAC0, floor mean d8 HP, poor saves BAB divided by three rounded down, and movement multiplied by 2.5 feet with half ties rounded up to 5 feet.",
+   "[ADJUDICATED] GURPS Basic Set B39, B42, B53-54, B91, B182, B273 and B376 supply ambidexterity, claws, limbs, extra attacks, fangs, Brawling, quarterstaff and Parry. Martial Arts pp. 69 and 117 give the close-combat penalty and technique. The longest staff reach is 2 yards, so base Staff 13 defaults to 5 in close combat. Four technique levels raise it to 9 for 5 points."
+  ],
+  "omitted": [
+   "The polearm and one-handed weapon-and-shield loadouts, the latter with descending AC 0.",
+   "Climb movement 3. The retained fixture uses land MV 9.",
+   "A bite that hits calls for a save against poison. Failure adds 1d10 damage and paralysis for 1d4 AD&D turns. Both effects and their original duration remain open.",
+   "The touch-only enslavement attack and its -2 spell save, alternate attacks exclusion and Intelligence-dependent repeat saves.",
+   "Individual 2nd- to 5th-level wizard profiles, cooperative spellcasting, brood-ship enchantment and spell selection.",
+   "Exceptional powers, immunities and complete GURPS character cost remain open."
+  ]
+ }
+}

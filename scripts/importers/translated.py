@@ -153,7 +153,7 @@ def focus_rule(entry, psy_rating):
     spec = entry["focus"]
     fields = {"dice_per_pr", "dice", "bonus_per_pr", "bonus", "minimum_rating", "reach_per_pr", "focus_modifier",
               "action", "dos", "shape", "damage_type", "pen", "fatigue_pen", "location"}
-    if not fields <= set(spec) <= fields | {"opposed", "knockback", "felling_per_pr", "snare_half_pr"}:
+    if not fields <= set(spec) <= fields | {"opposed", "knockback", "felling_per_pr", "snare_half_pr", "ignore_armour"}:
         raise ValueError("incomplete Focus Power source profile")
     if type(psy_rating) is not int or not spec["minimum_rating"] <= psy_rating:
         raise ValueError("Psy Rating does not meet the power's prerequisite")
@@ -163,7 +163,9 @@ def focus_rule(entry, psy_rating):
         raise ValueError("Focus Power modifier exceeds the engine's characteristic check range")
     dice = DAMAGE_SCALE * (spec["dice"] + pr * spec["dice_per_pr"])
     bonus = DAMAGE_SCALE * (spec["bonus"] + pr * spec["bonus_per_pr"])
-    hit = dict(pen=spec["pen"], location=spec["location"])
+    hit = dict(pen=spec["pen"], location=spec["location"], psychic=True)
+    if "ignore_armour" in spec:
+        hit["ignore_armour"] = spec["ignore_armour"]
     if spec["fatigue_pen"]:
         hit["fatigue_pen"] = True
     if "felling_per_pr" in spec:
@@ -215,6 +217,8 @@ def native_focus_rule(entry, psy_rating, will):
     spec = entry["focus"]
     if spec["shape"] != "single" or spec["action"] != "half":
         raise ValueError("GURPS Focus barrage and longer concentration are open mechanics")
+    if entry["gurps"].get("fight_binding") != "single-hit":
+        raise ValueError("GURPS Focus is open for this source entry")
     if type(psy_rating) is not int or psy_rating < spec["minimum_rating"]:
         raise ValueError("Psy Rating does not meet the power's prerequisite")
     if type(will) is not int:
@@ -337,6 +341,29 @@ def check_armour(armour):
         "armour": {"points": points, "table": "40k", "primitive": armour["primitive"]},
         "dr": points["body"],
     })
+
+
+def apply_armour_service(card):
+    """Credit a declared day's work to the wearer's currently fitted armour."""
+    for record in card.get("noncombat", {}).values():
+        fields = record["fields"]
+        if "service_minutes" not in fields or "armour_service_bonus" not in fields or "service_applied" in fields:
+            continue
+        fields["service_applied"] = 0
+        armour = card.get("armour")
+        if not armour or fields["service_minutes"] < fields["daily_service_required"]:
+            continue
+        points = armour["points"]
+        bonus = fields["armour_service_bonus"]
+        if isinstance(points, dict):
+            enhanced = {location: value + bonus if value else value for location, value in points.items()}
+            body_change = enhanced["body"] - points["body"]
+        else:
+            body_change = bonus if points else 0
+            enhanced = points + body_change
+        card["armour"] = dict(armour, points=enhanced)
+        card["dr"] += body_change
+        fields["service_applied"] = bonus if enhanced != points else 0
 
 
 def equip_armour(card, name, armour):

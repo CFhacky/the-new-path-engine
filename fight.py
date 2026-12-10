@@ -505,23 +505,36 @@ def graft(report, donor_name, *, actor=None, base_fighter=None):
         return graft_table(report, donor_name)
     if donor_name.startswith("mutation-"):
         return graft_mutation(report, donor_name, actor=actor, base_fighter=base_fighter)
+    selector, service_declared, minutes = donor_name.partition("=") if donor_name.startswith("tr-") else (donor_name, "", "")
     for prefix, _title, _fn in ADDABLE:
-        if donor_name.startswith(prefix):
+        if selector.startswith(prefix):
             choices = addable(prefix)
-            row = choices.get(donor_name)
+            row = choices.get(selector)
             if row is None:
                 if prefix == "tr-":
-                    variants = [name for name in choices if name.startswith(donor_name + "-from-")]
+                    variants = [name for name in choices if name.startswith(selector + "-from-")]
                     if variants:
-                        raise SystemExit(f"{donor_name} has multiple source entries; choose {', '.join(variants)}")
+                        raise SystemExit(f"{selector} has multiple source entries; choose {', '.join(variants)}")
                 continue
+            if service_declared:
+                if "armour_service_bonus" not in row.get("table", {}).get("fields", {}):
+                    raise SystemExit(f"{row['name']} does not take armour service minutes")
+                try:
+                    service_minutes = int(minutes) if minutes.isascii() and minutes.isdecimal() else -1
+                except ValueError:
+                    service_minutes = -1
+                if service_minutes < 0:
+                    raise SystemExit(f"{row['name']} needs whole, nonnegative service minutes for today")
             if row.get("table"):
                 card = report["card"]
                 records = card.setdefault("noncombat", {})
                 if row["name"] in records:
                     raise SystemExit(f"{card['name']} already has a record named {row['name']}")
                 records[row["name"]] = copy.deepcopy(row["table"])
-                TABLE_NOTES.append(card["name"] + ": " + row["note"])
+                if service_declared:
+                    records[row["name"]]["fields"]["service_minutes"] = service_minutes
+                else:
+                    TABLE_NOTES.append(card["name"] + ": " + row["note"])
                 if prefix == "tr-":
                     note_translation(row["name"], row.get("receipt"))
                 return [row["name"]]
@@ -611,6 +624,7 @@ def sheet(name, pit_cards):
         report, actor = sheet(base, pit_cards)
         for extra in extras:
             graft(report, extra, actor=actor, base_fighter=base)
+        translated.apply_armour_service(report["card"])
         return report, actor
     if name in CAMPAIGN:
         report, actor = pit_cards[name]
