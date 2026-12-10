@@ -143,6 +143,8 @@ def d35e_sheet(pack, name):
 
 def print_d35e_notes():
     # A --count run builds the fighters once a seed: each note prints once.
+    for note in dict.fromkeys(TRANSLATION_NOTES):
+        print("Translated source: " + note)
     for note in dict.fromkeys(TABLE_NOTES):
         print("GM applies at the table: " + note)
     for name, notes in sorted(D35E_NOTES.items()):
@@ -285,6 +287,7 @@ def _add_rule(report, label, rule, receipt):
 
 
 TABLE_NOTES = []
+TRANSLATION_NOTES = []
 
 
 def table_entries(want=None):
@@ -396,7 +399,7 @@ def graft(report, donor_name):
             _add_rule(report, row["name"], row["rule"], row.get("receipt"))
             receipt = row.get("receipt") or {}
             if receipt.get("source"):
-                TABLE_NOTES.append(f"{row['name']}: {receipt['source']}")
+                TRANSLATION_NOTES.append(receipt["source"])
                 LEFT_OUT.extend(f"{row['name']}: {gap}" for gap in receipt.get("omitted", ()))
             report["card"]["name"] = f"{report['card']['name']} with {row['name']}"
             return [row["name"]]
@@ -965,7 +968,7 @@ def export_fighters(directory, only=None):
         file = write(name, ADDITIONS + "/", lambda: record)
         if file:
             index["additions"][name] = file
-    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES):
+    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES, TRANSLATION_NOTES):
         notes.clear()
     index["list"] = list_text()
     (directory / "index.json").write_text(
@@ -992,7 +995,7 @@ def list_text():
 
 def main(argv=None):
     # Notes from an earlier call in the same process (tests) are not this run's.
-    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES):
+    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES, TRANSLATION_NOTES):
         notes.clear()
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("fighters", nargs="*")
@@ -1013,7 +1016,7 @@ def main(argv=None):
     if args.sheet and args.export_fighters is None:
         p.error("--sheet goes with --export-fighters")
     # Each run prints only its own notes (the tests call main() repeatedly).
-    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES):
+    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES, TRANSLATION_NOTES):
         notes.clear()
     if args.export_fighters is not None:
         directory = Path(args.export_fighters) if args.export_fighters else fighters_dir()
