@@ -143,6 +143,8 @@ def d35e_sheet(pack, name):
 
 def print_d35e_notes():
     # A --count run builds the fighters once a seed: each note prints once.
+    for note in dict.fromkeys(TRANSLATION_NOTES):
+        print("Translated source: " + note)
     for note in dict.fromkeys(TABLE_NOTES):
         print("GM applies at the table: " + note)
     for name, notes in sorted(D35E_NOTES.items()):
@@ -207,11 +209,16 @@ def _prc8_spells():
 def addable(prefix):
     """{name: converted result} for one ADDABLE converter (cached)."""
     if prefix not in _ADDABLE:
-        rows = next(fn for p, _t, fn in ADDABLE if p == prefix)()
+        rows = [row for row in next(fn for p, _t, fn in ADDABLE if p == prefix)()
+                if isinstance(row, dict) and row.get("status") == "converted"
+                and (row.get("rule") or row.get("table"))]
+        counts = Counter(slug(row["name"]) for row in rows)
         _ADDABLE[prefix] = {}
         for row in rows:
-            if isinstance(row, dict) and row.get("status") == "converted" and row.get("rule"):
-                _ADDABLE[prefix].setdefault(prefix + slug(row["name"]), row)
+            name = slug(row["name"])
+            if row.get("qualifier") and counts[name] > 1:
+                name += "-from-" + slug(row["qualifier"])
+            _ADDABLE[prefix].setdefault(prefix + name, row)
     return _ADDABLE[prefix]
 
 
@@ -244,6 +251,12 @@ def _add_rule(report, label, rule, receipt):
     if label in card["abilities"]:
         raise SystemExit(f"{card['name']} already has an ability named {label}")
     rule = copy.deepcopy(rule)
+    if any(e.get("stat") == "force_field" for e in rule["effects"]) and any(
+        e.get("stat") == "force_field"
+        for other in report.get("rules", {}).values()
+        for e in other.get("effects", [])
+    ):
+        raise SystemExit(f"{card['name']} already has a force field. Equip one field per fight.")
     scores = card.get("attributes") or {}
     # A Strength change needs every attack to say which score feeds its
     # damage (the engine refuses to guess); the sheet's own attacks may not.
@@ -270,8 +283,9 @@ def _add_rule(report, label, rule, receipt):
     card["abilities"] = {label: copy.deepcopy(rule), **card["abilities"]}
     report["rules"] = {label: copy.deepcopy(rule), **report.get("rules", {})}
     pools = dict(card.get("pools") or {})
+    declared_pools = (receipt or {}).get("pools", {})
     for pool in (rule.get("cost") or {}):
-        pools.setdefault(pool, {"max": 30, "reset": "day"})
+        pools.setdefault(pool, copy.deepcopy(declared_pools.get(pool, {"max": 30, "reset": "day"})))
     card["pools"] = pools
     casting = _casting(receipt)
     if casting:
@@ -280,6 +294,7 @@ def _add_rule(report, label, rule, receipt):
 
 
 TABLE_NOTES = []
+TRANSLATION_NOTES = []
 
 
 def table_entries(want=None):
@@ -367,9 +382,22 @@ def graft(report, donor_name):
         return graft_mutation(report, donor_name)
     for prefix, _title, _fn in ADDABLE:
         if donor_name.startswith(prefix):
-            row = addable(prefix).get(donor_name)
+            choices = addable(prefix)
+            row = choices.get(donor_name)
             if row is None:
+                if prefix == "tr-":
+                    variants = [name for name in choices if name.startswith(donor_name + "-from-")]
+                    if variants:
+                        raise SystemExit(f"{donor_name} has multiple source entries; choose {', '.join(variants)}")
                 continue
+            if row.get("table"):
+                card = report["card"]
+                records = card.setdefault("noncombat", {})
+                if row["name"] in records:
+                    raise SystemExit(f"{card['name']} already has a record named {row['name']}")
+                records[row["name"]] = copy.deepcopy(row["table"])
+                TABLE_NOTES.append(card["name"] + ": " + row["note"])
+                return [row["name"]]
             if row.get("weapon"):
                 # A translated weapon: the fighter swings it with its own best
                 # attack total and Strength bonus (when its card has a score).
@@ -384,6 +412,10 @@ def graft(report, donor_name):
                     LEFT_OUT.append(f"{row['name']}: Strength bonus to damage ({card['name']} has no Strength score)")
                 row = dict(row, rule=translated.weapon_rule(row["weapon"], attack=best, strength_bonus=bonus))
             _add_rule(report, row["name"], row["rule"], row.get("receipt"))
+            receipt = row.get("receipt") or {}
+            if receipt.get("source"):
+                TRANSLATION_NOTES.append(receipt["source"])
+                LEFT_OUT.extend(f"{row['name']}: {gap}" for gap in receipt.get("omitted", ()))
             report["card"]["name"] = f"{report['card']['name']} with {row['name']}"
             return [row["name"]]
     return graft_codex(report, donor_name)
@@ -699,25 +731,34 @@ def approach(state, history):
     gap = math.dist(here, there)
     if gap <= reach + 1e-3:
         return [target, {}]
+    speed = people[i].get("speed", 30)
     # Stop a hair inside reach so rounding never leaves the fighter short.
-    travel = min(gap - reach + 0.01, people[i].get("speed", 30))
+    travel = min(gap - reach + 0.01, speed)
     dest = [round(a + (b - a) * travel / gap, 3) for a, b in zip(here, there)]
-    return [dict(target, move=dest), dict(move=dest), {}]
+    options = [dict(target, move=dest), dict(move=dest), {}]
+    if t.mod(i, "charge_accuracy") > 0 and 10 <= gap - reach <= 2 * speed:
+        policy = t.c[i].get("policy", t.rules[i])
+        main = next((name for name in policy if t.charge_rule(i, name)), None)
+        if main:
+            travel = min(gap - reach + 1e-7, 2 * speed)
+            end = [a + (b - a) * travel / gap for a, b in zip(here, there)]
+            options.insert(0, dict(target, move=end, main=main, charge=True))
+    return options
 
 
 def pit_pair(side_a, side_b):
     return sorted(side_a + side_b) == ["arik", "rilvyr"] and side_a[0] == "arik"
 
 
-def run(side_a, side_b, seed, python=False):
+def run(side_a, side_b, seed, python=False, *, gap=5):
     """(trace, final state, unresolved list, engine used)."""
-    if pit_pair(side_a, side_b):
+    if gap == 5 and pit_pair(side_a, side_b):
         setup = dict(combat_log.SAMPLE, seed=seed)
         state, skipped = combat_log.pit_state(setup), []
         planner = combat_log.pit_planner(setup["mode"], 200)
     else:
         setup = None
-        state, skipped = build(side_a, side_b, seed)
+        state, skipped = build(side_a, side_b, seed, gap=gap)
         planner = approach
     try:
         if python:
@@ -831,7 +872,11 @@ def addition_records(names=None):
             continue
         for name, row in addable(prefix).items():
             if names is None or name in names:
-                record = dict(format=FIGHTER_FORMAT, name=row["name"], rule=row["rule"])
+                record = dict(format=FIGHTER_FORMAT, name=row["name"])
+                if row.get("table"):
+                    out[name] = dict(record, table=row["table"], note=": " + row["note"])
+                    continue
+                record["rule"] = row["rule"]
                 casting = _casting(row.get("receipt"))
                 if casting:
                     record["casting"] = casting
@@ -951,7 +996,7 @@ def export_fighters(directory, only=None):
         file = write(name, ADDITIONS + "/", lambda: record)
         if file:
             index["additions"][name] = file
-    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES):
+    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES, TRANSLATION_NOTES):
         notes.clear()
     index["list"] = list_text()
     (directory / "index.json").write_text(
@@ -978,12 +1023,14 @@ def list_text():
 
 def main(argv=None):
     # Notes from an earlier call in the same process (tests) are not this run's.
-    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES):
+    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES, TRANSLATION_NOTES):
         notes.clear()
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("fighters", nargs="*")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--count", type=int, default=1)
+    p.add_argument("--gap", type=int, default=5, metavar="FEET",
+                   help="opening distance between the two sides (default: 5)")
     p.add_argument("--markdown", action="store_true", help="the full combat-log page")
     p.add_argument("--python", action="store_true", help="the Python reference instead of the kernel")
     p.add_argument("--list", action="store_true")
@@ -996,10 +1043,12 @@ def main(argv=None):
     p.add_argument("--gm", action="store_true",
                    help="pause before the fight so the GM can apply table-resolved effects")
     args = p.parse_args(argv)
+    if args.gap < 1:
+        p.error("--gap must be positive")
     if args.sheet and args.export_fighters is None:
         p.error("--sheet goes with --export-fighters")
     # Each run prints only its own notes (the tests call main() repeatedly).
-    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES):
+    for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES, TRANSLATION_NOTES):
         notes.clear()
     if args.export_fighters is not None:
         directory = Path(args.export_fighters) if args.export_fighters else fighters_dir()
@@ -1020,7 +1069,7 @@ def main(argv=None):
     side_a, side_b = teams([x if x.endswith(".json") else x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
     if args.count == 1:
-        trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python)
+        trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python, gap=args.gap)
         if skipped:
             print("unresolved, skipped: " + "; ".join(skipped))
         print_d35e_notes()
@@ -1033,7 +1082,7 @@ def main(argv=None):
     wins, seconds, engines, skipped = Counter(), [], Counter(), set()
     for seed in range(args.seed, args.seed + args.count):
         start = time.perf_counter()
-        trace, final, unresolved, engine = run(side_a, side_b, seed, args.python)
+        trace, final, unresolved, engine = run(side_a, side_b, seed, args.python, gap=args.gap)
         seconds.append(time.perf_counter() - start)
         wins[winner(trace, final)] += 1
         engines[engine.split(" (")[0]] += 1

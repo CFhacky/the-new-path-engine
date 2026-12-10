@@ -8,7 +8,9 @@ fight on the Python reference and the Rust kernel."""
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
@@ -25,14 +27,45 @@ class Table(unittest.TestCase):
             with self.subTest(entry=written):
                 t.check(entry)
                 self.assertTrue(entry["gurps"], "both systems are mandatory")
-                self.assertNotIn("full", json.dumps(entry))
+                self.assertNotIn('"full":', json.dumps(entry))
 
     def test_incomplete_entries_are_refused(self):
         _, good = next(iter(t.table().values()))
         for bad in (dict(good, tier=9), dict(good, gurps={}), dict(good, kind="spell"),
-                    dict(good, sha256=["abc"]), dict(good, text="book text")):
+                    dict(good, sha256=["abc"]), dict(good, sha256=["0" * 64]),
+                    dict(good, text="book text")):
             with self.assertRaises(ValueError):
                 t.check(bad)
+
+    def test_conflicting_lane_keys_are_refused(self):
+        written, entry = next(iter(t.table().values()))
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder)
+            (data / "first.json").write_text(json.dumps({written: entry}), encoding="utf8")
+            (data / "second.json").write_text(json.dumps({written.lower(): entry}), encoding="utf8")
+            with patch.object(t, "DATA", data), self.assertRaisesRegex(ValueError, "duplicate translated row"):
+                t.table.__wrapped__()
+
+    def test_private_source_pins_all_runtime_lookups(self):
+        with patch.object(t, "_export_digests", return_value={}):
+            self.assertFalse(t.creature_names.__wrapped__())
+            self.assertFalse(t.convert_rules())
+            self.assertTrue(t.summary())
+            self.assertTrue(all(status == "source-mismatch" for _, status in t.summary()))
+
+    def test_same_name_rules_require_source_choice(self):
+        rows = [
+            dict(name="Shared Talent", status="converted", rule={"edition": n}, qualifier=f"Book {n}")
+            for n in ("A", "B")
+        ]
+        with patch.object(fight, "ADDABLE", [("tr-", "Test", lambda: rows)]), patch.object(fight, "_ADDABLE", {}):
+            choices = fight.addable("tr-")
+            self.assertEqual(choices, {
+                "tr-shared-talent-from-book-a": rows[0],
+                "tr-shared-talent-from-book-b": rows[1],
+            })
+            with self.assertRaisesRegex(SystemExit, "multiple source entries"):
+                fight.graft({}, "tr-shared-talent")
 
 
 class Parity(unittest.TestCase):
@@ -40,6 +73,42 @@ class Parity(unittest.TestCase):
     def setUpClass(cls):
         import os
         os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
+
+    def test_johann_uses_both_source_attacks_on_the_kernel(self):
+        trace, _, _, engine = fight.run(["johann-schmidt-tr"], ["hobgoblin"], 1)
+        self.assertEqual(engine, "Rust kernel")
+
+        # Old World Bestiary p. 79: Current A 2, Current W 13.
+        actor = "Johann Schmidt, Typical Soldier"
+        turn = next(attempt for attempt in trace["attempts"] if attempt["actor"] == actor)
+        events = [step.get("event", {}) for step in turn["events"]]
+        self.assertIn("Great weapon full attack", [event.get("ability") for event in events])
+        strikes = [event for event in events if event.get("attacker") == actor]
+        self.assertEqual([event["to_hit_mod"] for event in strikes], [4, 4])
+        report, _, _ = t.fight_sheet("johann-schmidt-tr")
+        self.assertEqual(report["card"]["hp"], 39)
+        self.assertEqual(
+            report["card"]["attributes"],
+            dict(str=10, dex=11, con=11, int=10, wis=11, cha=10),
+        )
+
+    def test_wfrp_cosmetic_batch_keeps_traits_without_changing_the_fight(self):
+        variants = ("bizarre-coloration", "brightly-patterned-skin",
+                    "extra-fingers-or-toes", "feathered-hide", "fur", "head-crest",
+                    "minor-cosmetic-change", "uncanny-resemblance")
+        selector = "+".join("tr-" + name for name in variants)
+        fighter = "hobgoblin+" + selector
+        report, _ = fight.sheet(fighter, {})
+        records = report["card"]["noncombat"]
+        self.assertEqual(len(records), len(variants))
+        self.assertTrue(all(not record["effects"] for record in records.values()))
+        self.assertEqual(records["Extra Fingers or Toes"]["fields"]["digits_per_extremity"], "1d10")
+        self.assertEqual(records["Minor Cosmetic Change"]["fields"]["occurrence"], "multiple")
+        baseline, _, _, _ = fight.run(["hobgoblin"], ["troll"], 2)
+        translated, _, _, engine = fight.run([fighter], ["troll"], 2)
+        self.assertEqual(engine, "Rust kernel")
+        for key in ("ids", "attempts", "tape"):
+            self.assertEqual(translated[key], baseline[key])
 
     def test_translated_creatures_fight_identically(self):
         names = sorted(t.creature_names())

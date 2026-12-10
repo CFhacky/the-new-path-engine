@@ -1,0 +1,167 @@
+{
+ "wh40krp_talent|Black Crusade Core Rulebook|Berserk Charge": {
+  "sha256": [
+   "a77824f619861eacdb577c7834c082f2ad00b177cf127a236912b4d91316c5be"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Berserk Charge": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "charge_accuracy",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.berserk_charge.accuracy"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Berserk Charge (hard combat technique), +1 to the attack in a straight Move and Attack or slam of at least 4 yards",
+   "points": 2,
+   "note": "First +1 level of a Hard technique costs 2 points. Move and Attack retains its applicable skill cap. No cost, roll or bonus outside the attack."
+  },
+  "basis": [
+   "Black Crusade Core Rulebook, Codex PDF p. 120; talent rules entry PDF p. 120. The talent raises that edition's charge to +30 percentile from +20.",
+   "Tier 5 (baseline): entry-level talent with no prerequisite.",
+   "[ADJUDICATED] The translator percentile table maps a +10 band change to +2 in a 3.5e score and about +1 GURPS level. Translate the +10 situational bonus as +1 attack or skill for this action.",
+   "D&D 3.5e SRD Charge: +2 to one melee attack and -2 AC until the start of the charger's next turn. Berserk Charge changes the attack total to +3, retaining the rest of the action."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Berserk Charge": {
+  "sha256": [
+   "d755f5c08b9637014dd09370e63e62f5dae64bfc02deeaac9cf3eb1c60f8a65e"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Berserk Charge": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "charge_accuracy",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.berserk_charge.accuracy"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Berserk Charge (hard combat technique), +1 to the attack in a straight Move and Attack or slam of at least 4 yards",
+   "points": 2,
+   "note": "First +1 level of a Hard technique costs 2 points. Move and Attack retains its applicable skill cap. No cost, roll or bonus outside the attack."
+  },
+  "basis": [
+   "Dark Heresy Core Rulebook, Codex PDF p. 111; talent rules entry PDF p. 114. The talent raises that edition's charge to +20 percentile from +10.",
+   "Tier 5 (baseline): entry-level talent with no prerequisite.",
+   "[ADJUDICATED] The translator percentile table maps a +10 band change to +2 in a 3.5e score and about +1 GURPS level. Translate the +10 situational bonus as +1 attack or skill for this action.",
+   "D&D 3.5e SRD Charge: +2 to one melee attack and -2 AC until the start of the charger's next turn. Berserk Charge changes the attack total to +3, retaining the rest of the action."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Berserk Charge": {
+  "sha256": [
+   "bd2ec331bef064cef1883348ab6401a9bbd9c016c93990a7bcc46858bce16b3e"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Berserk Charge": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "charge_accuracy",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.berserk_charge.accuracy"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Berserk Charge (hard combat technique), +1 to the attack in a straight Move and Attack or slam of at least 4 yards",
+   "points": 2,
+   "note": "First +1 level of a Hard technique costs 2 points. Move and Attack retains its applicable skill cap. No cost, roll or bonus outside the attack."
+  },
+  "basis": [
+   "Deathwatch Core Rulebook, Codex PDF p. 110; talent rules entry PDF p. 115. The talent raises that edition's charge to +20 percentile from +10.",
+   "Tier 5 (baseline): entry-level talent with no prerequisite.",
+   "[ADJUDICATED] The translator percentile table maps a +10 band change to +2 in a 3.5e score and about +1 GURPS level. Translate the +10 situational bonus as +1 attack or skill for this action.",
+   "D&D 3.5e SRD Charge: +2 to one melee attack and -2 AC until the start of the charger's next turn. Berserk Charge changes the attack total to +3, retaining the rest of the action."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Berserk Charge": {
+  "sha256": [
+   "85ba09148f6be284075e6f3b65b4e99fa87b49e8500cf2ab5476ad50589f2417"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Berserk Charge": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "charge_accuracy",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.berserk_charge.accuracy"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Berserk Charge (hard combat technique), +1 to the attack in a straight Move and Attack or slam of at least 4 yards",
+   "points": 2,
+   "note": "First +1 level of a Hard technique costs 2 points. Move and Attack retains its applicable skill cap. No cost, roll or bonus outside the attack."
+  },
+  "basis": [
+   "Only War Core Rulebook, Codex PDF p. 142; talent rules entry PDF p. 142. The talent raises that edition's charge to +30 percentile from +20.",
+   "Tier 5 (baseline): entry-level talent with no prerequisite.",
+   "[ADJUDICATED] The translator percentile table maps a +10 band change to +2 in a 3.5e score and about +1 GURPS level. Translate the +10 situational bonus as +1 attack or skill for this action.",
+   "D&D 3.5e SRD Charge: +2 to one melee attack and -2 AC until the start of the charger's next turn. Berserk Charge changes the attack total to +3, retaining the rest of the action."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Berserk Charge": {
+  "sha256": [
+   "6833520770c5401139a408e89ad4b8a82c4e9af603a5a74246df144b54377d5e"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Berserk Charge": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "charge_accuracy",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.berserk_charge.accuracy"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Berserk Charge (hard combat technique), +1 to the attack in a straight Move and Attack or slam of at least 4 yards",
+   "points": 2,
+   "note": "First +1 level of a Hard technique costs 2 points. Move and Attack retains its applicable skill cap. No cost, roll or bonus outside the attack."
+  },
+  "basis": [
+   "Rogue Trader Core Rulebook, Codex PDF p. 95; talent rules entry PDF p. 95. The talent raises that edition's charge to +20 percentile from +10.",
+   "Tier 5 (baseline): entry-level talent with no prerequisite.",
+   "[ADJUDICATED] The translator percentile table maps a +10 band change to +2 in a 3.5e score and about +1 GURPS level. Translate the +10 situational bonus as +1 attack or skill for this action.",
+   "D&D 3.5e SRD Charge: +2 to one melee attack and -2 AC until the start of the charger's next turn. Berserk Charge changes the attack total to +3, retaining the rest of the action."
+  ],
+  "omitted": []
+ }
+}

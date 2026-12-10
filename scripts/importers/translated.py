@@ -41,8 +41,8 @@ import tempfile
 NAME = "translated"
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data" / "translated"
-KINDS = ("creature", "rule", "weapon")
-ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor"}
+KINDS = ("creature", "rule", "weapon", "noncombat")
+ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor", "record"}
 # A weapon entry: the 3.5e weapon. "attack" is its own attack modifier
 # (enhancement, masterwork); the wielder supplies the rest (weapon_rule).
 WEAPON_KEYS = {"dice", "bonus", "attack", "strength", "critical", "multiplier", "ranged", "max_range",
@@ -75,7 +75,10 @@ def table():
     for path in sorted(DATA.glob("*.json")):
         for key, entry in json.loads(path.read_text(encoding="utf8")).items():
             family, book, name = key.split("|", 2)
-            out[row_key(family, book, name)] = (key, entry)
+            identity = row_key(family, book, name)
+            if identity in out:
+                raise ValueError(f"duplicate translated row {key!r} in {path.name}")
+            out[identity] = (key, entry)
     return out
 
 
@@ -126,12 +129,12 @@ def check(entry):
     if not isinstance(entry, dict) or set(entry) - ENTRY_KEYS:
         raise ValueError("unknown entry field")
     if entry.get("kind") not in KINDS:
-        raise ValueError("kind must be creature or rule")
+        raise ValueError("unknown translation kind")
     if type(entry.get("tier")) is not int or not 0 <= entry["tier"] <= 6:
         raise ValueError("tier 0-6 required")
     digests = entry.get("sha256")
     if not isinstance(digests, list) or not digests or not all(
-            isinstance(d, str) and re.fullmatch(r"[0-9a-f]{64}", d) for d in digests):
+            isinstance(d, str) and d != "0" * 64 and re.fullmatch(r"[0-9a-f]{64}", d) for d in digests):
         raise ValueError("sha256 list required")
     gurps = entry.get("gurps")
     if not isinstance(gurps, dict) or not gurps:
@@ -142,6 +145,11 @@ def check(entry):
             raise ValueError("sheet does not compile: " + "; ".join(report.get("errors", []))[:300])
     elif entry["kind"] == "weapon":
         weapon_rule(entry, attack=0, strength_bonus=0)
+    elif entry["kind"] == "noncombat":
+        record = entry["record"]
+        _scripts("noncombat").validate_record(record, record["name"])
+        if record["text"]["sha256"] not in digests:
+            raise ValueError("non-combat record has an unpinned source")
     else:
         rules = entry.get("rules")
         if not isinstance(rules, dict) or not rules:
@@ -156,7 +164,12 @@ def valid(key):
     if found is None:
         return False
     try:
-        check(found[1])
+        entry = found[1]
+        check(entry)
+        if entry["kind"] == "noncombat":
+            record = entry["record"]
+            if row_key(record["family"], record["book"], record["name"]) != key:
+                raise ValueError("non-combat record belongs to a different source row")
     except (ValueError, KeyError, TypeError):
         return False
     return True
@@ -170,27 +183,40 @@ def _export_digests():
     except ImportError:  # pragma: no cover - script use
         import noncombat
     index = noncombat.index()
-    if not index:
+    if index is None:
         return None
-    return {row_key(f, b, n): {hashlib.sha256(r["full"].encode("utf8")).hexdigest()
-                               for r in rows if r.get("full")}
-            for (f, b, n), rows in index.items()}
+    digests = {}
+    for key in table():
+        family, book, name = key.split("|", 2)
+        rows = index.get((family, book, name), ())
+        digests[key] = {hashlib.sha256(row["full"].encode("utf8")).hexdigest()
+                        for row in rows if row.get("full")}
+    return digests
+
+
+def source_matches(key):
+    digests = _export_digests()
+    if digests is None:
+        return True  # No private export in packaged builds or public CI.
+    entry = table()[key][1]
+    actual = digests.get(key, set())
+    if entry["kind"] == "noncombat":
+        return entry["record"]["text"]["sha256"] in actual
+    return bool(actual.intersection(entry["sha256"]))
 
 
 def codex_converted(edition, family, book, name):
     key = row_key(family, book, name)
-    if not valid(key):
-        return False
-    digests = _export_digests()
-    if digests is None:
-        return True  # no private export (CI): the table's own check stands
-    return bool(digests.get(key, set()) & set(table()[key][1]["sha256"]))
+    return valid(key) and source_matches(key)
 
 
 def codex_gap(edition, family, book, name):
     key = row_key(family, book, name)
-    if key in table() and not valid(key):
-        return "translated entry does not validate"
+    if key in table():
+        if not valid(key):
+            return "translated entry does not validate"
+        if not source_matches(key):
+            return "translated entry source digest does not match the private export"
     return None
 
 
@@ -198,20 +224,26 @@ def codex_gap(edition, family, book, name):
 
 @lru_cache(maxsize=None)
 def creature_names():
-    out = {}
+    candidates = []
     for key, (written, entry) in sorted(table().items()):
-        if entry.get("kind") == "creature" and valid(key):
-            out.setdefault(slug(written.split("|", 2)[2]) + "-tr", key)
-    return out
+        if entry.get("kind") == "creature" and valid(key) and source_matches(key):
+            family, book, name = written.split("|", 2)
+            candidates.append((slug(name), slug(f"{book} {family}"), key))
+    counts = Counter(name for name, _, _ in candidates)
+    return {
+        (name if counts[name] == 1 else f"{name}-from-{qualifier}") + "-tr": key
+        for name, qualifier, key in candidates
+    }
 
 
 def fight_sheet(name):
     key = creature_names().get(name)
     if key is None:
         return None
-    entry = table()[key][1]
+    written, entry = table()[key]
     report = compile_sheet(entry["sheet"])
-    notes = [f"translated to 3.5e by the system-translator tables (tier {entry['tier']})"]
+    _, book, title = written.split("|", 2)
+    notes = [f"translated from {book}, {title} (tier {entry['tier']})"]
     notes += ["left out: " + x for x in entry.get("omitted", [])]
     return report, dict(entry.get("actor") or {}), notes
 
@@ -220,24 +252,39 @@ def convert_rules():
     """Rows for fight.py's ADDABLE: one per rule of every rule entry."""
     out = []
     for key, (written, entry) in sorted(table().items()):
-        if entry.get("kind") not in ("rule", "weapon") or not valid(key):
+        if entry.get("kind") == "creature" or not valid(key) or not source_matches(key):
             continue
-        name = written.split("|", 2)[2]
+        family, book, name = written.split("|", 2)
+        receipt = dict(source=written, sha256=entry["sha256"], pools=entry.get("pools", {}),
+                       omitted=entry.get("omitted", []))
+        qualifier = f"{book} {family}"
+        if entry["kind"] == "noncombat":
+            record = entry["record"]
+            out.append(dict(name=name, status="converted", table=record,
+                            note=f"{name}: {record['verdict'][0]}", qualifier=qualifier,
+                            receipt=receipt))
+            continue
         if entry["kind"] == "weapon":
             out.append(dict(name=name, status="converted", weapon=entry, rule={"weapon": True},
-                            receipt=dict(omitted=list(entry.get("omitted", [])))))
+                            qualifier=qualifier, receipt=receipt))
             continue
         for label, rule in entry["rules"].items():
             shown = name if len(entry["rules"]) == 1 else f"{name} {label}"
             out.append(dict(name=shown, status="converted", rule=rule,
-                            receipt=dict(omitted=list(entry.get("omitted", [])))))
+                            qualifier=qualifier, receipt=receipt))
     return out
 
 
 def summary():
     counts = Counter()
     for key, (written, entry) in table().items():
-        counts[written.split("|", 1)[0], "converted" if valid(key) else "invalid"] += 1
+        if not valid(key):
+            status = "invalid"
+        elif source_matches(key):
+            status = "converted"
+        else:
+            status = "source-mismatch"
+        counts[written.split("|", 1)[0], status] += 1
     return counts
 
 

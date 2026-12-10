@@ -9,7 +9,7 @@
    "name": "Johann Schmidt, Typical Soldier",
    "system": "35",
    "status": "translated from WFRP 2e (system-translator tables)",
-   "scope": "Human Warrior 3 built from the WFRP profile: great weapon attack, mail shirt and leather. Skills and non-combat talents are not on the sheet.",
+   "scope": "Human Warrior 3, Tier 5. The WFRP profile supplies the two-strike Swift Attack, represented as a full-round routine, plus a standard single strike. Skills and the remaining talents are outside this executable card.",
    "source": "WFRP: Old World Bestiary, Johann Schmidt (Typical Soldier); text sha256 68a15562af44b99e7b34b87a207a86d2df020a4345860abd28a87dc1f24b0289",
    "reviewed": false,
    "hp": 39,
@@ -37,16 +37,47 @@
        "power_category": "two_hand"
       }
      ]
+    },
+    "Great weapon full attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 4,
+       "dice": "2d6",
+       "bonus": 1,
+       "power_category": "two_hand"
+      },
+      {
+       "op": "profile",
+       "accuracy": 4,
+       "dice": "2d6",
+       "bonus": 1,
+       "power_category": "two_hand"
+      }
+     ]
     }
    },
    "omitted": [
-    "second attack (A 2): one attack a round at BAB +3",
     "Strike to Injure and Strike to Stun",
     "skills (Dodge Blow, Intimidate, Perception and others)"
+   ],
+   "attributes": {
+    "str": 10,
+    "dex": 11,
+    "con": 11,
+    "int": 10,
+    "wis": 11,
+    "cha": 10
+   },
+   "policy": [
+    "Great weapon full attack",
+    "Great weapon"
    ]
   },
   "gurps": {
-   "points": 75,
+   "points": 100,
    "ST": 10,
    "DX": 10,
    "IQ": 10,
@@ -67,7 +98,8 @@
    ],
    "advantages": [
     "Fit",
-    "Hard to Kill 1"
+    "Hard to Kill 1",
+    "Extra Attack 1 (Multi-Strike, +20%; Single Skill, Two-Handed Sword, -20%) [25]"
    ],
    "skills": {
     "Two-Handed Sword": 12,
@@ -77,13 +109,15 @@
   },
   "basis": [
    "WFRP percentile table: 31-40% = 3.5 score 10-12, GURPS 10-11",
+   "Current S 31, Ag 36, T 36, Int 31, WP 36, Fel 31; floor interpolation within the approved percentile band gives STR 10, DEX 11, CON 11, INT 10, WIS 11, CHA 10.",
+   "Current A 2: WFRP Swift Attack preserved as two equal-accuracy strikes in one full-round action; the standard attack remains one strike. Full-round timing is the hybrid translation.",
    "WFRP Wounds x3 = 3.5 HP (13 x 3 = 39)",
    "Basic career = levels 1-4 (Warrior 3), tier 5",
    "Strike Mighty Blow: +1 damage",
-   "Medium armour (mail shirt and leather): chain shirt, AC 14"
+   "Medium armour (mail shirt and leather): chain shirt, AC 14",
+   "GURPS Martial Arts p. 44: Extra Attack 1 with Multi-Strike and Single Skill (Two-Handed Sword) costs 25 points and permits two strikes with the same sword. Added to the existing 75-point estimate; the baseline has no itemized point ledger."
   ],
   "omitted": [
-   "second attack (A 2)",
    "Strike to Injure, Strike to Stun",
    "skills"
   ]
@@ -111,7 +145,7 @@
    "notes": "Gadget: Breakable (DR 6), Can Be Stolen"
   },
   "basis": [
-   "1d10+5 E, Pen 5 -> longsword frame 1d8 19-20 with +3 damage; Pen 5 -> +3 enhancement for overcoming DR (magic, cold iron, silver)",
+   "Dark Heresy Core Rulebook, p. 140: 1d10+5 E, Pen 6. The existing draft uses a 1d8 19–20 longsword chassis, +3 damage, and +3 enhancement for overcoming DR. Those hybrid values remain adjudicated; the Pen 6 source value was previously misstated as 5.",
    "Balanced: +10 Parry = +1 (percentile table)",
    "GURPS: Armor Divisor (5) for extreme penetration"
   ],

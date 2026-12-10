@@ -1133,13 +1133,16 @@ class Turn(a.Turn):
             getattr(self, "moved", False)
             and i == self.i
             and r["time"] == "main"
+            and name != getattr(self, "charge_attack", None)
             and name not in x.get("standard", [])
         ):
             return self.reject("movement restriction")
         if self.dream_rounds(i, j) >= 3 and any(e["op"] == "dream_call" for e in r["effects"]):
             return self.reject("dream limit")
         if i == self.i and r["time"] == "main" and self.d[i].nonlethal_condition() == "staggered":
-            if getattr(self, "moved", False) or name not in x.get("standard", []):
+            if name != getattr(self, "charge_attack", None) and (
+                getattr(self, "moved", False) or name not in x.get("standard", [])
+            ):
                 return self.reject("staggered: one move or standard action")
         if getattr(self, "moved", False) and i == self.i and r.get("lock_prepared"):
             return self.reject("moved before recovery")
@@ -1230,6 +1233,68 @@ class Turn(a.Turn):
         )
         if dice and policy == "physical_d6":
             self.effect(i, dict(op="energy", kind="physical", value=f"{dice}d6"))
+
+    def charge_rule(self, i, name):
+        """The single ordinary melee rule whose first strike can end a charge."""
+        rule = self.rules[i].get(name, {}) if isinstance(name, str) else {}
+        effects = rule.get("effects", [])
+        return (
+            rule.get("time") == "main" and len(effects) == 1
+            and effects[0].get("op") == "profile" and not effects[0].get("ranged")
+            and type(effects[0].get("accuracy")) is int
+            and not effects[0].get("paid_slot")
+            and not any(rule.get(key) for key in ("cost", "prepared", "manual", "full_round"))
+            and rule.get("seconds", 1) == 1 and "casting" not in self.u[i]
+        )
+
+    def charge_route(self, i, plan):
+        """Validate a ground charge before spending movement or rolling dice (SRD Charge)."""
+        require(
+            plan["charge"] is True and "move" in plan
+            and not set(plan) & {"path", "toward", "stride", "shadow", "withdraw", "tumble",
+                                 "form", "retrieve", "exit", "ready", "expertise", "note_scent"},
+            "charge needs one straight move and a melee attack",
+        )
+        main = plan.get("main")
+        require(self.charge_rule(i, main), "charge requires an ordinary melee attack")
+        target = plan.get("target")
+        require(target in self.ids, "charge requires a visible enemy")
+        j = self.ids.index(target)
+        require(j in self.enemies(i) and self.sees(i, j), "charge requires a visible enemy")
+        origin = self.people[i]["position"]
+        dest = point(plan["move"])
+        goal = self.people[j]["position"]
+        reach = self.people[i].get("reach", 5)
+        gap = math.dist(origin, goal)
+        distance = gap - reach
+        require(
+            not any(p[2] for p in (origin, dest, goal)) and distance >= 10 - 1e-9
+            and abs(math.dist(origin, dest) - distance) <= 1e-6
+            and abs(math.dist(dest, goal) - reach) <= 1e-6,
+            "charge must move at least 10 feet to the nearest space in reach",
+        )
+        require(
+            "entangled" not in self.u[i] and not any("Leg" in limb for limb in self.d[i].crippled)
+            and terrain.clear(self.zones, origin, dest, {"solid", "barrier", "rough", "solid_fog"}),
+            "charge path is obstructed",
+        )
+        for k, person in enumerate(self.people):
+            if k in (i, j) or not self.alive(k) or not self.same_plane(i, k):
+                continue
+            centre = person["position"]
+            require(
+                math.dist(origin, centre) + math.dist(centre, dest) > distance + 1e-6,
+                "charge path is occupied",
+            )
+            half = person.get("occupied_half")
+            if half:
+                box = dict(min=[c - h for c, h in zip(centre, half)],
+                           max=[c + h for c, h in zip(centre, half)])
+                span = terrain.interval(origin, dest, box)
+                require(not span or span[0] == span[1], "charge path is occupied")
+        self.charge_attack = main
+        self.effect(i, dict(op="mod", stat="ac", value=-2, until="start", group="charge.ac"))
+        self.events.append(dict(actor=i, charge=target, attack_bonus=2 + self.mod(i, "charge_accuracy")))
 
     def prepare_action(self, plan):
         i = self.i
@@ -1338,6 +1403,9 @@ class Turn(a.Turn):
             tumble = plan.get("tumble", False)
             require(type(withdraw) is bool and type(tumble) is bool, "movement mode flag")
             require(not (withdraw and tumble), "choose withdrawal or Tumble")
+            charge = "charge" in plan
+            if charge:
+                self.charge_route(i, plan)
             if withdraw or tumble:
                 require(self.d[i].nonlethal_condition() != "staggered", "staggered: full-round movement")
                 require(not stride and "form" not in plan, "full-round movement conflict")
@@ -1370,7 +1438,9 @@ class Turn(a.Turn):
             )
             priority = {self.ids.index(name): rank for rank, name in enumerate(order)}
             accelerated = plan.get("accelerated_tumble", False)
-            limit = 2 if withdraw else 1 + bool(stride)
+            limit = 2 if withdraw or charge else 1 + bool(stride)
+            if charge and self.d[i].nonlethal_condition() == "staggered":
+                limit = 1
             if tumble:
                 limit = 1 if accelerated else 0.5
             for segment, dest in enumerate(route):
@@ -1422,7 +1492,9 @@ class Turn(a.Turn):
                 distance > 5 and (not stride or budget > 1 + 1e-10)
             )
             self.moved = spent
-            if spent:
+            if charge:
+                spent = False
+            elif spent:
                 standard = x.get("standard", [])
                 if withdraw or tumble:
                     spent = True
@@ -2131,11 +2203,13 @@ class Turn(a.Turn):
     @event_trace.traced
     def run(self, plan):
         self.moved = False
+        self.charge_attack = None
         plan = dict(plan)
         require(
             not set(plan)
             - {
                 "toward",
+                "charge",
                 "stride",
                 "path",
                 "retrieve",
@@ -2164,6 +2238,7 @@ class Turn(a.Turn):
         i = self.i
         self.complete_summons(i)
         require(self.present(i) or not plan, "absent actor cannot declare actions")
+        require("charge" not in plan or "move" in plan, "charge requires a move")
         main = plan.get("main")
         if isinstance(main, str) and self.rules[i].get(main, {}).get("full_round"):
             require(
@@ -2390,11 +2465,19 @@ class Turn(a.Turn):
             primary = self.other(i)
             center = self.people[primary if e.get("center") == "other" else i]["position"]
             old = getattr(self, "pair", None)
+            blast = e.get("weapon_blast")
+            if blast:
+                # FFG Blast hits each creature in the radius. Buy only one
+                # protection roll per hit, regardless of who aimed the weapon.
+                candidates = [j for j in self.s["order"] if self.present(j) and self.same_plane(i, j)]
+            else:
+                candidates = self.enemies(i)
             targets = sorted(
-                self.enemies(i),
+                candidates,
                 key=lambda j: (j != primary, math.dist(center, self.people[j]["position"])),
             )
             count = 0
+            shared = None
             try:
                 for j in targets:
                     pos = self.people[j]["position"]
@@ -2402,10 +2485,19 @@ class Turn(a.Turn):
                         self.zones, center, pos, {"solid", "barrier"}
                     ):
                         continue
+                    if blast and self.force_field_miss(i, j):
+                        continue
                     self.pair = {i: j, j: i}
                     sub = dict(e)
                     sub.pop("radius")
-                    if j != primary:
+                    sub.pop("weapon_blast", None)
+                    if blast == "shared":
+                        if shared is None:
+                            shared = a.effect_value(e)
+                        sub["value"] = shared
+                        sub.pop("empower", None)
+                        sub.pop("maximize", None)
+                    elif j != primary:
                         sub["value"] = e.get("secondary", e["value"])
                     super().effect(i, sub)
                     count += 1
