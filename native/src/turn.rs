@@ -1279,11 +1279,16 @@ fn grappled(u: &Value) -> bool {
 
 /// Python truthiness of a JSON value (None, False, 0, "", [] and {} are false).
 fn valid_boon_damage(boon: &Map<String, Value>) -> bool {
-    matches!(boon.get("kind").and_then(Value::as_str), Some("fire" | "cold" | "electricity" | "force" | "negative" | "psychic" | "sonic"))
+    let kind = boon.get("kind").and_then(Value::as_str);
+    matches!(kind, Some("fire" | "cold" | "electricity" | "force" | "negative" | "psychic" | "sonic"))
         && boon.get("value").and_then(Value::as_str).and_then(parse_dice)
             .is_some_and(|(n, sides, bonus)| (1..=5).contains(&n) && matches!(sides, 6 | 8) && bonus == 0)
         && boon.get("level").and_then(Value::as_i64).is_some_and(|n| (1..=9).contains(&n))
-        && boon.get("concentration").and_then(Value::as_i64).is_some_and(|n| (-100000..=100000).contains(&n))
+        && boon.get("concentration").is_some_and(|value| {
+            value.as_i64().is_some_and(|n| (-100000..=100000).contains(&n))
+                || value.is_null() && matches!(kind, Some("fire" | "cold" | "electricity"))
+        })
+        && boon.get("mind_affecting").map_or(true, |value| kind == Some("psychic") && *value == json!(true))
         && boon.get("hit_effect").map_or(true, |value| {
             matches!((value.as_str(), boon.get("kind").and_then(Value::as_str)),
                      (Some("push_5"), Some("sonic")) | (Some("max_hp_loss"), Some("negative")))
@@ -2970,7 +2975,8 @@ impl Turn {
             }
         }
         for (i, watched) in watch.iter_mut().enumerate() {
-            if s["units"][i]["weapon_boon"]["until"].as_i64().is_some_and(|end| end > round) {
+            let boon = &s["units"][i]["weapon_boon"];
+            if boon["until"].as_i64().is_some_and(|end| end > round) && !boon["concentration"].is_null() {
                 *watched = Some(Vec::new());
             }
         }
@@ -3545,7 +3551,8 @@ impl Turn {
                     if depth != 0 {
                         return unsupported("a weapon boon must be cast directly");
                     }
-                    if e.len() != 6 + usize::from(e.contains_key("hit_effect")) || !valid_boon_damage(e)
+                    let extras = usize::from(e.contains_key("hit_effect")) + usize::from(e.contains_key("mind_affecting"));
+                    if e.len() != 6 + extras || !valid_boon_damage(e)
                         || !e.get("rounds").and_then(Value::as_i64).is_some_and(|n| (1..=10).contains(&n)) {
                         return unsupported("weapon boon effect");
                     }
@@ -3871,7 +3878,8 @@ impl Turn {
         }
         if let Some(boon) = u.get("weapon_boon") {
             if boon.as_object().is_none_or(|record| {
-                record.len() != 7 + usize::from(record.contains_key("hit_effect")) || !valid_boon_damage(record)
+                let extras = usize::from(record.contains_key("hit_effect")) + usize::from(record.contains_key("mind_affecting"));
+                record.len() != 7 + extras || !valid_boon_damage(record)
             })
                 || !boon["until"].as_i64().is_some_and(|n| n >= 0)
                 || ["item", "rule"].iter().any(|key| boon[*key].as_str().is_none_or(py_blank)) {
@@ -6007,10 +6015,14 @@ impl Turn {
             "kind": effect["kind"], "value": effect["value"], "level": effect["level"],
             "concentration": effect["concentration"],
         });
-        if let Some(hit) = effect.get("hit_effect") {
-            self.s["units"][i]["weapon_boon"]["hit_effect"] = hit.clone();
+        for label in ["hit_effect", "mind_affecting"] {
+            if let Some(value) = effect.get(label) {
+                self.s["units"][i]["weapon_boon"][label] = value.clone();
+            }
         }
-        self.watch[i] = Some(Vec::new());
+        if !effect["concentration"].is_null() {
+            self.watch[i] = Some(Vec::new());
+        }
         self.event(json!({"actor": i, "weapon_boon": name, "item": item,
                            "kind": effect["kind"], "value": effect["value"]}));
         Ok(())
@@ -6030,8 +6042,10 @@ impl Turn {
             return None;
         }
         let mut part = json!({"kind": boon["kind"], "value": boon["value"]});
-        if let Some(hit) = boon.get("hit_effect") {
-            part["hit_effect"] = hit.clone();
+        for label in ["hit_effect", "mind_affecting"] {
+            if let Some(value) = boon.get(label) {
+                part[label] = value.clone();
+            }
         }
         Some(part)
     }
@@ -6128,16 +6142,17 @@ impl Turn {
         for i in 0..self.n {
             let boon = self.s["units"][i]["weapon_boon"].clone();
             let Some(until) = boon["until"].as_i64() else { continue; };
+            let concentration = boon["concentration"].as_i64();
             let mut reason = if self.round >= until {
                 Some("duration")
-            } else if !self.alive(i) || self.helpless(i) {
+            } else if concentration.is_some() && (!self.alive(i) || self.helpless(i)) {
                 Some("incapacitated")
             } else { None };
-            if reason.is_none() {
+            if let (None, Some(concentration)) = (reason, concentration) {
                 for damage in self.watch[i].clone().unwrap_or_default() {
                     let dc = 10 + damage + boon["level"].as_i64().expect("validated slot level");
                     let skill_mod = self.skill_mod(i, "concentration");
-                    let total = self.die(20)? + boon["concentration"].as_i64().expect("validated concentration") + skill_mod;
+                    let total = self.die(20)? + concentration + skill_mod;
                     let mut event = json!({"actor": i, "concentration": total, "dc": dc, "maintained": boon["rule"]});
                     if skill_mod != 0 {
                         event["skill_mod"] = json!(skill_mod);
@@ -11279,6 +11294,15 @@ impl Turn {
                     let rolled = self.roll_value(&part["value"])?;
                     let raw = 0.max(rolled - (beyond_close && n == 0 && first > 0) as i64);
                     let mut resistance = self.resistance(j, &kind);
+                    if part.get("mind_affecting") == Some(&json!(true)) {
+                        let card = &self.sheets[j]["card"];
+                        if card.get("effect_immunities").and_then(Value::as_array)
+                            .is_some_and(|tags| tags.contains(&json!("mind_affecting")))
+                            || matches!(card["type"]["type"].as_str(), Some("undead" | "construct" | "ooze" | "plant" | "vermin"))
+                        {
+                            resistance = json!("immune");
+                        }
+                    }
                     if kind == "electricity" && resistance == json!("immune") && e.get("bypass_electric") == Some(&json!(true)) {
                         resistance = json!(0);
                     }

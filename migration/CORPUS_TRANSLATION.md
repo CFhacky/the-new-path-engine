@@ -386,26 +386,35 @@ catalog and its exchange rates. Spell Compendium's Weapon of Energy is a
 | Rank | Source spell | Slot | D&D 3.5e rider | GURPS 4e rider |
 |---:|---|---:|---|---|
 | 377 | Fire Boon | 1 | 1d6 fire | 1d burning |
-| 381 | Force Boon | 3 | 1d8 force | 1d+1 crushing force, Armor Divisor (2) |
+| 381 | Force Boon | 3 | 1d8 force | 1d+1 crushing force without an armour divisor |
 | 387 | Ice Boon | 1 | 1d6 cold | 1d cold burning |
 | 391 | Lightning Boon | 1 | 1d6 electricity | 1d electrical burning |
 | 396 | Necrotic Boon | 2 | 1d6 negative | 1d toxic necrosis |
-| 398 | Psychic Boon | 3 | 1d8 psychic | 1d+1 psychic toxic |
-| 417 | Thunder Boon | 2 | 1d6 sonic | 1d sonic crushing |
+| 398 | Psychic Boon | 3 | 1d8 untyped, mind-affecting | 1d+1 Fatigue, Will-resisted (adjudicated) |
+| 417 | Thunder Boon | 2 | 1d6 sonic | 1d crushing plus a Hearing Affliction build still open |
 
 Register a sheet ability as `translated_boon` with the spell name and
 its `book` as recorded in the [source table](../scripts/importers/data/translated/5e-weapon-boons.json).
-Supply the effective `spell_level`, a `cost` naming the one real slot
-spent, and the caster's `concentration` bonus. A swift cast touches the
-item in the currently equipped sourced form. A declared attack uses the
-rider only when its allowed forms identify that same item. Stowing and
+Supply the effective `spell_level` and a `cost` naming the one real slot
+spent. Fragile boons also need the caster's `concentration` bonus. A standard action touches
+the item in the currently equipped sourced form. These spells materially
+change the encounter, so the campaign dictionary's bonus-action rule gives
+them a standard action. The cast and a standard weapon attack cannot share
+that action. Retained fights keep the historical rules saved with the trace.
+[Campaign conversion dictionary](https://app.notion.com/p/3b7e821484b0812a84aec9dc36ae34cc)
+
+A declared attack uses the rider only when its allowed forms identify
+that same item. Stowing and
 redrawing it retains the rider during its ten rounds. Switching to a
 different weapon leaves that weapon's damage and dice ordinary.
 
-The 3.5e translation keeps the latest boon per caster. Damage uses the
-existing turn-close concentration watch, with DC 10 + damage taken +
-effective spell level. A failed check, incapacitation, or expiry removes
-the boon. Extra damage is a separate typed packet and follows the 3.5e
+Fire, Ice, and Lightning use a fixed ten-round duration under the campaign
+dictionary's fixed-duration counterpart rule and Spell Compendium p. 236.
+The other four keep the current one-boon fragility checks. Their injury DC
+is 10 + damage taken + effective spell level. Failed checks, incapacitation,
+or expiry remove fragile boons. Psychic's rider honors mind-affecting
+immunity and leaves the weapon's ordinary damage intact. Extra damage is
+a separate packet and follows the 3.5e
 critical hit convention. In GURPS, the adjudicated Imbue analogue uses
 one Concentrate maneuver to touch the weapon and holds for up to 60 s.
 The campaign’s Follow-Up convention applies to the named carrier weapon.
@@ -419,7 +428,8 @@ GURPS point costing remain open. Necrotic now decreases a separate target's
 maximum by the whole applied lethal hit, including its physical damage.
 The measured permanent loss survives the handoff and is distinct from
 temporary Constitution when applying the record to a character sheet.
-Shared HP tracks, nonlethal hits, and a maximum reaching zero remain open.
+Shared HP tracks, nonlethal hits, a maximum reaching zero, undead healing,
+and Death Ward distinctions remain open.
 A Thunder hit on a clear ground path moves the target five feet directly
 away from the weapon strike without a separate save. The push checks the terrain and enters
 areas. Remaining swings stop if the target is out of reach. Collision,
