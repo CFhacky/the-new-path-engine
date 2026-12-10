@@ -85,7 +85,7 @@ class ArmourService(unittest.TestCase):
                 with self.subTest(minutes=minutes, loc=loc):
                     guard = service(path, "black-crusade", minutes)
                     state = fight.r.start([caster, guard], actors, 0, scoped=True)
-                    state.update(order=[0, 1], tape=[[100, 32], [10, 2], [10, 4], [100, loc]], cursor=0)
+                    state.update(order=[0, 1], tape=[[100, 70], [10, 2], [10, 4], [100, loc]], cursor=0)
                     result = fight.kernel_bridge.default_step(copy.deepcopy(state), CAST)
                     self.assertEqual(result, fight.r.step(copy.deepcopy(state), CAST))
                     final, trace = result

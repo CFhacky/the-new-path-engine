@@ -557,6 +557,8 @@ weapon damage to zero, and that a miss or successful Parry gives no heat.
 The heat resolves in the same strike, including the strike that ends the
 encounter. A Noble critical tripled 9 physical damage and added the fire
 die's 5 once, for 32.
+Shiere's tested Magic Missile immunity prevents the SRD spell without
+rolling damage. A separate force packet still deals its 3 damage.
 The receipts include GURPS builds and preserve exceptional abilities,
 alternative weapons and sizes as open mechanics.
 
