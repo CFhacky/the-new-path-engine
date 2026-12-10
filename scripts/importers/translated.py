@@ -49,7 +49,8 @@ ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gu
 # A weapon entry: the 3.5e weapon. "attack" is its own attack modifier
 # (enhancement, masterwork); the wielder supplies the rest (weapon_rule).
 WEAPON_KEYS = {"dice", "bonus", "attack", "strength", "critical", "multiplier", "ranged", "max_range",
-               "power_category", "enhancement", "overcomes", "aligned_dice", "extra_dice", "contact"}
+               "power_category", "enhancement", "overcomes", "aligned_dice", "extra_dice", "contact",
+               "pen", "primitive", "primitive_pen_only"}
 
 
 def _scripts(name):
@@ -158,14 +159,16 @@ def ammunition_rule(entry, *, form, bow, attack, damage_bonus, bow_enhancement, 
     if any(type(value) is not int for value in (attack, damage_bonus, bow_enhancement)) or bow_enhancement < 0:
         raise ValueError("declare whole bow totals before enhancement and a nonnegative bow enhancement")
     spec = entry["ammunition"]
-    required = {"enhancement", "damage_type", "extra"}
-    if not required <= set(spec) <= required | {"burst"} or type(spec["enhancement"]) is not int or spec["enhancement"] < 1:
+    payload = set(spec) - {"enhancement"}
+    if (payload not in ({"damage_type", "extra"}, {"damage_type", "extra", "burst"}, {"frighten"})
+            or type(spec.get("enhancement")) is not int or spec["enhancement"] < 1):
         raise ValueError("invalid source ammunition enhancement and damage profile")
     bonus = max(bow_enhancement, spec["enhancement"])
     dice, reach = medium_bows[bow]
     profile = dict(op="profile", accuracy=attack + bonus, bonus=damage_bonus + bonus,
-                   dice=dice, enhancement=bonus, multiplier=3, ranged=True, max_range=reach,
-                   riders=[dict(kind=spec["damage_type"], value=spec["extra"])])
+                   dice=dice, enhancement=bonus, multiplier=3, ranged=True, max_range=reach)
+    if "extra" in spec:
+        profile["riders"] = [dict(kind=spec["damage_type"], value=spec["extra"])]
     if "burst" in spec:
         burst = spec["burst"]
         if not isinstance(burst, dict) or set(burst) != {"feet", "damage", "fort_dc"}:
@@ -173,6 +176,12 @@ def ammunition_rule(entry, *, form, bow, attack, damage_bonus, bow_enhancement, 
         profile["contact"] = [dict(op="energy", target="other", center="other", kind=spec["damage_type"],
                                    radius=burst["feet"], value=burst["damage"], save="fort", dc=burst["fort_dc"],
                                    half=True, weapon_blast="shared")]
+    if "frighten" in spec:
+        fear = spec["frighten"]
+        if not isinstance(fear, dict) or set(fear) != {"feet", "will_dc"}:
+            raise ValueError("source ammunition fear needs radius and Will DC")
+        profile["contact"] = [dict(op="frighten", target="other", radius=fear["feet"], save="will",
+                                   dc=fear["will_dc"])]
     rule = dict(time="main", manual=True, forms=[form], cost={pool: 1}, effects=[profile])
     validate_rule(rule, {})
     return rule
@@ -194,7 +203,7 @@ def focus_rule(entry, psy_rating):
     spec = entry["focus"]
     fields = {"dice_per_pr", "dice", "bonus_per_pr", "bonus", "minimum_rating", "reach_per_pr", "focus_modifier",
               "action", "dos", "shape", "damage_type", "pen", "fatigue_pen", "location"}
-    if not fields <= set(spec) <= fields | {"opposed", "knockback", "felling_per_pr", "snare_half_pr", "ignore_armour", "shocking_at_pr", "concussive"}:
+    if not fields <= set(spec) <= fields | {"opposed", "knockback", "felling_per_pr", "snare_half_pr", "ignore_armour", "shocking_at_pr", "concussive", "scream_stun_at_pr"}:
         raise ValueError("incomplete Focus Power source profile")
     if type(psy_rating) is not int or not spec["minimum_rating"] <= psy_rating:
         raise ValueError("Psy Rating does not meet the power's prerequisite")
@@ -207,10 +216,11 @@ def focus_rule(entry, psy_rating):
     hit = dict(pen=spec["pen"], location=spec["location"], psychic=True)
     if "ignore_armour" in spec:
         hit["ignore_armour"] = spec["ignore_armour"]
-    if "shocking_at_pr" in spec:
-        if spec["shocking_at_pr"] is not True:
-            raise ValueError("Shocking must explicitly scale with effective Psy Rating")
-        hit["stun_test"] = {"kind": "shocking", "modifier": -5 * pr}
+    for field, kind in (("shocking_at_pr", "shocking"), ("scream_stun_at_pr", "psychic_scream_stun")):
+        if field in spec:
+            if spec[field] is not True or "stun_test" in hit:
+                raise ValueError("invalid or conflicting Psy Rating Stun quality")
+            hit["stun_test"] = {"kind": kind, "modifier": -5 * pr}
     if "concussive" in spec:
         rating = spec["concussive"]
         if type(rating) is not int or not 0 <= rating <= 20 or "stun_test" in hit:
@@ -320,8 +330,8 @@ def weapon_rule(entry, *, attack, strength_bonus):
     if not isinstance(w, dict) or set(w) - WEAPON_KEYS or not isinstance(w.get("dice"), str):
         raise ValueError("weapon needs dice and only weapon fields")
     strength = w.get("strength", 0 if w.get("ranged") else 1)
-    if strength not in (0, 1, 1.5):
-        raise ValueError("strength must be 0, 1 or 1.5")
+    if strength not in (0, 1, 1.5, 2):
+        raise ValueError("strength must be 0, 1, 1.5 or 2")
     effect = dict(op="profile", accuracy=attack + int(w.get("attack", 0)), dice=w["dice"],
                   bonus=int(w.get("bonus", 0)) + int(strength_bonus * strength))
     for k in WEAPON_KEYS - {"dice", "bonus", "attack", "strength"}:
@@ -330,6 +340,32 @@ def weapon_rule(entry, *, attack, strength_bonus):
     rule = dict(time="main", effects=[effect])
     validate_rule(rule, {})
     return rule
+
+
+def gurps_weapon_rule(entry, *, st, skill):
+    from . import gcs_gurps
+
+    if type(skill) is not int or skill < 1 or type(st) is not int or st < 1:
+        raise ValueError("GURPS weapon needs actual ST and a positive trained weapon skill")
+    usage = entry["gurps"].get("usage")
+    if not isinstance(usage, dict):
+        raise ValueError("no runnable GURPS weapon profile for this entry")
+    profile, omitted = gcs_gurps.weapon_effect(usage, st=st, attack=gcs_gurps.martial_band(skill))
+    if "armor_divisor" in entry["gurps"]:
+        profile["armor_divisor"] = entry["gurps"]["armor_divisor"]
+    rule = dict(time="main", effects=[profile])
+    validate_rule(rule, {})
+    return rule, omitted
+
+
+def compile_gurps_weapon(name, *, book, st, skill):
+    key = row_key("wh40krp_weapon", book, name)
+    if not valid(key) or table()[key][1]["kind"] != "weapon" or not source_matches(key):
+        raise ValueError(f"unavailable source-bound weapon {name}")
+    written, entry = table()[key]
+    rule, omitted = gurps_weapon_rule(entry, st=st, skill=skill)
+    return rule, dict(name=written.split("|")[2], source=written, sha256=entry["sha256"][0],
+                      omitted=[*entry["omitted"], *omitted]), None
 
 
 ARMOUR_SKILLS = {"balance", "climb", "escape artist", "hide", "jump", "move silently",
@@ -514,6 +550,8 @@ def check(entry):
             raise ValueError("sheet does not compile: " + "; ".join(report.get("errors", []))[:300])
     elif entry["kind"] == "weapon":
         weapon_rule(entry, attack=0, strength_bonus=0)
+        if "usage" in gurps:
+            gurps_weapon_rule(entry, st=10, skill=10)
     elif entry["kind"] == "armour":
         check_armour(entry["armour"])
         side_rule = entry.get("rules") or {}

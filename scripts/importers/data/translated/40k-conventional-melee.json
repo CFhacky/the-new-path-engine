@@ -1,0 +1,514 @@
+{
+ "wh40krp_weapon|Dark Heresy \u2014 Core Rulebook|Axe": {
+  "sha256": [
+   "d8ff84067e858202e6a7a16aec7ee0b52913e62ed0ead7276d8af8df3a84ceb7"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "strength": 2,
+   "multiplier": 1,
+   "power_category": "one_hand",
+   "primitive": true
+  },
+  "gurps": {
+   "weapon": "Axe",
+   "skill": "Axe/Mace",
+   "usage": {
+    "damage": {
+     "type": "cut",
+     "st": "sw",
+     "base": "3"
+    },
+    "reach": "1",
+    "strength": "11",
+    "parry": "0U"
+   },
+   "reference": "GURPS Basic Set B271"
+  },
+  "basis": [
+   "Queue rank 70. Dark Heresy \u2014 Core Rulebook, printed p. 139, PDF p. 140. Source melee attack 1d10+1 R, Pen 0, Primitive, Unbalanced; add the wielder's Strength Bonus.",
+   "The existing 40K hybrid fixture doubles the source die count and damage adds. Use 2d10+2, plus twice the hybrid Strength modifier as the Strength Bonus analogue. Pen and Primitive affect the worn AP only. The ordinary hit adds no d20 critical damage multiplier; 40K critical injury remains separate.",
+   "GURPS Basic Set B271 and the vendored GCS Axe swing supply ST-based damage, reach, parry and minimum ST. The provisional GURPS grade adds the printed +1 to that base swing. Use Axe/Mace with sw+3 cut."
+  ],
+  "omitted": [
+   "The source Parry modifier and its edition's multiple-weapon and attack restrictions",
+   "40K critical-injury lookup, weapon groups and equipment handling",
+   "GURPS wounding multipliers, native melee skill check, weapon-specific reach, Parry and minimum ST handling",
+   "Campaign ratification and the item cost or availability conversion",
+   "The source Primitive armour interaction in the GURPS profile"
+  ]
+ },
+ "wh40krp_weapon|Only War \u2014 Hammer of the Emperor|Axe": {
+  "sha256": [
+   "0415c2c79e32fa14b2772537c810f2e09bcdec743d96ecb02331084b0f6b8b42"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "strength": 2,
+   "multiplier": 1,
+   "power_category": "one_hand"
+  },
+  "gurps": {
+   "weapon": "Axe",
+   "skill": "Axe/Mace",
+   "usage": {
+    "damage": {
+     "type": "cut",
+     "st": "sw",
+     "base": "3"
+    },
+    "reach": "1",
+    "strength": "11",
+    "parry": "0U"
+   },
+   "reference": "GURPS Basic Set B271"
+  },
+  "basis": [
+   "Queue rank 71. Only War \u2014 Hammer of the Emperor, printed p. 119, PDF p. 120. Source melee attack 1d10+1 R, Pen 0, Unbalanced; add the wielder's Strength Bonus.",
+   "The existing 40K hybrid fixture doubles the source die count and damage adds. Use 2d10+2, plus twice the hybrid Strength modifier as the Strength Bonus analogue. Pen and Primitive affect the worn AP only. The ordinary hit adds no d20 critical damage multiplier; 40K critical injury remains separate.",
+   "GURPS Basic Set B271 and the vendored GCS Axe swing supply ST-based damage, reach, parry and minimum ST. The provisional GURPS grade adds the printed +1 to that base swing. Use Axe/Mace with sw+3 cut."
+  ],
+  "omitted": [
+   "The source Parry modifier and its edition's multiple-weapon and attack restrictions",
+   "40K critical-injury lookup, weapon groups and equipment handling",
+   "GURPS wounding multipliers, native melee skill check, weapon-specific reach, Parry and minimum ST handling",
+   "Campaign ratification and the item cost or availability conversion",
+   "Only War's Unbalanced weapon cannot use Lightning Attack."
+  ]
+ },
+ "wh40krp_weapon|Deathwatch \u2014 Core Rulebook|Ceremonial Sword": {
+  "sha256": [
+   "e3e8ef96d603cee1570da7b15ceef3b6d67b1d2053c8603fc9c6a242608e95ab"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 6,
+   "strength": 2,
+   "multiplier": 1,
+   "power_category": "one_hand",
+   "pen": 2
+  },
+  "gurps": {
+   "weapon": "Broadsword",
+   "skill": "Broadsword",
+   "usage": {
+    "damage": {
+     "type": "cut",
+     "st": "sw",
+     "base": "4"
+    },
+    "reach": "1",
+    "strength": "10",
+    "parry": "0"
+   },
+   "reference": "GURPS Basic Set B271",
+   "armor_divisor": 2
+  },
+  "basis": [
+   "Queue rank 98. Deathwatch \u2014 Core Rulebook, printed p. 154, PDF p. 155. Source melee attack 1d10+3 R, Pen 2, Balanced; add the wielder's Strength Bonus.",
+   "The existing 40K hybrid fixture doubles the source die count and damage adds. Use 2d10+6, plus twice the hybrid Strength modifier as the Strength Bonus analogue. Pen and Primitive affect the worn AP only. The ordinary hit adds no d20 critical damage multiplier; 40K critical injury remains separate.",
+   "GURPS Basic Set B271 and the vendored GCS Broadsword swing supply ST-based damage, reach, parry and minimum ST. The provisional GURPS grade adds the printed +3 to that base swing. Use Broadsword with sw+4 cut.",
+   "GURPS Armor Divisor (2) represents Pen 2 at reference DR 4. It is proportional against other DR.",
+   "Dark Angels may choose the sword alongside or instead of the combat knife (printed p. 170)."
+  ],
+  "omitted": [
+   "The source Parry modifier and its edition's multiple-weapon and attack restrictions",
+   "40K critical-injury lookup, weapon groups and equipment handling",
+   "GURPS wounding multipliers, native melee skill check, weapon-specific reach, Parry and minimum ST handling",
+   "Campaign ratification and the item cost or availability conversion"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy \u2014 The Inquisitor's Handbook|Cutlass": {
+  "sha256": [
+   "d027a77d5fb17c11b7e49c006b1c9a5a0241c3bc3b0215d2b5f9ffc2599184e9"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "strength": 2,
+   "multiplier": 1,
+   "power_category": "one_hand",
+   "primitive": true
+  },
+  "gurps": {
+   "weapon": "Cavalry Saber",
+   "skill": "Broadsword",
+   "usage": {
+    "damage": {
+     "type": "cut",
+     "st": "sw",
+     "base": "1"
+    },
+    "reach": "1",
+    "strength": "10",
+    "parry": "0"
+   },
+   "reference": "GURPS Basic Set B271"
+  },
+  "basis": [
+   "Queue rank 122. Dark Heresy \u2014 The Inquisitor's Handbook, printed p. 99, PDF p. 100. Source melee attack 1d10+0 R, Pen 0, Primitive, Unbalanced; add the wielder's Strength Bonus.",
+   "The existing 40K hybrid fixture doubles the source die count and damage adds. Use 2d10+0, plus twice the hybrid Strength modifier as the Strength Bonus analogue. Pen and Primitive affect the worn AP only. The ordinary hit adds no d20 critical damage multiplier; 40K critical injury remains separate.",
+   "GURPS Basic Set B271 and the vendored GCS Cavalry Saber swing supply ST-based damage, reach, parry and minimum ST. The provisional GURPS grade adds the printed +0 to that base swing. Use Broadsword with sw+1 cut."
+  ],
+  "omitted": [
+   "The source Parry modifier and its edition's multiple-weapon and attack restrictions",
+   "40K critical-injury lookup, weapon groups and equipment handling",
+   "GURPS wounding multipliers, native melee skill check, weapon-specific reach, Parry and minimum ST handling",
+   "Campaign ratification and the item cost or availability conversion",
+   "The source Primitive armour interaction in the GURPS profile",
+   "Optional Naval power-field conversion is a distinct configuration."
+  ]
+ },
+ "wh40krp_weapon|Deathwatch \u2014 First Founding|Duelling Tulwar": {
+  "sha256": [
+   "de6560d1bea6a906a139e44bb301e099d7e2352d2c1031ff46f37ed64b630315"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 4,
+   "strength": 2,
+   "multiplier": 1,
+   "power_category": "one_hand",
+   "primitive": true
+  },
+  "gurps": {
+   "weapon": "Cavalry Saber",
+   "skill": "Broadsword",
+   "usage": {
+    "damage": {
+     "type": "cut",
+     "st": "sw",
+     "base": "3"
+    },
+    "reach": "1",
+    "strength": "10",
+    "parry": "0"
+   },
+   "reference": "GURPS Basic Set B271"
+  },
+  "basis": [
+   "Queue rank 140. Deathwatch \u2014 First Founding, printed p. 99, PDF p. 100. Source melee attack 1d10+2 R, Pen 0, Primitive, Balanced; add the wielder's Strength Bonus.",
+   "The existing 40K hybrid fixture doubles the source die count and damage adds. Use 2d10+4, plus twice the hybrid Strength modifier as the Strength Bonus analogue. Pen and Primitive affect the worn AP only. The ordinary hit adds no d20 critical damage multiplier; 40K critical injury remains separate.",
+   "GURPS Basic Set B271 and the vendored GCS Cavalry Saber swing supply ST-based damage, reach, parry and minimum ST. The provisional GURPS grade adds the printed +2 to that base swing. Use Broadsword with sw+3 cut."
+  ],
+  "omitted": [
+   "The source Parry modifier and its edition's multiple-weapon and attack restrictions",
+   "40K critical-injury lookup, weapon groups and equipment handling",
+   "GURPS wounding multipliers, native melee skill check, weapon-specific reach, Parry and minimum ST handling",
+   "Campaign ratification and the item cost or availability conversion",
+   "The source Primitive armour interaction in the GURPS profile",
+   "A Battle-Brother taking Defensive Stance may make one free Standard Attack with the tulwar."
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy \u2014 Core Rulebook|Hammer": {
+  "sha256": [
+   "1dad0074321c61e1f24f51345b050265d23489c3e5a049140ef45229fe3a0bb9"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "strength": 2,
+   "multiplier": 1,
+   "power_category": "one_hand",
+   "primitive": true
+  },
+  "gurps": {
+   "weapon": "Mace",
+   "skill": "Axe/Mace",
+   "usage": {
+    "damage": {
+     "type": "cr",
+     "st": "sw",
+     "base": "4"
+    },
+    "reach": "1",
+    "strength": "12",
+    "parry": "0U"
+   },
+   "reference": "GURPS Basic Set B271"
+  },
+  "basis": [
+   "Queue rank 216. Dark Heresy \u2014 Core Rulebook, printed p. 139, PDF p. 140. Source melee attack 1d10+1 I, Pen 0, Primitive, Unbalanced; add the wielder's Strength Bonus.",
+   "The existing 40K hybrid fixture doubles the source die count and damage adds. Use 2d10+2, plus twice the hybrid Strength modifier as the Strength Bonus analogue. Pen and Primitive affect the worn AP only. The ordinary hit adds no d20 critical damage multiplier; 40K critical injury remains separate.",
+   "GURPS Basic Set B271 and the vendored GCS Mace swing supply ST-based damage, reach, parry and minimum ST. The provisional GURPS grade adds the printed +1 to that base swing. Use Axe/Mace with sw+4 cr."
+  ],
+  "omitted": [
+   "The source Parry modifier and its edition's multiple-weapon and attack restrictions",
+   "40K critical-injury lookup, weapon groups and equipment handling",
+   "GURPS wounding multipliers, native melee skill check, weapon-specific reach, Parry and minimum ST handling",
+   "Campaign ratification and the item cost or availability conversion",
+   "The source Primitive armour interaction in the GURPS profile"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy \u2014 The Inquisitor's Handbook|Long-Sabre": {
+  "sha256": [
+   "5a30c8e0069c2d0993362945f062d121010853c6fbfdc58c236ddd842b9db36e"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 4,
+   "strength": 2,
+   "multiplier": 1,
+   "power_category": "two_hand",
+   "pen": 2,
+   "primitive": true,
+   "primitive_pen_only": true
+  },
+  "gurps": {
+   "weapon": "Greatsword",
+   "skill": "Two-Handed Sword",
+   "usage": {
+    "damage": {
+     "type": "cut",
+     "st": "sw",
+     "base": "5"
+    },
+    "reach": "1-2",
+    "strength": "12\u2020",
+    "parry": "0"
+   },
+   "reference": "GURPS Basic Set B274"
+  },
+  "basis": [
+   "Queue rank 285. Dark Heresy \u2014 The Inquisitor's Handbook, printed p. 99, PDF p. 100. Source melee attack 1d10+2 R, Pen 2, Primitive, Balanced; add the wielder's Strength Bonus.",
+   "The existing 40K hybrid fixture doubles the source die count and damage adds. Use 2d10+4, plus twice the hybrid Strength modifier as the Strength Bonus analogue. Pen and Primitive affect the worn AP only. The ordinary hit adds no d20 critical damage multiplier; 40K critical injury remains separate.",
+   "GURPS Basic Set B274 and the vendored GCS Greatsword swing supply ST-based damage, reach, parry and minimum ST. The provisional GURPS grade adds the printed +2 to that base swing. Use Two-Handed Sword with sw+5 cut.",
+   "The Inquisitor's Handbook printed pp. 97 and 99 specify two hands and the table-specific Pen restriction. Dark Heresy core errata correct the core quality and do not replace this handbook footnote."
+  ],
+  "omitted": [
+   "The source Parry modifier and its edition's multiple-weapon and attack restrictions",
+   "40K critical-injury lookup, weapon groups and equipment handling",
+   "GURPS wounding multipliers, native melee skill check, weapon-specific reach, Parry and minimum ST handling",
+   "Campaign ratification and the item cost or availability conversion",
+   "The source Primitive armour interaction in the GURPS profile",
+   "Enforcing that the wielder has both hands available"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader \u2014 Core Rulebook|Ork Choppa": {
+  "sha256": [
+   "29ea269ed8ae153a7e9c5ab76d13829fda93c44f4e875f22a5fb7d39ed4566ce"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "strength": 2,
+   "multiplier": 1,
+   "power_category": "one_hand",
+   "pen": 2
+  },
+  "gurps": {
+   "weapon": "Axe",
+   "skill": "Axe/Mace",
+   "usage": {
+    "damage": {
+     "type": "cut",
+     "st": "sw",
+     "base": "3"
+    },
+    "reach": "1",
+    "strength": "11",
+    "parry": "0U"
+   },
+   "reference": "GURPS Basic Set B271",
+   "armor_divisor": 2
+  },
+  "basis": [
+   "Queue rank 329. Rogue Trader \u2014 Core Rulebook, printed p. 131, PDF p. 132. Source melee attack 1d10+1 R, Pen 2, Unbalanced; add the wielder's Strength Bonus.",
+   "The existing 40K hybrid fixture doubles the source die count and damage adds. Use 2d10+2, plus twice the hybrid Strength modifier as the Strength Bonus analogue. Pen and Primitive affect the worn AP only. The ordinary hit adds no d20 critical damage multiplier; 40K critical injury remains separate.",
+   "GURPS Basic Set B271 and the vendored GCS Axe swing supply ST-based damage, reach, parry and minimum ST. The provisional GURPS grade adds the printed +1 to that base swing. Use Axe/Mace with sw+3 cut.",
+   "GURPS Armor Divisor (2) represents Pen 2 at reference DR 4. It is proportional against other DR."
+  ],
+  "omitted": [
+   "The source Parry modifier and its edition's multiple-weapon and attack restrictions",
+   "40K critical-injury lookup, weapon groups and equipment handling",
+   "GURPS wounding multipliers, native melee skill check, weapon-specific reach, Parry and minimum ST handling",
+   "Campaign ratification and the item cost or availability conversion",
+   "The Rogue Trader Choppa uses its own Exotic Weapon Training proficiency."
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy \u2014 The Inquisitor's Handbook|Sabre": {
+  "sha256": [
+   "2caeef5f75fa019b5c3d5796ecd7e65bfa7a0d3a60b703e58d9c6b9302a38b18"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "strength": 2,
+   "multiplier": 1,
+   "power_category": "one_hand",
+   "primitive": true
+  },
+  "gurps": {
+   "weapon": "Cavalry Saber",
+   "skill": "Broadsword",
+   "usage": {
+    "damage": {
+     "type": "cut",
+     "st": "sw",
+     "base": "1"
+    },
+    "reach": "1",
+    "strength": "10",
+    "parry": "0"
+   },
+   "reference": "GURPS Basic Set B271"
+  },
+  "basis": [
+   "Queue rank 396. Dark Heresy \u2014 The Inquisitor's Handbook, printed p. 99, PDF p. 100. Source melee attack 1d10+0 R, Pen 0, Primitive, Balanced; add the wielder's Strength Bonus.",
+   "The existing 40K hybrid fixture doubles the source die count and damage adds. Use 2d10+0, plus twice the hybrid Strength modifier as the Strength Bonus analogue. Pen and Primitive affect the worn AP only. The ordinary hit adds no d20 critical damage multiplier; 40K critical injury remains separate.",
+   "GURPS Basic Set B271 and the vendored GCS Cavalry Saber swing supply ST-based damage, reach, parry and minimum ST. The provisional GURPS grade adds the printed +0 to that base swing. Use Broadsword with sw+1 cut."
+  ],
+  "omitted": [
+   "The source Parry modifier and its edition's multiple-weapon and attack restrictions",
+   "40K critical-injury lookup, weapon groups and equipment handling",
+   "GURPS wounding multipliers, native melee skill check, weapon-specific reach, Parry and minimum ST handling",
+   "Campaign ratification and the item cost or availability conversion",
+   "The source Primitive armour interaction in the GURPS profile"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy \u2014 Core Rulebook|Sword": {
+  "sha256": [
+   "c9fb6c05b890f95afb84038dd8dfe3624210307c50ea0fe9cdd1044509cc0302"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "strength": 2,
+   "multiplier": 1,
+   "power_category": "one_hand",
+   "primitive": true
+  },
+  "gurps": {
+   "weapon": "Broadsword",
+   "skill": "Broadsword",
+   "usage": {
+    "damage": {
+     "type": "cut",
+     "st": "sw",
+     "base": "1"
+    },
+    "reach": "1",
+    "strength": "10",
+    "parry": "0"
+   },
+   "reference": "GURPS Basic Set B271"
+  },
+  "basis": [
+   "Queue rank 457. Dark Heresy \u2014 Core Rulebook, printed p. 139, PDF p. 140. Source melee attack 1d10+0 R, Pen 0, Primitive, Balanced; add the wielder's Strength Bonus.",
+   "The existing 40K hybrid fixture doubles the source die count and damage adds. Use 2d10+0, plus twice the hybrid Strength modifier as the Strength Bonus analogue. Pen and Primitive affect the worn AP only. The ordinary hit adds no d20 critical damage multiplier; 40K critical injury remains separate.",
+   "GURPS Basic Set B271 and the vendored GCS Broadsword swing supply ST-based damage, reach, parry and minimum ST. The provisional GURPS grade adds the printed +0 to that base swing. Use Broadsword with sw+1 cut."
+  ],
+  "omitted": [
+   "The source Parry modifier and its edition's multiple-weapon and attack restrictions",
+   "40K critical-injury lookup, weapon groups and equipment handling",
+   "GURPS wounding multipliers, native melee skill check, weapon-specific reach, Parry and minimum ST handling",
+   "Campaign ratification and the item cost or availability conversion",
+   "The source Primitive armour interaction in the GURPS profile"
+  ]
+ },
+ "wh40krp_weapon|Only War \u2014 Core Rulebook|Sword": {
+  "sha256": [
+   "09241eed0d8a3b6043cb77505a08f94f859a89eb3a4f241d58c489f77a87809e"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "strength": 2,
+   "multiplier": 1,
+   "power_category": "one_hand"
+  },
+  "gurps": {
+   "weapon": "Broadsword",
+   "skill": "Broadsword",
+   "usage": {
+    "damage": {
+     "type": "cut",
+     "st": "sw",
+     "base": "1"
+    },
+    "reach": "1",
+    "strength": "10",
+    "parry": "0"
+   },
+   "reference": "GURPS Basic Set B271"
+  },
+  "basis": [
+   "Queue rank 458. Only War \u2014 Core Rulebook, printed p. 185, PDF p. 186. Source melee attack 1d10+0 R, Pen 0, Balanced; add the wielder's Strength Bonus.",
+   "The existing 40K hybrid fixture doubles the source die count and damage adds. Use 2d10+0, plus twice the hybrid Strength modifier as the Strength Bonus analogue. Pen and Primitive affect the worn AP only. The ordinary hit adds no d20 critical damage multiplier; 40K critical injury remains separate.",
+   "GURPS Basic Set B271 and the vendored GCS Broadsword swing supply ST-based damage, reach, parry and minimum ST. The provisional GURPS grade adds the printed +0 to that base swing. Use Broadsword with sw+1 cut."
+  ],
+  "omitted": [
+   "The source Parry modifier and its edition's multiple-weapon and attack restrictions",
+   "40K critical-injury lookup, weapon groups and equipment handling",
+   "GURPS wounding multipliers, native melee skill check, weapon-specific reach, Parry and minimum ST handling",
+   "Campaign ratification and the item cost or availability conversion",
+   "Balanced does not stack across weapons in Only War."
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader \u2014 Core Rulebook|Sword": {
+  "sha256": [
+   "a2c357ce8dffd79a83bc23043151381842f8c651ec8b5b2a2494a08fe425d7eb"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "strength": 2,
+   "multiplier": 1,
+   "power_category": "one_hand",
+   "primitive": true
+  },
+  "gurps": {
+   "weapon": "Broadsword",
+   "skill": "Broadsword",
+   "usage": {
+    "damage": {
+     "type": "cut",
+     "st": "sw",
+     "base": "1"
+    },
+    "reach": "1",
+    "strength": "10",
+    "parry": "0"
+   },
+   "reference": "GURPS Basic Set B271"
+  },
+  "basis": [
+   "Queue rank 459. Rogue Trader \u2014 Core Rulebook, printed p. 131, PDF p. 132. Source melee attack 1d10+0 R, Pen 0, Primitive, Balanced; add the wielder's Strength Bonus.",
+   "The existing 40K hybrid fixture doubles the source die count and damage adds. Use 2d10+0, plus twice the hybrid Strength modifier as the Strength Bonus analogue. Pen and Primitive affect the worn AP only. The ordinary hit adds no d20 critical damage multiplier; 40K critical injury remains separate.",
+   "GURPS Basic Set B271 and the vendored GCS Broadsword swing supply ST-based damage, reach, parry and minimum ST. The provisional GURPS grade adds the printed +0 to that base swing. Use Broadsword with sw+1 cut."
+  ],
+  "omitted": [
+   "The source Parry modifier and its edition's multiple-weapon and attack restrictions",
+   "40K critical-injury lookup, weapon groups and equipment handling",
+   "GURPS wounding multipliers, native melee skill check, weapon-specific reach, Parry and minimum ST handling",
+   "Campaign ratification and the item cost or availability conversion",
+   "The source Primitive armour interaction in the GURPS profile"
+  ]
+ }
+}

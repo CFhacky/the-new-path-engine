@@ -339,6 +339,7 @@ def power_exchange(amount, e):
 
 
 MODS = {
+    "frightened_source",
     "charge_accuracy",
     "blind_fighting",
     "catfall",
@@ -1006,6 +1007,7 @@ KEYS = {
     "opportunity_exemption",
 }
 OPS = {
+    "frighten",
     "reflect",
     "inspect_resistance",
     "substitute",
@@ -1159,6 +1161,7 @@ def target_matches(card, m):
         not by_alignment
         or any(x in m["alignments"] for x in alignment_components(card.get("alignment") or "")))
 EXTRA = {
+    "frighten": {"radius"},
     "weapon_boon": {"kind", "value", "rounds", "level", "concentration", "hit_effect", "mind_affecting"},
     "summon": {"duration", "count", "concentration"},
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift",
@@ -1248,6 +1251,7 @@ EXTRA = {
         "requires_limb",
         "pen",
         "primitive",
+        "primitive_pen_only",
         "drop_lowest",
         "overcomes",
         "enhancement",
@@ -1921,6 +1925,10 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
     if "save" in e:
         require(e["save"] in ("fort", "ref", "will"), "invalid save")
         integer(e["dc"])
+    if op == "frighten":
+        require(set(e) == {"op", "target", "radius", "save", "dc"}
+                and e["target"] == "other" and e["save"] == "will", "invalid frightened burst")
+        integer(e["radius"], 1)
     if op == "summon":
         integer(e["duration"], 1)
         # SUMMON_COUNT: how many declared creatures one casting brings, an
@@ -2031,7 +2039,7 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
             if "stun_test" in hit:
                 stun = hit["stun_test"]
                 require(isinstance(stun, dict) and set(stun) == {"kind", "modifier"}
-                        and stun["kind"] in ("shocking", "concussive"), "invalid 40K focus hit")
+                        and stun["kind"] in ("shocking", "concussive", "psychic_scream_stun"), "invalid 40K focus hit")
                 integer(stun["modifier"], -200, 0)
             if "felling" in hit:
                 integer(hit["felling"], 0)
@@ -2271,12 +2279,15 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
                     or (type(d) is float and d in (0.5, 0.2, 0.1)), "invalid armor divisor")
             require("ray_cl" not in e and "damage_kind" not in e,
                     "an armor divisor acts on DR; this profile skips it")
-        if "pen" in e or "primitive" in e:
+        if "pen" in e or "primitive" in e or "primitive_pen_only" in e:
             # 40K Roleplay Penetration and the Primitive quality act on the
             # target card's "armour" (validate_armour), so not on a packet
             # that skips armour.
             integer(e.get("pen", 0), 0)
             require(type(e.get("primitive", False)) is bool, "primitive must be boolean")
+            if "primitive_pen_only" in e:
+                require(e["primitive_pen_only"] is True and e.get("primitive") and e.get("pen", 0) > 0,
+                        "Primitive-only Pen needs a Primitive weapon with positive Pen")
             require("ray_cl" not in e and "damage_kind" not in e,
                     "penetration and Primitive act on armour; this profile skips it")
         if "damage_kind" in e:
@@ -3436,6 +3447,9 @@ class Turn:
         total = mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
         if k in ("accuracy", "check.str", "check.dex"):
             total += self.c[i].get("armor_nonproficiency", 0)
+        if k in ("accuracy", "fort", "ref", "will", "skill.*", "check.*"):
+            if any(m["stat"] == "frightened_source" for m in self.u[i]["mods"]):
+                total -= 2
         return total
 
     def best_mod(self, i, stat):
@@ -4895,10 +4909,13 @@ class Turn:
         elif "t" not in self.c[j].get("characteristics", {}):
             event["result"] = "missing Toughness"
         else:
-            success, degrees, _, _ = self.d100_roll(j, "t", kind, spec["modifier"], "plus_one", event)
+            rogue_trader = kind == "psychic_scream_stun"
+            style = "tens" if rogue_trader else "plus_one"
+            success, degrees, _, _ = self.d100_roll(j, "t", kind, spec["modifier"], style, event)
             if not success:
-                self.apply_ffg_stun(j, degrees)
-                event["stunned_rounds"] = degrees
+                rounds = degrees + int(rogue_trader)
+                self.apply_ffg_stun(j, rounds)
+                event["stunned_rounds"] = rounds
         self.events.append(event)
 
     def apply_ffg_stun(self, j, rounds):
@@ -5295,9 +5312,10 @@ class Turn:
                     return
                 points = armour["points"]
                 face = f.roll_die(100) if isinstance(points, dict) else None
+                primitive_armour = bool(armour.get("primitive"))
+                pen = e.get("pen", 0) if primitive_armour or not e.get("primitive_pen_only") else 0
                 location, ap, reference = f.location_armour(
-                    points, armour.get("table"), face, e.get("pen", 0),
-                    bool(e.get("primitive")), bool(armour.get("primitive")))
+                    points, armour.get("table"), face, pen, bool(e.get("primitive")), primitive_armour)
                 t.dr = divide_dr(max(0, standing_dr - reference + ap), divisor)
                 armour_hit = dict(points=ap, dr=t.dr)
                 if face is not None:
@@ -5644,7 +5662,7 @@ class Turn:
                 and e.get("contact")
             ):
                 for sub in e["contact"]:
-                    if not self.done():
+                    if sub["op"] == "frighten" or not self.done():
                         self.effect(i, sub)
             damaging = event["damage_dealt"] + event.get("fury", {}).get("bonus_damage", 0) > 0
             if declared is not None and not damaging:

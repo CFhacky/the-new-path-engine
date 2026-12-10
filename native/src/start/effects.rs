@@ -8,11 +8,11 @@
 
 use super::*;
 
-const OPS: [&str; 38] = [
+const OPS: [&str; 39] = [
     "reflect", "inspect_resistance", "substitute", "save_bonus", "purge", "hold", "release", "trip", "disarm",
     "dream_call", "guard", "adapt", "energy", "native_check", "quick_contest", "opposed", "heal", "mod",
     "restore", "recover", "profile", "pass", "reroll", "replace_ac", "dodge_ac", "concede", "check", "cancel",
-    "remove", "relocate", "summon", "dismiss", "area", "dot", "entangle", "test", "power_roll", "weapon_boon",
+    "remove", "relocate", "summon", "dismiss", "area", "dot", "entangle", "test", "power_roll", "weapon_boon", "frighten",
 ];
 const COMMON: [&str; 14] = [
     "reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl", "only", "except",
@@ -34,6 +34,7 @@ const DR_PROPERTIES: [&str; 12] = [
 /// abilities.EXTRA: the fields an op takes besides COMMON.
 fn extra(op: &str) -> &'static [&'static str] {
     match op {
+        "frighten" => &["radius"],
         "summon" => &["duration", "count", "concentration"],
         "weapon_boon" => &["kind", "value", "rounds", "level", "concentration", "hit_effect", "mind_affecting"],
         "area" => &["radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift", "seek"],
@@ -62,7 +63,7 @@ fn extra(op: &str) -> &'static [&'static str] {
             "declare", "primary", "fatigue_exempt", "max_range", "close_range", "riders", "crit_riders", "ray_cl",
             "damage_kind", "nonlethal_packets", "point_blank", "shoot_into_melee", "precise_shot", "deflectable",
             "ranged", "paid_slot", "extra_slots", "deceptive", "check_bonus", "nightmare", "scale", "fury",
-            "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "drop_lowest", "overcomes",
+            "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "primitive_pen_only", "drop_lowest", "overcomes",
             "enhancement", "armor_divisor", "aligned_dice", "extra_dice",
         ],
         "check" => &["modifier", "effects"],
@@ -785,9 +786,14 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
         require(ok, "invalid armor divisor")?;
         require(!e.has("ray_cl") && !e.has("damage_kind"), "an armor divisor acts on DR; this profile skips it")?;
     }
-    if e.has("pen") || e.has("primitive") {
+    if e.has("pen") || e.has("primitive") || e.has("primitive_pen_only") {
         integer(e.get("pen").unwrap_or(&J::int(0)), 0, BIG)?;
         require(bool_or_absent(e, "primitive"), "primitive must be boolean")?;
+        if e.has("primitive_pen_only") {
+            require(matches!(e.get("primitive_pen_only"), Some(J::Bool(true)))
+                && truthy(e, "primitive") && e.get("pen").and_then(J::py_int).unwrap_or(0) > 0,
+                "Primitive-only Pen needs a Primitive weapon with positive Pen")?;
+        }
         require(
             !e.has("ray_cl") && !e.has("damage_kind"),
             "penetration and Primitive act on armour; this profile skips it",
@@ -966,6 +972,11 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
             e.has("save") && ["heal", "mod", "restore", "energy"].contains(&op),
             "half requires a numeric saved effect",
         )?;
+    }
+    if op == "frighten" {
+        require(keys(e).len() == 5 && is(e, "target", "other") && is(e, "save", "will") && e.has("dc"),
+                "invalid frightened burst")?;
+        integer(idx(e, "radius")?, 1, BIG)?;
     }
     if op == "guard" {
         let ok = depth == 0
