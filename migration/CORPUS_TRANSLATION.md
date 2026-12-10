@@ -282,8 +282,36 @@ normal accuracy modifiers. The source receipt records the remaining
 case where a victim sees a person and remains unaware of their intent
 to attack, and the GURPS defense ruling.
 
-These changes add verified behavior on 36 distinct queue keys beyond the
-previous 29. The resulting batches cover 65 of 2,763 distinct keys. There
-are 2,698 keys outside these batches, including the two original partial
-drafts. Open mechanics on keys within the batches are tracked with their
-individual translation records.
+## Vision equipment
+
+Six [vision gear receipts](../scripts/importers/data/translated/40k-vision.json)
+pin gear ranks 119, 174–175 and 178–180. Thermal optics help the wearer see
+warm targets in ordinary darkness. The converted night check uses +4 Spot
+or +2 GURPS Vision from the source's +20 visual Perception. Daytime and
+nonvisual checks keep their original totals. The 60 ft or 20 yd night
+vision range uses the target-system equipment benchmark because the source
+does not supply a distance. The control tests cover the edge of the range,
+unlit and lit targets, normal obstructions and the Darkness spell.
+
+Good photo-visors in Only War and Rogue Trader carry protection against
+photon flash. The test exercises the tagged defense gate. The actual
+grenade blindness effect, thermal identification, applicable craftsmanship
+disguises and acquisition costs remain open in the relevant receipts.
+
+## Current queue coverage
+
+These batches cover 71 of the 2,763 distinct saved keys, including six
+additional vision entries. The 2,698 outside the previous batches fell to
+2,692, with the two original partial drafts still included in that number.
+Each receipt describes any unfinished portion of its source rules.
+
+| Saved queue | Distinct keys | Covered in these batches | Outside these batches |
+|---|---:|---:|---:|
+| 40K arms and armour | 493 | 16 | 477 |
+| 40K gear | 275 | 24 | 251 |
+| 40K psychic powers and adversaries | 386 | 0 | 386 |
+| 40K talents | 549 | 23 | 526 |
+| D&D 5e | 423 | 0 | 423 |
+| Other editions | 341 | 0 | 341 |
+| WFRP | 296 | 8 | 288 |
+| **Total** | **2,763** | **71** | **2,692** |
