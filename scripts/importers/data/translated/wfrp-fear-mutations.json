@@ -1,0 +1,211 @@
+{
+ "wfrp_mutation|WFRP: Tome of Corruption|Crown of Flesh": {
+  "kind": "mutation",
+  "tier": 6,
+  "sha256": [
+   "a6c9759acbd93237a288be21e141604ffd8278011102cf379ed516b7fa998282",
+   "c1b288e9e0978b8cae49db86d4ac44a425936db7d2421e6a63b2ecfe023f3491"
+  ],
+  "record": {
+   "name": "Crown of Flesh",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "36",
+   "category": "descriptive",
+   "verdict": [
+    "Vestigial growths form a ring around the head."
+   ],
+   "fields": {
+    "roll": "d10 per acquisition",
+    "crown": "1 ears, 2 fingers, 3 noses, 4 tongues, 5 eyes, 6 toes, 7 thumbs, 8 boils, 9 tiny arms, 10 tentacles.",
+    "fear_points": 1,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Crown of Flesh",
+    "sha256": "a6c9759acbd93237a288be21e141604ffd8278011102cf379ed516b7fa998282"
+   }
+  },
+  "gurps": {
+   "feature_points": 0,
+   "appearance": "Vestigial growths form a ring around the head.",
+   "menacing_modifier": 1,
+   "qualifying_checks": "Intimidation or a check explicitly resolving the source Torture skill. Requires current Fear total 1."
+  },
+  "basis": [
+   "WFRP queue rank 118, Tome of Corruption printed p. 36, PDF p. 38. Fear 1. Multiple acquisition.",
+   "Tome of Corruption printed p. 26 (PDF p. 28): Fear points add. Total 1 grants Menacing and totals 2\u20134 grant Unsettling. The higher talent replaces the prior one.",
+   "Both target-system receipts resolve the d10 chart from the face supplied at acquisition. Retain a separate face and result for each Crown. A previously resolved appearance does not draw another roll.",
+   "WFRP 2e Menacing gives +10 to Intimidate or Torture. Use the checked standard test rate (+2 on d20, +1 on 3d6 per +10) in migration/CODEX_wh40krp.md. The target-system check reads the active talent.",
+   "Table 3-1: Mutations, export PDF p. 30, selection 256\u2013260. SHA-256 a6c9759acbd93237a288be21e141604ffd8278011102cf379ed516b7fa998282.",
+   "Table 3-4: Mutations of Slaanesh, export PDF p. 47, selection 20. SHA-256 c1b288e9e0978b8cae49db86d4ac44a425936db7d2421e6a63b2ecfe023f3491."
+  ],
+  "omitted": []
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Limb Transference": {
+  "kind": "mutation",
+  "tier": 6,
+  "sha256": [
+   "11cc51d142b05a358043690f0b9992fe4b99cd44128800f03a1af3cfdb83ad40",
+   "10c92119cd47a710d1f1156b2c734de3b6411c3d80a03a374d93b54017331ad6"
+  ],
+  "record": {
+   "name": "Limb Transference",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "42",
+   "category": "descriptive",
+   "verdict": [
+    "One or more body parts relocate once."
+   ],
+   "fields": {
+    "count": "Source formula d10 divided by 2. Record the resolved count.",
+    "arrival": "01-10 head, 11-20 chest, 21-30 back, 31-40 stomach, 41-50 hip, 51-60 groin, 61-70 elbow, 71-80 knee, 81-90 hand, 91-100 foot.",
+    "part": "01-05 head, 06-10 eyes, 11-15 nose, 16-20 mouth, 21-25 ears, 26-30 right hand, 31-35 left hand, 36-44 undefined, 45-55 right arm, 56-65 left arm, 66-70 right foot, 71-75 left foot, 76-85 right leg, 86-95 left leg, 96-99 internal organ, 100 GM choice.",
+    "fear_points": 1,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Limb Transference",
+    "sha256": "11cc51d142b05a358043690f0b9992fe4b99cd44128800f03a1af3cfdb83ad40"
+   }
+  },
+  "gurps": {
+   "feature_points": 0,
+   "appearance": "One or more body parts relocate once.",
+   "menacing_modifier": 1,
+   "qualifying_checks": "Intimidation or a check explicitly resolving the source Torture skill. Requires current Fear total 1."
+  },
+  "basis": [
+   "WFRP queue rank 198, Tome of Corruption printed p. 42, PDF p. 44. Fear 1. Single acquisition.",
+   "Tome of Corruption printed p. 26 (PDF p. 28): Fear points add. Total 1 grants Menacing and totals 2\u20134 grant Unsettling. The higher talent replaces the prior one.",
+   "Both target-system receipts resolve the two independent d100 faces per part when the GM has recorded a total part count. The printed chart orders the part and new location separately.",
+   "WFRP 2e Menacing gives +10 to Intimidate or Torture. Use the checked standard test rate (+2 on d20, +1 on 3d6 per +10) in migration/CODEX_wh40krp.md. The target-system check reads the active talent.",
+   "The original printed p. 42 table visibly ends the left-hand interval at 35 and begins the right-arm interval at 45. The selected mutation accepts an already resolved appearance.",
+   "The Tome of Corruption corrections in Warhammer Fantasy Roleplay Errata v10.2 do not supply the missing interval. https://www.unseelie.org/wfrprt/wfrperrata.pdf#page=7",
+   "Table 3-1: Mutations, export PDF p. 30, selection 521\u2013525. SHA-256 11cc51d142b05a358043690f0b9992fe4b99cd44128800f03a1af3cfdb83ad40.",
+   "Table 3-5: Mutations of Tzeentch, export PDF p. 57, selection 42. SHA-256 10c92119cd47a710d1f1156b2c734de3b6411c3d80a03a374d93b54017331ad6."
+  ],
+  "omitted": [
+   "Body-part rolls 36\u201344 have no printed outcome. Roll 100 explicitly needs a GM-selected part. An odd d10 divided by 2 needs a resolved count because the entry gives no rounding instruction. A prior resolution can be carried into the fight."
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Rearranged Face": {
+  "kind": "mutation",
+  "tier": 6,
+  "sha256": [
+   "2bb5e925d8f9ca2cdf650d4e2452956a69e062a5d0a284c8a38594416a549b73",
+   "9f694968d2df24624e78cd0808cb9dcafaf506d7bbf59d2789a5b3a0400450ca"
+  ],
+  "record": {
+   "name": "Rearranged Face",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "49",
+   "category": "descriptive",
+   "verdict": [
+    "Existing facial features relocate independently."
+   ],
+   "fields": {
+    "roll": "One d10 per affected facial feature, plus a d10 on the front-face result.",
+    "location": "1 top, 2-4 front, 5 back, 6-7 left, 8-9 right, 10 neck.",
+    "front": "1-3 high, 4-6 low, 7-9 middle, 10 normal.",
+    "fear_points": 1,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Rearranged Face",
+    "sha256": "2bb5e925d8f9ca2cdf650d4e2452956a69e062a5d0a284c8a38594416a549b73"
+   }
+  },
+  "gurps": {
+   "feature_points": 0,
+   "appearance": "Existing facial features relocate independently.",
+   "menacing_modifier": 1,
+   "qualifying_checks": "Intimidation or a check explicitly resolving the source Torture skill. Requires current Fear total 1."
+  },
+  "basis": [
+   "WFRP queue rank 246, Tome of Corruption printed p. 49, PDF p. 51. Fear 1. Single acquisition.",
+   "Tome of Corruption printed p. 26 (PDF p. 28): Fear points add. Total 1 grants Menacing and totals 2\u20134 grant Unsettling. The higher talent replaces the prior one.",
+   "Both target-system receipts resolve independently recorded d10 faces for each named feature. Only a primary face of 2\u20134 draws the front subroll. The mutation is applied once.",
+   "WFRP 2e Menacing gives +10 to Intimidate or Torture. Use the checked standard test rate (+2 on d20, +1 on 3d6 per +10) in migration/CODEX_wh40krp.md. The target-system check reads the active talent.",
+   "Table 3-1: Mutations, export PDF p. 31, selection 711\u2013715. SHA-256 2bb5e925d8f9ca2cdf650d4e2452956a69e062a5d0a284c8a38594416a549b73.",
+   "Table 3-5: Mutations of Tzeentch, export PDF p. 57, selection 64. SHA-256 9f694968d2df24624e78cd0808cb9dcafaf506d7bbf59d2789a5b3a0400450ca."
+  ],
+  "omitted": []
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Transparent Skin": {
+  "kind": "mutation",
+  "tier": 6,
+  "sha256": [
+   "0a01a5f3c07ff4a161809236ce9894ba9058320be8945a7b8feb09b672d2cbe3",
+   "87d38e67bc4922d70ecccbb313b6be8cf0d992c4c8fbf7d208eb4d96bcf81aa0"
+  ],
+  "record": {
+   "name": "Transparent Skin",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "52",
+   "category": "descriptive",
+   "verdict": [
+    "The wearer\u2019s skin reveals the underlying skeleton and organs."
+   ],
+   "fields": {
+    "appearance": "Clear skin changes visible appearance without a separate physiological statistic.",
+    "fear_points": 3,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Transparent Skin",
+    "sha256": "0a01a5f3c07ff4a161809236ce9894ba9058320be8945a7b8feb09b672d2cbe3"
+   }
+  },
+  "gurps": {
+   "feature_points": 0,
+   "appearance": "The wearer\u2019s skin reveals the underlying skeleton and organs.",
+   "unsettling": "The existing hybrid check uses percentile Will Power. Failure reduces scripted active defense by 1 while the tested opponent remains affected.",
+   "scope": "One selected enemy with visual sight on the mutant\u2019s first turn. A successful retest or loss of visual sight at the next retest boundary ends the penalty."
+  },
+  "basis": [
+   "WFRP queue rank 278, Tome of Corruption printed p. 52, PDF p. 54. Fear 3. Single acquisition.",
+   "Tome of Corruption printed p. 26 (PDF p. 28): Fear points add. Total 1 grants Menacing and totals 2\u20134 grant Unsettling. The higher talent replaces the prior one.",
+   "Both target-system receipts carry the source appearance. The existing mutation graft handles Fear after a declared acquisition.",
+   "WFRP 2e Unsettling applies to an enemy on seeing the mutant. The existing opening checks the selected enemy\u2019s actual visual sight and tests its WP on the mutant\u2019s first turn. Failure applies -10 WS and BS, -2 hybrid accuracy and -1 active defense. A failed enemy rolls again on its own turns while it can see the mutant. Loss of visual sight clears the modifiers at that turn boundary without rolling.",
+   "Table 3-1: Mutations, export PDF p. 31, selection 871\u2013875. SHA-256 0a01a5f3c07ff4a161809236ce9894ba9058320be8945a7b8feb09b672d2cbe3.",
+   "Table 3-3: Mutations of Nurgle, export PDF p. 41, selection 83. SHA-256 87d38e67bc4922d70ecccbb313b6be8cf0d992c4c8fbf7d208eb4d96bcf81aa0."
+  ],
+  "omitted": [
+   "First actual sight by each eligible enemy, including enemies outside the selected pair and enemies who first see the mutant after its opening turn.",
+   "Immediate expiration between turns is outside the retest-boundary visibility check.",
+   "Use target-system Will resistance in place of the retained percentile WP test."
+  ]
+ }
+}

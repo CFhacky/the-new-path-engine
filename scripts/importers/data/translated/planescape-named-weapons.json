@@ -1,0 +1,355 @@
+{
+ "ad2e_monster|Planescape Monstrous Compendium Appendix II|Eladrin, Shiere (Lesser)": {
+  "kind": "creature",
+  "tier": 3,
+  "sha256": [
+   "566285f057bba5581fa90a14a5c1ec7d77ddb084b44f2a4b3ea004a8f16f5746"
+  ],
+  "sheet": {
+   "hp": 48,
+   "max_hp": 48,
+   "ac": 24,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 7,
+   "saves": {
+    "fort": 2,
+    "ref": 2,
+    "will": 2
+   },
+   "system": "35",
+   "name": "Eladrin, Shiere (Lesser)",
+   "reviewed": false,
+   "abilities": {
+    "+3 Longsword": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 10,
+       "dice": "1d8",
+       "bonus": 9,
+       "critical": 19,
+       "multiplier": 2,
+       "power_category": "one_hand",
+       "enhancement": 3
+      }
+     ]
+    },
+    "+3 Longsword full attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 10,
+       "dice": "1d8",
+       "bonus": 9,
+       "critical": 19,
+       "multiplier": 2,
+       "power_category": "one_hand",
+       "enhancement": 3,
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "policy": [
+    "+3 Longsword full attack",
+    "+3 Longsword"
+   ],
+   "source": "Planescape Monstrous Compendium Appendix II, printed p. 35 (PDF p. 36), Eladrin, Shiere (Lesser), SHA-256 566285f057bba5581fa90a14a5c1ec7d77ddb084b44f2a4b3ea004a8f16f5746",
+   "status": "translated from AD&D 2e",
+   "scope": "Tier 3 equipped creature with the named weapon routine.",
+   "resistance": {
+    "electricity": "immune"
+   },
+   "effect_immunities": ["magic missile"]
+  },
+  "actor": {
+   "speed": 40
+  },
+  "gurps": {
+   "ST": 17,
+   "DX": 14,
+   "IQ": 12,
+   "HT": 13,
+   "HP": 15,
+   "Will": 13,
+   "Per": 13,
+   "Move": 7,
+   "DR": "7 on torso and groin as a heavy steel corselet analogue",
+   "costs": {
+    "ST": 70,
+    "DX": 80,
+    "IQ": 40,
+    "HT": 30,
+    "HP": -4,
+    "Will": 5,
+    "Per": 5,
+    "Move": 5,
+    "Broadsword": 8,
+    "Extra Attack (Multi-Strike +20% and Single Skill -20%)": 25
+   },
+   "attacks": [
+    {
+     "name": "+3 long sword",
+     "skill": "Broadsword 16, effective attack 19",
+     "damage": "sw+1 cut plus 3 Puissance",
+     "reach": "1",
+     "parry": "11 before shield DB. 13 against attacks covered by the ready medium shield."
+    }
+   ],
+   "gear": "Heavy steel corselet analogue and medium shield DB 2 from the front and shield side. Sword Accuracy +3 to hit and Puissance +3 to damage.",
+   "tactics": "Makes two sword attacks against an adjacent opponent.",
+   "priced_subtotal": 264,
+   "build_scope": "Adjudicated baseline attributes and ordinary weapons. Exceptional immunities and delivery costs remain open."
+  },
+  "basis": [
+   "Other Editions queue rank 4. Planescape Monstrous Compendium Appendix II, printed p. 35 (PDF p. 36). Tier 3 (adjudicated CR 9).",
+   "Appendix II lists both natural descending AC 4 and fitted AC -4. This armed variant uses the latter, inclusive of field plate +4 and shield +1.",
+   "Choose the favored long sword at the source minimum +3 enchantment. The source +6 damage is separate. Convert the 2 equal attacks to a full-round routine with a standard single attack.",
+   "The lesser eladrin table on p. 28 (PDF p. 29) grants immunity to electricity and Magic Missile. The named spell uses its own effect tag.",
+   "The AD&D Chassis uses AC 20 minus descending AC, attack 20 minus THAC0, floor mean d8 hit points plus listed bonuses, and movement rate times 2.5 feet rounded to 5. The fixed weapon enhancement is then added to attack and damage.",
+   "AD&D 2e Player\u2019s Handbook Table 44 printed p. 69 gives longsword 1d8 versus Small/Medium and 1d12 versus Large.",
+   "The 3.5e SRD supplies the longsword's 19\u201320 threat range and \u00d72 critical multiplier.",
+   "[ADJUDICATED] GURPS Basic Set B271 supplies the broadsword, B283 the heavy steel corselet, B374 the shield DB and B376 the Parry formula. GURPS Magic pp. 65\u201366 supplies Accuracy to hit and Puissance to damage. GURPS Powers p. 49 supplies both Extra Attack modifiers. The priced subtotal covers attributes and the weapon routine."
+  ],
+  "omitted": [
+   "Unarmoured descending AC 4, equipment removal and the alternative knightly weapon choices and special qualities.",
+   "Flight, once-per-hour faerie-light form, and the nocturnal flying mount.",
+   "Fear glance on meeting an evil creature\u2019s gaze, priest casting, per-round spell-like powers and daily heal.",
+   "AD&D 25% magic resistance, specified half damage from cold, magical or dragon fire and poison gas, and double unenchanted cold-wrought iron damage dice.",
+   "The separate Table 44 damage versus Large targets. This equipped fixture uses the original damage for Small and Medium targets.",
+   "Applied GURPS traits for the exceptional mechanics and the final complete point cost."
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Salamander, Lesser": {
+  "kind": "creature",
+  "tier": 5,
+  "sha256": [
+   "4e9a61cac2e81ccde330996286db98a35fbea6ef5447e56b55db6abfa6c1ec45"
+  ],
+  "sheet": {
+   "hp": 11,
+   "max_hp": 11,
+   "ac": 12,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 1,
+   "saves": {
+    "fort": 0,
+    "ref": 0,
+    "will": 0
+   },
+   "system": "35",
+   "name": "Salamander, Lesser",
+   "reviewed": false,
+   "abilities": {
+    "Red-Hot Iron Spear": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 1,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 3,
+       "power_category": "two_hand",
+       "riders": [
+        {
+         "kind": "fire",
+         "value": 2
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "policy": [
+    "Red-Hot Iron Spear"
+   ],
+   "source": "Planescape Monstrous Compendium Appendix III, printed p. 92 (PDF p. 93), Salamander, Lesser, SHA-256 4e9a61cac2e81ccde330996286db98a35fbea6ef5447e56b55db6abfa6c1ec45",
+   "status": "translated from AD&D 2e",
+   "scope": "Tier 5 equipped creature with the named weapon routine.",
+   "resistance": {
+    "fire": "immune"
+   }
+  },
+  "actor": {
+   "speed": 30
+  },
+  "gurps": {
+   "ST": 10,
+   "DX": 11,
+   "IQ": 8,
+   "HT": 12,
+   "HP": 11,
+   "Will": 10,
+   "Per": 11,
+   "Move": 5,
+   "DR": 2,
+   "costs": {
+    "DX": 20,
+    "IQ": -40,
+    "HT": 20,
+    "HP": 2,
+    "Will": 10,
+    "Per": 15,
+    "DR": 10,
+    "Spear": 4
+   },
+   "attacks": [
+    {
+     "name": "Red-hot iron spear",
+     "skill": "Spear 12",
+     "damage": "thr+3 imp",
+     "reach": "1,2*",
+     "parry": 9,
+     "extra": "Fixed 2 burning on weapon contact."
+    }
+   ],
+   "tactics": "Closes for a single spear strike with a separate heat effect.",
+   "priced_subtotal": 41,
+   "build_scope": "Adjudicated baseline attributes and ordinary weapons. Exceptional immunities and delivery costs remain open."
+  },
+  "basis": [
+   "Other Editions queue rank 21. Planescape Monstrous Compendium Appendix III, printed p. 92 (PDF p. 93). Tier 5 (adjudicated CR 2).",
+   "Appendix III lists AC 8, THAC0 19, HD 2+2, movement 12, and 1 weapon attack. The selected common iron spear adds exactly 2 fire on that weapon hit. Fire immunity is separate.",
+   "Cold damage adds 1 per original die for the lesser only.",
+   "The AD&D Chassis uses AC 20 minus descending AC, attack 20 minus THAC0, floor mean d8 hit points plus listed bonuses, and movement rate times 2.5 feet rounded to 5. The fixed weapon enhancement is then added to attack and damage.",
+   "AD&D 2e Player\u2019s Handbook Table 44 printed p. 69 gives spear 1d6 versus Small/Medium and 1d8 versus Large.",
+   "The 3.5e SRD supplies weapon critical increments. The sourced fire packet uses its own type and does not multiply on a critical physical strike.",
+   "[ADJUDICATED] GURPS Basic Set B273 supplies the two-handed spear and B376 the Parry formula. The conditional weapon effect remains distinct from the base thrust damage. The receipt separates the priced subtotal from the incomplete build."
+  ],
+  "omitted": [
+   "Cold adds 1 damage per die. The sleep, hold and charm immunities are specific to spells.",
+   "The alternative iron sword, axe, dagger and mace.",
+   "The separate Table 44 damage versus Large targets. This equipped fixture uses the original damage for Small and Medium targets.",
+   "Applied GURPS traits for the exceptional mechanics and the final complete point cost."
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Salamander, Noble": {
+  "kind": "creature",
+  "tier": 3,
+  "sha256": [
+   "4e9a61cac2e81ccde330996286db98a35fbea6ef5447e56b55db6abfa6c1ec45"
+  ],
+  "sheet": {
+   "hp": 54,
+   "max_hp": 54,
+   "ac": 20,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 11,
+   "saves": {
+    "fort": 3,
+    "ref": 3,
+    "will": 3
+   },
+   "system": "35",
+   "name": "Salamander, Noble",
+   "reviewed": false,
+   "abilities": {
+    "+2 Metal Spear": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 13,
+       "dice": "1d6",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 3,
+       "power_category": "two_hand",
+       "enhancement": 2,
+       "riders": [
+        {
+         "kind": "fire",
+         "value": "1d6"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "policy": [
+    "+2 Metal Spear"
+   ],
+   "source": "Planescape Monstrous Compendium Appendix III, printed p. 92 (PDF p. 93), Salamander, Noble, SHA-256 4e9a61cac2e81ccde330996286db98a35fbea6ef5447e56b55db6abfa6c1ec45",
+   "status": "translated from AD&D 2e",
+   "scope": "Tier 3 equipped creature with the named weapon routine.",
+   "resistance": {
+    "fire": "immune"
+   }
+  },
+  "actor": {
+   "speed": 45
+  },
+  "gurps": {
+   "ST": 18,
+   "DX": 13,
+   "IQ": 17,
+   "HT": 14,
+   "HP": 18,
+   "Will": 15,
+   "Per": 14,
+   "Move": 7,
+   "DR": 4,
+   "costs": {
+    "ST": 80,
+    "DX": 60,
+    "IQ": 140,
+    "HT": 40,
+    "Will": -10,
+    "Per": -15,
+    "Move": 5,
+    "DR": 20,
+    "Spear": 12
+   },
+   "attacks": [
+    {
+     "name": "+2 metal spear",
+     "skill": "Spear 16, effective attack 18",
+     "damage": "thr+3 imp plus 2 Puissance",
+     "reach": "1,2*",
+     "parry": 11,
+     "extra": "Burning Attack 1d on weapon contact. Base cost 5 points before delivery."
+    }
+   ],
+   "tactics": "Makes the armed spear attack. The source tail hold requires the unarmed state.",
+   "priced_subtotal": 332,
+   "build_scope": "Adjudicated baseline attributes and ordinary weapons. Exceptional immunities and delivery costs remain open."
+  },
+  "basis": [
+   "Other Editions queue rank 22. Planescape Monstrous Compendium Appendix III, printed p. 92 (PDF p. 93). Tier 3 (adjudicated CR 12).",
+   "Appendix III lists AC 0, THAC0 9, HD 12 and movement 18. Select the listed +2 spear. Source Strength adds 4 physical damage and the hit adds 1d6 separate fire.",
+   "The listed second attack is the unarmed tail constriction. The armed routine uses only the spear. Source immunity to heat is bound as fire immunity. Cold damage stays normal.",
+   "The AD&D Chassis uses AC 20 minus descending AC, attack 20 minus THAC0, floor mean d8 hit points plus listed bonuses, and movement rate times 2.5 feet rounded to 5. The fixed weapon enhancement is then added to attack and damage.",
+   "AD&D 2e Player\u2019s Handbook Table 44 printed p. 69 gives spear 1d6 versus Small/Medium and 1d8 versus Large.",
+   "The 3.5e SRD supplies weapon critical increments. The sourced fire packet uses its own type and does not multiply on a critical physical strike.",
+   "[ADJUDICATED] GURPS Basic Set B273 supplies the two-handed spear and B376 the Parry formula. GURPS Magic pp. 65\u201366 supplies Accuracy to hit and Puissance to damage. The conditional weapon effect remains distinct from the base thrust damage. The receipt separates the priced subtotal from the incomplete build."
+  ],
+  "omitted": [
+   "Unarmed tail grip and 2d8+4 physical plus 1d6 fire each round while held.",
+   "Minimum +2 incoming weapon enchantment, including the AD&D DMG monster-equivalence rule. Magic resistance 25% and immunity to sleep, hold and charm spells.",
+   "Other spear configurations, including the source-listed +3 enhancement.",
+   "Six fire spells three times daily as a 10th-level wizard, daily conjure fire elemental, and the daily fire-protection removal for 2d4 rounds.",
+   "The separate Table 44 damage versus Large targets. This equipped fixture uses the original damage for Small and Medium targets.",
+   "Applied GURPS traits for the exceptional mechanics and the final complete point cost."
+  ]
+ }
+}

@@ -9,6 +9,9 @@ Names before ``vs`` fight names after it. Without ``vs`` the first name fights
 the rest. ``arik+codex-spell-haste`` gives a fighter any converted Codex
 spell, power, maneuver or metamagic feat (several with more ``+``);
 ``ogre-wfrp+mutation-vile`` gives it a converted WFRP mutation.
+``+mutation-crown-of-flesh=10`` resolves a recorded crown roll.
+``+mutation-rearranged-face=eye:2/7,nose:10`` records independent facial rolls.
+``+mutation-limb-transference=2:31/11,45/88`` uses an established count and roll pairs.
 ``python fight.py --list`` shows every name, including every creature the
 D35E import converts (``python fight.py arik owlbear``). Arik against Rilvyr is
 the dated measured pit with its scripted choices; every other pairing uses
@@ -142,10 +145,16 @@ def d35e_sheet(pack, name):
     return report, dict(speed=land or 30), notes
 
 
-def print_d35e_notes():
+def print_d35e_notes(state=None):
     # A --count run builds the fighters once a seed: each note prints once.
     for note in dict.fromkeys(TRANSLATION_NOTES):
         print("Translated source: " + note)
+    if state is not None:
+        for actor, sheet in zip(state["actors"], state["sheets"]):
+            for label, record in sheet["card"].get("noncombat", {}).items():
+                fields = record["fields"]
+                if fields.get("appearance_rolls"):
+                    print(f"{actor['id']} recorded {label} appearance as {fields['appearance']}")
     for note in dict.fromkeys(TABLE_NOTES):
         print("GM applies at the table: " + note)
     for name, notes in sorted(D35E_NOTES.items()):
@@ -391,7 +400,7 @@ def graft_table(report, donor_name):
     return [item["name"]]
 
 
-def graft_mutation(report, donor_name):
+def graft_mutation(report, donor_name, *, actor=None, base_fighter=None):
     """Give a fighter a converted WFRP mutation (``ogre-wfrp+mutation-vile``,
     scripts/importers/codex_recovered_warhammer.py): its card fragment joins
     the card (apply_fragment), so Fear points add to the fighter's total and
@@ -400,19 +409,69 @@ def graft_mutation(report, donor_name):
     values and is refused here (give it in a sheet file)."""
     from importers import codex_recovered_warhammer as wfrp
 
-    want = donor_name[len("mutation-"):]
+    want, declaration, rolls = donor_name[len("mutation-"):].partition("=")
     rows = [r for r in wfrp.rows() if r["fam"] == "wfrp_mutation" and slug(r["name"]) == want]
     if not rows:
         raise SystemExit(f"no WFRP mutation named {want!r}")
-    try:
-        parsed = wfrp.mutation_parsed(rows[0])
-        if parsed["attack"] or any(c["least"] != c["most"] for c in parsed["characteristics"]):
-            raise SystemExit(f"{rows[0]['name']} needs the fighter's attack or a rolled characteristic; "
-                             "give it in a sheet file")
-        fragment, receipt = wfrp.compile_row(rows[0])
-    except wfrp.Unsupported as exc:
-        raise SystemExit(f"{rows[0]['name']} does not convert: {exc.tag}")
+    row = rows[0]
     card = report["card"]
+    try:
+        fear = wfrp.fear_points(row)
+        review = translated.mutation_review(row, fear)
+    except ValueError as exc:
+        raise SystemExit(f"{row['name']}: {exc}") from exc
+    movement = review[0]["fields"].get("movement_increase") if review else None
+    if movement is None:
+        try:
+            parsed = wfrp.mutation_parsed(row)
+            if parsed["attack"] or any(c["least"] != c["most"] for c in parsed["characteristics"]):
+                raise SystemExit(f"{row['name']} needs the fighter's attack or a rolled characteristic; "
+                                 "give it in a sheet file")
+            fragment, receipt = wfrp.compile_row(row)
+        except wfrp.Unsupported as exc:
+            raise SystemExit(f"{row['name']} does not convert: {exc.tag}")
+    else:
+        fragment = {"fear_points": fear}
+    if review:
+        record, source = review
+        held = card.get("noncombat", {})
+        name = record["name"]
+        if name in held and record["fields"]["occurrence"] == "single":
+            raise SystemExit(f"{name} can occur only once")
+        record = copy.deepcopy(record)
+        if declaration:
+            try:
+                appearance = translated.mutation_appearance(record, rolls)
+            except ValueError as exc:
+                raise SystemExit(f"{name}: {exc}") from exc
+            record["fields"].update(appearance=appearance, appearance_rolls=rolls)
+        if movement is not None:
+            from importers.codex_warhammer_other_lib.statblock import speed_ft
+
+            gurps_move = card.get("system") == "gurps4"
+            if gurps_move:
+                previous_fear = sum(int(matched[1]) for label in card.get("abilities", {})
+                                    if (matched := wfrp.FEAR_LABEL.match(label)))
+                if previous_fear + fear >= 2:
+                    raise SystemExit(f"{name} still needs GURPS Unsettling combat resistance")
+                if actor is None or (before_m := card.get("basic_move")) is None:
+                    raise SystemExit(f"{name} needs the GURPS sheet's Basic Move")
+                speed_before = 3 * before_m
+                record["fields"]["movement_system"] = "gurps4"
+            else:
+                base_m = codex_warhammer_other.retained_movement(base_fighter)
+                if actor is None or base_m is None:
+                    raise SystemExit(f"{name} needs a source-pinned WFRP fighter Movement characteristic")
+                prior = sum(r["fields"].get("movement_increase", 0) for r in held.values()
+                            if r["family"] == "wfrp_mutation")
+                before_m = base_m + prior
+                speed_before = speed_ft(before_m)
+            if actor.get("speed") != speed_before:
+                raise SystemExit(f"{name} cannot reconcile the fighter's current ground speed")
+            after_m = before_m + movement
+            record["fields"].update(movement_before=before_m, movement_after=after_m)
+    elif declaration:
+        raise SystemExit(f"{rows[0]['name']} has no reviewed appearance chart")
     before = set(card.get("abilities", {}))
     card["abilities"] = dict(card.get("abilities", {}))
     wfrp.apply_fragment(card, fragment)
@@ -423,32 +482,59 @@ def graft_mutation(report, donor_name):
     policy = [k for k in card.get("policy") or [] if k not in gone]
     card["policy"] = first_or_last(policy, added, report["rules"])
     card["name"] = f"{card['name']} with {rows[0]['name']}"
-    LEFT_OUT.extend(f"{rows[0]['name']}: {x}" for x in receipt.get("omitted", []))
+    if review:
+        label, number = name, 1
+        while label in held:
+            number += 1
+            label = f"{name} ({number})"
+        card.setdefault("noncombat", {})[label] = record
+        if movement is not None:
+            if gurps_move:
+                card["basic_move"] = after_m
+                actor["speed"] = 3 * after_m
+            else:
+                actor["speed"] = speed_ft(after_m)
+        note_translation(name, source)
+    else:
+        LEFT_OUT.extend(f"{rows[0]['name']}: {x}" for x in receipt.get("omitted", []))
     return added
 
 
-def graft(report, donor_name):
+def graft(report, donor_name, *, actor=None, base_fighter=None):
     if donor_name.startswith("table-"):
         return graft_table(report, donor_name)
     if donor_name.startswith("mutation-"):
-        return graft_mutation(report, donor_name)
+        return graft_mutation(report, donor_name, actor=actor, base_fighter=base_fighter)
+    selector, service_declared, minutes = donor_name.partition("=") if donor_name.startswith("tr-") else (donor_name, "", "")
     for prefix, _title, _fn in ADDABLE:
-        if donor_name.startswith(prefix):
+        if selector.startswith(prefix):
             choices = addable(prefix)
-            row = choices.get(donor_name)
+            row = choices.get(selector)
             if row is None:
                 if prefix == "tr-":
-                    variants = [name for name in choices if name.startswith(donor_name + "-from-")]
+                    variants = [name for name in choices if name.startswith(selector + "-from-")]
                     if variants:
-                        raise SystemExit(f"{donor_name} has multiple source entries; choose {', '.join(variants)}")
+                        raise SystemExit(f"{selector} has multiple source entries; choose {', '.join(variants)}")
                 continue
+            if service_declared:
+                if "armour_service_bonus" not in row.get("table", {}).get("fields", {}):
+                    raise SystemExit(f"{row['name']} does not take armour service minutes")
+                try:
+                    service_minutes = int(minutes) if minutes.isascii() and minutes.isdecimal() else -1
+                except ValueError:
+                    service_minutes = -1
+                if service_minutes < 0:
+                    raise SystemExit(f"{row['name']} needs whole, nonnegative service minutes for today")
             if row.get("table"):
                 card = report["card"]
                 records = card.setdefault("noncombat", {})
                 if row["name"] in records:
                     raise SystemExit(f"{card['name']} already has a record named {row['name']}")
                 records[row["name"]] = copy.deepcopy(row["table"])
-                TABLE_NOTES.append(card["name"] + ": " + row["note"])
+                if service_declared:
+                    records[row["name"]]["fields"]["service_minutes"] = service_minutes
+                else:
+                    TABLE_NOTES.append(card["name"] + ": " + row["note"])
                 if prefix == "tr-":
                     note_translation(row["name"], row.get("receipt"))
                 return [row["name"]]
@@ -537,7 +623,8 @@ def sheet(name, pit_cards):
         base, *extras = name.split("+")
         report, actor = sheet(base, pit_cards)
         for extra in extras:
-            graft(report, extra)
+            graft(report, extra, actor=actor, base_fighter=base)
+        translated.apply_armour_service(report["card"])
         return report, actor
     if name in CAMPAIGN:
         report, actor = pit_cards[name]
@@ -558,10 +645,17 @@ def sheet(name, pit_cards):
         path = Path(name)
         if not path.is_file():
             raise SystemExit(f"no sheet file {name}")
-        report = characters.compile_files([path])
+        source, stamp = characters.sheets.read(path)
+        if "sources" in source:
+            report = characters.load(path)
+            report["inputs"] = [stamp]
+        else:
+            report = characters.compile_files([path])
         if report.get("errors"):
             raise SystemExit(f"{name}: " + "; ".join(map(str, report["errors"])))
-        return report, {}
+        card = report["card"]
+        move = card.get("basic_move") if card.get("system") == "gurps4" else None
+        return report, {} if move is None else {"speed": 3 * move}
     found = d35e_lookup(name)
     if found:
         report, actor, notes = d35e_sheet(*found)
@@ -1136,13 +1230,22 @@ def main(argv=None):
     if args.list or not args.fighters:
         print(list_text(), end="")
         return 0
-    side_a, side_b = teams([x if x.endswith(".json") else x.lower() for x in args.fighters])
+    fighters = []
+    for name in args.fighters:
+        base, separator, additions = name.partition("+")
+        if name.endswith(".json"):
+            fighters.append(name)
+        elif base.endswith(".json"):
+            fighters.append(base + separator + additions.lower())
+        else:
+            fighters.append(name.lower())
+    side_a, side_b = teams(fighters)
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
     if args.count == 1:
         trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python, gap=args.gap)
         if skipped:
             print("unresolved, skipped: " + "; ".join(skipped))
-        print_d35e_notes()
+        print_d35e_notes(final)
         if args.gm and TABLE_NOTES:
             input("Apply the table-resolved effects above, then press Enter for the fight log. ")
         print(f"{title}, seed {args.seed}, on the {engine}\n")
@@ -1150,6 +1253,7 @@ def main(argv=None):
         print(f"\nWinner: {winner(trace, final)}")
         return 0
     wins, seconds, engines, skipped = Counter(), [], Counter(), set()
+    final = None
     for seed in range(args.seed, args.seed + args.count):
         start = time.perf_counter()
         trace, final, unresolved, engine = run(side_a, side_b, seed, args.python, gap=args.gap)
@@ -1159,7 +1263,7 @@ def main(argv=None):
         skipped.update(unresolved)
     if skipped:
         print("unresolved, skipped: " + "; ".join(sorted(skipped)))
-    print_d35e_notes()
+    print_d35e_notes(final)
     print(f"{title}, seeds {args.seed}-{args.seed + args.count - 1}\n")
     print("| Winner | Fights | Share |\n|---|---:|---:|")
     for name, n in wins.most_common():

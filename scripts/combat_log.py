@@ -418,6 +418,8 @@ def line(trace, entry, bound=None):
         )
     if "effect" in e and "target" in e:
         return f"{name(trace, e['actor'])} → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
+    if "retest_ended" in e and e.get("reason") == "lost sight":
+        return f"{name(trace, e['actor'])} loses sight of the mutant and clears Unsettling"
     if "tester" in e and "target_number" in e:
         # A d100 test (abilities D100_TEST) or its retest (RETEST).
         what = e["test"].upper() + (f" ({e['kind']})" if e.get("kind") else "")

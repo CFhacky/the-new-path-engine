@@ -96,7 +96,7 @@ FIVE = {
 }
 FIELDS = set(
     "fighter_first_selections feat_selections proficiencies warblade_features stunned_dex_loss cp_ledger per_swing_power_cap slow_fall_ft reference_pins audit_feats free_hand training warblade_preparation passive_feats grapple survival_pool lethal_triggers fatigue_attack_ladder effect_immunities displacement_protections attribute_adjustments dex_denial_loss natural_limits forms initial_form contests save_context name system source status scope class attributes skills skill_ranks classes mastery bab level cp hp max_hp ac dr defense dodge repeat initiative saves features omitted pools abilities policy reviewed notes touch sr reactions prepared_limit traits native_hp native_skills native_attributes equipment inventory library parameters resistance progression source_dc class_level hd max_dex armor_bonus armor_check_penalty armor_category armor_proficiency armor_nonproficiency equipped_armour spell_level stat_mod proficiency legacy_saves edition_data loadout thac0 descending_ac ac_base speed combat_reflexes enhanced_parry parry_skill senses type characteristics armour alignment noncombat dr_bypass".split()
-)
+) | {"basic_move", "unnatural_toughness", "daemonic_toughness"}
 
 
 def unique(pairs):
@@ -414,6 +414,8 @@ def compile_sheet(source, overlay=None, *, catalog=None):
         for key in ("hp", "skills", "attributes"):
             if key in source[0]:
                 card.setdefault("native_" + key, source[0][key])
+        if "basic_move" in card:
+            integer(card["basic_move"], 0)
     if (
         "gurps4" in systems
         and not systems.intersection({"35", "hybrid"})

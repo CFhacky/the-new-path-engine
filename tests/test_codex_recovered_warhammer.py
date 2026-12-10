@@ -102,7 +102,7 @@ class Conversion(unittest.TestCase):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
             "wh40krp_weapon": 207, "wh40krp_armour": 119, "wfrp_gear": 55,
-            "wh40krp_gear": 32, "wh40krp_forcefield": 0, "wfrp_mutation": 106})
+            "wh40krp_gear": 32, "wh40krp_forcefield": 0, "wfrp_mutation": 108})
 
     def test_only_recovered_rows_are_claimed(self):
         import rule_sources
@@ -151,7 +151,7 @@ class Conversion(unittest.TestCase):
         base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
         tmp = ROOT / "tests" / "_recovered_mutant.json"
         rows = list(converted("mutation"))
-        self.assertEqual(len(rows), 106)
+        self.assertEqual(len(rows), 108)
         try:
             for row in rows:
                 fragment, receipt = m.compile_row(row, **FIXTURE, rolls=least_rolls(row))
@@ -444,7 +444,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 106)
+        self.assertEqual(count, 108)
 
 
 def invented(effect, fear="0"):

@@ -208,6 +208,168 @@ respiratory failure. Deathwatch lists Exceptional lungs and covers power
 armour air failure as well. Deliberately concealed implants still need
 discovery and scanner resolution.
 
+## Seven Fettered 40K attack powers
+
+The [source receipts](../scripts/importers/data/translated/40k-psychic-focus.json)
+pin seven distinct entries from the 386-key psychic/adversary queue. The
+construction 1.0.0 receipts use the Corpus Mass Translator pipeline and
+System Translator's FFG source, category, exchange-rate and calibration
+references. In all three source editions this Fettered slice halves base
+Psy Rating rounded up. The Focus Power Test adds +5 per effective point
+to Willpower, plus the individual power's modifier. A roll of 91 or higher
+fails. The source’s safe Fettered strength carries no Psychic Phenomena.
+
+| Rank | Entry and PDF page | Action | Source hit | Pen |
+|---:|---|---|---|---:|
+| 32 | Only War Assail, 235 | Half | 1d10 + PR Impact | 2 |
+| 60 | Black Crusade Bolt of Change, 219 | Half | PR d10 Energy | 9 |
+| 63 | Navis Primer Breathstealing Barrage, 95–96 | Full | 1d10 + PR Energy per bolt | 4 + target Fatigue |
+| 85 | Only War Crush, 235 | Half | 1d10 + PR Impact to Body after opposed Toughness | 2 |
+| 105 | Black Crusade Doombolt, 214 | Half | 1d10 + PR Energy per bolt | 8 |
+| 135 | Black Crusade Force Bolt, 226 | Half | 1d10 + 2 + 2 × PR Impact | 0 |
+| 136 | Rogue Trader Force Bolt, 172 | Half | 1d10 + 2 + 2 × PR Impact | 0 |
+
+A `translated_focus` sheet ability names the spell and exact `book` from
+the receipts, with `psy_rating` giving base PR. Half actions use the usual
+3.5e main action and Full actions use a stationary full-round action. The
+move, sight and range checks remain live. Assail and Black Crusade Force
+Bolt add +10 to Focus. The Rogue Trader edition of Force Bolt uses the
+unmodified check beyond the common rating bonus. The separate 3.5e weapon
+calibration doubles damage dice and flat damage additions while retaining
+the source's Armor Points and Toughness scale. On a valid direct hit,
+Penetration subtracts from Armour Points and leaves the target's remaining
+DR intact. Crush uses the body location. Other hits use the standing
+location chart when declared Armour Points differ by location. Aggregate
+DR with no armour breakdown is preserved and tagged in the trace.
+
+The barrage uses the source edition's degree convention and the effective
+rating cap. The currently supported route assigns successive bolts to the
+primary target. The Doom test retains two hits after a five on Focus would
+otherwise yield more. The Navis test adds two observed Fatigue to Pen 4,
+reduces Armour 7 to 1, leaves 3 other DR and deals 8 per packet. Bolt of
+Change at effective PR 3 rolls six calibrated dice. The retained test lands
+21 raw damage, reduces Armour 5 to zero and applies 18 after other DR.
+
+Black Crusade Core printed p. 149 (PDF p. 150) caps Felling at the target's
+Unnatural Toughness contribution for the current hit. Bolt of Change uses
+effective Psy Rating for this cap. The source-backed Flayed One card
+(printed p. 369, PDF p. 370) has T 45, Unnatural Toughness (4), and AP 6.
+At effective PR 3, Pen 9 removes all 6 AP, Felling removes 3 of the 4
+Unnatural Toughness points, and the remaining 5 soak reduces a 21-point
+hit to 16. The Apostate Paragon's single Unnatural Toughness point caps
+that same Felling at 1. Older cards without the trait breakdown retain
+their standing soak and report the missing Felling input. Saved packets
+without Felling still replay with their original soak. Temporary Unnatural
+Toughness modifiers and living-target Corruption remain open.
+
+The Black Crusade Daemonic trait excludes only its own Toughness bonus when
+the attack is psychic (printed p. 140, PDF p. 141). The stat-block importer
+now carries the separately named rank from 21 matching private export rows,
+19 with live soak bindings. The Mutilator still has no executable source
+weapon profile. The Burning Man (Tome of Fate printed p. 103, PDF p. 104)
+lists T 46, Unnatural Toughness (5), and Daemonic (2), which sum to 11,
+while its printed Total TB is 9. Its standing soak keeps that printed 9
+and the conflicting Daemonic contribution stays open.
+Ax’senaea (printed p. 359, PDF p. 360) has T 62, Unnatural Toughness (5),
+Daemonic (3), and 8 AP except the head. Bolt of Change at effective PR 3
+removes 8 AP with Pen 9, bypasses Daemonic 3, and removes 3 of the 5 Unnatural
+points with Felling. Base Toughness 6 and the remaining 2 Unnatural points
+reduce the retained 21-point hit to 13. Force Bolt with Pen 0 confirms that
+body AP 8 still applies and the unarmoured head has zero AP. Saved packets
+without the psychic marker retain their existing soak. The separate force
+weapon, holy attack, and Daemonic-attacker bypass cases remain open.
+
+Only War Crush applies Snare rated half effective Psy Rating rounded down
+after the foe fails its opposed Toughness test (printed p. 234, PDF p. 235).
+Only War's Snare rule (printed p. 173, PDF p. 174) then gives the foe an
+Agility test at −10 per rank. On failure, the foe cannot move or take
+ordinary actions and is helpless for the engine's active defense windows.
+On its own turn it can declare `escape_snare: s` or `escape_snare: ag`.
+That Strength or Agility check uses the same penalty. The default turn
+tries the higher known score. Successful escape frees it for subsequent
+turns. The Chaos Space Marine from *Enemies of the Imperium*, p. 116,
+has Agility 45 and Strength 51. At effective PR 3, the same roll of 38
+fails against Agility 35 and succeeds against Strength 41. Targets with no
+percentile Agility record keep their damage and
+produce a missing-input event. The Only War melee rule for helpless
+targets (printed p. 253, PDF p. 254), independently overlapping snares,
+and GURPS Snare remain open.
+
+Assail and the two Force Bolt editions now resolve knockback at 3, 4, and
+3 Degrees of Success respectively. A qualifying hit rolls 1d5 metres,
+moves the target away from the attacker along the clear ground line, and
+leaves it prone. A three-metre roll from 30 ft moves the target to 39.84 ft.
+Only War Assail and Black Crusade Force Bolt honor the source's discretionary
+large-target immunity when the scene declares it. The damage still resolves.
+Blocked paths, partial displacement, vertical paths, and restrained targets
+carry explicit movement gaps.
+
+The receipts also give adjudicated GURPS Will/HT checks, a 1d+2 equivalent
+for each source d10's mean, typed packets, and source action distinctions.
+All seven rows remain open for their recorded scopes. The principal gaps
+are Unfettered and Push, active Dodge, assignment across several targets,
+secondary saves and conditions, the original location-roll convention,
+and GURPS advantage or reserve costing. Rogue Trader p. 231 uses complete
+ten-point margins. Only War p. 31 and Black Crusade p. 37 count the initial
+success as a degree. Earlier Betrayal of Flesh requires distinct Machine
+and Daemonic exclusions and its target-centred area. Weirdboy Frazzle
+cannot use Fettered strength (Only War printed p. 368, PDF p. 369).
+[Focus Power regressions](../tests/test_40k_psychic_focus.py)
+
+### GURPS single-hit Focus
+
+A `gurps4` sheet with the same `translated_focus` selection now plays
+Assail, Bolt of Change, Crush, and both Force Bolt editions. It reads
+the caster's Will, with IQ as the sheet fallback, and applies
+`floor((source modifier + 5 × effective Psy Rating) / 10)`. Fettered
+uses half base Psy Rating rounded up. A source d10 becomes 1d6+2
+with the same 5.5 mean. The source's flat additions and Penetration
+remain in points. The retained single-hit route applies damage to
+Body armour and preserves other DR. A successful Assail test rolled
+5 on 1d6+5, reduced Body armour from 5 to 3 and dealt 4 HP after 3
+additional DR. A 17 on activation failed at effective Will 22.
+
+Crush uses Will against HT as a resisted ability. Basic Set B348–349
+and Powers p. 158 retain the defender's roll even on a critical
+activation. The retained test resisted a casting roll of 3 with an
+HT 16 resistance roll of 3. A separate successful contest dealt 4 HP.
+Both casts enforce source range and line of effect. The stationary
+action is playable. The GURPS Concentrate Step, other hit locations,
+barrage maneuvers, active Dodge, and downstream source riders remain
+in the open scopes. [GURPS Focus regressions](../tests/test_gurps_psychic_focus.py)
+
+## Follow-up single-target psychic bolts
+
+These source-pinned powers use the same 3.5e Fettered Focus check, half
+action, and 40K damage calibration. The Rogue Trader entry's Half Action
+comes from Table 6–4 (PDF p. 164). The edition-qualified spell selector
+keeps the two same-named Psychic Screams distinct.
+
+| Rank | Source and PDF page | Willpower modifier before PR | Source damage | Armour |
+|---:|---|---:|---|---|
+| 255 | Black Crusade Psychic Scream, 225 | −20 | 1d10 + 2 × PR Explosive | Always head, ordinary AP bypassed, warded AP retained |
+| 256 | Rogue Trader Psychic Scream, 165 | +0 | 1d10 + PR Impact | Worn AP bypassed |
+| 258 | Only War Psychic Shriek, 238 | +0 | 1d10 + 2 + 2 × PR Explosive | Pen 0 |
+| 308 | Only War Spontaneous Combustion, 235 | +10 | 1d10 + 2 + 2 × PR Energy | Pen 0 |
+
+Black Crusade Warp Weapon (PDF p. 153) preserves warded armour and
+Toughness. At effective PR 3 against head AP 8 and 3 non-armour DR, the
+retained 20-point Black Crusade hit deals 17 through ordinary armour and
+9 through warded armour. A hit that also triggers the engine's critical
+resolver keeps the same head location. The Rogue Trader hit has unqualified armour
+bypass and retains 3 non-armour DR on its own 14-point Impact packet.
+The two Only War packets roll the same calibrated `2d10+16` at effective
+PR 3 and keep their distinct damage types and Focus modifiers. Each
+entry retains its exact secondary rules in the
+[source receipts](../scripts/importers/data/translated/40k-psychic-focus.json).
+Shocking, Rogue Trader's separate Stun check, Concussive's Stun and Prone,
+and Flame ignition and vehicle effects remain open. Warp Weapon's
+separate force-field and cover-AP interactions also remain open.
+Rogue Trader's awareness-only targeting alternative remains open. Black
+Crusade and Only War require line of sight for these Psychic Bolts.
+The receipts provide GURPS equivalents. Live GURPS bindings for this
+group remain open.
+
 ## Seven weapon boons from the Almanac
 
 The 5e queue's Mordenkainen’s Almanac of Adventurers spells below were
@@ -224,26 +386,35 @@ catalog and its exchange rates. Spell Compendium's Weapon of Energy is a
 | Rank | Source spell | Slot | D&D 3.5e rider | GURPS 4e rider |
 |---:|---|---:|---|---|
 | 377 | Fire Boon | 1 | 1d6 fire | 1d burning |
-| 381 | Force Boon | 3 | 1d8 force | 1d+1 crushing force, Armor Divisor (2) |
+| 381 | Force Boon | 3 | 1d8 force | 1d+1 crushing force without an armour divisor |
 | 387 | Ice Boon | 1 | 1d6 cold | 1d cold burning |
 | 391 | Lightning Boon | 1 | 1d6 electricity | 1d electrical burning |
 | 396 | Necrotic Boon | 2 | 1d6 negative | 1d toxic necrosis |
-| 398 | Psychic Boon | 3 | 1d8 psychic | 1d+1 psychic toxic |
-| 417 | Thunder Boon | 2 | 1d6 sonic | 1d sonic crushing |
+| 398 | Psychic Boon | 3 | 1d8 untyped, mind-affecting | 1d+1 Fatigue, Will-resisted (adjudicated) |
+| 417 | Thunder Boon | 2 | 1d6 sonic | 1d crushing plus a Hearing Affliction build still open |
 
 Register a sheet ability as `translated_boon` with the spell name and
 its `book` as recorded in the [source table](../scripts/importers/data/translated/5e-weapon-boons.json).
-Supply the effective `spell_level`, a `cost` naming the one real slot
-spent, and the caster's `concentration` bonus. A swift cast touches the
-item in the currently equipped sourced form. A declared attack uses the
-rider only when its allowed forms identify that same item. Stowing and
+Supply the effective `spell_level` and a `cost` naming the one real slot
+spent. Fragile boons also need the caster's `concentration` bonus. A standard action touches
+the item in the currently equipped sourced form. These spells materially
+change the encounter, so the campaign dictionary's bonus-action rule gives
+them a standard action. The cast and a standard weapon attack cannot share
+that action. Retained fights keep the historical rules saved with the trace.
+[Campaign conversion dictionary](https://app.notion.com/p/3b7e821484b0812a84aec9dc36ae34cc)
+
+A declared attack uses the rider only when its allowed forms identify
+that same item. Stowing and
 redrawing it retains the rider during its ten rounds. Switching to a
 different weapon leaves that weapon's damage and dice ordinary.
 
-The 3.5e translation keeps the latest boon per caster. Damage uses the
-existing turn-close concentration watch, with DC 10 + damage taken +
-effective spell level. A failed check, incapacitation, or expiry removes
-the boon. Extra damage is a separate typed packet and follows the 3.5e
+Fire, Ice, and Lightning use a fixed ten-round duration under the campaign
+dictionary's fixed-duration counterpart rule and Spell Compendium p. 236.
+The other four keep the current one-boon fragility checks. Their injury DC
+is 10 + damage taken + effective spell level. Failed checks, incapacitation,
+or expiry remove fragile boons. Psychic's rider honors mind-affecting
+immunity and leaves the weapon's ordinary damage intact. Extra damage is
+a separate packet and follows the 3.5e
 critical hit convention. In GURPS, the adjudicated Imbue analogue uses
 one Concentrate maneuver to touch the weapon and holds for up to 60 s.
 The campaign’s Follow-Up convention applies to the named carrier weapon.
@@ -257,7 +428,8 @@ GURPS point costing remain open. Necrotic now decreases a separate target's
 maximum by the whole applied lethal hit, including its physical damage.
 The measured permanent loss survives the handoff and is distinct from
 temporary Constitution when applying the record to a character sheet.
-Shared HP tracks, nonlethal hits, and a maximum reaching zero remain open.
+Shared HP tracks, nonlethal hits, a maximum reaching zero, undead healing,
+and Death Ward distinctions remain open.
 A Thunder hit on a clear ground path moves the target five feet directly
 away from the weapon strike without a separate save. The push checks the terrain and enters
 areas. Remaining swings stop if the target is out of reach. Collision,
@@ -365,20 +537,129 @@ photon flash. The test exercises the tagged defense gate. The actual
 grenade blindness effect, thermal identification, applicable craftsmanship
 disguises and acquisition costs remain open in the relevant receipts.
 
+## WFRP Fear from cosmetic mutations
+
+Four [Tome of Corruption receipts](../scripts/importers/data/translated/wfrp-fear-mutations.json)
+cover Crown of Flesh (rank 118), Limb Transference (198), Rearranged Face
+(246), and Transparent Skin (278). Each uses the ordinary `mutation-`
+loader and the source's cumulative Fear rules. The Fear 1 tier grants
+Menacing and its bonuses to Intimidate and Torture. The checked 3.5e and
+GURPS values are +2 and +1. Stacking two Fear points replaces Menacing
+with Unsettling.
+
+Transparent Skin tests the selected enemy's d100 Willpower on opening
+visual contact. Its next turn clears the penalty without a reroll if it
+has lost visual contact. Blindsight alone does not trigger the effect.
+All-enemy first sight, expiration between turn boundaries, and target-system
+saves remain open.
+Crown of Flesh and Rearranged Face resolve the original appearance charts
+from retained d10 faces, including each independent face feature and the
+conditional front-face roll. `mutation-rearranged-face=eye:2/7,nose:10`
+resolves the eye at front middle and the nose at the neck. The fight
+reports the result without a GM prompt when those faces are supplied.
+Limb Transference resolves declared body and destination pairs, retaining
+the printed 36–44 gap, roll 100, and unresolved odd-count rounding.
+
+### WFRP Movement mutations
+
+The [Movement receipts](../scripts/importers/data/translated/wfrp-movement-mutations.json)
+pin all eight source variants for Animalistic Legs (rank 85), Fast (160),
+and Long Legs (199). The mutation reads the printed Movement value from
+the source-matched fighter and increments it by 1 before applying the
+existing conversion table. A bandit goes from M4 and 30 ft to M5 and
+40 ft. A second acquisition of Fast gives M6 and 45 ft. Tests reject
+movement past the resulting limit and verify that changes to Movement
+preserve each entry's Fear rating and acquisition limits.
+GURPS records +1 Basic Move [5] as an adjudicated equivalent. Fast and
+Long Legs now apply it to the unencumbered ground movement of a compiled
+`gurps4` sheet with an explicit `basic_move`. A Basic Move 5 sheet goes
+from 15 to 18 ft. Taking a path to the compiled `.json` through the normal
+fight command also works for the GURPS Focus conversions. GURPS encumbrance
+recalculation and Animalistic Legs' target-system Fear and alternate
+acquisition roll remain open.
+
+## Planescape named weapon variants
+
+The first [Other Editions receipts](../scripts/importers/data/translated/planescape-named-weapons.json)
+cover Shiere (rank 4) and the Lesser and Noble Salamanders (ranks 21–22).
+The source entries specify weapon-dependent attacks, and the tested
+variants choose documented equipment. Descending AC and THAC0 use
+the existing AD&D intake thresholds. Hit points use the named average
+d8 fixture, and weapon dice use the 2e table for a small or medium target.
+
+| Entry | Source page | Tested variant | AC / HP / move |
+|---|---:|---|---|
+| Shiere | Appendix II 35 | +3 longsword, two attacks at +10 with 1d8+9 | 24 / 48 / 40 ft |
+| Lesser Salamander | Appendix III 92 | Iron spear at +1 for 1d6, plus 2 fire on contact | 12 / 11 / 30 ft |
+| Noble Salamander | Appendix III 92 | +2 spear at +13 for 1d6+6, plus 1d6 fire on contact | 20 / 54 / 45 ft |
+
+The retained Rust fight includes all three fighters. Separate tests
+proved that a contacted hit can deal heat after physical DR reduces the
+weapon damage to zero, and that a miss or successful Parry gives no heat.
+The heat resolves in the same strike, including the strike that ends the
+encounter. A Noble critical tripled 9 physical damage and added the fire
+die's 5 once, for 32.
+Shiere's tested Magic Missile immunity prevents the SRD spell without
+rolling damage. A separate force packet still deals its 3 damage.
+The receipts include GURPS builds and preserve exceptional abilities,
+alternative weapons and sizes as open mechanics.
+
+### Rilmani, Tso, and elemental homunculi
+
+The [Rilmani and Tso receipts](../scripts/importers/data/translated/planescape-rilmani-tso.json)
+cover Argenach (rank 18), Aurumach (19), and Tso (29). Argenach uses one
++12 sword strike for 1d8+10 or one +12 fist strike for 1d10. Aurumach
+has three +17 sword attacks at 1d10+11 or three +14 fists at 2d8. The
+weapon enhancement is counted once in the printed bonuses. The AC 19
+Tso staff variant has two claws, a bite, and its staff in one full-round
+action. The retained damage sequence was 2, 3, 4, and 5. Its shield
+loadout and poison and paralysis remain open, as do exceptional Rilmani
+defences and powers.
+
+The [elemental homunculus receipts](../scripts/importers/data/translated/planescape-elemental-homunculi.json)
+cover the Breather (rank 8) and Skin (9). The declared ash Breather
+protects breathing while held by the mouth. A fire-keyed worn Skin
+suppresses fire exposure damage to the wearer and leaves AC and DR
+unchanged. The scene tests verify the declared active interval and
+preserve exposure rolls after it ends. Alternate elemental variants,
+life and repair tracking, other Breather media, and the Skin's hit
+interception and exposure of outer equipment remain open.
+
+## Armour-Monger daily service
+
+The [Armour-Monger receipts](../scripts/importers/data/translated/40k-armour-monger.json)
+cover Black Crusade (talent rank 11), Deathwatch (12), and Only War (13).
+Each requires at least 60 minutes of the wearer's own daily maintenance.
+Black Crusade and Deathwatch improve normally protected locations by 2 AP.
+Only War improves them by 1 AP. A source-qualified `tr-armour-monger`
+selector accepts `=60` to record the opening day's service time.
+
+The tests compared 59 and 60 minutes separately for all three versions.
+At 60 minutes, Black Crusade Body AP 5 became 7, while the unprotected
+head stayed at zero. The retained Rust fight reduced the enhanced Body
+7 to 5 with Pen 2 and preserved 3 other DR, for total soak 8. A separate
+GURPS sheet applied Only War's +1 to worn DR and preserved its AC.
+Daily completion tracking, acquisition gates and GURPS pricing are open.
+
 ## Current queue coverage
 
-These batches cover 78 of the 2,763 distinct saved keys, including seven
-Almanac weapon boons. There are 2,685 keys outside these batches, including
-the two original partial drafts.
+These batches cover 107 of the 2,763 distinct saved keys. There are 2,656
+keys outside these batches, including the two original partial drafts.
+Of these 107 source-bound entries, 67 have an open mechanic recorded in
+their receipts. The other 40 have no
+recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
+The corpus coverage command reports `translated_partial` and includes
+the receipt's unfinished mechanics in that row's `gap` field. The
+installed and tested part remains available to the fight or scene loader.
 
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
 | 40K arms and armour | 493 | 16 | 477 |
 | 40K gear | 275 | 24 | 251 |
-| 40K psychic powers and adversaries | 386 | 0 | 386 |
-| 40K talents | 549 | 23 | 526 |
+| 40K psychic powers and adversaries | 386 | 11 | 375 |
+| 40K talents | 549 | 26 | 523 |
 | D&D 5e | 423 | 7 | 416 |
-| Other editions | 341 | 0 | 341 |
-| WFRP | 296 | 8 | 288 |
-| **Total** | **2,763** | **78** | **2,685** |
+| Other editions | 341 | 8 | 333 |
+| WFRP | 296 | 15 | 281 |
+| **Total** | **2,763** | **107** | **2,656** |

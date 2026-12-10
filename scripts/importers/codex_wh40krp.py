@@ -347,9 +347,11 @@ def creature_card(entry):
     if ch.get("t") is None:
         raise Unsupported("source: no Toughness in the stat block")
     omitted = []
+    trait = s["unnatural"].get("t")
+    derived_tb = statblock.bonus(ch["t"], tuple(trait) if trait else None)
     tb = s.get("total_tb")
     if tb is None:
-        tb = statblock.bonus(ch["t"], tuple(s["unnatural"]["t"]) if s["unnatural"].get("t") else None)
+        tb = derived_tb
     agb = statblock.bonus(ch.get("ag") or 0,
                           tuple(s["unnatural"]["ag"]) if s["unnatural"].get("ag") else None)
     ap = s.get("armour")
@@ -501,6 +503,18 @@ def creature_card(entry):
             f"{k.upper()} {v if v is not None else '-'}" for k, v in ch.items())
             + f", Wounds {s['wounds']}, AP {ap}, TB {tb}"],
     }
+    unnatural = derived_tb - ch["t"] // 10
+    if trait and unnatural > 0 and tb >= derived_tb:
+        card["unnatural_toughness"] = {
+            "bonus": unnatural,
+            "source": card["source"],
+        }
+    daemonic = s.get("daemonic_rank", 0)
+    if daemonic > 0:
+        if daemonic <= tb - derived_tb:
+            card["daemonic_toughness"] = {"bonus": daemonic, "source": card["source"]}
+        else:
+            card["omitted"].append("Daemonic Toughness rank conflicts with printed Total TB")
     return card, dict(speed=move)
 
 
@@ -556,12 +570,13 @@ def build_adversaries(rows, repairs=None):
         if r["fam"] != "wh40krp_adversary" or not r.get("full"):
             continue
         k = row_key(r["fam"], r["book"], r["name"])
-        stats = statblock.parse(r.get("f") or {}, r["full"])
+        black_crusade = fold(r["book"]).startswith("black crusade ")
+        stats = statblock.parse(r.get("f") or {}, r["full"], black_crusade=black_crusade)
         entry = dict(name=r["name"], book=r["book"], page=r.get("page"), sha256=digest(r["full"]),
                      stats=stats)
         item = repairs.get(k)
         if stats.get("wounds") is None and _source_repair.applies(item, r["full"]):
-            fixed = statblock.parse(r.get("f") or {}, item["text"])
+            fixed = statblock.parse(r.get("f") or {}, item["text"], black_crusade=black_crusade)
             if fixed.get("wounds") is not None:
                 entry["stats"] = fixed
                 entry["repair"] = _source_repair.receipt(item)
