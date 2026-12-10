@@ -124,7 +124,8 @@
   "boon": {
    "level": 2,
    "damage_type": "negative",
-   "die": 6
+   "die": 6,
+   "hit_effect": "max_hp_loss"
   },
   "gurps": {
    "trait": "Imbue analogue [ADJUDICATED]",
@@ -138,12 +139,13 @@
    "Queue rank 396. Mordenkainen’s Almanac of Adventurers chapter 7, printed p. 80, PDF p. 82, and matching private Codex block digest.",
    "The source uses a bonus action, touch, verbal and somatic components, and weapon-specific extra damage for up to one minute. The 3.5e conversion uses a swift cast and ten rounds.",
    "Spend one supplied slot of at least level 2. Deal 1d6 extra negative damage per successful hit, and add one die per two effective slot levels above the base. This is a separate typed damage rider and uses the 3.5e extra-damage convention on critical hits.",
-   "For the transferred duration use 3.5e Concentration with DC 10 + damage taken + effective spell level. Keep only the most recent weapon boon for the caster. This conversion preserves attacking during the spell’s lifespan."
+   "For the transferred duration use 3.5e Concentration with DC 10 + damage taken + effective spell level. Keep only the most recent weapon boon for the caster. This conversion preserves attacking during the spell’s lifespan.",
+   "The whole applied lethal hit reduces the separate target’s maximum HP again by that amount, without dealing a second packet. A cumulative loss marker survives an encounter handoff independently of a temporary Constitution maximum."
   ],
   "omitted": [
    "Spells may affect other wielders and additional weapons. The engine currently supports one sourced weapon presently equipped by the caster.",
    "Weapon-bound reactions and transfer to a different bearer remain open. The translated duration uses an active one-boon limit; the roster does not identify every other concentration effect for mutual exclusion.",
-   "The total damage of this hit permanently reduces the struck creature’s maximum HP; that lasting max-HP change is not bound."
+   "Maximum-HP loss is bound for lethal hits with a distinct HP track and a positive remaining maximum. Shared HP, nonlethal packets, and hits that would reduce a maximum to zero need adjudication."
   ]
  },
  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|PsycHIc BOON": {

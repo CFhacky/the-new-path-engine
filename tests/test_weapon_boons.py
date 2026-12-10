@@ -11,7 +11,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
 
 import fight
 from native_gate import NATIVE, kernel
-from scripts import abilities
+from scripts import abilities, encounter_handoff
 from scripts.importers import translated
 from test_characters import card
 
@@ -166,3 +166,44 @@ class WeaponBoons(unittest.TestCase):
         self.assertEqual(pushed["reason"], "blocked forced route")
         self.assertEqual(final["actors"][1]["position"], [5, 0, 0])
         self.assertEqual(final["units"][1]["native"]["hp"], 93)
+
+    def test_necrotic_reduces_maximum_by_the_full_applied_hit(self):
+        for immune, expected_damage in ((False, 7), (True, 5)):
+            with self.subTest(immune_to_negative=immune):
+                state = self.fixture(ORDINARY_HIT + [[6, 2]], spell="Necrotic Boon", level=2)
+                if immune:
+                    state["sheets"][1]["card"]["resistance"] = {"negative": "immune"}
+                final, log = self.both(state, dict(main="Sword", swift="Cast Boon", target="Guard"))
+                strike = self.strike(log)
+                expected_maximum = 100 - expected_damage
+                self.assertEqual(strike["necrotic_boon"],
+                                 dict(damage=expected_damage, before=100, after=expected_maximum))
+                guard = final["units"][1]
+                self.assertEqual((guard["native"]["hp"], guard["native"]["max_hp"], guard["permanent_hp_loss"]),
+                                 (expected_maximum, expected_maximum, expected_damage))
+
+    def test_necrotic_maximum_and_cumulative_loss_survive_the_real_handoff(self):
+        state = self.fixture(ORDINARY_HIT + [[6, 2]], spell="Necrotic Boon", level=2)
+        plan = dict(main="Sword", swift="Cast Boon", target="Guard")
+        trace, final, initial = fight.combat_log.record(state, lambda *_: [plan], limit=1, retained=True)
+        record = encounter_handoff.export(trace, initial, final, authority="simulation", encounter="Necrotic Boon")
+        self.assertEqual(record["actors"][1]["permanent_hp_loss"], {"before": 0, "after": 7})
+        opening = self.fixture([], spell="Necrotic Boon", level=2)
+        next_fight = encounter_handoff.load(record, opening, authority="simulation")
+        guard = next_fight["units"][1]
+        self.assertEqual((guard["native"]["max_hp"], guard["permanent_hp_loss"]), (93, 7))
+        self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
+
+    def test_necrotic_records_cases_that_need_a_maximum_hp_ruling(self):
+        for status, reason in (("nonlethal", "nonlethal damage"), ("intrinsic-zero", "maximum would reach zero")):
+            with self.subTest(status=status):
+                state = self.fixture(ORDINARY_HIT + [[6, 2]], spell="Necrotic Boon", level=2)
+                if status == "nonlethal":
+                    state["sheets"][0]["rules"]["Sword"]["effects"][0]["nonlethal_packets"] = ["base"]
+                else:
+                    state["units"][1]["con_hp"] = 93
+                final, log = self.both(state, dict(main="Sword", swift="Cast Boon", target="Guard"))
+                guard = final["units"][1]
+                self.assertEqual(self.strike(log)["necrotic_boon"], dict(damage=7, before=100, reason=reason))
+                self.assertEqual(guard["native"]["max_hp"], 100)
+                self.assertNotIn("permanent_hp_loss", guard)

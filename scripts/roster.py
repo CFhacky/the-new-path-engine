@@ -563,6 +563,27 @@ class Turn(a.Turn):
         reach = effect.get("max_range", math.inf) if effect.get("ranged") else self.people[i].get("reach", 5)
         return self.distance(i) > reach
 
+    def weapon_boon_maximum(self, j, event):
+        """Necrotic Boon uses this strike's settled damage against a distinct HP track."""
+        damage = event.get("damage_dealt", 0) + event.get("fury", {}).get("bonus_damage", 0)
+        if damage <= 0:
+            return
+        w = self.d[j]
+        before = w.max_hp
+        unit = self.u[j]
+        result = dict(damage=damage, before=before)
+        if self.people[j].get("shared_hp") or any(x.get("shared_hp") == self.ids[j] for x in self.people):
+            result["reason"] = "shared HP maximum"
+        elif event.get("nonlethal_damage"):
+            result["reason"] = "nonlethal damage"
+        elif damage >= min(before, before - unit.get("con_hp", 0)):
+            result["reason"] = "maximum would reach zero"
+        else:
+            w.max_hp -= damage
+            unit["permanent_hp_loss"] = unit.get("permanent_hp_loss", 0) + damage
+            result["after"] = w.max_hp
+        event["necrotic_boon"] = result
+
     def maintain_weapon_boons(self):
         for i, unit in enumerate(self.u):
             boon = unit.get("weapon_boon")

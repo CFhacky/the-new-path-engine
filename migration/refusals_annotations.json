@@ -95,6 +95,12 @@
    "reference": "Active Almanac weapon boons carry typed damage, bounded duration, the source action, and a resolved physical weapon identity. Both engines constrain the effect and validate the saved state. The source action must cast the boon directly."
   },
   {
+   "id": "permanent-hit-point-loss",
+   "match": "^invalid permanent HP loss$",
+   "scope": "input guard",
+   "reference": "A permanent HP loss counter must be a nonnegative integer. The source injury and handoff transfer change it using measured loss, separately from temporary Constitution."
+  },
+  {
    "id": "defender-flags",
    "match": "^defender\\ \\{k\\}$",
    "context": "all_out",

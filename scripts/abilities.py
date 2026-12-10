@@ -1884,10 +1884,11 @@ def validate_effect(e, pools, depth=0):
     if op == "weapon_boon":
         require(depth == 0, "a weapon boon must be cast directly")
         required = {"op", "kind", "value", "rounds", "level", "concentration"}
+        secondary = {"sonic": "push_5", "negative": "max_hp_loss"}
         require(required <= set(e) <= required | {"hit_effect"}
                 and e["kind"] in ("fire", "cold", "electricity", "force", "negative", "psychic", "sonic")
                 and re.fullmatch(r"[1-5]d[68]", e["value"]) is not None
-                and ("hit_effect" not in e or e["kind"] == "sonic" and e["hit_effect"] == "push_5"),
+                and ("hit_effect" not in e or e["kind"] in secondary and secondary[e["kind"]] == e["hit_effect"]),
                 "invalid typed weapon boon")
         integer(e["rounds"], 1, 10)
         integer(e["level"], 1, 9)
@@ -3815,6 +3816,9 @@ class Turn:
     def weapon_boon_contact(self, i, j, effect):
         return False
 
+    def weapon_boon_maximum(self, j, event):
+        pass
+
     def start_effects(self, i):
         pass
 
@@ -5421,6 +5425,9 @@ class Turn:
                 event["defense_note"] = method + " " + event["defense_note"].split(" ", 1)[1]
             if slot in e.get("flurry_slots", []):
                 event["flurry"] = True
+            boon_hit = e.get("_boon_rider", {}).get("hit_effect") if "dmg_rolls" in event else None
+            if boon_hit == "max_hp_loss":
+                self.weapon_boon_maximum(j, event)
             self.survive(j)
             t.all_out = was
             t.critical_immune = old_immune
@@ -5430,8 +5437,7 @@ class Turn:
             if event.get("defense_rolled") and "casting" in self.u[j]:
                 self.u[j]["casting"]["distracted"] = True
             self.struck(i, j, event, e)
-            displaced = ("dmg_rolls" in event and e.get("_boon_rider", {}).get("hit_effect") == "push_5"
-                         and self.weapon_boon_contact(i, j, e))
+            displaced = boon_hit == "push_5" and self.weapon_boon_contact(i, j, e)
             if self.adaptive(j):
                 u["incoming"] = u.get("incoming", 0) + 1
             if self.form(j).get("limb") in t.crippled:
