@@ -3,11 +3,14 @@
 import copy
 import json
 from pathlib import Path
+import subprocess
 import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
+import combat_log as log_trace  # noqa: E402
+import encounter_handoff as handoff  # noqa: E402
 import fight  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 import roster  # noqa: E402
@@ -98,6 +101,62 @@ class ForceField(unittest.TestCase):
         self.assertEqual(json.dumps(native_log, sort_keys=True), json.dumps(log, sort_keys=True))
         self.assertFalse([e for e in log["events"] if "force_field" in e])
         self.assertEqual(state["units"][1]["native"]["hp"] - reference["units"][1]["native"]["hp"], 4)
+
+    def test_overload_carries_through_a_committed_handoff(self):
+        for name, group, overload, protection in (
+            ("iron-halo", "tr.iron_halo", 1, 25),
+            ("refractor-field", "tr.refractor_field", 5, 15),
+        ):
+            with self.subTest(name=name):
+                state, _ = fight.build(["hobgoblin"], [f"troll+tr-{name}"], 0)
+                state.update(order=[0, 1], tape=[[20, 17], [100, overload]], cursor=0)
+                plan = {"main": "Longsword"}
+                with bridge.native(self.exe, "replay"):
+                    trace, final, initial = log_trace.record(
+                        state, lambda _state, _history: [plan], limit=1,
+                        step=bridge.turn, retained=True)
+                    _, replayed = handoff.committed(trace, initial, bridge.turn)
+                self.assertEqual(log_trace.digest(final), log_trace.digest(replayed))
+                record = handoff.export(trace, initial, replayed,
+                                        authority="simulation", encounter="field overload")
+                actor = record["actors"][1]
+                self.assertEqual(actor["resources"]["pools"][group]["current"], 0)
+                self.assertEqual(actor["spent"]["external"], {group: 1})
+                self.assertEqual(actor["resources"]["pools"][group]["reset"], "manual")
+
+                opening, _ = fight.build(["hobgoblin"], [f"troll+tr-{name}"], 1)
+                loaded = handoff.load(record, opening, authority="simulation")
+                self.assertFalse(any(m["group"] == group for m in loaded["units"][1]["mods"]))
+                loaded.update(order=[0, 1], tape=[[20, 17], [6, 6], [6, 6], [6, 6], [8, 2]], cursor=0)
+                with bridge.native(self.exe, "replay"):
+                    _, attack = bridge.turn(loaded, plan)
+                self.assertFalse(any("force_field" in e for e in attack["events"]))
+                self.assertTrue(any(e.get("damage_dealt", 0) > 0 for e in attack["events"]))
+
+                with self.assertRaisesRegex(ValueError, "needs the source"):
+                    handoff.intervene(record, by="Fixture GM", kind="restore",
+                                      actor=actor["id"], pool=group, note="Recovered in fixture.")
+                handoff.intervene(record, by="Fixture GM", kind="restore", actor=actor["id"],
+                                  pool=group, source="Fixture repair receipt 1",
+                                  note="Passed the sourced repair check before re-equipping.")
+                reports = copy.deepcopy(opening["sheets"])
+                reports[1]["card"]["pools"][group]["current"] = 0
+                request = dict(version=1, scope="simulation", start=dict(
+                    reports=reports, actors=opening["actors"], seed=1, scoped=True))
+                response = subprocess.run([str(self.exe)], input=json.dumps(request) + "\n",
+                                          text=True, encoding="utf8", capture_output=True, check=True)
+                depleted = json.loads(response.stdout)["state"]
+                self.assertEqual(depleted["units"][1]["left"][group], 0)
+                self.assertFalse(any(m["group"] == group for m in depleted["units"][1]["mods"]))
+                repaired = handoff.load(record, depleted, authority="simulation")
+                self.assertEqual(repaired["units"][1]["left"][group], 1)
+                self.assertEqual(actor["resources"]["pools"][group]["current"], 0)
+                self.assertEqual(repaired["units"][1]["native"]["hp"], actor["injury"]["hp"])
+                repaired.update(order=[0, 1], tape=[[20, 17], [100, protection]], cursor=0)
+                with bridge.native(self.exe, "replay"):
+                    _, defended = bridge.turn(repaired, plan)
+                self.assertTrue(any(e.get("force_field") == group and e["stopped"]
+                                    for e in defended["events"]))
 
     def test_normal_fight_and_single_equipped_field(self):
         trace, _, _, engine = fight.run(["hobgoblin"], ["troll+tr-refractor-field"], 0)

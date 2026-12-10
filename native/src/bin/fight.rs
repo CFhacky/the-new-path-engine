@@ -312,7 +312,16 @@ fn add_rule(f: &mut Fighter, label: &str, mut rule: J, addition: &J) -> Result<(
     card.set("abilities", abilities);
     let mut pools = J::Obj(pairs(card.get("pools")));
     for (pool, spec) in pairs(addition.get("pools")) {
-        if !pools.has(&pool) {
+        if let Some(old) = pools.get(&pool) {
+            let definition = |value: &J| {
+                let mut fields = value.clone();
+                remove(&mut fields, "current");
+                to_value(&fields)
+            };
+            if !py_eq(&definition(old), &definition(&spec)) {
+                return Err(format!("{label} conflicts with the existing pool {pool}"));
+            }
+        } else {
             pools.set(&pool, spec);
         }
     }

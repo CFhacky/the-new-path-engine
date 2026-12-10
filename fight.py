@@ -64,6 +64,7 @@ from importers import codex_other_editions  # noqa: E402
 from importers import codex_recovered_other  # noqa: E402
 from importers import translated  # noqa: E402
 from importers import _codex_fighters  # noqa: E402
+import resource_state  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
@@ -285,6 +286,8 @@ def _add_rule(report, label, rule, receipt):
     pools = dict(card.get("pools") or {})
     declared_pools = (receipt or {}).get("pools", {})
     for pool, spec in declared_pools.items():
+        if pool in pools and resource_state.definition(pools[pool]) != resource_state.definition(spec):
+            raise SystemExit(f"{label} conflicts with the existing pool {pool}")
         pools.setdefault(pool, copy.deepcopy(spec))
     for pool in (rule.get("cost") or {}):
         pools.setdefault(pool, {"max": 30, "reset": "day"})

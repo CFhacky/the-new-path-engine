@@ -4876,7 +4876,11 @@ impl Turn {
         let stopped = roll <= protection;
         let overloaded = roll <= overload;
         if overloaded {
-            self.s["units"][j]["mods"].as_array_mut().unwrap().retain(|m| m["group"] != group);
+            let unit = &mut self.s["units"][j];
+            unit["mods"].as_array_mut().unwrap().retain(|m| m["group"] != group);
+            if let Some(balance) = group.as_str().and_then(|g| unit["left"].get_mut(g)) {
+                *balance = json!(0);
+            }
         }
         self.event(json!({"actor": i, "target": j, "force_field": group, "protection": protection,
                           "overload": overload, "roll": roll, "stopped": stopped, "overloaded": overloaded}));

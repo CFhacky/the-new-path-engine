@@ -3141,6 +3141,40 @@ def knowledge(card, form, critical_immune, sovereignty):
     )
 
 
+def operational_field_modifiers(mods, balances):
+    """Keep a field's linked modifiers only while its carried pool is live."""
+    disabled = {m["group"] for m in mods
+                if m["stat"] == "force_field" and balances.get(m["group"]) == 0}
+    return [m for m in mods if m["group"] not in disabled] if disabled else mods
+
+
+def initial_modifiers(rules):
+    """Collect modifiers supplied by initial rules in source order."""
+    return [
+        dict(
+            stat=e["stat"],
+            value=e["value"],
+            group=e.get("group", e["stat"]),
+            until=e["until"],
+            expiry=e.get("turns", 1),
+            **({"dr_bypass": e["dr_bypass"]} if "dr_bypass" in e else {}),
+        )
+        for rule in rules.values()
+        if rule["time"] == "initial"
+        for e in rule["effects"]
+    ]
+
+
+def restore_field_modifiers(report, unit):
+    """Rebuild the opening's force fields from the handoff's manual balances."""
+    initial = initial_modifiers(report["rules"])
+    groups = {m["group"] for m in initial if m["stat"] == "force_field"}
+    if groups:
+        active = operational_field_modifiers(initial, unit["left"])
+        unit["mods"] = [m for m in unit["mods"] if m["group"] not in groups]
+        unit["mods"].extend(m for m in active if m["group"] in groups)
+
+
 def unit(report):
     require(report["ready"], "unresolved sheet " + str(report["errors"]))
     c = report["card"]
@@ -3161,19 +3195,9 @@ def unit(report):
         ),
         None,
     )
-    mods = [
-        dict(
-            stat=e["stat"],
-            value=e["value"],
-            group=e.get("group", e["stat"]),
-            until=e["until"],
-            expiry=e.get("turns", 1),
-            **({"dr_bypass": e["dr_bypass"]} if "dr_bypass" in e else {}),
-        )
-        for rule in report["rules"].values()
-        if rule["time"] == "initial"
-        for e in rule["effects"]
-    ]
+    mods = initial_modifiers(report["rules"])
+    balances = {k: v.get("current", v["max"]) for k, v in c.get("pools", {}).items()}
+    mods = operational_field_modifiers(mods, balances)
     for m in mods:
         check_ability_mod(c, m["stat"])
     dexterity = c.get("attributes", {}).get("dex", 10)
@@ -3185,7 +3209,7 @@ def unit(report):
         fatigue=0,
         committed=False,
         native=asdict(base),
-        left={k: v.get("current", v["max"]) for k, v in c.get("pools", {}).items()},
+        left=balances,
         spent=[],
         cool={},
         mods=mods,
@@ -3404,6 +3428,8 @@ class Turn:
         overloaded = roll <= overload
         if overloaded:
             self.u[j]["mods"] = [m for m in mods if m["group"] != group]
+            if group in self.u[j]["left"]:
+                self.u[j]["left"][group] = 0
         self.events.append(dict(actor=i, target=j, force_field=group, protection=protection,
                                 overload=overload, roll=roll, stopped=stopped, overloaded=overloaded))
         return stopped

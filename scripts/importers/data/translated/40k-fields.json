@@ -40,11 +40,20 @@
    "GURPS Basic Set p. 101: add modifiers and round final cost up. DR 10 costs 50 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, for 43 points. Exchange-rates.md supplies the Gadget limits. The saved conversion specifies the 3d6 overload threshold.",
    "Deathwatch core p. 166 fields and p. 167 Table 5-14: always Master-Crafted (01 overload), hands free.",
    "Combat binding covers individual strikes and sources explicitly marked as weapon blasts. Deathwatch and Only War core Blast rules treat every creature caught in the blast as hit; the field may cancel its wearer's hit without protecting anyone nearby.",
-   "Adjudicated market price 30,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark."
+   "Adjudicated market price 30,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
   ],
-  "omitted": [
-   "Repair or recharge between encounters is recorded in the dual-system translation; the fight runner models a single encounter."
-  ]
+  "omitted": [],
+  "pools": {
+   "tr.iron_halo": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Deathwatch core p. 166, field overload and repair",
+     "sha256": "602009eb394712c91de5d198f3496dfac2bdfc2ba40699ac9c1f738e8d728770"
+    }
+   }
+  }
  },
  "wh40krp_forcefield|Only War — Core Rulebook|Refractor Field": {
   "sha256": [
@@ -94,10 +103,21 @@
    "GURPS Basic Set p. 101: add modifiers and round final cost up. DR 6 costs 30 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, for 26 points. Exchange-rates.md supplies the Gadget limits. The saved conversion specifies the 3d6 overload threshold.",
    "Only War Tables 6-18 and 6-19: common-craftsmanship overload 01-10 on the source d100. The draft's half-rate conversion maps it to 01-05 and routes -10 Stealth to -1 Hide while active.",
    "Combat binding covers individual strikes and sources explicitly marked as weapon blasts. Deathwatch and Only War core Blast rules treat every creature caught in the blast as hit; the field may cancel its wearer's hit without protecting anyone nearby.",
-   "Adjudicated market price 18,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark."
+   "Adjudicated market price 18,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
   ],
   "omitted": [
-   "Repair or recharge between encounters is recorded in the dual-system translation; the fight runner models a single encounter."
-  ]
+   "The normal fight planner does not declare Hide checks. The scoped Hide modifier is carried and removed on overload."
+  ],
+  "pools": {
+   "tr.refractor_field": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Only War core p. 196, field overload and repair",
+     "sha256": "0f30eacb0deb86fe8594b63a75f10d54abcbb787958956026ba7a19e0ddc057c"
+    }
+   }
+  }
  }
 }
