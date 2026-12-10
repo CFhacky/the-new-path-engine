@@ -8,7 +8,6 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
 import fight
-import field_spells
 import kernel_bridge as bridge
 import roster
 from importers import translated
@@ -21,6 +20,7 @@ THERMAL = ("tr-infra-red-goggles",) + tuple(
 )
 PHOTO = ("tr-photo-visors-contacts", "tr-photo-visors-photo-contacts")
 NIGHT = "night_visual_perception"
+MAGICAL_DARKNESS_TAGS = ("dark", "shadowy", "magical_darkness")
 
 
 def zone(*tags):
@@ -82,18 +82,16 @@ class TranslatedVision(unittest.TestCase):
         self.look(zones=[zone("dark"), zone("light")])
 
     def test_thermals_need_heat_and_neither_optic_bypasses_obstruction(self):
-        _, darkness, _ = field_spells.compile_spell("Darkness", 3)
         self.look(THERMAL[0], zones=[zone("dark")], target={"thermal_signature": False}, seen=False)
         self.look(PHOTO[0] + "-common", zones=[zone("dark")], target={"thermal_signature": False})
         for optic in (THERMAL[0], PHOTO[0] + "-good"):
             self.look(optic, zones=[zone("dark")], target={"invisible": True}, seen=False)
             self.look(optic, zones=[zone("dark"), zone("fog")], seen=False)
-            self.look(optic, zones=[zone(*darkness["tags"], "magical_darkness")], seen=False)
+            self.look(optic, zones=[zone(*MAGICAL_DARKNESS_TAGS)], seen=False)
             wall = dict(min=[10, -2, -2], max=[12, 2, 2], tags=["opaque"])
             self.look(optic, zones=[zone("dark"), wall], seen=False)
 
     def test_only_ordinary_shadow_miss_chance_is_removed(self):
-        _, darkness, _ = field_spells.compile_spell("Darkness", 3)
         for optic, retained, expected_miss_chance in (
             ("", [[20, 17], [100, 10]], 20),
             (THERMAL[0], [[20, 17], [6, 6], [6, 6], [6, 6], [8, 4]], None),
@@ -101,7 +99,7 @@ class TranslatedVision(unittest.TestCase):
             (PHOTO[0] + "-good", [[20, 17], [100, 10]], 20),
         ):
             magical = optic.endswith("-good")
-            tags = darkness["tags"] if magical else ("shadowy",)
+            tags = MAGICAL_DARKNESS_TAGS if magical else ("shadowy",)
             state = self.fixture(optic, distance=5, zones=[zone(*tags)], tape=retained)
             if magical:
                 # Legacy actor darkvision can see this encounter area. The new
