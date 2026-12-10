@@ -440,7 +440,9 @@ GM resolution. Limb Transference retains its printed 36–44 gap.
 These batches cover 89 of the 2,763 distinct saved keys, including seven
 Almanac weapon boons, four WFRP Fear mutations, and seven Fettered 40K
 powers. There are 2,674 keys outside these batches, including the two
-original partial drafts.
+original partial drafts. Of the 89 source-bound entries in these batches,
+51 have an open mechanic recorded in their receipts. The other 38 have no
+recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes
 the receipt's unfinished mechanics in that row's `gap` field. The
