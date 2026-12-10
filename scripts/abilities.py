@@ -343,6 +343,7 @@ MODS = {
     "blind_fighting",
     "catfall",
     "natural_healing_rate",
+    "ambush",
     "invisible",
     "trackless",
     "forgo_turn",
@@ -3423,6 +3424,10 @@ class Turn:
     def struck(self, i, j, event, effect):
         """Hook after a strike resolves. The pair engine has no sensing."""
 
+    def declares_unaware(self, observer, attacker):
+        """The pair engine has no directional perception declaration."""
+        return False
+
     def concealment(self, i, j):
         """The pair engine has no sight: only j's concealment modifiers."""
         return mod_concealment(self.u[j]["mods"])
@@ -5211,6 +5216,9 @@ class Turn:
                 nonlethal_fury="fury" in e.get("nonlethal_packets", []),
                 strike_multiplier=focus_multiplier,
                 extra_weapon_damage=extra_hook,
+                ambush=bool(self.mod(i, "ambush") and not substituted
+                            and not any(e.get(k) for k in ("spell", "touch", "damage_kind"))
+                            and self.declares_unaware(j, i)),
             )
             if "ray_cl" in e:
 

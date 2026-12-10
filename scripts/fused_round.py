@@ -622,6 +622,7 @@ class StrikeHooks:
     extra_weapon_damage: Any = None
     nonlethal_base: bool = False
     nonlethal_fury: bool = False
+    ambush: bool = False
     # Set by resolve_strike before the riders hook (abilities CRIT_RIDERS).
     confirmed_crit: bool = False
 
@@ -755,6 +756,11 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         dmg_total, dmg_rolls = hooks.damage(dmg_total, dmg_rolls)
         if dmg_total is None:
             return dict(entry,result="resisted",damage_dealt=0)
+        if hooks.ambush:
+            bonus = min(4, max(0, (d20_total - ac - 2) // 4))
+            if bonus:
+                entry["ambush_damage"] = bonus
+                dmg_total += bonus
 
     mighty_blow = TALENT_STRIKE_MIGHTY_BLOW in attacker.talents
     if mighty_blow:

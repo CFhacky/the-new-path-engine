@@ -600,5 +600,41 @@
    "GURPS Basic Set B80: Slow Regeneration at 10 points recovers one HP per 12 hours."
   ],
   "omitted": []
+ },
+ "wh40krp_talent|Only War: Hammer of the Emperor|Ambush": {
+  "sha256": [
+   "3e68381b8b2b23ddf099b0f1667535202dd86564aac7b34c7501d101895aa12f"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Ambush": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "ambush",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.ambush.damage"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Ambush (limited Striking ST power-up)",
+   "points": 4,
+   "note": "[ADJUDICATED] Striking ST +4 (unaware target -60%, scales with margin -20%). Add one flat damage per two full attack-success margin points beyond the first, to a maximum of four. A target unaware of the attack has no active defense."
+  },
+  "basis": [
+   "Only War: Hammer of the Emperor, printed p. 96 (PDF p. 97): Tier 1, Stealth prerequisite, +1 Damage per two Degrees of Success beyond the first against an Unaware Target, melee or ranged.",
+   "Only War Core Rulebook, printed p. 255 (PDF p. 256): the target has no idea an attack is imminent. Surprise is one way to meet that condition.",
+   "Tier 5 baseline, 3.5e extraordinary. Hide or Move Silently 1 rank is the translated Stealth prerequisite. Passive weapon rider, no resource, save or spell resistance.",
+   "[ADJUDICATED] Two d20 margin points or one GURPS skill margin point per FFG degree, with 1:1 flat damage. The 3.5e bonus starts at AC+6, increases at AC+10 and AC+14, and reaches the saved +4 cap at AC+18.",
+   "The hybrid weapon rider uses the attack's final Armor Class and the target's explicit roster perception facts before that specific swing. A located attacker, relevant sight sense, or positive knowledge of the attacker prevents activation."
+  ],
+  "omitted": [
+   "Ambush outside an explicitly declared unperceived target-attacker relation, including awareness of an imminent attack by a perceived actor, lacks a roster fact or inference. Native GURPS active-defense adjudication for that source condition remains a separate table decision."
+  ]
  }
 }

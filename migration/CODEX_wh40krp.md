@@ -78,6 +78,45 @@ range, rolled capacity where applicable, and any loyalty bonus. The
 Tome bonus applies only under the social-conflict command context. It
 has no effect on ordinary Diplomacy or Intimidate checks.
 
+### Ambush, queue rank 10
+
+Only War: Hammer of the Emperor, printed p. 96 (PDF p. 97), gives the
+Stealth-trained character one additional Damage per two Degrees of
+Success after the first on a weapon attack against an Unaware Target.
+Only War Core Rulebook, printed p. 255 (PDF p. 256), describes awareness
+of the impending attack. Surprise is one way to meet the condition.
+The private Codex block has SHA-256
+`3e68381b8b2b23ddf099b0f1667535202dd86564aac7b34c7501d101895aa12f`.
+
+The Tier 5 passive 3.5e effect requires one rank of Hide or Move Silently.
+The saved tables exchange one FFG degree for two d20 margin points and
+one Damage for one flat point. A final weapon attack total above the
+actual AC by 6, 10, 14, or 18 adds 1, 2, 3, or 4 damage respectively.
+The saved cap is 4. This modifier becomes part of the ordinary weapon
+damage, with the normal armor and critical resolution.
+
+The saved adjudicated GURPS 4e version is a 4-point power-up (Striking
+ST +4, -60% for an unaware target and -20% for scaling by margin). The
+attack adds one flat point per two full points of success margin beyond
+the first, capped at 4. The defender must be unaware of the attack and
+gets no active defense. This is the saved table form for GURPS play.
+
+`tr-ambush` evaluates the roster's explicit target-to-attacker
+`perceived` declaration before each qualifying weapon swing. A previous
+fix, a locating or seeing sense, or explicit `known` identification
+overrides exclusion from the perceived list. In a retained fight with
+AC 15, a weapon total of 25 and five base damage deals seven with the
+declared setup. After the first hit locates the attacker, the second
+strike with the same total deals five. A shortbow fixture at 25 ft
+deals six from a four-point roll and marks the attacker known to the
+guard. The retained melee trace replays to the recorded outcome.
+[Behavior regression](../tests/test_ambush_translation.py)
+
+Keep this entry open for source situations outside the declared roster
+relation. An actor can perceive an apparent ally while being unaware
+of an impending attack. The roster has no intent-specific relation for
+that case. The hybrid strike retains its ordinary defense resolution.
+
 ### Berserk Charge
 
 The resumed talent queue contains 549 source rows. This batch reconstructs

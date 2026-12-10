@@ -428,7 +428,7 @@ const RULE_TIMES: &[&str] = &[
 /// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
     "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
-    "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate",
+    "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate", "ambush",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload",
@@ -4440,6 +4440,15 @@ impl Turn {
             return true;
         }
         self.visible(a, b, hidden && !self.outlined(b))
+    }
+    fn declares_unaware(&self, observer: usize, attacker: usize) -> bool {
+        let facts = &self.s["actors"][observer];
+        let identity = json!(self.ids[attacker]);
+        facts["perceived"].as_array().is_some_and(|list| !list.contains(&identity))
+            && !facts["known"].as_array().is_some_and(|list| list.contains(&identity))
+            && self.s["fixes"][self.ids[observer].as_str()].get(self.ids[attacker].as_str()).is_none()
+            && !self.sense_locates(observer, attacker)
+            && !self.sense_sees(observer, attacker)
     }
     /// The creature is flagged or modified invisible (roster.Turn.sees's
     /// `hidden`: the actor's invisible flag, or abilities.Turn.mod).
@@ -10103,6 +10112,9 @@ impl Turn {
             (pair[0].as_i64().unwrap_or(0), pair[1].as_i64().unwrap_or(0))
         };
         let substituted = e.get("check_bonus").is_some();
+        let ambush = self.mod_sum(i, "ambush") != 0 && !substituted
+            && !["spell", "touch", "damage_kind"].iter().any(|key| truthy(e.get(*key)))
+            && self.declares_unaware(j, i);
         if substituted {
             extra_damage = 0;
         }
@@ -10625,6 +10637,13 @@ impl Turn {
                     }
                 }
                 dmg_total *= scale;
+            }
+            if ambush {
+                let bonus = ((roll["total"].as_i64().unwrap_or(0) - ac - 2) / 4).clamp(0, 4);
+                if bonus > 0 {
+                    x.insert("ambush_damage".into(), json!(bonus));
+                    dmg_total += bonus;
+                }
             }
             // abilities.Turn.profile location_armour: the target's Armour
             // Points at the hit (a d100 location when they differ by
