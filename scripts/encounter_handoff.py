@@ -42,6 +42,7 @@ for extra in (ROOT / "scripts", ROOT / "examples" / "characters", ROOT / "migrat
     if str(extra) not in sys.path:
         sys.path.insert(0, str(extra))
 
+import abilities as a  # noqa: E402
 import combat_log as cl  # noqa: E402
 import kernel_bridge as clock  # noqa: E402
 import character_state  # noqa: E402
@@ -50,7 +51,7 @@ import roster as r  # noqa: E402
 
 SCHEMA = "new-path-encounter-handoff/1"
 AUTHORITIES = ("simulation", "replay", "actual-play")
-KINDS = ("adjust", "award", "recover", "lose", "expire", "keep", "rest", "ruling")
+KINDS = ("adjust", "award", "recover", "lose", "expire", "keep", "rest", "restore", "ruling")
 # Native fields that persist after the encounter closes. Turn counters,
 # stances and pending critical windows belong to the encounter.
 INJURY = ("hp", "max_hp", "nonlethal", "crippled", "no_brain", "no_head", "no_neck")
@@ -190,8 +191,9 @@ def intervene(record, *, by, kind, actor, note, **detail):
     ``lose`` rule on a left-behind ``item``; ``expire`` and ``keep`` rule on
     an open ``effect``; ``rest`` declares elapsed ``hours`` of rest for a
     character of ``level`` (``bed`` for complete bed rest) and names the
-    daily or manual pools the GM rules restored (``restore``); ``ruling``
-    records a decision with no state change.
+    daily or manual pools the GM rules restored (``restore``); ``restore``
+    records a separate repair or recharge of a manual pool, with its source;
+    ``ruling`` records a decision with no state change.
     """
     require(kind in KINDS, "unknown intervention " + str(kind))
     require(isinstance(by, str) and by.strip(), "name the GM who made the intervention")
@@ -221,6 +223,13 @@ def intervene(record, *, by, kind, actor, note, **detail):
         require(isinstance(restore, list)
                 and all(name in entry["resources"]["pools"] for name in restore),
                 "restore names daily or manual pools of this actor")
+    elif kind == "restore":
+        name = detail.get("pool")
+        pool = entry["resources"]["pools"].get(name) if isinstance(name, str) else None
+        require(pool is not None and pool.get("reset", "manual") == "manual",
+                "restore needs a manual pool of this actor")
+        require(isinstance(detail.get("source"), str) and detail["source"].strip(),
+                "restore needs the source for the completed repair or recharge")
     item = dict(authority="gm", by=by, kind=kind, actor=actor, note=note, **deepcopy(detail))
     record["interventions"].append(item)
     if kind == "award":
@@ -270,6 +279,9 @@ def resolved(record):
                 pool["current"] = pool["max"]
             entry.setdefault("rested_hours", 0)
             entry["rested_hours"] += x["hours"]
+        elif x["kind"] == "restore":
+            pool = entry["resources"]["pools"][x["pool"]]
+            pool["current"] = pool["max"]
     return out
 
 
@@ -320,6 +332,8 @@ def load(record, state, *, authority, same_field=False):
         checked = resource_state.apply(report["card"], entry["resources"])
         for name in entry["resources"]["pools"]:
             unit["left"][name] = checked["pools"][name]["current"]
+        # Sync a field's initial effects after restoring its manual balance.
+        a.restore_field_modifiers(report, unit)
         unit["native"].update(deepcopy(entry["injury"]))
         unit["fatigue"] = entry["fatigue"]
     return out

@@ -238,6 +238,63 @@ def check(card, label, target, system="3.5e", base=0):
     return result
 
 
+def command(card, skill, target, listeners, *, ability, base_range_ft,
+            system="3.5e", base=0, social_conflict=False, squad_order=False):
+    """Resolve one Air of Authority check against caller-supplied audience facts.
+
+    Listeners are in the declared order of address. Each supplies its stable
+    id, NPC/hostility status and distance. Own squad and present minions
+    are explicit flags. Success establishes reach, without deciding obedience.
+    """
+    try:
+        from . import skill_check
+    except ImportError:
+        import skill_check
+
+    label = "Air of Authority"
+    record = (card.get("noncombat") or {}).get(label)
+    require(record is not None, "Air of Authority record required")
+    fields = record["fields"]
+    require(system in ("3.5e", "GURPS"), "command requires 3.5e or GURPS")
+    gurps = system == "GURPS"
+    require(_fold(skill) in (("leadership",) if gurps else ("diplomacy", "intimidate")),
+            "command requires a skill for the selected rules")
+    require(type(ability) is int and ability >= fields["minimum_ability"],
+            "command requires the translated characteristic threshold")
+    require(type(base_range_ft) is int and base_range_ft >= 0, "command requires an earshot range in feet")
+
+    reach = base_range_ft + (fields["squad_extra_ft"] if squad_order else 0)
+    seen, eligible, loyalty = set(), [], {}
+    for listener in listeners:
+        name = listener["id"]
+        distance = listener["distance_ft"]
+        require(isinstance(name, str) and name and name not in seen, "command listener IDs must be unique")
+        require(type(distance) in (int, float) and distance >= 0, "command listener distance")
+        seen.add(name)
+        if listener["npc"] is not True or listener["hostile"] is not False:
+            continue
+        limit = reach if listener.get("own_squad") is True else base_range_ft
+        if distance <= limit:
+            eligible.append(name)
+        if (listener.get("present") is True and listener.get("own_minion") is True
+                and fields["loyalty_bonus"]):
+            loyalty[name] = fields["loyalty_bonus"]
+    bonus = fields["social_bonus"] if social_conflict else 0
+    result = check(card, skill, target + bonus if gurps else target,
+                   system, base if gurps else base + bonus)
+    capacity, audience_roll = 0, None
+    if result["success"]:
+        characteristic_bonus = ability - 7 if gurps else (ability - 10) // 2 + 3
+        capacity = fields["audience_multiplier"] * characteristic_bonus
+        die = fields["audience_die_gurps"] if gurps else fields["audience_die_35"]
+        if die:
+            audience_roll = skill_check.roll_die(die)
+            capacity += audience_roll + (fields["audience_add_gurps"] if gurps else 0)
+    return dict(check=result, source=record["text"], reached=eligible[:capacity],
+                capacity=capacity, audience_roll=audience_roll, social_bonus=bonus,
+                range_ft=reach, loyalty_bonus=loyalty)
+
+
 def senses(card):
     """{sense: longest stated range (None when unstated)} over the records."""
     out = {}

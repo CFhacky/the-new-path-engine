@@ -64,6 +64,7 @@ from importers import codex_other_editions  # noqa: E402
 from importers import codex_recovered_other  # noqa: E402
 from importers import translated  # noqa: E402
 from importers import _codex_fighters  # noqa: E402
+import resource_state  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
@@ -280,12 +281,16 @@ def _add_rule(report, label, rule, receipt):
         # Converters mark spells manual (cast only when chosen); like the
         # Codex spell converter, let the fighter's own tactics choose it.
         rule["adaptive_use"] = True
-    card["abilities"] = {label: copy.deepcopy(rule), **card["abilities"]}
-    report["rules"] = {label: copy.deepcopy(rule), **report.get("rules", {})}
     pools = dict(card.get("pools") or {})
     declared_pools = (receipt or {}).get("pools", {})
+    for pool, spec in declared_pools.items():
+        if pool in pools and resource_state.definition(pools[pool]) != resource_state.definition(spec):
+            raise SystemExit(f"{label} conflicts with the existing pool {pool}")
+        pools.setdefault(pool, copy.deepcopy(spec))
     for pool in (rule.get("cost") or {}):
-        pools.setdefault(pool, copy.deepcopy(declared_pools.get(pool, {"max": 30, "reset": "day"})))
+        pools.setdefault(pool, {"max": 30, "reset": "day"})
+    card["abilities"] = {label: copy.deepcopy(rule), **card["abilities"]}
+    report["rules"] = {label: copy.deepcopy(rule), **report.get("rules", {})}
     card["pools"] = pools
     casting = _casting(receipt)
     if casting:
@@ -413,7 +418,7 @@ def graft(report, donor_name):
                 row = dict(row, rule=translated.weapon_rule(row["weapon"], attack=best, strength_bonus=bonus))
             _add_rule(report, row["name"], row["rule"], row.get("receipt"))
             receipt = row.get("receipt") or {}
-            if receipt.get("source"):
+            if prefix == "tr-" and receipt.get("source"):
                 TRANSLATION_NOTES.append(receipt["source"])
                 LEFT_OUT.extend(f"{row['name']}: {gap}" for gap in receipt.get("omitted", ()))
             report["card"]["name"] = f"{report['card']['name']} with {row['name']}"
@@ -876,7 +881,15 @@ def addition_records(names=None):
                 if row.get("table"):
                     out[name] = dict(record, table=row["table"], note=": " + row["note"])
                     continue
-                record["rule"] = row["rule"]
+                if row.get("weapon"):
+                    record["weapon"] = row["weapon"]["weapon"]
+                else:
+                    record["rule"] = row["rule"]
+                receipt = row.get("receipt") or {}
+                fields = ("source", "omitted", "pools") if prefix == "tr-" else ("pools",)
+                for field in fields:
+                    if receipt.get(field):
+                        record[field] = receipt[field]
                 casting = _casting(row.get("receipt"))
                 if casting:
                     record["casting"] = casting

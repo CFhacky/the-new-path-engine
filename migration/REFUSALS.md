@@ -788,11 +788,22 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 | `check_sheet` | `multi-second casting on {name}` | 3 | no |
 | `check_unit` | `casting record` | 1 | no |
 
+### weapon-blast-shapes
+
+Scope: **input guard**.
+
+The translated weapon blast validator requires a target-centered positive radius, individual or shared damage, no conflicting filters or secondary packets, and an integer or dice damage expression. Valid blasts resolve in both engines.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `burst` | `weapon blast` | 1 | no |
+| `burst` | `weapon blast damage` | 1 | no |
+
 ## Totals
 
-Sites: 317.
+Sites: 319.
 
 - M2 explicit refusal: 16
-- input guard: 285
+- input guard: 287
 - per value: 5
 - reference failure: 11

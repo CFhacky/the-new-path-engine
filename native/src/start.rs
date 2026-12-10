@@ -671,6 +671,13 @@ fn unit(report: &J) -> R<J> {
             mods.push(J::Obj(record));
         }
     }
+    let disabled_fields: Vec<String> = mods.iter()
+        .filter(|m| m.get("stat").is_some_and(|stat| stat.is_str("force_field")))
+        .filter_map(|m| m.get("group").and_then(J::as_str))
+        .filter(|group| left.iter().any(|(k, value)| k == *group && value.py_int() == Some(0)))
+        .map(str::to_owned).collect();
+    mods.retain(|m| !m.get("group").and_then(J::as_str)
+        .is_some_and(|group| disabled_fields.iter().any(|g| g == group)));
     let om = J::Num((opportunity_max as i64).into());
     Ok(J::Obj(vec![
         ("form".into(), opt(c, "initial_form")?.cloned().unwrap_or(J::Null)),

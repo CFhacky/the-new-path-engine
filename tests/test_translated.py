@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
 
 import fight  # noqa: E402
+import noncombat  # noqa: E402
+import skill_check  # noqa: E402
 from importers import translated as t  # noqa: E402
 from native_gate import kernel  # noqa: E402
 
@@ -53,6 +55,12 @@ class Table(unittest.TestCase):
             self.assertTrue(t.summary())
             self.assertTrue(all(status == "source-mismatch" for _, status in t.summary()))
 
+    def test_summary_keeps_partial_translations_open(self):
+        counts = t.summary()
+        self.assertGreaterEqual(counts["wfrp_creature", "open-mechanics"], 1)
+        self.assertGreaterEqual(counts["wh40krp_weapon", "open-mechanics"], 1)
+        self.assertEqual(counts["wfrp_mutation", "bound"], 8)
+
     def test_same_name_rules_require_source_choice(self):
         rows = [
             dict(name="Shared Talent", status="converted", rule={"edition": n}, qualifier=f"Book {n}")
@@ -66,6 +74,53 @@ class Table(unittest.TestCase):
             })
             with self.assertRaisesRegex(SystemExit, "multiple source entries"):
                 fight.graft({}, "tr-shared-talent")
+
+
+class Command(unittest.TestCase):
+    @staticmethod
+    def card(book):
+        selector = f"tr-air-of-authority-from-{book}-wh40krp-talent"
+        report, _ = fight.sheet("hobgoblin+" + selector, {})
+        return report["card"]
+
+    def test_command_uses_edition_scope_and_nonhostile_npc_boundary(self):
+        listeners = [
+            dict(id="guard", npc=True, hostile=False, distance_ft=10,
+                 own_minion=True, present=True),
+            dict(id="squad", npc=True, hostile=False, distance_ft=350, own_squad=True),
+            dict(id="outsider", npc=True, hostile=False, distance_ft=350),
+            dict(id="enemy", npc=True, hostile=True, distance_ft=10),
+            dict(id="player", npc=False, hostile=False, distance_ft=10),
+        ]
+        with skill_check.using_dice(lambda _: 15):
+            only_war = noncombat.command(self.card("only-war-core-rulebook"), "Diplomacy",
+                                        15, listeners, ability=10, base_range_ft=20, squad_order=True)
+            black_crusade = noncombat.command(self.card("black-crusade-core-rulebook"), "Intimidate",
+                                             15, listeners, ability=10, base_range_ft=20)
+        self.assertEqual((only_war["range_ft"], only_war["capacity"], only_war["reached"]),
+                         (350, 300, ["guard", "squad"]))
+        self.assertEqual((black_crusade["capacity"], black_crusade["reached"],
+                          black_crusade["loyalty_bonus"]), (30, ["guard"], {"guard": 1}))
+
+    def test_social_context_and_rogue_trader_audience_dice(self):
+        tome = self.card("black-crusade-tome-of-excess")
+        with skill_check.using_dice(lambda _: 14):
+            normal = noncombat.command(tome, "Diplomacy", 15, [], ability=10, base_range_ft=20)
+            social = noncombat.command(tome, "Diplomacy", 15, [], ability=10,
+                                       base_range_ft=20, social_conflict=True)
+            ordinary_skill = noncombat.check(tome, "Diplomacy", 15)
+        self.assertFalse(normal["check"]["success"])
+        self.assertFalse(ordinary_skill["success"])
+        self.assertTrue(social["check"]["success"])
+        self.assertEqual(social["social_bonus"], 1)
+
+        rogue_trader = self.card("rogue-trader-core-rulebook")
+        with skill_check.using_dice(lambda sides: 15 if sides == 20 else 4):
+            d20 = noncombat.command(rogue_trader, "Diplomacy", 15, [], ability=10, base_range_ft=20)
+            gurps = noncombat.command(rogue_trader, "Leadership", 13, [], ability=10,
+                                      base_range_ft=20, system="GURPS")
+        self.assertEqual((d20["capacity"], d20["audience_roll"]), (7, 4))
+        self.assertEqual((gurps["capacity"], gurps["audience_roll"]), (9, 4))
 
 
 class Parity(unittest.TestCase):

@@ -1198,6 +1198,33 @@ class Turn(a.Turn):
         super().expire(i, at)
         self.check_landing(i, flying)
 
+    def catfall_distance(self, i):
+        mode = self.mod(i, "catfall")
+        disabled = self.disabled(i)
+        if not mode or (mode == 1 and disabled):
+            return 0
+        dex = a.score_modifier(a.effective_score(self.c[i], self.u[i]["mods"], "dex"))
+        # FFG's Agility Bonus is its tens digit. A target-system modifier of
+        # zero anchors the 30s characteristic band.
+        agility_bonus = max(0, dex + 3)
+        reduction = round(agility_bonus / 0.3048) if mode >= 2 else 0
+        record = dict(actor=i, catfall=mode, automatic=reduction)
+        if mode == 1:
+            roll = self.die(20)
+            total = roll + dex + self.check_mod(i, "dex")
+            degrees = max(0, min(10, 1 + (total - 15) // 2))
+            reduction = round(agility_bonus * degrees / 0.3048)
+            record.update(roll=roll, total=total, dc=15, degrees=degrees)
+        elif not disabled:
+            tumble = self.people[i].get("tumble", sheet_tumble(self.c[i]))
+            if tumble is not None:
+                roll = self.die(20)
+                total = roll + tumble + self.skill_mod(i, "tumble") + 2
+                reduction += 10 if total >= 15 else 0
+                record.update(roll=roll, total=total, dc=15, tumble=True)
+        self.events.append(dict(record, reduction=reduction))
+        return reduction
+
     def check_landing(self, i, flying):
         origin = self.people[i]["position"]
         if not flying or self.travel(i)["fly"] or origin[2] <= 0:
@@ -1212,9 +1239,10 @@ class Turn(a.Turn):
             if "wall_contact" in terrain.tags(self.zones, origin) and not self.disabled(i)
             else 0
         )
-        effective = max(0, origin[2] - slow)
-        dice = min(20, int(effective // 10))
         policy = self.s.get("fall_policy")
+        catfall = 0 if policy == "safe" else self.catfall_distance(i)
+        effective = max(0, origin[2] - slow - catfall)
+        dice = min(20, int(effective // 10))
         require(
             not dice or policy in ("physical_d6", "safe"),
             "flight lost aloft; select scenario fall_policy physical_d6 or safe",

@@ -96,12 +96,22 @@ onto p. 38.
 
 In 3.5e these are permanent descriptive traits. In GURPS each is a
 zero-point feature. Fitting gear and adjudicating a disguise remain
-table decisions. The engine attaches the descriptive
-records through the existing noncombat card contract.
+table decisions. The engine attaches each rule definition through the
+existing noncombat card contract. It neither rolls the original
+appearance tables nor tracks separate acquisitions of a repeatable trait.
 `python fight.py hobgoblin+tr-extra-fingers-or-toes troll --seed 2`
 loads an example. The regression loads all eight at once and compares the
 Rust fight's attempts and dice tape with the same encounter without the
 traits.
+
+The independently checked chart spans in the primary `Tome_of_Corruption.md`
+extract have the following hashes. Hash the inclusive LF-joined span after trimming it.
+
+| Chart | Inclusive lines | SHA-256 |
+|---|---|---|
+| Bizarre Coloration | 3489–3533 | `0abf118c7d136c04c125f8a77daadc69817f35e4e6708e51d17cf08deb32e849` |
+| Brightly Patterned Skin | 3725–3756 | `412761f5165c9dade48d6f38a12ca89e199c229c6a52489c633546f7694015c6` |
+| Extra Fingers or Toes | 4404–4422 | `e38a2a42d2aedc1e569013a4861e6e6c14c1cab35a709a84016f0b9d919298d4` |
 
 ## 40K force fields and charge talents
 
@@ -113,11 +123,14 @@ Overload removes the field and its linked modifiers. Deathwatch blast damage
 is rolled per target and Only War uses one shared damage roll. Area spells
 without the weapon blast tag retain their existing behavior.
 
-Between-encounter repair and recharge remain open. The Only War field's
-active Hide modifier is stored and its removal on overload is tested.
-The fight planner does not declare Hide checks. The light-dependent
-Black Crusade variant requires separate work. Individual blast weapons
-retain their existing conversion status.
+The encounter handoff carries an overloaded field's manual balance of
+zero into the next fight. A sourced GM restoration reinstates a repaired
+or recharged field without changing HP or recording rest. The GM still
+resolves any repair check. The Only War field's active Hide modifier is
+stored and its removal on overload is tested. The fight planner does
+not declare Hide checks. The light-dependent Black Crusade variant
+requires separate work. Individual blast weapons retain their existing
+conversion status.
 
 [Berserk Charge](CODEX_wh40krp.md#hybrid-corpus-conversion-checkpoint)
 reconciles five source editions at ranks 37–41. The engine distinguishes
@@ -125,9 +138,36 @@ a legal charge from an ordinary attack and applies the penalty through
 the charger's next turn. Ground charges run in both runtimes. Flying
 charges remain open.
 
-The initial runtime tables in this integration cover 15 queue keys in
-addition to the two original drafts: eight descriptive mutations, five
-ground-charge talent versions, and two fields with verified encounter
-behavior. The original drafts and entries that still have open
-mechanics remain open in the corpus. The rest of the queue remains
-unprocessed by these batches.
+Blind Fighting reconciles five source editions at ranks 55–59. Melee
+training halves the chance of a miss from fog. The Black Crusade and Only
+War traits are melee only; the other three use the broader recorded
+reading of their source wording. The suite checks all five with a ranged
+attack under obscuring terrain and exercises the melee talent through a
+normal fight. See the [40K rules and receipts](CODEX_wh40krp.md).
+
+Catfall reconciles ranks 66–70 in the landing resolver. The five source
+rows preserve two distinct edition rules. The test starts from actual
+flight-loss state and compares the fall distance, Acrobatics result
+where applicable, and damage dice. A missing Dexterity score is refused.
+See the [40K rules and receipts](CODEX_wh40krp.md).
+
+Air of Authority resumes the earlier leadership subgroup, ranks 3–6.
+The four audience formulas use the source-qualified card record and the
+existing skill dice. Tests check squad range, non-hostile NPC scope,
+the conditional social-conflict bonus, and the 3.5e and GURPS dice.
+
+The runtime tables in this integration cover 29 queue keys in addition
+to the two original drafts. They include eight descriptive mutations,
+19 talent versions, and two force fields. There are 2,734 distinct queue
+keys outside these batches, including the two original drafts and the
+non-entry armour table heading. Within a batch, a source receipt
+and a runnable binding still leave any listed omitted mechanics open.
+
+| Outside the resumed batches | Distinct keys |
+|---|---:|
+| Original engine drafts on main with open mechanics | 2 |
+| Source-matched engine drafts left in earlier worktrees or PRs | 46 |
+| Paper-only translations left in the existing private receipts | 23 |
+| Non-entry armour table heading | 1 |
+| No accepted draft or translation receipt | 2,662 |
+| **Total outside these batches** | **2,734** |

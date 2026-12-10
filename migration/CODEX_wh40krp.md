@@ -9,11 +9,41 @@ row carries a gap naming what is missing.
 
 ## Hybrid corpus conversion checkpoint
 
+### Air of Authority
+
+The first recoverable leadership subgroup, ranks 3–6, uses the saved
+Tier 5 translations. [The registered rows](../scripts/importers/data/translated/40k-command.json)
+retain the four source receipts.
+
+| Edition | 3.5e command scope | Additional effect |
+|---|---|---|
+| Black Crusade core, p. 119 | 10 × (Cha modifier + 3) | +1 loyalty for the commander's present minions |
+| Black Crusade Tome of Excess, p. 64 | Same base talent | +1 to the command check in a social conflict |
+| Only War core, p. 141 | 100 × (Cha modifier + 3) | Own squad orders extend 330 ft |
+| Rogue Trader core, p. 95 | 1d10 + Cha modifier + 3 | No additional bonus |
+
+Use Diplomacy or Intimidate to command in 3.5e and Leadership in GURPS.
+The GURPS records use IQ − 7 as the characteristic term and 1d6+2 for
+the Rogue Trader audience die. The eligibility threshold is Cha or IQ 10.
+The command applies only to non-hostile NPCs. The listener's actual
+response remains a table decision.
+
+Attach the edition through the source-qualified selector in
+`python fight.py --list`. Call `scripts/noncombat.py::command` on the
+card with the measured range and the declared audience in address
+order. It resolves a real check with the existing dice adapter and
+returns the eligible listeners reached on success, source receipt,
+range, rolled capacity where applicable, and any loyalty bonus. The
+Tome bonus applies only under the social-conflict command context. It
+has no effect on ordinary Diplomacy or Intimidate checks.
+
+### Berserk Charge
+
 The resumed talent queue contains 549 source rows. This batch reconstructs
 ranks 37–41, the five book versions of Berserk Charge, as one shared,
 source-checked talent. The first four rows replace an unconditional first-turn
 accuracy modifier. Rogue Trader adds the previously missing fifth row.
-In this lane, 544 source rows remain outside this checkpoint, including the
+The three verified batches cover fifteen source rows. The balance of 534 includes
 ten other provisional engine rows and 26 paper translations in the first pass.
 
 Tier 5, baseline extraordinary talent, personal and passive. No cost,
@@ -55,6 +85,97 @@ attack, and returns to 15 at the start of its following turn. Starting
 within reach produces ordinary +2 attacks. A 9-ft charge is rejected
 with the input checkpoint intact.
 [Behavior regression](../tests/test_berserk_charge.py)
+
+### Blind Fighting, queue ranks 55–59
+
+These five Tier 5 entries preserve two readings of the printed effects.
+Black Crusade and Only War explicitly restrict the benefit to melee. The
+Dark Heresy, Deathwatch and Rogue Trader descriptions describe halving
+sight penalties without a separate ranged exclusion. Their shared
+translation applies that clause to melee and ranged attacks.
+
+In 3.5e, halve the concealment miss chance on a qualifying attack, rounding
+up. The target must be valid under the existing perception rules. The
+talent does not affect phase miss chances. When a fighter also has the
+native Blind-Fight feat, the engine chooses the stronger protection once.
+This is an extraordinary personal passive with no cost, save, or spell
+resistance. Acquisition follows the Perception 30 source prerequisite,
+calibrated to basic perception training for a Tier 5 fighter.
+
+In GURPS 4e, the adjudicated campaign Hard technique halves the applicable
+visibility penalty, rounding its magnitude up. It prices relief of up to
+five penalty points at six character points using the Hard progression
+against the ten-point visibility cap. A target must already be located.
+It has no separate activation roll or resource cost.
+[GURPS Basic Set, p. B551](https://www.pinpointcommercial.com/assets/pdf/GURPS%20-%204th%20Edition%20-%20Basic%20Set.pdf#page=551)
+[GURPS Update, p. 23](https://www.sjgames.com/gurps/resources/4eupdate.pdf#page=23)
+
+| Queue rank | FFG source | Codex PDF page | Talent entry PDF page | Attack scope | SHA-256 of the private Codex block |
+|---:|---|---:|---:|---|---|
+| 55 | Black Crusade Core Rulebook | 121 | 121 | Melee | `a64ca5b23117aa335df2bc47e90dff033a444d8ab04691db60ad30e05ee8f31b` |
+| 56 | Dark Heresy Core Rulebook | 111 | 114 | Melee and ranged | `94c8456d39765300eba6ec58c14c191fe1130cee7e479a2f9c188056bfe08d43` |
+| 57 | Deathwatch Core Rulebook | 110 | 115 | Melee and ranged | `bcb40833228ddcfe69cc91cf49c5128b6c8c1890979a26be3f7435896a1a0d4b` |
+| 58 | Only War Core Rulebook | 142 | 142 | Melee | `802fd7c87952aa5be1c6b94f0c0a11ad7464b3e3cea1cb78f0c88427e4f1ee5e` |
+| 59 | Rogue Trader Core Rulebook | 96 | 96 | Melee and ranged | `218314d3792a6a4867bd9b7f375092c9c83b2906d826cf42802b8171869fd93e` |
+
+Run `python fight.py hobgoblin+tr-blind-fighting-from-black-crusade-core-rulebook-wh40krp-talent hobgoblin+codex-spell-fog-cloud --seed 1`.
+The trained fighter's melee concealment checks use 10%, compared with
+20% for the untrained control. The ranged fixture resolves 20% for Black
+Crusade and Only War, and 10% for Dark Heresy, Deathwatch and Rogue Trader.
+[Behavior regression](../tests/test_blind_fighting.py)
+
+### Catfall, queue ranks 66–70
+
+Tier 5, extraordinary personal landing technique. Agility 30 is the
+FFG prerequisite. Its baseline is D&D Dexterity 10 or GURPS DX 10, using
+the actual score on the sheet for each fall. No mana, hostile saving
+throw, spell resistance, or additional attack is involved.
+
+Black Crusade and Only War automatically exclude a distance equal to
+the Agility Bonus in metres from the damage calculation. If the
+character can act and has a Tumble total, also roll Tumble at +2
+(their +20 Acrobatics bonus) against DC 15 to subtract 10 additional
+feet. It applies only to that landing check.
+
+Dark Heresy, Deathwatch and Rogue Trader instead allow a free
+Dexterity check against DC 15. Success, plus each two points of
+margin, subtract an Agility Bonus worth of metres, with a cap of ten
+increments. Failure subtracts zero. The Catfall reduction is decided
+before fall damage rolls. In both versions, the approved percentile
+band is used to adjudicate the local Agility Bonus as the nonnegative
+Dexterity modifier plus three, and converted metres are rounded to
+nearest feet. Existing scenes use the landing feature when an actor
+loses flight aloft. A scenario explicitly declaring a safe landing
+needs no Catfall roll.
+[PHB p. 84, Tumble](https://www.dndtools.one/index.php/tumble)
+[DMG p. 303, Falling](https://new.dndtools.org/rules/falling-189)
+
+For GURPS 4e, the 10-point B41 Catfall advantage prices the adjudicated
+FFG alternatives. Use DX minus seven (minimum zero) metres converted
+to yards in place of the fixed normal Catfall reduction. The three
+earlier versions roll DX once and subtract that distance on a success
+and again per point of margin, up to ten increments. The two automatic
+versions subtract it first and grant +2 on the separate B431 controlled
+landing Acrobatics check when applicable. Effective distance has a
+floor of zero.
+[GURPS Basic Set, p. B41](https://mentor.gurps.ru/books/basic_set_4ed_eng.pdf#page=43) · [GURPS Basic Set, p. B431](https://www.pinpointcommercial.com/assets/pdf/GURPS%20-%204th%20Edition%20-%20Basic%20Set.pdf#page=435)
+
+| Queue rank | FFG source | Codex PDF page | Talent entry PDF page | Variant | SHA-256 of the private Codex block |
+|---:|---|---:|---:|---|---|
+| 66 | Black Crusade Core Rulebook | 121 | 121 | Automatic and Tumble | `863badbf6c1be44d75be987af18282f2126fe5d2ca21e06ae9d61b6ff100be52` |
+| 67 | Dark Heresy Core Rulebook | 111 | 114 | Dexterity and margin | `ab4da66cfccee79db7e940617317f2fb18db22c932a7330d9554e4ad31adde8e` |
+| 68 | Deathwatch Core Rulebook | 110 | 115 | Dexterity and margin | `058730806cbc8745e0176e43eedde624b270bbee8329f18a9f4a4c73fed1bb79` |
+| 69 | Only War Core Rulebook | 142 | 142 | Automatic and Tumble | `920e748f77579012c75aa154b3f2b86aeee973e5a0ad7886b485a7681ff05344` |
+| 70 | Rogue Trader Core Rulebook | 96 | 96 | Dexterity and margin | `12a135a4fd941b5629a498a56f46234c3f46a774ff5fbeb56d1827be07c52089` |
+
+The retained-dice behavior fixture uses the normal ability graft and
+roster landing actions. From 45 feet with Dexterity 12, successful
+automatic-variant Tumble reduces the effective fall to 22 feet and
+rolls 2d6. Without a Tumble total it remains 32 feet and rolls 3d6.
+The other editions' successful check at total 19 leaves six effective
+feet and rolls zero damage dice. Failure leaves the 45-foot drop's 4d6.
+The engine requires a sourced Dexterity score before resolving the talent.
+[Behavior regression](../tests/test_catfall_translation.py)
 
 ## What runs
 

@@ -334,6 +334,12 @@
    "match": "^(?:multi\\-second\\ casting\\ on\\ \\{name\\}|casting\\ record)$",
    "scope": "input guard",
    "reference": "Shapes abilities.py validation rejects before a fight: validate_seconds (a main-action rule of 2 to 3600 seconds, not full_round, an optional boolean ready_time, which needs seconds), and the unit's casting record that abilities.Turn.fire writes (rule name, seconds left >= 1, hp, turn, optional distracted flag). A caster without Will or IQ owing a concentration roll is a rule outcome, not this class: both engines reject 'concentration needs the caster's Will'."
+  },
+  {
+   "id": "weapon-blast-shapes",
+   "match": "^weapon blast(?: damage)?$",
+   "scope": "input guard",
+   "reference": "The translated weapon blast validator requires a target-centered positive radius, individual or shared damage, no conflicting filters or secondary packets, and an integer or dice damage expression. Valid blasts resolve in both engines."
   }
  ]
 }

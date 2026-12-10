@@ -163,5 +163,340 @@
    "D&D 3.5e SRD Charge: +2 to one melee attack and -2 AC until the start of the charger's next turn. Berserk Charge changes the attack total to +3, retaining the rest of the action."
   ],
   "omitted": []
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Blind Fighting": {
+  "sha256": [
+   "a64ca5b23117aa335df2bc47e90dff033a444d8ab04691db60ad30e05ee8f31b"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Blind Fighting": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "blind_fighting",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.blind_fighting"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Blind Fighting (campaign Hard technique)",
+   "points": 6,
+   "note": "[ADJUDICATED] A transferable Hard technique reduces the magnitude of a sight penalty to half (round up) for melee weapon attacks against a located target. Six points prices up to five points of relief against the ten-point maximum penalty. No extra action or roll."
+  },
+  "basis": [
+   "Black Crusade Core Rulebook, Codex PDF p. 121; talent rules entry PDF p. 121. Source halves penalties when vision is obscured.",
+   "Tier 5 (baseline), requires Perception 30 in FFG (GURPS Per 10 or equivalent 3.5e perception training after the percentile mapping).",
+   "This edition explicitly limits the attack benefit to melee weapons.",
+   "Hybrid: halve concealment miss chance, rounding up, against a valid attack target. This preserves the talent's fractional reduction within 3.5e concealment instead of importing a d100 attack modifier.",
+   "GURPS Basic Set B549–551 visibility penalties and GURPS Update p. 23 Hard technique costs."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Blind Fighting": {
+  "sha256": [
+   "94c8456d39765300eba6ec58c14c191fe1130cee7e479a2f9c188056bfe08d43"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Blind Fighting": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "blind_fighting",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.blind_fighting"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Blind Fighting (campaign Hard technique)",
+   "points": 6,
+   "note": "[ADJUDICATED] A transferable Hard technique reduces the magnitude of a sight penalty to half (round up) for melee and ranged attacks against a located target. Six points prices up to five points of relief against the ten-point maximum penalty. No extra action or roll."
+  },
+  "basis": [
+   "Dark Heresy Core Rulebook, Codex PDF p. 111; talent rules entry PDF p. 114. Source halves penalties when vision is obscured.",
+   "Tier 5 (baseline), requires Perception 30 in FFG (GURPS Per 10 or equivalent 3.5e perception training after the percentile mapping).",
+   "[ADJUDICATED] Read this edition's unrestricted halving clause as covering melee and ranged attack penalties.",
+   "Hybrid: halve concealment miss chance, rounding up, against a valid attack target. This preserves the talent's fractional reduction within 3.5e concealment instead of importing a d100 attack modifier.",
+   "GURPS Basic Set B549–551 visibility penalties and GURPS Update p. 23 Hard technique costs."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Blind Fighting": {
+  "sha256": [
+   "bcb40833228ddcfe69cc91cf49c5128b6c8c1890979a26be3f7435896a1a0d4b"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Blind Fighting": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "blind_fighting",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.blind_fighting"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Blind Fighting (campaign Hard technique)",
+   "points": 6,
+   "note": "[ADJUDICATED] A transferable Hard technique reduces the magnitude of a sight penalty to half (round up) for melee and ranged attacks against a located target. Six points prices up to five points of relief against the ten-point maximum penalty. No extra action or roll."
+  },
+  "basis": [
+   "Deathwatch Core Rulebook, Codex PDF p. 110; talent rules entry PDF p. 115. Source halves penalties when vision is obscured.",
+   "Tier 5 (baseline), requires Perception 30 in FFG (GURPS Per 10 or equivalent 3.5e perception training after the percentile mapping).",
+   "[ADJUDICATED] Read this edition's unrestricted halving clause as covering melee and ranged attack penalties.",
+   "Hybrid: halve concealment miss chance, rounding up, against a valid attack target. This preserves the talent's fractional reduction within 3.5e concealment instead of importing a d100 attack modifier.",
+   "GURPS Basic Set B549–551 visibility penalties and GURPS Update p. 23 Hard technique costs."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Blind Fighting": {
+  "sha256": [
+   "802fd7c87952aa5be1c6b94f0c0a11ad7464b3e3cea1cb78f0c88427e4f1ee5e"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Blind Fighting": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "blind_fighting",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.blind_fighting"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Blind Fighting (campaign Hard technique)",
+   "points": 6,
+   "note": "[ADJUDICATED] A transferable Hard technique reduces the magnitude of a sight penalty to half (round up) for melee weapon attacks against a located target. Six points prices up to five points of relief against the ten-point maximum penalty. No extra action or roll."
+  },
+  "basis": [
+   "Only War Core Rulebook, Codex PDF p. 142; talent rules entry PDF p. 142. Source halves penalties when vision is obscured.",
+   "Tier 5 (baseline), requires Perception 30 in FFG (GURPS Per 10 or equivalent 3.5e perception training after the percentile mapping).",
+   "This edition explicitly limits the attack benefit to melee weapons.",
+   "Hybrid: halve concealment miss chance, rounding up, against a valid attack target. This preserves the talent's fractional reduction within 3.5e concealment instead of importing a d100 attack modifier.",
+   "GURPS Basic Set B549–551 visibility penalties and GURPS Update p. 23 Hard technique costs."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Blind Fighting": {
+  "sha256": [
+   "218314d3792a6a4867bd9b7f375092c9c83b2906d826cf42802b8171869fd93e"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Blind Fighting": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "blind_fighting",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.blind_fighting"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Blind Fighting (campaign Hard technique)",
+   "points": 6,
+   "note": "[ADJUDICATED] A transferable Hard technique reduces the magnitude of a sight penalty to half (round up) for melee and ranged attacks against a located target. Six points prices up to five points of relief against the ten-point maximum penalty. No extra action or roll."
+  },
+  "basis": [
+   "Rogue Trader Core Rulebook, Codex PDF p. 96; talent rules entry PDF p. 96. Source halves penalties when vision is obscured.",
+   "Tier 5 (baseline), requires Perception 30 in FFG (GURPS Per 10 or equivalent 3.5e perception training after the percentile mapping).",
+   "[ADJUDICATED] Read this edition's unrestricted halving clause as covering melee and ranged attack penalties.",
+   "Hybrid: halve concealment miss chance, rounding up, against a valid attack target. This preserves the talent's fractional reduction within 3.5e concealment instead of importing a d100 attack modifier.",
+   "GURPS Basic Set B549–551 visibility penalties and GURPS Update p. 23 Hard technique costs."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Catfall": {
+  "sha256": [
+   "863badbf6c1be44d75be987af18282f2126fe5d2ca21e06ae9d61b6ff100be52"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Catfall": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "catfall",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.catfall"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Catfall (FFG variant)",
+   "points": 10,
+   "note": "[ADJUDICATED] B41 Catfall provides the 10-point anchor. This edition-specific variant substitutes the source's distance treatment. Automatically subtract max(0, DX−7) metres converted to yards. Apply +2 to the landing Acrobatics roll only. A successful roll uses the Basic Set B431 controlled fall reduction after the automatic reduction."
+  },
+  "basis": [
+   "Black Crusade Core Rulebook, Codex PDF p. 121; Catfall rules entry PDF p. 121. Automatic and landing Acrobatics.",
+   "Tier 5 (baseline), FFG Agility 30 requirement. The d20 fixture anchor is Dex 10, with actual ability modifiers read from the current sheet.",
+   "[ADJUDICATED] FFG Agility Bonus is the tens digit; Dex modifier +3 (GURPS DX−7) anchors the 30s percentile band. Convert metres to nearest feet for the 3.5e damage rule.",
+   "Source +20 to the landing Acrobatics test translates to +2 on the landing Tumble check. Successful DC 15 Tumble treats the drop as 10 ft shorter (PHB p. 84). The Agility Bonus reduction is automatic."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Catfall": {
+  "sha256": [
+   "ab4da66cfccee79db7e940617317f2fb18db22c932a7330d9554e4ad31adde8e"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Catfall": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "catfall",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.catfall"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Catfall (FFG variant)",
+   "points": 10,
+   "note": "[ADJUDICATED] B41 Catfall provides the 10-point anchor. This edition-specific variant substitutes the source's distance treatment. Roll DX as a free action on falling. On a success, subtract max(0, DX−7) metres, converted to yards, for the success and for each point of margin, up to ten increments and at most the drop. No reduction on failure."
+  },
+  "basis": [
+   "Dark Heresy Core Rulebook, Codex PDF p. 111; Catfall rules entry PDF p. 114. Agility test and degrees.",
+   "Tier 5 (baseline), FFG Agility 30 requirement. The d20 fixture anchor is Dex 10, with actual ability modifiers read from the current sheet.",
+   "[ADJUDICATED] FFG Agility Bonus is the tens digit; Dex modifier +3 (GURPS DX−7) anchors the 30s percentile band. Convert metres to nearest feet for the 3.5e damage rule.",
+   "[ADJUDICATED] Dexterity check DC 15 as the landing threshold. The initial success and each two points of margin award one increment, maximum ten."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Catfall": {
+  "sha256": [
+   "058730806cbc8745e0176e43eedde624b270bbee8329f18a9f4a4c73fed1bb79"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Catfall": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "catfall",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.catfall"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Catfall (FFG variant)",
+   "points": 10,
+   "note": "[ADJUDICATED] B41 Catfall provides the 10-point anchor. This edition-specific variant substitutes the source's distance treatment. Roll DX as a free action on falling. On a success, subtract max(0, DX−7) metres, converted to yards, for the success and for each point of margin, up to ten increments and at most the drop. No reduction on failure."
+  },
+  "basis": [
+   "Deathwatch Core Rulebook, Codex PDF p. 110; Catfall rules entry PDF p. 115. Agility test and degrees.",
+   "Tier 5 (baseline), FFG Agility 30 requirement. The d20 fixture anchor is Dex 10, with actual ability modifiers read from the current sheet.",
+   "[ADJUDICATED] FFG Agility Bonus is the tens digit; Dex modifier +3 (GURPS DX−7) anchors the 30s percentile band. Convert metres to nearest feet for the 3.5e damage rule.",
+   "[ADJUDICATED] Dexterity check DC 15 as the landing threshold. The initial success and each two points of margin award one increment, maximum ten."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Catfall": {
+  "sha256": [
+   "920e748f77579012c75aa154b3f2b86aeee973e5a0ad7886b485a7681ff05344"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Catfall": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "catfall",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.catfall"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Catfall (FFG variant)",
+   "points": 10,
+   "note": "[ADJUDICATED] B41 Catfall provides the 10-point anchor. This edition-specific variant substitutes the source's distance treatment. Automatically subtract max(0, DX−7) metres converted to yards. Apply +2 to the landing Acrobatics roll only. A successful roll uses the Basic Set B431 controlled fall reduction after the automatic reduction."
+  },
+  "basis": [
+   "Only War Core Rulebook, Codex PDF p. 142; Catfall rules entry PDF p. 142. Automatic and landing Acrobatics.",
+   "Tier 5 (baseline), FFG Agility 30 requirement. The d20 fixture anchor is Dex 10, with actual ability modifiers read from the current sheet.",
+   "[ADJUDICATED] FFG Agility Bonus is the tens digit; Dex modifier +3 (GURPS DX−7) anchors the 30s percentile band. Convert metres to nearest feet for the 3.5e damage rule.",
+   "Source +20 to the landing Acrobatics test translates to +2 on the landing Tumble check. Successful DC 15 Tumble treats the drop as 10 ft shorter (PHB p. 84). The Agility Bonus reduction is automatic."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Catfall": {
+  "sha256": [
+   "12a135a4fd941b5629a498a56f46234c3f46a774ff5fbeb56d1827be07c52089"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Catfall": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "catfall",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.catfall"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Catfall (FFG variant)",
+   "points": 10,
+   "note": "[ADJUDICATED] B41 Catfall provides the 10-point anchor. This edition-specific variant substitutes the source's distance treatment. Roll DX as a free action on falling. On a success, subtract max(0, DX−7) metres, converted to yards, for the success and for each point of margin, up to ten increments and at most the drop. No reduction on failure."
+  },
+  "basis": [
+   "Rogue Trader Core Rulebook, Codex PDF p. 96; Catfall rules entry PDF p. 96. Agility test and degrees.",
+   "Tier 5 (baseline), FFG Agility 30 requirement. The d20 fixture anchor is Dex 10, with actual ability modifiers read from the current sheet.",
+   "[ADJUDICATED] FFG Agility Bonus is the tens digit; Dex modifier +3 (GURPS DX−7) anchors the 30s percentile band. Convert metres to nearest feet for the 3.5e damage rule.",
+   "[ADJUDICATED] Dexterity check DC 15 as the landing threshold. The initial success and each two points of margin award one increment, maximum ten."
+  ],
+  "omitted": []
  }
 }
