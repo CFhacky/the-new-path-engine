@@ -110,16 +110,23 @@ class PsychicFocus(unittest.TestCase):
                 self.assertEqual(final["units"][1]["native"]["hp"], 100 - damage)
 
     def test_fettered_automatic_failure_and_exact_compiled_range(self):
+        accepted = self.fixture("Assail", OW, 20, [[100, 90], [10, 2], [10, 4]])
+        final, log = self.both(accepted)
+        check, hits = self.observed(log)
+        self.assertEqual((check["result"], len(hits), final["units"][1]["native"]["hp"]), ("success", 1, 80))
         state = self.fixture("Assail", OW, 20, [[100, 91]])
         final, log = self.both(state)
         check, hits = self.observed(log)
         self.assertEqual((check["result"], hits, final["units"][1]["native"]["hp"]), ("failure", [], 100))
-        state = self.fixture("Assail", OW, 5, [], gap=198)
-        for resolve in (fight.r.step, fight.kernel_bridge.default_step):
-            before = copy.deepcopy(state)
-            with self.assertRaisesRegex(ValueError, "range"):
-                resolve(state, CAST)
-            self.assertEqual(state, before)
+        too_far = self.fixture("Assail", OW, 5, [], gap=198)
+        blocked = self.fixture("Assail", OW, 5, [])
+        blocked["zones"] = [dict(min=[10, -2, 0], max=[11, 2, 2], tags=["barrier"])]
+        for state in (too_far, blocked):
+            for resolve in (fight.r.step, fight.kernel_bridge.default_step):
+                before = copy.deepcopy(state)
+                with self.assertRaisesRegex(ValueError, "range or blocked path"):
+                    resolve(state, CAST)
+                self.assertEqual(state, before)
         with self.assertRaisesRegex(ValueError, "prerequisite"):
             translated.compile_focus("Bolt of Change", book=BC, psy_rating=4)
 
