@@ -4690,6 +4690,10 @@ class Turn:
         if keep:
             self.u[j]["dots"] = keep
 
+    def sees_unsettling_source(self, j, source):
+        # Pair encounters without a roster have no sight geometry.
+        return True
+
     def retest_tick(self, j):
         """Start of j's turn: each pending RETEST rolls again, in order; a
         pass removes the modifier groups its failure left."""
@@ -4698,11 +4702,15 @@ class Turn:
             if self.done() or not self.present(j):
                 keep.append(record)
                 continue
-            event = dict(actor=j, tester=j, test=record["stat"], retest=record["groups"][0])
-            if "kind" in record:
-                event["kind"] = record["kind"]
-            success, _, _, _ = self.d100_roll(
-                j, record["stat"], record.get("kind"), record["modifier"], record["dos"], event)
+            if record.get("kind") == "unsettling" and not self.sees_unsettling_source(j, record["source"]):
+                event = dict(actor=j, retest_ended=record["groups"][0], reason="lost sight")
+                success = True
+            else:
+                event = dict(actor=j, tester=j, test=record["stat"], retest=record["groups"][0])
+                if "kind" in record:
+                    event["kind"] = record["kind"]
+                success, _, _, _ = self.d100_roll(
+                    j, record["stat"], record.get("kind"), record["modifier"], record["dos"], event)
             self.events.append(event)
             if success:
                 u = self.u[j]
@@ -4798,6 +4806,8 @@ class Turn:
 
     def d100_test(self, i, j, e):
         """A d100 test by j (D100_TEST); outcomes act from i."""
+        if e.get("kind") == "unsettling" and not self.sees_unsettling_source(j, i):
+            return
         style = e.get("dos", "tens")
         event = dict(actor=i, tester=j, test=e["stat"])
         if "kind" in e:

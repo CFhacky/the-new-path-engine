@@ -147,6 +147,32 @@ class MutationTurns(unittest.TestCase):
         self.assertNotIn("retests", done["units"][1])
         self.assertEqual(done["cursor"], 2)
 
+    def test_unsettling_requires_the_enemy_to_see_the_mutant(self):
+        state, _ = fight.build(["bandit-wfrp+mutation-transparent-skin"], ["bandit-wfrp"], 0)
+        state.update(order=[0, 1], tape=[], cursor=0)
+        state["actors"][0]["invisible"] = True
+        state["actors"][1]["senses"] = {"blindsight": {"range": 20, "source": "control sense"}}
+        turn = roster.Turn(copy.deepcopy(state))
+        self.assertTrue(turn.sees(1, 0))
+        self.assertFalse(turn.sees(1, 0, visual_only=True))
+        after, log = self.turn(state, dict(PASS, target=state["actors"][1]["id"]))
+        self.assertFalse(any(e.get("kind") == "unsettling" for e in log["events"]))
+        self.assertNotIn("retests", after["units"][1])
+        self.assertEqual(after["cursor"], 0)
+
+    def test_unsettling_ends_without_a_roll_if_the_enemy_loses_sight(self):
+        state, _ = fight.build(["bandit-wfrp+mutation-transparent-skin"], ["bandit-wfrp"], 0)
+        state.update(order=[0, 1], tape=[[100, 97]], cursor=0)
+        after, _ = self.turn(state, dict(PASS, target=state["actors"][1]["id"]))
+        self.assertIn("retests", after["units"][1])
+        after["actors"][0]["invisible"] = True
+        done, log = self.turn(after, PASS)
+        event, = [e for e in log["events"] if e.get("retest_ended")]
+        self.assertEqual(event["reason"], "lost sight")
+        self.assertNotIn("retests", done["units"][1])
+        self.assertFalse(any(m["group"].startswith("unsettling.") for m in done["units"][1]["mods"]))
+        self.assertEqual(done["cursor"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

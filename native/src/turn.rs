@@ -4538,6 +4538,9 @@ impl Turn {
     /// otherwise terrain.visible decides, with the creature invisible while
     /// it is flagged or modified invisible and not outlined.
     fn sees(&self, a: usize, b: usize) -> bool {
+        self.sees_with_senses(a, b, true)
+    }
+    fn sees_with_senses(&self, a: usize, b: usize, include_senses: bool) -> bool {
         if a == b {
             return true;
         }
@@ -4551,7 +4554,7 @@ impl Turn {
                 return false;
             }
         }
-        if self.sense_sees(a, b) {
+        if include_senses && self.sense_sees(a, b) {
             return true;
         }
         self.visible(a, b, hidden && !self.outlined(b))
@@ -8884,6 +8887,9 @@ impl Turn {
             return unsupported("test record");
         };
         let kind = e.get("kind").and_then(Value::as_str).map(str::to_string);
+        if kind.as_deref() == Some("unsettling") && !self.sees_with_senses(j, i, false) {
+            return Ok(());
+        }
         let modifier = e.get("modifier").and_then(Value::as_i64).unwrap_or(0);
         let mut event = json!({"actor": i, "tester": j, "test": stat});
         if let Some(kind) = &kind {
@@ -10095,15 +10101,23 @@ impl Turn {
                 keep.push(record);
                 continue;
             }
-            let stat = record["stat"].as_str().unwrap_or("").to_string();
             let kind = record.get("kind").and_then(Value::as_str).map(str::to_string);
-            let style = record["dos"].as_str().unwrap_or("tens").to_string();
-            let modifier = record["modifier"].as_i64().unwrap_or(0);
-            let mut event = json!({"actor": j, "tester": j, "test": stat, "retest": record["groups"][0]});
-            if let Some(kind) = &kind {
-                event["kind"] = json!(kind);
-            }
-            let (success, _, _) = self.d100_roll(j, &stat, kind.as_deref(), modifier, &style, &mut event, "", 101)?;
+            let lost_sight = kind.as_deref() == Some("unsettling")
+                && record["source"].as_u64()
+                    .is_some_and(|i| i < self.n as u64 && !self.sees_with_senses(j, i as usize, false));
+            let (event, success) = if lost_sight {
+                (json!({"actor": j, "retest_ended": record["groups"][0], "reason": "lost sight"}), true)
+            } else {
+                let stat = record["stat"].as_str().unwrap_or("").to_string();
+                let style = record["dos"].as_str().unwrap_or("tens").to_string();
+                let modifier = record["modifier"].as_i64().unwrap_or(0);
+                let mut event = json!({"actor": j, "tester": j, "test": stat, "retest": record["groups"][0]});
+                if let Some(kind) = &kind {
+                    event["kind"] = json!(kind);
+                }
+                let (success, _, _) = self.d100_roll(j, &stat, kind.as_deref(), modifier, &style, &mut event, "", 101)?;
+                (event, success)
+            };
             self.event(event);
             if success {
                 let groups = record["groups"].as_array().cloned().unwrap_or_default();

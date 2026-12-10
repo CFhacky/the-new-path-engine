@@ -192,19 +192,19 @@
    "feature_points": 0,
    "appearance": "The wearer\u2019s skin reveals the underlying skeleton and organs.",
    "unsettling": "The existing hybrid check uses percentile Will Power. Failure reduces scripted active defense by 1 while the tested opponent remains affected.",
-   "scope": "One selected enemy on the mutant\u2019s first turn. A successful retest ends the penalty."
+   "scope": "One selected enemy with visual sight on the mutant\u2019s first turn. A successful retest or loss of visual sight at the next retest boundary ends the penalty."
   },
   "basis": [
    "WFRP queue rank 278, Tome of Corruption printed p. 52, PDF p. 54. Fear 3. Single acquisition.",
    "Tome of Corruption printed p. 26 (PDF p. 28): Fear points add. Total 1 grants Menacing and totals 2\u20134 grant Unsettling. The higher talent replaces the prior one.",
    "Both target-system receipts carry the source appearance. The existing mutation graft handles Fear after a declared acquisition.",
-   "WFRP 2e Unsettling applies to an enemy on seeing the mutant. The tested runtime checks the selected enemy\u2019s WP on the mutant\u2019s first turn, gives -10 WS and BS, -2 hybrid accuracy and -1 active defense on failure, then retries on that enemy\u2019s turns until success.",
+   "WFRP 2e Unsettling applies to an enemy on seeing the mutant. The existing opening checks the selected enemy\u2019s actual visual sight and tests its WP on the mutant\u2019s first turn. Failure applies -10 WS and BS, -2 hybrid accuracy and -1 active defense. A failed enemy rolls again on its own turns while it can see the mutant. Loss of visual sight clears the modifiers at that turn boundary without rolling.",
    "Table 3-1: Mutations, export PDF p. 31, selection 871\u2013875. SHA-256 0a01a5f3c07ff4a161809236ce9894ba9058320be8945a7b8feb09b672d2cbe3.",
    "Table 3-3: Mutations of Nurgle, export PDF p. 41, selection 83. SHA-256 87d38e67bc4922d70ecccbb313b6be8cf0d992c4c8fbf7d208eb4d96bcf81aa0."
   ],
   "omitted": [
    "First actual sight by each eligible enemy, including enemies outside the selected pair and enemies who first see the mutant after its opening turn.",
-   "End a pending retest and its penalty when the enemy loses sight of the mutant.",
+   "Immediate expiration between turns is outside the retest-boundary visibility check.",
    "Use target-system Will resistance in place of the retained percentile WP test."
   ]
  }

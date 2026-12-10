@@ -1032,7 +1032,10 @@ class Turn(a.Turn):
             self.events.append(dict(actor=j, sensed=self.ids[i], located=False,
                                     source=SENSING_SOURCE))
 
-    def sees(self, i, j):
+    def sees_unsettling_source(self, j, source):
+        return not 0 <= source < len(self.people) or self.sees(j, source, visual_only=True)
+
+    def sees(self, i, j, *, visual_only=False):
         if i == j:
             return True
         if not self.same_plane(i, j):
@@ -1040,7 +1043,7 @@ class Turn(a.Turn):
         hidden = bool(self.people[j].get("invisible") or self.mod(j, "invisible"))
         if self.ids[j] not in self.people[i].get("perceived", self.ids):
             return False
-        if self.sense_sees(i, j):
+        if not visual_only and self.sense_sees(i, j):
             return True
         return terrain.visible(
             self.zones,
