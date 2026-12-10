@@ -413,6 +413,16 @@ def graft_mutation(report, donor_name):
     except wfrp.Unsupported as exc:
         raise SystemExit(f"{rows[0]['name']} does not convert: {exc.tag}")
     card = report["card"]
+    try:
+        review = translated.mutation_review(rows[0], fragment.get("fear_points", 0))
+    except ValueError as exc:
+        raise SystemExit(f"{rows[0]['name']}: {exc}") from exc
+    if review:
+        record, source = review
+        held = card.get("noncombat", {})
+        name = record["name"]
+        if name in held and record["fields"]["occurrence"] == "single":
+            raise SystemExit(f"{name} can occur only once")
     before = set(card.get("abilities", {}))
     card["abilities"] = dict(card.get("abilities", {}))
     wfrp.apply_fragment(card, fragment)
@@ -423,7 +433,15 @@ def graft_mutation(report, donor_name):
     policy = [k for k in card.get("policy") or [] if k not in gone]
     card["policy"] = first_or_last(policy, added, report["rules"])
     card["name"] = f"{card['name']} with {rows[0]['name']}"
-    LEFT_OUT.extend(f"{rows[0]['name']}: {x}" for x in receipt.get("omitted", []))
+    if review:
+        label, number = name, 1
+        while label in held:
+            number += 1
+            label = f"{name} ({number})"
+        card.setdefault("noncombat", {})[label] = copy.deepcopy(record)
+        note_translation(name, source)
+    else:
+        LEFT_OUT.extend(f"{rows[0]['name']}: {x}" for x in receipt.get("omitted", []))
     return added
 
 
