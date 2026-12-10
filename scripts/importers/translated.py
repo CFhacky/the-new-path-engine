@@ -147,7 +147,7 @@ def focus_rule(entry, psy_rating):
     spec = entry["focus"]
     fields = {"dice_per_pr", "dice", "bonus_per_pr", "bonus", "minimum_rating", "reach_per_pr", "focus_modifier",
               "action", "dos", "shape", "damage_type", "pen", "fatigue_pen", "location"}
-    if not fields <= set(spec) <= fields | {"opposed", "knockback", "felling_per_pr", "snare_half_pr"}:
+    if not fields <= set(spec) <= fields | {"opposed", "knockback", "felling_per_pr", "snare_half_pr", "ignore_armour"}:
         raise ValueError("incomplete Focus Power source profile")
     if type(psy_rating) is not int or not spec["minimum_rating"] <= psy_rating:
         raise ValueError("Psy Rating does not meet the power's prerequisite")
@@ -158,6 +158,8 @@ def focus_rule(entry, psy_rating):
     dice = DAMAGE_SCALE * (spec["dice"] + pr * spec["dice_per_pr"])
     bonus = DAMAGE_SCALE * (spec["bonus"] + pr * spec["bonus_per_pr"])
     hit = dict(pen=spec["pen"], location=spec["location"], psychic=True)
+    if "ignore_armour" in spec:
+        hit["ignore_armour"] = spec["ignore_armour"]
     if spec["fatigue_pen"]:
         hit["fatigue_pen"] = True
     if "felling_per_pr" in spec:
@@ -209,6 +211,8 @@ def native_focus_rule(entry, psy_rating, will):
     spec = entry["focus"]
     if spec["shape"] != "single" or spec["action"] != "half":
         raise ValueError("GURPS Focus barrage and longer concentration are open mechanics")
+    if entry["gurps"].get("fight_binding") != "single-hit":
+        raise ValueError("GURPS Focus is open for this source entry")
     if type(psy_rating) is not int or psy_rating < spec["minimum_rating"]:
         raise ValueError("Psy Rating does not meet the power's prerequisite")
     if type(will) is not int:

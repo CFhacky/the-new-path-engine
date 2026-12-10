@@ -338,6 +338,38 @@ action is playable. The GURPS Concentrate Step, other hit locations,
 barrage maneuvers, active Dodge, and downstream source riders remain
 in the open scopes. [GURPS Focus regressions](../tests/test_gurps_psychic_focus.py)
 
+## Follow-up single-target psychic bolts
+
+These source-pinned powers use the same 3.5e Fettered Focus check, half
+action, and 40K damage calibration. The Rogue Trader entry's Half Action
+comes from Table 6–4 (PDF p. 164). The edition-qualified spell selector
+keeps the two same-named Psychic Screams distinct.
+
+| Rank | Source and PDF page | Willpower modifier before PR | Source damage | Armour |
+|---:|---|---:|---|---|
+| 255 | Black Crusade Psychic Scream, 225 | −20 | 1d10 + 2 × PR Explosive | Always head, ordinary AP bypassed, warded AP retained |
+| 256 | Rogue Trader Psychic Scream, 165 | +0 | 1d10 + PR Impact | Worn AP bypassed |
+| 258 | Only War Psychic Shriek, 238 | +0 | 1d10 + 2 + 2 × PR Explosive | Pen 0 |
+| 308 | Only War Spontaneous Combustion, 235 | +10 | 1d10 + 2 + 2 × PR Energy | Pen 0 |
+
+Black Crusade Warp Weapon (PDF p. 153) preserves warded armour and
+Toughness. At effective PR 3 against head AP 8 and 3 non-armour DR, the
+retained 20-point Black Crusade hit deals 17 through ordinary armour and
+9 through warded armour. A hit that also triggers the engine's critical
+resolver keeps the same head location. The Rogue Trader hit has unqualified armour
+bypass and retains 3 non-armour DR on its own 14-point Impact packet.
+The two Only War packets roll the same calibrated `2d10+16` at effective
+PR 3 and keep their distinct damage types and Focus modifiers. Each
+entry retains its exact secondary rules in the
+[source receipts](../scripts/importers/data/translated/40k-psychic-focus.json).
+Shocking, Rogue Trader's separate Stun check, Concussive's Stun and Prone,
+and Flame ignition and vehicle effects remain open. Warp Weapon's
+separate force-field and cover-AP interactions also remain open.
+Rogue Trader's awareness-only targeting alternative remains open. Black
+Crusade and Only War require line of sight for these Psychic Bolts.
+The receipts provide GURPS equivalents. Live GURPS bindings for this
+group remain open.
+
 ## Seven weapon boons from the Almanac
 
 The 5e queue's Mordenkainen’s Almanac of Adventurers spells below were

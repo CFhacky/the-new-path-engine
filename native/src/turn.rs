@@ -3224,6 +3224,7 @@ impl Turn {
                     r.len() == 2 && r.get("source").and_then(Value::as_str).is_some_and(|s| !py_blank(s))
                 })
             }
+            && card.get("armour").and_then(|a| a.get("warp_warded")).map_or(true, Value::is_boolean)
             && card.get("fate").map_or(true, |f| is_int(f) && f.as_i64().is_some_and(|f| (0..=100).contains(&f)))
             && card.get("reactions").map_or(true, is_int)
             && card.get("per_swing_power_cap").map_or(true, int_or_null)
@@ -3554,11 +3555,12 @@ impl Turn {
                 Some("energy") => {
                     if let Some(hit) = e.get("ffg_hit") {
                         if hit.as_object().is_none_or(|r| {
-                            r.len() != 2 + ["fatigue_pen", "knockback", "felling", "snare", "psychic"].iter().filter(|k| r.contains_key(**k)).count()
+                            r.len() != 2 + ["fatigue_pen", "knockback", "felling", "snare", "psychic", "ignore_armour"].iter().filter(|k| r.contains_key(**k)).count()
                                 || !r.get("pen").and_then(Value::as_i64).is_some_and(|p| (0..=100000).contains(&p))
-                                || !matches!(r.get("location").and_then(Value::as_str), Some("body" | "rolled"))
+                                || !matches!(r.get("location").and_then(Value::as_str), Some("body" | "head" | "rolled"))
                                 || r.get("fatigue_pen").is_some_and(|v| !v.is_boolean())
                                 || r.get("psychic").is_some_and(|v| !v.is_boolean())
+                                || r.get("ignore_armour").is_some_and(|v| !matches!(v.as_str(), Some("all" | "mundane")))
                                 || r.get("felling").is_some_and(|v| !v.as_i64().is_some_and(|n| (0..=100000).contains(&n)))
                                 || r.get("snare").is_some_and(|v| !v.as_i64().is_some_and(|n| (0..=10000).contains(&n)))
                                 || r.get("knockback").is_some_and(|v| {
@@ -3567,7 +3569,7 @@ impl Turn {
                                     })
                                 })
                         }) || e.get("target") != Some(&json!("other"))
-                            || !matches!(e.get("kind").and_then(Value::as_str), Some("impact" | "energy" | "rending")) {
+                            || !matches!(e.get("kind").and_then(Value::as_str), Some("impact" | "energy" | "rending" | "explosive")) {
                             return unsupported("invalid 40K focus hit");
                         }
                     }
@@ -9544,7 +9546,8 @@ impl Turn {
                 }
                 let crit_immune = self.nb(j, "critical_immune") || truthy(&self.form(j)["critical_immune"]);
                 if self.ni(j, "hp") <= 0 && !crit_immune {
-                    let table = self.critical_table(j, value)?;
+                    let head_hit = e["ffg_hit"]["location"] == json!("head") && !self.nb(j, "no_head");
+                    let table = self.critical_table(j, value, head_hit.then_some("Head"))?;
                     self.event(json!({"location": table["location"], "severity": table["severity_d6"],
                                       "consequence": table["consequence"]}));
                 }
@@ -11344,7 +11347,7 @@ impl Turn {
                 }
             }
             if (confirmed || hp <= 0) && !crit_immune && !(immune_base && packet == 0) {
-                let table = self.critical_table(j, packet)?;
+                let table = self.critical_table(j, packet, None)?;
                 x.insert("crit_table".into(), table);
             }
             if fury && !immune_base && !dmg_rolls.is_empty() && dmg_rolls.iter().all(|&r| r == sides) {
@@ -11553,28 +11556,37 @@ impl Turn {
         }
         let mut event = json!({"actor": i, "target": j, "focus_hit": value, "pen": pen, "kind": effect["kind"]});
         let (mut ap, mut reference) = (0, 0);
+        let location = hit["location"].as_str().unwrap_or("rolled");
+        if location == "head" {
+            event["location"] = json!("head");
+        }
         if let Some(armour) = self.sheets[j]["card"].get("armour").cloned() {
             let mut points = armour["points"].clone();
-            let body = hit["location"] == json!("body");
-            let face = if points.is_object() {
-                if body {
-                    points = points["body"].clone();
-                    None
-                } else {
-                    Some(self.die(100)?)
+            let mode = hit["ignore_armour"].as_str();
+            let mut face = None;
+            let lookup = if points.is_object() {
+                match location {
+                    "body" => { points = points["body"].clone(); None }
+                    "head" => Some(1),
+                    _ if mode == Some("all") => { points = points["body"].clone(); None }
+                    _ => { face = Some(self.die(100)?); face }
                 }
             } else { None };
             let result = self.op("location_armour", json!({
-                "points": points, "table": armour["table"], "roll": face, "pen": pen,
+                "points": points, "table": armour["table"], "roll": lookup, "pen": pen,
                 "primitive_weapon": false, "primitive_armour": armour["primitive"] == json!(true),
             }))?;
             ap = result["points"].as_i64().unwrap_or(0);
             reference = result["reference"].as_i64().unwrap_or(0);
+            if mode == Some("all") || (mode == Some("mundane") && armour["warp_warded"] != json!(true)) {
+                event["armour_bypassed"] = json!(true);
+                ap = 0;
+            }
             event["points"] = json!(ap);
             if let Some(face) = face {
                 event["location"] = result["location"].clone();
                 event["location_d100"] = json!(face);
-            } else if body {
+            } else if location == "body" {
                 event["location"] = json!("body");
             }
         } else if standing > 0 {
@@ -12083,17 +12095,21 @@ impl Turn {
     }
 
     /// Location, severity and consequence, applied to the defender.
-    fn critical_table(&mut self, j: usize, packet: i64) -> R<Value> {
+    fn critical_table(&mut self, j: usize, packet: i64, fixed_location: Option<&str>) -> R<Value> {
         let mut faces = Vec::new();
-        let location = loop {
-            let face = self.die(10)?;
-            faces.push(face);
-            let found = self.op(
-                "location",
-                json!({"face": face, "no_head": self.nb(j, "no_head"), "no_neck": self.nb(j, "no_neck")}),
-            )?;
-            if let Some(l) = found.as_str() {
-                break l.to_string();
+        let location = if let Some(location) = fixed_location {
+            location.to_string()
+        } else {
+            loop {
+                let face = self.die(10)?;
+                faces.push(face);
+                let found = self.op(
+                    "location",
+                    json!({"face": face, "no_head": self.nb(j, "no_head"), "no_neck": self.nb(j, "no_neck")}),
+                )?;
+                if let Some(l) = found.as_str() {
+                    break l.to_string();
+                }
             }
         };
         let severity = self.die(6)?;

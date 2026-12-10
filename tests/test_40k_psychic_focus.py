@@ -1,4 +1,4 @@
-"""Play the seven source-bound Fettered powers through the roster resolver."""
+"""Play source-bound Fettered powers through the roster resolver."""
 import copy
 import os
 from pathlib import Path
@@ -28,7 +28,7 @@ class PsychicFocus(unittest.TestCase):
         os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
 
     def fixture(self, name, book, rating, tape, *, armour=5, toughness=45, gap=30, fatigue=0, source_target=None,
-                agility=None):
+                agility=None, warp_warded=False):
         caster = card("Psyker", hp=60, characteristics={"wp": 55}, abilities={
             "Cast": {"translated_focus": name, "book": book, "params": {"psy_rating": rating}},
         })
@@ -37,6 +37,8 @@ class PsychicFocus(unittest.TestCase):
         suit = {"points": armour}
         if isinstance(armour, dict):
             suit["table"] = "40k"
+        if warp_warded:
+            suit["warp_warded"] = True
         if source_target is None:
             guard, _ = fight.sheet("hobgoblin", {})
             guard["card"].update(hp=100, max_hp=100, characteristics={"t": toughness},
@@ -155,6 +157,55 @@ class PsychicFocus(unittest.TestCase):
                 self.assertEqual((hit["focus_hit"], hit["location"], hit["points"], hit["dr"]), (21, location, armour, dr))
                 self.assertNotIn("unnatural_toughness_reduced", hit)
                 self.assertEqual(final["units"][1]["native"]["hp"], state["units"][1]["native"]["hp"] - (21 - dr))
+
+    def test_psychic_scream_editions_keep_distinct_damage_and_armour_bypass(self):
+        armour = dict(head=8, arms=11, body=5, legs=9)
+        for book, warded, number, raw, kind, dr in (
+            (BC, False, 50, 20, "explosive", 3),
+            (BC, True, 50, 20, "explosive", 11),
+            (RT, True, 70, 14, "impact", 3),
+        ):
+            with self.subTest(book=book, warded=warded):
+                tape = [[100, number], [10, 3], [10, 5]]
+                state = self.fixture("Psychic Scream", book, 5, tape, armour=armour, warp_warded=warded)
+                final, log = self.both(state)
+                check, [hit] = self.observed(log)
+                self.assertEqual(check["target_number"], number)
+                self.assertEqual((hit["focus_hit"], hit["kind"], hit["dr"], hit["points"]), (raw, kind, dr, dr - 3))
+                self.assertEqual(hit.get("location"), "head" if book == BC else None)
+                self.assertEqual(hit.get("armour_bypassed", False), not warded or book == RT)
+                self.assertEqual(final["units"][1]["native"]["hp"], 100 - raw + dr)
+                self.assertEqual(log["dice"], tape)
+
+    def test_only_war_shriek_and_combustion_retain_typed_damage_and_focus_difficulty(self):
+        armour = dict(head=8, arms=11, body=5, legs=9)
+        for name, face, number, kind, reach in (
+            ("Psychic Shriek", 70, 70, "explosive", 98),
+            ("Spontaneous Combustion", 75, 80, "energy", 197),
+        ):
+            with self.subTest(name=name):
+                tape = [[100, face], [10, 3], [10, 5], [100, 55]]
+                state = self.fixture(name, OW, 5, tape, armour=armour)
+                rule = state["sheets"][0]["rules"]["Cast"]
+                self.assertEqual((rule["time"], rule["effects"][0]["max_range"]), ("main", reach))
+                final, log = self.both(state)
+                check, [hit] = self.observed(log)
+                self.assertEqual(check["target_number"], number)
+                self.assertEqual((hit["focus_hit"], hit["kind"], hit["location"], hit["dr"]), (24, kind, "body", 8))
+                self.assertEqual(final["units"][1]["native"]["hp"], 84)
+                self.assertEqual(log["dice"], tape)
+        with self.assertRaisesRegex(ValueError, "Psy Rating does not meet"):
+            translated.compile_focus("Psychic Shriek", book=OW, psy_rating=2)
+
+    def test_black_crusade_scream_critical_retains_the_fixed_head_location(self):
+        tape = [[100, 50], [10, 3], [10, 5], [6, 5]]
+        state = self.fixture("Psychic Scream", BC, 5, tape)
+        state["units"][1]["native"]["hp"] = 10
+        final, log = self.both(state)
+        crit = next(e for e in log["events"] if "consequence" in e)
+        self.assertEqual((crit["location"], crit["severity"]), ("Head", 5))
+        self.assertTrue(final["units"][1]["native"]["incapacitated"])
+        self.assertEqual(log["dice"], tape)
 
     def test_crush_only_hits_after_opposed_toughness_and_targets_body_ap(self):
         suit = dict(head=13, arms=9, body=5, legs=11)
