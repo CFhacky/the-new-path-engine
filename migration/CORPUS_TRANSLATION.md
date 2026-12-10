@@ -205,3 +205,36 @@ combined Stealth skill. Good lungs keep the wearer oxygenated through
 respiratory failure. Deathwatch lists Exceptional lungs and covers power
 armour air failure as well. Deliberately concealed implants still need
 discovery and scanner resolution.
+
+## Armour replacement, Fate, and natural healing
+
+The [13 armour records](../scripts/importers/data/translated/40k-armour.json)
+recover the primary source locations and worn protection from the earlier
+queue. In a 3.5e card the suit replaces the old armour component, adjusts the
+Dexterity cap and armour-check penalties, and preserves unrelated AC. In a
+40K card it replaces the AP map and preserves the existing non-armour DR.
+Scale Armour retains its source Primitive distinction. These 13 rows remain
+open for the item-specific qualities and costs listed in their receipts.
+
+The recovered Talax Hide Armour receipt gives +1 Fortitude in 3.5e and +1 HT
+in GURPS for the Concussive resistance test. The source targets that test
+only. The [Accursed Crozius receipt](../scripts/importers/data/translated/40k-concussive.json)
+identifies the two-handed source contact at rank 39. The retained trace shows
+a roll of 11 failing with Fortitude +3 and succeeding with Talax at +4.
+The same unrelated save stays at +3. The Crozius still needs its full
+degree-dependent duration, prone clause, and other source qualities.
+Talax still needs 3.5e proficiency and spell failure handling and GURPS
+Gadget costing.
+
+Black Crusade Abiding Resilience spends one point from the actual Fate
+reserve, rolls the source d5 with live Toughness, and removes one fatigue
+level. The saved handoff preserves the expenditure. Dark Heresy and Rogue
+Trader Autosanguine both double natural recovery after the rest required by
+the target system. The rest preserves existing critical limb injuries. See
+the [40K talent receipts](CODEX_wh40krp.md). Abhor the Witch remains open
+for mission commitment and the scope of Warp effects.
+
+These changes add verified behavior on 35 distinct queue keys beyond the
+previous 29. The resulting batches cover 64 of 2,763 distinct keys. There
+are 2,699 keys outside these batches. Open mechanics on keys within the
+batches are tracked with their individual translation records.
