@@ -323,6 +323,14 @@ The same unrelated save stays at +3. The Crozius still needs its full
 degree-dependent duration, prone clause, and other source qualities.
 Talax still needs its GURPS Gadget cost.
 
+Hospitaller Carapace now applies the saved +2 Fortitude or HT to
+nonpenetrating toxins and disease. Its +1 Will or GURPS Fright Check
+modifier applies only to smell-based fear, with the GURPS cap intact.
+Volcanis Shroud uses its built-in 60 ft photo-visor in the same sight
+resolver as the separately converted gear. The item receipts retain
+the remaining rebreather details, movement, native AP and Agility
+effects.
+
 Only War's Abiding Resilience (*Hammer of the Emperor*) spends one point from the actual Fate
 reserve, rolls the source d5 with live Toughness, and removes one fatigue
 level. The saved handoff preserves the expenditure. Dark Heresy and Rogue
