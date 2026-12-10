@@ -85,6 +85,11 @@ HAND = {
                    unnatural=dict(s=["+", 5], t=["+", 5], ag=None), dodge=10, natural_armour=True,
                    weapons=[weapon("Razor-sharp beak", 1, 10, 10, "R", 12),
                             weapon("Grasping talons", 1, 10, 16, "R", 2)])),
+    # The source layout puts the power armour's location values after Total TB.
+    K + "only war enemies of the imperium|chaos space marine": dict(
+        row_sha256="fc34a2879d18f1baaa0f9c3e13a83757493a0ef330cef46240e89635587e5855",
+        source="Only War: Enemies of the Imperium printed p. 115, PDF p. 116 (power armour)",
+        stats=dict(armour=10, armour_locations=dict(head=8, arms=8, body=10, legs=8)), omitted=[]),
     # Rogue Trader: The Soul Reaver p.120 (PDF text layer): the export clipped
     # the right half of every line of the block.
     K + "rogue trader the soul reaver|archon salaine morn": dict(

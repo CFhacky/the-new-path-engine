@@ -253,12 +253,13 @@ class PsychicFocus(unittest.TestCase):
         source = "wh40krp_adversary|only war enemies of the imperium|chaos space marine"
         tape = [[100, 70], [10, 3], [10, 5], [100, 55], [100, 57]]
         state = self.fixture("Psychic Shriek", OW, 5, tape, source_target=source)
-        # The printed PDF p. 116 puts the location AP after Total TB. Supply
-        # that sourced map explicitly while the importer keeps this repair open.
         points = dict(head=8, arms=8, body=10, legs=8)
-        state["sheets"][1]["card"].update(armour=dict(points=points, table="40k"), dr=18)
-        state["units"][1]["native"]["dr"] = 18
+        card = state["sheets"][1]["card"]
+        self.assertEqual(card["armour"], dict(points=points, table="40k"))
+        self.assertEqual((card["dr"], state["units"][1]["native"]["dr"]), (18, 18))
         final, log = self.both(state)
+        _, [hit] = self.observed(log)
+        self.assertEqual((hit["location"], hit["points"], hit["dr"]), ("body", 10, 18))
         concussive = next(e for e in log["events"] if e.get("kind") == "concussive")
         self.assertEqual((concussive["characteristic"], concussive["target_number"],
                           concussive["roll"], concussive["stunned_rounds"]), (48, 38, 57, 2))
@@ -275,6 +276,15 @@ class PsychicFocus(unittest.TestCase):
             if log["actor"] == 1:
                 outcomes.append(log["skipped"])
         self.assertEqual(outcomes, [True, True, False])
+
+    def test_imported_only_war_chaos_marine_uses_distinct_head_protection(self):
+        source = "wh40krp_adversary|only war enemies of the imperium|chaos space marine"
+        tape = [[100, 69], [10, 3], [10, 5], [100, 5], [100, 38]]
+        state = self.fixture("Psychic Shriek", OW, 5, tape, source_target=source)
+        final, log = self.both(state)
+        _, [hit] = self.observed(log)
+        self.assertEqual((hit["location"], hit["points"], hit["dr"]), ("head", 8, 16))
+        self.assertEqual(final["units"][1]["native"]["hp"], 137)
 
     def test_black_crusade_scream_critical_retains_the_fixed_head_location(self):
         tape = [[100, 50], [10, 3], [10, 5], [6, 5]]

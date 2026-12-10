@@ -580,11 +580,12 @@ def build_adversaries(rows, repairs=None):
             if fixed.get("wounds") is not None:
                 entry["stats"] = fixed
                 entry["repair"] = _source_repair.receipt(item)
-        if k in hand.HAND:
+        correction = hand.HAND.get(k)
+        if correction and correction.get("row_sha256", entry["sha256"]) == entry["sha256"]:
             # Values read by hand from the row text or the book PDF
             # (codex_wh40krp_lib/hand.py), over the reader's.
-            entry["stats"] = dict(entry["stats"], **copy.deepcopy(hand.HAND[k]["stats"]))
-            entry["hand"] = dict(source=hand.HAND[k]["source"], omitted=list(hand.HAND[k]["omitted"]))
+            entry["stats"] = dict(entry["stats"], **copy.deepcopy(correction["stats"]))
+            entry["hand"] = dict(source=correction["source"], omitted=list(correction["omitted"]))
         out[k] = entry
     return dict(sorted(out.items()))
 

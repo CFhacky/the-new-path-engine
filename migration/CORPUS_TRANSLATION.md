@@ -376,9 +376,11 @@ source-tagged attack adapter and remains open, as does GURPS Shocking.
 Only War Psychic Shriek's Concussive (1) quality (PDF p. 170) tests
 Toughness at −10. The source-profile Chaos Space Marine's Toughness 48
 produces a target of 38. A roll of 57 causes two target turns of Stun.
-The retained hit uses the printed body AP 10 and TB 8 (PDF p. 116) as an
-explicit fixture, since the armour-map importer repair remains open. A
-positive hit records the independent Prone comparison as unresolved.
+The Chaos Space Marine's matched stat block now imports its printed
+location armour (PDF p. 116) from the source-pinned repair. Body AP 10 plus
+TB 8 leaves 18 soak and takes 6 from the retained 24-point hit. The same
+attack to the head uses AP 8 plus TB 8 and deals 8. A positive hit records
+the independent Prone comparison as unresolved.
 It needs the target's effective source Strength Bonus including Unnatural
 Strength, and the source damage boundary with doubled dice and unscaled DR.
 

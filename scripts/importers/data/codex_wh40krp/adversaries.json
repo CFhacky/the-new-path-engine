@@ -32495,8 +32495,13 @@
     "ag": null
    },
    "total_tb": 8,
-   "armour": null,
-   "armour_locations": null,
+   "armour": 10,
+   "armour_locations": {
+    "head": 8,
+    "arms": 8,
+    "body": 10,
+    "legs": 8
+   },
    "weapons": [
     {
      "name": "Legion bolter",
@@ -32620,6 +32625,10 @@
   "repair": {
    "sha256": "8f37138ce00dc1a9a7b1cfdfd0c071b8afdae5dc1aebd0ab936d6876cdeec2f5",
    "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 115 (text layer)"
+  },
+  "hand": {
+   "source": "Only War: Enemies of the Imperium printed p. 115, PDF p. 116 (power armour)",
+   "omitted": []
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|chaos spawn": {
