@@ -133,6 +133,16 @@ Both engines accept the source-bound heal effect carrying the true fate_recovery
 | --- | --- | --- | --- |
 | `base_effect` | `invalid Fate recovery` | 1 | no |
 
+### vision-equipment-modifier
+
+Scope: **input guard**.
+
+The source-bound optical range, night visual bonus and photon flash protection require positive integers. Both engines validate those fields before play.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `{stat} modifier on {name}` | 1 | no |
+
 ### defender-flags
 
 Scope: **input guard**.
@@ -811,9 +821,9 @@ The translated weapon blast validator requires a target-centered positive radius
 
 ## Totals
 
-Sites: 320.
+Sites: 321.
 
 - M2 explicit refusal: 16
-- input guard: 288
+- input guard: 289
 - per value: 5
 - reference failure: 11
