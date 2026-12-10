@@ -267,7 +267,7 @@ const CARD_KEYS: &[&str] = &[
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
     // abilities.dex_ac_term: a cap on Dexterity's AC bonus (D35E maxDexBonus).
-    "max_dex",
+    "max_dex", "armor_bonus", "armor_check_penalty", "equipped_armour",
     // Copied into the native record by roster.start (abilities.unit).
     "traits",
     // abilities.validate_creature_type; read by the only/except/by_type gate.
@@ -3157,6 +3157,9 @@ impl Turn {
             && card.get("dex_denial_loss").map_or(true, int_or_null)
             && card.get("stunned_dex_loss").map_or(true, is_int)
             && card.get("max_dex").map_or(true, is_int)
+            && card.get("armor_bonus").map_or(true, is_int)
+            && card.get("armor_check_penalty").map_or(true, is_int)
+            && card.get("equipped_armour").map_or(true, Value::is_string)
             && card.get("characteristics").map_or(true, |c| {
                 c.as_object().is_some_and(|c| {
                     c.iter().all(|(k, v)| CHARACTERISTICS.contains(&k.as_str()) && is_int(v) && v.as_i64().is_some_and(|v| v >= 0))

@@ -2537,6 +2537,13 @@ def validate(report):
         integer(c.get("stunned_dex_loss", 0), 0)
         if "max_dex" in c:
             integer(c["max_dex"], 0)
+        if "armor_bonus" in c:
+            integer(c["armor_bonus"], 0)
+        if "armor_check_penalty" in c:
+            integer(c["armor_check_penalty"], high=0)
+        if "equipped_armour" in c:
+            require(isinstance(c["equipped_armour"], str) and bool(c["equipped_armour"].strip()),
+                    "invalid equipped armour")
         if "characteristics" in c:
             require(isinstance(c["characteristics"], dict)
                     and set(c["characteristics"]) <= set(CHARACTERISTICS),

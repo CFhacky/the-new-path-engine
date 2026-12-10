@@ -368,6 +368,87 @@ fn translated_weapon(f: &mut Fighter, label: &str, weapon: &J) -> Result<J, Stri
     Ok(J::Obj(vec![("time".into(), J::s("main")), ("effects".into(), J::Arr(vec![effect]))]))
 }
 
+/// translated.equip_armour: replace the source AC component or the native
+/// AP chassis. The export has already validated the translated armour payload.
+fn translated_armour(f: &mut Fighter, label: &str, armour: &J) -> Result<(), String> {
+    let name = card_name(&f.report)?;
+    let card = card_mut(&mut f.report)?;
+    if card.get("equipped_armour").is_some_and(J::truthy) {
+        return Err(format!("{name} already has a translated armour suit"));
+    }
+    if pairs(card.get("forms")).iter().any(|(_, form)| form.has("ac")) {
+        return Err(format!("{name}: armour contribution to form AC is unresolved"));
+    }
+    let new_points = armour.get("points").ok_or("no translated armour points")?;
+    let points_at = |points: &J, location: &str| points.get(location).and_then(J::py_int);
+    let number = |map: &J, key: &str| map.get(key).and_then(J::py_int);
+    let body_points = points_at(new_points, "body").ok_or("no translated armour body points")?;
+    let exact = |value: i128| i64::try_from(value).map(J::int).map_err(|_| "armour value is out of range".to_string());
+    if let Some(old_armour) = card.get("armour").filter(|a| a.truthy()) {
+        let old_points = old_armour.get("points").ok_or("no old armour points")?;
+        let old_body = old_points.py_int().or_else(|| points_at(old_points, "body")).ok_or("no old armour body points")?;
+        let dr = number(card, "dr").ok_or("invalid defender DR")?;
+        let table = old_armour.get("table").cloned().unwrap_or_else(|| J::s("40k"));
+        let mut fitted = J::Obj(vec![("primitive".into(),
+            armour.get("primitive").cloned().ok_or("no translated primitive flag")?)]);
+        if old_points.py_int().is_some() && ["head", "arms", "legs"].iter()
+            .all(|location| points_at(new_points, location) == Some(body_points)) {
+            fitted.set("points", exact(body_points)?);
+        } else {
+            fitted.set("points", new_points.clone());
+            fitted.set("table", table);
+        }
+        card.set("dr", exact(dr + body_points - old_body)?);
+        card.set("armour", fitted);
+    } else {
+        let missing = || format!("{name}: armour AC, check penalty, Dexterity and touch AC must be sourced");
+        let old_bonus = number(card, "armor_bonus").ok_or_else(missing)?;
+        let old_penalty = number(card, "armor_check_penalty").ok_or_else(missing)?;
+        let dex = card.get("attributes").and_then(|a| number(a, "dex")).ok_or_else(missing)?;
+        let touch = number(card, "touch").ok_or_else(missing)?;
+        let old_ac = number(card, "ac").ok_or("invalid defender AC")?;
+        let dexterity = (dex - 10).div_euclid(2);
+        let old_dex = dexterity.min(number(card, "max_dex").unwrap_or(dexterity));
+        let cap = number(armour, "max_dex").ok_or("invalid translated Max Dex")?;
+        let new_dex = dexterity.min(cap);
+        let change = new_dex - old_dex;
+        let bonus = number(armour, "ac").ok_or("invalid translated armour bonus")?;
+        let penalty = number(armour, "check_penalty").ok_or("invalid translated armour check penalty")?;
+        card.set("ac", exact(old_ac + bonus - old_bonus + change)?);
+        card.set("touch", exact(touch + change)?);
+        card.set("max_dex", exact(cap)?);
+        card.set("armor_bonus", exact(bonus)?);
+        let denied = number(card, "dex_denial_loss");
+        if denied != Some(0) {
+            let loss = denied.unwrap_or(old_dex) + change;
+            if loss > 0 {
+                card.set("dex_denial_loss", exact(loss)?);
+            } else {
+                remove(card, "dex_denial_loss");
+            }
+        }
+        if let Some(skills) = card.get("skills") {
+            let mut adjusted = J::Obj(Vec::new());
+            for (skill, value) in pairs(Some(skills)) {
+                let lower = skill.to_ascii_lowercase();
+                let affected = ["balance", "climb", "escape artist", "hide", "jump", "move silently",
+                                "sleight of hand", "tumble", "swim"].contains(&lower.as_str());
+                let value = if affected {
+                    let total = value.py_int().ok_or("invalid skill total")?;
+                    exact(total + (penalty - old_penalty) * if lower == "swim" { 2 } else { 1 })?
+                } else {
+                    value
+                };
+                adjusted.set(&skill, value);
+            }
+            card.set("skills", adjusted);
+        }
+        card.set("armor_check_penalty", exact(penalty)?);
+    }
+    card.set("equipped_armour", J::s(label));
+    Ok(())
+}
+
 /// fight.graft_codex: the abilities a Codex spell, power, maneuver or
 /// metamagic feat fighter has beyond the hobgoblin control it is built on.
 fn graft_codex(dir: &Path, f: &mut Fighter, donor_name: &str) -> Result<(), String> {
@@ -469,8 +550,17 @@ fn graft(dir: &Path, f: &mut Fighter, donor_name: &str) -> Result<(), String> {
             } else {
                 a.get("rule").cloned()
             };
-            if let Some(rule) = rule {
-                add_rule(f, label, rule, a)?;
+            let armour = a.get("armour");
+            if let Some(outfit) = armour {
+                translated_armour(f, label, outfit)?;
+            }
+            if rule.is_some() || armour.is_some() {
+                if let Some(rule) = rule {
+                    add_rule(f, label, rule, a)?;
+                } else {
+                    let name = card_name(&f.report)?;
+                    card_mut(&mut f.report)?.set("name", J::s(&format!("{name} with {label}")));
+                }
                 if let Some(source) = a.get("source").and_then(J::as_str) {
                     f.translation_notes.push(source.to_string());
                     f.left_out.extend(items(a.get("omitted")).iter().filter_map(J::as_str)
