@@ -428,7 +428,7 @@ const RULE_TIMES: &[&str] = &[
 /// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
     "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
-    "charge_accuracy",
+    "charge_accuracy", "blind_fighting",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload",
@@ -10354,16 +10354,24 @@ impl Turn {
                 phased = self.die(100)? <= phase;
             }
             if !phased {
-                let chance = self.concealment(i, j);
+                let mut chance = self.concealment(i, j);
                 if chance != 0 {
-                    let mut rolls = vec![self.die(100)?];
-                    let blind_fight = match self.sheets[i]["card"].get("audit_feats") {
+                    let melee = !truthy(e.get("ranged"));
+                    let blind_fight = melee && match self.sheets[i]["card"].get("audit_feats") {
                         Some(Value::Array(l)) => l.contains(&json!("Blind-Fight")),
                         Some(Value::Object(m)) => m.contains_key("Blind-Fight"),
                         Some(Value::String(s)) => s.contains("Blind-Fight"),
                         _ => false,
                     };
-                    if rolls[0] <= chance && !truthy(e.get("ranged")) && blind_fight {
+                    let training = self.mod_sum(i, "blind_fighting");
+                    let half = training >= 2 || (training >= 1 && melee);
+                    let reduced = (chance + 1) / 2;
+                    let use_half = half && (!blind_fight || chance * chance > reduced * 100);
+                    if use_half {
+                        chance = reduced;
+                    }
+                    let mut rolls = vec![self.die(100)?];
+                    if rolls[0] <= chance && blind_fight && !use_half {
                         rolls.push(self.die(100)?);
                     }
                     self.event(json!({"actor": i, "concealment": chance, "rolls": rolls}));

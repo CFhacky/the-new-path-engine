@@ -13,7 +13,7 @@ The resumed talent queue contains 549 source rows. This batch reconstructs
 ranks 37–41, the five book versions of Berserk Charge, as one shared,
 source-checked talent. The first four rows replace an unconditional first-turn
 accuracy modifier. Rogue Trader adds the previously missing fifth row.
-In this lane, 544 source rows remain outside this checkpoint, including the
+The two verified batches cover ten source rows. The balance of 539 includes
 ten other provisional engine rows and 26 paper translations in the first pass.
 
 Tier 5, baseline extraordinary talent, personal and passive. No cost,
@@ -55,6 +55,44 @@ attack, and returns to 15 at the start of its following turn. Starting
 within reach produces ordinary +2 attacks. A 9-ft charge is rejected
 with the input checkpoint intact.
 [Behavior regression](../tests/test_berserk_charge.py)
+
+### Blind Fighting, queue ranks 55–59
+
+These five Tier 5 entries preserve two readings of the printed effects.
+Black Crusade and Only War explicitly restrict the benefit to melee. The
+Dark Heresy, Deathwatch and Rogue Trader descriptions describe halving
+sight penalties without a separate ranged exclusion. Their shared
+translation applies that clause to melee and ranged attacks.
+
+In 3.5e, halve the concealment miss chance on a qualifying attack, rounding
+up. The target must be valid under the existing perception rules. The
+talent does not affect phase miss chances. When a fighter also has the
+native Blind-Fight feat, the engine chooses the stronger protection once.
+This is an extraordinary personal passive with no cost, save, or spell
+resistance. Acquisition follows the Perception 30 source prerequisite,
+calibrated to basic perception training for a Tier 5 fighter.
+
+In GURPS 4e, the adjudicated campaign Hard technique halves the applicable
+visibility penalty, rounding its magnitude up. It prices relief of up to
+five penalty points at six character points using the Hard progression
+against the ten-point visibility cap. A target must already be located.
+It has no separate activation roll or resource cost.
+[GURPS Basic Set, p. B551](https://www.pinpointcommercial.com/assets/pdf/GURPS%20-%204th%20Edition%20-%20Basic%20Set.pdf#page=551)
+[GURPS Update, p. 23](https://www.sjgames.com/gurps/resources/4eupdate.pdf#page=23)
+
+| Queue rank | FFG source | Codex PDF page | Talent entry PDF page | Attack scope | SHA-256 of the private Codex block |
+|---:|---|---:|---:|---|---|
+| 55 | Black Crusade Core Rulebook | 121 | 121 | Melee | `a64ca5b23117aa335df2bc47e90dff033a444d8ab04691db60ad30e05ee8f31b` |
+| 56 | Dark Heresy Core Rulebook | 111 | 114 | Melee and ranged | `94c8456d39765300eba6ec58c14c191fe1130cee7e479a2f9c188056bfe08d43` |
+| 57 | Deathwatch Core Rulebook | 110 | 115 | Melee and ranged | `bcb40833228ddcfe69cc91cf49c5128b6c8c1890979a26be3f7435896a1a0d4b` |
+| 58 | Only War Core Rulebook | 142 | 142 | Melee | `802fd7c87952aa5be1c6b94f0c0a11ad7464b3e3cea1cb78f0c88427e4f1ee5e` |
+| 59 | Rogue Trader Core Rulebook | 96 | 96 | Melee and ranged | `218314d3792a6a4867bd9b7f375092c9c83b2906d826cf42802b8171869fd93e` |
+
+Run `python fight.py hobgoblin+tr-blind-fighting-from-black-crusade-core-rulebook-wh40krp-talent hobgoblin+codex-spell-fog-cloud --seed 1`.
+The trained fighter's melee concealment checks use 10%, compared with
+20% for the untrained control. The ranged fixture resolves 20% for Black
+Crusade and Only War, and 10% for Dark Heresy, Deathwatch and Rogue Trader.
+[Behavior regression](../tests/test_blind_fighting.py)
 
 ## What runs
 

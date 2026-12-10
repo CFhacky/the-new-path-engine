@@ -340,6 +340,7 @@ def power_exchange(amount, e):
 
 MODS = {
     "charge_accuracy",
+    "blind_fighting",
     "invisible",
     "trackless",
     "forgo_turn",
@@ -5072,12 +5073,20 @@ class Turn:
                     return True
                 chance = self.concealment(i, j)
                 if chance:
+                    training = self.mod(i, "blind_fighting")
+                    melee = not e.get("ranged")
+                    # FFG's training halves the sight penalty. The source edition
+                    # specifies whether ranged attacks benefit. It does not add
+                    # another roll on top of D&D's corresponding Blind-Fight feat.
+                    half = training >= 2 or (training >= 1 and melee)
+                    blind_fight = melee and "Blind-Fight" in self.c[i].get("audit_feats", [])
+                    reduced = (chance + 1) // 2
+                    # If both are present, keep the more effective treatment.
+                    use_half = half and (not blind_fight or chance * chance > reduced * 100)
+                    if use_half:
+                        chance = reduced
                     rolls = [f.roll_die(100)]
-                    if (
-                        rolls[0] <= chance
-                        and not e.get("ranged")
-                        and "Blind-Fight" in self.c[i].get("audit_feats", [])
-                    ):
+                    if rolls[0] <= chance and blind_fight and not use_half:
                         rolls.append(f.roll_die(100))
                     self.events.append(dict(actor=i, concealment=chance, rolls=rolls))
                     if rolls[-1] <= chance:

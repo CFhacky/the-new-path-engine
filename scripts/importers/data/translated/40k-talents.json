@@ -163,5 +163,175 @@
    "D&D 3.5e SRD Charge: +2 to one melee attack and -2 AC until the start of the charger's next turn. Berserk Charge changes the attack total to +3, retaining the rest of the action."
   ],
   "omitted": []
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Blind Fighting": {
+  "sha256": [
+   "a64ca5b23117aa335df2bc47e90dff033a444d8ab04691db60ad30e05ee8f31b"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Blind Fighting": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "blind_fighting",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.blind_fighting"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Blind Fighting (campaign Hard technique)",
+   "points": 6,
+   "note": "[ADJUDICATED] A transferable Hard technique reduces the magnitude of a sight penalty to half (round up) for melee weapon attacks against a located target. Six points prices up to five points of relief against the ten-point maximum penalty. No extra action or roll."
+  },
+  "basis": [
+   "Black Crusade Core Rulebook, Codex PDF p. 121; talent rules entry PDF p. 121. Source halves penalties when vision is obscured.",
+   "Tier 5 (baseline), requires Perception 30 in FFG (GURPS Per 10 or equivalent 3.5e perception training after the percentile mapping).",
+   "This edition explicitly limits the attack benefit to melee weapons.",
+   "Hybrid: halve concealment miss chance, rounding up, against a valid attack target. This preserves the talent's fractional reduction within 3.5e concealment instead of importing a d100 attack modifier.",
+   "GURPS Basic Set B549–551 visibility penalties and GURPS Update p. 23 Hard technique costs."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Blind Fighting": {
+  "sha256": [
+   "94c8456d39765300eba6ec58c14c191fe1130cee7e479a2f9c188056bfe08d43"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Blind Fighting": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "blind_fighting",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.blind_fighting"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Blind Fighting (campaign Hard technique)",
+   "points": 6,
+   "note": "[ADJUDICATED] A transferable Hard technique reduces the magnitude of a sight penalty to half (round up) for melee and ranged attacks against a located target. Six points prices up to five points of relief against the ten-point maximum penalty. No extra action or roll."
+  },
+  "basis": [
+   "Dark Heresy Core Rulebook, Codex PDF p. 111; talent rules entry PDF p. 114. Source halves penalties when vision is obscured.",
+   "Tier 5 (baseline), requires Perception 30 in FFG (GURPS Per 10 or equivalent 3.5e perception training after the percentile mapping).",
+   "[ADJUDICATED] Read this edition's unrestricted halving clause as covering melee and ranged attack penalties.",
+   "Hybrid: halve concealment miss chance, rounding up, against a valid attack target. This preserves the talent's fractional reduction within 3.5e concealment instead of importing a d100 attack modifier.",
+   "GURPS Basic Set B549–551 visibility penalties and GURPS Update p. 23 Hard technique costs."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Blind Fighting": {
+  "sha256": [
+   "bcb40833228ddcfe69cc91cf49c5128b6c8c1890979a26be3f7435896a1a0d4b"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Blind Fighting": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "blind_fighting",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.blind_fighting"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Blind Fighting (campaign Hard technique)",
+   "points": 6,
+   "note": "[ADJUDICATED] A transferable Hard technique reduces the magnitude of a sight penalty to half (round up) for melee and ranged attacks against a located target. Six points prices up to five points of relief against the ten-point maximum penalty. No extra action or roll."
+  },
+  "basis": [
+   "Deathwatch Core Rulebook, Codex PDF p. 110; talent rules entry PDF p. 115. Source halves penalties when vision is obscured.",
+   "Tier 5 (baseline), requires Perception 30 in FFG (GURPS Per 10 or equivalent 3.5e perception training after the percentile mapping).",
+   "[ADJUDICATED] Read this edition's unrestricted halving clause as covering melee and ranged attack penalties.",
+   "Hybrid: halve concealment miss chance, rounding up, against a valid attack target. This preserves the talent's fractional reduction within 3.5e concealment instead of importing a d100 attack modifier.",
+   "GURPS Basic Set B549–551 visibility penalties and GURPS Update p. 23 Hard technique costs."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Blind Fighting": {
+  "sha256": [
+   "802fd7c87952aa5be1c6b94f0c0a11ad7464b3e3cea1cb78f0c88427e4f1ee5e"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Blind Fighting": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "blind_fighting",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.blind_fighting"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Blind Fighting (campaign Hard technique)",
+   "points": 6,
+   "note": "[ADJUDICATED] A transferable Hard technique reduces the magnitude of a sight penalty to half (round up) for melee weapon attacks against a located target. Six points prices up to five points of relief against the ten-point maximum penalty. No extra action or roll."
+  },
+  "basis": [
+   "Only War Core Rulebook, Codex PDF p. 142; talent rules entry PDF p. 142. Source halves penalties when vision is obscured.",
+   "Tier 5 (baseline), requires Perception 30 in FFG (GURPS Per 10 or equivalent 3.5e perception training after the percentile mapping).",
+   "This edition explicitly limits the attack benefit to melee weapons.",
+   "Hybrid: halve concealment miss chance, rounding up, against a valid attack target. This preserves the talent's fractional reduction within 3.5e concealment instead of importing a d100 attack modifier.",
+   "GURPS Basic Set B549–551 visibility penalties and GURPS Update p. 23 Hard technique costs."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Blind Fighting": {
+  "sha256": [
+   "218314d3792a6a4867bd9b7f375092c9c83b2906d826cf42802b8171869fd93e"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Blind Fighting": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "blind_fighting",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.blind_fighting"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Blind Fighting (campaign Hard technique)",
+   "points": 6,
+   "note": "[ADJUDICATED] A transferable Hard technique reduces the magnitude of a sight penalty to half (round up) for melee and ranged attacks against a located target. Six points prices up to five points of relief against the ten-point maximum penalty. No extra action or roll."
+  },
+  "basis": [
+   "Rogue Trader Core Rulebook, Codex PDF p. 96; talent rules entry PDF p. 96. Source halves penalties when vision is obscured.",
+   "Tier 5 (baseline), requires Perception 30 in FFG (GURPS Per 10 or equivalent 3.5e perception training after the percentile mapping).",
+   "[ADJUDICATED] Read this edition's unrestricted halving clause as covering melee and ranged attack penalties.",
+   "Hybrid: halve concealment miss chance, rounding up, against a valid attack target. This preserves the talent's fractional reduction within 3.5e concealment instead of importing a d100 attack modifier.",
+   "GURPS Basic Set B549–551 visibility penalties and GURPS Update p. 23 Hard technique costs."
+  ],
+  "omitted": []
  }
 }
