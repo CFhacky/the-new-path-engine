@@ -158,6 +158,20 @@ class PsychicFocus(unittest.TestCase):
                 self.assertNotIn("unnatural_toughness_reduced", hit)
                 self.assertEqual(final["units"][1]["native"]["hp"], state["units"][1]["native"]["hp"] - (21 - dr))
 
+    def test_warp_talon_keeps_body_ap_after_pen_and_bypasses_only_daemonic_rank(self):
+        source = "wh40krp_adversary|black crusade tome of excess|warp talon"
+        tape = [[100, 31]] + [[10, n] for n in range(1, 7)] + [[100, 55]]
+        state = self.fixture("Bolt of Change", BC, 5, tape, source_target=source)
+        card = state["sheets"][1]["card"]
+        self.assertEqual(card["armour"]["points"], dict(head=8, arms=8, body=10, legs=8))
+        self.assertEqual(card["daemonic_toughness"]["bonus"], 2)
+        self.assertEqual(card["dr"], 20)
+        final, log = self.both(state)
+        _, [hit] = self.observed(log)
+        self.assertEqual((hit["points"], hit["dr"], hit["daemonic_toughness_bypassed"],
+                          hit["unnatural_toughness_reduced"]), (1, 6, 2, 3))
+        self.assertEqual(final["units"][1]["native"]["hp"], 95)
+
     def test_psychic_scream_editions_keep_distinct_damage_and_armour_bypass(self):
         armour = dict(head=8, arms=11, body=5, legs=9)
         for book, warded, number, raw, kind, dr in (

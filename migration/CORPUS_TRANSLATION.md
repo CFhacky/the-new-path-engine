@@ -264,8 +264,8 @@ Toughness modifiers and living-target Corruption remain open.
 
 The Black Crusade Daemonic trait excludes only its own Toughness bonus when
 the attack is psychic (printed p. 140, PDF p. 141). The stat-block importer
-now carries the separately named rank from 21 matching private export rows,
-19 with live soak bindings. The Mutilator still has no executable source
+now carries the separately named rank from 22 matching private export rows,
+20 with live soak bindings. The Mutilator still has no executable source
 weapon profile. The Burning Man (Tome of Fate printed p. 103, PDF p. 104)
 lists T 46, Unnatural Toughness (5), and Daemonic (2), which sum to 11,
 while its printed Total TB is 9. Its standing soak keeps that printed 9
@@ -278,6 +278,10 @@ reduce the retained 21-point hit to 13. Force Bolt with Pen 0 confirms that
 body AP 8 still applies and the unarmoured head has zero AP. Saved packets
 without the psychic marker retain their existing soak. The separate force
 weapon, holy attack, and Daemonic-attacker bypass cases remain open.
+The Warp Talon (Tome of Excess printed p. 109, PDF p. 110) has body AP 10,
+8 AP elsewhere, base Toughness 4, Unnatural Toughness 4 and Daemonic 2.
+The same Bolt of Change leaves 1 AP, 4 base Toughness and 1 Unnatural
+Toughness. The 21-point hit deals 15 damage.
 
 Only War Crush applies Snare rated half effective Psy Rating rounded down
 after the foe fails its opposed Toughness test (printed p. 234, PDF p. 235).

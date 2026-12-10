@@ -7951,10 +7951,10 @@
    "total_tb": 10,
    "armour": 10,
    "armour_locations": {
-    "head": 0,
-    "arms": 0,
+    "head": 8,
+    "arms": 8,
     "body": 10,
-    "legs": 0
+    "legs": 8
    },
    "weapons": [
     {
@@ -7978,11 +7978,16 @@
    "parry": 20,
    "swift_attack": true,
    "lightning_attack": true,
-   "natural_armour": false
+   "natural_armour": false,
+   "daemonic_rank": 2
   },
   "repair": {
    "sha256": "647de335d6bc32ce37fb66610518bf50012950616afec059b86a290f91860ec0",
    "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 110 (text layer)"
+  },
+  "hand": {
+   "source": "Black Crusade: Tome of Excess printed p. 109, PDF p. 110 (power armour)",
+   "omitted": []
   }
  },
  "wh40krp_adversary|black crusade tome of excess|wych": {
