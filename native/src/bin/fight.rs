@@ -409,14 +409,22 @@ fn translated_armour(f: &mut Fighter, label: &str, armour: &J) -> Result<(), Str
         let old_ac = number(card, "ac").ok_or("invalid defender AC")?;
         let dexterity = (dex - 10).div_euclid(2);
         let old_dex = dexterity.min(number(card, "max_dex").unwrap_or(dexterity));
-        let cap = number(armour, "max_dex").ok_or("invalid translated Max Dex")?;
-        let new_dex = dexterity.min(cap);
+        let cap = match armour.get("max_dex") {
+            Some(J::Null) => None,
+            Some(cap) => Some(cap.py_int().filter(|n| *n >= 0).ok_or("invalid translated Max Dex")?),
+            None => return Err("missing translated Max Dex".into()),
+        };
+        let new_dex = cap.map_or(dexterity, |n| dexterity.min(n));
         let change = new_dex - old_dex;
         let bonus = number(armour, "ac").ok_or("invalid translated armour bonus")?;
         let penalty = number(armour, "check_penalty").ok_or("invalid translated armour check penalty")?;
         card.set("ac", exact(old_ac + bonus - old_bonus + change)?);
         card.set("touch", exact(touch + change)?);
-        card.set("max_dex", exact(cap)?);
+        if let Some(n) = cap {
+            card.set("max_dex", exact(n)?);
+        } else {
+            remove(card, "max_dex");
+        }
         card.set("armor_bonus", exact(bonus)?);
         let denied = number(card, "dex_denial_loss");
         if denied != Some(0) {
@@ -427,15 +435,47 @@ fn translated_armour(f: &mut Fighter, label: &str, armour: &J) -> Result<(), Str
                 remove(card, "dex_denial_loss");
             }
         }
+        let proficiency = card.get("armor_proficiency");
+        let training = |category: Option<&J>| -> Option<bool> {
+            let field = category?.as_str()?;
+            let record = proficiency?.get(field)?;
+            match record.get("trained")? {
+                J::Bool(trained) => Some(*trained),
+                _ => None,
+            }
+        };
+        let old_training = training(card.get("armor_category"));
+        let new_training = training(armour.get("category")).or_else(|| (penalty == 0).then_some(true));
+        let changed_nonproficiency = new_training.and_then(|trained| {
+            if old_penalty != 0 && old_training.is_none() {
+                return None;
+            }
+            let old_extra = if old_training == Some(false) { old_penalty } else { 0 };
+            let new_extra = if trained { 0 } else { penalty };
+            Some(new_extra - old_extra)
+        });
+        if let Some(change) = changed_nonproficiency.filter(|change| *change != 0) {
+            card.set("armor_nonproficiency", exact(change)?);
+        }
+        if let Some(category) = armour.get("category") {
+            card.set("armor_category", category.clone());
+        }
         if let Some(skills) = card.get("skills") {
             let mut adjusted = J::Obj(Vec::new());
             for (skill, value) in pairs(Some(skills)) {
                 let lower = skill.to_ascii_lowercase();
                 let affected = ["balance", "climb", "escape artist", "hide", "jump", "move silently",
                                 "sleight of hand", "tumble", "swim"].contains(&lower.as_str());
-                let value = if affected {
+                let change = if affected {
+                    Some((penalty - old_penalty) * if lower == "swim" { 2 } else { 1 })
+                } else if ["open lock", "ride", "use rope"].contains(&lower.as_str()) {
+                    changed_nonproficiency
+                } else {
+                    None
+                };
+                let value = if let Some(delta) = change {
                     let total = value.py_int().ok_or("invalid skill total")?;
-                    exact(total + (penalty - old_penalty) * if lower == "swim" { 2 } else { 1 })?
+                    exact(total + delta)?
                 } else {
                     value
                 };

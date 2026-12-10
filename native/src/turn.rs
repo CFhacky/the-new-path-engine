@@ -267,7 +267,8 @@ const CARD_KEYS: &[&str] = &[
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
     // abilities.dex_ac_term: a cap on Dexterity's AC bonus (D35E maxDexBonus).
-    "max_dex", "armor_bonus", "armor_check_penalty", "equipped_armour",
+    "max_dex", "armor_bonus", "armor_check_penalty", "armor_category", "armor_proficiency",
+    "armor_nonproficiency", "equipped_armour",
     // Copied into the native record by roster.start (abilities.unit).
     "traits",
     // abilities.validate_creature_type; read by the only/except/by_type gate.
@@ -428,7 +429,7 @@ const RULE_TIMES: &[&str] = &[
 /// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
     "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
-    "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate",
+    "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate", "ambush",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload",
@@ -3159,6 +3160,14 @@ impl Turn {
             && card.get("max_dex").map_or(true, is_int)
             && card.get("armor_bonus").map_or(true, is_int)
             && card.get("armor_check_penalty").map_or(true, is_int)
+            && card.get("armor_category").map_or(true, |v| matches!(v.as_str(), Some("light" | "medium" | "heavy")))
+            && card.get("armor_proficiency").map_or(true, |v| v.as_object().is_some_and(|o| o.iter().all(|(key, record)| {
+                matches!(key.as_str(), "light" | "medium" | "heavy") &&
+                record.as_object().is_some_and(|r| r.len() == 2 &&
+                    r.get("trained").is_some_and(Value::is_boolean) &&
+                    r.get("source").and_then(Value::as_str).is_some_and(|s| !s.trim().is_empty()))
+            })))
+            && card.get("armor_nonproficiency").map_or(true, is_int)
             && card.get("equipped_armour").map_or(true, Value::is_string)
             && card.get("characteristics").map_or(true, |c| {
                 c.as_object().is_some_and(|c| {
@@ -4162,7 +4171,12 @@ impl Turn {
     /// abilities.Turn.mod over abilities.mod_total: one stat's active
     /// modifiers, consolidated by bonus type.
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
-        mod_total(self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat))
+        let total = mod_total(self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat));
+        if matches!(stat, "accuracy" | "check.str" | "check.dex") {
+            total + self.sheets[k]["card"]["armor_nonproficiency"].as_i64().unwrap_or(0)
+        } else {
+            total
+        }
     }
     /// abilities.Turn.resistance (ENERGY_RESIST_MOD): k's resistance to one
     /// damage kind, its card's entry raised to its highest "resist.<kind>"
@@ -4440,6 +4454,15 @@ impl Turn {
             return true;
         }
         self.visible(a, b, hidden && !self.outlined(b))
+    }
+    fn declares_unaware(&self, observer: usize, attacker: usize) -> bool {
+        let facts = &self.s["actors"][observer];
+        let identity = json!(self.ids[attacker]);
+        facts["perceived"].as_array().is_some_and(|list| !list.contains(&identity))
+            && !facts["known"].as_array().is_some_and(|list| list.contains(&identity))
+            && self.s["fixes"][self.ids[observer].as_str()].get(self.ids[attacker].as_str()).is_none()
+            && !self.sense_locates(observer, attacker)
+            && !self.sense_sees(observer, attacker)
     }
     /// The creature is flagged or modified invisible (roster.Turn.sees's
     /// `hidden`: the actor's invisible flag, or abilities.Turn.mod).
@@ -10103,6 +10126,9 @@ impl Turn {
             (pair[0].as_i64().unwrap_or(0), pair[1].as_i64().unwrap_or(0))
         };
         let substituted = e.get("check_bonus").is_some();
+        let ambush = self.mod_sum(i, "ambush") != 0 && !substituted
+            && !["spell", "touch", "damage_kind"].iter().any(|key| truthy(e.get(*key)))
+            && self.declares_unaware(j, i);
         if substituted {
             extra_damage = 0;
         }
@@ -10625,6 +10651,13 @@ impl Turn {
                     }
                 }
                 dmg_total *= scale;
+            }
+            if ambush {
+                let bonus = ((roll["total"].as_i64().unwrap_or(0) - ac - 2) / 4).clamp(0, 4);
+                if bonus > 0 {
+                    x.insert("ambush_damage".into(), json!(bonus));
+                    dmg_total += bonus;
+                }
             }
             // abilities.Turn.profile location_armour: the target's Armour
             // Points at the hit (a d100 location when they differ by

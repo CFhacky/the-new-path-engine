@@ -886,6 +886,16 @@ class Turn(a.Turn):
     def perceives(self, i, j):
         return self.sees(i, j) or self.pinpointed(i, j)
 
+    def declares_unaware(self, observer, attacker):
+        facts = self.people[observer]
+        identity = self.ids[attacker]
+        previous_fixes = self.s.get("fixes", {}).get(self.ids[observer], {})
+        return ("perceived" in facts and identity not in facts["perceived"]
+                and identity not in facts.get("known", [])
+                and identity not in previous_fixes
+                and not self.sense_locates(observer, attacker)
+                and not self.sense_sees(observer, attacker))
+
     def struck(self, i, j, event, effect):
         """An unseen attacker's hit reveals it to the creature struck.
 

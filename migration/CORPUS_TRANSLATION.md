@@ -215,6 +215,11 @@ Dexterity cap and armour-check penalties, and preserves unrelated AC. In a
 40K card it replaces the AP map and preserves the existing non-armour DR.
 Scale Armour retains its source Primitive distinction. These 13 rows remain
 open for the item-specific qualities and costs listed in their receipts.
+Nonproficiency uses the old and new armour penalties only when applicable
+training is sourced. The Talax test applies its check penalty once on the
+wearer's attack. Open Lock changes from +2 to +1 for the untrained wearer.
+Changing to Holo-Armour or Mecronid removes a known prior nonproficiency
+penalty because both saved frames have zero check penalty.
 
 The recovered Talax Hide Armour receipt gives +1 Fortitude in 3.5e and +1 HT
 in GURPS for the Concussive resistance test. The source targets that test
@@ -223,8 +228,7 @@ identifies the two-handed source contact at rank 39. The retained trace shows
 a roll of 11 failing with Fortitude +3 and succeeding with Talax at +4.
 The same unrelated save stays at +3. The Crozius still needs its full
 degree-dependent duration, prone clause, and other source qualities.
-Talax still needs 3.5e proficiency and spell failure handling and GURPS
-Gadget costing.
+Talax still needs its 15% arcane spell failure and GURPS Gadget costing.
 
 Black Crusade Abiding Resilience spends one point from the actual Fate
 reserve, rolls the source d5 with live Toughness, and removes one fatigue
@@ -234,7 +238,15 @@ the target system. The rest preserves existing critical limb injuries. See
 the [40K talent receipts](CODEX_wh40krp.md). Abhor the Witch remains open
 for mission commitment and the scope of Warp effects.
 
-These changes add verified behavior on 35 distinct queue keys beyond the
-previous 29. The resulting batches cover 64 of 2,763 distinct keys. There
-are 2,699 keys outside these batches. Open mechanics on keys within the
-batches are tracked with their individual translation records.
+Only War Ambush now grants the source-derived damage bonus on a hit where
+the declared perception state establishes the victim was unaware of the
+attacker before the strike. It uses the final attack margin after the
+normal accuracy modifiers. The source receipt records the remaining
+case where a victim sees a person and remains unaware of their intent
+to attack, and the GURPS defense ruling.
+
+These changes add verified behavior on 36 distinct queue keys beyond the
+previous 29. The resulting batches cover 65 of 2,763 distinct keys. There
+are 2,698 keys outside these batches, including the two original partial
+drafts. Open mechanics on keys within the batches are tracked with their
+individual translation records.

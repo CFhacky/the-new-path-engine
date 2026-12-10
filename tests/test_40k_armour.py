@@ -34,7 +34,8 @@ class TranslatedArmour(unittest.TestCase):
                 slug = "tr-" + translated.slug(identity.split("|")[2])
                 report, _actor = fight.sheet(f"{WEARER}+{slug}", {})
                 original_bonus = 4
-                d = min(3, entry["armour"]["max_dex"]) - 3
+                cap = entry["armour"]["max_dex"]
+                d = min(3, cap) - 3 if cap is not None else 0
                 expected_ac = 19 + entry["armour"]["ac"] - original_bonus + d
                 self.assertEqual(report["card"]["ac"], expected_ac)
                 self.assertEqual(report["card"]["touch"], 13 + d)
@@ -45,6 +46,25 @@ class TranslatedArmour(unittest.TestCase):
                 self.assertEqual(report["card"]["skills"]["Listen"], 2)
                 fitted += 1
         self.assertGreaterEqual(fitted, 13)
+
+    def test_holo_and_mecronid_use_the_saved_distinct_dexterity_frames(self):
+        for item, ac, touch, cap in (
+            ("holo-armour", 22, 16, 6),
+            ("mecronid-armour", 28, 19, None),
+        ):
+            with self.subTest(item=item):
+                report, _ = fight.sheet(WEARER, {})
+                card = report["card"]
+                card["attributes"]["dex"] = 28
+                card["max_dex"] = 3
+                card["armor_category"] = "medium"
+                card["armor_proficiency"] = {
+                    "medium": {"trained": False, "source": "fixture: no Medium Armor Proficiency"},
+                }
+                fight.graft(report, "tr-" + item)
+                self.assertEqual((card["ac"], card["touch"], card.get("max_dex")), (ac, touch, cap))
+                self.assertEqual(card["armor_check_penalty"], 0)
+                self.assertEqual(card["armor_nonproficiency"], 2)
 
     def test_reject_legacy_aggregate_ac_and_two_suits(self):
         with self.assertRaisesRegex(SystemExit, "armour AC.*must be sourced"):
@@ -128,6 +148,85 @@ class TranslatedArmour(unittest.TestCase):
                     after, skipped = roster.step(reference, {})
                     self.assertTrue(skipped["skipped"])
                     self.assertFalse(any(m["group"] == "stun.skip" for m in after["units"][1]["mods"]))
+
+    def test_sourced_armour_training_changes_attack_and_live_physical_skill(self):
+        # SRD Wizard has no armour proficiency and can use a dagger. The
+        # comparison uses identical constructed attack/skill totals with
+        # sourced Fighter training or an older sheet's absent training data.
+        authorities = {
+            False: "D&D 3.5e SRD Wizard, Weapon and Armor Proficiency",
+            True: "D&D 3.5e SRD Fighter, Weapon and Armor Proficiency",
+        }
+        hob, _ = fight.sheet("hobgoblin", {})
+        for trained, attack in ((False, 2), (True, 3), (None, 3)):
+            with self.subTest(trained=trained), tempfile.TemporaryDirectory() as folder:
+                raw = json.loads((ROOT / WEARER).read_text(encoding="utf8"))
+                raw.update(name="Dagger Wearer", source="Constructed SRD attack and skill fixture with no armor worn",
+                           ac=13, touch=13, armor_bonus=0, armor_check_penalty=0,
+                           skills={"Listen": 2, "Move Silently": 3, "Swim": 4, "Open Lock": 2})
+                raw.pop("max_dex")
+                raw["abilities"] = {"Dagger": {"time": "main", "effects": [
+                    {"op": "profile", "accuracy": 3, "dice": "1d4", "bonus": 2, "power_category": "light"}
+                ]}}
+                if trained is not None:
+                    raw["armor_proficiency"] = {
+                        "light": {"trained": trained, "source": authorities[trained]}
+                    }
+                sheet = Path(folder) / "training.json"
+                sheet.write_text(json.dumps(raw), encoding="utf8")
+                wearer, _ = fight.sheet(f"{sheet}+tr-talax-hide-armour", {})
+                self.assertEqual(wearer["card"]["skills"], {
+                    "Listen": 2, "Move Silently": 2, "Swim": 2,
+                    "Open Lock": 1 if trained is False else 2,
+                })
+                self.assertEqual(wearer["card"]["saves"]["ref"], 3)
+                people = [
+                    dict(id="Wearer", team="a", position=[0, 0, 0]),
+                    dict(id="Listener", team="b", position=[5, 0, 0]),
+                ]
+                state = roster.start([wearer, hob], people, 0, scoped=True)
+                state.update(order=[0, 1], tape=[[20, 10]], cursor=0)
+                checks = roster.Turn(copy.deepcopy(state))
+                self.assertEqual(checks.check_mod(0, "str"), attack - 3)
+                self.assertEqual(checks.check_mod(0, "dex"), attack - 3)
+                plan = {"main": "Dagger"}
+                reference, log = roster.step(copy.deepcopy(state), plan)
+                with bridge.native(self.exe, "replay"):
+                    native, native_log = bridge.turn(copy.deepcopy(state), plan)
+                self.assertEqual(native, reference)
+                self.assertEqual(native_log, log)
+                strike = next(e for e in log["events"] if "attacker" in e)
+                self.assertEqual(strike["to_hit_mod"], attack)
+
+                people[0].update(position=[40, 0, 0], invisible=True, speed=30)
+                people[1]["position"] = [0, 0, 0]
+                listening = roster.start([wearer, hob], people, 0, scoped=True)
+                listening.update(order=[0, 1], hearing=True, tape=[[20, 11], [20, 10]], cursor=0)
+                move = {"main": "pass", "move": [30, 0, 0]}
+                moved, reference_move = roster.step(copy.deepcopy(listening), move)
+                heard, reference_listen = roster.step(moved, {"main": "pass"})
+                with bridge.native(self.exe, "replay"):
+                    native_move, native_move_log = bridge.turn(copy.deepcopy(listening), move)
+                    native_heard, native_hearing_log = bridge.turn(native_move, {"main": "pass"})
+                self.assertEqual(native_move_log, reference_move)
+                self.assertEqual(native_heard, heard)
+                self.assertEqual(native_hearing_log, reference_listen)
+                logged = next(e for e in reference_listen["events"] if "move_silently" in e)
+                self.assertEqual(logged["move_silently"]["bonus"], 2)
+
+    def test_armour_nonproficiency_replacing_a_known_old_penalty(self):
+        card = {
+            "armor_category": "medium",
+            "armor_check_penalty": -3,
+            "armor_proficiency": {
+                "light": {"trained": True, "source": "D&D 3.5e SRD Rogue Weapon and Armor Proficiency"},
+                "medium": {"trained": False, "source": "D&D 3.5e SRD Rogue Weapon and Armor Proficiency"},
+            },
+        }
+        new = {"category": "light", "check_penalty": -1}
+        self.assertEqual(translated.armour_nonproficiency_change(card, new), 3)
+        del card["armor_proficiency"]["medium"]
+        self.assertIsNone(translated.armour_nonproficiency_change(card, new))
 
     def test_normal_and_standalone_fights_agree_for_the_same_armoured_sheet(self):
         fitted = f"{WEARER}+tr-hospitaller-carapace"
