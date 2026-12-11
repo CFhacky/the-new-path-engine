@@ -1,6 +1,6 @@
 # AI Dungeon Master's Screen (`open_dm_screen` & `lookup_dm_table`)
 
-Four-panel cockpit on the shared `new-path-gm` MCP server ([scripts/gm_tools.py](../../scripts/gm_tools.py)) and [scripts/gm_dm_screen.py](../../scripts/gm_dm_screen.py). Gives Codex, Claude Code, and Antigravity a single front door for tool routing, book-RAW D&D 3.5e and GURPS 4e tables, read-only session coherence, and play/module-authoring guardrails.
+Four-panel cockpit on the shared `new-path-gm` MCP server ([scripts/gm_tools.py](../../scripts/gm_tools.py) → [scripts/gm/gm_tools.py](../../scripts/gm/gm_tools.py)) and [scripts/gm/gm_dm_screen.py](../../scripts/gm/gm_dm_screen.py). Gives Codex, Claude Code, and Antigravity a single front door for tool routing, book-RAW D&D 3.5e and GURPS 4e tables, read-only session coherence, and play/module-authoring guardrails.
 
 ## MCP Tools & Resources
 

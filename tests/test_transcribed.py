@@ -85,9 +85,12 @@ class Transcriptions(unittest.TestCase):
 
 class Discovery(unittest.TestCase):
     def test_local(self):
-        import tempfile, zipfile
+        import sys, tempfile, zipfile
         from pathlib import Path
-        from find_compilations import scan
+        root_dir = str(Path(__file__).resolve().parents[1])
+        if root_dir not in sys.path:
+            sys.path.insert(0, root_dir)
+        from scripts.harvest.find_compilations import scan
 
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

@@ -8,14 +8,14 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "scripts" / "reference_audit.py"
+SCRIPT = ROOT / "scripts" / "harvest" / "reference_audit.py"
 SPEC = importlib.util.spec_from_file_location("reference_audit", SCRIPT)
 assert SPEC and SPEC.loader
 reference_audit = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = reference_audit
 SPEC.loader.exec_module(reference_audit)
 
-PRESTIGE_SCRIPT = ROOT / "scripts" / "prestige_class_harvest.py"
+PRESTIGE_SCRIPT = ROOT / "scripts" / "harvest" / "prestige_class_harvest.py"
 PRESTIGE_SPEC = importlib.util.spec_from_file_location(
     "prestige_class_harvest", PRESTIGE_SCRIPT)
 assert PRESTIGE_SPEC and PRESTIGE_SPEC.loader

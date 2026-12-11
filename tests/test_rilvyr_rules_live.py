@@ -367,7 +367,9 @@ class Completeness(unittest.TestCase):
                 )
 
     def test_generated_table_is_current(self):
-        import rilvyr_rule_table
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from scripts.fixtures import rilvyr_rule_table
 
         path = ROOT / "migration" / "RILVYR_RULES.md"
         self.assertEqual(path.read_text(encoding="utf8"), rilvyr_rule_table.render())

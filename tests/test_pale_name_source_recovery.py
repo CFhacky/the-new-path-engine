@@ -6,7 +6,7 @@ from pathlib import Path
 import unittest
 
 REPO = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location("creature_harvest", REPO / "scripts" / "creature_harvest.py")
+SPEC = importlib.util.spec_from_file_location("creature_harvest", REPO / "scripts" / "harvest" / "creature_harvest.py")
 import sys
 mod = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = mod
