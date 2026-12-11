@@ -50,7 +50,7 @@ class OldWorldArmouryRuntime(unittest.TestCase):
         ):
             with self.subTest(action=action):
                 state, _ = fight.build([sel], ["troll"], 1)
-                state.update(order=[0, 1], tape=[[20, 18], [6, 6], [6, 6], [6, 6], [sides, 6]], cursor=0)
+                state.update(order=[0, 1], tape=[[20, 18], [6, 6], [6, 6], [6, 6], [sides, 6], [sides, 4]], cursor=0)
                 plan = {"main": action}
                 ref = fight.r.step(copy.deepcopy(state), plan)
                 nat = fight.kernel_bridge.default_step(copy.deepcopy(state), plan)

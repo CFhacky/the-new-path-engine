@@ -63,7 +63,7 @@ fn extra(op: &str) -> &'static [&'static str] {
             "declare", "primary", "fatigue_exempt", "max_range", "close_range", "riders", "crit_riders", "ray_cl",
             "damage_kind", "cutting_wound", "nonlethal_packets", "point_blank", "shoot_into_melee", "precise_shot", "deflectable",
             "ranged", "paid_slot", "extra_slots", "deceptive", "check_bonus", "nightmare", "scale", "fury",
-            "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "primitive_pen_only", "drop_lowest", "overcomes",
+            "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "primitive_pen_only", "drop_lowest", "proven", "stun_test", "snare", "overcomes",
             "enhancement", "armor_divisor", "aligned_dice", "extra_dice",
         ],
         "check" => &["modifier", "effects"],
@@ -757,6 +757,28 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
     if let Some(v) = e.get("drop_lowest") {
         integer(v, 1, 10)?;
         require(!e.has("check_bonus") && !truthy(e, "best_pair"), "dropped dice need an ordinary damage roll")?;
+    }
+    if let Some(v) = e.get("proven") {
+        integer(v, 1, 10)?;
+        require(!e.has("check_bonus") && !truthy(e, "best_pair"), "proven dice need an ordinary damage roll")?;
+    }
+    if let Some(stun) = e.get("stun_test") {
+        let named = py_set(stun, "stun_test")?;
+        require(
+            named.iter().any(|k| k.is_str("kind"))
+                && named.iter().any(|k| k.is_str("modifier"))
+                && named.iter().all(|k| k.is_str("kind") || k.is_str("modifier") || k.is_str("on_damage")),
+            "invalid stun_test",
+        )?;
+        require(
+            matches!(stun.get("kind").and_then(J::as_str), Some("shocking" | "concussive" | "psychic_scream_stun"))
+                && bool_or_absent(stun, "on_damage"),
+            "invalid stun_test",
+        )?;
+        integer(idx(stun, "modifier")?, -200, 0)?;
+    }
+    if let Some(v) = e.get("snare") {
+        integer(v, 0, 10000)?;
     }
     if let Some(list) = e.get("overcomes") {
         // DR_BYPASS: the strike's declared DR properties.

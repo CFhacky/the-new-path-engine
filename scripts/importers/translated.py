@@ -50,7 +50,7 @@ ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gu
 # (enhancement, masterwork); the wielder supplies the rest (weapon_rule).
 WEAPON_KEYS = {"dice", "bonus", "attack", "strength", "critical", "multiplier", "ranged", "max_range",
                "power_category", "enhancement", "overcomes", "aligned_dice", "extra_dice", "contact",
-               "pen", "primitive", "primitive_pen_only"}
+               "pen", "primitive", "primitive_pen_only", "drop_lowest", "proven", "stun_test", "snare"}
 
 
 def _scripts(name):
@@ -560,6 +560,11 @@ def check(entry):
         weapon_rule(entry, attack=0, strength_bonus=0)
         if "usage" in gurps:
             gurps_weapon_rule(entry, st=10, skill=10)
+        side_rule = entry.get("rules") or {}
+        if len(side_rule) > 1:
+            raise ValueError("weapon attaches at most one compiled side rule")
+        for rule in side_rule.values():
+            validate_rule(rule, entry.get("pools") or {})
     elif entry["kind"] == "armour":
         check_armour(entry["armour"])
         side_rule = entry.get("rules") or {}
@@ -791,8 +796,9 @@ def convert_rules():
                             receipt=receipt))
             continue
         if entry["kind"] == "weapon":
+            side_rule = next(iter((entry.get("rules") or {}).values()), None)
             out.append(dict(name=name, status="converted", weapon=entry, rule={"weapon": True},
-                            qualifier=qualifier, receipt=receipt))
+                            side_rule=side_rule, qualifier=qualifier, receipt=receipt))
             continue
         if entry["kind"] == "armour":
             out.append(dict(name=name, status="converted", armour=entry["armour"],

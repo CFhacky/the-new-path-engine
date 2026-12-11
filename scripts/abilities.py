@@ -1257,6 +1257,9 @@ EXTRA = {
         "primitive",
         "primitive_pen_only",
         "drop_lowest",
+        "proven",
+        "stun_test",
+        "snare",
         "overcomes",
         "enhancement",
         "armor_divisor",
@@ -2267,6 +2270,22 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
             integer(e["drop_lowest"], 1, 10)
             require("check_bonus" not in e and not e.get("best_pair"),
                     "dropped dice need an ordinary damage roll")
+        if "proven" in e:
+            integer(e["proven"], 1, 10)
+            require("check_bonus" not in e and not e.get("best_pair"),
+                    "proven dice need an ordinary damage roll")
+        if "stun_test" in e:
+            stun = e["stun_test"]
+            require(
+                isinstance(stun, dict)
+                and {"kind", "modifier"} <= set(stun) <= {"kind", "modifier", "on_damage"}
+                and stun["kind"] in ("shocking", "concussive", "psychic_scream_stun")
+                and type(stun.get("on_damage", False)) is bool,
+                "invalid stun_test",
+            )
+            integer(stun["modifier"], -200, 0)
+        if "snare" in e:
+            integer(e["snare"], 0, 10000)
         if "overcomes" in e:
             # DR_BYPASS: the strike's declared DR properties.
             require(isinstance(e["overcomes"], list) and e["overcomes"]
@@ -5357,6 +5376,11 @@ class Turn:
                     return (sum(dice) + check) * e.get("scale", 1), dice
                 if e.get("drop_lowest"):
                     total, dice = drop_lowest(total, dice)
+                if e.get("proven"):
+                    floor = e["proven"]
+                    floored = [max(d, floor) for d in dice]
+                    total += sum(floored) - sum(dice)
+                    dice = floored
                 if precision_applies():
                     precision = roll(e["precision"])
                 if e.get("best_pair"):
@@ -5674,16 +5698,22 @@ class Turn:
                 u["incoming"] = u.get("incoming", 0) + 1
             if self.form(j).get("limb") in t.crippled:
                 self.lost(j, "impaired")
-            if (
+            hit_through = (
                 event.get("hit_chassis")
                 and not event.get("defended")
                 and event.get("result") not in ("phase", "negated after defense")
-                and e.get("contact")
-            ):
+            )
+            if hit_through and e.get("contact"):
                 for sub in e["contact"]:
                     if sub["op"] == "frighten" or not self.done():
                         self.effect(i, sub)
-            damaging = event["damage_dealt"] + event.get("fury", {}).get("bonus_damage", 0) > 0
+            dealt_total = event["damage_dealt"] + event.get("fury", {}).get("bonus_damage", 0)
+            damaging = dealt_total > 0
+            if hit_through and not self.done():
+                if "snare" in e:
+                    self.snare(i, j, e["snare"])
+                if "stun_test" in e and (not e["stun_test"].get("on_damage") or damaging):
+                    self.ffg_stun(i, j, e["stun_test"], dealt_total)
             if declared is not None and not damaging:
                 declared["no_trigger_reason"] = (
                     event.get("active_defense", "active defense")

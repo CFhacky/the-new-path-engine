@@ -1241,13 +1241,21 @@ completing **2,762 / 2,762 real distinct entries across all seven queues**
   and ranged (`Assault Flamer`) profiles.
   [40K weapons completion tests](../tests/test_40k_weapons_completion.py)
 
+## Sprint 1: Weapon Quality Primitives & Source-Audited Weapon Promotion
+
+Added `proven`, `stun_test` (with optional `on_damage`), and `snare` to strike profiles (`scripts/abilities.py`, `native/src/start/effects.rs`, `native/src/turn.rs`) and `drop_lowest`, `proven`, `stun_test`, `snare`, and optional single passive `side_rule` (`rules`) to translated weapons (`scripts/importers/translated.py`, `fight.py`, `native/src/bin/fight.rs`):
+
+- Re-parsed all 483 weapons in [40k-weapons-batch1.json](../scripts/importers/data/translated/40k-weapons-batch1.json), [40k-weapons-batch2.json](../scripts/importers/data/translated/40k-weapons-batch2.json), and [wfrp-old-world-armoury.json](../scripts/importers/data/translated/wfrp-old-world-armoury.json) against the private source extract, promoting verified `Tearing`/`Impact` (`drop_lowest`), `Proven (X)` (`proven`), `Concussive`/`Shocking` (`stun_test`), `Snare (X)` (`snare`), `Armour Piercing` (`pen`), and `Balanced`/`Unbalanced`/`Defensive` passive `defense` modifiers while fixing OW/BC `Primitive (X)` die-cap flags and auditing remaining unimplemented weapon mechanics honestly.
+- Bound count increased from **80** to **121** (+37 `wh40krp_weapon`, +4 `wfrp_gear`; **2,641** entries with open mechanics; 0 invalid, 0 source-mismatch).
+- Verified with Python–Rust tape parity and `fight.py` CLI in [Sprint 1 weapon quality tests](../tests/test_weapon_qualities.py), [Old World Armoury tests](../tests/test_wfrp_old_world_armoury.py), and [40K weapons completion tests](../tests/test_40k_weapons_completion.py).
+
 ## Current queue coverage
 
 These batches cover 2,760 of the 2,763 distinct saved keys (plus the 2
 original `proof.json` entries = **2,762 / 2,762 real entries**, with only
 rank 16 `Primitive Armour` table heading excluded as a non-entry).
-Of these 2,760 batch entries, 2,680 have an open mechanic recorded in
-their receipts (2,682 including `proof.json`). The other 80 have no
+Of these 2,760 batch entries, 2,639 have an open mechanic recorded in
+their receipts (2,641 including `proof.json`). The other 121 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes

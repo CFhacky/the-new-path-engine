@@ -406,6 +406,9 @@ const PROFILE_KEYS: &[&str] = &[
     "primitive",
     "primitive_pen_only",
     "drop_lowest",
+    "proven",
+    "stun_test",
+    "snare",
     "sb_damage",
     // abilities DR_BYPASS: declared DR properties, enhancement, GURPS armor divisor.
     "overcomes",
@@ -3724,6 +3727,31 @@ impl Turn {
                 })
             {
                 return unsupported(format!("DR bypass fields on {name}"));
+            }
+            if let Some(p) = e.get("proven") {
+                if !p.as_i64().is_some_and(|n| (1..=10).contains(&n))
+                    || e.contains_key("check_bonus")
+                    || e.get("best_pair").is_some_and(truthy)
+                {
+                    return unsupported(format!("proven dice on {name}"));
+                }
+            }
+            if let Some(stun) = e.get("stun_test") {
+                let ok = stun.as_object().is_some_and(|s| {
+                    let expected = 2 + usize::from(s.contains_key("on_damage"));
+                    s.len() == expected
+                        && matches!(s.get("kind").and_then(Value::as_str), Some("shocking" | "concussive" | "psychic_scream_stun"))
+                        && s.get("modifier").and_then(Value::as_i64).is_some_and(|n| (-200..=0).contains(&n))
+                        && s.get("on_damage").is_none_or(Value::is_boolean)
+                });
+                if !ok {
+                    return unsupported(format!("stun_test on {name}"));
+                }
+            }
+            if let Some(snare) = e.get("snare") {
+                if !snare.as_i64().is_some_and(|n| (0..=10000).contains(&n)) {
+                    return unsupported(format!("snare on {name}"));
+                }
             }
             // abilities.validate_extra_dice (EXTRA_DICE).
             if let Some(dice) = e.get("extra_dice") {
@@ -11245,6 +11273,15 @@ impl Turn {
                     dmg_total += dmg_rolls.iter().sum::<i64>() - before;
                     x.insert("dropped_dice".into(), json!(dropped));
                 }
+                if let Some(p) = e.get("proven").and_then(Value::as_i64).filter(|p| *p > 0) {
+                    let before: i64 = dmg_rolls.iter().sum();
+                    for r in &mut dmg_rolls {
+                        if *r < p {
+                            *r = p;
+                        }
+                    }
+                    dmg_total += dmg_rolls.iter().sum::<i64>() - before;
+                }
                 if let Some(p) = sneak {
                     precision = self.roll_value(p)?;
                 }
@@ -11623,7 +11660,19 @@ impl Turn {
             }
         }
         let dealt = x["damage_dealt"].as_i64().unwrap_or(0);
-        let damaging = dealt + fury_damage > 0;
+        let dealt_total = dealt + fury_damage;
+        let damaging = dealt_total > 0;
+        if hit_through && !self.done() {
+            if let Some(rating) = e.get("snare").and_then(Value::as_i64) {
+                self.snare(i, j, rating)?;
+            }
+            if let Some(stun) = e.get("stun_test") {
+                let on_damage = stun.get("on_damage").and_then(Value::as_bool).unwrap_or(false);
+                if !on_damage || damaging {
+                    self.ffg_stun(i, j, stun, dealt_total)?;
+                }
+            }
+        }
         let set_reason = |t: &mut Turn, reason: Value| {
             if let Some(k) = declared {
                 t.events[k]["no_trigger_reason"] = reason;

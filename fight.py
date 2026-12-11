@@ -562,6 +562,8 @@ def graft(report, donor_name, *, actor=None, base_fighter=None):
                     raise SystemExit(str(exc)) from exc
             if row["rule"] is not None:
                 _add_rule(report, row["name"], row["rule"], row.get("receipt"))
+            if row.get("side_rule") is not None:
+                _add_rule(report, f"{row['name']} (passive)", row["side_rule"], row.get("receipt"))
             if prefix == "tr-":
                 note_translation(row["name"], row.get("receipt"))
             report["card"]["name"] = f"{report['card']['name']} with {row['name']}"
