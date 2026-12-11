@@ -940,11 +940,28 @@ in [40k-drugs-and-cybernetics-gear.json](../scripts/importers/data/translated/40
   tiers, and GURPS Ultra-Tech equipment equivalents.
   [Drugs and cybernetics gear tests](../tests/test_40k_drugs_cybernetics_gear.py)
 
+## WFRP Chaos mutations (Tome of Corruption batch 1)
+
+Fifteen ranked WFRP mutations from `tr-wfrp-queue.json` (ranks 82–100) are
+bound in [wfrp-chaos-mutations-batch1.json](../scripts/importers/data/translated/wfrp-chaos-mutations-batch1.json):
+
+- **Fear 0–4 mutations** (`kind: "mutation"`): **Acid Excretion**, **Addiction**,
+  **Additional Eye**, **Atrophy**, **Beak**, **Beast with a Thousand…**,
+  **Bestial Appearance**, **Beweaponed Extremities**, **Bird’s Leg**, **Blood
+  Lust**, **Blood Substitution**, **Breathe Fire**, **Burning Body**, and
+  **Centauroid**, retaining all patron/main table SHA-256 receipts and verified
+  through `translated.mutation_review(...)` with GURPS 4e equivalents.
+- **Boneless** (rank 95, Fear 5, `kind: "noncombat"`): exceeds the `mutation`
+  0–4 Fear schema cap; attaches directly to cards (`hobgoblin+tr-boneless`)
+  with `+6` Wounds, `Move=1`, Contortionist, and GURPS Invertebrate +
+  Double-Jointed + Extra HP.
+  [WFRP Chaos mutations batch 1 tests](../tests/test_wfrp_chaos_mutations_batch1.py)
+
 ## Current queue coverage
 
-These batches cover 305 of the 2,763 distinct saved keys. There are 2,458
+These batches cover 320 of the 2,763 distinct saved keys. There are 2,443
 keys outside these batches, including the two original partial drafts.
-Of these 305 source-bound entries, 225 have an open mechanic recorded in
+Of these 320 source-bound entries, 240 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -960,5 +977,5 @@ installed and tested part remains available to the fight or scene loader.
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 10 | 413 |
 | Other editions | 341 | 8 | 333 |
-| WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **305** | **2,458** |
+| WFRP | 296 | 30 | 266 |
+| **Total** | **2,763** | **320** | **2,443** |
