@@ -39,9 +39,9 @@ class FiveEWondrousItemsBatch1(unittest.TestCase):
 
     def test_noncombat_items_attach_without_5e_vocabulary(self):
         ring, _ = fight.sheet("hobgoblin+tr-abyssal-bone-ring", {})
-        rec = ring["card"]["noncombat"]["Abyssal Bone Ring"]
-        self.assertTrue(rec["fields"]["fear_save_roll_twice_higher"])
-        self.assertNotIn("advantage", rec["verdict"][0].lower())
+        eff = ring["rules"]["Abyssal Bone Ring"]["effects"][0]
+        self.assertEqual(eff["stat"], "test_reroll.fear")
+        self.assertEqual(eff["value"], 1)
 
         betrayal, _ = fight.sheet("hobgoblin+tr-amulet-of-betrayal", {})
         self.assertEqual(betrayal["card"]["noncombat"]["Amulet of Betrayal"]["fields"]["action"], "swift")

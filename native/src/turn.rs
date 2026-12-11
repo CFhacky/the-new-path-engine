@@ -347,6 +347,8 @@ const UNIT_KEYS: &[&str] = &[
     // encounter_handoff: a measured partial GURPS regeneration interval.
     "gurps_regeneration_hours",
     // abilities RETEST: failed tests the tester rolls again each turn.
+    "cleave_used",
+    "miss_reroll_used",
     "retests",
 ];
 const NATIVE_KEYS: [&str; 25] = [
@@ -449,7 +451,7 @@ const MOD_STATS: &[&str] = &[
     "optical_darkvision", "optical_infravision", "night_visual_spot", "night_visual_vision",
     "sealed_toxin_disease_ht", "olfactory_fright_will",
     "night_visual_percentile", "photon_flash_immune",
-    "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage",
+    "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage", "reroll_miss_per_round",
     // abilities.MODS DR_BYPASS: the wielder's enhancement against DR.
     "enhancement",
     // abilities.MODS: d100 Fate, Insanity and Corruption points.
@@ -4082,6 +4084,9 @@ impl Turn {
         if u.get("cleave_used").is_some_and(|c| c != &json!(true)) {
             return unsupported("cleave flag");
         }
+        if u.get("miss_reroll_used").is_some_and(|c| c != &json!(true)) {
+            return unsupported("miss reroll flag");
+        }
         if !u.get("incoming").map_or(true, |x| x.as_u64().is_some())
             || !["pressure", "saw_idle"].iter().all(|k| u.get(*k).map_or(true, Value::is_boolean))
         {
@@ -5581,6 +5586,7 @@ impl Turn {
             u.remove("flat_footed");
             u.remove("expertise");
             u.remove("power_attack");
+            u.remove("miss_reroll_used");
         }
         // Turn upkeep, start-of-turn expiry (no modifiers), then the own turn.
         let (names, pools) = self.pools(i, true);
@@ -10496,22 +10502,23 @@ impl Turn {
             self.event(json!({"actor": j, "substitute": k, "roll": x, "bonus": sub, "dc": dc}));
             return Ok(self.op("d20_check", json!({"raw": x, "total": x + sub, "target": dc, "natural": false}))? == json!(true));
         }
-        if self.save_test(j, k, bonus, dc)? {
+        let fear_favor = contexts.iter().any(|c| c == &json!("fear")) && self.mod_sum(j, "test_reroll.fear") > 0;
+        if self.save_test(j, k, bonus, dc, fear_favor)? {
             return Ok(true);
         }
         let old = std::mem::replace(&mut self.window, Map::new());
         self.fire(j, "save", None)?;
         let pass = self.window.get("pass") == Some(&json!(true));
         let reroll = self.window.get("reroll") == Some(&json!(true));
-        let result = pass || (reroll && self.save_test(j, k, bonus, dc)?);
+        let result = pass || (reroll && self.save_test(j, k, bonus, dc, fear_favor)?);
         self.window = old;
         Ok(result)
     }
 
-    fn save_test(&mut self, j: usize, k: &str, bonus: i64, dc: i64) -> R<bool> {
+    fn save_test(&mut self, j: usize, k: &str, bonus: i64, dc: i64, fear_favor: bool) -> R<bool> {
         let mut x = self.die(20)?;
         let other = self.other(j);
-        let favor = (self.mod_sum(j, "sovereignty") != 0) as i64
+        let favor = ((self.mod_sum(j, "sovereignty") != 0) || fear_favor) as i64
             - other.map_or(0, |o| (self.mod_sum(o, "sovereignty") != 0) as i64);
         if favor != 0 {
             let y = self.die(20)?;
@@ -11030,10 +11037,25 @@ impl Turn {
             raw = raw.max(self.die(20)?);
         }
         x.insert("initial_d20".into(), json!(raw));
-        // The before hook: the defender's window when the swing would hit.
-        let mut would_hit = raw + bonus + deceptive >= ac;
-        if natural {
-            would_hit = raw == 20 || (raw != 1 && would_hit);
+        let roll_would_hit = |r: i64| -> bool {
+            let h = r + bonus + deceptive >= ac;
+            if natural {
+                r == 20 || (r != 1 && h)
+            } else {
+                h
+            }
+        };
+        let mut would_hit = roll_would_hit(raw);
+        if !would_hit
+            && !ranged
+            && self.mod_sum(i, "reroll_miss_per_round") > 0
+            && self.s["units"][i].get("miss_reroll_used") != Some(&json!(true))
+        {
+            self.s["units"][i]["miss_reroll_used"] = json!(true);
+            let reroll = self.die(20)?;
+            self.event(json!({"actor": i, "reroll_miss": true, "old_d20": raw, "d20": reroll}));
+            raw = reroll;
+            would_hit = roll_would_hit(raw);
         }
         self.window.insert("would_hit".into(), json!(would_hit));
         if would_hit {

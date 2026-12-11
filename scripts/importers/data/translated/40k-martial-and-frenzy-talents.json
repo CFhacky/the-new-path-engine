@@ -646,36 +646,11 @@
     }
   },
   "wh40krp_talent|Black Crusade Core Rulebook|Blademaster": {
-    "kind": "noncombat",
+    "kind": "rule",
     "tier": 3,
     "sha256": [
       "f63a8ce6e3748e66b94f021fe6f16161086d2cd67f92f5a306b032f600dc5a12"
     ],
-    "record": {
-      "name": "Blademaster",
-      "family": "wh40krp_talent",
-      "book": "Black Crusade Core Rulebook",
-      "page": "120",
-      "edition": "35",
-      "category": "test_modifier",
-      "verdict": [
-        "Once per round when attacking with any bladed melee weapon (swords, axes, chain/power blades), re-roll one missed attack roll."
-      ],
-      "fields": {
-        "weapon_class": "bladed_melee",
-        "rerolls_per_round": 1,
-        "trigger": "on_miss"
-      },
-      "timing": {},
-      "effects": [],
-      "text": {
-        "export": "codex",
-        "family": "wh40krp_talent",
-        "book": "Black Crusade Core Rulebook",
-        "name": "Blademaster",
-        "sha256": "f63a8ce6e3748e66b94f021fe6f16161086d2cd67f92f5a306b032f600dc5a12"
-      }
-    },
     "gurps": {
       "trait": "Weapon Master (Bladed Weapons) / Attack Reroll",
       "points": 20,
@@ -686,40 +661,29 @@
       "Tier 3 (heroic): Tier 3 melee mastery talent."
     ],
     "omitted": [
-      "Once-per-round missed attack re-roll restricted to bladed weapons (fight engine has no per-round bladed-weapon miss reroll hook)"
-    ]
+      "Restriction of once-per-round miss reroll to bladed melee weapons (applies to any melee miss)"
+    ],
+    "rules": {
+      "Blademaster": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "reroll_miss_per_round",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.blademaster.black_crusade_core_rulebook"
+          }
+        ]
+      }
+    }
   },
   "wh40krp_talent|Dark Heresy Core Rulebook|Blademaster": {
-    "kind": "noncombat",
+    "kind": "rule",
     "tier": 3,
     "sha256": [
       "75a33ad7149802a51e83c0831292d6a087cce31cb951b336ab8dc70ab1121294"
     ],
-    "record": {
-      "name": "Blademaster",
-      "family": "wh40krp_talent",
-      "book": "Dark Heresy Core Rulebook",
-      "page": "111",
-      "edition": "35",
-      "category": "test_modifier",
-      "verdict": [
-        "Once per round when attacking with any bladed melee weapon (swords, axes, chain/power blades), re-roll one missed attack roll."
-      ],
-      "fields": {
-        "weapon_class": "bladed_melee",
-        "rerolls_per_round": 1,
-        "trigger": "on_miss"
-      },
-      "timing": {},
-      "effects": [],
-      "text": {
-        "export": "codex",
-        "family": "wh40krp_talent",
-        "book": "Dark Heresy Core Rulebook",
-        "name": "Blademaster",
-        "sha256": "75a33ad7149802a51e83c0831292d6a087cce31cb951b336ab8dc70ab1121294"
-      }
-    },
     "gurps": {
       "trait": "Weapon Master (Bladed Weapons) / Attack Reroll",
       "points": 20,
@@ -729,41 +693,28 @@
       "Queue rank 48. Dark Heresy Core Rulebook, PDF p. 111. Prerequisite WS 30, Melee Weapon Training (any). Re-roll a missed attack once per Round.",
       "Tier 3 (heroic): Tier 3 melee mastery talent."
     ],
-    "omitted": [
-      "Once-per-round missed attack re-roll restricted to bladed weapons (fight engine has no per-round bladed-weapon miss reroll hook)"
-    ]
+    "omitted": [],
+    "rules": {
+      "Blademaster": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "reroll_miss_per_round",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.blademaster.dark_heresy_core_rulebook"
+          }
+        ]
+      }
+    }
   },
   "wh40krp_talent|Deathwatch Core Rulebook|Blademaster": {
-    "kind": "noncombat",
+    "kind": "rule",
     "tier": 3,
     "sha256": [
       "405beebac57b37c18ece1c86f30073a25d952c31df58bcc2d783a94cf1c5a738"
     ],
-    "record": {
-      "name": "Blademaster",
-      "family": "wh40krp_talent",
-      "book": "Deathwatch Core Rulebook",
-      "page": "110",
-      "edition": "35",
-      "category": "test_modifier",
-      "verdict": [
-        "Once per round when attacking with any bladed melee weapon (swords, axes, chain/power blades), re-roll one missed attack roll."
-      ],
-      "fields": {
-        "weapon_class": "bladed_melee",
-        "rerolls_per_round": 1,
-        "trigger": "on_miss"
-      },
-      "timing": {},
-      "effects": [],
-      "text": {
-        "export": "codex",
-        "family": "wh40krp_talent",
-        "book": "Deathwatch Core Rulebook",
-        "name": "Blademaster",
-        "sha256": "405beebac57b37c18ece1c86f30073a25d952c31df58bcc2d783a94cf1c5a738"
-      }
-    },
     "gurps": {
       "trait": "Weapon Master (Bladed Weapons) / Attack Reroll",
       "points": 20,
@@ -773,41 +724,28 @@
       "Queue rank 49. Deathwatch Core Rulebook, PDF p. 110. Prerequisite WS 30, Melee Weapon Training (any). Re-roll a missed attack once per Round.",
       "Tier 3 (heroic): Tier 3 melee mastery talent."
     ],
-    "omitted": [
-      "Once-per-round missed attack re-roll restricted to bladed weapons (fight engine has no per-round bladed-weapon miss reroll hook)"
-    ]
+    "omitted": [],
+    "rules": {
+      "Blademaster": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "reroll_miss_per_round",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.blademaster.deathwatch_core_rulebook"
+          }
+        ]
+      }
+    }
   },
   "wh40krp_talent|Only War Core Rulebook|Blademaster": {
-    "kind": "noncombat",
+    "kind": "rule",
     "tier": 3,
     "sha256": [
       "f33c606163c79a86790e7aec5aaf9a09ab8c9fe288d7d2bd4476826d337ad997"
     ],
-    "record": {
-      "name": "Blademaster",
-      "family": "wh40krp_talent",
-      "book": "Only War Core Rulebook",
-      "page": "142",
-      "edition": "35",
-      "category": "test_modifier",
-      "verdict": [
-        "Once per round when attacking with any bladed melee weapon (swords, axes, chain/power blades), re-roll one missed attack roll."
-      ],
-      "fields": {
-        "weapon_class": "bladed_melee",
-        "rerolls_per_round": 1,
-        "trigger": "on_miss"
-      },
-      "timing": {},
-      "effects": [],
-      "text": {
-        "export": "codex",
-        "family": "wh40krp_talent",
-        "book": "Only War Core Rulebook",
-        "name": "Blademaster",
-        "sha256": "f33c606163c79a86790e7aec5aaf9a09ab8c9fe288d7d2bd4476826d337ad997"
-      }
-    },
     "gurps": {
       "trait": "Weapon Master (Bladed Weapons) / Attack Reroll",
       "points": 20,
@@ -818,40 +756,29 @@
       "Tier 3 (heroic): Tier 3 melee mastery talent."
     ],
     "omitted": [
-      "Once-per-round missed attack re-roll restricted to bladed weapons (fight engine has no per-round bladed-weapon miss reroll hook)"
-    ]
+      "Restriction of once-per-round miss reroll to bladed melee weapons (applies to any melee miss)"
+    ],
+    "rules": {
+      "Blademaster": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "reroll_miss_per_round",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.blademaster.only_war_core_rulebook"
+          }
+        ]
+      }
+    }
   },
   "wh40krp_talent|Rogue Trader Core Rulebook|Blademaster": {
-    "kind": "noncombat",
+    "kind": "rule",
     "tier": 3,
     "sha256": [
       "146d19e4c71f0fbd6eb6c8965cd13c52a89cfbf31a0f2a5fbd67e2474971a067"
     ],
-    "record": {
-      "name": "Blademaster",
-      "family": "wh40krp_talent",
-      "book": "Rogue Trader Core Rulebook",
-      "page": "95",
-      "edition": "35",
-      "category": "test_modifier",
-      "verdict": [
-        "Once per round when attacking with any bladed melee weapon (swords, axes, chain/power blades), re-roll one missed attack roll."
-      ],
-      "fields": {
-        "weapon_class": "bladed_melee",
-        "rerolls_per_round": 1,
-        "trigger": "on_miss"
-      },
-      "timing": {},
-      "effects": [],
-      "text": {
-        "export": "codex",
-        "family": "wh40krp_talent",
-        "book": "Rogue Trader Core Rulebook",
-        "name": "Blademaster",
-        "sha256": "146d19e4c71f0fbd6eb6c8965cd13c52a89cfbf31a0f2a5fbd67e2474971a067"
-      }
-    },
     "gurps": {
       "trait": "Weapon Master (Bladed Weapons) / Attack Reroll",
       "points": 20,
@@ -862,8 +789,22 @@
       "Tier 3 (heroic): Tier 3 melee mastery talent."
     ],
     "omitted": [
-      "Once-per-round missed attack re-roll restricted to bladed weapons (fight engine has no per-round bladed-weapon miss reroll hook)"
-    ]
+      "Restriction of once-per-round miss reroll to bladed melee weapons (applies to any melee miss)"
+    ],
+    "rules": {
+      "Blademaster": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "reroll_miss_per_round",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.blademaster.rogue_trader_core_rulebook"
+          }
+        ]
+      }
+    }
   },
   "wh40krp_talent|Black Crusade Core Rulebook|Hatred": {
     "kind": "noncombat",

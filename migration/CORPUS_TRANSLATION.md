@@ -1257,13 +1257,22 @@ Implemented `max_hp` (initial/active max HP and current HP synchronization in `s
 - Bound count increased from **121** to **134** (+13 `wh40krp_talent`; **2,628** entries with open mechanics; 0 invalid, 0 source-mismatch per `python scripts/importers/translated.py`).
 - Verified with Python–Rust start/step parity and `fight.py` in [Sprint 2 condition tests](../tests/test_sprint2_conditions.py) plus updated [40K fortitude/resolve tests](../tests/test_40k_fortitude_resolve_talents.py), [40K martial/frenzy tests](../tests/test_40k_martial_frenzy_talents.py), and [40K drugs/cybernetics tests](../tests/test_40k_drugs_cybernetics_gear.py).
 
+## Sprint 3: Per-Round Melee Miss Reroll & Fear Save Favor
+
+Implemented `reroll_miss_per_round` (once-per-turn/round melee miss reroll reset on upkeep, matched byte-for-byte between `scripts/abilities.py` / `scripts/fused_round.py` and `native/src/start/effects.rs` / `native/src/turn.rs`) and extended `test_reroll.fear` to grant roll-twice-take-higher on saving throws carrying `"fear"` context:
+
+- Promoted `Blademaster` (5x) in [40k-martial-and-frenzy-talents.json](../scripts/importers/data/translated/40k-martial-and-frenzy-talents.json) to `kind: "rule"` with `reroll_miss_per_round: 1` (`omitted: []` for Dark Heresy/Deathwatch table summaries; BC/OW/RT keep the bladed-weapon restriction note honestly).
+- Promoted `Abyssal Bone Ring` in [5e-wondrous-items-batch1.json](../scripts/importers/data/translated/5e-wondrous-items-batch1.json) to `kind: "rule"` with `test_reroll.fear: 1` (keeping only passive Abyssal comprehension in `omitted`).
+- Bound count increased from **134** to **136** (+2 `wh40krp_talent`; **2,626** entries with open mechanics; 0 invalid, 0 source-mismatch per `python scripts/importers/translated.py`).
+- Verified with Python–Rust parity and `fight.py` in [Sprint 3 hook tests](../tests/test_sprint3_hooks.py), [40K martial/frenzy tests](../tests/test_40k_martial_frenzy_talents.py), and [5e wondrous items tests](../tests/test_5e_wondrous_items_batch1.py).
+
 ## Current queue coverage
 
 These batches cover 2,760 of the 2,763 distinct saved keys (plus the 2
 original `proof.json` entries = **2,762 / 2,762 real entries**, with only
 rank 16 `Primitive Armour` table heading excluded as a non-entry).
-Of these 2,760 batch entries, 2,626 have an open mechanic recorded in
-their receipts (2,628 including `proof.json`). The other 134 have no
+Of these 2,760 batch entries, 2,624 have an open mechanic recorded in
+their receipts (2,626 including `proof.json`). The other 136 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes

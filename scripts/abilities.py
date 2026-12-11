@@ -393,6 +393,7 @@ MODS = {
     "stun_resist",
     "frenzied_no_parry",
     "battle_rage",
+    "reroll_miss_per_round",
     # d100 points (D100_TEST): Fate points to spend on re-rolls, and the
     # Insanity and Corruption points a fight hands out.
     "fate",
@@ -2162,7 +2163,8 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
                          "optical_darkvision", "optical_infravision", "night_visual_spot",
                          "sealed_toxin_disease_ht", "olfactory_fright_will",
                          "night_visual_vision", "night_visual_percentile", "photon_flash_immune",
-                         "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage"):
+                         "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage",
+                         "reroll_miss_per_round"):
             integer(e["value"], 1)
         if e["stat"] in ("force_field", "field_overload", "field_ranged_only"):
             require(isinstance(e.get("group"), str) and bool(e["group"].strip()),
@@ -4308,7 +4310,11 @@ class Turn:
 
         def test():
             x = f.roll_d20()
-            favor = bool(self.mod(j, "sovereignty")) - bool(self.mod(self.other(j), "sovereignty"))
+            fear_favor = "fear" in contexts and self.mod(j, "test_reroll.fear") > 0
+            favor = (
+                int(bool(self.mod(j, "sovereignty")) or fear_favor)
+                - int(bool(self.mod(self.other(j), "sovereignty")))
+            )
             if favor:
                 x = (max if favor > 0 else min)(x, f.roll_d20())
             self.events.append(dict(actor=j, save=k, roll=x, bonus=bonus, dc=dc))
@@ -5295,9 +5301,25 @@ class Turn:
                 )
 
             def before(x, temp):
-                self.window["would_hit"] = x + bonus + e.get("deceptive", 0) >= ac
-                if self.c[i].get("natural_limits"):
-                    self.window["would_hit"] = x == 20 or (x != 1 and self.window["would_hit"])
+                def roll_would_hit(roll_x):
+                    hit = roll_x + bonus + e.get("deceptive", 0) >= ac
+                    if self.c[i].get("natural_limits"):
+                        hit = roll_x == 20 or (roll_x != 1 and hit)
+                    return hit
+
+                would_hit = roll_would_hit(x)
+                if (
+                    not would_hit
+                    and not e.get("ranged")
+                    and self.mod(i, "reroll_miss_per_round") > 0
+                    and not self.u[i].get("miss_reroll_used")
+                ):
+                    self.u[i]["miss_reroll_used"] = True
+                    reroll = f.roll_d20()
+                    self.events.append(dict(actor=i, reroll_miss=True, old_d20=x, d20=reroll))
+                    x = reroll
+                    would_hit = roll_would_hit(x)
+                self.window["would_hit"] = would_hit
                 if self.window["would_hit"]:
                     self.fire(j, "before")
                 temp.ac = self.window["ac"]
@@ -5966,6 +5988,7 @@ class Turn:
             u.pop("flat_footed", None)
             u.pop("expertise", None)
             u.pop("power_attack", None)
+            u.pop("miss_reroll_used", None)
             owned = [k for k in self.c[i].get("pools", {}) if self.owns_pool(i, k)]
             pools = self.c[i].get("pools", {})
             upkeep = turn_upkeep(
