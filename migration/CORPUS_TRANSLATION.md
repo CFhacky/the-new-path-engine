@@ -1110,11 +1110,28 @@ All fifty-three `wfrp_gear` entries from `tr-wfrp-queue.json` (ranks 29–81,
   records pinning crew, range, reload, snare, and blast metadata.
   [WFRP Old World Armoury tests](../tests/test_wfrp_old_world_armoury.py)
 
+## WFRP Chaos mutations and gifts (batches 2–3 — completes wfrp_mutation)
+
+All remaining 185 `wfrp_mutation` entries from `tr-wfrp-queue.json` (Chaos
+mutations, Chapter 13 Rewards/Gifts of Chaos including all four `Cross-Breed`
+patron-table receipts on pp. 172, 174, 175, and 177, plus *Night's Dark
+Masters* Blood Gifts) are bound in
+[wfrp-chaos-mutations-batch2.json](../scripts/importers/data/translated/wfrp-chaos-mutations-batch2.json)
+and [wfrp-chaos-mutations-batch3.json](../scripts/importers/data/translated/wfrp-chaos-mutations-batch3.json),
+bringing `wfrp_mutation` to **215 / 215 (100% complete)**:
+
+- Every Fear 0–4 mutation (`kind: "mutation"`) passes
+  `translated.mutation_review(...)` against all retained patron-table SHA-256
+  receipts.
+- Chaos Rewards/Gifts, Blood Gifts, and Fear 5+ mutations (`kind: "noncombat"`)
+  attach directly in `fight.py` (verified on `hobgoblin+tr-cross-breed`).
+  [WFRP Chaos mutations batches 2–3 tests](../tests/test_wfrp_chaos_mutations_batch2_3.py)
+
 ## Current queue coverage
 
-These batches cover 603 of the 2,763 distinct saved keys. There are 2,160
+These batches cover 788 of the 2,763 distinct saved keys. There are 1,975
 keys outside these batches, including the two original partial drafts.
-Of these 603 source-bound entries, 523 have an open mechanic recorded in
+Of these 788 source-bound entries, 708 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1130,5 +1147,5 @@ installed and tested part remains available to the fight or scene loader.
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 20 | 403 |
 | Other editions | 341 | 18 | 323 |
-| WFRP | 296 | 83 | 213 |
-| **Total** | **2,763** | **603** | **2,160** |
+| WFRP | 296 | 268 | 28 |
+| **Total** | **2,763** | **788** | **1,975** |
