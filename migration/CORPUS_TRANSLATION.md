@@ -922,11 +922,29 @@ bound in [40k-martial-and-frenzy-talents.json](../scripts/importers/data/transla
   noncombat records pinning exact edition rules and GURPS equivalents.
   [Martial and frenzy talent tests](../tests/test_40k_martial_frenzy_talents.py)
 
+## 40K combat drugs, mobility, and cybernetics gear
+
+Twenty-eight ranked 40K gear entries from `tr-40k-gear-queue.json` are bound
+in [40k-drugs-and-cybernetics-gear.json](../scripts/importers/data/translated/40k-drugs-and-cybernetics-gear.json):
+
+- **Frenzon** (ranks 93–95: DH, OW, RT) and **Slaught** (ranks 218–220: DH,
+  OW, RT): live 1-dose consumable rules verified for Python–Rust parity
+  (`Frenzon` applies `+2 accuracy/bonus/fort/will` and `test_pass.fear`;
+  `Slaught` applies `+3 ref`, `+3 skill.spot`, and `+3 skill.listen`).
+- **Stimm** (ranks 228–230: DH, OW, RT), **Obscura** (ranks 164–166: DH, OW,
+  RT), **Spook** (ranks 225–226: DH, OW), **Jump Pack** (ranks 125–126: BC,
+  DH IH), **Grav Chute** (ranks 103, 105–106: BC, OW, RT), **Mind Impulse
+  Unit** (ranks 148–150: DH, OW, RT), **Cortex Implants** (ranks 51–52: DH,
+  RT), and **Cybernetic Senses** (ranks 58–61: BC, DH, DW, OW): noncombat
+  records pinning edition availability/costs, skill requirements, craftsmanship
+  tiers, and GURPS Ultra-Tech equipment equivalents.
+  [Drugs and cybernetics gear tests](../tests/test_40k_drugs_cybernetics_gear.py)
+
 ## Current queue coverage
 
-These batches cover 277 of the 2,763 distinct saved keys. There are 2,486
+These batches cover 305 of the 2,763 distinct saved keys. There are 2,458
 keys outside these batches, including the two original partial drafts.
-Of these 277 source-bound entries, 197 have an open mechanic recorded in
+Of these 305 source-bound entries, 225 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -937,10 +955,10 @@ installed and tested part remains available to the fight or scene loader.
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
 | 40K arms and armour | 493 | 44 | 449 |
-| 40K gear | 275 | 55 | 220 |
+| 40K gear | 275 | 83 | 192 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 10 | 413 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **277** | **2,486** |
+| **Total** | **2,763** | **305** | **2,458** |
