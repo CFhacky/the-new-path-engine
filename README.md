@@ -23,9 +23,11 @@ specific scene event calls for a ruling.
 python fight.py arik rilvyr
 python fight.py arik vs hobgoblin dire-rat --seed 7
 python fight.py arik force-dragon --count 20
+python fight.py --search shocking --source tr
+python fight.py --inspect tr-cavalry-spear
 ```
 
-Prints a round-by-round log and the winner. `--count` prints a win table with timing, and `--markdown` prints the full combat-log page with dice. `python fight.py --list` names every fighter. Ratified owner terms apply automatically. An effect that still needs a ruling is left out and listed on an `unresolved, skipped:` line.
+Prints a round-by-round log and the winner. `--count` prints a win table with timing, and `--markdown` prints the full combat-log page with dice. Use `--search <term>` and `--inspect <selector>` for fast discovery, or `--list` to print every fighter and `+` add-on. See [the fight engine reference](docs/FIGHT_ENGINE_REFERENCE.md) for the complete authoring schema (rules, conditions, spells, weapons, armour, and non-combat records). Ratified owner terms apply automatically. An effect that still needs a ruling is left out and listed on an `unresolved, skipped:` line.
 
 ## AUTHORITY ORDER — read first
 

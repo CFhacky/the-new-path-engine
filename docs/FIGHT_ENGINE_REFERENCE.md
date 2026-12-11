@@ -1,0 +1,281 @@
+# Fight Engine Reference
+
+Authoring and discovery guide for `fight.py`, the declarative rule schema (`scripts/abilities.py`), translated entries (`scripts/importers/translated.py`), and non-combat records (`scripts/noncombat.py`).
+
+## 1. Quick-Start & Discovery CLI
+
+Run fights with Python or the compiled Rust kernel (`native/target/release/new-path-kernel`):
+
+```bash
+python fight.py hobgoblin dire-rat --seed 0
+python fight.py arik vs hobgoblin dire-rat --seed 7 --gap 30
+python fight.py arik force-dragon --count 20
+python fight.py hobgoblin+tr-cavalry-spear troll --markdown
+python fight.py arik+codex-spell-summon-undead-i@dire-rat troll
+python fight.py hobgoblin dire-rat --python   # Python reference instead of Rust kernel
+```
+
+### Fast Discovery (`--search` & `--inspect`)
+
+Avoid dumping thousands of lines with `python fight.py --list` when looking for a specific fighter, spell, talent, weapon, armour, or condition:
+
+```bash
+# Search fighters and + add-ons (substring match across names, rules, effects, omitted notes)
+python fight.py --search shocking --source tr
+python fight.py --search "iron jaw" --source tr --limit 20
+python fight.py --search fireball --source addable
+
+# Inspect any + add-on, disambiguate duplicate tr- slugs, or inspect a built fighter/combo
+python fight.py --inspect tr-cavalry-spear
+python fight.py --inspect tr-iron-jaw
+python fight.py --inspect abyssal-sorcerer-tr
+python fight.py --inspect hobgoblin+tr-cavalry-spear
+```
+
+### Attaching Add-Ons with `+`
+
+Attach abilities, weapons, armour, spells, or non-combat records to any fighter with `+` (chained left to right):
+
+| Prefix | Catalog |
+|---|---|
+| `tr-` | Translated talents, weapons, armour, spells, psychic powers, items, noncombat records (`scripts/importers/translated.py`) |
+| `5e-spell-` | 5e SRD spells |
+| `prc8-` | PRC8 converted spells |
+| `templeplus-` | Temple+ spells |
+| `psionic-` | PRC8 psionic powers |
+| `tob-` | Tome of Battle maneuvers |
+| `codex-spell-`, `codex-feat-` | Codex 3.5e spells and feats (`@creature` supplies summon targets) |
+| `table-`, `mutation-` | Table-resolved notes and WFRP chaos mutations (`--gm` pauses to apply) |
+
+- **Duplicate slug disambiguation**: When more than one source shares a slug, `fight.py` qualifies each with `-from-<qualifier>` (for example `tr-iron-jaw-from-black-crusade-core-rulebook-wh40krp-talent`). Run `--inspect tr-<slug>` to list exact qualified selectors.
+- **Armour service minutes**: Armour rows with `armour_service_bonus` accept `tr-<armour>=<minutes>` (nonnegative integer).
+- **Status (`bound` vs `open-mechanics`)**: A `translated` entry is `bound` when `omitted` is empty (and has no `unconverted_*` omissions); otherwise `omitted` lists what the conversion still leaves out.
+- **Rust kernel parity**: `fight.py` runs on the Rust kernel by default and fails closed with `unsupported(...)` on unknown ops, profile keys, or mod stats. After editing `native/`, rebuild with `cargo build --release --manifest-path native/Cargo.toml`.
+
+---
+
+## 2. Rule Schema (`scripts/abilities.py`)
+
+Every fighter/translated rule is a JSON object validated against `abilities.KEYS`, one timing window from `abilities.TIMES`, and a list of `effects` validated against `abilities.COMMON` + `abilities.EXTRA`.
+
+### Timing Windows (`abilities.TIMES`)
+
+- **Lifecycle & active windows**: `initial` (applied once when fight opens), `start` (actor's turn start), `main` (standard/main action), `swift` (swift action), `end` (actor's turn end), `opponent_end` (each opponent's turn end).
+- **Reaction windows (`REACTION_WINDOWS`)**: `before` (before an incoming attack resolves), `targeted` (when targeted), `pre_save` (before rolling a save), `save` (on save result), `miss` (when an attack misses), `hurt` (on taking damage).
+
+### Rule-Level Fields (`abilities.KEYS`)
+
+- **Action & timing**: `time`, `effects`, `manual`, `full_round`, `free`, `seconds`, `opening`, `stride`, `stance_change`, `melee_attack_action`, `ready_time`
+- **Resources & frequency**: `cost`, `cooldown`, `recharge`, `fatigue`, `prepared`, `lock_prepared`, `adaptive_use`, `additional`, `max_current_hp`
+- **Triggers & gates**: `when`, `requires`, `requires_free`, `requires_effect`, `unless_effect`, `needs_sight`, `needs_status`, `blocked_status`, `forms`, `living_self`, `held`, `holding`, `melee_trigger`, `ranged_trigger`, `save_only`, `will_only`, `weapon_counter`, `deflect`
+- **Casting & metadata**: `verbal`, `spoken_command`, `cast_concentration`, `provokes`, `opportunity_exemption`, `group`, `source`
+
+### Common Effect Fields (`abilities.COMMON`)
+
+Every effect dict in `rule["effects"]` may use these common keys alongside its `op`-specific keys:
+
+`op`, `target`, `save`, `dc`, `half`, `sr`, `cl`, `spell`, `condition`, `contexts`, `only`, `except`, `by_type`, `reflect_tag`
+
+---
+
+## 3. Combat Effect Ops (`abilities.EXTRA`)
+
+All 29 supported `op` values:
+
+### `profile` — Weapon / Natural / Ray Attack Profile (56 keys)
+
+- **Core attack & range**: `accuracy`, `dice`, `bonus`, `critical`, `multiplier`, `offsets`, `enhancement`, `ranged`, `max_range`, `close_range`, `touch`, `contact`, `confirm`, `once`, `declare`, `primary`
+- **Damage, DR, & weapon qualities**: `damage_kind`, `overcomes`, `pen`, `armor_divisor`, `primitive`, `primitive_pen_only`, `drop_lowest`, `proven`, `stun_test`, `snare`, `cutting_wound`, `nonlethal_packets`, `aligned_dice`, `extra_dice`, `riders`, `crit_riders`, `bypass_electric`, `sb_damage`, `ability_terms`, `fury`, `scale`
+- **Special, ranged feats, & attack slots**: `precision`, `precision_when`, `point_blank`, `shoot_into_melee`, `precise_shot`, `deflectable`, `deceptive`, `nightmare`, `ray_cl`, `flurry_slots`, `paid_slot`, `extra_slots`, `power_category`, `best_pair`, `check_bonus`, `fatigue_exempt`, `requires_limb`, `on_hit`
+
+Notes on recent weapon-quality primitives:
+- `drop_lowest`: rolls `n + drop_lowest` dice per die term and drops the lowest `drop_lowest` dice (Tearing).
+- `proven`: raises each rolled die below `proven` up to `proven` (Proven `(N)`).
+- `stun_test`: triggers a Toughness test with optional `{"kind", "modifier", "on_damage"}` (`on_damage: true` triggers only if post-DR/Toughness damage > 0, e.g., Shocking; Concussive leaves `on_damage` false).
+- `snare`: applies an Agility test with `modifier` (`-10 * rating`) or entangles/immobilizes the target until broken free.
+
+### `energy` — Direct / Elemental / Psychic / Area Damage (17 keys)
+
+`value`, `kind`, `empower`, `maximize`, `bypass`, `ignore_immunity`, `radius`, `center`, `cone`, `line`, `line_width`, `max_range`, `secondary`, `limit`, `packets`, `weapon_blast`, `ffg_hit`
+
+### `mod` — Timed or Encounter Stat Modifiers (10 keys)
+
+`stat`, `value`, `until`, `turns`, `stack`, `group`, `bonus`, `empower`, `maximize`, `dr_bypass`
+
+### Other Combat Effect Ops (26 ops)
+
+| `op` | Purpose & Allowed Keys |
+|---|---|
+| `dot` | Damage over time: `value`, `kind`, `rounds`, `now`, `saved_rounds`, `ends`, `group` |
+| `entangle` | Entangled / grapple condition: `rounds`, `escape`, `anchored`, `grapple`, `pulse`, `partial`, `group` |
+| `frighten` | Fear / frighten aura or save: `radius` |
+| `heal` | Hit point recovery: `value`, `from_pool`, `empower`, `maximize`, `fate_recovery` |
+| `restore` | Refill a resource pool: `pool`, `value` |
+| `test` | FFG / 40K characteristic test with DoS/DoF branches: `stat`, `modifier`, `kind`, `dos`, `effects`, `fail`, `degrees`, `fail_degrees`, `retest`, `opposed`, `fail_on`, `max_range` |
+| `power_roll` | Power / threshold roll with step & degrees: `dice`, `bonus`, `threshold`, `step`, `effects`, `fail`, `degrees` |
+| `check` | Combat skill/ability check gate: `modifier`, `effects`, `context` |
+| `native_check` | Named skill check gate: `skill`, `modifier`, `effects`, `context`, `max_range` |
+| `quick_contest` | GURPS quick contest: `skill`, `modifier`, `resist`, `resist_modifier`, `effects`, `max_range`, `resisted_ability` |
+| `opposed` | Opposed check: `modifier`, `opponent`, `effects` |
+| `area` | Persistent hazard / zone: `radius`, `rounds`, `center`, `effects`, `tags`, `max_range`, `pulse`, `enter`, `drift`, `seek` |
+| `summon` | Summon allied creatures: `duration`, `count`, `concentration` |
+| `weapon_boon` | Timed elemental/psychic weapon buff: `kind`, `value`, `rounds`, `level`, `concentration`, `hit_effect`, `mind_affecting` |
+| `dismiss` | Dismiss an active creature/effect: `rule`, `range` |
+| `hold` | Hold/paralyze condition: `bonus`, `escape`, `pulse`, `recharge` |
+| `trip` | Trip attempt + follow-up: `bonus`, `follow` |
+| `substitute` | Substitute ability value: `value` |
+| `save_bonus` | One-shot/passive save bonus: `value` |
+| `purge` | Remove matching active effect groups: `groups` |
+| `guard` | Guarded stance / riposte: `value`, `reply` |
+| `adapt` | Adaptive resistance/group switch: `group` |
+| `replace_ac` | Replace base AC value: `value` |
+| `dodge_ac` | Dodge AC modifier: `value` |
+| `remove` | Remove an effect group: `group` |
+| `relocate` | Teleport/planar relocation: `destination`, `destination_plane`, `boundary`, `voluntary`, `bypass_protection` |
+
+---
+
+## 4. Modifier Stats (`abilities.MODS` + Parameterized Families)
+
+### Static `MODS` (65 keys)
+
+- **Defenses, saves, & HP**: `ac`, `defense`, `dodge`, `dr`, `evasion`, `improved_evasion`, `fort`, `ref`, `will`, `max_hp`, `natural_healing_rate`, `gurps_regeneration_interval`, `force_field`, `field_overload`, `field_ranged_only`, `catfall`, `sealed_toxin_disease_ht`
+- **Attacks, combat states, & actions**: `accuracy`, `bonus`, `enhancement`, `confirm`, `extra`, `charge_accuracy`, `ambush`, `blind_fighting`, `cannot_be_flanked`, `frenzied_no_parry`, `battle_rage`, `reroll_miss_per_round`, `stun_resist`, `ffg_stunned`, `forgo_turn`, `skip`, `dazed`, `silence_reactions`, `initiative`, `initiative_roll_twice`, `flight`, `phase`, `fate`, `sovereignty`
+- **Ability scores & setters**: `str`, `dex`, `con`, `int`, `wis`, `cha`, `str_set`, `dex_set`, `con_set`, `int_set`, `wis_set`, `cha_set`
+- **Stealth, senses, & mental states**: `concealment`, `invisible`, `trackless`, `optical_darkvision`, `optical_infravision`, `night_visual_percentile`, `night_visual_spot`, `night_visual_vision`, `olfactory_fright_will`, `photon_flash_immune`, `frightened_source`, `corruption`, `insanity`
+
+Note on Sprint 2–3 conditions & talents:
+- `max_hp`: adds flat HP to both max and current HP on application (Sound Constitution).
+- `stun_resist`: resists Stunned at `1`+; with `test_reroll.fear` / active `battle_rage` covers Iron Jaw and Battle Rage.
+- `frenzied_no_parry`: disables active parry while active (Frenzy / Frenzon).
+- `reroll_miss_per_round`: grants one free melee miss reroll per round, reset on turn upkeep (Blademaster).
+
+### Parameterized `mod` Stat Families
+
+- **Energy resistance (`resist.<energy>`)** — `RESIST_ENERGIES`: `acid`, `cold`, `electricity`, `fire`, `sonic` (non-stacking; takes max with card's `resistance`).
+- **DR bypass (`overcome.<prop>`)** — `DR_PROPERTIES`: `adamantine`, `bludgeoning`, `chaotic`, `cold_iron`, `epic`, `evil`, `good`, `lawful`, `magic`, `piercing`, `silver`, `slashing`.
+- **FFG & save reroll/pass hooks (`TEST_STATS`: `test`, `test_reroll`, `test_pass`)**: `test.<name>`, `test_reroll.<name>`, `test_pass.<name>`. Notably, `test_reroll.fear` grants roll-twice-take-better favor on saves carrying `"contexts": ["fear"]` as well as Fear test rerolls.
+- **Spellcasting (`SPELL_STATS`)**: `spell_dc`, `spell_penetration`, plus tagged `spell_dc.<tag>` and `spell_penetration.<tag>` matching `"spell": [tags]`.
+- **Skills, ability checks, characteristics, aligned dice**: `skill.<name>` / `skill.*`, `check.<ability>` / `check.*`, `char.<stat>`, `aligned_d6.<alignment>`.
+
+---
+
+## 5. Translated Entries & Non-Combat Records
+
+### Translated Corpus (`scripts/importers/translated.py`)
+
+- **Entry `KINDS`**: `creature`, `rule`, `weapon`, `armour`, `noncombat`, `weapon_boon`, `mutation`, `psychic_focus`, `ammunition`
+- **Weapon keys (`WEAPON_KEYS`, 21 keys)**: `dice`, `bonus`, `attack`, `strength`, `critical`, `multiplier`, `ranged`, `max_range`, `power_category`, `enhancement`, `overcomes`, `aligned_dice`, `extra_dice`, `contact`, `pen`, `primitive`, `primitive_pen_only`, `drop_lowest`, `proven`, `stun_test`, `snare`
+- A `weapon` or `armour` entry may also attach at most one passive `rules` side-rule (for example Cavalry Spear's `-1` `defense` penalty).
+
+### Non-Combat Schema (`scripts/noncombat.py`)
+
+- **Categories (`CATEGORIES`, 14)**: `utility`, `divination`, `information`, `social`, `knowledge`, `technical`, `test_modifier`, `sensory`, `movement`, `proficiency`, `background`, `descriptive`, `item`, `table_resolved`
+- **Typed `effects` ops (`OPS`, 8 ops)**:
+  - `check_mod`: `check`, `skill`, `value`
+  - `reaction_mod`: `value`
+  - `sense`: `sense`, `range_ft`
+  - `movement`: `mode`, `speed_ft`
+  - `uses`: `count`, `per`
+  - `charges`: `count`
+  - `information`: `reveals`
+  - `proficiency`: `grant`
+
+---
+
+## 6. Minimal Verified Authoring Examples
+
+### Translated Weapon with Quality + Passive Side-Rule
+
+```json
+{
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+    "dice": "1d10",
+    "bonus": 0,
+    "strength": 1,
+    "critical": 19,
+    "multiplier": 2,
+    "ranged": false,
+    "proven": 2
+  },
+  "omitted": [],
+  "rules": {
+    "Cavalry Spear Defense": {
+      "time": "initial",
+      "effects": [
+        {
+          "op": "mod",
+          "stat": "defense",
+          "value": -1,
+          "until": "encounter",
+          "group": "tr.cavalry_spear.parry"
+        }
+      ]
+    }
+  }
+}
+```
+
+### Combat Spell Rule with Resource Pool & Save
+
+```json
+{
+  "kind": "rule",
+  "tier": 3,
+  "omitted": [],
+  "rules": {
+    "Abyssal Maw": {
+      "time": "main",
+      "manual": true,
+      "effects": [
+        {
+          "op": "energy",
+          "target": "other",
+          "value": "5d8",
+          "kind": "physical",
+          "save": "ref",
+          "dc": 17,
+          "half": true
+        }
+      ],
+      "cost": {"abyssal_maw_slots": 1}
+    }
+  },
+  "pools": {"abyssal_maw_slots": {"max": 2, "reset": "day"}}
+}
+```
+
+### Passive Talent (`time: "initial"`)
+
+```json
+{
+  "kind": "rule",
+  "tier": 4,
+  "omitted": [],
+  "rules": {
+    "Iron Jaw": {
+      "time": "initial",
+      "effects": [
+        {
+          "op": "mod",
+          "stat": "stun_resist",
+          "value": 1,
+          "until": "encounter",
+          "group": "tr.iron_jaw.black_crusade_core_rulebook"
+        }
+      ]
+    }
+  }
+}
+```
+
+### Typed Non-Combat Record (`noncombat.py`)
+
+```json
+{
+  "op": "proficiency",
+  "grant": "wh40krp:Basic Weapon Training"
+}
+```

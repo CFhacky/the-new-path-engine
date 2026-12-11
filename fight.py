@@ -40,6 +40,7 @@ import contextlib
 import copy
 import hashlib
 import io
+import json
 import math
 import re
 import sys
@@ -1191,6 +1192,252 @@ def list_text():
     return "\n".join(lines) + "\n"
 
 
+def _effect_tag(effect):
+    op = effect.get("op", "?")
+    if op == "mod":
+        return f"mod:{effect.get('stat', '?')}={effect.get('value', '?')}"
+    if op == "energy":
+        return f"energy:{effect.get('kind', '?')}({effect.get('value', '?')})"
+    if op == "test":
+        return f"test:{effect.get('stat', '?')}"
+    return op
+
+
+def _rule_summary(rule):
+    if not isinstance(rule, dict):
+        return ""
+    if rule == {"weapon": True}:
+        return "weapon"
+    effects = ", ".join(_effect_tag(e) for e in rule.get("effects", []) if isinstance(e, dict))
+    parts = [f"time={rule.get('time', '?')}"]
+    if effects:
+        parts.append(f"[{effects}]")
+    if rule.get("cost"):
+        parts.append("cost=" + ",".join(f"{k}:{v}" for k, v in rule["cost"].items()))
+    return " ".join(parts)
+
+
+def _row_summary(row):
+    parts = []
+    if row.get("weapon"):
+        w = row["weapon"].get("weapon") or {}
+        bonus = w.get("bonus", 0)
+        q = [f"{w.get('dice', '?')}{bonus:+d}" if type(bonus) is int else str(w.get("dice", "?"))]
+        for key in ("pen", "proven", "drop_lowest", "snare"):
+            if key in w:
+                q.append(f"{key}={w[key]}")
+        if w.get("primitive"):
+            q.append("primitive")
+        if "stun_test" in w:
+            q.append(f"stun_test({w['stun_test'].get('kind', '?')})")
+        if w.get("overcomes"):
+            q.append("overcomes=" + "/".join(w["overcomes"]))
+        parts.append("weapon " + ", ".join(q))
+        if row.get("side_rule"):
+            parts.append("side: " + _rule_summary(row["side_rule"]))
+    elif "armour" in row:
+        arm = row["armour"]
+        parts.append(f"armour AC={arm.get('ac', '?')} ({arm.get('category', 'armour')}, acp={arm.get('check_penalty', 0)})")
+        if row.get("rule"):
+            parts.append(_rule_summary(row["rule"]))
+    elif row.get("table"):
+        rec = row["table"]
+        ops = [e.get("op", "?") for e in rec.get("effects", []) if isinstance(e, dict)]
+        parts.append(f"noncombat:{rec.get('category', '?')} ({', '.join(ops) or 'inert'})")
+    elif row.get("rule"):
+        parts.append(_rule_summary(row["rule"]))
+    receipt = row.get("receipt") or {}
+    if receipt.get("source"):
+        omitted = receipt.get("omitted") or []
+        parts.append("bound" if not omitted else f"open-mechanics ({len(omitted)} omitted)")
+    return " | ".join(p for p in parts if p)
+
+
+def _row_haystack(selector, row):
+    chunks = [selector, row.get("name", ""), row.get("qualifier", ""), _row_summary(row)]
+    receipt = row.get("receipt") or {}
+    if receipt.get("source"):
+        chunks.append(str(receipt["source"]))
+    if receipt.get("omitted"):
+        chunks.append(" ".join(map(str, receipt["omitted"])))
+    for field in ("rule", "side_rule", "table", "armour"):
+        if field in row and row[field] is not None:
+            chunks.append(json.dumps(row[field], sort_keys=True, ensure_ascii=False))
+    if row.get("weapon"):
+        chunks.append(json.dumps(row["weapon"].get("weapon") or {}, sort_keys=True, ensure_ascii=False))
+    return " ".join(str(c) for c in chunks if c).casefold()
+
+
+def _translated_creature_matches(q):
+    table = translated.table()
+    matches = []
+    for selector, key in sorted(translated.creature_names().items()):
+        written, entry = table[key]
+        sheet_data = entry.get("sheet") or {}
+        abilities = list((sheet_data.get("abilities") or {}).keys())
+        omitted = entry.get("omitted") or []
+        haystack = " ".join([selector, written, " ".join(abilities), " ".join(map(str, omitted))]).casefold()
+        if q in haystack:
+            status = "bound" if not omitted else f"open-mechanics ({len(omitted)} omitted)"
+            summary = f"tier {entry.get('tier', '?')} HP {sheet_data.get('hp', '?')} | {status}"
+            matches.append(("fighter", selector, written.split("|", 2)[2], summary))
+    return matches
+
+
+def search_text(term, *, source="all", limit=30):
+    """Search fighters and + add-ons matching ``term``."""
+    q = term.strip().casefold()
+    if not q:
+        return "Provide a non-empty search term.\n"
+    matches = []
+    if source in ("all", "tr", "addable"):
+        prefixes = [("tr-", "Translated")] if source == "tr" else [
+            (p, t) for p, t, _ in ADDABLE
+        ]
+        # List tr- results first so translated discoveries surface cleanly.
+        ordered = sorted(prefixes, key=lambda item: 0 if item[0] == "tr-" else 1)
+        for prefix, _title in ordered:
+            for selector, row in sorted(addable(prefix).items()):
+                if q in _row_haystack(selector, row):
+                    matches.append(("add-on", selector, row.get("name", selector), _row_summary(row)))
+    if source in ("all", "tr", "fighters"):
+        matches.extend(_translated_creature_matches(q))
+    if source in ("all", "fighters"):
+        for name in names():
+            if q in name.casefold():
+                matches.append(("fighter", name, name, "built-in control/campaign/edition fighter"))
+        for name, (_pack, raw_name) in sorted(d35e_names().items()):
+            if q in name.casefold() or q in raw_name.casefold():
+                matches.append(("fighter", name, raw_name, "D35E creature"))
+        for name, raw_name in sorted(dnd5e_names().items()):
+            if q in name.casefold() or q in raw_name.casefold():
+                matches.append(("fighter", name, raw_name, "5e SRD monster"))
+        for prefix_note, lookup, title, listing in CONVERTED_FIGHTERS:
+            if listing is translated.creature_names:
+                continue
+            label = title.rstrip("s") if title.endswith("s") else title
+            for name in sorted(listing()):
+                if q in name.casefold():
+                    matches.append(("fighter", name, name, prefix_note.strip() or label))
+    if not matches:
+        return f"No matches for {term!r} (source={source}).\n"
+    total = len(matches)
+    shown = matches[:limit] if limit and total > limit else matches
+    lines = [f"Matches for {term!r} (source={source}): showing {len(shown)} of {total}"]
+    for kind, selector, label, summary in shown:
+        line = f"  [{kind}] {selector} -- {label}"
+        if summary:
+            line += f" | {summary}"
+        lines.append(line)
+    if limit and total > limit:
+        lines.append(f"  ... {total - limit} more; re-run with --limit 0 or narrow with --source tr")
+    lines.append("Inspect any entry with: python fight.py --inspect <selector>")
+    return "\n".join(lines) + "\n"
+
+
+def _inspect_addon(selector):
+    for prefix, title, _fn in ADDABLE:
+        if not selector.startswith(prefix):
+            continue
+        choices = addable(prefix)
+        row = choices.get(selector)
+        if row is None:
+            if prefix == "tr-":
+                variants = sorted(k for k in choices if k.startswith(selector + "-from-"))
+                if variants:
+                    lines = [f"{selector} matches multiple translated entries:"]
+                    for v in variants:
+                        r = choices[v]
+                        receipt = r.get("receipt") or {}
+                        status = "bound" if not receipt.get("omitted") else f"open-mechanics ({len(receipt['omitted'])} omitted)"
+                        lines.append(f"  {v} ({receipt.get('source', r.get('qualifier', ''))}) [{status}]")
+                    lines.append("Run: python fight.py --inspect <variant>")
+                    return "\n".join(lines) + "\n"
+            continue
+        receipt = row.get("receipt") or {}
+        lines = [
+            f"Selector: {selector}",
+            f"Name: {row.get('name', selector)}",
+            f"Catalog: {title}",
+        ]
+        if row.get("qualifier"):
+            lines.append(f"Qualifier: {row['qualifier']}")
+        if receipt.get("source"):
+            omitted = receipt.get("omitted") or []
+            lines.append(f"Source: {receipt['source']}")
+            lines.append("Status: " + ("bound" if not omitted else f"open-mechanics ({len(omitted)} omitted)"))
+        if receipt.get("pools"):
+            lines.append("Pools: " + json.dumps(receipt["pools"], sort_keys=True, ensure_ascii=False))
+        if row.get("weapon"):
+            lines.append("Weapon (3.5e): " + json.dumps(row["weapon"].get("weapon") or {}, indent=2, ensure_ascii=False))
+            if row["weapon"].get("gurps"):
+                lines.append("GURPS: " + json.dumps(row["weapon"]["gurps"], sort_keys=True, ensure_ascii=False))
+        if "armour" in row:
+            lines.append("Armour: " + json.dumps(row["armour"], indent=2, ensure_ascii=False))
+        if row.get("rule") and row["rule"] != {"weapon": True}:
+            lines.append("Rule: " + json.dumps(row["rule"], indent=2, ensure_ascii=False))
+        if row.get("side_rule"):
+            lines.append("Side rule (passive): " + json.dumps(row["side_rule"], indent=2, ensure_ascii=False))
+        if row.get("table"):
+            lines.append("Non-combat record: " + json.dumps(row["table"], indent=2, ensure_ascii=False))
+        if receipt.get("omitted"):
+            lines.append("Omitted:")
+            lines.extend(f"  - {item}" for item in receipt["omitted"])
+        return "\n".join(lines) + "\n"
+    return None
+
+
+def _normalize_selector(name):
+    base, separator, additions = name.partition("+")
+    if name.endswith(".json"):
+        return name
+    if base.endswith(".json"):
+        return base + separator + additions.lower()
+    return name.lower()
+
+
+def inspect_text(selector):
+    """Inspect a single + add-on or a compiled fighter/combo."""
+    norm = _normalize_selector(selector)
+    if "+" not in norm and not norm.endswith(".json"):
+        addon = _inspect_addon(norm)
+        if addon is not None:
+            return addon
+    pit_cards = campaign() if norm.split("+")[0] in CAMPAIGN else {}
+    report, actor = sheet(norm, pit_cards)
+    card = report["card"]
+    lines = [
+        f"Fighter: {card.get('name', norm)}",
+        f"System: {card.get('system', '?')}",
+        f"HP: {card.get('hp', '?')}  AC: {card.get('ac', '?')}  DR: {card.get('dr', 0)}  "
+        f"SR: {card.get('sr', 0)}  Defense: {card.get('defense', '?')}  BAB: {card.get('bab', '?')}",
+    ]
+    if card.get("saves"):
+        lines.append("Saves: " + json.dumps(card["saves"], sort_keys=True))
+    for key in ("characteristics", "resistance", "immune", "half_damage", "equipped_armour"):
+        if card.get(key):
+            lines.append(f"{key}: " + json.dumps(card[key], sort_keys=True, ensure_ascii=False))
+    if actor:
+        lines.append("Actor template: " + json.dumps(actor, sort_keys=True, ensure_ascii=False))
+    if card.get("pools"):
+        lines.append("Pools: " + json.dumps(card["pools"], sort_keys=True, ensure_ascii=False))
+    if card.get("policy"):
+        lines.append("Policy: " + ", ".join(card["policy"]))
+    if report.get("rules"):
+        lines.append("Rules: " + json.dumps(report["rules"], indent=2, ensure_ascii=False))
+    if card.get("noncombat"):
+        lines.append("Non-combat records: " + json.dumps(card["noncombat"], indent=2, ensure_ascii=False))
+    for note in dict.fromkeys(TRANSLATION_NOTES):
+        lines.append("Translated source: " + note)
+    for fname, fnotes in sorted(D35E_NOTES.items()):
+        lines.append(f"{fname}: " + "; ".join(fnotes))
+    for note in dict.fromkeys(TABLE_NOTES):
+        lines.append("Table-resolved: " + note)
+    for note in dict.fromkeys(LEFT_OUT):
+        lines.append("Left out: " + note)
+    return "\n".join(lines) + "\n"
+
+
 def main(argv=None):
     # Notes from an earlier call in the same process (tests) are not this run's.
     for notes in (D35E_NOTES, NO_DODGE, LEFT_OUT, TABLE_NOTES, TRANSLATION_NOTES):
@@ -1204,6 +1451,14 @@ def main(argv=None):
     p.add_argument("--markdown", action="store_true", help="the full combat-log page")
     p.add_argument("--python", action="store_true", help="the Python reference instead of the kernel")
     p.add_argument("--list", action="store_true")
+    p.add_argument("--search", metavar="TERM",
+                   help="search fighters and + add-ons matching TERM (case-insensitive)")
+    p.add_argument("--source", choices=("all", "tr", "fighters", "addable"), default="all",
+                   help="scope --search to all, tr (translated), fighters, or addable")
+    p.add_argument("--limit", type=int, default=30, metavar="N",
+                   help="max matches shown by --search (0 for unlimited, default: 30)")
+    p.add_argument("--inspect", metavar="SELECTOR",
+                   help="inspect one + add-on, fighter, or fighter+add-on selector")
     p.add_argument("--export-fighters", nargs="?", const="", metavar="DIR",
                    help="write every fighter as a file for the Rust fight command "
                         "(native/target/release/new-path-fight); DIR defaults to private/fighters")
@@ -1215,6 +1470,8 @@ def main(argv=None):
     args = p.parse_args(argv)
     if args.gap < 1:
         p.error("--gap must be positive")
+    if args.limit < 0:
+        p.error("--limit must be non-negative")
     if args.sheet and args.export_fighters is None:
         p.error("--sheet goes with --export-fighters")
     # Each run prints only its own notes (the tests call main() repeatedly).
@@ -1233,18 +1490,16 @@ def main(argv=None):
               f"{directory}, {len(index['failed'])} failed "
               f"(listed with the reason in {directory / 'index.json'})")
         return 0
+    if args.search is not None:
+        print(search_text(args.search, source=args.source, limit=args.limit), end="")
+        return 0
+    if args.inspect is not None:
+        print(inspect_text(args.inspect), end="")
+        return 0
     if args.list or not args.fighters:
         print(list_text(), end="")
         return 0
-    fighters = []
-    for name in args.fighters:
-        base, separator, additions = name.partition("+")
-        if name.endswith(".json"):
-            fighters.append(name)
-        elif base.endswith(".json"):
-            fighters.append(base + separator + additions.lower())
-        else:
-            fighters.append(name.lower())
+    fighters = [_normalize_selector(name) for name in args.fighters]
     side_a, side_b = teams(fighters)
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
     if args.count == 1:

@@ -12,6 +12,8 @@ Run any tool through a local MCP client or the Python CLI. They use the
 and the [engine authority order](../../AUTHORITY.md). The tools return GM-only
 material, including private beliefs and unpublished adventure details.
 
+For GM assistants, look up live combat abilities, conditions, weapons, spells, and the authoring schema in [the fight engine reference](../FIGHT_ENGINE_REFERENCE.md), or query compiled entries directly with `python fight.py --search <term>` and `python fight.py --inspect <selector>`.
+
 | Tool | What the GM gets |
 | --- | --- |
 | `load_gm_skill` | The pinned GitHub revision, the actual files read, digests and specific missing files. Pass a skill or task such as `session_open`, `rules`, `construction`, `veil` or `translate`. The surface GM also needs its explicit arc. Use `references` for task-specific files inside the selected package. |
