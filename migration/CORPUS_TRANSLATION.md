@@ -843,12 +843,33 @@ Thirteen ranked 40K talents from `tr-40k-talents-queue.json` are bound in
   96–100 disables Autosanguine/Prosanguine for 7 days).
   [Downtime and social talent tests](../tests/test_40k_downtime_social_talents.py)
 
+## Additional 40K gear and bionics
+
+Fifteen ranked 40K gear entries from `tr-40k-gear-queue.json` are bound in
+[40k-gear-bionics.json](../scripts/importers/data/translated/40k-gear-bionics.json):
+
+- **Amasec** (ranks 3–4: DH, RT): noncombat mundane consumable records.
+- **Bionic Heart** (ranks 24–26: DW, OW, RT): applies `+1` DR in Python and
+  Rust (GURPS DR 1 Torso, 3 pts); Sprint burst and location/Pen distinctions
+  remain open.
+- **Cameleoline Cloak** (ranks 41–43: BC, DH, RT): applies `+4` `skill.hide`
+  (GURPS `+2` Stealth); stationary ranged penalties remain open.
+- **Cranial Armour** (ranks 53–55: BC, OW, RT): noncombat head-location
+  implant records (`+1` Head AP; GURPS DR 1 Skull, 2 pts).
+- **Multikey** (ranks 155–156: BC, DW): noncombat `technical` records with
+  typed `check_mod` on `open lock` (`+4` in Black Crusade from `+20`
+  Security; `+6` in Deathwatch from `+30` Security).
+- **Subskin Armour** (ranks 231–232: OW, RT): applies `+2` DR in Python and
+  Rust (GURPS DR 2 Torso/Arms/Legs, 6 pts); head exclusion and Pen
+  interaction remain open.
+  [Gear and bionics tests](../tests/test_40k_gear_bionics.py)
+
 ## Current queue coverage
 
-These batches cover 183 of the 2,763 distinct saved keys. There are 2,580
+These batches cover 198 of the 2,763 distinct saved keys. There are 2,565
 keys outside these batches, including the two original partial drafts.
-Of these 183 source-bound entries, 107 have an open mechanic recorded in
-their receipts. The other 76 have no
+Of these 198 source-bound entries, 118 have an open mechanic recorded in
+their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes
@@ -858,10 +879,10 @@ installed and tested part remains available to the fight or scene loader.
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
 | 40K arms and armour | 493 | 44 | 449 |
-| 40K gear | 275 | 24 | 251 |
+| 40K gear | 275 | 39 | 236 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
 | 40K talents | 549 | 71 | 478 |
 | D&D 5e | 423 | 10 | 413 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **183** | **2,580** |
+| **Total** | **2,763** | **198** | **2,565** |
