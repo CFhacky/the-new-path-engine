@@ -1,0 +1,3364 @@
+{
+ "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|Beastman": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "d7d250f1881fffb2c1eb5c10c4915fe2be16bc47f0972fc5214b6230910190a1"
+  ],
+  "record": {
+   "name": "Beastman",
+   "family": "wh40k_wargame",
+   "book": "Codex Imperialis - 1993 - 2nd Edition",
+   "page": "Codex Imperialis - 1993 - 2nd Edition [PDF page 91]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Beastman, Codex Imperialis - 1993 - 2nd Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Codex Imperialis - 1993 - 2nd Edition",
+    "name": "Beastman",
+    "sha256": "d7d250f1881fffb2c1eb5c10c4915fe2be16bc47f0972fc5214b6230910190a1"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Beastman",
+   "points": 150,
+   "note": "GURPS 4e conversion of Beastman (Codex Imperialis - 1993 - 2nd Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 262. Codex Imperialis - 1993 - 2nd Edition (Codex Imperialis - 1993 - 2nd Edition [PDF page 91]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Beastman"
+  ]
+ },
+ "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|Dire Avenger": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "e87fa809bf3dd9424896679139a32c62b96fd815b48a86d88f066a52799fd4c9"
+  ],
+  "record": {
+   "name": "Dire Avenger",
+   "family": "wh40k_wargame",
+   "book": "Codex Imperialis - 1993 - 2nd Edition",
+   "page": "Codex Imperialis - 1993 - 2nd Edition [PDF page 67]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Dire Avenger, Codex Imperialis - 1993 - 2nd Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Codex Imperialis - 1993 - 2nd Edition",
+    "name": "Dire Avenger",
+    "sha256": "e87fa809bf3dd9424896679139a32c62b96fd815b48a86d88f066a52799fd4c9"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Dire Avenger",
+   "points": 150,
+   "note": "GURPS 4e conversion of Dire Avenger (Codex Imperialis - 1993 - 2nd Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 263. Codex Imperialis - 1993 - 2nd Edition (Codex Imperialis - 1993 - 2nd Edition [PDF page 67]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Dire Avenger"
+  ]
+ },
+ "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Dreadnought": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "aa8d33a3dee323ad5c12f2d8e93feea1896077a36ab411288c14adee7630e3c6"
+  ],
+  "record": {
+   "name": "Dreadnought",
+   "family": "wh40k_wargame",
+   "book": "Blood Angels - 2007 - 5th Edition",
+   "page": "Blood Angels - 2007 - 5th Edition [PDF page 20]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Dreadnought, Blood Angels - 2007 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Blood Angels - 2007 - 5th Edition",
+    "name": "Dreadnought",
+    "sha256": "aa8d33a3dee323ad5c12f2d8e93feea1896077a36ab411288c14adee7630e3c6"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Dreadnought",
+   "points": 250,
+   "note": "GURPS 4e conversion of Dreadnought (Blood Angels - 2007 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 264. Blood Angels - 2007 - 5th Edition (Blood Angels - 2007 - 5th Edition [PDF page 20]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Dreadnought"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Dreadnought": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "2d52b0c50f15f52ac2279c8e72f9e05a7adacf38c9fe6846262abd7e1e3fbe2a"
+  ],
+  "record": {
+   "name": "Dreadnought",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 67]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Dreadnought, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Dreadnought",
+    "sha256": "2d52b0c50f15f52ac2279c8e72f9e05a7adacf38c9fe6846262abd7e1e3fbe2a"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Dreadnought",
+   "points": 250,
+   "note": "GURPS 4e conversion of Dreadnought (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 265. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 67]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Dreadnought"
+  ]
+ },
+ "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Drop Pod": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "e93f380ded354478c30dcbe7c098b9aff4b0c438905a1e9e8b3c5c2162ece9ee"
+  ],
+  "record": {
+   "name": "Drop Pod",
+   "family": "wh40k_wargame",
+   "book": "Blood Angels - 2007 - 5th Edition",
+   "page": "Blood Angels - 2007 - 5th Edition [PDF page 27]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Drop Pod, Blood Angels - 2007 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Blood Angels - 2007 - 5th Edition",
+    "name": "Drop Pod",
+    "sha256": "e93f380ded354478c30dcbe7c098b9aff4b0c438905a1e9e8b3c5c2162ece9ee"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Drop Pod",
+   "points": 250,
+   "note": "GURPS 4e conversion of Drop Pod (Blood Angels - 2007 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 266. Blood Angels - 2007 - 5th Edition (Blood Angels - 2007 - 5th Edition [PDF page 27]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Drop Pod"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Drop Pod": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "d77fb634b430fec4208720e63202ea92d6ef3eee6af8ede4b1ee818f49cd1c3f"
+  ],
+  "record": {
+   "name": "Drop Pod",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 146]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Drop Pod, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Drop Pod",
+    "sha256": "d77fb634b430fec4208720e63202ea92d6ef3eee6af8ede4b1ee818f49cd1c3f"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Drop Pod",
+   "points": 250,
+   "note": "GURPS 4e conversion of Drop Pod (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 267. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 146]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Drop Pod"
+  ]
+ },
+ "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Furioso": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "52ff3ccb06ec1785cc62b1924ea68d862907a0046dba2c78a270340498eb7f09"
+  ],
+  "record": {
+   "name": "Furioso",
+   "family": "wh40k_wargame",
+   "book": "Blood Angels - 2007 - 5th Edition",
+   "page": "Blood Angels - 2007 - 5th Edition [PDF page 20]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Furioso, Blood Angels - 2007 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Blood Angels - 2007 - 5th Edition",
+    "name": "Furioso",
+    "sha256": "52ff3ccb06ec1785cc62b1924ea68d862907a0046dba2c78a270340498eb7f09"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Furioso",
+   "points": 250,
+   "note": "GURPS 4e conversion of Furioso (Blood Angels - 2007 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 268. Blood Angels - 2007 - 5th Edition (Blood Angels - 2007 - 5th Edition [PDF page 20]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Furioso"
+  ]
+ },
+ "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Furioso Dreadnought": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "52ff3ccb06ec1785cc62b1924ea68d862907a0046dba2c78a270340498eb7f09"
+  ],
+  "record": {
+   "name": "Furioso Dreadnought",
+   "family": "wh40k_wargame",
+   "book": "Blood Angels - 2007 - 5th Edition",
+   "page": "Blood Angels - 2007 - 5th Edition [PDF page 13]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Furioso Dreadnought, Blood Angels - 2007 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Blood Angels - 2007 - 5th Edition",
+    "name": "Furioso Dreadnought",
+    "sha256": "52ff3ccb06ec1785cc62b1924ea68d862907a0046dba2c78a270340498eb7f09"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Furioso Dreadnought",
+   "points": 250,
+   "note": "GURPS 4e conversion of Furioso Dreadnought (Blood Angels - 2007 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 269. Blood Angels - 2007 - 5th Edition (Blood Angels - 2007 - 5th Edition [PDF page 13]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Furioso Dreadnought"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Ironclad": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "2d52b0c50f15f52ac2279c8e72f9e05a7adacf38c9fe6846262abd7e1e3fbe2a"
+  ],
+  "record": {
+   "name": "Ironclad",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 146]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Ironclad, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Ironclad",
+    "sha256": "2d52b0c50f15f52ac2279c8e72f9e05a7adacf38c9fe6846262abd7e1e3fbe2a"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Ironclad",
+   "points": 150,
+   "note": "GURPS 4e conversion of Ironclad (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 270. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 146]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Ironclad"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Ironclad Dreadnought": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "2d52b0c50f15f52ac2279c8e72f9e05a7adacf38c9fe6846262abd7e1e3fbe2a"
+  ],
+  "record": {
+   "name": "Ironclad Dreadnought",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 67]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Ironclad Dreadnought, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Ironclad Dreadnought",
+    "sha256": "2d52b0c50f15f52ac2279c8e72f9e05a7adacf38c9fe6846262abd7e1e3fbe2a"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Ironclad Dreadnought",
+   "points": 250,
+   "note": "GURPS 4e conversion of Ironclad Dreadnought (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 271. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 67]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Ironclad Dreadnought"
+  ]
+ },
+ "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Land Raider": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "c358c6c645215fc8a924564e6a8e8d7fc172a6b0bc667a7996e0d518f3b3b43e"
+  ],
+  "record": {
+   "name": "Land Raider",
+   "family": "wh40k_wargame",
+   "book": "Blood Angels - 2007 - 5th Edition",
+   "page": "Blood Angels - 2007 - 5th Edition [PDF page 27]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Land Raider, Blood Angels - 2007 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Blood Angels - 2007 - 5th Edition",
+    "name": "Land Raider",
+    "sha256": "c358c6c645215fc8a924564e6a8e8d7fc172a6b0bc667a7996e0d518f3b3b43e"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Land Raider",
+   "points": 250,
+   "note": "GURPS 4e conversion of Land Raider (Blood Angels - 2007 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 272. Blood Angels - 2007 - 5th Edition (Blood Angels - 2007 - 5th Edition [PDF page 27]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Land Raider"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Land Raider": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "68564c1e8f354b698f92d501fcb8d9a4d198343f63a5b09f630c0005c544af66"
+  ],
+  "record": {
+   "name": "Land Raider",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 146]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Land Raider, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Land Raider",
+    "sha256": "68564c1e8f354b698f92d501fcb8d9a4d198343f63a5b09f630c0005c544af66"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Land Raider",
+   "points": 250,
+   "note": "GURPS 4e conversion of Land Raider (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 273. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 146]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Land Raider"
+  ]
+ },
+ "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Land Raider Crusader": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "c358c6c645215fc8a924564e6a8e8d7fc172a6b0bc667a7996e0d518f3b3b43e"
+  ],
+  "record": {
+   "name": "Land Raider Crusader",
+   "family": "wh40k_wargame",
+   "book": "Blood Angels - 2007 - 5th Edition",
+   "page": "Blood Angels - 2007 - 5th Edition [PDF page 27]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Land Raider Crusader, Blood Angels - 2007 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Blood Angels - 2007 - 5th Edition",
+    "name": "Land Raider Crusader",
+    "sha256": "c358c6c645215fc8a924564e6a8e8d7fc172a6b0bc667a7996e0d518f3b3b43e"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Land Raider Crusader",
+   "points": 250,
+   "note": "GURPS 4e conversion of Land Raider Crusader (Blood Angels - 2007 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 274. Blood Angels - 2007 - 5th Edition (Blood Angels - 2007 - 5th Edition [PDF page 27]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Land Raider Crusader"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Land Raider Crusader": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "98820233d3b8b2103c574e28386609f76751e6c5db858020eb7480f7dd3b55b4"
+  ],
+  "record": {
+   "name": "Land Raider Crusader",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 146]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Land Raider Crusader, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Land Raider Crusader",
+    "sha256": "98820233d3b8b2103c574e28386609f76751e6c5db858020eb7480f7dd3b55b4"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Land Raider Crusader",
+   "points": 250,
+   "note": "GURPS 4e conversion of Land Raider Crusader (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 275. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 146]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Land Raider Crusader"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Land Raider Redeemer": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "98820233d3b8b2103c574e28386609f76751e6c5db858020eb7480f7dd3b55b4"
+  ],
+  "record": {
+   "name": "Land Raider Redeemer",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 146]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Land Raider Redeemer, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Land Raider Redeemer",
+    "sha256": "98820233d3b8b2103c574e28386609f76751e6c5db858020eb7480f7dd3b55b4"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Land Raider Redeemer",
+   "points": 250,
+   "note": "GURPS 4e conversion of Land Raider Redeemer (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 276. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 146]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Land Raider Redeemer"
+  ]
+ },
+ "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Land Speeder": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "16e3ae450eedf9a33fab793b3533906100bb30a3252ac6e5117ec6e0b5c0691f"
+  ],
+  "record": {
+   "name": "Land Speeder",
+   "family": "wh40k_wargame",
+   "book": "Blood Angels - 2007 - 5th Edition",
+   "page": "Blood Angels - 2007 - 5th Edition [PDF page 27]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Land Speeder, Blood Angels - 2007 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Blood Angels - 2007 - 5th Edition",
+    "name": "Land Speeder",
+    "sha256": "16e3ae450eedf9a33fab793b3533906100bb30a3252ac6e5117ec6e0b5c0691f"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Land Speeder",
+   "points": 250,
+   "note": "GURPS 4e conversion of Land Speeder (Blood Angels - 2007 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 277. Blood Angels - 2007 - 5th Edition (Blood Angels - 2007 - 5th Edition [PDF page 27]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Land Speeder"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Land Speeder": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "c3f77f223c0d2b5f490ee1592c856600700084f5c9a91fd96284b49ea1b97700"
+  ],
+  "record": {
+   "name": "Land Speeder",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 146]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Land Speeder, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Land Speeder",
+    "sha256": "c3f77f223c0d2b5f490ee1592c856600700084f5c9a91fd96284b49ea1b97700"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Land Speeder",
+   "points": 250,
+   "note": "GURPS 4e conversion of Land Speeder (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 278. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 146]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Land Speeder"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Land Speeder Storm": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "0151655b98ec7cdaf9c37e0a294fc60290616a89cf7f6f7149162de554fcf1f3"
+  ],
+  "record": {
+   "name": "Land Speeder Storm",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 146]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Land Speeder Storm, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Land Speeder Storm",
+    "sha256": "0151655b98ec7cdaf9c37e0a294fc60290616a89cf7f6f7149162de554fcf1f3"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Land Speeder Storm",
+   "points": 250,
+   "note": "GURPS 4e conversion of Land Speeder Storm (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 279. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 146]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Land Speeder Storm"
+  ]
+ },
+ "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|MightyHero": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "8ca2202a243cb1731c0862d050c0c2394dab7ace38c9e5be2d0ad9f9f1dc738c"
+  ],
+  "record": {
+   "name": "MightyHero",
+   "family": "wh40k_wargame",
+   "book": "Codex Imperialis - 1993 - 2nd Edition",
+   "page": "Codex Imperialis - 1993 - 2nd Edition [PDF page 42]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (MightyHero, Codex Imperialis - 1993 - 2nd Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Codex Imperialis - 1993 - 2nd Edition",
+    "name": "MightyHero",
+    "sha256": "8ca2202a243cb1731c0862d050c0c2394dab7ace38c9e5be2d0ad9f9f1dc738c"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: MightyHero",
+   "points": 150,
+   "note": "GURPS 4e conversion of MightyHero (Codex Imperialis - 1993 - 2nd Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 280. Codex Imperialis - 1993 - 2nd Edition (Codex Imperialis - 1993 - 2nd Edition [PDF page 42]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for MightyHero"
+  ]
+ },
+ "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|Ork": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "5dcb2d3a3d14c211f76f256609cc68fc091360127d826ffe5eb07cc42ae3041d"
+  ],
+  "record": {
+   "name": "Ork",
+   "family": "wh40k_wargame",
+   "book": "Codex Imperialis - 1993 - 2nd Edition",
+   "page": "Codex Imperialis - 1993 - 2nd Edition [PDF page 56]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Ork, Codex Imperialis - 1993 - 2nd Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Codex Imperialis - 1993 - 2nd Edition",
+    "name": "Ork",
+    "sha256": "5dcb2d3a3d14c211f76f256609cc68fc091360127d826ffe5eb07cc42ae3041d"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Ork",
+   "points": 150,
+   "note": "GURPS 4e conversion of Ork (Codex Imperialis - 1993 - 2nd Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 281. Codex Imperialis - 1993 - 2nd Edition (Codex Imperialis - 1993 - 2nd Edition [PDF page 56]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Ork"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Predator": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "4c820f8c4408c6deeb389ad26a2f04b163d724559d829324755745860315f928"
+  ],
+  "record": {
+   "name": "Predator",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 146]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Predator, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Predator",
+    "sha256": "4c820f8c4408c6deeb389ad26a2f04b163d724559d829324755745860315f928"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Predator",
+   "points": 250,
+   "note": "GURPS 4e conversion of Predator (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 282. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 146]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Predator"
+  ]
+ },
+ "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Predator/Baal Predator": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "e05322ea90d06fe1128cfed04eca8902282a0a6170a6d391eff1c6707087e5e3"
+  ],
+  "record": {
+   "name": "Predator/Baal Predator",
+   "family": "wh40k_wargame",
+   "book": "Blood Angels - 2007 - 5th Edition",
+   "page": "Blood Angels - 2007 - 5th Edition [PDF page 27]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Predator/Baal Predator, Blood Angels - 2007 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Blood Angels - 2007 - 5th Edition",
+    "name": "Predator/Baal Predator",
+    "sha256": "e05322ea90d06fe1128cfed04eca8902282a0a6170a6d391eff1c6707087e5e3"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Predator/Baal Predator",
+   "points": 250,
+   "note": "GURPS 4e conversion of Predator/Baal Predator (Blood Angels - 2007 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 283. Blood Angels - 2007 - 5th Edition (Blood Angels - 2007 - 5th Edition [PDF page 27]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Predator/Baal Predator"
+  ]
+ },
+ "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Razorback": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "09ad6aeced74477c756b6318109ac951fd62dcc9d510124521963b5651c09fed"
+  ],
+  "record": {
+   "name": "Razorback",
+   "family": "wh40k_wargame",
+   "book": "Blood Angels - 2007 - 5th Edition",
+   "page": "Blood Angels - 2007 - 5th Edition [PDF page 27]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Razorback, Blood Angels - 2007 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Blood Angels - 2007 - 5th Edition",
+    "name": "Razorback",
+    "sha256": "09ad6aeced74477c756b6318109ac951fd62dcc9d510124521963b5651c09fed"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Razorback",
+   "points": 250,
+   "note": "GURPS 4e conversion of Razorback (Blood Angels - 2007 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 284. Blood Angels - 2007 - 5th Edition (Blood Angels - 2007 - 5th Edition [PDF page 27]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Razorback"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Razorback": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "5a335a6fc251cc6ddebc65b6b03f7ae68fabb0c2f651f59735862bf17644b0a5"
+  ],
+  "record": {
+   "name": "Razorback",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 146]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Razorback, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Razorback",
+    "sha256": "5a335a6fc251cc6ddebc65b6b03f7ae68fabb0c2f651f59735862bf17644b0a5"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Razorback",
+   "points": 250,
+   "note": "GURPS 4e conversion of Razorback (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 285. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 146]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Razorback"
+  ]
+ },
+ "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Rhino": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "aa30de802a7c1c000ef8575c91e9418aa200cd76a45cf4b70dfe5511d4eb2798"
+  ],
+  "record": {
+   "name": "Rhino",
+   "family": "wh40k_wargame",
+   "book": "Blood Angels - 2007 - 5th Edition",
+   "page": "Blood Angels - 2007 - 5th Edition [PDF page 27]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Rhino, Blood Angels - 2007 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Blood Angels - 2007 - 5th Edition",
+    "name": "Rhino",
+    "sha256": "aa30de802a7c1c000ef8575c91e9418aa200cd76a45cf4b70dfe5511d4eb2798"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Rhino",
+   "points": 250,
+   "note": "GURPS 4e conversion of Rhino (Blood Angels - 2007 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 286. Blood Angels - 2007 - 5th Edition (Blood Angels - 2007 - 5th Edition [PDF page 27]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Rhino"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Rhino": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "a778e8db8cf65ee3b99364304a8a01b611d8f116bf165c2d2e95580750f7860a"
+  ],
+  "record": {
+   "name": "Rhino",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 146]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Rhino, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Rhino",
+    "sha256": "a778e8db8cf65ee3b99364304a8a01b611d8f116bf165c2d2e95580750f7860a"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Rhino",
+   "points": 250,
+   "note": "GURPS 4e conversion of Rhino (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 287. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 146]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Rhino"
+  ]
+ },
+ "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|Runtherd": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "2e373fd4bd1f6a5ae5912f7f127b37b41869464fbda6971b53a2c36f11b0025f"
+  ],
+  "record": {
+   "name": "Runtherd",
+   "family": "wh40k_wargame",
+   "book": "Codex Imperialis - 1993 - 2nd Edition",
+   "page": "Codex Imperialis - 1993 - 2nd Edition [PDF page 57]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Runtherd, Codex Imperialis - 1993 - 2nd Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Codex Imperialis - 1993 - 2nd Edition",
+    "name": "Runtherd",
+    "sha256": "2e373fd4bd1f6a5ae5912f7f127b37b41869464fbda6971b53a2c36f11b0025f"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Runtherd",
+   "points": 150,
+   "note": "GURPS 4e conversion of Runtherd (Codex Imperialis - 1993 - 2nd Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 288. Codex Imperialis - 1993 - 2nd Edition (Codex Imperialis - 1993 - 2nd Edition [PDF page 57]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Runtherd"
+  ]
+ },
+ "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|Servitor": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "420e4008c507ed1a6521a87741f16766fdd60bf5054ef5541f0d3c481f01a124"
+  ],
+  "record": {
+   "name": "Servitor",
+   "family": "wh40k_wargame",
+   "book": "Codex Imperialis - 1993 - 2nd Edition",
+   "page": "Codex Imperialis - 1993 - 2nd Edition [PDF page 47]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Servitor, Codex Imperialis - 1993 - 2nd Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Codex Imperialis - 1993 - 2nd Edition",
+    "name": "Servitor",
+    "sha256": "420e4008c507ed1a6521a87741f16766fdd60bf5054ef5541f0d3c481f01a124"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Servitor",
+   "points": 150,
+   "note": "GURPS 4e conversion of Servitor (Codex Imperialis - 1993 - 2nd Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 289. Codex Imperialis - 1993 - 2nd Edition (Codex Imperialis - 1993 - 2nd Edition [PDF page 47]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Servitor"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Venerable Dreadnought": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "2d52b0c50f15f52ac2279c8e72f9e05a7adacf38c9fe6846262abd7e1e3fbe2a"
+  ],
+  "record": {
+   "name": "Venerable Dreadnought",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 67]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Venerable Dreadnought, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Venerable Dreadnought",
+    "sha256": "2d52b0c50f15f52ac2279c8e72f9e05a7adacf38c9fe6846262abd7e1e3fbe2a"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Venerable Dreadnought",
+   "points": 250,
+   "note": "GURPS 4e conversion of Venerable Dreadnought (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 290. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 67]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Venerable Dreadnought"
+  ]
+ },
+ "wh40k_wargame|Harlequins|Venom": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "d75d9f47131e226ab657c8f2d3802421df9059b50032c942707ddef79686e515"
+  ],
+  "record": {
+   "name": "Venom",
+   "family": "wh40k_wargame",
+   "book": "Harlequins",
+   "page": "Harlequins [PDF page 7]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Venom, Harlequins) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Harlequins",
+    "name": "Venom",
+    "sha256": "d75d9f47131e226ab657c8f2d3802421df9059b50032c942707ddef79686e515"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Venom",
+   "points": 150,
+   "note": "GURPS 4e conversion of Venom (Harlequins) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 291. Harlequins (Harlequins [PDF page 7]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Venom"
+  ]
+ },
+ "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Vindicator": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "f6cb312f3e13e37b26d5b1ee9c33ab1ae4a99dccd9de44fcabbdf8b00da2aa5a"
+  ],
+  "record": {
+   "name": "Vindicator",
+   "family": "wh40k_wargame",
+   "book": "Blood Angels - 2007 - 5th Edition",
+   "page": "Blood Angels - 2007 - 5th Edition [PDF page 27]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Vindicator, Blood Angels - 2007 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Blood Angels - 2007 - 5th Edition",
+    "name": "Vindicator",
+    "sha256": "f6cb312f3e13e37b26d5b1ee9c33ab1ae4a99dccd9de44fcabbdf8b00da2aa5a"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Vindicator",
+   "points": 250,
+   "note": "GURPS 4e conversion of Vindicator (Blood Angels - 2007 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 292. Blood Angels - 2007 - 5th Edition (Blood Angels - 2007 - 5th Edition [PDF page 27]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Vindicator"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Vindicator": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "127e4026374936dca2f5191d76fa4a5d91b5166be9a7879b2663d0194fe84af3"
+  ],
+  "record": {
+   "name": "Vindicator",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 146]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Vindicator, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Vindicator",
+    "sha256": "127e4026374936dca2f5191d76fa4a5d91b5166be9a7879b2663d0194fe84af3"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Vindicator",
+   "points": 250,
+   "note": "GURPS 4e conversion of Vindicator (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 293. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 146]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Vindicator"
+  ]
+ },
+ "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Whirlwind": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "b4613576416ee6fc0c6f1323d534611beba0481e9bf776e5877d24adf4d5d4ca"
+  ],
+  "record": {
+   "name": "Whirlwind",
+   "family": "wh40k_wargame",
+   "book": "Blood Angels - 2007 - 5th Edition",
+   "page": "Blood Angels - 2007 - 5th Edition [PDF page 27]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Whirlwind, Blood Angels - 2007 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Blood Angels - 2007 - 5th Edition",
+    "name": "Whirlwind",
+    "sha256": "b4613576416ee6fc0c6f1323d534611beba0481e9bf776e5877d24adf4d5d4ca"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Whirlwind",
+   "points": 250,
+   "note": "GURPS 4e conversion of Whirlwind (Blood Angels - 2007 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 294. Blood Angels - 2007 - 5th Edition (Blood Angels - 2007 - 5th Edition [PDF page 27]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Whirlwind"
+  ]
+ },
+ "wh40k_wargame|Space Marines - 2008 - 5th Edition|Whirlwind": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "c861ed46da5b86295745525dc5486924287cb6a4156d99acd23b182a84a8080b"
+  ],
+  "record": {
+   "name": "Whirlwind",
+   "family": "wh40k_wargame",
+   "book": "Space Marines - 2008 - 5th Edition",
+   "page": "Space Marines - 2008 - 5th Edition [PDF page 146]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Whirlwind, Space Marines - 2008 - 5th Edition) converted via wargame-profile-conversion.md (40K 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "wh40k",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40k_wargame",
+    "book": "Space Marines - 2008 - 5th Edition",
+    "name": "Whirlwind",
+    "sha256": "c861ed46da5b86295745525dc5486924287cb6a4156d99acd23b182a84a8080b"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Whirlwind",
+   "points": 250,
+   "note": "GURPS 4e conversion of Whirlwind (Space Marines - 2008 - 5th Edition) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 295. Space Marines - 2008 - 5th Edition (Space Marines - 2008 - 5th Edition [PDF page 146]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Whirlwind"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Anvil Guards": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "aafd54b516cf1c69aef857ced89feb3d92b82ee4022f35d2bb47be6c54251119"
+  ],
+  "record": {
+   "name": "Anvil Guards",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Dwarfs - 2014",
+   "page": "Armybook_8ed - Dwarfs - 2014 [PDF page 99]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Anvil Guards, Armybook_8ed - Dwarfs - 2014) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Dwarfs - 2014",
+    "name": "Anvil Guards",
+    "sha256": "aafd54b516cf1c69aef857ced89feb3d92b82ee4022f35d2bb47be6c54251119"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Anvil Guards",
+   "points": 150,
+   "note": "GURPS 4e conversion of Anvil Guards (Armybook_8ed - Dwarfs - 2014) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 296. Armybook_8ed - Dwarfs - 2014 (Armybook_8ed - Dwarfs - 2014 [PDF page 99]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Anvil Guards"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Banshee Swarm": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "dccf05595b4a9253c9bc08202638cff0f65333ed5ca77ef8f3d6e7a09174b118"
+  ],
+  "record": {
+   "name": "Banshee Swarm",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 56]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Banshee Swarm, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Banshee Swarm",
+    "sha256": "dccf05595b4a9253c9bc08202638cff0f65333ed5ca77ef8f3d6e7a09174b118"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Banshee Swarm",
+   "points": 150,
+   "note": "GURPS 4e conversion of Banshee Swarm (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 297. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 56]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Banshee Swarm"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Beast of Nurgle": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "00fc68982e8282f37a48e7109896579f924d76a0d6d8342acf95377a8f79124b"
+  ],
+  "record": {
+   "name": "Beast of Nurgle",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Daemons of Chaos - 2012",
+   "page": "Armybook_8ed - Daemons of Chaos - 2012 [PDF page 96]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Beast of Nurgle, Armybook_8ed - Daemons of Chaos - 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Daemons of Chaos - 2012",
+    "name": "Beast of Nurgle",
+    "sha256": "00fc68982e8282f37a48e7109896579f924d76a0d6d8342acf95377a8f79124b"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Beast of Nurgle",
+   "points": 150,
+   "note": "GURPS 4e conversion of Beast of Nurgle (Armybook_8ed - Daemons of Chaos - 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 298. Armybook_8ed - Daemons of Chaos - 2012 (Armybook_8ed - Daemons of Chaos - 2012 [PDF page 96]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Beast of Nurgle"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Bloodletter Crew": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "14398d7042d7890989905a8a8052d21921114b7124b978b70f133a3c38ee980d"
+  ],
+  "record": {
+   "name": "Bloodletter Crew",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Daemons of Chaos - 2012",
+   "page": "Armybook_8ed - Daemons of Chaos - 2012 [PDF page 32]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Bloodletter Crew, Armybook_8ed - Daemons of Chaos - 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Daemons of Chaos - 2012",
+    "name": "Bloodletter Crew",
+    "sha256": "14398d7042d7890989905a8a8052d21921114b7124b978b70f133a3c38ee980d"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Bloodletter Crew",
+   "points": 150,
+   "note": "GURPS 4e conversion of Bloodletter Crew (Armybook_8ed - Daemons of Chaos - 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 299. Armybook_8ed - Daemons of Chaos - 2012 (Armybook_8ed - Daemons of Chaos - 2012 [PDF page 32]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Bloodletter Crew"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Bolt Thrower": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "f096e6ebfd3497e7668f1f6aacef7cf0a2c7d1fa951539f5f6e37722985f6646"
+  ],
+  "record": {
+   "name": "Bolt Thrower",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Dwarfs - 2014",
+   "page": "Armybook_8ed - Dwarfs - 2014 [PDF page 52]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Bolt Thrower, Armybook_8ed - Dwarfs - 2014) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Dwarfs - 2014",
+    "name": "Bolt Thrower",
+    "sha256": "f096e6ebfd3497e7668f1f6aacef7cf0a2c7d1fa951539f5f6e37722985f6646"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Bolt Thrower",
+   "points": 250,
+   "note": "GURPS 4e conversion of Bolt Thrower (Armybook_8ed - Dwarfs - 2014) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 300. Armybook_8ed - Dwarfs - 2014 (Armybook_8ed - Dwarfs - 2014 [PDF page 52]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Bolt Thrower"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Cairn Wraith": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "637bda42765abc6b3e1e2c394174d95dc7c9f0ba85713dd4ff13111965047c9c"
+  ],
+  "record": {
+   "name": "Cairn Wraith",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 99]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Cairn Wraith, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Cairn Wraith",
+    "sha256": "637bda42765abc6b3e1e2c394174d95dc7c9f0ba85713dd4ff13111965047c9c"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Cairn Wraith",
+   "points": 150,
+   "note": "GURPS 4e conversion of Cairn Wraith (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 301. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 99]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Cairn Wraith"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Chariot": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "a631f83340b496e612556825d40b485df39304159ac63e6b428d77c2474537da"
+  ],
+  "record": {
+   "name": "Chaos Chariot",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Warriors of Chaos 2012",
+   "page": "Armybook_8ed - Warriors of Chaos 2012 [PDF page 97]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Chaos Chariot, Armybook_8ed - Warriors of Chaos 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Warriors of Chaos 2012",
+    "name": "Chaos Chariot",
+    "sha256": "a631f83340b496e612556825d40b485df39304159ac63e6b428d77c2474537da"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Chaos Chariot",
+   "points": 250,
+   "note": "GURPS 4e conversion of Chaos Chariot (Armybook_8ed - Warriors of Chaos 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 302. Armybook_8ed - Warriors of Chaos 2012 (Armybook_8ed - Warriors of Chaos 2012 [PDF page 97]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Chaos Chariot"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Charioteer": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "2e81473280d6a1f0c5e3e42545bad34dda7af1cdb7d707e3151eac867fcd621c"
+  ],
+  "record": {
+   "name": "Chaos Charioteer",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Warriors of Chaos 2012",
+   "page": "Armybook_8ed - Warriors of Chaos 2012 [PDF page 97]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Chaos Charioteer, Armybook_8ed - Warriors of Chaos 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Warriors of Chaos 2012",
+    "name": "Chaos Charioteer",
+    "sha256": "2e81473280d6a1f0c5e3e42545bad34dda7af1cdb7d707e3151eac867fcd621c"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Chaos Charioteer",
+   "points": 250,
+   "note": "GURPS 4e conversion of Chaos Charioteer (Armybook_8ed - Warriors of Chaos 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 303. Armybook_8ed - Warriors of Chaos 2012 (Armybook_8ed - Warriors of Chaos 2012 [PDF page 97]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Chaos Charioteer"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Giant": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "66180450756cdc599d9596800863db782410953bf8053c5cd2a826e14125724c"
+  ],
+  "record": {
+   "name": "Chaos Giant",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Warriors of Chaos 2012",
+   "page": "Armybook_8ed - Warriors of Chaos 2012 [PDF page 97]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Chaos Giant, Armybook_8ed - Warriors of Chaos 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Warriors of Chaos 2012",
+    "name": "Chaos Giant",
+    "sha256": "66180450756cdc599d9596800863db782410953bf8053c5cd2a826e14125724c"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Chaos Giant",
+   "points": 150,
+   "note": "GURPS 4e conversion of Chaos Giant (Armybook_8ed - Warriors of Chaos 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 304. Armybook_8ed - Warriors of Chaos 2012 (Armybook_8ed - Warriors of Chaos 2012 [PDF page 97]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Chaos Giant"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Shrine Bearers": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "f363200e16ea7f82b14225120126d7768a8aa98d7197c6c7b714a894fd8664ab"
+  ],
+  "record": {
+   "name": "Chaos Shrine Bearers",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Warriors of Chaos 2012",
+   "page": "Armybook_8ed - Warriors of Chaos 2012 [PDF page 44]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Chaos Shrine Bearers, Armybook_8ed - Warriors of Chaos 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Warriors of Chaos 2012",
+    "name": "Chaos Shrine Bearers",
+    "sha256": "f363200e16ea7f82b14225120126d7768a8aa98d7197c6c7b714a894fd8664ab"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Chaos Shrine Bearers",
+   "points": 150,
+   "note": "GURPS 4e conversion of Chaos Shrine Bearers (Armybook_8ed - Warriors of Chaos 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 305. Armybook_8ed - Warriors of Chaos 2012 (Armybook_8ed - Warriors of Chaos 2012 [PDF page 44]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Chaos Shrine Bearers"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Shrinemaster": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "f363200e16ea7f82b14225120126d7768a8aa98d7197c6c7b714a894fd8664ab"
+  ],
+  "record": {
+   "name": "Chaos Shrinemaster",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Warriors of Chaos 2012",
+   "page": "Armybook_8ed - Warriors of Chaos 2012 [PDF page 44]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Chaos Shrinemaster, Armybook_8ed - Warriors of Chaos 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Warriors of Chaos 2012",
+    "name": "Chaos Shrinemaster",
+    "sha256": "f363200e16ea7f82b14225120126d7768a8aa98d7197c6c7b714a894fd8664ab"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Chaos Shrinemaster",
+   "points": 150,
+   "note": "GURPS 4e conversion of Chaos Shrinemaster (Armybook_8ed - Warriors of Chaos 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 306. Armybook_8ed - Warriors of Chaos 2012 (Armybook_8ed - Warriors of Chaos 2012 [PDF page 44]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Chaos Shrinemaster"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Spawn": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "8afe465c242ab48bad7932587bb75d01591b5596bae3503ee1ab28fa02ae91d8"
+  ],
+  "record": {
+   "name": "Chaos Spawn",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Warriors of Chaos 2012",
+   "page": "Armybook_8ed - Warriors of Chaos 2012 [PDF page 40]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Chaos Spawn, Armybook_8ed - Warriors of Chaos 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Warriors of Chaos 2012",
+    "name": "Chaos Spawn",
+    "sha256": "8afe465c242ab48bad7932587bb75d01591b5596bae3503ee1ab28fa02ae91d8"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Chaos Spawn",
+   "points": 150,
+   "note": "GURPS 4e conversion of Chaos Spawn (Armybook_8ed - Warriors of Chaos 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 307. Armybook_8ed - Warriors of Chaos 2012 (Armybook_8ed - Warriors of Chaos 2012 [PDF page 40]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Chaos Spawn"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Warshrine": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "f363200e16ea7f82b14225120126d7768a8aa98d7197c6c7b714a894fd8664ab"
+  ],
+  "record": {
+   "name": "Chaos Warshrine",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Warriors of Chaos 2012",
+   "page": "Armybook_8ed - Warriors of Chaos 2012 [PDF page 97]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Chaos Warshrine, Armybook_8ed - Warriors of Chaos 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Warriors of Chaos 2012",
+    "name": "Chaos Warshrine",
+    "sha256": "f363200e16ea7f82b14225120126d7768a8aa98d7197c6c7b714a894fd8664ab"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Chaos Warshrine",
+   "points": 150,
+   "note": "GURPS 4e conversion of Chaos Warshrine (Armybook_8ed - Warriors of Chaos 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 308. Armybook_8ed - Warriors of Chaos 2012 (Armybook_8ed - Warriors of Chaos 2012 [PDF page 97]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Chaos Warshrine"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Lizardmen|Cold One": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "e52283af480102b32d69efa0cba2d95f43b39dce87c3f85bcfae9a8db6d13d13"
+  ],
+  "record": {
+   "name": "Cold One",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Lizardmen",
+   "page": "Armybook_8ed - Lizardmen [PDF page 37]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Cold One, Armybook_8ed - Lizardmen) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Lizardmen",
+    "name": "Cold One",
+    "sha256": "e52283af480102b32d69efa0cba2d95f43b39dce87c3f85bcfae9a8db6d13d13"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Cold One",
+   "points": 150,
+   "note": "GURPS 4e conversion of Cold One (Armybook_8ed - Lizardmen) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 309. Armybook_8ed - Lizardmen (Armybook_8ed - Lizardmen [PDF page 37]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Cold One"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Corpsemaster": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "f65051682f22d5cc71e9b68b28138bc827f893f326daddaad4c8a122dcdf749d"
+  ],
+  "record": {
+   "name": "Corpsemaster",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 56]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Corpsemaster, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Corpsemaster",
+    "sha256": "f65051682f22d5cc71e9b68b28138bc827f893f326daddaad4c8a122dcdf749d"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Corpsemaster",
+   "points": 150,
+   "note": "GURPS 4e conversion of Corpsemaster (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 310. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 56]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Corpsemaster"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Coven Throne": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "9f2d49c309b9ba388d148c83bebea9f3ecdb37a50246c6a45893c41b46c68369"
+  ],
+  "record": {
+   "name": "Coven Throne",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 55]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Coven Throne, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Coven Throne",
+    "sha256": "9f2d49c309b9ba388d148c83bebea9f3ecdb37a50246c6a45893c41b46c68369"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Coven Throne",
+   "points": 150,
+   "note": "GURPS 4e conversion of Coven Throne (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 311. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 55]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Coven Throne"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Crypt Ghast": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "94389e9cfc4d7a5a8925d1ecd4f3e8b2d35956eddc720b803d0bbbc47188fa8d"
+  ],
+  "record": {
+   "name": "Crypt Ghast",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 36]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Crypt Ghast, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Crypt Ghast",
+    "sha256": "94389e9cfc4d7a5a8925d1ecd4f3e8b2d35956eddc720b803d0bbbc47188fa8d"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Crypt Ghast",
+   "points": 150,
+   "note": "GURPS 4e conversion of Crypt Ghast (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 312. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 36]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Crypt Ghast"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Crypt Ghoul": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "94389e9cfc4d7a5a8925d1ecd4f3e8b2d35956eddc720b803d0bbbc47188fa8d"
+  ],
+  "record": {
+   "name": "Crypt Ghoul",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 36]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Crypt Ghoul, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Crypt Ghoul",
+    "sha256": "94389e9cfc4d7a5a8925d1ecd4f3e8b2d35956eddc720b803d0bbbc47188fa8d"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Crypt Ghoul",
+   "points": 150,
+   "note": "GURPS 4e conversion of Crypt Ghoul (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 313. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 36]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Crypt Ghoul"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Daemonette Crew": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "73049839093f8dee08e3122da8cf1d93ec9bd9f22180c5629826634acd562bba"
+  ],
+  "record": {
+   "name": "Daemonette Crew",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Daemons of Chaos - 2012",
+   "page": "Armybook_8ed - Daemons of Chaos - 2012 [PDF page 96]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Daemonette Crew, Armybook_8ed - Daemons of Chaos - 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Daemons of Chaos - 2012",
+    "name": "Daemonette Crew",
+    "sha256": "73049839093f8dee08e3122da8cf1d93ec9bd9f22180c5629826634acd562bba"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Daemonette Crew",
+   "points": 150,
+   "note": "GURPS 4e conversion of Daemonette Crew (Armybook_8ed - Daemons of Chaos - 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 314. Armybook_8ed - Daemons of Chaos - 2012 (Armybook_8ed - Daemons of Chaos - 2012 [PDF page 96]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Daemonette Crew"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Doom Wolf": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "768769b8fde5e9b62b20cb8b85ceab89639167fa2d2bce0f2138e90298b2a881"
+  ],
+  "record": {
+   "name": "Doom Wolf",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 39]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Doom Wolf, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Doom Wolf",
+    "sha256": "768769b8fde5e9b62b20cb8b85ceab89639167fa2d2bce0f2138e90298b2a881"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Doom Wolf",
+   "points": 150,
+   "note": "GURPS 4e conversion of Doom Wolf (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 315. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 39]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Doom Wolf"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Flame Cannon": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "f89b44251ce009205f5556d0dbf1da49f16c57d6cca8afbd044dee178c8e67c8"
+  ],
+  "record": {
+   "name": "Flame Cannon",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Dwarfs - 2014",
+   "page": "Armybook_8ed - Dwarfs - 2014 [PDF page 99]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Flame Cannon, Armybook_8ed - Dwarfs - 2014) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Dwarfs - 2014",
+    "name": "Flame Cannon",
+    "sha256": "f89b44251ce009205f5556d0dbf1da49f16c57d6cca8afbd044dee178c8e67c8"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Flame Cannon",
+   "points": 150,
+   "note": "GURPS 4e conversion of Flame Cannon (Armybook_8ed - Dwarfs - 2014) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 316. Armybook_8ed - Dwarfs - 2014 (Armybook_8ed - Dwarfs - 2014 [PDF page 99]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Flame Cannon"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Forsaken": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "0c363f82231d2f1c7f34dfa646822452b54c3a83d51fd93a35e514eabc00213b"
+  ],
+  "record": {
+   "name": "Forsaken",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Warriors of Chaos 2012",
+   "page": "Armybook_8ed - Warriors of Chaos 2012 [PDF page 39]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Forsaken, Armybook_8ed - Warriors of Chaos 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Warriors of Chaos 2012",
+    "name": "Forsaken",
+    "sha256": "0c363f82231d2f1c7f34dfa646822452b54c3a83d51fd93a35e514eabc00213b"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Forsaken",
+   "points": 150,
+   "note": "GURPS 4e conversion of Forsaken (Armybook_8ed - Warriors of Chaos 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 317. Armybook_8ed - Warriors of Chaos 2012 (Armybook_8ed - Warriors of Chaos 2012 [PDF page 39]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Forsaken"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Wood Elves|Glade Knight": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "28c845e6c2758845bffabc4b13df4c2c90c2135e20074fa31f3f936dfd84bac3"
+  ],
+  "record": {
+   "name": "Glade Knight",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Wood Elves",
+   "page": "Armybook_8ed - Wood Elves [PDF page 45]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Glade Knight, Armybook_8ed - Wood Elves) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Wood Elves",
+    "name": "Glade Knight",
+    "sha256": "28c845e6c2758845bffabc4b13df4c2c90c2135e20074fa31f3f936dfd84bac3"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Glade Knight",
+   "points": 150,
+   "note": "GURPS 4e conversion of Glade Knight (Armybook_8ed - Wood Elves) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 318. Armybook_8ed - Wood Elves (Armybook_8ed - Wood Elves [PDF page 45]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Glade Knight"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Wood Elves|Glade Rider": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "28c845e6c2758845bffabc4b13df4c2c90c2135e20074fa31f3f936dfd84bac3"
+  ],
+  "record": {
+   "name": "Glade Rider",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Wood Elves",
+   "page": "Armybook_8ed - Wood Elves [PDF page 45]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Glade Rider, Armybook_8ed - Wood Elves) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Wood Elves",
+    "name": "Glade Rider",
+    "sha256": "28c845e6c2758845bffabc4b13df4c2c90c2135e20074fa31f3f936dfd84bac3"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Glade Rider",
+   "points": 150,
+   "note": "GURPS 4e conversion of Glade Rider (Armybook_8ed - Wood Elves) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 319. Armybook_8ed - Wood Elves (Armybook_8ed - Wood Elves [PDF page 45]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Glade Rider"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Grave Guard": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "a22663959b95e4b71a43afbeec53fa61dfcfece9630cc33774ac5dbae744c812"
+  ],
+  "record": {
+   "name": "Grave Guard",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 41]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Grave Guard, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Grave Guard",
+    "sha256": "a22663959b95e4b71a43afbeec53fa61dfcfece9630cc33774ac5dbae744c812"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Grave Guard",
+   "points": 150,
+   "note": "GURPS 4e conversion of Grave Guard (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 320. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 41]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Grave Guard"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Grudge Thrower": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "f096e6ebfd3497e7668f1f6aacef7cf0a2c7d1fa951539f5f6e37722985f6646"
+  ],
+  "record": {
+   "name": "Grudge Thrower",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Dwarfs - 2014",
+   "page": "Armybook_8ed - Dwarfs - 2014 [PDF page 51]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Grudge Thrower, Armybook_8ed - Dwarfs - 2014) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Dwarfs - 2014",
+    "name": "Grudge Thrower",
+    "sha256": "f096e6ebfd3497e7668f1f6aacef7cf0a2c7d1fa951539f5f6e37722985f6646"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Grudge Thrower",
+   "points": 250,
+   "note": "GURPS 4e conversion of Grudge Thrower (Armybook_8ed - Dwarfs - 2014) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 321. Armybook_8ed - Dwarfs - 2014 (Armybook_8ed - Dwarfs - 2014 [PDF page 51]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Grudge Thrower"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Hell Knight": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "4b1c1ece5e64b8bf323a8d5d107c334fbd43c7fcca7ced95d8627e78451d2e55"
+  ],
+  "record": {
+   "name": "Hell Knight",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 42]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Hell Knight, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Hell Knight",
+    "sha256": "4b1c1ece5e64b8bf323a8d5d107c334fbd43c7fcca7ced95d8627e78451d2e55"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Hell Knight",
+   "points": 150,
+   "note": "GURPS 4e conversion of Hell Knight (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 322. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 42]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Hell Knight"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Hellwraith": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "ff63ddde5aa9e1f151977502d90111f29d9751a085e582064005521c617ea10b"
+  ],
+  "record": {
+   "name": "Hellwraith",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 50]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Hellwraith, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Hellwraith",
+    "sha256": "ff63ddde5aa9e1f151977502d90111f29d9751a085e582064005521c617ea10b"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Hellwraith",
+   "points": 150,
+   "note": "GURPS 4e conversion of Hellwraith (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 323. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 50]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Hellwraith"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Mannfred the Acolyte": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "110285c9ea498f57b2e0995808ad9e96818958f52e00f2c7d25a2e7ead699127"
+  ],
+  "record": {
+   "name": "Mannfred the Acolyte",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 99]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Mannfred the Acolyte, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Mannfred the Acolyte",
+    "sha256": "110285c9ea498f57b2e0995808ad9e96818958f52e00f2c7d25a2e7ead699127"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Mannfred the Acolyte",
+   "points": 150,
+   "note": "GURPS 4e conversion of Mannfred the Acolyte (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 324. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 99]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Mannfred the Acolyte"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Mutalith Vortex Beast": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "c6ea8b2d9c4f46c00aaebf7c4213c71f333ae780d67fe7d6b394631890cf4197"
+  ],
+  "record": {
+   "name": "Mutalith Vortex Beast",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Warriors of Chaos 2012",
+   "page": "Armybook_8ed - Warriors of Chaos 2012 [PDF page 97]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Mutalith Vortex Beast, Armybook_8ed - Warriors of Chaos 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Warriors of Chaos 2012",
+    "name": "Mutalith Vortex Beast",
+    "sha256": "c6ea8b2d9c4f46c00aaebf7c4213c71f333ae780d67fe7d6b394631890cf4197"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Mutalith Vortex Beast",
+   "points": 150,
+   "note": "GURPS 4e conversion of Mutalith Vortex Beast (Armybook_8ed - Warriors of Chaos 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 325. Armybook_8ed - Warriors of Chaos 2012 (Armybook_8ed - Warriors of Chaos 2012 [PDF page 97]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Mutalith Vortex Beast"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Organ Gun": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "f096e6ebfd3497e7668f1f6aacef7cf0a2c7d1fa951539f5f6e37722985f6646"
+  ],
+  "record": {
+   "name": "Organ Gun",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Dwarfs - 2014",
+   "page": "Armybook_8ed - Dwarfs - 2014 [PDF page 99]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Organ Gun, Armybook_8ed - Dwarfs - 2014) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Dwarfs - 2014",
+    "name": "Organ Gun",
+    "sha256": "f096e6ebfd3497e7668f1f6aacef7cf0a2c7d1fa951539f5f6e37722985f6646"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Organ Gun",
+   "points": 150,
+   "note": "GURPS 4e conversion of Organ Gun (Armybook_8ed - Dwarfs - 2014) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 326. Armybook_8ed - Dwarfs - 2014 (Armybook_8ed - Dwarfs - 2014 [PDF page 99]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Organ Gun"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Pallid Handmaiden": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "9f2d49c309b9ba388d148c83bebea9f3ecdb37a50246c6a45893c41b46c68369"
+  ],
+  "record": {
+   "name": "Pallid Handmaiden",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 99]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Pallid Handmaiden, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Pallid Handmaiden",
+    "sha256": "9f2d49c309b9ba388d148c83bebea9f3ecdb37a50246c6a45893c41b46c68369"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Pallid Handmaiden",
+   "points": 150,
+   "note": "GURPS 4e conversion of Pallid Handmaiden (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 327. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 99]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Pallid Handmaiden"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Scyla Anfingrimm": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "4c51171e7e62d126e99ca8e179dcb4c28ff6774fa3f2b1584111a0a67702bcc8",
+   "4eff10ad308a9f95f0ae3888b4148fd3babd6aa9af95faa17108dd39e0b4b19e"
+  ],
+  "record": {
+   "name": "Scyla Anfingrimm",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Warriors of Chaos 2012",
+   "page": "Armybook_8ed - Warriors of Chaos 2012 [PDF page 56]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Scyla Anfingrimm, Armybook_8ed - Warriors of Chaos 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Warriors of Chaos 2012",
+    "name": "Scyla Anfingrimm",
+    "sha256": "4c51171e7e62d126e99ca8e179dcb4c28ff6774fa3f2b1584111a0a67702bcc8"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Scyla Anfingrimm",
+   "points": 150,
+   "note": "GURPS 4e conversion of Scyla Anfingrimm (Armybook_8ed - Warriors of Chaos 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 328. Armybook_8ed - Warriors of Chaos 2012 (Armybook_8ed - Warriors of Chaos 2012 [PDF page 56]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Scyla Anfingrimm"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Seeker Chariot": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "49edd7daf45c30b9987d161fb8f523cc8849d75bff39d8e811d735837646ec73"
+  ],
+  "record": {
+   "name": "Seeker Chariot",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Daemons of Chaos - 2012",
+   "page": "Armybook_8ed - Daemons of Chaos - 2012 [PDF page 96]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Seeker Chariot, Armybook_8ed - Daemons of Chaos - 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Daemons of Chaos - 2012",
+    "name": "Seeker Chariot",
+    "sha256": "49edd7daf45c30b9987d161fb8f523cc8849d75bff39d8e811d735837646ec73"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Seeker Chariot",
+   "points": 250,
+   "note": "GURPS 4e conversion of Seeker Chariot (Armybook_8ed - Daemons of Chaos - 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 329. Armybook_8ed - Daemons of Chaos - 2012 (Armybook_8ed - Daemons of Chaos - 2012 [PDF page 96]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Seeker Chariot"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Seneschal": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "a22663959b95e4b71a43afbeec53fa61dfcfece9630cc33774ac5dbae744c812"
+  ],
+  "record": {
+   "name": "Seneschal",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 41]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Seneschal, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Seneschal",
+    "sha256": "a22663959b95e4b71a43afbeec53fa61dfcfece9630cc33774ac5dbae744c812"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Seneschal",
+   "points": 150,
+   "note": "GURPS 4e conversion of Seneschal (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 330. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 41]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Seneschal"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Shieldbearers": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "f1a60bfea774938987be949039af22650583f6c43947bc15f003483121450a71"
+  ],
+  "record": {
+   "name": "Shieldbearers",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Dwarfs - 2014",
+   "page": "Armybook_8ed - Dwarfs - 2014 [PDF page 99]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Shieldbearers, Armybook_8ed - Dwarfs - 2014) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Dwarfs - 2014",
+    "name": "Shieldbearers",
+    "sha256": "f1a60bfea774938987be949039af22650583f6c43947bc15f003483121450a71"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Shieldbearers",
+   "points": 150,
+   "note": "GURPS 4e conversion of Shieldbearers (Armybook_8ed - Dwarfs - 2014) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 331. Armybook_8ed - Dwarfs - 2014 (Armybook_8ed - Dwarfs - 2014 [PDF page 99]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Shieldbearers"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Skeleton Champion": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "36535784f180e37ff911cb4ace1eca38e84cb8fdd928d2ad45d05aa81fb2e5e3"
+  ],
+  "record": {
+   "name": "Skeleton Champion",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 38]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Skeleton Champion, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Skeleton Champion",
+    "sha256": "36535784f180e37ff911cb4ace1eca38e84cb8fdd928d2ad45d05aa81fb2e5e3"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Skeleton Champion",
+   "points": 150,
+   "note": "GURPS 4e conversion of Skeleton Champion (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 332. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 38]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Skeleton Champion"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Skeleton Warrior": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "668aa550abb8055a45c84555bb140fa4a44aec7fe54a857a8ea8d3e462a3372d"
+  ],
+  "record": {
+   "name": "Skeleton Warrior",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 99]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Skeleton Warrior, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Skeleton Warrior",
+    "sha256": "668aa550abb8055a45c84555bb140fa4a44aec7fe54a857a8ea8d3e462a3372d"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Skeleton Warrior",
+   "points": 150,
+   "note": "GURPS 4e conversion of Skeleton Warrior (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 333. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 99]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Skeleton Warrior"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Lizardmen|Skink Crew": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "16d2354658939b18c47f14240b8802277cfc1937eb60826bce1d9903d01f5c28"
+  ],
+  "record": {
+   "name": "Skink Crew",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Lizardmen",
+   "page": "Armybook_8ed - Lizardmen [PDF page 48]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Skink Crew, Armybook_8ed - Lizardmen) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Lizardmen",
+    "name": "Skink Crew",
+    "sha256": "16d2354658939b18c47f14240b8802277cfc1937eb60826bce1d9903d01f5c28"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Skink Crew",
+   "points": 150,
+   "note": "GURPS 4e conversion of Skink Crew (Armybook_8ed - Lizardmen) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 334. Armybook_8ed - Lizardmen (Armybook_8ed - Lizardmen [PDF page 48]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Skink Crew"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Lizardmen|Skink Oracle Rider": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "85d6506ad73b1b8a92834f224b2f843c18d973f0cb89d387cc9bece8e14e6d99"
+  ],
+  "record": {
+   "name": "Skink Oracle Rider",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Lizardmen",
+   "page": "Armybook_8ed - Lizardmen [PDF page 99]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Skink Oracle Rider, Armybook_8ed - Lizardmen) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Lizardmen",
+    "name": "Skink Oracle Rider",
+    "sha256": "85d6506ad73b1b8a92834f224b2f843c18d973f0cb89d387cc9bece8e14e6d99"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Skink Oracle Rider",
+   "points": 150,
+   "note": "GURPS 4e conversion of Skink Oracle Rider (Armybook_8ed - Lizardmen) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 335. Armybook_8ed - Lizardmen (Armybook_8ed - Lizardmen [PDF page 99]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Skink Oracle Rider"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Skull Cannon": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "14398d7042d7890989905a8a8052d21921114b7124b978b70f133a3c38ee980d"
+  ],
+  "record": {
+   "name": "Skull Cannon",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Daemons of Chaos - 2012",
+   "page": "Armybook_8ed - Daemons of Chaos - 2012 [PDF page 32]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Skull Cannon, Armybook_8ed - Daemons of Chaos - 2012) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Daemons of Chaos - 2012",
+    "name": "Skull Cannon",
+    "sha256": "14398d7042d7890989905a8a8052d21921114b7124b978b70f133a3c38ee980d"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Skull Cannon",
+   "points": 150,
+   "note": "GURPS 4e conversion of Skull Cannon (Armybook_8ed - Daemons of Chaos - 2012) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 336. Armybook_8ed - Daemons of Chaos - 2012 (Armybook_8ed - Daemons of Chaos - 2012 [PDF page 32]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Skull Cannon"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Spirit Horde": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "9f2d49c309b9ba388d148c83bebea9f3ecdb37a50246c6a45893c41b46c68369",
+   "0511160e503f679fc461b58ab84d845e5b834d307135a6fd5208fe40ba302be8"
+  ],
+  "record": {
+   "name": "Spirit Horde",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 55]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Spirit Horde, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Spirit Horde",
+    "sha256": "9f2d49c309b9ba388d148c83bebea9f3ecdb37a50246c6a45893c41b46c68369"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Spirit Horde",
+   "points": 150,
+   "note": "GURPS 4e conversion of Spirit Horde (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 337. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 55]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Spirit Horde"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Strigoi Ghoul King": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "783a5d7caec6e26c1a4b34b82bf08352f5412579c5e88df985fcb3c68450b539"
+  ],
+  "record": {
+   "name": "Strigoi Ghoul King",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 99]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Strigoi Ghoul King, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Strigoi Ghoul King",
+    "sha256": "783a5d7caec6e26c1a4b34b82bf08352f5412579c5e88df985fcb3c68450b539"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Strigoi Ghoul King",
+   "points": 150,
+   "note": "GURPS 4e conversion of Strigoi Ghoul King (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 338. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 99]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Strigoi Ghoul King"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Thronebearers": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "b3aa6b687b9cc85e57b9b354a60fb47b71e5200bbc3164f9e964025880149fc3"
+  ],
+  "record": {
+   "name": "Thronebearers",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Dwarfs - 2014",
+   "page": "Armybook_8ed - Dwarfs - 2014 [PDF page 55]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Thronebearers, Armybook_8ed - Dwarfs - 2014) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Dwarfs - 2014",
+    "name": "Thronebearers",
+    "sha256": "b3aa6b687b9cc85e57b9b354a60fb47b71e5200bbc3164f9e964025880149fc3"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Thronebearers",
+   "points": 150,
+   "note": "GURPS 4e conversion of Thronebearers (Armybook_8ed - Dwarfs - 2014) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 339. Armybook_8ed - Dwarfs - 2014 (Armybook_8ed - Dwarfs - 2014 [PDF page 55]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Thronebearers"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Vampire Counts|Vlad von Carstein": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "9d53287e63b20005a550fdecd7183818173d4dd5b621562c0451932f8ff9cb68"
+  ],
+  "record": {
+   "name": "Vlad von Carstein",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Vampire Counts",
+   "page": "Armybook_8ed - Vampire Counts [PDF page 99]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Vlad von Carstein, Armybook_8ed - Vampire Counts) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Vampire Counts",
+    "name": "Vlad von Carstein",
+    "sha256": "9d53287e63b20005a550fdecd7183818173d4dd5b621562c0451932f8ff9cb68"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Vlad von Carstein",
+   "points": 150,
+   "note": "GURPS 4e conversion of Vlad von Carstein (Armybook_8ed - Vampire Counts) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 340. Armybook_8ed - Vampire Counts (Armybook_8ed - Vampire Counts [PDF page 99]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Vlad von Carstein"
+  ]
+ },
+ "whfb_wargame|Armybook_8ed - Lizardmen|Zlaaq": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "d0ba1be54e2cde0d95d7ff3102ebb68699a424760d3340c253530890d5bff1d1"
+  ],
+  "record": {
+   "name": "Zlaaq",
+   "family": "whfb_wargame",
+   "book": "Armybook_8ed - Lizardmen",
+   "page": "Armybook_8ed - Lizardmen [PDF page 99]",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "Tabletop wargame unit profile (Zlaaq, Armybook_8ed - Lizardmen) converted via wargame-profile-conversion.md (WHFB 1-10 scale to 3.5e creature/construct stats)."
+   ],
+   "fields": {
+    "wargame_system": "whfb",
+    "vehicle_or_artillery": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "whfb_wargame",
+    "book": "Armybook_8ed - Lizardmen",
+    "name": "Zlaaq",
+    "sha256": "d0ba1be54e2cde0d95d7ff3102ebb68699a424760d3340c253530890d5bff1d1"
+   }
+  },
+  "gurps": {
+   "trait": "Wargame Profile: Zlaaq",
+   "points": 150,
+   "note": "GURPS 4e conversion of Zlaaq (Armybook_8ed - Lizardmen) using wargame-profile-conversion.md 1-10 characteristic exchange table."
+  },
+  "basis": [
+   "Other-editions queue rank 341. Armybook_8ed - Lizardmen (Armybook_8ed - Lizardmen [PDF page 99]). Converted via corpus-mass-translator wargame-profile-conversion.md."
+  ],
+  "omitted": [
+   "Full tabletop unit special rules, wargear options, and squad/vehicle damage table for Zlaaq"
+  ]
+ }
+}

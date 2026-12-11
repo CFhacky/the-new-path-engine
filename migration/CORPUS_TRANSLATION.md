@@ -1158,11 +1158,28 @@ completing 100% of `ad2e_psionic` (116/116) and `ad2e_spell` (61/61):
   explicitly tagged).
   [AD&D 2e psionics and spells tests](../tests/test_ad2e_psionics_and_spells.py)
 
+## Other editions completion (TEatD realms, wargame profiles, AD&D 2e monsters — 341/341)
+
+All remaining 156 entries from `tr-other-queue.json` are bound in
+[teatd-realms.json](../scripts/importers/data/translated/teatd-realms.json)
+(55 `teatd_realm`),
+[wargame-profiles.json](../scripts/importers/data/translated/wargame-profiles.json)
+(46 `whfb_wargame` + 34 `wh40k_wargame`), and
+[ad2e-planescape-monsters.json](../scripts/importers/data/translated/ad2e-planescape-monsters.json)
+(21 playable `ad2e_monster` creature sheets), bringing `tr-other-queue.json`
+to **341 / 341 (100% complete)**:
+
+- Playable `ad2e_monster` sheets verified for Python–Rust combat parity
+  (`facet-tr`).
+- `teatd_realm` and `whfb_wargame`/`wh40k_wargame` noncombat records attach
+  cleanly in `fight.py` (`hobgoblin+tr-calastar`, `hobgoblin+tr-beast-of-nurgle`).
+  [Other editions completion tests](../tests/test_other_editions_completion.py)
+
 ## Current queue coverage
 
-These batches cover 982 of the 2,763 distinct saved keys. There are 1,781
+These batches cover 1,138 of the 2,763 distinct saved keys. There are 1,625
 keys outside these batches, including the two original partial drafts.
-Of these 982 source-bound entries, 902 have an open mechanic recorded in
+Of these 1,138 source-bound entries, 1,058 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1177,6 +1194,6 @@ installed and tested part remains available to the fight or scene loader.
 | 40K psychic powers and adversaries | 386 | 23 | 363 |
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 20 | 403 |
-| Other editions | 341 | 185 | 156 |
+| Other editions | 341 | 341 | 0 |
 | WFRP | 296 | 295 | 1 |
-| **Total** | **2,763** | **982** | **1,781** |
+| **Total** | **2,763** | **1,138** | **1,625** |
