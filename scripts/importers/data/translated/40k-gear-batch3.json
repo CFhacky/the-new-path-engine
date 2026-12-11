@@ -1,1911 +1,1917 @@
 {
- "wh40krp_gear|Rogue Trader — Core Rulebook|Night Cloak": {
-  "sha256": [
-   "bd73a5397d8ec40d49b90d0eac792846df7cc9a34c7af58b28264cf986505a19"
-  ],
-  "tier": 5,
-  "kind": "rule",
-  "rules": {
-   "Night Cloak": {
-    "time": "initial",
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "skill.hide",
-      "value": 4,
-      "until": "encounter",
-      "group": "tr.night_cloak.hide"
-     }
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Night Cloak": {
+    "sha256": [
+      "bd73a5397d8ec40d49b90d0eac792846df7cc9a34c7af58b28264cf986505a19"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "rules": {
+      "Night Cloak": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "skill.hide",
+            "value": 4,
+            "until": "encounter",
+            "group": "tr.night_cloak.hide"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Night Cloak (TL10^ thermal/optical stealth cloak, 4.4 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 99: equipment (0 CP); absorbs ambient light and masks IR heat signature (+4 Stealth in darkness)."
+    },
+    "basis": [
+      "Gear queue rank 160. Rogue Trader — Core Rulebook, PDF p. 141. 2 kg, Average. Absorbs ambient light and emits almost no heat; grants concealment/stealth bonus in darkness (+4 skill.hide)."
+    ],
+    "omitted": [
+      "Thermal/IR signature suppression and hood-furled darkness condition"
     ]
-   }
   },
-  "gurps": {
-   "trait": "Night Cloak (TL10^ thermal/optical stealth cloak, 4.4 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 99: equipment (0 CP); absorbs ambient light and masks IR heat signature (+4 Stealth in darkness)."
-  },
-  "basis": [
-   "Gear queue rank 160. Rogue Trader — Core Rulebook, PDF p. 141. 2 kg, Average. Absorbs ambient light and emits almost no heat; grants concealment/stealth bonus in darkness (+4 skill.hide)."
-  ],
-  "omitted": [
-   "Thermal/IR signature suppression and hood-furled darkness condition"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Interkeratic Implants": {
-  "sha256": [
-   "ad9a4fb1837a54e6d5afa5e3be5519df1bb3e08e27e0012502bbcf4f636b178d"
-  ],
-  "tier": 5,
-  "kind": "rule",
-  "rules": {
-   "Interkeratic Implants": {
-    "time": "initial",
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "photon_flash_immune",
-      "value": 1,
-      "until": "encounter",
-      "group": "tr.interkeratic.flash_immune"
-     }
+  "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Interkeratic Implants": {
+    "sha256": [
+      "ad9a4fb1837a54e6d5afa5e3be5519df1bb3e08e27e0012502bbcf4f636b178d"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "rules": {
+      "Interkeratic Implants": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "photon_flash_immune",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.interkeratic.flash_immune"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Interkeratic Corneal Implants (TL10^ photo-augur eye shielding)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 209: cyberware (0 CP); Protected Vision against flashbangs and blinding glare."
+    },
+    "basis": [
+      "Gear queue rank 120. Rogue Trader — Hostile Acquisitions, PDF p. 69. Scarce corneal photo-augur implant protecting against blinding light/photon flash (photon_flash_immune=1)."
+    ],
+    "omitted": [
+      "Low-light/glare visual spectrum adjustments beyond photon flash immunity"
     ]
-   }
-  },
-  "gurps": {
-   "trait": "Interkeratic Corneal Implants (TL10^ photo-augur eye shielding)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 209: cyberware (0 CP); Protected Vision against flashbangs and blinding glare."
-  },
-  "basis": [
-   "Gear queue rank 120. Rogue Trader — Hostile Acquisitions, PDF p. 69. Scarce corneal photo-augur implant protecting against blinding light/photon flash (photon_flash_immune=1)."
-  ],
-  "omitted": [
-   "Low-light/glare visual spectrum adjustments beyond photon flash immunity"
-  ]
- },
- "wh40krp_gear|Black Crusade — Tome of Fate|Golden Eye of Tzeentch": {
-  "kind": "noncombat",
-  "tier": 2,
-  "sha256": [
-   "97a6dbce2bd82d3ce20bf22abbd572aedcb58045eb9ac5011b71507e9fd7170d"
-  ],
-  "record": {
-   "name": "Golden Eye of Tzeentch",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Tome of Fate",
-   "page": "42",
-   "edition": "35",
-   "category": "sensory",
-   "verdict": [
-    "Extremely Rare fossilised Tzeentchian daemon eye allowing the bearer to peer beyond mortal realms of life and death."
-   ],
-   "fields": {
-    "tzeentchian_relic": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Tome of Fate",
-    "name": "Golden Eye of Tzeentch",
-    "sha256": "97a6dbce2bd82d3ce20bf22abbd572aedcb58045eb9ac5011b71507e9fd7170d"
-   }
-  },
-  "gurps": {
-   "trait": "Golden Eye of Tzeentch (Chaos scrying relic)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Golden Eye of Tzeentch (Chaos scrying relic)."
-  },
-  "basis": [
-   "Gear queue rank 100. Black Crusade — Tome of Fate, PDF p. 42. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Supernatural Warp/spirit vision and Tzeentchian side effects"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Grapnel & Line": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "9d9b10e3f9de91538277726e0990a5d320a282d9c939b3366d2a0917d439d73f"
-  ],
-  "record": {
-   "name": "Grapnel & Line",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "187",
-   "edition": "35",
-   "category": "movement",
-   "verdict": [
-    "2 kg Average gas-gun grapnel launcher with 100 m coiled line for scaling vertical surfaces and rooftops."
-   ],
-   "fields": {
-    "weight_kg": 2,
-    "line_length_m": 100
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Grapnel & Line",
-    "sha256": "9d9b10e3f9de91538277726e0990a5d320a282d9c939b3366d2a0917d439d73f"
-   }
-  },
-  "gurps": {
-   "trait": "Grapnel & 100m Line (TL8+ climbing launcher, 4.4 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Grapnel & 100m Line (TL8+ climbing launcher, 4.4 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 101. Black Crusade — Core Rulebook, PDF p. 187. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "100m vertical grapnel launch and climbing checks"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Grapplehawk": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "f45067dbd177f1915d16022324a783145bec8fd86f3896b8167e863142413f94"
-  ],
-  "record": {
-   "name": "Grapplehawk",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "144",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "Very Rare Arbites/bounty-hunter avian cyber-familiar capable of aerial scouting and target pursuit/restraint."
-   ],
-   "fields": {
-    "cyber_familiar": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Grapplehawk",
-    "sha256": "f45067dbd177f1915d16022324a783145bec8fd86f3896b8167e863142413f94"
-   }
-  },
-  "gurps": {
-   "trait": "Grapplehawk (TL10^ avian cyber-familiar drone)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Grapplehawk (TL10^ avian cyber-familiar drone)."
-  },
-  "basis": [
-   "Gear queue rank 102. Rogue Trader — Core Rulebook, PDF p. 144. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Autonomous cyber-familiar scouting and pursuit stat block"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Halo": {
-  "kind": "noncombat",
-  "tier": 6,
-  "sha256": [
-   "a805f428fa7f6528e0af24ee746f98721042d335035cb62811cb12e0d893cb31"
-  ],
-  "record": {
-   "name": "Halo",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "185",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Common Penal Legion compliance sedative (100 Thrones) inducing fanatic compliance and suppressing battlefield panic."
-   ],
-   "fields": {
-    "cost_thrones": 100,
-    "compliance_drug": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Halo",
-    "sha256": "a805f428fa7f6528e0af24ee746f98721042d335035cb62811cb12e0d893cb31"
-   }
-  },
-  "gurps": {
-   "trait": "Halo Indoctrination Sedative (TL9^ compliance drug)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Halo Indoctrination Sedative (TL9^ compliance drug)."
-  },
-  "basis": [
-   "Gear queue rank 107. Dark Heresy — The Inquisitor's Handbook, PDF p. 185. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Compliance/morale suppression and penal indoctrination effects"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Hand-Held Targeter": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "b49811ca67b998185b30799216f44ec577a9ff3ea3a53b78ffe29455da940c12"
-  ],
-  "record": {
-   "name": "Hand-Held Targeter",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "202",
-   "edition": "35",
-   "category": "sensory",
-   "verdict": [
-    "0.5 kg Scarce optical rangefinder and ballistic prediction viewer aiding ranged targeting and spotting."
-   ],
-   "fields": {
-    "weight_kg": 0.5,
-    "rangefinder": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Hand-Held Targeter",
-    "sha256": "b49811ca67b998185b30799216f44ec577a9ff3ea3a53b78ffe29455da940c12"
-   }
-  },
-  "gurps": {
-   "trait": "Hand-Held Targeter (TL9^ laser rangefinder/ballistic scope, 1.1 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Hand-Held Targeter (TL9^ laser rangefinder/ballistic scope, 1.1 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 108. Only War — Core Rulebook, PDF p. 202. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Optical zoom rangefinding and ballistic prediction bonus"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Haze": {
-  "kind": "noncombat",
-  "tier": 6,
-  "sha256": [
-   "08e9ad30773d6501f48d9bdf845351670638c6093752685da7d6a1fbd5ca34ac"
-  ],
-  "record": {
-   "name": "Haze",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Hostile Acquisitions",
-   "page": "68",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Rare Calixian inhaled/ingested narcotic producing an addictive hallucinogenic delirium."
-   ],
-   "fields": {
-    "narcotic": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Hostile Acquisitions",
-    "name": "Haze",
-    "sha256": "08e9ad30773d6501f48d9bdf845351670638c6093752685da7d6a1fbd5ca34ac"
-   }
-  },
-  "gurps": {
-   "trait": "Haze Narcotic (Illicit delirium drug)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Haze Narcotic (Illicit delirium drug)."
-  },
-  "basis": [
-   "Gear queue rank 109. Rogue Trader — Hostile Acquisitions, PDF p. 68. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Addictive delirium state and withdrawal penalties"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Helmet Augmentations": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "647587c7f6be031300f1a1b8dc0c49169afa269526e63ad794a48501a8d3d742"
-  ],
-  "record": {
-   "name": "Helmet Augmentations",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "189",
-   "edition": "35",
-   "category": "sensory",
-   "verdict": [
-    "1 kg Rare helmet upgrade suite adding vox links, targeting feeds, visual augmentations, and combat data readouts."
-   ],
-   "fields": {
-    "weight_kg": 1,
-    "helmet_upgrade": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Helmet Augmentations",
-    "sha256": "647587c7f6be031300f1a1b8dc0c49169afa269526e63ad794a48501a8d3d742"
-   }
-  },
-  "gurps": {
-   "trait": "Helmet Augmentations (TL10^ HUD/vox/sensor helmet package, 2.2 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Helmet Augmentations (TL10^ HUD/vox/sensor helmet package, 2.2 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 110. Black Crusade — Core Rulebook, PDF p. 189. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Modular vox/targeting/visual helmet sub-upgrades"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Hermetic Infusion": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "aa861487f7325c2d9baedb16b4ca388654603aeb9e17aa456a0fc4e950412150"
-  ],
-  "record": {
-   "name": "Hermetic Infusion",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "141",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Common Mechanicus biomechanical blood-replacement serum infusing microscopic homunculi for heightened physiological resilience."
-   ],
-   "fields": {
-    "blood_replacement": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Hermetic Infusion",
-    "sha256": "aa861487f7325c2d9baedb16b4ca388654603aeb9e17aa456a0fc4e950412150"
-   }
-  },
-  "gurps": {
-   "trait": "Hermetic Infusion (TL10^ biomechanical blood serum)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Hermetic Infusion (TL10^ biomechanical blood serum)."
-  },
-  "basis": [
-   "Gear queue rank 111. Dark Heresy — The Inquisitor's Handbook, PDF p. 141. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Toxin/bleeding/environmental resistance from synthetic blood"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|High Provender": {
-  "kind": "noncombat",
-  "tier": 6,
-  "sha256": [
-   "290825491964bac17a73c5c9f59f3aaf63ed135ab51ded6ca15c40447f0bb711"
-  ],
-  "record": {
-   "name": "High Provender",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "143",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Very Rare Imperial noble luxury delicacies (unprocessed exotic meats, death-world fruits, private hydroponic grains)."
-   ],
-   "fields": {
-    "luxury_consumable": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "High Provender",
-    "sha256": "290825491964bac17a73c5c9f59f3aaf63ed135ab51ded6ca15c40447f0bb711"
-   }
-  },
-  "gurps": {
-   "trait": "High Provender (Noble luxury rations)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): High Provender (Noble luxury rations)."
-  },
-  "basis": [
-   "Gear queue rank 112. Rogue Trader — Core Rulebook, PDF p. 143. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Social prestige/hospitality bonus"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Holo-Projector": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "03e78c18f8895eef04a8fa215fc740883f97ebd26536f19fda1f18da34f46e3f"
-  ],
-  "record": {
-   "name": "Holo-Projector",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "149",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "40 kg Scarce brass-cased briefing holo-projector (3,000 Thrones) displaying 3D tactical/archival projections."
-   ],
-   "fields": {
-    "weight_kg": 40,
-    "cost_thrones": 3000
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Holo-Projector",
-    "sha256": "03e78c18f8895eef04a8fa215fc740883f97ebd26536f19fda1f18da34f46e3f"
-   }
-  },
-  "gurps": {
-   "trait": "Holo-Projector (TL10^ 3D briefing table, 88 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Holo-Projector (TL10^ 3D briefing table, 88 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 113. Dark Heresy — The Inquisitor's Handbook, PDF p. 149. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "3D holographic projection display utility"
-  ]
- },
- "wh40krp_gear|Black Crusade — Tome of Blood|Horn of Chaos": {
-  "kind": "noncombat",
-  "tier": 2,
-  "sha256": [
-   "e7d4d9b9eafd9f28ab24d424a3480fe2a744ca3cf0c483c86064f18bfd413ef3"
-  ],
-  "record": {
-   "name": "Horn of Chaos",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Tome of Blood",
-   "page": "46",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "4 kg Extremely Rare daemonic aetheric war-horn inspiring Chaos allies and shaking mortal morale when sounded."
-   ],
-   "fields": {
-    "weight_kg": 4,
-    "daemonic_horn": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Tome of Blood",
-    "name": "Horn of Chaos",
-    "sha256": "e7d4d9b9eafd9f28ab24d424a3480fe2a744ca3cf0c483c86064f18bfd413ef3"
-   }
-  },
-  "gurps": {
-   "trait": "Horn of Chaos (Daemonic morale war-horn, 8.8 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Horn of Chaos (Daemonic morale war-horn, 8.8 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 114. Black Crusade — Tome of Blood, PDF p. 46. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Area sonic/Warp morale buff and enemy Fear check"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Blood of Martyrs|Hospitaller Medicae Tools": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "49f6d4d8cc14c22d911a9f0c63acc831edf0ca33a41d2a22cf8fc3b06744ff55"
-  ],
-  "record": {
-   "name": "Hospitaller Medicae Tools",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Blood of Martyrs",
-   "page": "121",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "10 kg Issued Only Order Hospitaller battlefield medical kit with sacred oils, unguents, and advanced surgical gear."
-   ],
-   "fields": {
-    "weight_kg": 10,
-    "hospitaller_kit": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Blood of Martyrs",
-    "name": "Hospitaller Medicae Tools",
-    "sha256": "49f6d4d8cc14c22d911a9f0c63acc831edf0ca33a41d2a22cf8fc3b06744ff55"
-   }
-  },
-  "gurps": {
-   "trait": "Hospitaller Medicae Tools (TL10^ masterwork surgical kit, 22 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Hospitaller Medicae Tools (TL10^ masterwork surgical kit, 22 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 115. Dark Heresy — Blood of Martyrs, PDF p. 121. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Masterwork Medicae/Heal battlefield surgery bonuses"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Hyper-Density Penetrators": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "b98975dba5735d2f40a3be3e9494783518fe416648690688f6c8b9a9aae2be25"
-  ],
-  "record": {
-   "name": "Hyper-Density Penetrators",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "149",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Rare Lathe-alloy hyper-dense solid-projectile ammunition (100 Thrones each) inflicting heightened tissue/armour penetration."
-   ],
-   "fields": {
-    "cost_thrones": 100,
-    "special_ammo": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Hyper-Density Penetrators",
-    "sha256": "b98975dba5735d2f40a3be3e9494783518fe416648690688f6c8b9a9aae2be25"
-   }
-  },
-  "gurps": {
-   "trait": "Hyper-Density Penetrators (TL10^ dense-alloy AP rounds)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Hyper-Density Penetrators (TL10^ dense-alloy AP rounds)."
-  },
-  "basis": [
-   "Gear queue rank 116. Dark Heresy — The Inquisitor's Handbook, PDF p. 149. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Special solid-projectile weapon ammunition modifier"
-  ]
- },
- "wh40krp_gear|Black Crusade — Tome of Excess|Icon of Silence": {
-  "kind": "noncombat",
-  "tier": 2,
-  "sha256": [
-   "b6cf23a301aad0f29cfd94860be4f74e2143e9ec1a8a89271da005f15ec479cd"
-  ],
-  "record": {
-   "name": "Icon of Silence",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Tome of Excess",
-   "page": "41",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "6 kg Extremely Rare Slaaneshi acoustic-nullifier relic refusing air vibration to create an eerie zone of absolute silence."
-   ],
-   "fields": {
-    "weight_kg": 6,
-    "silence_zone": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Tome of Excess",
-    "name": "Icon of Silence",
-    "sha256": "b6cf23a301aad0f29cfd94860be4f74e2143e9ec1a8a89271da005f15ec479cd"
-   }
-  },
-  "gurps": {
-   "trait": "Icon of Silence (Slaaneshi sonic-nullification relic, 13.2 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Icon of Silence (Slaaneshi sonic-nullification relic, 13.2 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 117. Black Crusade — Tome of Excess, PDF p. 41. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Area silence/anti-sonic dampening aura"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Radical's Handbook|Immateria Ward": {
-  "kind": "noncombat",
-  "tier": 3,
-  "sha256": [
-   "ef92f44a7c7f3bcfc888b7f1950c9a261d5629b0ddc936901dd0b6a0a5077734"
-  ],
-  "record": {
-   "name": "Immateria Ward",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Radical's Handbook",
-   "page": "194",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "1 kg Very Rare radical null-field projector and cogitation core (17,000 Thrones) shielding armour/barriers against Warp intrusion."
-   ],
-   "fields": {
-    "weight_kg": 1,
-    "cost_thrones": 17000,
-    "warp_ward": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Radical's Handbook",
-    "name": "Immateria Ward",
-    "sha256": "ef92f44a7c7f3bcfc888b7f1950c9a261d5629b0ddc936901dd0b6a0a5077734"
-   }
-  },
-  "gurps": {
-   "trait": "Immateria Ward (TL11^ radical anti-Warp field core, 2.2 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Immateria Ward (TL11^ radical anti-Warp field core, 2.2 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 118. Dark Heresy — The Radical's Handbook, PDF p. 194. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Warp/psychic null-field ward integration"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Radical's Handbook|Intrusion Spirit": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "e6f15edcaf4f2ee603e0f26301ba53a5daee086496e57933929b342c75a2c294"
-  ],
-  "record": {
-   "name": "Intrusion Spirit",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Radical's Handbook",
-   "page": "159",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "0.5 kg Very Rare isolated data-slate housing an intrusion machine spirit (500 Thrones) that defeats electronic security ports."
-   ],
-   "fields": {
-    "weight_kg": 0.5,
-    "cost_thrones": 500,
-    "security_bypass": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Radical's Handbook",
-    "name": "Intrusion Spirit",
-    "sha256": "e6f15edcaf4f2ee603e0f26301ba53a5daee086496e57933929b342c75a2c294"
-   }
-  },
-  "gurps": {
-   "trait": "Intrusion Spirit (TL10^ autonomous hacking spike, 1.1 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Intrusion Spirit (TL10^ autonomous hacking spike, 1.1 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 123. Dark Heresy — The Radical's Handbook, PDF p. 159. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Electronic Security/Tech-Use bypass automation"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Isotropic Fuel Rods": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "8282021c2d122bee074d1285e3a80f2c5ec36a5134d33d47443194979a03b81d"
-  ],
-  "record": {
-   "name": "Isotropic Fuel Rods",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "149",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "10 kg Average Dark Age metre-long liquid-metal energy storage rods (5,000 Thrones) powering Imperial machinery."
-   ],
-   "fields": {
-    "weight_kg": 10,
-    "cost_thrones": 5000,
-    "power_cell": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Isotropic Fuel Rods",
-    "sha256": "8282021c2d122bee074d1285e3a80f2c5ec36a5134d33d47443194979a03b81d"
-   }
-  },
-  "gurps": {
-   "trait": "Isotropic Fuel Rods (TL10^ high-density power rods, 22 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Isotropic Fuel Rods (TL10^ high-density power rods, 22 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 124. Dark Heresy — The Inquisitor's Handbook, PDF p. 149. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "High-capacity industrial/vehicle power supply"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Kick": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "b4f6ca67bf7bc02abbbbfbed7cd10628f323c2cd30f3f2498f755bc81c903bd2"
-  ],
-  "record": {
-   "name": "Kick",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "185",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Average assault neural stimulant (75 Thrones) granting brief burst of energy followed by hours of profound fatigue."
-   ],
-   "fields": {
-    "cost_thrones": 75,
-    "assault_stim": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Kick",
-    "sha256": "b4f6ca67bf7bc02abbbbfbed7cd10628f323c2cd30f3f2498f755bc81c903bd2"
-   }
-  },
-  "gurps": {
-   "trait": "Kick Assault Stimulant (TL9^ short-burst amphetamine)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Kick Assault Stimulant (TL9^ short-burst amphetamine)."
-  },
-  "basis": [
-   "Gear queue rank 127. Dark Heresy — The Inquisitor's Handbook, PDF p. 185. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Short-duration combat speed/energy boost and post-use fatigue crash"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Lathe Blade": {
-  "kind": "noncombat",
-  "tier": 3,
-  "sha256": [
-   "9495661ac7a0f0706ca7936bbd7be881148bbbcc7ce62f0af2d6f3cf283710f2"
-  ],
-  "record": {
-   "name": "Lathe Blade",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "149",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Very Rare Lathe-world alloy melee weapon upgrade (2,500+ Thrones) conferring exceptional balance, edge, and penetration."
-   ],
-   "fields": {
-    "cost_thrones": 2500,
-    "weapon_upgrade": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Lathe Blade",
-    "sha256": "9495661ac7a0f0706ca7936bbd7be881148bbbcc7ce62f0af2d6f3cf283710f2"
-   }
-  },
-  "gurps": {
-   "trait": "Lathe Blade Upgrade (TL11^ exotic-alloy blade metallurgy)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Lathe Blade Upgrade (TL11^ exotic-alloy blade metallurgy)."
-  },
-  "basis": [
-   "Gear queue rank 131. Dark Heresy — The Inquisitor's Handbook, PDF p. 149. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Melee weapon upgrade modifying weapon profile/Pen/Balanced"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Laud Hailer": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "e4caad678708e50da641b1991d37d772b3e714fa05066698aa25d76a67bd98df"
-  ],
-  "record": {
-   "name": "Laud Hailer",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "202",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "4 kg Scarce voice-amplifying bullhorn/speaker (Laud Hailer) projecting commands over battlefield roar."
-   ],
-   "fields": {
-    "weight_kg": 4,
-    "voice_amplifier": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Laud Hailer",
-    "sha256": "e4caad678708e50da641b1991d37d772b3e714fa05066698aa25d76a67bd98df"
-   }
-  },
-  "gurps": {
-   "trait": "Laud Hailer (TL7+ tactical megaphone, 8.8 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Laud Hailer (TL7+ tactical megaphone, 8.8 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 132. Only War — Core Rulebook, PDF p. 202. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Long-range Command/Intimidation voice projection"
-  ]
- },
- "wh40krp_gear|Black Crusade — Tome of Excess|Manic": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "94e0820cac8a69a8655fc72889919cf7e05c90c74ff3c69ba6581e01389e017c"
-  ],
-  "record": {
-   "name": "Manic",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Tome of Excess",
-   "page": "42",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Average Slaaneshi stimulant inducing exaggerated mania and boundless reckless energy."
-   ],
-   "fields": {
-    "stimulant_drug": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Tome of Excess",
-    "name": "Manic",
-    "sha256": "94e0820cac8a69a8655fc72889919cf7e05c90c74ff3c69ba6581e01389e017c"
-   }
-  },
-  "gurps": {
-   "trait": "Manic Stimulant (Slaaneshi euphoric upper)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Manic Stimulant (Slaaneshi euphoric upper)."
-  },
-  "basis": [
-   "Gear queue rank 135. Black Crusade — Tome of Excess, PDF p. 42. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Temporary euphoric energy boost and manic side effects"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Mantrap": {
-  "kind": "noncombat",
-  "tier": 6,
-  "sha256": [
-   "c340f65da05ed6fa1f497092b767211ebbc900a2acda9285005fb9cb419dfbe3"
-  ],
-  "record": {
-   "name": "Mantrap",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "202",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "2 kg Plentiful portable hinged steel jaw trap deployed to snare advancing infantry/Orks."
-   ],
-   "fields": {
-    "weight_kg": 2,
-    "snare_trap": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Mantrap",
-    "sha256": "c340f65da05ed6fa1f497092b767211ebbc900a2acda9285005fb9cb419dfbe3"
-   }
-  },
-  "gurps": {
-   "trait": "Mantrap (TL5+ hinged steel bear-trap, 4.4 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Mantrap (TL5+ hinged steel bear-trap, 4.4 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 140. Only War — Core Rulebook, PDF p. 202. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Deployed ground trap detection, damage, and immobilisation"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Mechanicus Assimilation": {
-  "kind": "noncombat",
-  "tier": 3,
-  "sha256": [
-   "fa1ddbe1e8d4349e81d9b6ebf1c70bb976e9250c25e7aa28fbcac1a2195e9d1d"
-  ],
-  "record": {
-   "name": "Mechanicus Assimilation",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "193",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Extremely Rare extensive interlaced bionic body rebuild replacing major organic structures with Mechanicus machinery."
-   ],
-   "fields": {
-    "full_body_cybernetic": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Mechanicus Assimilation",
-    "sha256": "fa1ddbe1e8d4349e81d9b6ebf1c70bb976e9250c25e7aa28fbcac1a2195e9d1d"
-   }
-  },
-  "gurps": {
-   "trait": "Mechanicus Assimilation (TL10^ extensive cyborg conversion)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Mechanicus Assimilation (TL10^ extensive cyborg conversion)."
-  },
-  "basis": [
-   "Gear queue rank 141. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Extensive cyborg Armour/Toughness/Machine trait progression"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Melta Gel": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "f3f2e41c2e8afa139475018b348942de9d422347c03c9f2e981dfa9e0ea36e91"
-  ],
-  "record": {
-   "name": "Melta Gel",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "166",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Rare sticky breaching paste (200 Thrones) ignited by electric spark to burn rapidly through bulkheads and hatches."
-   ],
-   "fields": {
-    "cost_thrones": 200,
-    "breaching_paste": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Melta Gel",
-    "sha256": "f3f2e41c2e8afa139475018b348942de9d422347c03c9f2e981dfa9e0ea36e91"
-   }
-  },
-  "gurps": {
-   "trait": "Melta Gel (TL10^ spark-ignited thermite breaching paste)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Melta Gel (TL10^ spark-ignited thermite breaching paste)."
-  },
-  "basis": [
-   "Gear queue rank 146. Dark Heresy — The Inquisitor's Handbook, PDF p. 166. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Thermal structural breaching damage"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Memorance Implant": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "c1db6cd3d47c1cc3f8123b5786bcb52a794edbcb2bb7b206932b2acbce77f068"
-  ],
-  "record": {
-   "name": "Memorance Implant",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "153",
-   "edition": "35",
-   "category": "sensory",
-   "verdict": [
-    "Rare neurally linked datavault and pict-capture eye implant recording and replaying viewed scenes and faces."
-   ],
-   "fields": {
-    "memory_recorder": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Memorance Implant",
-    "sha256": "c1db6cd3d47c1cc3f8123b5786bcb52a794edbcb2bb7b206932b2acbce77f068"
-   }
-  },
-  "gurps": {
-   "trait": "Memorance Implant (TL10^ neural DVR & facial-overlay eye)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Memorance Implant (TL10^ neural DVR & facial-overlay eye)."
-  },
-  "basis": [
-   "Gear queue rank 147. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Eidetic visual recording, replay, and identification overlay"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Mining Helot Augmetics": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "28fdbb454c1ef9864402bb688c53569ec27fe157141753c05c4d542bcf5fa6f4"
-  ],
-  "record": {
-   "name": "Mining Helot Augmetics",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "141",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Scarce heavy industrial forge-world helot augmetics (2,000 Thrones) built for gruelling mining/labour endurance."
-   ],
-   "fields": {
-    "cost_thrones": 2000,
-    "industrial_augmetic": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Mining Helot Augmetics",
-    "sha256": "28fdbb454c1ef9864402bb688c53569ec27fe157141753c05c4d542bcf5fa6f4"
-   }
-  },
-  "gurps": {
-   "trait": "Mining Helot Augmetics (TL9^ rugged labour cyberware)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Mining Helot Augmetics (TL9^ rugged labour cyberware)."
-  },
-  "basis": [
-   "Gear queue rank 152. Dark Heresy — The Inquisitor's Handbook, PDF p. 141. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Heavy labour lifting/endurance modifiers"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Nerve Induction Tines": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "40ff26a206efd1c7accccde6b0d44bbf5292ea2552d1a20c411111d2c69ccfeb"
-  ],
-  "record": {
-   "name": "Nerve Induction Tines",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "193",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Rare 5 cm nano-sharp retractable under-nail electrochemical spikes slicing to nerve clusters for interrogation or stun."
-   ],
-   "fields": {
-    "concealed_nerve_tines": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Nerve Induction Tines",
-    "sha256": "40ff26a206efd1c7accccde6b0d44bbf5292ea2552d1a20c411111d2c69ccfeb"
-   }
-  },
-  "gurps": {
-   "trait": "Nerve Induction Tines (TL10^ under-nail electro-probes)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Nerve Induction Tines (TL10^ under-nail electro-probes)."
-  },
-  "basis": [
-   "Gear queue rank 159. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Interrogation bonus and close-contact nerve-shock attack"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Night Dust": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "c25932a957bc3b128d07f62245fbac1f9821835741872b26e9c02477324feaff"
-  ],
-  "record": {
-   "name": "Night Dust",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "132",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Very Rare Dusk Nightwing narcotic dust (25 Thrones) lulling victims into a nightmarish stupor."
-   ],
-   "fields": {
-    "cost_thrones": 25,
-    "narcotic_dust": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Night Dust",
-    "sha256": "c25932a957bc3b128d07f62245fbac1f9821835741872b26e9c02477324feaff"
-   }
-  },
-  "gurps": {
-   "trait": "Night Dust (Xeno-derived soporific nightmare dust)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Night Dust (Xeno-derived soporific nightmare dust)."
-  },
-  "basis": [
-   "Gear queue rank 161. Dark Heresy — The Inquisitor's Handbook, PDF p. 132. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Inhaled Toughness test vs nightmarish stupor"
-  ]
- },
- "wh40krp_gear|Black Crusade — Tome of Excess|Nightmare Choir": {
-  "kind": "noncombat",
-  "tier": 2,
-  "sha256": [
-   "5cf0ac50b60986ad26217bb590a57ec836a926122e5d6c48c80fea86b757d6aa"
-  ],
-  "record": {
-   "name": "Nightmare Choir",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Tome of Excess",
-   "page": "41",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "12 kg Near Unique Slaaneshi harness-mounted Warp pipe-organ unleashing maddening sonic/psychic symphonies."
-   ],
-   "fields": {
-    "weight_kg": 12,
-    "sonic_warp_organ": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Tome of Excess",
-    "name": "Nightmare Choir",
-    "sha256": "5cf0ac50b60986ad26217bb590a57ec836a926122e5d6c48c80fea86b757d6aa"
-   }
-  },
-  "gurps": {
-   "trait": "Nightmare Choir (Slaaneshi backpack Warp pipe-organ, 26.4 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Nightmare Choir (Slaaneshi backpack Warp pipe-organ, 26.4 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 162. Black Crusade — Tome of Excess, PDF p. 41. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Area sonic/Warp madness aura and Fear/Willpower checks"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Null Rod": {
-  "kind": "noncombat",
-  "tier": 2,
-  "sha256": [
-   "a88c03b1249cdade587c0dd708da7dedace2b53a386bc390715338e26338e4ec"
-  ],
-  "record": {
-   "name": "Null Rod",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "187",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "1 kg Near Unique anti-psychic black rod projecting a localised psychic dampening field disrupting nearby psykers."
-   ],
-   "fields": {
-    "weight_kg": 1,
-    "anti_psychic_rod": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Null Rod",
-    "sha256": "a88c03b1249cdade587c0dd708da7dedace2b53a386bc390715338e26338e4ec"
-   }
-  },
-  "gurps": {
-   "trait": "Null Rod (TL11^ archeotech anti-psyker dampening baton, 2.2 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Null Rod (TL11^ archeotech anti-psyker dampening baton, 2.2 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 163. Black Crusade — Core Rulebook, PDF p. 187. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Area psychic dampening penalty and melee shock/null profile"
-  ]
- },
- "wh40krp_gear|Only War — Hammer of the Emperor|Ocular Sight": {
-  "kind": "noncombat",
-  "tier": 3,
-  "sha256": [
-   "edeee196292b35964359bb266a9822c0767b67369852a639a2ec9a2aa6ea1348"
-  ],
-  "record": {
-   "name": "Ocular Sight",
-   "family": "wh40krp_gear",
-   "book": "Only War — Hammer of the Emperor",
-   "page": "127",
-   "edition": "35",
-   "category": "sensory",
-   "verdict": [
-    "Extremely Rare ballistic-calibrated cybernetic eye replacement tailored for sharpshooters."
-   ],
-   "fields": {
-    "ballistic_cyber_eye": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Hammer of the Emperor",
-    "name": "Ocular Sight",
-    "sha256": "edeee196292b35964359bb266a9822c0767b67369852a639a2ec9a2aa6ea1348"
-   }
-  },
-  "gurps": {
-   "trait": "Ocular Sight (TL10^ ballistic-calibrated bionic eye)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Ocular Sight (TL10^ ballistic-calibrated bionic eye)."
-  },
-  "basis": [
-   "Gear queue rank 167. Only War — Hammer of the Emperor, PDF p. 127. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Ranged Aim/Ballistic Skill targeting bonuses"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Radical's Handbook|Ork Pulsa-Mine": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "b434d1881aa637e6badf3f7a403e4f9e5d2d3d5baab3e17d5423c8a0a59fce83"
-  ],
-  "record": {
-   "name": "Ork Pulsa-Mine",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Radical's Handbook",
-   "page": "204",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "20 kg Very Rare Ork spherical ambush mine (2,000 Thrones) emitting concussive shock-pulses to disrupt enemy formations."
-   ],
-   "fields": {
-    "weight_kg": 20,
-    "cost_thrones": 2000,
-    "ork_mine": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Radical's Handbook",
-    "name": "Ork Pulsa-Mine",
-    "sha256": "b434d1881aa637e6badf3f7a403e4f9e5d2d3d5baab3e17d5423c8a0a59fce83"
-   }
-  },
-  "gurps": {
-   "trait": "Ork Pulsa-Mine (Ork shockwave disruption mine, 44 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Ork Pulsa-Mine (Ork shockwave disruption mine, 44 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 172. Dark Heresy — The Radical's Handbook, PDF p. 204. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Area concussive shockwave disruption and Toughness/Knockdown tests"
-  ]
- },
- "wh40krp_gear|Black Crusade — Tome of Excess|Pendant of Slaanesh": {
-  "kind": "noncombat",
-  "tier": 2,
-  "sha256": [
-   "7abec4aa51ac5c351ae522d149f664665af74aab6cf40c8f6baad454917a317b"
-  ],
-  "record": {
-   "name": "Pendant of Slaanesh",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Tome of Excess",
-   "page": "41",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Extremely Rare Slaaneshi parasitic chest-burrowing talisman pulsing with unholy restorative/empowering energy whenever wounded."
-   ],
-   "fields": {
-    "slaaneshi_relic": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Tome of Excess",
-    "name": "Pendant of Slaanesh",
-    "sha256": "7abec4aa51ac5c351ae522d149f664665af74aab6cf40c8f6baad454917a317b"
-   }
-  },
-  "gurps": {
-   "trait": "Pendant of Slaanesh (Parasitic pain-powered Chaos talisman)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Pendant of Slaanesh (Parasitic pain-powered Chaos talisman)."
-  },
-  "basis": [
-   "Gear queue rank 173. Black Crusade — Tome of Excess, PDF p. 41. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "On-wound reactive unholy empowerment/protection trigger"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Poi-Savant": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "361b1c37f125251ee37ed33020ec0f4af55fd1f7de78a26ee2937a378fc19148"
-  ],
-  "record": {
-   "name": "Poi-Savant",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "155",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "Rare frontier bio-scanner (300 Thrones) analysing alien flora/fauna edibility and detecting toxins."
-   ],
-   "fields": {
-    "cost_thrones": 300,
-    "toxin_scanner": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Poi-Savant",
-    "sha256": "361b1c37f125251ee37ed33020ec0f4af55fd1f7de78a26ee2937a378fc19148"
-   }
-  },
-  "gurps": {
-   "trait": "Poi-Savant (TL9^ portable xeno-food/toxin analyser)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Poi-Savant (TL9^ portable xeno-food/toxin analyser)."
-  },
-  "basis": [
-   "Gear queue rank 176. Dark Heresy — The Inquisitor's Handbook, PDF p. 155. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Automated toxin/edibility analysis check"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Polygum": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "8ad668c50dacac37605d9fbdd84f0bc941d8bbeaa530b97cd152c6f5e9cb087b"
-  ],
-  "record": {
-   "name": "Polygum",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "156",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Very Rare versatile Ganf Magna forest resin (75 Thrones) usable as adhesive, sealant, or improvised field compound."
-   ],
-   "fields": {
-    "cost_thrones": 75,
-    "versatile_resin": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Polygum",
-    "sha256": "8ad668c50dacac37605d9fbdd84f0bc941d8bbeaa530b97cd152c6f5e9cb087b"
-   }
-  },
-  "gurps": {
-   "trait": "Polygum (Exotic multi-purpose adhesive/sealant resin)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Polygum (Exotic multi-purpose adhesive/sealant resin)."
-  },
-  "basis": [
-   "Gear queue rank 177. Dark Heresy — The Inquisitor's Handbook, PDF p. 156. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Improvised sealing, binding, and utility applications"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Promethium": {
-  "kind": "noncombat",
-  "tier": 6,
-  "sha256": [
-   "61b955cd4c656bf817813c30f9839d6cbcf878fa5197673218782c41fa4adead"
-  ],
-  "record": {
-   "name": "Promethium",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "187",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "1 kg Average petrochemical incendiary fuel powering Imperial flamers and burning even underwater/vacuum."
-   ],
-   "fields": {
-    "weight_kg": 1,
-    "incendiary_fuel": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Promethium",
-    "sha256": "61b955cd4c656bf817813c30f9839d6cbcf878fa5197673218782c41fa4adead"
-   }
-  },
-  "gurps": {
-   "trait": "Promethium Fuel Canister (TL9^ hyper-flammable gel fuel, 2.2 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Promethium Fuel Canister (TL9^ hyper-flammable gel fuel, 2.2 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 181. Black Crusade — Core Rulebook, PDF p. 187. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Flamer ammunition refill and improvised incendiary hazard"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Psy-Tracker": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "c71bf75579197cc27f77f52f7e1fabea88adf31615cae6b32022a62c53dab6de"
-  ],
-  "record": {
-   "name": "Psy-Tracker",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "192",
-   "edition": "35",
-   "category": "sensory",
-   "verdict": [
-    "1.5 kg Rare aetherscope scanner (1,000 Thrones) monitoring Warp disturbances and tracking active psychic signatures."
-   ],
-   "fields": {
-    "weight_kg": 1.5,
-    "cost_thrones": 1000,
-    "psychic_scanner": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Psy-Tracker",
-    "sha256": "c71bf75579197cc27f77f52f7e1fabea88adf31615cae6b32022a62c53dab6de"
-   }
-  },
-  "gurps": {
-   "trait": "Psy-Tracker Aetherscope (TL10^ psychic-signature scanner, 3.3 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Psy-Tracker Aetherscope (TL10^ psychic-signature scanner, 3.3 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 184. Dark Heresy — The Inquisitor's Handbook, PDF p. 192. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Psyniscience/Tech-Use psychic detection and tracking range"
-  ]
- },
- "wh40krp_gear|Black Crusade — Tome of Fate|Q’Sal Crystal Spire": {
-  "kind": "noncombat",
-  "tier": 3,
-  "sha256": [
-   "f5aba7a96d6365342a1d09a93823f2c413b5d76b9fd881cd902b7c7ebd8aff36"
-  ],
-  "record": {
-   "name": "Q’Sal Crystal Spire",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Tome of Fate",
-   "page": "42",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "18 kg Very Rare Q Sal runed blue crystal shard thinning the barrier between Realspace and the Immaterium when activated."
-   ],
-   "fields": {
-    "weight_kg": 18,
-    "warp_thinning_spire": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Tome of Fate",
-    "name": "Q’Sal Crystal Spire",
-    "sha256": "f5aba7a96d6365342a1d09a93823f2c413b5d76b9fd881cd902b7c7ebd8aff36"
-   }
-  },
-  "gurps": {
-   "trait": "Q Sal Crystal Spire (Sorcerous Warp-thinning focus, 39.6 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Q Sal Crystal Spire (Sorcerous Warp-thinning focus, 39.6 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 185. Black Crusade — Tome of Fate, PDF p. 42. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Area Warp-barrier thinning and psychic power amplification"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Rainbow": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "bc8acc3a841c4467c591485abe8b28fa6c941e99dcdffd86d6fb370a467184ba"
-  ],
-  "record": {
-   "name": "Rainbow",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "185",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Rare all-in-one battlefield panacea injection (75 Thrones) combining coagulant, broad-spectrum antidote, and immune booster with side-effect risk."
-   ],
-   "fields": {
-    "cost_thrones": 75,
-    "panacea_stim": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Rainbow",
-    "sha256": "bc8acc3a841c4467c591485abe8b28fa6c941e99dcdffd86d6fb370a467184ba"
-   }
-  },
-  "gurps": {
-   "trait": "Rainbow Broad-Spectrum Injector (TL10^ multi-antidote stim)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Rainbow Broad-Spectrum Injector (TL10^ multi-antidote stim)."
-  },
-  "basis": [
-   "Gear queue rank 186. Dark Heresy — The Inquisitor's Handbook, PDF p. 185. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Broad-spectrum poison/radiation/bleeding treatment and overdose risk"
-  ]
- },
- "wh40krp_gear|Black Crusade — Tome of Excess|Rapturous Standard": {
-  "kind": "noncombat",
-  "tier": 2,
-  "sha256": [
-   "5a3ed82c248a9418188f325c0a81bfed91be4417a11d84d8506f607addd4560e"
-  ],
-  "record": {
-   "name": "Rapturous Standard",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Tome of Excess",
-   "page": "41",
-   "edition": "35",
-   "category": "social",
-   "verdict": [
-    "4 kg Extremely Rare Slaaneshi battle standard overwhelming nearby Chaos allies with fearless euphoria and invincibility."
-   ],
-   "fields": {
-    "weight_kg": 4,
-    "battle_standard": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Tome of Excess",
-    "name": "Rapturous Standard",
-    "sha256": "5a3ed82c248a9418188f325c0a81bfed91be4417a11d84d8506f607addd4560e"
-   }
-  },
-  "gurps": {
-   "trait": "Rapturous Standard (Slaaneshi morale banner, 8.8 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Rapturous Standard (Slaaneshi morale banner, 8.8 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 187. Black Crusade — Tome of Excess, PDF p. 41. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Area ally Fear/morale immunity banner aura"
-  ]
- },
- "wh40krp_gear|Deathwatch — Core Rulebook|Restraints": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "c36a0f44fac24507303892c198cc00ceb801412cb540af54b0926de65388dc6c"
-  ],
-  "record": {
-   "name": "Restraints",
-   "family": "wh40krp_gear",
-   "book": "Deathwatch — Core Rulebook",
-   "page": "175",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "4 kg Deathwatch self-sizing prisoner shackles (Req 10) engineered to secure human and xenos captives."
-   ],
-   "fields": {
-    "weight_kg": 4,
-    "req": 10,
-    "restraints": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Deathwatch — Core Rulebook",
-    "name": "Restraints",
-    "sha256": "c36a0f44fac24507303892c198cc00ceb801412cb540af54b0926de65388dc6c"
-   }
-  },
-  "gurps": {
-   "trait": "Deathwatch Restraints (TL10^ heavy prisoner manacles, 8.8 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Deathwatch Restraints (TL10^ heavy prisoner manacles, 8.8 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 200. Deathwatch — Core Rulebook, PDF p. 175. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Escape Artist / Strength break-free DC for captives"
-  ]
- },
- "wh40krp_gear|Deathwatch — Core Rulebook|Resuscitex": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "d5c90e6432e41cf8fbd681f14d696293aaabf653ce5d14df2a558e6b45649a85"
-  ],
-  "record": {
-   "name": "Resuscitex",
-   "family": "wh40krp_gear",
-   "book": "Deathwatch — Core Rulebook",
-   "page": "173",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Deathwatch resuscitation stimm (Req 5) immediately waking an unconscious comrade and capping excess Fatigue to TB."
-   ],
-   "fields": {
-    "req": 5,
-    "revives_unconscious": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Deathwatch — Core Rulebook",
-    "name": "Resuscitex",
-    "sha256": "d5c90e6432e41cf8fbd681f14d696293aaabf653ce5d14df2a558e6b45649a85"
-   }
-  },
-  "gurps": {
-   "trait": "Resuscitex Revival Stimm (TL10^ battlefield resuscitation injector)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Resuscitex Revival Stimm (TL10^ battlefield resuscitation injector)."
-  },
-  "basis": [
-   "Gear queue rank 201. Deathwatch — Core Rulebook, PDF p. 173. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Immediate unconsciousness revival and Fatigue reduction"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Sacred Machine Oil": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "76090ae3c7e807f59e7a3fc5ef133244064a674d650bd74fed78b3e4bb666ee2"
-  ],
-  "record": {
-   "name": "Sacred Machine Oil",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "149",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Very Rare Omnissiah-blessed machine oil (150 Thrones): Full Action application renders a weapon immune to Jamming."
-   ],
-   "fields": {
-    "cost_thrones": 150,
-    "action": "full",
-    "prevents_jamming": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Sacred Machine Oil",
-    "sha256": "76090ae3c7e807f59e7a3fc5ef133244064a674d650bd74fed78b3e4bb666ee2"
-   }
-  },
-  "gurps": {
-   "trait": "Sacred Machine Oil (Anointed anti-jamming lubricant)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Sacred Machine Oil (Anointed anti-jamming lubricant)."
-  },
-  "basis": [
-   "Gear queue rank 202. Dark Heresy — Core Rulebook, PDF p. 149. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Full-action weapon Jamming immunity"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Blood of Martyrs|Sarissa": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "316fe53bbd8283c7bd77bf785a5758463233c32db4a4096eef7870e3a555d29c"
-  ],
-  "record": {
-   "name": "Sarissa",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Blood of Martyrs",
-   "page": "121",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "+2 kg Rare Sororitas bolter-mounted spiked bayonet blade (50 Thrones) functioning as a close-combat axe without switching weapons."
-   ],
-   "fields": {
-    "weight_kg": 2,
-    "cost_thrones": 50,
-    "bolter_bayonet": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Blood of Martyrs",
-    "name": "Sarissa",
-    "sha256": "316fe53bbd8283c7bd77bf785a5758463233c32db4a4096eef7870e3a555d29c"
-   }
-  },
-  "gurps": {
-   "trait": "Sororitas Sarissa (Heavy bolter-mounted axe-bayonet, 4.4 lbs)",
-   "points": 0,
-   "note": "GURPS 4e equipment/cyberware (0 CP as gear): Sororitas Sarissa (Heavy bolter-mounted axe-bayonet, 4.4 lbs)."
-  },
-  "basis": [
-   "Gear queue rank 205. Dark Heresy — Blood of Martyrs, PDF p. 121. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
-  ],
-  "omitted": [
-   "Mounted melee axe profile on a bolter"
-  ]
- }
+  },
+  "wh40krp_gear|Black Crusade — Tome of Fate|Golden Eye of Tzeentch": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "97a6dbce2bd82d3ce20bf22abbd572aedcb58045eb9ac5011b71507e9fd7170d"
+    ],
+    "record": {
+      "name": "Golden Eye of Tzeentch",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Tome of Fate",
+      "page": "42",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "Extremely Rare fossilised Tzeentchian daemon eye allowing the bearer to peer beyond mortal realms of life and death."
+      ],
+      "fields": {
+        "tzeentchian_relic": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Tome of Fate",
+        "name": "Golden Eye of Tzeentch",
+        "sha256": "97a6dbce2bd82d3ce20bf22abbd572aedcb58045eb9ac5011b71507e9fd7170d"
+      }
+    },
+    "gurps": {
+      "trait": "Golden Eye of Tzeentch (Chaos scrying relic)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Golden Eye of Tzeentch (Chaos scrying relic)."
+    },
+    "basis": [
+      "Gear queue rank 100. Black Crusade — Tome of Fate, PDF p. 42. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Supernatural Warp/spirit vision and Tzeentchian side effects"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Grapnel & Line": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "9d9b10e3f9de91538277726e0990a5d320a282d9c939b3366d2a0917d439d73f"
+    ],
+    "record": {
+      "name": "Grapnel & Line",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "187",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "2 kg Average gas-gun grapnel launcher with 100 m coiled line for scaling vertical surfaces and rooftops."
+      ],
+      "fields": {
+        "weight_kg": 2,
+        "line_length_m": 100
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Grapnel & Line",
+        "sha256": "9d9b10e3f9de91538277726e0990a5d320a282d9c939b3366d2a0917d439d73f"
+      }
+    },
+    "gurps": {
+      "trait": "Grapnel & 100m Line (TL8+ climbing launcher, 4.4 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Grapnel & 100m Line (TL8+ climbing launcher, 4.4 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 101. Black Crusade — Core Rulebook, PDF p. 187. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "100m vertical grapnel launch and climbing checks"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Grapplehawk": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "f45067dbd177f1915d16022324a783145bec8fd86f3896b8167e863142413f94"
+    ],
+    "record": {
+      "name": "Grapplehawk",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "144",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "Very Rare Arbites/bounty-hunter avian cyber-familiar capable of aerial scouting and target pursuit/restraint."
+      ],
+      "fields": {
+        "cyber_familiar": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Grapplehawk",
+        "sha256": "f45067dbd177f1915d16022324a783145bec8fd86f3896b8167e863142413f94"
+      }
+    },
+    "gurps": {
+      "trait": "Grapplehawk (TL10^ avian cyber-familiar drone)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Grapplehawk (TL10^ avian cyber-familiar drone)."
+    },
+    "basis": [
+      "Gear queue rank 102. Rogue Trader — Core Rulebook, PDF p. 144. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Autonomous cyber-familiar scouting and pursuit stat block"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Halo": {
+    "kind": "noncombat",
+    "tier": 6,
+    "sha256": [
+      "a805f428fa7f6528e0af24ee746f98721042d335035cb62811cb12e0d893cb31"
+    ],
+    "record": {
+      "name": "Halo",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "185",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Common Penal Legion compliance sedative (100 Thrones) inducing fanatic compliance and suppressing battlefield panic."
+      ],
+      "fields": {
+        "cost_thrones": 100,
+        "compliance_drug": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Halo",
+        "sha256": "a805f428fa7f6528e0af24ee746f98721042d335035cb62811cb12e0d893cb31"
+      }
+    },
+    "gurps": {
+      "trait": "Halo Indoctrination Sedative (TL9^ compliance drug)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Halo Indoctrination Sedative (TL9^ compliance drug)."
+    },
+    "basis": [
+      "Gear queue rank 107. Dark Heresy — The Inquisitor's Handbook, PDF p. 185. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Compliance/morale suppression and penal indoctrination effects"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Hand-Held Targeter": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "b49811ca67b998185b30799216f44ec577a9ff3ea3a53b78ffe29455da940c12"
+    ],
+    "record": {
+      "name": "Hand-Held Targeter",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "202",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "0.5 kg Scarce optical rangefinder and ballistic prediction viewer aiding ranged targeting and spotting."
+      ],
+      "fields": {
+        "weight_kg": 0.5,
+        "rangefinder": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Hand-Held Targeter",
+        "sha256": "b49811ca67b998185b30799216f44ec577a9ff3ea3a53b78ffe29455da940c12"
+      }
+    },
+    "gurps": {
+      "trait": "Hand-Held Targeter (TL9^ laser rangefinder/ballistic scope, 1.1 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Hand-Held Targeter (TL9^ laser rangefinder/ballistic scope, 1.1 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 108. Only War — Core Rulebook, PDF p. 202. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Optical zoom rangefinding and ballistic prediction bonus"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Haze": {
+    "kind": "noncombat",
+    "tier": 6,
+    "sha256": [
+      "08e9ad30773d6501f48d9bdf845351670638c6093752685da7d6a1fbd5ca34ac"
+    ],
+    "record": {
+      "name": "Haze",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Hostile Acquisitions",
+      "page": "68",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Rare Calixian inhaled/ingested narcotic producing an addictive hallucinogenic delirium."
+      ],
+      "fields": {
+        "narcotic": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Hostile Acquisitions",
+        "name": "Haze",
+        "sha256": "08e9ad30773d6501f48d9bdf845351670638c6093752685da7d6a1fbd5ca34ac"
+      }
+    },
+    "gurps": {
+      "trait": "Haze Narcotic (Illicit delirium drug)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Haze Narcotic (Illicit delirium drug)."
+    },
+    "basis": [
+      "Gear queue rank 109. Rogue Trader — Hostile Acquisitions, PDF p. 68. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Addictive delirium state and withdrawal penalties"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Helmet Augmentations": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "647587c7f6be031300f1a1b8dc0c49169afa269526e63ad794a48501a8d3d742"
+    ],
+    "record": {
+      "name": "Helmet Augmentations",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "189",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "1 kg Rare helmet upgrade suite adding vox links, targeting feeds, visual augmentations, and combat data readouts."
+      ],
+      "fields": {
+        "weight_kg": 1,
+        "helmet_upgrade": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Helmet Augmentations",
+        "sha256": "647587c7f6be031300f1a1b8dc0c49169afa269526e63ad794a48501a8d3d742"
+      }
+    },
+    "gurps": {
+      "trait": "Helmet Augmentations (TL10^ HUD/vox/sensor helmet package, 2.2 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Helmet Augmentations (TL10^ HUD/vox/sensor helmet package, 2.2 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 110. Black Crusade — Core Rulebook, PDF p. 189. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Modular vox/targeting/visual helmet sub-upgrades"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Hermetic Infusion": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "aa861487f7325c2d9baedb16b4ca388654603aeb9e17aa456a0fc4e950412150"
+    ],
+    "record": {
+      "name": "Hermetic Infusion",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "141",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Common Mechanicus biomechanical blood-replacement serum infusing microscopic homunculi for heightened physiological resilience."
+      ],
+      "fields": {
+        "blood_replacement": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Hermetic Infusion",
+        "sha256": "aa861487f7325c2d9baedb16b4ca388654603aeb9e17aa456a0fc4e950412150"
+      }
+    },
+    "gurps": {
+      "trait": "Hermetic Infusion (TL10^ biomechanical blood serum)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Hermetic Infusion (TL10^ biomechanical blood serum)."
+    },
+    "basis": [
+      "Gear queue rank 111. Dark Heresy — The Inquisitor's Handbook, PDF p. 141. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Toxin/bleeding/environmental resistance from synthetic blood"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|High Provender": {
+    "kind": "noncombat",
+    "tier": 6,
+    "sha256": [
+      "290825491964bac17a73c5c9f59f3aaf63ed135ab51ded6ca15c40447f0bb711"
+    ],
+    "record": {
+      "name": "High Provender",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "143",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Very Rare Imperial noble luxury delicacies (unprocessed exotic meats, death-world fruits, private hydroponic grains)."
+      ],
+      "fields": {
+        "luxury_consumable": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "High Provender",
+        "sha256": "290825491964bac17a73c5c9f59f3aaf63ed135ab51ded6ca15c40447f0bb711"
+      }
+    },
+    "gurps": {
+      "trait": "High Provender (Noble luxury rations)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): High Provender (Noble luxury rations)."
+    },
+    "basis": [
+      "Gear queue rank 112. Rogue Trader — Core Rulebook, PDF p. 143. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Social prestige/hospitality bonus"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Holo-Projector": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "03e78c18f8895eef04a8fa215fc740883f97ebd26536f19fda1f18da34f46e3f"
+    ],
+    "record": {
+      "name": "Holo-Projector",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "149",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "40 kg Scarce brass-cased briefing holo-projector (3,000 Thrones) displaying 3D tactical/archival projections."
+      ],
+      "fields": {
+        "weight_kg": 40,
+        "cost_thrones": 3000
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Holo-Projector",
+        "sha256": "03e78c18f8895eef04a8fa215fc740883f97ebd26536f19fda1f18da34f46e3f"
+      }
+    },
+    "gurps": {
+      "trait": "Holo-Projector (TL10^ 3D briefing table, 88 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Holo-Projector (TL10^ 3D briefing table, 88 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 113. Dark Heresy — The Inquisitor's Handbook, PDF p. 149. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "3D holographic projection display utility"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Tome of Blood|Horn of Chaos": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "e7d4d9b9eafd9f28ab24d424a3480fe2a744ca3cf0c483c86064f18bfd413ef3"
+    ],
+    "record": {
+      "name": "Horn of Chaos",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Tome of Blood",
+      "page": "46",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "4 kg Extremely Rare daemonic aetheric war-horn inspiring Chaos allies and shaking mortal morale when sounded."
+      ],
+      "fields": {
+        "weight_kg": 4,
+        "daemonic_horn": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Tome of Blood",
+        "name": "Horn of Chaos",
+        "sha256": "e7d4d9b9eafd9f28ab24d424a3480fe2a744ca3cf0c483c86064f18bfd413ef3"
+      }
+    },
+    "gurps": {
+      "trait": "Horn of Chaos (Daemonic morale war-horn, 8.8 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Horn of Chaos (Daemonic morale war-horn, 8.8 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 114. Black Crusade — Tome of Blood, PDF p. 46. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Area sonic/Warp morale buff and enemy Fear check"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — Blood of Martyrs|Hospitaller Medicae Tools": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "49f6d4d8cc14c22d911a9f0c63acc831edf0ca33a41d2a22cf8fc3b06744ff55"
+    ],
+    "record": {
+      "name": "Hospitaller Medicae Tools",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Blood of Martyrs",
+      "page": "121",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "10 kg Issued Only Order Hospitaller battlefield medical kit with sacred oils, unguents, and advanced surgical gear."
+      ],
+      "fields": {
+        "weight_kg": 10,
+        "hospitaller_kit": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Blood of Martyrs",
+        "name": "Hospitaller Medicae Tools",
+        "sha256": "49f6d4d8cc14c22d911a9f0c63acc831edf0ca33a41d2a22cf8fc3b06744ff55"
+      }
+    },
+    "gurps": {
+      "trait": "Hospitaller Medicae Tools (TL10^ masterwork surgical kit, 22 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Hospitaller Medicae Tools (TL10^ masterwork surgical kit, 22 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 115. Dark Heresy — Blood of Martyrs, PDF p. 121. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Masterwork Medicae/Heal battlefield surgery bonuses"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Hyper-Density Penetrators": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "b98975dba5735d2f40a3be3e9494783518fe416648690688f6c8b9a9aae2be25"
+    ],
+    "record": {
+      "name": "Hyper-Density Penetrators",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "149",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Rare Lathe-alloy hyper-dense solid-projectile ammunition (100 Thrones each) inflicting heightened tissue/armour penetration."
+      ],
+      "fields": {
+        "cost_thrones": 100,
+        "special_ammo": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Hyper-Density Penetrators",
+        "sha256": "b98975dba5735d2f40a3be3e9494783518fe416648690688f6c8b9a9aae2be25"
+      }
+    },
+    "gurps": {
+      "trait": "Hyper-Density Penetrators (TL10^ dense-alloy AP rounds)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Hyper-Density Penetrators (TL10^ dense-alloy AP rounds)."
+    },
+    "basis": [
+      "Gear queue rank 116. Dark Heresy — The Inquisitor's Handbook, PDF p. 149. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Special solid-projectile weapon ammunition modifier"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Tome of Excess|Icon of Silence": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "b6cf23a301aad0f29cfd94860be4f74e2143e9ec1a8a89271da005f15ec479cd"
+    ],
+    "record": {
+      "name": "Icon of Silence",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Tome of Excess",
+      "page": "41",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "6 kg Extremely Rare Slaaneshi acoustic-nullifier relic refusing air vibration to create an eerie zone of absolute silence."
+      ],
+      "fields": {
+        "weight_kg": 6,
+        "silence_zone": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Tome of Excess",
+        "name": "Icon of Silence",
+        "sha256": "b6cf23a301aad0f29cfd94860be4f74e2143e9ec1a8a89271da005f15ec479cd"
+      }
+    },
+    "gurps": {
+      "trait": "Icon of Silence (Slaaneshi sonic-nullification relic, 13.2 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Icon of Silence (Slaaneshi sonic-nullification relic, 13.2 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 117. Black Crusade — Tome of Excess, PDF p. 41. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Area silence/anti-sonic dampening aura"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Radical's Handbook|Immateria Ward": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "ef92f44a7c7f3bcfc888b7f1950c9a261d5629b0ddc936901dd0b6a0a5077734"
+    ],
+    "record": {
+      "name": "Immateria Ward",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Radical's Handbook",
+      "page": "194",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "1 kg Very Rare radical null-field projector and cogitation core (17,000 Thrones) shielding armour/barriers against Warp intrusion."
+      ],
+      "fields": {
+        "weight_kg": 1,
+        "cost_thrones": 17000,
+        "warp_ward": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Radical's Handbook",
+        "name": "Immateria Ward",
+        "sha256": "ef92f44a7c7f3bcfc888b7f1950c9a261d5629b0ddc936901dd0b6a0a5077734"
+      }
+    },
+    "gurps": {
+      "trait": "Immateria Ward (TL11^ radical anti-Warp field core, 2.2 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Immateria Ward (TL11^ radical anti-Warp field core, 2.2 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 118. Dark Heresy — The Radical's Handbook, PDF p. 194. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Warp/psychic null-field ward integration"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Radical's Handbook|Intrusion Spirit": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "e6f15edcaf4f2ee603e0f26301ba53a5daee086496e57933929b342c75a2c294"
+    ],
+    "record": {
+      "name": "Intrusion Spirit",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Radical's Handbook",
+      "page": "159",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "0.5 kg Very Rare isolated data-slate housing an intrusion machine spirit (500 Thrones) that defeats electronic security ports."
+      ],
+      "fields": {
+        "weight_kg": 0.5,
+        "cost_thrones": 500,
+        "security_bypass": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Radical's Handbook",
+        "name": "Intrusion Spirit",
+        "sha256": "e6f15edcaf4f2ee603e0f26301ba53a5daee086496e57933929b342c75a2c294"
+      }
+    },
+    "gurps": {
+      "trait": "Intrusion Spirit (TL10^ autonomous hacking spike, 1.1 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Intrusion Spirit (TL10^ autonomous hacking spike, 1.1 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 123. Dark Heresy — The Radical's Handbook, PDF p. 159. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Electronic Security/Tech-Use bypass automation"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Isotropic Fuel Rods": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "8282021c2d122bee074d1285e3a80f2c5ec36a5134d33d47443194979a03b81d"
+    ],
+    "record": {
+      "name": "Isotropic Fuel Rods",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "149",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "10 kg Average Dark Age metre-long liquid-metal energy storage rods (5,000 Thrones) powering Imperial machinery."
+      ],
+      "fields": {
+        "weight_kg": 10,
+        "cost_thrones": 5000,
+        "power_cell": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Isotropic Fuel Rods",
+        "sha256": "8282021c2d122bee074d1285e3a80f2c5ec36a5134d33d47443194979a03b81d"
+      }
+    },
+    "gurps": {
+      "trait": "Isotropic Fuel Rods (TL10^ high-density power rods, 22 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Isotropic Fuel Rods (TL10^ high-density power rods, 22 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 124. Dark Heresy — The Inquisitor's Handbook, PDF p. 149. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "High-capacity industrial/vehicle power supply"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Kick": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "b4f6ca67bf7bc02abbbbfbed7cd10628f323c2cd30f3f2498f755bc81c903bd2"
+    ],
+    "record": {
+      "name": "Kick",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "185",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Average assault neural stimulant (75 Thrones) granting brief burst of energy followed by hours of profound fatigue."
+      ],
+      "fields": {
+        "cost_thrones": 75,
+        "assault_stim": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Kick",
+        "sha256": "b4f6ca67bf7bc02abbbbfbed7cd10628f323c2cd30f3f2498f755bc81c903bd2"
+      }
+    },
+    "gurps": {
+      "trait": "Kick Assault Stimulant (TL9^ short-burst amphetamine)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Kick Assault Stimulant (TL9^ short-burst amphetamine)."
+    },
+    "basis": [
+      "Gear queue rank 127. Dark Heresy — The Inquisitor's Handbook, PDF p. 185. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Short-duration combat speed/energy boost and post-use fatigue crash"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Lathe Blade": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "9495661ac7a0f0706ca7936bbd7be881148bbbcc7ce62f0af2d6f3cf283710f2"
+    ],
+    "record": {
+      "name": "Lathe Blade",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "149",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Very Rare Lathe-world alloy melee weapon upgrade (2,500+ Thrones) conferring exceptional balance, edge, and penetration."
+      ],
+      "fields": {
+        "cost_thrones": 2500,
+        "weapon_upgrade": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Lathe Blade",
+        "sha256": "9495661ac7a0f0706ca7936bbd7be881148bbbcc7ce62f0af2d6f3cf283710f2"
+      }
+    },
+    "gurps": {
+      "trait": "Lathe Blade Upgrade (TL11^ exotic-alloy blade metallurgy)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Lathe Blade Upgrade (TL11^ exotic-alloy blade metallurgy)."
+    },
+    "basis": [
+      "Gear queue rank 131. Dark Heresy — The Inquisitor's Handbook, PDF p. 149. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Melee weapon upgrade modifying weapon profile/Pen/Balanced"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Laud Hailer": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "e4caad678708e50da641b1991d37d772b3e714fa05066698aa25d76a67bd98df"
+    ],
+    "record": {
+      "name": "Laud Hailer",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "202",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "4 kg Scarce voice-amplifying bullhorn/speaker (Laud Hailer) projecting commands over battlefield roar."
+      ],
+      "fields": {
+        "weight_kg": 4,
+        "voice_amplifier": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Laud Hailer",
+        "sha256": "e4caad678708e50da641b1991d37d772b3e714fa05066698aa25d76a67bd98df"
+      }
+    },
+    "gurps": {
+      "trait": "Laud Hailer (TL7+ tactical megaphone, 8.8 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Laud Hailer (TL7+ tactical megaphone, 8.8 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 132. Only War — Core Rulebook, PDF p. 202. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": []
+  },
+  "wh40krp_gear|Black Crusade — Tome of Excess|Manic": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "94e0820cac8a69a8655fc72889919cf7e05c90c74ff3c69ba6581e01389e017c"
+    ],
+    "record": {
+      "name": "Manic",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Tome of Excess",
+      "page": "42",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Average Slaaneshi stimulant inducing exaggerated mania and boundless reckless energy."
+      ],
+      "fields": {
+        "stimulant_drug": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Tome of Excess",
+        "name": "Manic",
+        "sha256": "94e0820cac8a69a8655fc72889919cf7e05c90c74ff3c69ba6581e01389e017c"
+      }
+    },
+    "gurps": {
+      "trait": "Manic Stimulant (Slaaneshi euphoric upper)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Manic Stimulant (Slaaneshi euphoric upper)."
+    },
+    "basis": [
+      "Gear queue rank 135. Black Crusade — Tome of Excess, PDF p. 42. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Temporary euphoric energy boost and manic side effects"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Mantrap": {
+    "kind": "noncombat",
+    "tier": 6,
+    "sha256": [
+      "c340f65da05ed6fa1f497092b767211ebbc900a2acda9285005fb9cb419dfbe3"
+    ],
+    "record": {
+      "name": "Mantrap",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "202",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "2 kg Plentiful portable hinged steel jaw trap deployed to snare advancing infantry/Orks."
+      ],
+      "fields": {
+        "weight_kg": 2,
+        "snare_trap": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Mantrap",
+        "sha256": "c340f65da05ed6fa1f497092b767211ebbc900a2acda9285005fb9cb419dfbe3"
+      }
+    },
+    "gurps": {
+      "trait": "Mantrap (TL5+ hinged steel bear-trap, 4.4 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Mantrap (TL5+ hinged steel bear-trap, 4.4 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 140. Only War — Core Rulebook, PDF p. 202. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Deployed ground trap detection, damage, and immobilisation"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Mechanicus Assimilation": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "fa1ddbe1e8d4349e81d9b6ebf1c70bb976e9250c25e7aa28fbcac1a2195e9d1d"
+    ],
+    "record": {
+      "name": "Mechanicus Assimilation",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "193",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Extremely Rare extensive interlaced bionic body rebuild replacing major organic structures with Mechanicus machinery."
+      ],
+      "fields": {
+        "full_body_cybernetic": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Mechanicus Assimilation",
+        "sha256": "fa1ddbe1e8d4349e81d9b6ebf1c70bb976e9250c25e7aa28fbcac1a2195e9d1d"
+      }
+    },
+    "gurps": {
+      "trait": "Mechanicus Assimilation (TL10^ extensive cyborg conversion)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Mechanicus Assimilation (TL10^ extensive cyborg conversion)."
+    },
+    "basis": [
+      "Gear queue rank 141. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Extensive cyborg Armour/Toughness/Machine trait progression"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Melta Gel": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "f3f2e41c2e8afa139475018b348942de9d422347c03c9f2e981dfa9e0ea36e91"
+    ],
+    "record": {
+      "name": "Melta Gel",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "166",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Rare sticky breaching paste (200 Thrones) ignited by electric spark to burn rapidly through bulkheads and hatches."
+      ],
+      "fields": {
+        "cost_thrones": 200,
+        "breaching_paste": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Melta Gel",
+        "sha256": "f3f2e41c2e8afa139475018b348942de9d422347c03c9f2e981dfa9e0ea36e91"
+      }
+    },
+    "gurps": {
+      "trait": "Melta Gel (TL10^ spark-ignited thermite breaching paste)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Melta Gel (TL10^ spark-ignited thermite breaching paste)."
+    },
+    "basis": [
+      "Gear queue rank 146. Dark Heresy — The Inquisitor's Handbook, PDF p. 166. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Thermal structural breaching damage"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Memorance Implant": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "c1db6cd3d47c1cc3f8123b5786bcb52a794edbcb2bb7b206932b2acbce77f068"
+    ],
+    "record": {
+      "name": "Memorance Implant",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "153",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "Rare neurally linked datavault and pict-capture eye implant recording and replaying viewed scenes and faces."
+      ],
+      "fields": {
+        "memory_recorder": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Memorance Implant",
+        "sha256": "c1db6cd3d47c1cc3f8123b5786bcb52a794edbcb2bb7b206932b2acbce77f068"
+      }
+    },
+    "gurps": {
+      "trait": "Memorance Implant (TL10^ neural DVR & facial-overlay eye)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Memorance Implant (TL10^ neural DVR & facial-overlay eye)."
+    },
+    "basis": [
+      "Gear queue rank 147. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Eidetic visual recording, replay, and identification overlay"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Mining Helot Augmetics": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "28fdbb454c1ef9864402bb688c53569ec27fe157141753c05c4d542bcf5fa6f4"
+    ],
+    "record": {
+      "name": "Mining Helot Augmetics",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "141",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Scarce heavy industrial forge-world helot augmetics (2,000 Thrones) built for gruelling mining/labour endurance."
+      ],
+      "fields": {
+        "cost_thrones": 2000,
+        "industrial_augmetic": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Mining Helot Augmetics",
+        "sha256": "28fdbb454c1ef9864402bb688c53569ec27fe157141753c05c4d542bcf5fa6f4"
+      }
+    },
+    "gurps": {
+      "trait": "Mining Helot Augmetics (TL9^ rugged labour cyberware)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Mining Helot Augmetics (TL9^ rugged labour cyberware)."
+    },
+    "basis": [
+      "Gear queue rank 152. Dark Heresy — The Inquisitor's Handbook, PDF p. 141. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Heavy labour lifting/endurance modifiers"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Nerve Induction Tines": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "40ff26a206efd1c7accccde6b0d44bbf5292ea2552d1a20c411111d2c69ccfeb"
+    ],
+    "record": {
+      "name": "Nerve Induction Tines",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "193",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Rare 5 cm nano-sharp retractable under-nail electrochemical spikes slicing to nerve clusters for interrogation or stun."
+      ],
+      "fields": {
+        "concealed_nerve_tines": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Nerve Induction Tines",
+        "sha256": "40ff26a206efd1c7accccde6b0d44bbf5292ea2552d1a20c411111d2c69ccfeb"
+      }
+    },
+    "gurps": {
+      "trait": "Nerve Induction Tines (TL10^ under-nail electro-probes)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Nerve Induction Tines (TL10^ under-nail electro-probes)."
+    },
+    "basis": [
+      "Gear queue rank 159. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Interrogation bonus and close-contact nerve-shock attack"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Night Dust": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "c25932a957bc3b128d07f62245fbac1f9821835741872b26e9c02477324feaff"
+    ],
+    "record": {
+      "name": "Night Dust",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "132",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Very Rare Dusk Nightwing narcotic dust (25 Thrones) lulling victims into a nightmarish stupor."
+      ],
+      "fields": {
+        "cost_thrones": 25,
+        "narcotic_dust": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Night Dust",
+        "sha256": "c25932a957bc3b128d07f62245fbac1f9821835741872b26e9c02477324feaff"
+      }
+    },
+    "gurps": {
+      "trait": "Night Dust (Xeno-derived soporific nightmare dust)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Night Dust (Xeno-derived soporific nightmare dust)."
+    },
+    "basis": [
+      "Gear queue rank 161. Dark Heresy — The Inquisitor's Handbook, PDF p. 132. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Inhaled Toughness test vs nightmarish stupor"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Tome of Excess|Nightmare Choir": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "5cf0ac50b60986ad26217bb590a57ec836a926122e5d6c48c80fea86b757d6aa"
+    ],
+    "record": {
+      "name": "Nightmare Choir",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Tome of Excess",
+      "page": "41",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "12 kg Near Unique Slaaneshi harness-mounted Warp pipe-organ unleashing maddening sonic/psychic symphonies."
+      ],
+      "fields": {
+        "weight_kg": 12,
+        "sonic_warp_organ": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Tome of Excess",
+        "name": "Nightmare Choir",
+        "sha256": "5cf0ac50b60986ad26217bb590a57ec836a926122e5d6c48c80fea86b757d6aa"
+      }
+    },
+    "gurps": {
+      "trait": "Nightmare Choir (Slaaneshi backpack Warp pipe-organ, 26.4 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Nightmare Choir (Slaaneshi backpack Warp pipe-organ, 26.4 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 162. Black Crusade — Tome of Excess, PDF p. 41. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Area sonic/Warp madness aura and Fear/Willpower checks"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Null Rod": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "a88c03b1249cdade587c0dd708da7dedace2b53a386bc390715338e26338e4ec"
+    ],
+    "record": {
+      "name": "Null Rod",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "187",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "1 kg Near Unique anti-psychic black rod projecting a localised psychic dampening field disrupting nearby psykers."
+      ],
+      "fields": {
+        "weight_kg": 1,
+        "anti_psychic_rod": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Null Rod",
+        "sha256": "a88c03b1249cdade587c0dd708da7dedace2b53a386bc390715338e26338e4ec"
+      }
+    },
+    "gurps": {
+      "trait": "Null Rod (TL11^ archeotech anti-psyker dampening baton, 2.2 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Null Rod (TL11^ archeotech anti-psyker dampening baton, 2.2 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 163. Black Crusade — Core Rulebook, PDF p. 187. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Area psychic dampening penalty and melee shock/null profile"
+    ]
+  },
+  "wh40krp_gear|Only War — Hammer of the Emperor|Ocular Sight": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "edeee196292b35964359bb266a9822c0767b67369852a639a2ec9a2aa6ea1348"
+    ],
+    "record": {
+      "name": "Ocular Sight",
+      "family": "wh40krp_gear",
+      "book": "Only War — Hammer of the Emperor",
+      "page": "127",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "Extremely Rare ballistic-calibrated cybernetic eye replacement tailored for sharpshooters."
+      ],
+      "fields": {
+        "ballistic_cyber_eye": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Hammer of the Emperor",
+        "name": "Ocular Sight",
+        "sha256": "edeee196292b35964359bb266a9822c0767b67369852a639a2ec9a2aa6ea1348"
+      }
+    },
+    "gurps": {
+      "trait": "Ocular Sight (TL10^ ballistic-calibrated bionic eye)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Ocular Sight (TL10^ ballistic-calibrated bionic eye)."
+    },
+    "basis": [
+      "Gear queue rank 167. Only War — Hammer of the Emperor, PDF p. 127. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Ranged Aim/Ballistic Skill targeting bonuses"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Radical's Handbook|Ork Pulsa-Mine": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "b434d1881aa637e6badf3f7a403e4f9e5d2d3d5baab3e17d5423c8a0a59fce83"
+    ],
+    "record": {
+      "name": "Ork Pulsa-Mine",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Radical's Handbook",
+      "page": "204",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "20 kg Very Rare Ork spherical ambush mine (2,000 Thrones) emitting concussive shock-pulses to disrupt enemy formations."
+      ],
+      "fields": {
+        "weight_kg": 20,
+        "cost_thrones": 2000,
+        "ork_mine": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Radical's Handbook",
+        "name": "Ork Pulsa-Mine",
+        "sha256": "b434d1881aa637e6badf3f7a403e4f9e5d2d3d5baab3e17d5423c8a0a59fce83"
+      }
+    },
+    "gurps": {
+      "trait": "Ork Pulsa-Mine (Ork shockwave disruption mine, 44 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Ork Pulsa-Mine (Ork shockwave disruption mine, 44 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 172. Dark Heresy — The Radical's Handbook, PDF p. 204. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Area concussive shockwave disruption and Toughness/Knockdown tests"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Tome of Excess|Pendant of Slaanesh": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "7abec4aa51ac5c351ae522d149f664665af74aab6cf40c8f6baad454917a317b"
+    ],
+    "record": {
+      "name": "Pendant of Slaanesh",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Tome of Excess",
+      "page": "41",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Extremely Rare Slaaneshi parasitic chest-burrowing talisman pulsing with unholy restorative/empowering energy whenever wounded."
+      ],
+      "fields": {
+        "slaaneshi_relic": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Tome of Excess",
+        "name": "Pendant of Slaanesh",
+        "sha256": "7abec4aa51ac5c351ae522d149f664665af74aab6cf40c8f6baad454917a317b"
+      }
+    },
+    "gurps": {
+      "trait": "Pendant of Slaanesh (Parasitic pain-powered Chaos talisman)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Pendant of Slaanesh (Parasitic pain-powered Chaos talisman)."
+    },
+    "basis": [
+      "Gear queue rank 173. Black Crusade — Tome of Excess, PDF p. 41. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "On-wound reactive unholy empowerment/protection trigger"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Poi-Savant": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "361b1c37f125251ee37ed33020ec0f4af55fd1f7de78a26ee2937a378fc19148"
+    ],
+    "record": {
+      "name": "Poi-Savant",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "155",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "Rare frontier bio-scanner (300 Thrones) analysing alien flora/fauna edibility and detecting toxins."
+      ],
+      "fields": {
+        "cost_thrones": 300,
+        "toxin_scanner": true
+      },
+      "timing": {},
+      "effects": [
+        {
+          "op": "information",
+          "reveals": [
+            "condition",
+            "properties"
+          ]
+        }
+      ],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Poi-Savant",
+        "sha256": "361b1c37f125251ee37ed33020ec0f4af55fd1f7de78a26ee2937a378fc19148"
+      }
+    },
+    "gurps": {
+      "trait": "Poi-Savant (TL9^ portable xeno-food/toxin analyser)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Poi-Savant (TL9^ portable xeno-food/toxin analyser)."
+    },
+    "basis": [
+      "Gear queue rank 176. Dark Heresy — The Inquisitor's Handbook, PDF p. 155. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Routine (+20) Tech-Use Test and 3+ DoF false-reading rule"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Polygum": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "8ad668c50dacac37605d9fbdd84f0bc941d8bbeaa530b97cd152c6f5e9cb087b"
+    ],
+    "record": {
+      "name": "Polygum",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "156",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Very Rare versatile Ganf Magna forest resin (75 Thrones) usable as adhesive, sealant, or improvised field compound."
+      ],
+      "fields": {
+        "cost_thrones": 75,
+        "versatile_resin": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Polygum",
+        "sha256": "8ad668c50dacac37605d9fbdd84f0bc941d8bbeaa530b97cd152c6f5e9cb087b"
+      }
+    },
+    "gurps": {
+      "trait": "Polygum (Exotic multi-purpose adhesive/sealant resin)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Polygum (Exotic multi-purpose adhesive/sealant resin)."
+    },
+    "basis": [
+      "Gear queue rank 177. Dark Heresy — The Inquisitor's Handbook, PDF p. 156. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Improvised sealing, binding, and utility applications"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Promethium": {
+    "kind": "noncombat",
+    "tier": 6,
+    "sha256": [
+      "61b955cd4c656bf817813c30f9839d6cbcf878fa5197673218782c41fa4adead"
+    ],
+    "record": {
+      "name": "Promethium",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "187",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "1 kg Average petrochemical incendiary fuel powering Imperial flamers and burning even underwater/vacuum."
+      ],
+      "fields": {
+        "weight_kg": 1,
+        "incendiary_fuel": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Promethium",
+        "sha256": "61b955cd4c656bf817813c30f9839d6cbcf878fa5197673218782c41fa4adead"
+      }
+    },
+    "gurps": {
+      "trait": "Promethium Fuel Canister (TL9^ hyper-flammable gel fuel, 2.2 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Promethium Fuel Canister (TL9^ hyper-flammable gel fuel, 2.2 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 181. Black Crusade — Core Rulebook, PDF p. 187. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Flamer ammunition refill and improvised incendiary hazard"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Psy-Tracker": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "c71bf75579197cc27f77f52f7e1fabea88adf31615cae6b32022a62c53dab6de"
+    ],
+    "record": {
+      "name": "Psy-Tracker",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "192",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "1.5 kg Rare aetherscope scanner (1,000 Thrones) monitoring Warp disturbances and tracking active psychic signatures."
+      ],
+      "fields": {
+        "weight_kg": 1.5,
+        "cost_thrones": 1000,
+        "psychic_scanner": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Psy-Tracker",
+        "sha256": "c71bf75579197cc27f77f52f7e1fabea88adf31615cae6b32022a62c53dab6de"
+      }
+    },
+    "gurps": {
+      "trait": "Psy-Tracker Aetherscope (TL10^ psychic-signature scanner, 3.3 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Psy-Tracker Aetherscope (TL10^ psychic-signature scanner, 3.3 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 184. Dark Heresy — The Inquisitor's Handbook, PDF p. 192. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Psyniscience/Tech-Use psychic detection and tracking range"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Tome of Fate|Q’Sal Crystal Spire": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "f5aba7a96d6365342a1d09a93823f2c413b5d76b9fd881cd902b7c7ebd8aff36"
+    ],
+    "record": {
+      "name": "Q’Sal Crystal Spire",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Tome of Fate",
+      "page": "42",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "18 kg Very Rare Q Sal runed blue crystal shard thinning the barrier between Realspace and the Immaterium when activated."
+      ],
+      "fields": {
+        "weight_kg": 18,
+        "warp_thinning_spire": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Tome of Fate",
+        "name": "Q’Sal Crystal Spire",
+        "sha256": "f5aba7a96d6365342a1d09a93823f2c413b5d76b9fd881cd902b7c7ebd8aff36"
+      }
+    },
+    "gurps": {
+      "trait": "Q Sal Crystal Spire (Sorcerous Warp-thinning focus, 39.6 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Q Sal Crystal Spire (Sorcerous Warp-thinning focus, 39.6 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 185. Black Crusade — Tome of Fate, PDF p. 42. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Area Warp-barrier thinning and psychic power amplification"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Rainbow": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "bc8acc3a841c4467c591485abe8b28fa6c941e99dcdffd86d6fb370a467184ba"
+    ],
+    "record": {
+      "name": "Rainbow",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "185",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Rare all-in-one battlefield panacea injection (75 Thrones) combining coagulant, broad-spectrum antidote, and immune booster with side-effect risk."
+      ],
+      "fields": {
+        "cost_thrones": 75,
+        "panacea_stim": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Rainbow",
+        "sha256": "bc8acc3a841c4467c591485abe8b28fa6c941e99dcdffd86d6fb370a467184ba"
+      }
+    },
+    "gurps": {
+      "trait": "Rainbow Broad-Spectrum Injector (TL10^ multi-antidote stim)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Rainbow Broad-Spectrum Injector (TL10^ multi-antidote stim)."
+    },
+    "basis": [
+      "Gear queue rank 186. Dark Heresy — The Inquisitor's Handbook, PDF p. 185. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Broad-spectrum poison/radiation/bleeding treatment and overdose risk"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Tome of Excess|Rapturous Standard": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "5a3ed82c248a9418188f325c0a81bfed91be4417a11d84d8506f607addd4560e"
+    ],
+    "record": {
+      "name": "Rapturous Standard",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Tome of Excess",
+      "page": "41",
+      "edition": "35",
+      "category": "social",
+      "verdict": [
+        "4 kg Extremely Rare Slaaneshi battle standard overwhelming nearby Chaos allies with fearless euphoria and invincibility."
+      ],
+      "fields": {
+        "weight_kg": 4,
+        "battle_standard": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Tome of Excess",
+        "name": "Rapturous Standard",
+        "sha256": "5a3ed82c248a9418188f325c0a81bfed91be4417a11d84d8506f607addd4560e"
+      }
+    },
+    "gurps": {
+      "trait": "Rapturous Standard (Slaaneshi morale banner, 8.8 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Rapturous Standard (Slaaneshi morale banner, 8.8 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 187. Black Crusade — Tome of Excess, PDF p. 41. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Area ally Fear/morale immunity banner aura"
+    ]
+  },
+  "wh40krp_gear|Deathwatch — Core Rulebook|Restraints": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "c36a0f44fac24507303892c198cc00ceb801412cb540af54b0926de65388dc6c"
+    ],
+    "record": {
+      "name": "Restraints",
+      "family": "wh40krp_gear",
+      "book": "Deathwatch — Core Rulebook",
+      "page": "175",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "4 kg Deathwatch self-sizing prisoner shackles (Req 10) engineered to secure human and xenos captives."
+      ],
+      "fields": {
+        "weight_kg": 4,
+        "req": 10,
+        "restraints": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Deathwatch — Core Rulebook",
+        "name": "Restraints",
+        "sha256": "c36a0f44fac24507303892c198cc00ceb801412cb540af54b0926de65388dc6c"
+      }
+    },
+    "gurps": {
+      "trait": "Deathwatch Restraints (TL10^ heavy prisoner manacles, 8.8 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Deathwatch Restraints (TL10^ heavy prisoner manacles, 8.8 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 200. Deathwatch — Core Rulebook, PDF p. 175. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Escape Artist / Strength break-free DC for captives"
+    ]
+  },
+  "wh40krp_gear|Deathwatch — Core Rulebook|Resuscitex": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "d5c90e6432e41cf8fbd681f14d696293aaabf653ce5d14df2a558e6b45649a85"
+    ],
+    "record": {
+      "name": "Resuscitex",
+      "family": "wh40krp_gear",
+      "book": "Deathwatch — Core Rulebook",
+      "page": "173",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Deathwatch resuscitation stimm (Req 5) immediately waking an unconscious comrade and capping excess Fatigue to TB."
+      ],
+      "fields": {
+        "req": 5,
+        "revives_unconscious": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Deathwatch — Core Rulebook",
+        "name": "Resuscitex",
+        "sha256": "d5c90e6432e41cf8fbd681f14d696293aaabf653ce5d14df2a558e6b45649a85"
+      }
+    },
+    "gurps": {
+      "trait": "Resuscitex Revival Stimm (TL10^ battlefield resuscitation injector)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Resuscitex Revival Stimm (TL10^ battlefield resuscitation injector)."
+    },
+    "basis": [
+      "Gear queue rank 201. Deathwatch — Core Rulebook, PDF p. 173. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Immediate unconsciousness revival and Fatigue reduction"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Sacred Machine Oil": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "76090ae3c7e807f59e7a3fc5ef133244064a674d650bd74fed78b3e4bb666ee2"
+    ],
+    "record": {
+      "name": "Sacred Machine Oil",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "149",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Very Rare Omnissiah-blessed machine oil (150 Thrones): Full Action application renders a weapon immune to Jamming."
+      ],
+      "fields": {
+        "cost_thrones": 150,
+        "action": "full",
+        "prevents_jamming": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Sacred Machine Oil",
+        "sha256": "76090ae3c7e807f59e7a3fc5ef133244064a674d650bd74fed78b3e4bb666ee2"
+      }
+    },
+    "gurps": {
+      "trait": "Sacred Machine Oil (Anointed anti-jamming lubricant)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Sacred Machine Oil (Anointed anti-jamming lubricant)."
+    },
+    "basis": [
+      "Gear queue rank 202. Dark Heresy — Core Rulebook, PDF p. 149. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Full-action weapon Jamming immunity"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — Blood of Martyrs|Sarissa": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "316fe53bbd8283c7bd77bf785a5758463233c32db4a4096eef7870e3a555d29c"
+    ],
+    "record": {
+      "name": "Sarissa",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Blood of Martyrs",
+      "page": "121",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "+2 kg Rare Sororitas bolter-mounted spiked bayonet blade (50 Thrones) functioning as a close-combat axe without switching weapons."
+      ],
+      "fields": {
+        "weight_kg": 2,
+        "cost_thrones": 50,
+        "bolter_bayonet": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Blood of Martyrs",
+        "name": "Sarissa",
+        "sha256": "316fe53bbd8283c7bd77bf785a5758463233c32db4a4096eef7870e3a555d29c"
+      }
+    },
+    "gurps": {
+      "trait": "Sororitas Sarissa (Heavy bolter-mounted axe-bayonet, 4.4 lbs)",
+      "points": 0,
+      "note": "GURPS 4e equipment/cyberware (0 CP as gear): Sororitas Sarissa (Heavy bolter-mounted axe-bayonet, 4.4 lbs)."
+    },
+    "basis": [
+      "Gear queue rank 205. Dark Heresy — Blood of Martyrs, PDF p. 121. Source-verified 40K wargear/consumable converted to 3.5e and GURPS 4e."
+    ],
+    "omitted": [
+      "Mounted melee axe profile on a bolter"
+    ]
+  }
 }

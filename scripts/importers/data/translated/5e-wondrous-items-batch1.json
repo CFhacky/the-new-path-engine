@@ -135,7 +135,13 @@
         "glows_in_darkness": true
       },
       "timing": {},
-      "effects": [],
+      "effects": [
+        {
+          "op": "uses",
+          "count": 10,
+          "per": "use"
+        }
+      ],
       "text": {
         "export": "codex",
         "family": "dnd5e_item",
@@ -153,9 +159,7 @@
       "5e queue rank 40. Diabolical Designs (5e, 3pp), PDF p. 112. Minor wondrous item · CL 1st · Faint transmutation and evocation · Slotless · Use-activated.",
       "Converted per binding 5e-conversion-dictionary.md (3.5e MIC/DMG item header, no 5e rarity/attunement/advantage/bonus-action/proficiency wording; GURPS Gadget-limited treasure)."
     ],
-    "omitted": [
-      "Out-of-combat indelible luminous Abyssal writing utility"
-    ]
+    "omitted": []
   },
   "dnd5e_item|Diabolical Designs (5e, 3pp)|Abyssal Tattoo Ink": {
     "kind": "noncombat",

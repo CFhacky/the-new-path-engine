@@ -1266,13 +1266,21 @@ Implemented `reroll_miss_per_round` (once-per-turn/round melee miss reroll reset
 - Bound count increased from **134** to **136** (+2 `wh40krp_talent`; **2,626** entries with open mechanics; 0 invalid, 0 source-mismatch per `python scripts/importers/translated.py`).
 - Verified with Python–Rust parity and `fight.py` in [Sprint 3 hook tests](../tests/test_sprint3_hooks.py), [40K martial/frenzy tests](../tests/test_40k_martial_frenzy_talents.py), and [5e wondrous items tests](../tests/test_5e_wondrous_items_batch1.py).
 
+## Sprint 4: Noncombat Typed Effects & Honest Bound Audit
+
+Populated structured `scripts/noncombat.py` `effects` (`proficiency`, `check_mod`, `sense`, `uses`, `charges`, `information`) across 41 verified noncombat records in `40k-talents-batch1.json`, `40k-talents-batch2.json`, `40k-gear-batch2/3/4.json`, `40k-mechadendrites-and-gear-batch1.json`, `5e-wondrous-items-batch1.json`, and `5e-items-batch2/3.json`:
+
+- Promoted 16 pure Weapon Training and Mechadendrite Use entries to typed `proficiency` grants (`omitted: []`), plus pure noncombat gear/utilities (`Data-slate`, `Uplifting Primer`, `Laud Hailer`, `Abyssal Ink`, `Curtain of Spying`) and typed `check_mod` / `sense` / `charges` / `information` records (`Utility Mechadendrite`, `Medicae Mechadendrite`, `Master Chirurgeon`, `Unremarkable`, `Infused Knowledge`, `Astartes Omni-Tool`, `Axe-Rake`, `Spine Pick`, `Poi-Savant`, `Eyepatch of Sight`, `Lens of Perspicacity`).
+- Bound count increased from **136** to **157** (+16 `wh40krp_talent`, +3 `wh40krp_gear`, +2 `dnd5e_item`; **2,605** entries with open mechanics; 0 invalid, 0 source-mismatch per `python scripts/importers/translated.py`).
+- Verified in [Sprint 4 noncombat tests](../tests/test_sprint4_noncombat_audit.py), [40K talents completion tests](../tests/test_40k_talents_completion.py), [5e completion tests](../tests/test_5e_completion.py), and [5e wondrous items tests](../tests/test_5e_wondrous_items_batch1.py).
+
 ## Current queue coverage
 
 These batches cover 2,760 of the 2,763 distinct saved keys (plus the 2
 original `proof.json` entries = **2,762 / 2,762 real entries**, with only
 rank 16 `Primitive Armour` table heading excluded as a non-entry).
-Of these 2,760 batch entries, 2,624 have an open mechanic recorded in
-their receipts (2,626 including `proof.json`). The other 136 have no
+Of these 2,760 batch entries, 2,603 have an open mechanic recorded in
+their receipts (2,605 including `proof.json`). The other 157 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes

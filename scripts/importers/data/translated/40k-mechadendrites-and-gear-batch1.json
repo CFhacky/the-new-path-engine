@@ -1,2328 +1,2405 @@
 {
- "wh40krp_gear|Black Crusade — Core Rulebook|Optical Mechadendrite": {
-  "sha256": [
-   "cb5655afe97961aada168527321df6b11e6a50755d0dbd04a94f8f04bc49a7b4"
-  ],
-  "tier": 4,
-  "kind": "rule",
-  "rules": {
-   "Optical Mechadendrite": {
-    "time": "initial",
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "skill.spot",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.optical_mechadendrite.spot"
-     },
-     {
-      "op": "mod",
-      "stat": "skill.listen",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.optical_mechadendrite.listen"
-     },
-     {
-      "op": "mod",
-      "stat": "optical_infravision",
-      "value": 1,
-      "until": "encounter",
-      "group": "tr.optical_mechadendrite.ir"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Optical Mechadendrite (TL10^ 3m telescoping sensor tendril with IR/microscope)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 62/210: cybernetic equipment (0 CP); +2 Perception, Telescopic Vision, Microscopic Vision, and Infravision."
-  },
-  "basis": [
-   "Gear queue rank 168. Black Crusade — Core Rulebook, PDF p. 193. Flexible 3m optical sensor limb: +10 Perception (+2 Spot/Listen), microscopic/telescopic inspection, and IR torch.",
-   "Tier 4 (competent): Very Rare / Mechanicus cybernetic limb.",
-   "Engine binding: applies +2 skill.spot, +2 skill.listen, and optical_infravision in Python and Rust."
-  ],
-  "omitted": [
-   "3m flexible periscope reach, microscopic inspection, telescopic sight mode, and pict-capture recording"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Optical Mechadendrite": {
-  "sha256": [
-   "a66957c31e6bda9f1f1888f806d2c48e5aa7abc0b6b750495b51577b11958a4e"
-  ],
-  "tier": 4,
-  "kind": "rule",
-  "rules": {
-   "Optical Mechadendrite": {
-    "time": "initial",
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "skill.spot",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.optical_mechadendrite.spot"
-     },
-     {
-      "op": "mod",
-      "stat": "skill.listen",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.optical_mechadendrite.listen"
-     },
-     {
-      "op": "mod",
-      "stat": "optical_infravision",
-      "value": 1,
-      "until": "encounter",
-      "group": "tr.optical_mechadendrite.ir"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Optical Mechadendrite (TL10^ 3m telescoping sensor tendril with IR/microscope)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 62/210: cybernetic equipment (0 CP); +2 Perception, Telescopic Vision, Microscopic Vision, and Infravision."
-  },
-  "basis": [
-   "Gear queue rank 169. Dark Heresy — Core Rulebook, PDF p. 154. Flexible 3m optical sensor limb: +10 Perception (+2 Spot/Listen), microscopic/telescopic inspection, and IR torch.",
-   "Tier 4 (competent): Very Rare / Mechanicus cybernetic limb.",
-   "Engine binding: applies +2 skill.spot, +2 skill.listen, and optical_infravision in Python and Rust."
-  ],
-  "omitted": [
-   "3m flexible periscope reach, microscopic inspection, telescopic sight mode, and pict-capture recording"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Optical Mechadendrite": {
-  "sha256": [
-   "a996b462968567a9f2c82566eb8e831e753ac590421b57f3df2ec7f5a170808a"
-  ],
-  "tier": 4,
-  "kind": "rule",
-  "rules": {
-   "Optical Mechadendrite": {
-    "time": "initial",
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "skill.spot",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.optical_mechadendrite.spot"
-     },
-     {
-      "op": "mod",
-      "stat": "skill.listen",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.optical_mechadendrite.listen"
-     },
-     {
-      "op": "mod",
-      "stat": "optical_infravision",
-      "value": 1,
-      "until": "encounter",
-      "group": "tr.optical_mechadendrite.ir"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Optical Mechadendrite (TL10^ 3m telescoping sensor tendril with IR/microscope)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 62/210: cybernetic equipment (0 CP); +2 Perception, Telescopic Vision, Microscopic Vision, and Infravision."
-  },
-  "basis": [
-   "Gear queue rank 170. Only War — Core Rulebook, PDF p. 205. Flexible 3m optical sensor limb: +10 Perception (+2 Spot/Listen), microscopic/telescopic inspection, and IR torch.",
-   "Tier 4 (competent): Very Rare / Mechanicus cybernetic limb.",
-   "Engine binding: applies +2 skill.spot, +2 skill.listen, and optical_infravision in Python and Rust."
-  ],
-  "omitted": [
-   "3m flexible periscope reach, microscopic inspection, telescopic sight mode, and pict-capture recording"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Optical Mechadendrite": {
-  "sha256": [
-   "4fbdb2228ab9af01f89dd561c88748c36f6f19ee3774d2a6a8ab30959569f600"
-  ],
-  "tier": 4,
-  "kind": "rule",
-  "rules": {
-   "Optical Mechadendrite": {
-    "time": "initial",
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "skill.spot",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.optical_mechadendrite.spot"
-     },
-     {
-      "op": "mod",
-      "stat": "skill.listen",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.optical_mechadendrite.listen"
-     },
-     {
-      "op": "mod",
-      "stat": "optical_infravision",
-      "value": 1,
-      "until": "encounter",
-      "group": "tr.optical_mechadendrite.ir"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Optical Mechadendrite (TL10^ 3m telescoping sensor tendril with IR/microscope)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 62/210: cybernetic equipment (0 CP); +2 Perception, Telescopic Vision, Microscopic Vision, and Infravision."
-  },
-  "basis": [
-   "Gear queue rank 171. Rogue Trader — Core Rulebook, PDF p. 153. Flexible 3m optical sensor limb: +10 Perception (+2 Spot/Listen), microscopic/telescopic inspection, and IR torch.",
-   "Tier 4 (competent): Very Rare / Mechanicus cybernetic limb.",
-   "Engine binding: applies +2 skill.spot, +2 skill.listen, and optical_infravision in Python and Rust."
-  ],
-  "omitted": [
-   "3m flexible periscope reach, microscopic inspection, telescopic sight mode, and pict-capture recording"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Chameleoline Cloak": {
-  "sha256": [
-   "fc62b5c4706c8bb63ac1052482b4f9e8eb529a8a3b6a29f90770ddda448def7d"
-  ],
-  "tier": 4,
-  "kind": "rule",
-  "rules": {
-   "Chameleoline Cloak": {
-    "time": "initial",
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "skill.hide",
-      "value": 4,
-      "until": "encounter",
-      "group": "tr.chameleoline_cloak.hide"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Chameleoline Cloak (TL10^ adaptive camouflage cloak, 1.1 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 99 (Chameleon Cloak): equipment (0 CP); +4 Stealth (+20% Stealth) and -4 to ranged attacks while stationary."
-  },
-  "basis": [
-   "Gear queue rank 47. Only War — Core Rulebook, PDF p. 198. 0.5 kg, Rare. +20 Stealth (+4 Hide); -30 BS to target wearer while stationary.",
-   "Tier 4 (competent): Rare sniper camouflage gear.",
-   "Engine binding: applies +4 skill.hide in Python and Rust."
-  ],
-  "omitted": [
-   "Stationary -30 Ballistic Skill penalty for ranged attackers targeting the wearer"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Synthetic Muscle Grafts": {
-  "sha256": [
-   "93ae937eb04710b716e47581add9d7479adb6419b0eb54cf0dc67d0ec640ffdb"
-  ],
-  "tier": 4,
-  "kind": "rule",
-  "rules": {
-   "Synthetic Muscle Grafts": {
-    "time": "initial",
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "str",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.synthmuscle.str"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Synthetic Muscle Grafts (TL10^ vat-grown strength cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 209 (Cybernetic Muscle Augmentation): cyberware (0 CP as gear); grants +1/+2 ST (Unnatural Strength 1 / +1 SB); Best Craftsmanship grants higher ST with -2 DX."
-  },
-  "basis": [
-   "Gear queue rank 239. Rogue Trader — Core Rulebook, PDF p. 153. Rare cybernetic muscle grafts granting Unnatural Strength 1 / +1 Strength Bonus (+2 Str in 3.5e).",
-   "Tier 4 (competent): Rare vat-grown muscular augmentation.",
-   "Engine binding: applies +2 str in Python and Rust."
-  ],
-  "omitted": [
-   "Best Craftsmanship variant (Unnatural Strength 4 / x2 with -10 Agility penalty)"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Synthmuscle": {
-  "sha256": [
-   "5c07b160cf30a04e1f1f8b9fcf8ad95d59ab29017b09f5a71167632b9fe56df5"
-  ],
-  "tier": 4,
-  "kind": "rule",
-  "rules": {
-   "Synthmuscle": {
-    "time": "initial",
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "str",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.synthmuscle.str"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Synthetic Muscle Grafts (TL10^ vat-grown strength cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 209 (Cybernetic Muscle Augmentation): cyberware (0 CP as gear); grants +1/+2 ST (Unnatural Strength 1 / +1 SB); Best Craftsmanship grants higher ST with -2 DX."
-  },
-  "basis": [
-   "Gear queue rank 240. Black Crusade — Core Rulebook, PDF p. 193. Rare cybernetic muscle grafts granting Unnatural Strength 1 / +1 Strength Bonus (+2 Str in 3.5e).",
-   "Tier 4 (competent): Rare vat-grown muscular augmentation.",
-   "Engine binding: applies +2 str in Python and Rust."
-  ],
-  "omitted": [
-   "Best Craftsmanship variant (Unnatural Strength 4 / x2 with -10 Agility penalty)"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Synthmuscle": {
-  "sha256": [
-   "3f21c3adef6b2eb0b1f1b3a7648d3eaddf11ae65e44c177094352cfc4d79bc41"
-  ],
-  "tier": 4,
-  "kind": "rule",
-  "rules": {
-   "Synthmuscle": {
-    "time": "initial",
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "str",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.synthmuscle.str"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Synthetic Muscle Grafts (TL10^ vat-grown strength cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 209 (Cybernetic Muscle Augmentation): cyberware (0 CP as gear); grants +1/+2 ST (Unnatural Strength 1 / +1 SB); Best Craftsmanship grants higher ST with -2 DX."
-  },
-  "basis": [
-   "Gear queue rank 241. Only War — Core Rulebook, PDF p. 205. Rare cybernetic muscle grafts granting Unnatural Strength 1 / +1 Strength Bonus (+2 Str in 3.5e).",
-   "Tier 4 (competent): Rare vat-grown muscular augmentation.",
-   "Engine binding: applies +2 str in Python and Rust."
-  ],
-  "omitted": [
-   "Best Craftsmanship variant (Unnatural Strength 4 / x2 with -10 Agility penalty)"
-  ]
- },
- "wh40krp_gear|Black Crusade — Tome of Excess|Barrage": {
-  "sha256": [
-   "04f3467cc397f28622bc849b4fd9c5f1f4f7df3c8175f32abc5e5d82ba95a3dd"
-  ],
-  "tier": 4,
-  "kind": "rule",
-  "pools": {
-   "barrage_doses": {
-    "max": 1
-   }
-  },
-  "rules": {
-   "Barrage": {
-    "time": "main",
-    "manual": true,
-    "cost": {
-     "barrage_doses": 1
+  "wh40krp_gear|Black Crusade — Core Rulebook|Optical Mechadendrite": {
+    "sha256": [
+      "cb5655afe97961aada168527321df6b11e6a50755d0dbd04a94f8f04bc49a7b4"
+    ],
+    "tier": 4,
+    "kind": "rule",
+    "rules": {
+      "Optical Mechadendrite": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "skill.spot",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.optical_mechadendrite.spot"
+          },
+          {
+            "op": "mod",
+            "stat": "skill.listen",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.optical_mechadendrite.listen"
+          },
+          {
+            "op": "mod",
+            "stat": "optical_infravision",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.optical_mechadendrite.ir"
+          }
+        ]
+      }
     },
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "accuracy",
-      "value": 4,
-      "until": "encounter",
-      "group": "tr.barrage.accuracy"
-     },
-     {
-      "op": "mod",
-      "stat": "bonus",
-      "value": 4,
-      "until": "encounter",
-      "group": "tr.barrage.damage"
-     },
-     {
-      "op": "mod",
-      "stat": "fort",
-      "value": 4,
-      "until": "encounter",
-      "group": "tr.barrage.fort"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Barrage Combat Drug (TL10^ hyper-adrenal combat stim)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 206: consumable (0 CP); short-duration massive ST/HT boost (Unnatural S/T 5 for TB rounds) followed by severe tissue-strain crash."
-  },
-  "basis": [
-   "Gear queue rank 18. Black Crusade — Tome of Excess, PDF p. 42. Rare combat drug granting Unnatural Strength (5) and Unnatural Toughness (5) for Toughness Bonus rounds, followed by severe side effects.",
-   "Tier 4 (competent): Rare high-risk combat stimulant.",
-   "Engine binding: 1-dose manual consumable applying +4 accuracy, +4 bonus, and +4 fort in Python and Rust."
-  ],
-  "omitted": [
-   "Exact TB-round duration cap, Toughness Bonus soak increase, and post-expiry tissue-damage/Fatigue crash"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Barrage": {
-  "sha256": [
-   "a3caa6b81d033f44731b3b4ebe47d7776746223782b93eeefa3dc363ad025415"
-  ],
-  "tier": 4,
-  "kind": "rule",
-  "pools": {
-   "barrage_doses": {
-    "max": 1
-   }
-  },
-  "rules": {
-   "Barrage": {
-    "time": "main",
-    "manual": true,
-    "cost": {
-     "barrage_doses": 1
+    "gurps": {
+      "trait": "Optical Mechadendrite (TL10^ 3m telescoping sensor tendril with IR/microscope)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 62/210: cybernetic equipment (0 CP); +2 Perception, Telescopic Vision, Microscopic Vision, and Infravision."
     },
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "accuracy",
-      "value": 4,
-      "until": "encounter",
-      "group": "tr.barrage.accuracy"
-     },
-     {
-      "op": "mod",
-      "stat": "bonus",
-      "value": 4,
-      "until": "encounter",
-      "group": "tr.barrage.damage"
-     },
-     {
-      "op": "mod",
-      "stat": "fort",
-      "value": 4,
-      "until": "encounter",
-      "group": "tr.barrage.fort"
-     }
+    "basis": [
+      "Gear queue rank 168. Black Crusade — Core Rulebook, PDF p. 193. Flexible 3m optical sensor limb: +10 Perception (+2 Spot/Listen), microscopic/telescopic inspection, and IR torch.",
+      "Tier 4 (competent): Very Rare / Mechanicus cybernetic limb.",
+      "Engine binding: applies +2 skill.spot, +2 skill.listen, and optical_infravision in Python and Rust."
+    ],
+    "omitted": [
+      "3m flexible periscope reach, microscopic inspection, telescopic sight mode, and pict-capture recording"
     ]
-   }
-  },
-  "gurps": {
-   "trait": "Barrage Combat Drug (TL10^ hyper-adrenal combat stim)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 206: consumable (0 CP); short-duration massive ST/HT boost (Unnatural S/T 5 for TB rounds) followed by severe tissue-strain crash."
-  },
-  "basis": [
-   "Gear queue rank 19. Rogue Trader — Hostile Acquisitions, PDF p. 68. Rare combat drug granting Unnatural Strength (5) and Unnatural Toughness (5) for Toughness Bonus rounds, followed by severe side effects.",
-   "Tier 4 (competent): Rare high-risk combat stimulant.",
-   "Engine binding: 1-dose manual consumable applying +4 accuracy, +4 bonus, and +4 fort in Python and Rust."
-  ],
-  "omitted": [
-   "Exact TB-round duration cap, Toughness Bonus soak increase, and post-expiry tissue-damage/Fatigue crash"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Ballistic Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "68099b833f8f819fea3553f31cfb98f7cab970da7b9fbc12c0747cbcf551844a"
-  ],
-  "record": {
-   "name": "Ballistic Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "193",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Shoulder-mounted 2m cybernetic weapon limb mounting a Compact Pistol (e.g., laspistol) fired as a Reaction (requires Mechadendrite Use / Ballistic training)."
-   ],
-   "fields": {
-    "limb_length_m": 2,
-    "weapon_class": "compact_pistol",
-    "action": "reaction"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Ballistic Mechadendrite",
-    "sha256": "68099b833f8f819fea3553f31cfb98f7cab970da7b9fbc12c0747cbcf551844a"
-   }
-  },
-  "gurps": {
-   "trait": "Ballistic Mechadendrite (TL10^ shoulder-mounted extra weapon arm)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cybernetic mount (0 CP); Extra Arm mounting a compact pistol fired as a free/reaction shot."
-  },
-  "basis": [
-   "Gear queue rank 12. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Extra-limb shoulder pistol mount and Reaction-action firing"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Ballistic Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "266451c151f070f1613888ad86c550dd8386c29753d747e44e22cb944aea16ad"
-  ],
-  "record": {
-   "name": "Ballistic Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "154",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Shoulder-mounted 2m cybernetic weapon limb mounting a Compact Pistol (e.g., laspistol) fired as a Reaction (requires Mechadendrite Use / Ballistic training)."
-   ],
-   "fields": {
-    "limb_length_m": 2,
-    "weapon_class": "compact_pistol",
-    "action": "reaction"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Ballistic Mechadendrite",
-    "sha256": "266451c151f070f1613888ad86c550dd8386c29753d747e44e22cb944aea16ad"
-   }
-  },
-  "gurps": {
-   "trait": "Ballistic Mechadendrite (TL10^ shoulder-mounted extra weapon arm)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cybernetic mount (0 CP); Extra Arm mounting a compact pistol fired as a free/reaction shot."
-  },
-  "basis": [
-   "Gear queue rank 13. Dark Heresy — Core Rulebook, PDF p. 154. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Extra-limb shoulder pistol mount and Reaction-action firing"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Ballistic Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "e116173100786b817035a699325ccef54604660b80f1cf28587a2aa52c529339"
-  ],
-  "record": {
-   "name": "Ballistic Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "205",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Shoulder-mounted 2m cybernetic weapon limb mounting a Compact Pistol (e.g., laspistol) fired as a Reaction (requires Mechadendrite Use / Ballistic training)."
-   ],
-   "fields": {
-    "limb_length_m": 2,
-    "weapon_class": "compact_pistol",
-    "action": "reaction"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Ballistic Mechadendrite",
-    "sha256": "e116173100786b817035a699325ccef54604660b80f1cf28587a2aa52c529339"
-   }
-  },
-  "gurps": {
-   "trait": "Ballistic Mechadendrite (TL10^ shoulder-mounted extra weapon arm)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cybernetic mount (0 CP); Extra Arm mounting a compact pistol fired as a free/reaction shot."
-  },
-  "basis": [
-   "Gear queue rank 14. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Extra-limb shoulder pistol mount and Reaction-action firing"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Ballistic Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "45daa470d4ffa6fdda81f9c984a61013fc3469a4a8519304dd694ea2f8660450"
-  ],
-  "record": {
-   "name": "Ballistic Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "153",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Shoulder-mounted 2m cybernetic weapon limb mounting a Compact Pistol (e.g., laspistol) fired as a Reaction (requires Mechadendrite Use / Ballistic training)."
-   ],
-   "fields": {
-    "limb_length_m": 2,
-    "weapon_class": "compact_pistol",
-    "action": "reaction"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Ballistic Mechadendrite",
-    "sha256": "45daa470d4ffa6fdda81f9c984a61013fc3469a4a8519304dd694ea2f8660450"
-   }
-  },
-  "gurps": {
-   "trait": "Ballistic Mechadendrite (TL10^ shoulder-mounted extra weapon arm)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cybernetic mount (0 CP); Extra Arm mounting a compact pistol fired as a free/reaction shot."
-  },
-  "basis": [
-   "Gear queue rank 15. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Extra-limb shoulder pistol mount and Reaction-action firing"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Demolition Charge": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "1f931cdf45ce0313d057f5725f0fc74eea1a7512640301ec9f30274a8e839243"
-  ],
-  "record": {
-   "name": "Demolition Charge",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "187",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "1 kg breaching explosive charge (Demolition/Tech-Use to rig; 3d10+4 Explosive Blast damage against structures/doors/targets; stackable for larger blasts)."
-   ],
-   "fields": {
-    "weight_kg": 1,
-    "explosive": true,
-    "blast_device": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Demolition Charge",
-    "sha256": "1f931cdf45ce0313d057f5725f0fc74eea1a7512640301ec9f30274a8e839243"
-   }
-  },
-  "gurps": {
-   "trait": "Demolition Charge (TL9^ 1 kg plastic breaching charge, 2.2 lbs)",
-   "points": 0,
-   "note": "GURPS High-Tech / Ultra-Tech: equipment (0 CP); timed/remote breaching explosive."
-  },
-  "basis": [
-   "Gear queue rank 67. Black Crusade — Core Rulebook, PDF p. 187. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Demolition/Tech-Use rigging, timer/detonator trigger, and structural blast damage"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Demolition Charge": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "4e05a04f9268563544285dc8bbd128a517e037936ca48d6b99bf8eedd292f76e"
-  ],
-  "record": {
-   "name": "Demolition Charge",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "151",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "1 kg breaching explosive charge (Demolition/Tech-Use to rig; 3d10+4 Explosive Blast damage against structures/doors/targets; stackable for larger blasts)."
-   ],
-   "fields": {
-    "weight_kg": 1,
-    "explosive": true,
-    "blast_device": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Demolition Charge",
-    "sha256": "4e05a04f9268563544285dc8bbd128a517e037936ca48d6b99bf8eedd292f76e"
-   }
-  },
-  "gurps": {
-   "trait": "Demolition Charge (TL9^ 1 kg plastic breaching charge, 2.2 lbs)",
-   "points": 0,
-   "note": "GURPS High-Tech / Ultra-Tech: equipment (0 CP); timed/remote breaching explosive."
-  },
-  "basis": [
-   "Gear queue rank 68. Dark Heresy — Core Rulebook, PDF p. 151. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Demolition/Tech-Use rigging, timer/detonator trigger, and structural blast damage"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Demolition Charge": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "b6c87f2e6ee59b89edf4373b15f79f37571330a49dca794266f4953e5febc453"
-  ],
-  "record": {
-   "name": "Demolition Charge",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "202",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "1 kg breaching explosive charge (Demolition/Tech-Use to rig; 3d10+4 Explosive Blast damage against structures/doors/targets; stackable for larger blasts)."
-   ],
-   "fields": {
-    "weight_kg": 1,
-    "explosive": true,
-    "blast_device": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Demolition Charge",
-    "sha256": "b6c87f2e6ee59b89edf4373b15f79f37571330a49dca794266f4953e5febc453"
-   }
-  },
-  "gurps": {
-   "trait": "Demolition Charge (TL9^ 1 kg plastic breaching charge, 2.2 lbs)",
-   "points": 0,
-   "note": "GURPS High-Tech / Ultra-Tech: equipment (0 CP); timed/remote breaching explosive."
-  },
-  "basis": [
-   "Gear queue rank 69. Only War — Core Rulebook, PDF p. 202. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Demolition/Tech-Use rigging, timer/detonator trigger, and structural blast damage"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Demolition Charge": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "153aa4c6ade6949b3dec6634677046308762a1216c903700ce9e26083b14f4a6"
-  ],
-  "record": {
-   "name": "Demolition Charge",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "144",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "1 kg breaching explosive charge (Demolition/Tech-Use to rig; 3d10+4 Explosive Blast damage against structures/doors/targets; stackable for larger blasts)."
-   ],
-   "fields": {
-    "weight_kg": 1,
-    "explosive": true,
-    "blast_device": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Demolition Charge",
-    "sha256": "153aa4c6ade6949b3dec6634677046308762a1216c903700ce9e26083b14f4a6"
-   }
-  },
-  "gurps": {
-   "trait": "Demolition Charge (TL9^ 1 kg plastic breaching charge, 2.2 lbs)",
-   "points": 0,
-   "note": "GURPS High-Tech / Ultra-Tech: equipment (0 CP); timed/remote breaching explosive."
-  },
-  "basis": [
-   "Gear queue rank 70. Rogue Trader — Core Rulebook, PDF p. 144. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Demolition/Tech-Use rigging, timer/detonator trigger, and structural blast damage"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Manipulator Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "8e6a589fb1cf3c073287aeefa269f3585df975d3029a4d03495dfec277bc5e89"
-  ],
-  "record": {
-   "name": "Manipulator Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "193",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "Heavy 1.5m industrial cybernetic gripping limb granting +20 (+4 in 3.5e) on Strength tests for lifting/bracing/gripping heavy machinery and anchoring the user."
-   ],
-   "fields": {
-    "limb_length_m": 1.5,
-    "strength_test_bonus_pct": 20,
-    "strength_check_bonus_35e": 4
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Manipulator Mechadendrite",
-    "sha256": "8e6a589fb1cf3c073287aeefa269f3585df975d3029a4d03495dfec277bc5e89"
-   }
-  },
-  "gurps": {
-   "trait": "Manipulator Mechadendrite (TL10^ heavy industrial cyber-arm)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cyberware (0 CP); Extra Arm with Lifting ST bonus (+4 to grip/lift tasks)."
-  },
-  "basis": [
-   "Gear queue rank 136. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "+20 Strength tests for lifting/anchoring and industrial gripping tasks"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Manipulator Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "df2470ef01f9cc6bf093332f64f71d913852dbec2efdf46ec0386f7adf8dc968"
-  ],
-  "record": {
-   "name": "Manipulator Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "154",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "Heavy 1.5m industrial cybernetic gripping limb granting +20 (+4 in 3.5e) on Strength tests for lifting/bracing/gripping heavy machinery and anchoring the user."
-   ],
-   "fields": {
-    "limb_length_m": 1.5,
-    "strength_test_bonus_pct": 20,
-    "strength_check_bonus_35e": 4
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Manipulator Mechadendrite",
-    "sha256": "df2470ef01f9cc6bf093332f64f71d913852dbec2efdf46ec0386f7adf8dc968"
-   }
-  },
-  "gurps": {
-   "trait": "Manipulator Mechadendrite (TL10^ heavy industrial cyber-arm)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cyberware (0 CP); Extra Arm with Lifting ST bonus (+4 to grip/lift tasks)."
-  },
-  "basis": [
-   "Gear queue rank 137. Dark Heresy — Core Rulebook, PDF p. 154. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "+20 Strength tests for lifting/anchoring and industrial gripping tasks"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Manipulator Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "3d4aabd1d186fc838671a58f2add40c912001a9e9b9ab9209b2bec5abb3b8cbc"
-  ],
-  "record": {
-   "name": "Manipulator Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "205",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "Heavy 1.5m industrial cybernetic gripping limb granting +20 (+4 in 3.5e) on Strength tests for lifting/bracing/gripping heavy machinery and anchoring the user."
-   ],
-   "fields": {
-    "limb_length_m": 1.5,
-    "strength_test_bonus_pct": 20,
-    "strength_check_bonus_35e": 4
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Manipulator Mechadendrite",
-    "sha256": "3d4aabd1d186fc838671a58f2add40c912001a9e9b9ab9209b2bec5abb3b8cbc"
-   }
-  },
-  "gurps": {
-   "trait": "Manipulator Mechadendrite (TL10^ heavy industrial cyber-arm)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cyberware (0 CP); Extra Arm with Lifting ST bonus (+4 to grip/lift tasks)."
-  },
-  "basis": [
-   "Gear queue rank 138. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "+20 Strength tests for lifting/anchoring and industrial gripping tasks"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Manipulator Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "6da74ca5849c184164c27a3dea58151b1d7b61eb5618bbfbaf1abe6d9f6bb836"
-  ],
-  "record": {
-   "name": "Manipulator Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "153",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "Heavy 1.5m industrial cybernetic gripping limb granting +20 (+4 in 3.5e) on Strength tests for lifting/bracing/gripping heavy machinery and anchoring the user."
-   ],
-   "fields": {
-    "limb_length_m": 1.5,
-    "strength_test_bonus_pct": 20,
-    "strength_check_bonus_35e": 4
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Manipulator Mechadendrite",
-    "sha256": "6da74ca5849c184164c27a3dea58151b1d7b61eb5618bbfbaf1abe6d9f6bb836"
-   }
-  },
-  "gurps": {
-   "trait": "Manipulator Mechadendrite (TL10^ heavy industrial cyber-arm)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cyberware (0 CP); Extra Arm with Lifting ST bonus (+4 to grip/lift tasks)."
-  },
-  "basis": [
-   "Gear queue rank 139. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "+20 Strength tests for lifting/anchoring and industrial gripping tasks"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Utility Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "e3c02db6e86eebc6c6e1c0c9ba9f39f9447e394fd3e1dda8c2271ea7f9e041a0"
-  ],
-  "record": {
-   "name": "Utility Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "193",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "2m multi-tool mechadendrite counting as a combi-tool (+10 / +2 Tech-Use / Disable Device), housing 6 injector pistons for sacred oil and an incense censer."
-   ],
-   "fields": {
-    "limb_length_m": 2,
-    "tech_use_bonus_pct": 10,
-    "injector_pistons": 6,
-    "counts_as": "combi-tool"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Utility Mechadendrite",
-    "sha256": "e3c02db6e86eebc6c6e1c0c9ba9f39f9447e394fd3e1dda8c2271ea7f9e041a0"
-   }
-  },
-  "gurps": {
-   "trait": "Utility Mechadendrite (TL10^ multi-tool cyber-tendril)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cyberware (0 CP); integrated Fine Quality mechanic/electronics toolkit (+2) and 6 oil injectors."
-  },
-  "basis": [
-   "Gear queue rank 261. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "+10 Tech-Use combi-tool bonus, 6 oil injector pistons, and built-in censer"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Utility Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "206657d9dfadd5bb58d2c14d6278f540ad81da4926458800ab9daa87aecc4ca5"
-  ],
-  "record": {
-   "name": "Utility Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "154",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "2m multi-tool mechadendrite counting as a combi-tool (+10 / +2 Tech-Use / Disable Device), housing 6 injector pistons for sacred oil and an incense censer."
-   ],
-   "fields": {
-    "limb_length_m": 2,
-    "tech_use_bonus_pct": 10,
-    "injector_pistons": 6,
-    "counts_as": "combi-tool"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Utility Mechadendrite",
-    "sha256": "206657d9dfadd5bb58d2c14d6278f540ad81da4926458800ab9daa87aecc4ca5"
-   }
-  },
-  "gurps": {
-   "trait": "Utility Mechadendrite (TL10^ multi-tool cyber-tendril)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cyberware (0 CP); integrated Fine Quality mechanic/electronics toolkit (+2) and 6 oil injectors."
-  },
-  "basis": [
-   "Gear queue rank 262. Dark Heresy — Core Rulebook, PDF p. 154. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "+10 Tech-Use combi-tool bonus, 6 oil injector pistons, and built-in censer"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Utility Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "a2ed965eaec02721b251a5176344fedc9d4dda228f873e527de21c545a3cfae9"
-  ],
-  "record": {
-   "name": "Utility Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "205",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "2m multi-tool mechadendrite counting as a combi-tool (+10 / +2 Tech-Use / Disable Device), housing 6 injector pistons for sacred oil and an incense censer."
-   ],
-   "fields": {
-    "limb_length_m": 2,
-    "tech_use_bonus_pct": 10,
-    "injector_pistons": 6,
-    "counts_as": "combi-tool"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Utility Mechadendrite",
-    "sha256": "a2ed965eaec02721b251a5176344fedc9d4dda228f873e527de21c545a3cfae9"
-   }
-  },
-  "gurps": {
-   "trait": "Utility Mechadendrite (TL10^ multi-tool cyber-tendril)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cyberware (0 CP); integrated Fine Quality mechanic/electronics toolkit (+2) and 6 oil injectors."
-  },
-  "basis": [
-   "Gear queue rank 263. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "+10 Tech-Use combi-tool bonus, 6 oil injector pistons, and built-in censer"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Utility Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "d549f4ca67bda5ebacc6888d2e3fb5336676c6f3b7bb2f8a58fd643d0156748d"
-  ],
-  "record": {
-   "name": "Utility Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "153",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "2m multi-tool mechadendrite counting as a combi-tool (+10 / +2 Tech-Use / Disable Device), housing 6 injector pistons for sacred oil and an incense censer."
-   ],
-   "fields": {
-    "limb_length_m": 2,
-    "tech_use_bonus_pct": 10,
-    "injector_pistons": 6,
-    "counts_as": "combi-tool"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Utility Mechadendrite",
-    "sha256": "d549f4ca67bda5ebacc6888d2e3fb5336676c6f3b7bb2f8a58fd643d0156748d"
-   }
-  },
-  "gurps": {
-   "trait": "Utility Mechadendrite (TL10^ multi-tool cyber-tendril)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cyberware (0 CP); integrated Fine Quality mechanic/electronics toolkit (+2) and 6 oil injectors."
-  },
-  "basis": [
-   "Gear queue rank 264. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "+10 Tech-Use combi-tool bonus, 6 oil injector pistons, and built-in censer"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Lascutter": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "be09d34c8cde5cb7a20782836e54469eff66304e07dad893585e8122f12f0aff"
-  ],
-  "record": {
-   "name": "Lascutter",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "187",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "4 kg short-range industrial cutting laser capable of slicing or welding ~10 cm of metal bulkhead/doors; too unwieldy for normal combat use."
-   ],
-   "fields": {
-    "weight_kg": 4,
-    "cuts_metal_cm": 10,
-    "industrial_tool": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Lascutter",
-    "sha256": "be09d34c8cde5cb7a20782836e54469eff66304e07dad893585e8122f12f0aff"
-   }
-  },
-  "gurps": {
-   "trait": "Lascutter (TL10^ industrial plasma/laser torch, 8.8 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 81: equipment (0 CP); cuts through 10 cm metal bulkheads and locks."
-  },
-  "basis": [
-   "Gear queue rank 128. Black Crusade — Core Rulebook, PDF p. 187. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Structural door/bulkhead cutting and improvised short-range thermal beam"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Lascutter": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "61d3a39f2346086b0257b809d19f4cbffa136a04ee6d3aed10be510639549ab0"
-  ],
-  "record": {
-   "name": "Lascutter",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "151",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "4 kg short-range industrial cutting laser capable of slicing or welding ~10 cm of metal bulkhead/doors; too unwieldy for normal combat use."
-   ],
-   "fields": {
-    "weight_kg": 4,
-    "cuts_metal_cm": 10,
-    "industrial_tool": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Lascutter",
-    "sha256": "61d3a39f2346086b0257b809d19f4cbffa136a04ee6d3aed10be510639549ab0"
-   }
-  },
-  "gurps": {
-   "trait": "Lascutter (TL10^ industrial plasma/laser torch, 8.8 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 81: equipment (0 CP); cuts through 10 cm metal bulkheads and locks."
-  },
-  "basis": [
-   "Gear queue rank 129. Dark Heresy — Core Rulebook, PDF p. 151. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Structural door/bulkhead cutting and improvised short-range thermal beam"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Lascutter": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "41fd8e78d8604c9e7d9d44dabccada06238d465a57874c3a5921dcdde3939d97"
-  ],
-  "record": {
-   "name": "Lascutter",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "202",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "4 kg short-range industrial cutting laser capable of slicing or welding ~10 cm of metal bulkhead/doors; too unwieldy for normal combat use."
-   ],
-   "fields": {
-    "weight_kg": 4,
-    "cuts_metal_cm": 10,
-    "industrial_tool": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Lascutter",
-    "sha256": "41fd8e78d8604c9e7d9d44dabccada06238d465a57874c3a5921dcdde3939d97"
-   }
-  },
-  "gurps": {
-   "trait": "Lascutter (TL10^ industrial plasma/laser torch, 8.8 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 81: equipment (0 CP); cuts through 10 cm metal bulkheads and locks."
-  },
-  "basis": [
-   "Gear queue rank 130. Only War — Core Rulebook, PDF p. 202. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Structural door/bulkhead cutting and improvised short-range thermal beam"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Medicae Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "212c9246c8b39b90f693c16d44a85d5d7eab06a230c94adf6de11f5b85518332"
-  ],
-  "record": {
-   "name": "Medicae Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "154",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "2m surgical mechadendrite granting +10 (+2 Heal) on Medicae tests and housing 6 drug injector pistons (Black Crusade Medicae/Torture variant also serves as an interrogation/torture implement)."
-   ],
-   "fields": {
-    "limb_length_m": 2,
-    "medicae_bonus_pct": 10,
-    "injector_pistons": 6
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Medicae Mechadendrite",
-    "sha256": "212c9246c8b39b90f693c16d44a85d5d7eab06a230c94adf6de11f5b85518332"
-   }
-  },
-  "gurps": {
-   "trait": "Medicae Mechadendrite (TL10^ surgical cyber-tendril)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 197: cyberware (0 CP); +2 First Aid/Surgery and 6 auto-injector drug pistons."
-  },
-  "basis": [
-   "Gear queue rank 142. Dark Heresy — Core Rulebook, PDF p. 154. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "+10 Medicae (+2 Heal) surgical bonus, 6 drug injector pistons, and BC interrogation/torture utility"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Medicae Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "3f80958dee6a229008aced6a6593a6d855ee79ffec59f8c2dc1a4dddf06f2d2e"
-  ],
-  "record": {
-   "name": "Medicae Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "205",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "2m surgical mechadendrite granting +10 (+2 Heal) on Medicae tests and housing 6 drug injector pistons (Black Crusade Medicae/Torture variant also serves as an interrogation/torture implement)."
-   ],
-   "fields": {
-    "limb_length_m": 2,
-    "medicae_bonus_pct": 10,
-    "injector_pistons": 6
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Medicae Mechadendrite",
-    "sha256": "3f80958dee6a229008aced6a6593a6d855ee79ffec59f8c2dc1a4dddf06f2d2e"
-   }
-  },
-  "gurps": {
-   "trait": "Medicae Mechadendrite (TL10^ surgical cyber-tendril)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 197: cyberware (0 CP); +2 First Aid/Surgery and 6 auto-injector drug pistons."
-  },
-  "basis": [
-   "Gear queue rank 143. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "+10 Medicae (+2 Heal) surgical bonus, 6 drug injector pistons, and BC interrogation/torture utility"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Medicae Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "d59b3d756a7627884ca420f2ddd8c8d1abf8399344598ff8c7aeed178656f4fb"
-  ],
-  "record": {
-   "name": "Medicae Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "153",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "2m surgical mechadendrite granting +10 (+2 Heal) on Medicae tests and housing 6 drug injector pistons (Black Crusade Medicae/Torture variant also serves as an interrogation/torture implement)."
-   ],
-   "fields": {
-    "limb_length_m": 2,
-    "medicae_bonus_pct": 10,
-    "injector_pistons": 6
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Medicae Mechadendrite",
-    "sha256": "d59b3d756a7627884ca420f2ddd8c8d1abf8399344598ff8c7aeed178656f4fb"
-   }
-  },
-  "gurps": {
-   "trait": "Medicae Mechadendrite (TL10^ surgical cyber-tendril)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 197: cyberware (0 CP); +2 First Aid/Surgery and 6 auto-injector drug pistons."
-  },
-  "basis": [
-   "Gear queue rank 144. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "+10 Medicae (+2 Heal) surgical bonus, 6 drug injector pistons, and BC interrogation/torture utility"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Medicae/Torture Mechadendrite": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "41b7dee6793bb25c7d12921c635379ca93bd34f553ec844c77cb8df0206b2bed"
-  ],
-  "record": {
-   "name": "Medicae/Torture Mechadendrite",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "193",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "2m surgical mechadendrite granting +10 (+2 Heal) on Medicae tests and housing 6 drug injector pistons (Black Crusade Medicae/Torture variant also serves as an interrogation/torture implement)."
-   ],
-   "fields": {
-    "limb_length_m": 2,
-    "medicae_bonus_pct": 10,
-    "injector_pistons": 6
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Medicae/Torture Mechadendrite",
-    "sha256": "41b7dee6793bb25c7d12921c635379ca93bd34f553ec844c77cb8df0206b2bed"
-   }
-  },
-  "gurps": {
-   "trait": "Medicae Mechadendrite (TL10^ surgical cyber-tendril)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 197: cyberware (0 CP); +2 First Aid/Surgery and 6 auto-injector drug pistons."
-  },
-  "basis": [
-   "Gear queue rank 145. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "+10 Medicae (+2 Heal) surgical bonus, 6 drug injector pistons, and BC interrogation/torture utility"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Ferric Lure Implants": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "55c823238fed2adb76212dbdee2f283cbb1624593b328e9f3915605212eab976"
-  ],
-  "record": {
-   "name": "Ferric Lure Implants",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "193",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "Implanted electromagnets: Full Action + Challenging (+0) Willpower Test to call an unsecured metal object (up to 1 kg x WPB) within 20 m (~65 ft) into hand."
-   ],
-   "fields": {
-    "action": "full",
-    "range_m": 20,
-    "max_kg_per_wpb": 1,
-    "test": "Willpower"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Ferric Lure Implants",
-    "sha256": "55c823238fed2adb76212dbdee2f283cbb1624593b328e9f3915605212eab976"
-   }
-  },
-  "gurps": {
-   "trait": "Ferric Lure Implants (TL10^ magnetic telekinesis cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech / Powers: cyberware (0 CP); Limited Telekinesis (Ferrous Metal Only, Pull Only, 20 yd)."
-  },
-  "basis": [
-   "Gear queue rank 83. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Full-action magnetic object retrieval (up to 1 kg x WPB within 20 m)"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Ferric Lure Implants": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "ea5ddc03052d81f0a5f200f24ecbd49def6a6778dce07777837e6f1cc34f59a1"
-  ],
-  "record": {
-   "name": "Ferric Lure Implants",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "205",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "Implanted electromagnets: Full Action + Challenging (+0) Willpower Test to call an unsecured metal object (up to 1 kg x WPB) within 20 m (~65 ft) into hand."
-   ],
-   "fields": {
-    "action": "full",
-    "range_m": 20,
-    "max_kg_per_wpb": 1,
-    "test": "Willpower"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Ferric Lure Implants",
-    "sha256": "ea5ddc03052d81f0a5f200f24ecbd49def6a6778dce07777837e6f1cc34f59a1"
-   }
-  },
-  "gurps": {
-   "trait": "Ferric Lure Implants (TL10^ magnetic telekinesis cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech / Powers: cyberware (0 CP); Limited Telekinesis (Ferrous Metal Only, Pull Only, 20 yd)."
-  },
-  "basis": [
-   "Gear queue rank 84. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Full-action magnetic object retrieval (up to 1 kg x WPB within 20 m)"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|MIU Weapon Interface": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "1a9d9c626389a523f03e29511e8f896dcbb2728545b936d9c867159a84d7b204"
-  ],
-  "record": {
-   "name": "MIU Weapon Interface",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "205",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Simplified neural weapon-link cybernetic allowing remote operation/firing of a single shoulder-mounted ranged weapon as a Free/Reaction action."
-   ],
-   "fields": {
-    "shoulder_weapon_link": true,
-    "remote_fire": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "MIU Weapon Interface",
-    "sha256": "1a9d9c626389a523f03e29511e8f896dcbb2728545b936d9c867159a84d7b204"
-   }
-  },
-  "gurps": {
-   "trait": "MIU Weapon Interface (TL10^ neural gun-link)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 216: cyberware (0 CP); hands-free neural trigger for a shoulder-mounted weapon."
-  },
-  "basis": [
-   "Gear queue rank 153. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Shoulder-mounted remote weapon firing via neural link"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|MIU Weapon Interface": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "95a6e4d14d5d0ccaaf3fad16a2708e21fb2c9cfda09deb1f36bd187423e07555"
-  ],
-  "record": {
-   "name": "MIU Weapon Interface",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "153",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Simplified neural weapon-link cybernetic allowing remote operation/firing of a single shoulder-mounted ranged weapon as a Free/Reaction action."
-   ],
-   "fields": {
-    "shoulder_weapon_link": true,
-    "remote_fire": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "MIU Weapon Interface",
-    "sha256": "95a6e4d14d5d0ccaaf3fad16a2708e21fb2c9cfda09deb1f36bd187423e07555"
-   }
-  },
-  "gurps": {
-   "trait": "MIU Weapon Interface (TL10^ neural gun-link)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 216: cyberware (0 CP); hands-free neural trigger for a shoulder-mounted weapon."
-  },
-  "basis": [
-   "Gear queue rank 154. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Shoulder-mounted remote weapon firing via neural link"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Mind Impulse Unit (MIU)": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "c641a1ed3b25486514682af94242951d355612c7342c49eb95bc751a192c96dd"
-  ],
-  "record": {
-   "name": "Mind Impulse Unit (MIU)",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "193",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "Black Crusade Mind Impulse Unit (MIU): neural machine interface granting +10 (+2 in 3.5e) to Tech-Use/Operate checks with MIU-linked devices."
-   ],
-   "fields": {
-    "linked_skill_bonus_pct": 10,
-    "linked_skill_bonus_35e": 2
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Mind Impulse Unit (MIU)",
-    "sha256": "c641a1ed3b25486514682af94242951d355612c7342c49eb95bc751a192c96dd"
-   }
-  },
-  "gurps": {
-   "trait": "Neural Interface Jack (TL9^ cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 216: cyberware (0 CP); +2 Electronics Operation/Piloting/Driving with linked machines."
-  },
-  "basis": [
-   "Gear queue rank 151. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "MIU-linked +10 Tech-Use/Operate checks and Poor/Good/Best craftsmanship variants"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Maglev Coils": {
-  "kind": "noncombat",
-  "tier": 3,
-  "sha256": [
-   "75757b33330dfc3e915c8a893351ba2221ab69fa0e373229151a786696a7ef69"
-  ],
-  "record": {
-   "name": "Maglev Coils",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "193",
-   "edition": "35",
-   "category": "movement",
-   "verdict": [
-    "Archeotech implanted gravimetric coils: Half Action to hover 20-30 cm above ground for 1d10 + TB minutes (ignoring difficult ground/mine triggers; recharge required)."
-   ],
-   "fields": {
-    "action": "half",
-    "hover_cm": 30,
-    "duration_minutes": "1d10+TB"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Maglev Coils",
-    "sha256": "75757b33330dfc3e915c8a893351ba2221ab69fa0e373229151a786696a7ef69"
-   }
-  },
-  "gurps": {
-   "trait": "Maglev Coils (TL11^ implanted contragrav hover unit)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: archeotech cyberware (0 CP); low-altitude hovering (~1 ft) for 1d10+HT/3 minutes."
-  },
-  "basis": [
-   "Gear queue rank 133. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Low-altitude grav-hover movement, difficult terrain bypass, and recharge tracking"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Maglev Coils": {
-  "kind": "noncombat",
-  "tier": 3,
-  "sha256": [
-   "652527dbee9e3dd07deb875bab7b1ba02fa660cbeda0777da3e28b5b896e2d3f"
-  ],
-  "record": {
-   "name": "Maglev Coils",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "205",
-   "edition": "35",
-   "category": "movement",
-   "verdict": [
-    "Archeotech implanted gravimetric coils: Half Action to hover 20-30 cm above ground for 1d10 + TB minutes (ignoring difficult ground/mine triggers; recharge required)."
-   ],
-   "fields": {
-    "action": "half",
-    "hover_cm": 30,
-    "duration_minutes": "1d10+TB"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Maglev Coils",
-    "sha256": "652527dbee9e3dd07deb875bab7b1ba02fa660cbeda0777da3e28b5b896e2d3f"
-   }
-  },
-  "gurps": {
-   "trait": "Maglev Coils (TL11^ implanted contragrav hover unit)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: archeotech cyberware (0 CP); low-altitude hovering (~1 ft) for 1d10+HT/3 minutes."
-  },
-  "basis": [
-   "Gear queue rank 134. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Low-altitude grav-hover movement, difficult terrain bypass, and recharge tracking"
-  ]
- },
- "wh40krp_gear|Deathwatch — Core Rulebook|Narthecium": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "15c0b94f85ab5f9f34fee733fca3494d3744f64e7918803f9a51daf41e2a30ad"
-  ],
-  "record": {
-   "name": "Narthecium",
-   "family": "wh40krp_gear",
-   "book": "Deathwatch — Core Rulebook",
-   "page": "173",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "Wrist-mounted battlefield medicae gauntlet (Astartes or Guard): enables first aid without removing power armour, houses drug auto-injectors, and boosts Medicae checks."
-   ],
-   "fields": {
-    "medicae_kit": true,
-    "treats_through_power_armour": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Deathwatch — Core Rulebook",
-    "name": "Narthecium",
-    "sha256": "15c0b94f85ab5f9f34fee733fca3494d3744f64e7918803f9a51daf41e2a30ad"
-   }
-  },
-  "gurps": {
-   "trait": "Narthecium (TL10^ wrist-mounted surgical/auto-injector gauntlet)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 197: equipment (0 CP); armoured field medkit with auto-injectors and gene-seed/trauma tools."
-  },
-  "basis": [
-   "Gear queue rank 157. Deathwatch — Core Rulebook, PDF p. 173. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Field Medicae bonuses, power-armour surgical access, and integrated drug auto-injectors"
-  ]
- },
- "wh40krp_gear|Only War — Hammer of the Emperor|Narthecium": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "3bc8bc69cb7b6db0b9e78a9ca13301cbfec70bcd38548a4945a48db7ea70c023"
-  ],
-  "record": {
-   "name": "Narthecium",
-   "family": "wh40krp_gear",
-   "book": "Only War — Hammer of the Emperor",
-   "page": "126",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "Wrist-mounted battlefield medicae gauntlet (Astartes or Guard): enables first aid without removing power armour, houses drug auto-injectors, and boosts Medicae checks."
-   ],
-   "fields": {
-    "medicae_kit": true,
-    "treats_through_power_armour": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Hammer of the Emperor",
-    "name": "Narthecium",
-    "sha256": "3bc8bc69cb7b6db0b9e78a9ca13301cbfec70bcd38548a4945a48db7ea70c023"
-   }
-  },
-  "gurps": {
-   "trait": "Narthecium (TL10^ wrist-mounted surgical/auto-injector gauntlet)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 197: equipment (0 CP); armoured field medkit with auto-injectors and gene-seed/trauma tools."
-  },
-  "basis": [
-   "Gear queue rank 158. Only War — Hammer of the Emperor, PDF p. 126. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Field Medicae bonuses, power-armour surgical access, and integrated drug auto-injectors"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Psychic Hood": {
-  "kind": "noncombat",
-  "tier": 2,
-  "sha256": [
-   "f7cb9824ee5660140e0b6ab39c51ad13e7a59f902299867b68de45cc71bd4174"
-  ],
-  "record": {
-   "name": "Psychic Hood",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "189",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "Psychic Hood / Astartes Psychic Hood: psi-crystal headgear enabling a psyker to attempt to nullify nearby enemy psychic powers via Opposed Willpower/Focus test (and +5/+10 psyker amplification in Astartes/edition variants)."
-   ],
-   "fields": {
-    "psyker_only": true,
-    "nullifies_enemy_psychic": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Psychic Hood",
-    "sha256": "f7cb9824ee5660140e0b6ab39c51ad13e7a59f902299867b68de45cc71bd4174"
-   }
-  },
-  "gurps": {
-   "trait": "Psychic Hood (TL10^ psi-amplifier and anti-psi nullifier headgear)",
-   "points": 0,
-   "note": "GURPS Psionic Powers / Ultra-Tech: equipment (0 CP); grants reactive Neutralize/Anti-Psi counter-roll against nearby enemy psykers."
-  },
-  "basis": [
-   "Gear queue rank 182. Black Crusade — Core Rulebook, PDF p. 189. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Reactive Opposed Willpower psychic nullification counterspell and Psy Rating amplification"
-  ]
- },
- "wh40krp_gear|Only War — Hammer of the Emperor|Psychic Hood": {
-  "kind": "noncombat",
-  "tier": 2,
-  "sha256": [
-   "ec6b5f28a288bcf66ae33c45030aa0815baa18c16b22d30476191780f94d11cd"
-  ],
-  "record": {
-   "name": "Psychic Hood",
-   "family": "wh40krp_gear",
-   "book": "Only War — Hammer of the Emperor",
-   "page": "125",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "Psychic Hood / Astartes Psychic Hood: psi-crystal headgear enabling a psyker to attempt to nullify nearby enemy psychic powers via Opposed Willpower/Focus test (and +5/+10 psyker amplification in Astartes/edition variants)."
-   ],
-   "fields": {
-    "psyker_only": true,
-    "nullifies_enemy_psychic": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Hammer of the Emperor",
-    "name": "Psychic Hood",
-    "sha256": "ec6b5f28a288bcf66ae33c45030aa0815baa18c16b22d30476191780f94d11cd"
-   }
-  },
-  "gurps": {
-   "trait": "Psychic Hood (TL10^ psi-amplifier and anti-psi nullifier headgear)",
-   "points": 0,
-   "note": "GURPS Psionic Powers / Ultra-Tech: equipment (0 CP); grants reactive Neutralize/Anti-Psi counter-roll against nearby enemy psykers."
-  },
-  "basis": [
-   "Gear queue rank 183. Only War — Hammer of the Emperor, PDF p. 125. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Reactive Opposed Willpower psychic nullification counterspell and Psy Rating amplification"
-  ]
- },
- "wh40krp_gear|Deathwatch — Core Rulebook|Astartes Psychic Hood": {
-  "kind": "noncombat",
-  "tier": 2,
-  "sha256": [
-   "2bc6d5379edb07a4c308cfbbc5e247c5cde8d21b212f1b3f53ea11a0d6cb5faa"
-  ],
-  "record": {
-   "name": "Astartes Psychic Hood",
-   "family": "wh40krp_gear",
-   "book": "Deathwatch — Core Rulebook",
-   "page": "172",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "Psychic Hood / Astartes Psychic Hood: psi-crystal headgear enabling a psyker to attempt to nullify nearby enemy psychic powers via Opposed Willpower/Focus test (and +5/+10 psyker amplification in Astartes/edition variants)."
-   ],
-   "fields": {
-    "psyker_only": true,
-    "nullifies_enemy_psychic": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Deathwatch — Core Rulebook",
-    "name": "Astartes Psychic Hood",
-    "sha256": "2bc6d5379edb07a4c308cfbbc5e247c5cde8d21b212f1b3f53ea11a0d6cb5faa"
-   }
-  },
-  "gurps": {
-   "trait": "Psychic Hood (TL10^ psi-amplifier and anti-psi nullifier headgear)",
-   "points": 0,
-   "note": "GURPS Psionic Powers / Ultra-Tech: equipment (0 CP); grants reactive Neutralize/Anti-Psi counter-roll against nearby enemy psykers."
-  },
-  "basis": [
-   "Gear queue rank 6. Deathwatch — Core Rulebook, PDF p. 172. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Reactive Opposed Willpower psychic nullification counterspell and Psy Rating amplification"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Volitor Implant": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "1786953bdf8f75e74a77fa1ca6ebd29f65c3d2be9c04b274e3ccced14afafbe7"
-  ],
-  "record": {
-   "name": "Volitor Implant",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "205",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "Cranial conditioning implant enforcing a programmed compulsion (secrecy, area restriction, or task); defying it triggers immediate brain shutdown (unconsciousness or death)."
-   ],
-   "fields": {
-    "enforces_compulsion": true,
-    "defiance_result": "unconsciousness_or_death"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Volitor Implant",
-    "sha256": "1786953bdf8f75e74a77fa1ca6ebd29f65c3d2be9c04b274e3ccced14afafbe7"
-   }
-  },
-  "gurps": {
-   "trait": "Volitor Implant (TL10^ neural obedience/kill-switch implant)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cyberware (0 CP); enforces geas/secrecy via neural stun/lethal shutdown."
-  },
-  "basis": [
-   "Gear queue rank 270. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Programmed behavioural compulsion and defiance brain-shutdown trigger"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Volitor Implant": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "80302dec2993ae8ad55268c75db6485b8a602552052f1f88b197403036fb837d"
-  ],
-  "record": {
-   "name": "Volitor Implant",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "153",
-   "edition": "35",
-   "category": "utility",
-   "verdict": [
-    "Cranial conditioning implant enforcing a programmed compulsion (secrecy, area restriction, or task); defying it triggers immediate brain shutdown (unconsciousness or death)."
-   ],
-   "fields": {
-    "enforces_compulsion": true,
-    "defiance_result": "unconsciousness_or_death"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Volitor Implant",
-    "sha256": "80302dec2993ae8ad55268c75db6485b8a602552052f1f88b197403036fb837d"
-   }
-  },
-  "gurps": {
-   "trait": "Volitor Implant (TL10^ neural obedience/kill-switch implant)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: cyberware (0 CP); enforces geas/secrecy via neural stun/lethal shutdown."
-  },
-  "basis": [
-   "Gear queue rank 271. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Programmed behavioural compulsion and defiance brain-shutdown trigger"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|De-tox": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "a0f56ad801390d5c53eda9bc21922abaa5ba3770e897869287d696ffbe5fd71a"
-  ],
-  "record": {
-   "name": "De-tox",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "143",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Rogue Trader De-tox: immediately terminates ongoing positive and negative effects of drugs, toxins, or gases (parallel to 3.5e neutralize poison)."
-   ],
-   "fields": {
-    "ends_drugs_and_toxins": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "De-tox",
-    "sha256": "a0f56ad801390d5c53eda9bc21922abaa5ba3770e897869287d696ffbe5fd71a"
-   }
-  },
-  "gurps": {
-   "trait": "De-Tox Universal Antitoxin (TL10^ consumable)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 204: consumable (0 CP); immediately purges active drugs, gases, and toxins."
-  },
-  "basis": [
-   "Gear queue rank 74. Rogue Trader — Core Rulebook, PDF p. 143. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Combat administration action and purge of active drug/toxin/gas conditions"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Ascension|Grav-chute": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "3f9d7554ac374fd830fc4760f5a105ad47d8748c4e2324a25aed05dcaed37014"
-  ],
-  "record": {
-   "name": "Grav-chute",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Ascension",
-   "page": "146",
-   "edition": "35",
-   "category": "movement",
-   "verdict": [
-    "Dark Heresy Ascension Grav-chute (20 kg, Scarce): backpack counter-grav suspensors enabling safe guided descent from any height during airborne drops."
-   ],
-   "fields": {
-    "weight_kg": 20,
-    "safe_descent": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Ascension",
-    "name": "Grav-chute",
-    "sha256": "3f9d7554ac374fd830fc4760f5a105ad47d8748c4e2324a25aed05dcaed37014"
-   }
-  },
-  "gurps": {
-   "trait": "Grav-Chute (TL10^ contragrav drop harness, 44 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 227: equipment (0 CP); negates falling damage from high-altitude drops."
-  },
-  "basis": [
-   "Gear queue rank 104. Dark Heresy — Ascension, PDF p. 146. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Falling damage negation and airborne drop control checks"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Recoil Glove": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "45e535c37116a5d1221b75369ad7a4b2cd235f28573eb70ce56e591787e03416"
-  ],
-  "record": {
-   "name": "Recoil Glove",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "182",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Black Crusade Recoil Glove (0.5 kg, Common): memory-wire locking gauntlet allowing one-handed firing of Basic-class ranged weapons without the -20 one-handed penalty."
-   ],
-   "fields": {
-    "weight_kg": 0.5,
-    "negates_one_hand_basic_penalty": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Recoil Glove",
-    "sha256": "45e535c37116a5d1221b75369ad7a4b2cd235f28573eb70ce56e591787e03416"
-   }
-  },
-  "gurps": {
-   "trait": "Recoil Glove (TL10^ wrist-stabilizing firing gauntlet, 1.1 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: equipment (0 CP); eliminates off-balance/one-handed rifle recoil penalty."
-  },
-  "basis": [
-   "Gear queue rank 192. Black Crusade — Core Rulebook, PDF p. 182. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "One-handed Basic weapon -20 penalty negation (fight engine does not model handedness recoil)"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Synth-Skin": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "74c2096fdbe27d3c203ccbc6d1a02871697770e7eb2daf27303430330a942e50"
-  ],
-  "record": {
-   "name": "Synth-Skin",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "185",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Dark Heresy Inquisitor Handbook Synth-Skin (50 Thrones, Average): Full Action battlefield dressing spray foam that immediately stops Blood Loss."
-   ],
-   "fields": {
-    "cost_thrones": 50,
-    "action": "full",
-    "stops_blood_loss": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Synth-Skin",
-    "sha256": "74c2096fdbe27d3c203ccbc6d1a02871697770e7eb2daf27303430330a942e50"
-   }
-  },
-  "gurps": {
-   "trait": "Synth-Skin Spray Bandage (TL10^ hemostatic foam)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 198 (Spray Bandage): consumable (0 CP); 1-turn application stops active bleeding."
-  },
-  "basis": [
-   "Gear queue rank 242. Dark Heresy — The Inquisitor's Handbook, PDF p. 185. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "Full-action Blood Loss / bleeding termination"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Explosive collar": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "c19763a2c6d71e4efb28aebb3d59ed7db295a44a51e67f20e505f3d4e37dc541"
-  ],
-  "record": {
-   "name": "Explosive collar",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "147",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Penal-legion explosive neck collar with 1 km remote detonator; detonation inflicts lethal/instant-kill head blast on the wearer."
-   ],
-   "fields": {
-    "remote_range_m": 1000,
-    "detonation_location": "Head",
-    "lethal_collar": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Explosive collar",
-    "sha256": "c19763a2c6d71e4efb28aebb3d59ed7db295a44a51e67f20e505f3d4e37dc541"
-   }
-  },
-  "gurps": {
-   "trait": "Explosive Penal Collar (TL9^ remote-detonated neck bomb, 1.1-2.2 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: equipment (0 CP); 1 km remote trigger dealing fatal skull/neck blast."
-  },
-  "basis": [
-   "Gear queue rank 79. Dark Heresy — Core Rulebook, PDF p. 147. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "1 km remote detonation trigger and instant-kill/head blast damage"
-  ]
- },
- "wh40krp_gear|Only War — Hammer of the Emperor|Explosive Collar": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "4be602d22bb4ce76a3d7321fc61fe3bb6b0e2f9c956a5bd101e9c33cab0652d1"
-  ],
-  "record": {
-   "name": "Explosive Collar",
-   "family": "wh40krp_gear",
-   "book": "Only War — Hammer of the Emperor",
-   "page": "125",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Penal-legion explosive neck collar with 1 km remote detonator; detonation inflicts lethal/instant-kill head blast on the wearer."
-   ],
-   "fields": {
-    "remote_range_m": 1000,
-    "detonation_location": "Head",
-    "lethal_collar": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Hammer of the Emperor",
-    "name": "Explosive Collar",
-    "sha256": "4be602d22bb4ce76a3d7321fc61fe3bb6b0e2f9c956a5bd101e9c33cab0652d1"
-   }
-  },
-  "gurps": {
-   "trait": "Explosive Penal Collar (TL9^ remote-detonated neck bomb, 1.1-2.2 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: equipment (0 CP); 1 km remote trigger dealing fatal skull/neck blast."
-  },
-  "basis": [
-   "Gear queue rank 80. Only War — Hammer of the Emperor, PDF p. 125. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "1 km remote detonation trigger and instant-kill/head blast damage"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Explosive Collar & Controller": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "60a393e645ef39c65e6671721e409e2a972954eda1e11a11ee41151aefad585e"
-  ],
-  "record": {
-   "name": "Explosive Collar & Controller",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "182",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Penal-legion explosive neck collar with 1 km remote detonator; detonation inflicts lethal/instant-kill head blast on the wearer."
-   ],
-   "fields": {
-    "remote_range_m": 1000,
-    "detonation_location": "Head",
-    "lethal_collar": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Explosive Collar & Controller",
-    "sha256": "60a393e645ef39c65e6671721e409e2a972954eda1e11a11ee41151aefad585e"
-   }
-  },
-  "gurps": {
-   "trait": "Explosive Penal Collar (TL9^ remote-detonated neck bomb, 1.1-2.2 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech: equipment (0 CP); 1 km remote trigger dealing fatal skull/neck blast."
-  },
-  "basis": [
-   "Gear queue rank 81. Black Crusade — Core Rulebook, PDF p. 182. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
-  ],
-  "omitted": [
-   "1 km remote detonation trigger and instant-kill/head blast damage"
-  ]
- }
+  },
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Optical Mechadendrite": {
+    "sha256": [
+      "a66957c31e6bda9f1f1888f806d2c48e5aa7abc0b6b750495b51577b11958a4e"
+    ],
+    "tier": 4,
+    "kind": "rule",
+    "rules": {
+      "Optical Mechadendrite": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "skill.spot",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.optical_mechadendrite.spot"
+          },
+          {
+            "op": "mod",
+            "stat": "skill.listen",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.optical_mechadendrite.listen"
+          },
+          {
+            "op": "mod",
+            "stat": "optical_infravision",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.optical_mechadendrite.ir"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Optical Mechadendrite (TL10^ 3m telescoping sensor tendril with IR/microscope)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 62/210: cybernetic equipment (0 CP); +2 Perception, Telescopic Vision, Microscopic Vision, and Infravision."
+    },
+    "basis": [
+      "Gear queue rank 169. Dark Heresy — Core Rulebook, PDF p. 154. Flexible 3m optical sensor limb: +10 Perception (+2 Spot/Listen), microscopic/telescopic inspection, and IR torch.",
+      "Tier 4 (competent): Very Rare / Mechanicus cybernetic limb.",
+      "Engine binding: applies +2 skill.spot, +2 skill.listen, and optical_infravision in Python and Rust."
+    ],
+    "omitted": [
+      "3m flexible periscope reach, microscopic inspection, telescopic sight mode, and pict-capture recording"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Optical Mechadendrite": {
+    "sha256": [
+      "a996b462968567a9f2c82566eb8e831e753ac590421b57f3df2ec7f5a170808a"
+    ],
+    "tier": 4,
+    "kind": "rule",
+    "rules": {
+      "Optical Mechadendrite": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "skill.spot",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.optical_mechadendrite.spot"
+          },
+          {
+            "op": "mod",
+            "stat": "skill.listen",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.optical_mechadendrite.listen"
+          },
+          {
+            "op": "mod",
+            "stat": "optical_infravision",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.optical_mechadendrite.ir"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Optical Mechadendrite (TL10^ 3m telescoping sensor tendril with IR/microscope)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 62/210: cybernetic equipment (0 CP); +2 Perception, Telescopic Vision, Microscopic Vision, and Infravision."
+    },
+    "basis": [
+      "Gear queue rank 170. Only War — Core Rulebook, PDF p. 205. Flexible 3m optical sensor limb: +10 Perception (+2 Spot/Listen), microscopic/telescopic inspection, and IR torch.",
+      "Tier 4 (competent): Very Rare / Mechanicus cybernetic limb.",
+      "Engine binding: applies +2 skill.spot, +2 skill.listen, and optical_infravision in Python and Rust."
+    ],
+    "omitted": [
+      "3m flexible periscope reach, microscopic inspection, telescopic sight mode, and pict-capture recording"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Optical Mechadendrite": {
+    "sha256": [
+      "4fbdb2228ab9af01f89dd561c88748c36f6f19ee3774d2a6a8ab30959569f600"
+    ],
+    "tier": 4,
+    "kind": "rule",
+    "rules": {
+      "Optical Mechadendrite": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "skill.spot",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.optical_mechadendrite.spot"
+          },
+          {
+            "op": "mod",
+            "stat": "skill.listen",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.optical_mechadendrite.listen"
+          },
+          {
+            "op": "mod",
+            "stat": "optical_infravision",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.optical_mechadendrite.ir"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Optical Mechadendrite (TL10^ 3m telescoping sensor tendril with IR/microscope)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 62/210: cybernetic equipment (0 CP); +2 Perception, Telescopic Vision, Microscopic Vision, and Infravision."
+    },
+    "basis": [
+      "Gear queue rank 171. Rogue Trader — Core Rulebook, PDF p. 153. Flexible 3m optical sensor limb: +10 Perception (+2 Spot/Listen), microscopic/telescopic inspection, and IR torch.",
+      "Tier 4 (competent): Very Rare / Mechanicus cybernetic limb.",
+      "Engine binding: applies +2 skill.spot, +2 skill.listen, and optical_infravision in Python and Rust."
+    ],
+    "omitted": [
+      "3m flexible periscope reach, microscopic inspection, telescopic sight mode, and pict-capture recording"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Chameleoline Cloak": {
+    "sha256": [
+      "fc62b5c4706c8bb63ac1052482b4f9e8eb529a8a3b6a29f90770ddda448def7d"
+    ],
+    "tier": 4,
+    "kind": "rule",
+    "rules": {
+      "Chameleoline Cloak": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "skill.hide",
+            "value": 4,
+            "until": "encounter",
+            "group": "tr.chameleoline_cloak.hide"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Chameleoline Cloak (TL10^ adaptive camouflage cloak, 1.1 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 99 (Chameleon Cloak): equipment (0 CP); +4 Stealth (+20% Stealth) and -4 to ranged attacks while stationary."
+    },
+    "basis": [
+      "Gear queue rank 47. Only War — Core Rulebook, PDF p. 198. 0.5 kg, Rare. +20 Stealth (+4 Hide); -30 BS to target wearer while stationary.",
+      "Tier 4 (competent): Rare sniper camouflage gear.",
+      "Engine binding: applies +4 skill.hide in Python and Rust."
+    ],
+    "omitted": [
+      "Stationary -30 Ballistic Skill penalty for ranged attackers targeting the wearer"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Synthetic Muscle Grafts": {
+    "sha256": [
+      "93ae937eb04710b716e47581add9d7479adb6419b0eb54cf0dc67d0ec640ffdb"
+    ],
+    "tier": 4,
+    "kind": "rule",
+    "rules": {
+      "Synthetic Muscle Grafts": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "str",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.synthmuscle.str"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Synthetic Muscle Grafts (TL10^ vat-grown strength cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 209 (Cybernetic Muscle Augmentation): cyberware (0 CP as gear); grants +1/+2 ST (Unnatural Strength 1 / +1 SB); Best Craftsmanship grants higher ST with -2 DX."
+    },
+    "basis": [
+      "Gear queue rank 239. Rogue Trader — Core Rulebook, PDF p. 153. Rare cybernetic muscle grafts granting Unnatural Strength 1 / +1 Strength Bonus (+2 Str in 3.5e).",
+      "Tier 4 (competent): Rare vat-grown muscular augmentation.",
+      "Engine binding: applies +2 str in Python and Rust."
+    ],
+    "omitted": [
+      "Best Craftsmanship variant (Unnatural Strength 4 / x2 with -10 Agility penalty)"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Synthmuscle": {
+    "sha256": [
+      "5c07b160cf30a04e1f1f8b9fcf8ad95d59ab29017b09f5a71167632b9fe56df5"
+    ],
+    "tier": 4,
+    "kind": "rule",
+    "rules": {
+      "Synthmuscle": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "str",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.synthmuscle.str"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Synthetic Muscle Grafts (TL10^ vat-grown strength cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 209 (Cybernetic Muscle Augmentation): cyberware (0 CP as gear); grants +1/+2 ST (Unnatural Strength 1 / +1 SB); Best Craftsmanship grants higher ST with -2 DX."
+    },
+    "basis": [
+      "Gear queue rank 240. Black Crusade — Core Rulebook, PDF p. 193. Rare cybernetic muscle grafts granting Unnatural Strength 1 / +1 Strength Bonus (+2 Str in 3.5e).",
+      "Tier 4 (competent): Rare vat-grown muscular augmentation.",
+      "Engine binding: applies +2 str in Python and Rust."
+    ],
+    "omitted": [
+      "Best Craftsmanship variant (Unnatural Strength 4 / x2 with -10 Agility penalty)"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Synthmuscle": {
+    "sha256": [
+      "3f21c3adef6b2eb0b1f1b3a7648d3eaddf11ae65e44c177094352cfc4d79bc41"
+    ],
+    "tier": 4,
+    "kind": "rule",
+    "rules": {
+      "Synthmuscle": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "str",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.synthmuscle.str"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Synthetic Muscle Grafts (TL10^ vat-grown strength cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 209 (Cybernetic Muscle Augmentation): cyberware (0 CP as gear); grants +1/+2 ST (Unnatural Strength 1 / +1 SB); Best Craftsmanship grants higher ST with -2 DX."
+    },
+    "basis": [
+      "Gear queue rank 241. Only War — Core Rulebook, PDF p. 205. Rare cybernetic muscle grafts granting Unnatural Strength 1 / +1 Strength Bonus (+2 Str in 3.5e).",
+      "Tier 4 (competent): Rare vat-grown muscular augmentation.",
+      "Engine binding: applies +2 str in Python and Rust."
+    ],
+    "omitted": [
+      "Best Craftsmanship variant (Unnatural Strength 4 / x2 with -10 Agility penalty)"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Tome of Excess|Barrage": {
+    "sha256": [
+      "04f3467cc397f28622bc849b4fd9c5f1f4f7df3c8175f32abc5e5d82ba95a3dd"
+    ],
+    "tier": 4,
+    "kind": "rule",
+    "pools": {
+      "barrage_doses": {
+        "max": 1
+      }
+    },
+    "rules": {
+      "Barrage": {
+        "time": "main",
+        "manual": true,
+        "cost": {
+          "barrage_doses": 1
+        },
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "accuracy",
+            "value": 4,
+            "until": "encounter",
+            "group": "tr.barrage.accuracy"
+          },
+          {
+            "op": "mod",
+            "stat": "bonus",
+            "value": 4,
+            "until": "encounter",
+            "group": "tr.barrage.damage"
+          },
+          {
+            "op": "mod",
+            "stat": "fort",
+            "value": 4,
+            "until": "encounter",
+            "group": "tr.barrage.fort"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Barrage Combat Drug (TL10^ hyper-adrenal combat stim)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 206: consumable (0 CP); short-duration massive ST/HT boost (Unnatural S/T 5 for TB rounds) followed by severe tissue-strain crash."
+    },
+    "basis": [
+      "Gear queue rank 18. Black Crusade — Tome of Excess, PDF p. 42. Rare combat drug granting Unnatural Strength (5) and Unnatural Toughness (5) for Toughness Bonus rounds, followed by severe side effects.",
+      "Tier 4 (competent): Rare high-risk combat stimulant.",
+      "Engine binding: 1-dose manual consumable applying +4 accuracy, +4 bonus, and +4 fort in Python and Rust."
+    ],
+    "omitted": [
+      "Exact TB-round duration cap, Toughness Bonus soak increase, and post-expiry tissue-damage/Fatigue crash"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Hostile Acquisitions|Barrage": {
+    "sha256": [
+      "a3caa6b81d033f44731b3b4ebe47d7776746223782b93eeefa3dc363ad025415"
+    ],
+    "tier": 4,
+    "kind": "rule",
+    "pools": {
+      "barrage_doses": {
+        "max": 1
+      }
+    },
+    "rules": {
+      "Barrage": {
+        "time": "main",
+        "manual": true,
+        "cost": {
+          "barrage_doses": 1
+        },
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "accuracy",
+            "value": 4,
+            "until": "encounter",
+            "group": "tr.barrage.accuracy"
+          },
+          {
+            "op": "mod",
+            "stat": "bonus",
+            "value": 4,
+            "until": "encounter",
+            "group": "tr.barrage.damage"
+          },
+          {
+            "op": "mod",
+            "stat": "fort",
+            "value": 4,
+            "until": "encounter",
+            "group": "tr.barrage.fort"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Barrage Combat Drug (TL10^ hyper-adrenal combat stim)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 206: consumable (0 CP); short-duration massive ST/HT boost (Unnatural S/T 5 for TB rounds) followed by severe tissue-strain crash."
+    },
+    "basis": [
+      "Gear queue rank 19. Rogue Trader — Hostile Acquisitions, PDF p. 68. Rare combat drug granting Unnatural Strength (5) and Unnatural Toughness (5) for Toughness Bonus rounds, followed by severe side effects.",
+      "Tier 4 (competent): Rare high-risk combat stimulant.",
+      "Engine binding: 1-dose manual consumable applying +4 accuracy, +4 bonus, and +4 fort in Python and Rust."
+    ],
+    "omitted": [
+      "Exact TB-round duration cap, Toughness Bonus soak increase, and post-expiry tissue-damage/Fatigue crash"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Ballistic Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "68099b833f8f819fea3553f31cfb98f7cab970da7b9fbc12c0747cbcf551844a"
+    ],
+    "record": {
+      "name": "Ballistic Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "193",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Shoulder-mounted 2m cybernetic weapon limb mounting a Compact Pistol (e.g., laspistol) fired as a Reaction (requires Mechadendrite Use / Ballistic training)."
+      ],
+      "fields": {
+        "limb_length_m": 2,
+        "weapon_class": "compact_pistol",
+        "action": "reaction"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Ballistic Mechadendrite",
+        "sha256": "68099b833f8f819fea3553f31cfb98f7cab970da7b9fbc12c0747cbcf551844a"
+      }
+    },
+    "gurps": {
+      "trait": "Ballistic Mechadendrite (TL10^ shoulder-mounted extra weapon arm)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cybernetic mount (0 CP); Extra Arm mounting a compact pistol fired as a free/reaction shot."
+    },
+    "basis": [
+      "Gear queue rank 12. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Extra-limb shoulder pistol mount and Reaction-action firing"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Ballistic Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "266451c151f070f1613888ad86c550dd8386c29753d747e44e22cb944aea16ad"
+    ],
+    "record": {
+      "name": "Ballistic Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "154",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Shoulder-mounted 2m cybernetic weapon limb mounting a Compact Pistol (e.g., laspistol) fired as a Reaction (requires Mechadendrite Use / Ballistic training)."
+      ],
+      "fields": {
+        "limb_length_m": 2,
+        "weapon_class": "compact_pistol",
+        "action": "reaction"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Ballistic Mechadendrite",
+        "sha256": "266451c151f070f1613888ad86c550dd8386c29753d747e44e22cb944aea16ad"
+      }
+    },
+    "gurps": {
+      "trait": "Ballistic Mechadendrite (TL10^ shoulder-mounted extra weapon arm)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cybernetic mount (0 CP); Extra Arm mounting a compact pistol fired as a free/reaction shot."
+    },
+    "basis": [
+      "Gear queue rank 13. Dark Heresy — Core Rulebook, PDF p. 154. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Extra-limb shoulder pistol mount and Reaction-action firing"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Ballistic Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "e116173100786b817035a699325ccef54604660b80f1cf28587a2aa52c529339"
+    ],
+    "record": {
+      "name": "Ballistic Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "205",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Shoulder-mounted 2m cybernetic weapon limb mounting a Compact Pistol (e.g., laspistol) fired as a Reaction (requires Mechadendrite Use / Ballistic training)."
+      ],
+      "fields": {
+        "limb_length_m": 2,
+        "weapon_class": "compact_pistol",
+        "action": "reaction"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Ballistic Mechadendrite",
+        "sha256": "e116173100786b817035a699325ccef54604660b80f1cf28587a2aa52c529339"
+      }
+    },
+    "gurps": {
+      "trait": "Ballistic Mechadendrite (TL10^ shoulder-mounted extra weapon arm)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cybernetic mount (0 CP); Extra Arm mounting a compact pistol fired as a free/reaction shot."
+    },
+    "basis": [
+      "Gear queue rank 14. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Extra-limb shoulder pistol mount and Reaction-action firing"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Ballistic Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "45daa470d4ffa6fdda81f9c984a61013fc3469a4a8519304dd694ea2f8660450"
+    ],
+    "record": {
+      "name": "Ballistic Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "153",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Shoulder-mounted 2m cybernetic weapon limb mounting a Compact Pistol (e.g., laspistol) fired as a Reaction (requires Mechadendrite Use / Ballistic training)."
+      ],
+      "fields": {
+        "limb_length_m": 2,
+        "weapon_class": "compact_pistol",
+        "action": "reaction"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Ballistic Mechadendrite",
+        "sha256": "45daa470d4ffa6fdda81f9c984a61013fc3469a4a8519304dd694ea2f8660450"
+      }
+    },
+    "gurps": {
+      "trait": "Ballistic Mechadendrite (TL10^ shoulder-mounted extra weapon arm)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cybernetic mount (0 CP); Extra Arm mounting a compact pistol fired as a free/reaction shot."
+    },
+    "basis": [
+      "Gear queue rank 15. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Extra-limb shoulder pistol mount and Reaction-action firing"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Demolition Charge": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "1f931cdf45ce0313d057f5725f0fc74eea1a7512640301ec9f30274a8e839243"
+    ],
+    "record": {
+      "name": "Demolition Charge",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "187",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "1 kg breaching explosive charge (Demolition/Tech-Use to rig; 3d10+4 Explosive Blast damage against structures/doors/targets; stackable for larger blasts)."
+      ],
+      "fields": {
+        "weight_kg": 1,
+        "explosive": true,
+        "blast_device": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Demolition Charge",
+        "sha256": "1f931cdf45ce0313d057f5725f0fc74eea1a7512640301ec9f30274a8e839243"
+      }
+    },
+    "gurps": {
+      "trait": "Demolition Charge (TL9^ 1 kg plastic breaching charge, 2.2 lbs)",
+      "points": 0,
+      "note": "GURPS High-Tech / Ultra-Tech: equipment (0 CP); timed/remote breaching explosive."
+    },
+    "basis": [
+      "Gear queue rank 67. Black Crusade — Core Rulebook, PDF p. 187. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Demolition/Tech-Use rigging, timer/detonator trigger, and structural blast damage"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Demolition Charge": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "4e05a04f9268563544285dc8bbd128a517e037936ca48d6b99bf8eedd292f76e"
+    ],
+    "record": {
+      "name": "Demolition Charge",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "151",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "1 kg breaching explosive charge (Demolition/Tech-Use to rig; 3d10+4 Explosive Blast damage against structures/doors/targets; stackable for larger blasts)."
+      ],
+      "fields": {
+        "weight_kg": 1,
+        "explosive": true,
+        "blast_device": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Demolition Charge",
+        "sha256": "4e05a04f9268563544285dc8bbd128a517e037936ca48d6b99bf8eedd292f76e"
+      }
+    },
+    "gurps": {
+      "trait": "Demolition Charge (TL9^ 1 kg plastic breaching charge, 2.2 lbs)",
+      "points": 0,
+      "note": "GURPS High-Tech / Ultra-Tech: equipment (0 CP); timed/remote breaching explosive."
+    },
+    "basis": [
+      "Gear queue rank 68. Dark Heresy — Core Rulebook, PDF p. 151. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Demolition/Tech-Use rigging, timer/detonator trigger, and structural blast damage"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Demolition Charge": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "b6c87f2e6ee59b89edf4373b15f79f37571330a49dca794266f4953e5febc453"
+    ],
+    "record": {
+      "name": "Demolition Charge",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "202",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "1 kg breaching explosive charge (Demolition/Tech-Use to rig; 3d10+4 Explosive Blast damage against structures/doors/targets; stackable for larger blasts)."
+      ],
+      "fields": {
+        "weight_kg": 1,
+        "explosive": true,
+        "blast_device": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Demolition Charge",
+        "sha256": "b6c87f2e6ee59b89edf4373b15f79f37571330a49dca794266f4953e5febc453"
+      }
+    },
+    "gurps": {
+      "trait": "Demolition Charge (TL9^ 1 kg plastic breaching charge, 2.2 lbs)",
+      "points": 0,
+      "note": "GURPS High-Tech / Ultra-Tech: equipment (0 CP); timed/remote breaching explosive."
+    },
+    "basis": [
+      "Gear queue rank 69. Only War — Core Rulebook, PDF p. 202. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Demolition/Tech-Use rigging, timer/detonator trigger, and structural blast damage"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Demolition Charge": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "153aa4c6ade6949b3dec6634677046308762a1216c903700ce9e26083b14f4a6"
+    ],
+    "record": {
+      "name": "Demolition Charge",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "144",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "1 kg breaching explosive charge (Demolition/Tech-Use to rig; 3d10+4 Explosive Blast damage against structures/doors/targets; stackable for larger blasts)."
+      ],
+      "fields": {
+        "weight_kg": 1,
+        "explosive": true,
+        "blast_device": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Demolition Charge",
+        "sha256": "153aa4c6ade6949b3dec6634677046308762a1216c903700ce9e26083b14f4a6"
+      }
+    },
+    "gurps": {
+      "trait": "Demolition Charge (TL9^ 1 kg plastic breaching charge, 2.2 lbs)",
+      "points": 0,
+      "note": "GURPS High-Tech / Ultra-Tech: equipment (0 CP); timed/remote breaching explosive."
+    },
+    "basis": [
+      "Gear queue rank 70. Rogue Trader — Core Rulebook, PDF p. 144. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Demolition/Tech-Use rigging, timer/detonator trigger, and structural blast damage"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Manipulator Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "8e6a589fb1cf3c073287aeefa269f3585df975d3029a4d03495dfec277bc5e89"
+    ],
+    "record": {
+      "name": "Manipulator Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "193",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "Heavy 1.5m industrial cybernetic gripping limb granting +20 (+4 in 3.5e) on Strength tests for lifting/bracing/gripping heavy machinery and anchoring the user."
+      ],
+      "fields": {
+        "limb_length_m": 1.5,
+        "strength_test_bonus_pct": 20,
+        "strength_check_bonus_35e": 4
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Manipulator Mechadendrite",
+        "sha256": "8e6a589fb1cf3c073287aeefa269f3585df975d3029a4d03495dfec277bc5e89"
+      }
+    },
+    "gurps": {
+      "trait": "Manipulator Mechadendrite (TL10^ heavy industrial cyber-arm)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cyberware (0 CP); Extra Arm with Lifting ST bonus (+4 to grip/lift tasks)."
+    },
+    "basis": [
+      "Gear queue rank 136. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "+20 Strength tests for lifting/anchoring and industrial gripping tasks"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Manipulator Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "df2470ef01f9cc6bf093332f64f71d913852dbec2efdf46ec0386f7adf8dc968"
+    ],
+    "record": {
+      "name": "Manipulator Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "154",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "Heavy 1.5m industrial cybernetic gripping limb granting +20 (+4 in 3.5e) on Strength tests for lifting/bracing/gripping heavy machinery and anchoring the user."
+      ],
+      "fields": {
+        "limb_length_m": 1.5,
+        "strength_test_bonus_pct": 20,
+        "strength_check_bonus_35e": 4
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Manipulator Mechadendrite",
+        "sha256": "df2470ef01f9cc6bf093332f64f71d913852dbec2efdf46ec0386f7adf8dc968"
+      }
+    },
+    "gurps": {
+      "trait": "Manipulator Mechadendrite (TL10^ heavy industrial cyber-arm)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cyberware (0 CP); Extra Arm with Lifting ST bonus (+4 to grip/lift tasks)."
+    },
+    "basis": [
+      "Gear queue rank 137. Dark Heresy — Core Rulebook, PDF p. 154. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "+20 Strength tests for lifting/anchoring and industrial gripping tasks"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Manipulator Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "3d4aabd1d186fc838671a58f2add40c912001a9e9b9ab9209b2bec5abb3b8cbc"
+    ],
+    "record": {
+      "name": "Manipulator Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "205",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "Heavy 1.5m industrial cybernetic gripping limb granting +20 (+4 in 3.5e) on Strength tests for lifting/bracing/gripping heavy machinery and anchoring the user."
+      ],
+      "fields": {
+        "limb_length_m": 1.5,
+        "strength_test_bonus_pct": 20,
+        "strength_check_bonus_35e": 4
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Manipulator Mechadendrite",
+        "sha256": "3d4aabd1d186fc838671a58f2add40c912001a9e9b9ab9209b2bec5abb3b8cbc"
+      }
+    },
+    "gurps": {
+      "trait": "Manipulator Mechadendrite (TL10^ heavy industrial cyber-arm)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cyberware (0 CP); Extra Arm with Lifting ST bonus (+4 to grip/lift tasks)."
+    },
+    "basis": [
+      "Gear queue rank 138. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "+20 Strength tests for lifting/anchoring and industrial gripping tasks"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Manipulator Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "6da74ca5849c184164c27a3dea58151b1d7b61eb5618bbfbaf1abe6d9f6bb836"
+    ],
+    "record": {
+      "name": "Manipulator Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "153",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "Heavy 1.5m industrial cybernetic gripping limb granting +20 (+4 in 3.5e) on Strength tests for lifting/bracing/gripping heavy machinery and anchoring the user."
+      ],
+      "fields": {
+        "limb_length_m": 1.5,
+        "strength_test_bonus_pct": 20,
+        "strength_check_bonus_35e": 4
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Manipulator Mechadendrite",
+        "sha256": "6da74ca5849c184164c27a3dea58151b1d7b61eb5618bbfbaf1abe6d9f6bb836"
+      }
+    },
+    "gurps": {
+      "trait": "Manipulator Mechadendrite (TL10^ heavy industrial cyber-arm)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cyberware (0 CP); Extra Arm with Lifting ST bonus (+4 to grip/lift tasks)."
+    },
+    "basis": [
+      "Gear queue rank 139. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "+20 Strength tests for lifting/anchoring and industrial gripping tasks"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Utility Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "e3c02db6e86eebc6c6e1c0c9ba9f39f9447e394fd3e1dda8c2271ea7f9e041a0"
+    ],
+    "record": {
+      "name": "Utility Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "193",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "2m multi-tool mechadendrite counting as a combi-tool (+10 / +2 Tech-Use / Disable Device), housing 6 injector pistons for sacred oil and an incense censer."
+      ],
+      "fields": {
+        "limb_length_m": 2,
+        "tech_use_bonus_pct": 10,
+        "injector_pistons": 6,
+        "counts_as": "combi-tool"
+      },
+      "timing": {},
+      "effects": [
+        {
+          "op": "check_mod",
+          "check": "Tech-Use",
+          "skill": "disable device",
+          "value": 2
+        },
+        {
+          "op": "charges",
+          "count": 6
+        }
+      ],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Utility Mechadendrite",
+        "sha256": "e3c02db6e86eebc6c6e1c0c9ba9f39f9447e394fd3e1dda8c2271ea7f9e041a0"
+      }
+    },
+    "gurps": {
+      "trait": "Utility Mechadendrite (TL10^ multi-tool cyber-tendril)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cyberware (0 CP); integrated Fine Quality mechanic/electronics toolkit (+2) and 6 oil injectors."
+    },
+    "basis": [
+      "Gear queue rank 261. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "+10 Tech-Use combi-tool bonus, 6 oil injector pistons, and built-in censer"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Utility Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "206657d9dfadd5bb58d2c14d6278f540ad81da4926458800ab9daa87aecc4ca5"
+    ],
+    "record": {
+      "name": "Utility Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "154",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "2m multi-tool mechadendrite counting as a combi-tool (+10 / +2 Tech-Use / Disable Device), housing 6 injector pistons for sacred oil and an incense censer."
+      ],
+      "fields": {
+        "limb_length_m": 2,
+        "tech_use_bonus_pct": 10,
+        "injector_pistons": 6,
+        "counts_as": "combi-tool"
+      },
+      "timing": {},
+      "effects": [
+        {
+          "op": "check_mod",
+          "check": "Tech-Use",
+          "skill": "disable device",
+          "value": 2
+        },
+        {
+          "op": "charges",
+          "count": 6
+        }
+      ],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Utility Mechadendrite",
+        "sha256": "206657d9dfadd5bb58d2c14d6278f540ad81da4926458800ab9daa87aecc4ca5"
+      }
+    },
+    "gurps": {
+      "trait": "Utility Mechadendrite (TL10^ multi-tool cyber-tendril)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cyberware (0 CP); integrated Fine Quality mechanic/electronics toolkit (+2) and 6 oil injectors."
+    },
+    "basis": [
+      "Gear queue rank 262. Dark Heresy — Core Rulebook, PDF p. 154. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "+10 Tech-Use combi-tool bonus, 6 oil injector pistons, and built-in censer"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Utility Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "a2ed965eaec02721b251a5176344fedc9d4dda228f873e527de21c545a3cfae9"
+    ],
+    "record": {
+      "name": "Utility Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "205",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "2m multi-tool mechadendrite counting as a combi-tool (+10 / +2 Tech-Use / Disable Device), housing 6 injector pistons for sacred oil and an incense censer."
+      ],
+      "fields": {
+        "limb_length_m": 2,
+        "tech_use_bonus_pct": 10,
+        "injector_pistons": 6,
+        "counts_as": "combi-tool"
+      },
+      "timing": {},
+      "effects": [
+        {
+          "op": "check_mod",
+          "check": "Tech-Use",
+          "skill": "disable device",
+          "value": 2
+        },
+        {
+          "op": "charges",
+          "count": 6
+        }
+      ],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Utility Mechadendrite",
+        "sha256": "a2ed965eaec02721b251a5176344fedc9d4dda228f873e527de21c545a3cfae9"
+      }
+    },
+    "gurps": {
+      "trait": "Utility Mechadendrite (TL10^ multi-tool cyber-tendril)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cyberware (0 CP); integrated Fine Quality mechanic/electronics toolkit (+2) and 6 oil injectors."
+    },
+    "basis": [
+      "Gear queue rank 263. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "+10 Tech-Use combi-tool bonus, 6 oil injector pistons, and built-in censer"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Utility Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "d549f4ca67bda5ebacc6888d2e3fb5336676c6f3b7bb2f8a58fd643d0156748d"
+    ],
+    "record": {
+      "name": "Utility Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "153",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "2m multi-tool mechadendrite counting as a combi-tool (+10 / +2 Tech-Use / Disable Device), housing 6 injector pistons for sacred oil and an incense censer."
+      ],
+      "fields": {
+        "limb_length_m": 2,
+        "tech_use_bonus_pct": 10,
+        "injector_pistons": 6,
+        "counts_as": "combi-tool"
+      },
+      "timing": {},
+      "effects": [
+        {
+          "op": "check_mod",
+          "check": "Tech-Use",
+          "skill": "disable device",
+          "value": 2
+        },
+        {
+          "op": "charges",
+          "count": 6
+        }
+      ],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Utility Mechadendrite",
+        "sha256": "d549f4ca67bda5ebacc6888d2e3fb5336676c6f3b7bb2f8a58fd643d0156748d"
+      }
+    },
+    "gurps": {
+      "trait": "Utility Mechadendrite (TL10^ multi-tool cyber-tendril)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cyberware (0 CP); integrated Fine Quality mechanic/electronics toolkit (+2) and 6 oil injectors."
+    },
+    "basis": [
+      "Gear queue rank 264. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "+10 Tech-Use combi-tool bonus, 6 oil injector pistons, and built-in censer"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Lascutter": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "be09d34c8cde5cb7a20782836e54469eff66304e07dad893585e8122f12f0aff"
+    ],
+    "record": {
+      "name": "Lascutter",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "187",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "4 kg short-range industrial cutting laser capable of slicing or welding ~10 cm of metal bulkhead/doors; too unwieldy for normal combat use."
+      ],
+      "fields": {
+        "weight_kg": 4,
+        "cuts_metal_cm": 10,
+        "industrial_tool": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Lascutter",
+        "sha256": "be09d34c8cde5cb7a20782836e54469eff66304e07dad893585e8122f12f0aff"
+      }
+    },
+    "gurps": {
+      "trait": "Lascutter (TL10^ industrial plasma/laser torch, 8.8 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 81: equipment (0 CP); cuts through 10 cm metal bulkheads and locks."
+    },
+    "basis": [
+      "Gear queue rank 128. Black Crusade — Core Rulebook, PDF p. 187. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Structural door/bulkhead cutting and improvised short-range thermal beam"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Lascutter": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "61d3a39f2346086b0257b809d19f4cbffa136a04ee6d3aed10be510639549ab0"
+    ],
+    "record": {
+      "name": "Lascutter",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "151",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "4 kg short-range industrial cutting laser capable of slicing or welding ~10 cm of metal bulkhead/doors; too unwieldy for normal combat use."
+      ],
+      "fields": {
+        "weight_kg": 4,
+        "cuts_metal_cm": 10,
+        "industrial_tool": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Lascutter",
+        "sha256": "61d3a39f2346086b0257b809d19f4cbffa136a04ee6d3aed10be510639549ab0"
+      }
+    },
+    "gurps": {
+      "trait": "Lascutter (TL10^ industrial plasma/laser torch, 8.8 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 81: equipment (0 CP); cuts through 10 cm metal bulkheads and locks."
+    },
+    "basis": [
+      "Gear queue rank 129. Dark Heresy — Core Rulebook, PDF p. 151. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Structural door/bulkhead cutting and improvised short-range thermal beam"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Lascutter": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "41fd8e78d8604c9e7d9d44dabccada06238d465a57874c3a5921dcdde3939d97"
+    ],
+    "record": {
+      "name": "Lascutter",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "202",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "4 kg short-range industrial cutting laser capable of slicing or welding ~10 cm of metal bulkhead/doors; too unwieldy for normal combat use."
+      ],
+      "fields": {
+        "weight_kg": 4,
+        "cuts_metal_cm": 10,
+        "industrial_tool": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Lascutter",
+        "sha256": "41fd8e78d8604c9e7d9d44dabccada06238d465a57874c3a5921dcdde3939d97"
+      }
+    },
+    "gurps": {
+      "trait": "Lascutter (TL10^ industrial plasma/laser torch, 8.8 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 81: equipment (0 CP); cuts through 10 cm metal bulkheads and locks."
+    },
+    "basis": [
+      "Gear queue rank 130. Only War — Core Rulebook, PDF p. 202. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Structural door/bulkhead cutting and improvised short-range thermal beam"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Medicae Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "212c9246c8b39b90f693c16d44a85d5d7eab06a230c94adf6de11f5b85518332"
+    ],
+    "record": {
+      "name": "Medicae Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "154",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "2m surgical mechadendrite granting +10 (+2 Heal) on Medicae tests and housing 6 drug injector pistons (Black Crusade Medicae/Torture variant also serves as an interrogation/torture implement)."
+      ],
+      "fields": {
+        "limb_length_m": 2,
+        "medicae_bonus_pct": 10,
+        "injector_pistons": 6
+      },
+      "timing": {},
+      "effects": [
+        {
+          "op": "check_mod",
+          "check": "Medicae",
+          "skill": "heal",
+          "value": 2
+        },
+        {
+          "op": "charges",
+          "count": 6
+        }
+      ],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Medicae Mechadendrite",
+        "sha256": "212c9246c8b39b90f693c16d44a85d5d7eab06a230c94adf6de11f5b85518332"
+      }
+    },
+    "gurps": {
+      "trait": "Medicae Mechadendrite (TL10^ surgical cyber-tendril)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 197: cyberware (0 CP); +2 First Aid/Surgery and 6 auto-injector drug pistons."
+    },
+    "basis": [
+      "Gear queue rank 142. Dark Heresy — Core Rulebook, PDF p. 154. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "+10 Medicae (+2 Heal) surgical bonus, 6 drug injector pistons, and BC interrogation/torture utility"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Medicae Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "3f80958dee6a229008aced6a6593a6d855ee79ffec59f8c2dc1a4dddf06f2d2e"
+    ],
+    "record": {
+      "name": "Medicae Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "205",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "2m surgical mechadendrite granting +10 (+2 Heal) on Medicae tests and housing 6 drug injector pistons (Black Crusade Medicae/Torture variant also serves as an interrogation/torture implement)."
+      ],
+      "fields": {
+        "limb_length_m": 2,
+        "medicae_bonus_pct": 10,
+        "injector_pistons": 6
+      },
+      "timing": {},
+      "effects": [
+        {
+          "op": "check_mod",
+          "check": "Medicae",
+          "skill": "heal",
+          "value": 2
+        },
+        {
+          "op": "charges",
+          "count": 6
+        }
+      ],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Medicae Mechadendrite",
+        "sha256": "3f80958dee6a229008aced6a6593a6d855ee79ffec59f8c2dc1a4dddf06f2d2e"
+      }
+    },
+    "gurps": {
+      "trait": "Medicae Mechadendrite (TL10^ surgical cyber-tendril)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 197: cyberware (0 CP); +2 First Aid/Surgery and 6 auto-injector drug pistons."
+    },
+    "basis": [
+      "Gear queue rank 143. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "+10 Medicae (+2 Heal) surgical bonus, 6 drug injector pistons, and BC interrogation/torture utility"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Medicae Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "d59b3d756a7627884ca420f2ddd8c8d1abf8399344598ff8c7aeed178656f4fb"
+    ],
+    "record": {
+      "name": "Medicae Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "153",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "2m surgical mechadendrite granting +10 (+2 Heal) on Medicae tests and housing 6 drug injector pistons (Black Crusade Medicae/Torture variant also serves as an interrogation/torture implement)."
+      ],
+      "fields": {
+        "limb_length_m": 2,
+        "medicae_bonus_pct": 10,
+        "injector_pistons": 6
+      },
+      "timing": {},
+      "effects": [
+        {
+          "op": "check_mod",
+          "check": "Medicae",
+          "skill": "heal",
+          "value": 2
+        },
+        {
+          "op": "charges",
+          "count": 6
+        }
+      ],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Medicae Mechadendrite",
+        "sha256": "d59b3d756a7627884ca420f2ddd8c8d1abf8399344598ff8c7aeed178656f4fb"
+      }
+    },
+    "gurps": {
+      "trait": "Medicae Mechadendrite (TL10^ surgical cyber-tendril)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 197: cyberware (0 CP); +2 First Aid/Surgery and 6 auto-injector drug pistons."
+    },
+    "basis": [
+      "Gear queue rank 144. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "+10 Medicae (+2 Heal) surgical bonus, 6 drug injector pistons, and BC interrogation/torture utility"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Medicae/Torture Mechadendrite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "41b7dee6793bb25c7d12921c635379ca93bd34f553ec844c77cb8df0206b2bed"
+    ],
+    "record": {
+      "name": "Medicae/Torture Mechadendrite",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "193",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "2m surgical mechadendrite granting +10 (+2 Heal) on Medicae tests and housing 6 drug injector pistons (Black Crusade Medicae/Torture variant also serves as an interrogation/torture implement)."
+      ],
+      "fields": {
+        "limb_length_m": 2,
+        "medicae_bonus_pct": 10,
+        "injector_pistons": 6
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Medicae/Torture Mechadendrite",
+        "sha256": "41b7dee6793bb25c7d12921c635379ca93bd34f553ec844c77cb8df0206b2bed"
+      }
+    },
+    "gurps": {
+      "trait": "Medicae Mechadendrite (TL10^ surgical cyber-tendril)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 197: cyberware (0 CP); +2 First Aid/Surgery and 6 auto-injector drug pistons."
+    },
+    "basis": [
+      "Gear queue rank 145. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "+10 Medicae (+2 Heal) surgical bonus, 6 drug injector pistons, and BC interrogation/torture utility"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Ferric Lure Implants": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "55c823238fed2adb76212dbdee2f283cbb1624593b328e9f3915605212eab976"
+    ],
+    "record": {
+      "name": "Ferric Lure Implants",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "193",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "Implanted electromagnets: Full Action + Challenging (+0) Willpower Test to call an unsecured metal object (up to 1 kg x WPB) within 20 m (~65 ft) into hand."
+      ],
+      "fields": {
+        "action": "full",
+        "range_m": 20,
+        "max_kg_per_wpb": 1,
+        "test": "Willpower"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Ferric Lure Implants",
+        "sha256": "55c823238fed2adb76212dbdee2f283cbb1624593b328e9f3915605212eab976"
+      }
+    },
+    "gurps": {
+      "trait": "Ferric Lure Implants (TL10^ magnetic telekinesis cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech / Powers: cyberware (0 CP); Limited Telekinesis (Ferrous Metal Only, Pull Only, 20 yd)."
+    },
+    "basis": [
+      "Gear queue rank 83. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Full-action magnetic object retrieval (up to 1 kg x WPB within 20 m)"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Ferric Lure Implants": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "ea5ddc03052d81f0a5f200f24ecbd49def6a6778dce07777837e6f1cc34f59a1"
+    ],
+    "record": {
+      "name": "Ferric Lure Implants",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "205",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "Implanted electromagnets: Full Action + Challenging (+0) Willpower Test to call an unsecured metal object (up to 1 kg x WPB) within 20 m (~65 ft) into hand."
+      ],
+      "fields": {
+        "action": "full",
+        "range_m": 20,
+        "max_kg_per_wpb": 1,
+        "test": "Willpower"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Ferric Lure Implants",
+        "sha256": "ea5ddc03052d81f0a5f200f24ecbd49def6a6778dce07777837e6f1cc34f59a1"
+      }
+    },
+    "gurps": {
+      "trait": "Ferric Lure Implants (TL10^ magnetic telekinesis cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech / Powers: cyberware (0 CP); Limited Telekinesis (Ferrous Metal Only, Pull Only, 20 yd)."
+    },
+    "basis": [
+      "Gear queue rank 84. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Full-action magnetic object retrieval (up to 1 kg x WPB within 20 m)"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|MIU Weapon Interface": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "1a9d9c626389a523f03e29511e8f896dcbb2728545b936d9c867159a84d7b204"
+    ],
+    "record": {
+      "name": "MIU Weapon Interface",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "205",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Simplified neural weapon-link cybernetic allowing remote operation/firing of a single shoulder-mounted ranged weapon as a Free/Reaction action."
+      ],
+      "fields": {
+        "shoulder_weapon_link": true,
+        "remote_fire": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "MIU Weapon Interface",
+        "sha256": "1a9d9c626389a523f03e29511e8f896dcbb2728545b936d9c867159a84d7b204"
+      }
+    },
+    "gurps": {
+      "trait": "MIU Weapon Interface (TL10^ neural gun-link)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 216: cyberware (0 CP); hands-free neural trigger for a shoulder-mounted weapon."
+    },
+    "basis": [
+      "Gear queue rank 153. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Shoulder-mounted remote weapon firing via neural link"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|MIU Weapon Interface": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "95a6e4d14d5d0ccaaf3fad16a2708e21fb2c9cfda09deb1f36bd187423e07555"
+    ],
+    "record": {
+      "name": "MIU Weapon Interface",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "153",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Simplified neural weapon-link cybernetic allowing remote operation/firing of a single shoulder-mounted ranged weapon as a Free/Reaction action."
+      ],
+      "fields": {
+        "shoulder_weapon_link": true,
+        "remote_fire": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "MIU Weapon Interface",
+        "sha256": "95a6e4d14d5d0ccaaf3fad16a2708e21fb2c9cfda09deb1f36bd187423e07555"
+      }
+    },
+    "gurps": {
+      "trait": "MIU Weapon Interface (TL10^ neural gun-link)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 216: cyberware (0 CP); hands-free neural trigger for a shoulder-mounted weapon."
+    },
+    "basis": [
+      "Gear queue rank 154. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Shoulder-mounted remote weapon firing via neural link"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Mind Impulse Unit (MIU)": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "c641a1ed3b25486514682af94242951d355612c7342c49eb95bc751a192c96dd"
+    ],
+    "record": {
+      "name": "Mind Impulse Unit (MIU)",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "193",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "Black Crusade Mind Impulse Unit (MIU): neural machine interface granting +10 (+2 in 3.5e) to Tech-Use/Operate checks with MIU-linked devices."
+      ],
+      "fields": {
+        "linked_skill_bonus_pct": 10,
+        "linked_skill_bonus_35e": 2
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Mind Impulse Unit (MIU)",
+        "sha256": "c641a1ed3b25486514682af94242951d355612c7342c49eb95bc751a192c96dd"
+      }
+    },
+    "gurps": {
+      "trait": "Neural Interface Jack (TL9^ cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 216: cyberware (0 CP); +2 Electronics Operation/Piloting/Driving with linked machines."
+    },
+    "basis": [
+      "Gear queue rank 151. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "MIU-linked +10 Tech-Use/Operate checks and Poor/Good/Best craftsmanship variants"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Maglev Coils": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "75757b33330dfc3e915c8a893351ba2221ab69fa0e373229151a786696a7ef69"
+    ],
+    "record": {
+      "name": "Maglev Coils",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "193",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "Archeotech implanted gravimetric coils: Half Action to hover 20-30 cm above ground for 1d10 + TB minutes (ignoring difficult ground/mine triggers; recharge required)."
+      ],
+      "fields": {
+        "action": "half",
+        "hover_cm": 30,
+        "duration_minutes": "1d10+TB"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Maglev Coils",
+        "sha256": "75757b33330dfc3e915c8a893351ba2221ab69fa0e373229151a786696a7ef69"
+      }
+    },
+    "gurps": {
+      "trait": "Maglev Coils (TL11^ implanted contragrav hover unit)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: archeotech cyberware (0 CP); low-altitude hovering (~1 ft) for 1d10+HT/3 minutes."
+    },
+    "basis": [
+      "Gear queue rank 133. Black Crusade — Core Rulebook, PDF p. 193. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Low-altitude grav-hover movement, difficult terrain bypass, and recharge tracking"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Maglev Coils": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "652527dbee9e3dd07deb875bab7b1ba02fa660cbeda0777da3e28b5b896e2d3f"
+    ],
+    "record": {
+      "name": "Maglev Coils",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "205",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "Archeotech implanted gravimetric coils: Half Action to hover 20-30 cm above ground for 1d10 + TB minutes (ignoring difficult ground/mine triggers; recharge required)."
+      ],
+      "fields": {
+        "action": "half",
+        "hover_cm": 30,
+        "duration_minutes": "1d10+TB"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Maglev Coils",
+        "sha256": "652527dbee9e3dd07deb875bab7b1ba02fa660cbeda0777da3e28b5b896e2d3f"
+      }
+    },
+    "gurps": {
+      "trait": "Maglev Coils (TL11^ implanted contragrav hover unit)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: archeotech cyberware (0 CP); low-altitude hovering (~1 ft) for 1d10+HT/3 minutes."
+    },
+    "basis": [
+      "Gear queue rank 134. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Low-altitude grav-hover movement, difficult terrain bypass, and recharge tracking"
+    ]
+  },
+  "wh40krp_gear|Deathwatch — Core Rulebook|Narthecium": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "15c0b94f85ab5f9f34fee733fca3494d3744f64e7918803f9a51daf41e2a30ad"
+    ],
+    "record": {
+      "name": "Narthecium",
+      "family": "wh40krp_gear",
+      "book": "Deathwatch — Core Rulebook",
+      "page": "173",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "Wrist-mounted battlefield medicae gauntlet (Astartes or Guard): enables first aid without removing power armour, houses drug auto-injectors, and boosts Medicae checks."
+      ],
+      "fields": {
+        "medicae_kit": true,
+        "treats_through_power_armour": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Deathwatch — Core Rulebook",
+        "name": "Narthecium",
+        "sha256": "15c0b94f85ab5f9f34fee733fca3494d3744f64e7918803f9a51daf41e2a30ad"
+      }
+    },
+    "gurps": {
+      "trait": "Narthecium (TL10^ wrist-mounted surgical/auto-injector gauntlet)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 197: equipment (0 CP); armoured field medkit with auto-injectors and gene-seed/trauma tools."
+    },
+    "basis": [
+      "Gear queue rank 157. Deathwatch — Core Rulebook, PDF p. 173. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Field Medicae bonuses, power-armour surgical access, and integrated drug auto-injectors"
+    ]
+  },
+  "wh40krp_gear|Only War — Hammer of the Emperor|Narthecium": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "3bc8bc69cb7b6db0b9e78a9ca13301cbfec70bcd38548a4945a48db7ea70c023"
+    ],
+    "record": {
+      "name": "Narthecium",
+      "family": "wh40krp_gear",
+      "book": "Only War — Hammer of the Emperor",
+      "page": "126",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "Wrist-mounted battlefield medicae gauntlet (Astartes or Guard): enables first aid without removing power armour, houses drug auto-injectors, and boosts Medicae checks."
+      ],
+      "fields": {
+        "medicae_kit": true,
+        "treats_through_power_armour": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Hammer of the Emperor",
+        "name": "Narthecium",
+        "sha256": "3bc8bc69cb7b6db0b9e78a9ca13301cbfec70bcd38548a4945a48db7ea70c023"
+      }
+    },
+    "gurps": {
+      "trait": "Narthecium (TL10^ wrist-mounted surgical/auto-injector gauntlet)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 197: equipment (0 CP); armoured field medkit with auto-injectors and gene-seed/trauma tools."
+    },
+    "basis": [
+      "Gear queue rank 158. Only War — Hammer of the Emperor, PDF p. 126. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Field Medicae bonuses, power-armour surgical access, and integrated drug auto-injectors"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Psychic Hood": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "f7cb9824ee5660140e0b6ab39c51ad13e7a59f902299867b68de45cc71bd4174"
+    ],
+    "record": {
+      "name": "Psychic Hood",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "189",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "Psychic Hood / Astartes Psychic Hood: psi-crystal headgear enabling a psyker to attempt to nullify nearby enemy psychic powers via Opposed Willpower/Focus test (and +5/+10 psyker amplification in Astartes/edition variants)."
+      ],
+      "fields": {
+        "psyker_only": true,
+        "nullifies_enemy_psychic": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Psychic Hood",
+        "sha256": "f7cb9824ee5660140e0b6ab39c51ad13e7a59f902299867b68de45cc71bd4174"
+      }
+    },
+    "gurps": {
+      "trait": "Psychic Hood (TL10^ psi-amplifier and anti-psi nullifier headgear)",
+      "points": 0,
+      "note": "GURPS Psionic Powers / Ultra-Tech: equipment (0 CP); grants reactive Neutralize/Anti-Psi counter-roll against nearby enemy psykers."
+    },
+    "basis": [
+      "Gear queue rank 182. Black Crusade — Core Rulebook, PDF p. 189. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Reactive Opposed Willpower psychic nullification counterspell and Psy Rating amplification"
+    ]
+  },
+  "wh40krp_gear|Only War — Hammer of the Emperor|Psychic Hood": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "ec6b5f28a288bcf66ae33c45030aa0815baa18c16b22d30476191780f94d11cd"
+    ],
+    "record": {
+      "name": "Psychic Hood",
+      "family": "wh40krp_gear",
+      "book": "Only War — Hammer of the Emperor",
+      "page": "125",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "Psychic Hood / Astartes Psychic Hood: psi-crystal headgear enabling a psyker to attempt to nullify nearby enemy psychic powers via Opposed Willpower/Focus test (and +5/+10 psyker amplification in Astartes/edition variants)."
+      ],
+      "fields": {
+        "psyker_only": true,
+        "nullifies_enemy_psychic": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Hammer of the Emperor",
+        "name": "Psychic Hood",
+        "sha256": "ec6b5f28a288bcf66ae33c45030aa0815baa18c16b22d30476191780f94d11cd"
+      }
+    },
+    "gurps": {
+      "trait": "Psychic Hood (TL10^ psi-amplifier and anti-psi nullifier headgear)",
+      "points": 0,
+      "note": "GURPS Psionic Powers / Ultra-Tech: equipment (0 CP); grants reactive Neutralize/Anti-Psi counter-roll against nearby enemy psykers."
+    },
+    "basis": [
+      "Gear queue rank 183. Only War — Hammer of the Emperor, PDF p. 125. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Reactive Opposed Willpower psychic nullification counterspell and Psy Rating amplification"
+    ]
+  },
+  "wh40krp_gear|Deathwatch — Core Rulebook|Astartes Psychic Hood": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "2bc6d5379edb07a4c308cfbbc5e247c5cde8d21b212f1b3f53ea11a0d6cb5faa"
+    ],
+    "record": {
+      "name": "Astartes Psychic Hood",
+      "family": "wh40krp_gear",
+      "book": "Deathwatch — Core Rulebook",
+      "page": "172",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "Psychic Hood / Astartes Psychic Hood: psi-crystal headgear enabling a psyker to attempt to nullify nearby enemy psychic powers via Opposed Willpower/Focus test (and +5/+10 psyker amplification in Astartes/edition variants)."
+      ],
+      "fields": {
+        "psyker_only": true,
+        "nullifies_enemy_psychic": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Deathwatch — Core Rulebook",
+        "name": "Astartes Psychic Hood",
+        "sha256": "2bc6d5379edb07a4c308cfbbc5e247c5cde8d21b212f1b3f53ea11a0d6cb5faa"
+      }
+    },
+    "gurps": {
+      "trait": "Psychic Hood (TL10^ psi-amplifier and anti-psi nullifier headgear)",
+      "points": 0,
+      "note": "GURPS Psionic Powers / Ultra-Tech: equipment (0 CP); grants reactive Neutralize/Anti-Psi counter-roll against nearby enemy psykers."
+    },
+    "basis": [
+      "Gear queue rank 6. Deathwatch — Core Rulebook, PDF p. 172. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Reactive Opposed Willpower psychic nullification counterspell and Psy Rating amplification"
+    ]
+  },
+  "wh40krp_gear|Only War — Core Rulebook|Volitor Implant": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "1786953bdf8f75e74a77fa1ca6ebd29f65c3d2be9c04b274e3ccced14afafbe7"
+    ],
+    "record": {
+      "name": "Volitor Implant",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "205",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "Cranial conditioning implant enforcing a programmed compulsion (secrecy, area restriction, or task); defying it triggers immediate brain shutdown (unconsciousness or death)."
+      ],
+      "fields": {
+        "enforces_compulsion": true,
+        "defiance_result": "unconsciousness_or_death"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Volitor Implant",
+        "sha256": "1786953bdf8f75e74a77fa1ca6ebd29f65c3d2be9c04b274e3ccced14afafbe7"
+      }
+    },
+    "gurps": {
+      "trait": "Volitor Implant (TL10^ neural obedience/kill-switch implant)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cyberware (0 CP); enforces geas/secrecy via neural stun/lethal shutdown."
+    },
+    "basis": [
+      "Gear queue rank 270. Only War — Core Rulebook, PDF p. 205. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Programmed behavioural compulsion and defiance brain-shutdown trigger"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Volitor Implant": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "80302dec2993ae8ad55268c75db6485b8a602552052f1f88b197403036fb837d"
+    ],
+    "record": {
+      "name": "Volitor Implant",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "153",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "Cranial conditioning implant enforcing a programmed compulsion (secrecy, area restriction, or task); defying it triggers immediate brain shutdown (unconsciousness or death)."
+      ],
+      "fields": {
+        "enforces_compulsion": true,
+        "defiance_result": "unconsciousness_or_death"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Volitor Implant",
+        "sha256": "80302dec2993ae8ad55268c75db6485b8a602552052f1f88b197403036fb837d"
+      }
+    },
+    "gurps": {
+      "trait": "Volitor Implant (TL10^ neural obedience/kill-switch implant)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: cyberware (0 CP); enforces geas/secrecy via neural stun/lethal shutdown."
+    },
+    "basis": [
+      "Gear queue rank 271. Rogue Trader — Core Rulebook, PDF p. 153. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Programmed behavioural compulsion and defiance brain-shutdown trigger"
+    ]
+  },
+  "wh40krp_gear|Rogue Trader — Core Rulebook|De-tox": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "a0f56ad801390d5c53eda9bc21922abaa5ba3770e897869287d696ffbe5fd71a"
+    ],
+    "record": {
+      "name": "De-tox",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "143",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Rogue Trader De-tox: immediately terminates ongoing positive and negative effects of drugs, toxins, or gases (parallel to 3.5e neutralize poison)."
+      ],
+      "fields": {
+        "ends_drugs_and_toxins": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "De-tox",
+        "sha256": "a0f56ad801390d5c53eda9bc21922abaa5ba3770e897869287d696ffbe5fd71a"
+      }
+    },
+    "gurps": {
+      "trait": "De-Tox Universal Antitoxin (TL10^ consumable)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 204: consumable (0 CP); immediately purges active drugs, gases, and toxins."
+    },
+    "basis": [
+      "Gear queue rank 74. Rogue Trader — Core Rulebook, PDF p. 143. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Combat administration action and purge of active drug/toxin/gas conditions"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — Ascension|Grav-chute": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "3f9d7554ac374fd830fc4760f5a105ad47d8748c4e2324a25aed05dcaed37014"
+    ],
+    "record": {
+      "name": "Grav-chute",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Ascension",
+      "page": "146",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "Dark Heresy Ascension Grav-chute (20 kg, Scarce): backpack counter-grav suspensors enabling safe guided descent from any height during airborne drops."
+      ],
+      "fields": {
+        "weight_kg": 20,
+        "safe_descent": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Ascension",
+        "name": "Grav-chute",
+        "sha256": "3f9d7554ac374fd830fc4760f5a105ad47d8748c4e2324a25aed05dcaed37014"
+      }
+    },
+    "gurps": {
+      "trait": "Grav-Chute (TL10^ contragrav drop harness, 44 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 227: equipment (0 CP); negates falling damage from high-altitude drops."
+    },
+    "basis": [
+      "Gear queue rank 104. Dark Heresy — Ascension, PDF p. 146. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Falling damage negation and airborne drop control checks"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Recoil Glove": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "45e535c37116a5d1221b75369ad7a4b2cd235f28573eb70ce56e591787e03416"
+    ],
+    "record": {
+      "name": "Recoil Glove",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "182",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Black Crusade Recoil Glove (0.5 kg, Common): memory-wire locking gauntlet allowing one-handed firing of Basic-class ranged weapons without the -20 one-handed penalty."
+      ],
+      "fields": {
+        "weight_kg": 0.5,
+        "negates_one_hand_basic_penalty": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Recoil Glove",
+        "sha256": "45e535c37116a5d1221b75369ad7a4b2cd235f28573eb70ce56e591787e03416"
+      }
+    },
+    "gurps": {
+      "trait": "Recoil Glove (TL10^ wrist-stabilizing firing gauntlet, 1.1 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: equipment (0 CP); eliminates off-balance/one-handed rifle recoil penalty."
+    },
+    "basis": [
+      "Gear queue rank 192. Black Crusade — Core Rulebook, PDF p. 182. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "One-handed Basic weapon -20 penalty negation (fight engine does not model handedness recoil)"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Synth-Skin": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "74c2096fdbe27d3c203ccbc6d1a02871697770e7eb2daf27303430330a942e50"
+    ],
+    "record": {
+      "name": "Synth-Skin",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "185",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Dark Heresy Inquisitor Handbook Synth-Skin (50 Thrones, Average): Full Action battlefield dressing spray foam that immediately stops Blood Loss."
+      ],
+      "fields": {
+        "cost_thrones": 50,
+        "action": "full",
+        "stops_blood_loss": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Synth-Skin",
+        "sha256": "74c2096fdbe27d3c203ccbc6d1a02871697770e7eb2daf27303430330a942e50"
+      }
+    },
+    "gurps": {
+      "trait": "Synth-Skin Spray Bandage (TL10^ hemostatic foam)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 198 (Spray Bandage): consumable (0 CP); 1-turn application stops active bleeding."
+    },
+    "basis": [
+      "Gear queue rank 242. Dark Heresy — The Inquisitor's Handbook, PDF p. 185. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "Full-action Blood Loss / bleeding termination"
+    ]
+  },
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Explosive collar": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "c19763a2c6d71e4efb28aebb3d59ed7db295a44a51e67f20e505f3d4e37dc541"
+    ],
+    "record": {
+      "name": "Explosive collar",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "147",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Penal-legion explosive neck collar with 1 km remote detonator; detonation inflicts lethal/instant-kill head blast on the wearer."
+      ],
+      "fields": {
+        "remote_range_m": 1000,
+        "detonation_location": "Head",
+        "lethal_collar": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Explosive collar",
+        "sha256": "c19763a2c6d71e4efb28aebb3d59ed7db295a44a51e67f20e505f3d4e37dc541"
+      }
+    },
+    "gurps": {
+      "trait": "Explosive Penal Collar (TL9^ remote-detonated neck bomb, 1.1-2.2 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: equipment (0 CP); 1 km remote trigger dealing fatal skull/neck blast."
+    },
+    "basis": [
+      "Gear queue rank 79. Dark Heresy — Core Rulebook, PDF p. 147. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "1 km remote detonation trigger and instant-kill/head blast damage"
+    ]
+  },
+  "wh40krp_gear|Only War — Hammer of the Emperor|Explosive Collar": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "4be602d22bb4ce76a3d7321fc61fe3bb6b0e2f9c956a5bd101e9c33cab0652d1"
+    ],
+    "record": {
+      "name": "Explosive Collar",
+      "family": "wh40krp_gear",
+      "book": "Only War — Hammer of the Emperor",
+      "page": "125",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Penal-legion explosive neck collar with 1 km remote detonator; detonation inflicts lethal/instant-kill head blast on the wearer."
+      ],
+      "fields": {
+        "remote_range_m": 1000,
+        "detonation_location": "Head",
+        "lethal_collar": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Hammer of the Emperor",
+        "name": "Explosive Collar",
+        "sha256": "4be602d22bb4ce76a3d7321fc61fe3bb6b0e2f9c956a5bd101e9c33cab0652d1"
+      }
+    },
+    "gurps": {
+      "trait": "Explosive Penal Collar (TL9^ remote-detonated neck bomb, 1.1-2.2 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: equipment (0 CP); 1 km remote trigger dealing fatal skull/neck blast."
+    },
+    "basis": [
+      "Gear queue rank 80. Only War — Hammer of the Emperor, PDF p. 125. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "1 km remote detonation trigger and instant-kill/head blast damage"
+    ]
+  },
+  "wh40krp_gear|Black Crusade — Core Rulebook|Explosive Collar & Controller": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "60a393e645ef39c65e6671721e409e2a972954eda1e11a11ee41151aefad585e"
+    ],
+    "record": {
+      "name": "Explosive Collar & Controller",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "182",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Penal-legion explosive neck collar with 1 km remote detonator; detonation inflicts lethal/instant-kill head blast on the wearer."
+      ],
+      "fields": {
+        "remote_range_m": 1000,
+        "detonation_location": "Head",
+        "lethal_collar": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Explosive Collar & Controller",
+        "sha256": "60a393e645ef39c65e6671721e409e2a972954eda1e11a11ee41151aefad585e"
+      }
+    },
+    "gurps": {
+      "trait": "Explosive Penal Collar (TL9^ remote-detonated neck bomb, 1.1-2.2 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech: equipment (0 CP); 1 km remote trigger dealing fatal skull/neck blast."
+    },
+    "basis": [
+      "Gear queue rank 81. Black Crusade — Core Rulebook, PDF p. 182. Source-verified 40K wargear/cybernetic converted to 3.5e and GURPS 4e Ultra-Tech."
+    ],
+    "omitted": [
+      "1 km remote detonation trigger and instant-kill/head blast damage"
+    ]
+  }
 }
