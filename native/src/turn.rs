@@ -442,6 +442,7 @@ const MOD_STATS: &[&str] = &[
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload", "field_ranged_only",
+    "cannot_be_flanked", "initiative_roll_twice",
     "optical_darkvision", "optical_infravision", "night_visual_spot", "night_visual_vision",
     "sealed_toxin_disease_ht", "olfactory_fright_will",
     "night_visual_percentile", "photon_flash_immune",
@@ -10020,7 +10021,7 @@ impl Turn {
 
     /// abilities.flanks: roster.Turn.flanking_pair names this attacker and target.
     fn flanks(&self, i: usize, j: usize) -> bool {
-        self.flanking_pair == Some((i, j))
+        self.flanking_pair == Some((i, j)) && self.mod_sum(j, "cannot_be_flanked") <= 0
     }
 
     /// abilities.dex_denied: this strike denies j its Dexterity bonus to AC,

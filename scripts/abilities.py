@@ -379,6 +379,8 @@ MODS = {
     "force_field",
     "field_overload",
     "field_ranged_only",
+    "cannot_be_flanked",
+    "initiative_roll_twice",
     "optical_darkvision",
     "optical_infravision",
     "night_visual_spot",
@@ -2148,7 +2150,8 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
             integer(e["value"], 1)
         if e["stat"] in ("concealment", "force_field", "field_overload"):
             integer(e["value"], 1, 100)
-        if e["stat"] in ("field_ranged_only", "optical_darkvision", "optical_infravision", "night_visual_spot",
+        if e["stat"] in ("field_ranged_only", "cannot_be_flanked", "initiative_roll_twice",
+                         "optical_darkvision", "optical_infravision", "night_visual_spot",
                          "sealed_toxin_disease_ht", "olfactory_fright_will",
                          "night_visual_vision", "night_visual_percentile", "photon_flash_immune"):
             integer(e["value"], 1)
@@ -4241,7 +4244,7 @@ class Turn:
 
     def flanks(self, i, j):
         # roster.Turn.flanking_pair: an adjudicated flank for this turn only.
-        return getattr(self, "flanking_pair", None) == (i, j)
+        return getattr(self, "flanking_pair", None) == (i, j) and self.mod(j, "cannot_be_flanked") <= 0
 
     def dex_denied(self, j, loses_dodge):
         # Whether this strike denies j its Dexterity bonus to AC: a loss the

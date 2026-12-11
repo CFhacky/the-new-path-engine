@@ -784,12 +784,34 @@ map, applies its powered Strength bonus (`+4` or `+6`), and records power
 supply endurance, size steps, sub-systems, and Mantle of Hate's Full Action
 hatred sap in its receipt. [Power armour tests](../tests/test_40k_power_armour.py)
 
+## Combat Master, Lightning Reflexes, Chem Geld, and Cold Hearted
+
+Fifteen ranked 40K talents from `tr-40k-talents-queue.json` are bound in
+[40k-combat-and-social-talents.json](../scripts/importers/data/translated/40k-combat-and-social-talents.json):
+
+- **Combat Master** (ranks 88–92, all five core rulebooks): adds
+  `cannot_be_flanked` in Python and Rust so adjudicated melee flanking cannot
+  trigger flanking Sneak Attack or Cunning against the bearer. GURPS uses
+  Peripheral Vision [15] (Basic Set B74/B391).
+- **Lightning Reflexes** (ranks 273–277, all five core rulebooks): Black
+  Crusade and Only War use `initiative_roll_twice` in Python and Rust `start`
+  to roll opening d20 initiative twice and keep the higher die; Dark Heresy,
+  Deathwatch, and Rogue Trader apply `+4` untyped `initiative` (Improved
+  Initiative / double Agility Bonus; Rogue Trader's Unnatural Agility
+  multiplier stays open). GURPS uses Basic Speed +0.50 [10] (B17).
+- **Chem Geld** (ranks 73–75: DH, DW, RT) and **Cold Hearted** (ranks 81–82:
+  BC, OW): noncombat social-defense records preserving seduction immunity,
+  edition-specific Charm resistance (`+4` Will / `+2` GURPS in Black Crusade
+  vs `+2` / `+1` in the other four editions), and the acquisition cost (1
+  Corruption Point in Black Crusade vs 1 Insanity Point in the other four).
+  [Combat and social talent tests](../tests/test_40k_combat_social_talents.py)
+
 ## Current queue coverage
 
-These batches cover 138 of the 2,763 distinct saved keys. There are 2,625
+These batches cover 153 of the 2,763 distinct saved keys. There are 2,610
 keys outside these batches, including the two original partial drafts.
-Of these 138 source-bound entries, 98 have an open mechanic recorded in
-their receipts. The other 40 have no
+Of these 153 source-bound entries, 99 have an open mechanic recorded in
+their receipts. The other 54 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes
@@ -801,8 +823,8 @@ installed and tested part remains available to the fight or scene loader.
 | 40K arms and armour | 493 | 44 | 449 |
 | 40K gear | 275 | 24 | 251 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
-| 40K talents | 549 | 26 | 523 |
+| 40K talents | 549 | 41 | 508 |
 | D&D 5e | 423 | 10 | 413 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **138** | **2,625** |
+| **Total** | **2,763** | **153** | **2,610** |

@@ -457,7 +457,12 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
                 cli.check_pair([reports[i], reports[j]], scoped)
     bonus = [a.initiative(x, u) for x, u in zip(reports, units)]
     rng = random.Random(f"{seed}/initiative")
-    rolls = [rng.randint(1, 20) for _ in actors]
+    rolls = [
+        max(rng.randint(1, 20), rng.randint(1, 20))
+        if any(m["stat"] == "initiative_roll_twice" and m["value"] > 0 for m in u["mods"])
+        else rng.randint(1, 20)
+        for u in units
+    ]
     order = sorted(
         range(n),
         key=lambda i: (

@@ -1371,7 +1371,14 @@ fn start(request: &J) -> R<J> {
         actors[i] = x;
     }
     let mut rng = Random::from_str(&format!("{seed_text}/initiative"));
-    let rolls: Vec<i128> = (0..n).map(|_| rng.die(20) as i128).collect();
+    let rolls: Vec<i128> = (0..n).map(|i| {
+        let roll_twice = matches!(units[i].get("mods"), Some(J::Arr(mods)) if mods.iter().any(|m| {
+            m.get("stat").and_then(J::as_str) == Some("initiative_roll_twice")
+                && m.get("value").and_then(J::py_int).is_some_and(|v| v > 0)
+        }));
+        let first = rng.die(20) as i128;
+        if roll_twice { first.max(rng.die(20) as i128) } else { first }
+    }).collect();
     let mut keys = Vec::new();
     for (i, r) in reports.iter().enumerate() {
         let init = match idx(idx(r, "card")?, "initiative")?.py_int() {
