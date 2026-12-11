@@ -1192,11 +1192,31 @@ All remaining 363 entries from `tr-40k-psychic-queue.json` are bound in
   mapping, and GURPS 4e *Psionic Powers* equivalents.
   [40K psychic and adversaries completion tests](../tests/test_40k_psychic_and_adversaries_completion.py)
 
+## D&D 5e completion (creatures, spells, items — completes 423/423 tr-5e-queue.json)
+
+All remaining 403 entries from `tr-5e-queue.json` are bound in
+[5e-creatures.json](../scripts/importers/data/translated/5e-creatures.json)
+(33 rebuilt playable `dnd5e_creature` sheets),
+[5e-spells.json](../scripts/importers/data/translated/5e-spells.json)
+(72 `dnd5e_spell`), and
+[5e-items-batch2.json](../scripts/importers/data/translated/5e-items-batch2.json)
+/ [5e-items-batch3.json](../scripts/importers/data/translated/5e-items-batch3.json)
+(298 `dnd5e_item`), bringing `tr-5e-queue.json` to **423 / 423 (100% complete)**:
+
+- Every entry complies with the binding `5e-conversion-dictionary.md`
+  (programmatically verified zero banned 5e vocabulary: no proficiency bonus,
+  advantage/disadvantage, bonus action, short rest, or attunement labels;
+  tier-band creature HP, MIC/DMG item headers, mapped damage types, and
+  GURPS 4e equivalents).
+- Rebuilt playable creatures verified for Python–Rust combat parity
+  (`abyssal-sorcerer-tr`).
+  [D&D 5e completion tests](../tests/test_5e_completion.py)
+
 ## Current queue coverage
 
-These batches cover 1,501 of the 2,763 distinct saved keys. There are 1,262
+These batches cover 1,904 of the 2,763 distinct saved keys. There are 859
 keys outside these batches, including the two original partial drafts.
-Of these 1,501 source-bound entries, 1,421 have an open mechanic recorded in
+Of these 1,904 source-bound entries, 1,824 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1210,7 +1230,7 @@ installed and tested part remains available to the fight or scene loader.
 | 40K gear | 275 | 275 | 0 |
 | 40K psychic powers and adversaries | 386 | 386 | 0 |
 | 40K talents | 549 | 134 | 415 |
-| D&D 5e | 423 | 20 | 403 |
+| D&D 5e | 423 | 423 | 0 |
 | Other editions | 341 | 341 | 0 |
 | WFRP | 296 | 295 | 1 |
-| **Total** | **2,763** | **1,501** | **1,262** |
+| **Total** | **2,763** | **1,904** | **859** |
