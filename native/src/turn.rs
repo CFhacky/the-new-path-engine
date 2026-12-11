@@ -392,6 +392,7 @@ const PROFILE_KEYS: &[&str] = &[
     "multiplier",
     "power_category",
     "damage_kind",
+    "cutting_wound",
     "ranged",
     "touch",
     "fury",
@@ -3712,6 +3713,9 @@ impl Turn {
                 })
             }) || !e.get("enhancement").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| (0..=10).contains(&v)))
                 || !e.get("armor_divisor").map_or(true, valid_divisor)
+                || !e.get("cutting_wound").map_or(true, |v| {
+                    v == &json!(true) && !e.contains_key("ray_cl") && !e.contains_key("damage_kind")
+                })
                 || !e.get("primitive_pen_only").map_or(true, |v| {
                     v == &json!(true) && e.get("primitive") == Some(&json!(true))
                         && e.get("pen").and_then(Value::as_i64).is_some_and(|pen| pen > 0)
@@ -11372,6 +11376,10 @@ impl Turn {
                 let applied = self.typed(packet, &resistance)?;
                 x.insert("base_packet".into(), json!({"kind": kind, "raw": packet, "applied": applied}));
                 packet = applied;
+            } else if e.get("cutting_wound") == Some(&json!(true)) {
+                let injury = packet + packet / 2;
+                x.insert("base_packet".into(), json!({"kind": "cutting", "raw": packet, "applied": injury}));
+                packet = injury;
             }
             let base_nonlethal = if nonlethal_base { packet } else { 0 };
             // The riders hook.

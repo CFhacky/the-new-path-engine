@@ -61,7 +61,7 @@ fn extra(op: &str) -> &'static [&'static str] {
             "ability_terms", "sb_damage", "contact", "flurry_slots", "power_category", "best_pair", "precision",
             "precision_when", "bypass_electric", "accuracy", "dice", "bonus", "critical", "multiplier", "offsets",
             "declare", "primary", "fatigue_exempt", "max_range", "close_range", "riders", "crit_riders", "ray_cl",
-            "damage_kind", "nonlethal_packets", "point_blank", "shoot_into_melee", "precise_shot", "deflectable",
+            "damage_kind", "cutting_wound", "nonlethal_packets", "point_blank", "shoot_into_melee", "precise_shot", "deflectable",
             "ranged", "paid_slot", "extra_slots", "deceptive", "check_bonus", "nightmare", "scale", "fury",
             "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "primitive_pen_only", "drop_lowest", "overcomes",
             "enhancement", "armor_divisor", "aligned_dice", "extra_dice",
@@ -801,6 +801,10 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
     }
     if let Some(kind) = e.get("damage_kind") {
         require(hashed(kind, &DAMAGE_KINDS, "damage_kind")?, "unsupported attack damage type")?;
+    }
+    if let Some(cutting) = e.get("cutting_wound") {
+        require(matches!(cutting, J::Bool(true)) && !e.has("damage_kind") && !e.has("ray_cl"),
+            "cutting wounds require a physical weapon packet")?;
     }
     if let Some(v) = e.get("ray_cl") {
         integer(v, 1, BIG)?;

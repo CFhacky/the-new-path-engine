@@ -351,6 +351,14 @@ def gurps_weapon_rule(entry, *, st, skill):
     if not isinstance(usage, dict):
         raise ValueError("no runnable GURPS weapon profile for this entry")
     profile, omitted = gcs_gurps.weapon_effect(usage, st=st, attack=gcs_gurps.martial_band(skill))
+    damage_type = usage["damage"]["type"]
+    if damage_type == "cut":
+        profile.update(cutting_wound=True, overcomes=["slashing"], multiplier=1)
+    else:
+        profile.update(overcomes=["bludgeoning"], multiplier=1)
+    # The GCS helper warns that its generic profile leaves out wounding.
+    # These cutting and crushing profiles carry their respective wound rates.
+    omitted = [note for note in omitted if not note.startswith("GURPS wounding modifier")]
     if "armor_divisor" in entry["gurps"]:
         profile["armor_divisor"] = entry["gurps"]["armor_divisor"]
     rule = dict(time="main", effects=[profile])

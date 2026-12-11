@@ -734,9 +734,12 @@ AP 4 to 2. In both cases the target's 3 other DR remains. The Dark Heresy
 Core erratum's general doubling rule stays available on other profiles.
 The Deathwatch Ceremonial Sword and Rogue Trader Ork Choppa use Pen 2. The
 provisional GURPS armour divisor (2) matches that reduction at reference
-DR 4. Strength minimums, alternate attacks, weapon-specific Parry,
-GURPS wounding multipliers, and edition-specific prerequisites are listed
-in the receipts. The Duelling Tulwar's free attack on Defensive Stance is
+DR 4. GURPS cutting profiles apply a 1.5x cutting-wound multiplier on
+penetrating damage with `slashing` DR bypass, and the Hammer applies 1x
+with `bludgeoning` DR bypass; `multiplier=1` disables the d20 critical
+multiplier on those GURPS swings. Strength minimums, alternate attacks,
+weapon-specific Parry, and edition-specific prerequisites are listed in
+the receipts. The Duelling Tulwar's free attack on Defensive Stance is
 still open. The tier and both target-system weapon profiles are provisional.
 
 Eleven higher-priority chain-weapon entries have matching recovered

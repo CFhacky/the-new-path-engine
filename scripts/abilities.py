@@ -1231,6 +1231,7 @@ EXTRA = {
         "extra_dice",
         "ray_cl",
         "damage_kind",
+        "cutting_wound",
         "nonlethal_packets",
         "point_blank",
         "shoot_into_melee",
@@ -2297,6 +2298,9 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
             require(e["damage_kind"] in {"acid", "cold", "electricity", "fire", "force", "sonic",
                                          "positive", "negative"},
                     "unsupported attack damage type")
+        if "cutting_wound" in e:
+            require(e["cutting_wound"] is True and "damage_kind" not in e and "ray_cl" not in e,
+                    "cutting wounds require a physical weapon packet")
         if "ray_cl" in e:
             integer(e["ray_cl"], 1)
             require(
@@ -5575,6 +5579,10 @@ class Turn:
                     applied=f.typed_damage(raw, resistance),
                 )
                 hooks.immune_base = False
+            elif e.get("cutting_wound"):
+                hooks.base_packet = lambda penetrating: dict(
+                    kind="cutting", raw=penetrating, applied=penetrating * 3 // 2,
+                )
             actor = f.Attacker(self.d[i].name, bab=self.c[i]["bab"], weapon=w)
             old_immune = t.critical_immune
             t.critical_immune = old_immune or self.form(j).get("critical_immune", False)

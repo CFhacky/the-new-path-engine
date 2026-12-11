@@ -43,8 +43,11 @@ class ConventionalMeleeSource(unittest.TestCase):
                 # B16 gives ST 12 a swing of 1d+2. B271/B274 adds the weapon term.
                 rule, receipt, _ = translated.compile_gurps_weapon(name, book=book, st=12, skill=14)
                 native = rule["effects"][0]
-                self.assertEqual((native["dice"], native["bonus"], native["accuracy"]), ("1d6", 2 + swing, 5))
+                self.assertEqual((native["dice"], native["bonus"], native["accuracy"], native["multiplier"]),
+                                 ("1d6", 2 + swing, 5, 1))
+                self.assertEqual(native["overcomes"], ["bludgeoning" if name == "Hammer" else "slashing"])
                 self.assertEqual(native.get("armor_divisor"), 2 if pen and not primitive else None)
+                self.assertEqual(native.get("cutting_wound", False), name != "Hammer")
                 self.assertTrue(receipt["omitted"])
 
 
@@ -54,8 +57,8 @@ class ConventionalMeleeFight(unittest.TestCase):
     def setUpClass(cls):
         os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
 
-    def attack(self, attacker, *, primitive, seed=7):
-        guard = card("Guard", hp=100, dr=7, ac=5, touch=5, defense=0, dodge=0,
+    def attack(self, attacker, *, primitive, seed=7, dr=7):
+        guard = card("Guard", hp=100, dr=dr, ac=5, touch=5, defense=0, dodge=0,
                      armour={"points": 4, "primitive": primitive})
         actors = [dict(id="Striker", team="a", position=[0, 0, 0]),
                   dict(id="Guard", team="b", position=[5, 0, 0])]
@@ -101,4 +104,10 @@ class ConventionalMeleeFight(unittest.TestCase):
         hp, event = self.attack(attacker, primitive=False)
         self.assertEqual(event["armor_divisor"], 2)
         self.assertEqual(event["armour"], {"points": 4, "dr": 3})
-        self.assertEqual(hp, 100 - (event["raw_damage_before_dr"] - 3))
+        penetrating = event["raw_damage_before_dr"] - 3
+        injury = penetrating * 3 // 2
+        self.assertEqual(event["base_packet"], {"kind": "cutting", "raw": penetrating, "applied": injury})
+        self.assertEqual(hp, 100 - injury)
+        hp, event = self.attack(attacker, primitive=False, dr=70)
+        self.assertEqual(event["base_packet"], {"kind": "cutting", "raw": 0, "applied": 0})
+        self.assertEqual(hp, 100)
