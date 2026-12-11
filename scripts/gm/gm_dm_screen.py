@@ -454,6 +454,7 @@ GUARDRAILS = {
     ],
     "author": [
         "Canon & queue anchor: verify module slot, firing gate, and NPC continuity against Notion + check_triggers before drafting.",
+        "Format audit & register lock: load adventure-arc-builder (3ade8214-84b0-81c6-92d7-cc54e2227e1c), hybrid-module-generator (3aee8214-84b0-813e-884d-fe4cbd9dba63), prose-register-recalibration (42ae8214-84b0-81f2-bbde-c3b09edb0948), and one finished same-arc sibling module before writing prose.",
         "Reuse engine catalog first: query python fight.py --search <term> --source fighters|tr and --inspect before writing custom sheets.",
         "Hardening & ecology required: include Difficulty Ramp hardened statlines for BOTH mobs and bosses (not just the boss) plus a biome-grounded DM Screen ecology roll table from ecology_regional_index / udrp_monster_ecology.",
         "Schema fidelity: author custom rules strictly from docs/FIGHT_ENGINE_REFERENCE.md; verify Python-Rust parity.",
