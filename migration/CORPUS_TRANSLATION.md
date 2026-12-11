@@ -772,11 +772,23 @@ do not roll against melee strikes or ranged strikes within 1 metre (< 4 ft),
 while blocking ranged strikes beyond 1 metre and weapon blasts and clearing
 `field_ranged_only` and `skill.hide` on overload.
 
+## Power and Terminator Armour suits
+
+Five additional full-body powered suits from `tr-40k-arms-queue.json` (ranks
+8, 13–15, and 23) are now bound in [40k-armour.json](../scripts/importers/data/translated/40k-armour.json):
+Black Crusade *Tome of Blood* Mantle of Hate (AP 8, +4 Str, Tier 2), Black
+Crusade / Dark Heresy / Rogue Trader Power Armour (AP 8, +4 Str, Tier 3), and
+Black Crusade Terminator Armour (AP 14, +6 Str, Max Dex 0, ACP −8, 45% arcane
+spell failure, Tier 2). Each exchanges the worn 3.5e chassis or native 40K AP
+map, applies its powered Strength bonus (`+4` or `+6`), and records power
+supply endurance, size steps, sub-systems, and Mantle of Hate's Full Action
+hatred sap in its receipt. [Power armour tests](../tests/test_40k_power_armour.py)
+
 ## Current queue coverage
 
-These batches cover 133 of the 2,763 distinct saved keys. There are 2,630
+These batches cover 138 of the 2,763 distinct saved keys. There are 2,625
 keys outside these batches, including the two original partial drafts.
-Of these 133 source-bound entries, 93 have an open mechanic recorded in
+Of these 138 source-bound entries, 98 have an open mechanic recorded in
 their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -786,11 +798,11 @@ installed and tested part remains available to the fight or scene loader.
 
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
-| 40K arms and armour | 493 | 39 | 454 |
+| 40K arms and armour | 493 | 44 | 449 |
 | 40K gear | 275 | 24 | 251 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
 | 40K talents | 549 | 26 | 523 |
 | D&D 5e | 423 | 10 | 413 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **133** | **2,630** |
+| **Total** | **2,763** | **138** | **2,625** |

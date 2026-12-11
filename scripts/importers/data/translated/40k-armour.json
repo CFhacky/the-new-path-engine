@@ -591,5 +591,259 @@
    "environmental wind/storm immunity, three-hour air supply while buried, vox and photo-visor",
    "Full GURPS Gadget cost remains open"
   ]
+ },
+ "wh40krp_armour|Black Crusade — Tome of Blood|Mantle of Hate": {
+  "sha256": [
+   "4c6d064b3d6cc047985fc1e7a2b4d781b54fb73bf80f852f63bf50fb3acce138"
+  ],
+  "tier": 2,
+  "kind": "armour",
+  "armour": {
+   "ac": 8,
+   "max_dex": 1,
+   "check_penalty": -6,
+   "points": {
+    "head": 8,
+    "arms": 8,
+    "body": 8,
+    "legs": 8
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 35
+  },
+  "gurps": {
+   "name": "Mantle of Hate",
+   "DR": "head 8, arms 8, torso 8, legs 8",
+   "equipment_rule": "Legion powered integration grants +2 Lifting and Striking ST. Includes Enhanced Ceramite Plating, Osmatic Gill, Sustainable Power Source, Chain Bandoliers, and a Full Action Will-contested hatred sap."
+  },
+  "basis": [
+   "Queue rank 8. FFG Black Crusade — Tome of Blood, PDF p. 44 (Table 2-4). Legion Power Armour pattern, All locations AP 8 (Table 2-4), 150 kg, Near Unique.",
+   "Item procedure: model the printed AP 8 coverage in GURPS DR and native AP, using body AP 8 for 3.5e armour bonus on the heavy power-armour chassis (Max Dex +1, check penalty -6, 35% arcane spell failure).",
+   "Legion Power Armour grants +20 Strength, mapping to +4 enhancement Strength in 3.5e and +2 Lifting and Striking ST in GURPS.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection."
+  ],
+  "omitted": [
+   "Full Action Opposed Difficult (-10, or +10 with Hatred) Willpower Test melee sap (-20 WS and -20 Dodge/Parry for combat, Disorder on 2+ DoF)",
+   "Khorne dedication requirement, Enhanced Ceramite Plating, Osmatic Gill Life Sustainer, Sustainable Power Source, Chain Bandoliers, and Legion glove/weapon restrictions",
+   "3.5e heavy-armour speed adjustment and full GURPS Gadget cost"
+  ],
+  "rules": {
+   "Mantle of Hate": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "str",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.mantle_of_hate.str"
+     }
+    ]
+   }
+  }
+ },
+ "wh40krp_armour|Black Crusade — Core Rulebook|Power Armour": {
+  "sha256": [
+   "2ceaf5030ce085d98b071dc6263d794b97cdd724b5455884480fcb22d7bb146f"
+  ],
+  "tier": 3,
+  "kind": "armour",
+  "armour": {
+   "ac": 8,
+   "max_dex": 1,
+   "check_penalty": -6,
+   "points": {
+    "head": 8,
+    "arms": 8,
+    "body": 8,
+    "legs": 8
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 35
+  },
+  "gurps": {
+   "name": "Power Armour",
+   "DR": "head 8, arms 8, torso 8, legs 8",
+   "equipment_rule": "Powered integration grants +2 Lifting and Striking ST. 24-hour power supply; -10 (-1) to delicate manual tasks without power-armour gear."
+  },
+  "basis": [
+   "Queue rank 13. FFG Black Crusade — Core Rulebook, printed pp. 174-175 (PDF pp. 175-176, Table 5-10). All locations AP 8, 65 kg, Extremely Rare.",
+   "Item procedure: model the printed AP 8 coverage in GURPS DR and native AP, using body AP 8 for 3.5e armour bonus on the heavy power-armour chassis (Max Dex +1, check penalty -6, 35% arcane spell failure).",
+   "Source +20 Strength maps to +4 enhancement Strength in 3.5e and +2 Lifting and Striking ST in GURPS.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection."
+  ],
+  "omitted": [
+   "Size step increase (Hulking without Black Carapace), 24-hour power supply endurance, and -10 delicate-task glove penalty",
+   "Black Crusade power-armour customization chart and sub-systems",
+   "3.5e heavy-armour speed adjustment and full GURPS Gadget cost"
+  ],
+  "rules": {
+   "Power Armour": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "str",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.power_armour_bc.str"
+     }
+    ]
+   }
+  }
+ },
+ "wh40krp_armour|Dark Heresy — Core Rulebook|Power Armour": {
+  "sha256": [
+   "fedbabb7277c7f39d6b3677ba800ea335df4fcd4a13b7356970a7450227eaf57"
+  ],
+  "tier": 3,
+  "kind": "armour",
+  "armour": {
+   "ac": 8,
+   "max_dex": 1,
+   "check_penalty": -6,
+   "points": {
+    "head": 8,
+    "arms": 8,
+    "body": 8,
+    "legs": 8
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 35
+  },
+  "gurps": {
+   "name": "Power Armour",
+   "DR": "head 8, arms 8, torso 8, legs 8",
+   "equipment_rule": "Powered integration grants +2 Lifting and Striking ST. Standard non-military power supply lasts 1d5 hours."
+  },
+  "basis": [
+   "Queue rank 14. FFG Dark Heresy — Core Rulebook, PDF p. 146 (Table 5-12). All locations AP 8, 65 kg, 15,000 Thrones, Very Rare.",
+   "Item procedure: model the printed AP 8 coverage in GURPS DR and native AP, using body AP 8 for 3.5e armour bonus on the heavy power-armour chassis (Max Dex +1, check penalty -6, 35% arcane spell failure).",
+   "Source +20 Strength maps to +4 enhancement Strength in 3.5e and +2 Lifting and Striking ST in GURPS.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection."
+  ],
+  "omitted": [
+   "Size step increase (Hulking) and 1d5-hour non-military power supply endurance",
+   "3.5e heavy-armour speed adjustment and full GURPS Gadget cost"
+  ],
+  "rules": {
+   "Power Armour": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "str",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.power_armour_dh.str"
+     }
+    ]
+   }
+  }
+ },
+ "wh40krp_armour|Rogue Trader — Core Rulebook|Power Armour": {
+  "sha256": [
+   "52d1b6f99761a4271c2fdbbda07db47cb0065c79dd6341179bbe83443c7c2c3b"
+  ],
+  "tier": 3,
+  "kind": "armour",
+  "armour": {
+   "ac": 8,
+   "max_dex": 1,
+   "check_penalty": -6,
+   "points": {
+    "head": 8,
+    "arms": 8,
+    "body": 8,
+    "legs": 8
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 35
+  },
+  "gurps": {
+   "name": "Power Armour",
+   "DR": "head 8, arms 8, torso 8, legs 8",
+   "equipment_rule": "Powered integration grants +2 Lifting and Striking ST (requires body, arms, and legs). Weight excluded from carrying limit; 1d5-hour non-military power supply."
+  },
+  "basis": [
+   "Queue rank 15. FFG Rogue Trader — Core Rulebook, PDF p. 139 (Table 5-12). Standard Power Armour: All locations AP 8, 65 kg, Extremely Rare.",
+   "Item procedure: model the printed AP 8 coverage in GURPS DR and native AP, using body AP 8 for 3.5e armour bonus on the heavy power-armour chassis (Max Dex +1, check penalty -6, 35% arcane spell failure).",
+   "Source +20 Strength maps to +4 enhancement Strength in 3.5e and +2 Lifting and Striking ST in GURPS.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection."
+  ],
+  "omitted": [
+   "Separate Light Power Armour variant (AP 7, 40 kg, +10 Strength, no size step) listed in the same table row",
+   "Size step increase (Hulking), 1d5-hour non-military power supply endurance, vacuum seal/rebreather/auto-senses sub-systems, and carrying-limit weight exclusion",
+   "3.5e heavy-armour speed adjustment and full GURPS Gadget cost"
+  ],
+  "rules": {
+   "Power Armour": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "str",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.power_armour_rt.str"
+     }
+    ]
+   }
+  }
+ },
+ "wh40krp_armour|Black Crusade — Core Rulebook|Terminator Armour": {
+  "sha256": [
+   "9034f0211ffe4c31cc0d6071af1b4a98ff2da45a7dbb24e04e6fea36892a7360"
+  ],
+  "tier": 2,
+  "kind": "armour",
+  "armour": {
+   "ac": 14,
+   "max_dex": 0,
+   "check_penalty": -8,
+   "points": {
+    "head": 14,
+    "arms": 14,
+    "body": 14,
+    "legs": 14
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 45
+  },
+  "gurps": {
+   "name": "Terminator Armour",
+   "DR": "head 14, arms 14, torso 14, legs 14",
+   "equipment_rule": "Tactical dreadnought micro-fibre bundles grant +3 Lifting and Striking ST. Increases wearer size to Hulking even with Black Carapace."
+  },
+  "basis": [
+   "Queue rank 23. FFG Black Crusade — Core Rulebook, printed pp. 174-176 (PDF pp. 175-177, Table 5-10). All locations AP 14, 400 kg, Near Unique.",
+   "Item procedure: model the printed AP 14 coverage in GURPS DR and native AP, using body AP 14 for 3.5e armour bonus on a super-heavy powered chassis (Max Dex 0, check penalty -8, 45% arcane spell failure).",
+   "Source +30 Strength maps to +6 enhancement Strength in 3.5e and +3 Lifting and Striking ST in GURPS, proportional to +20 Strength -> +4 / +2.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection."
+  ],
+  "omitted": [
+   "Hulking size step (including Black Carapace override), Terminator movement/run/dodge restrictions, and built-in tactical systems",
+   "Black Crusade armour customization chart and power supply endurance",
+   "3.5e heavy-armour speed adjustment and full GURPS Gadget cost"
+  ],
+  "rules": {
+   "Terminator Armour": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "str",
+      "value": 6,
+      "until": "encounter",
+      "group": "tr.terminator_armour_bc.str"
+     }
+    ]
+   }
+  }
  }
 }
