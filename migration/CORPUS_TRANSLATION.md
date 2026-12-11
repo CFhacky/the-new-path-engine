@@ -864,11 +864,28 @@ Fifteen ranked 40K gear entries from `tr-40k-gear-queue.json` are bound in
   interaction remain open.
   [Gear and bionics tests](../tests/test_40k_gear_bionics.py)
 
+## Synskin and 40K utility gear
+
+Sixteen ranked 40K gear entries from `tr-40k-gear-queue.json` are bound in
+[40k-synskin-and-utility-gear.json](../scripts/importers/data/translated/40k-synskin-and-utility-gear.json):
+
+- **Synskin** (ranks 235–238: BC, DH, OW, RT): light-armour chassis (`ac=2`,
+  `max_dex=8`, `check_penalty=0`, `spell_failure=0`, AP 2 all locations) with
+  `+2` `skill.hide` and `+2` `skill.move_silently` in Python and Rust;
+  darksight/infravision invisibility and layering stay open.
+- **Bionic Arm** (ranks 21–23: BC, DH, OW), **De-Tox** (ranks 71–73: DH, DW,
+  OW), **Internal Reservoir** (ranks 121–122: BC, OW), **Recoil Gloves**
+  (ranks 193–194: OW, RT), and **Sacred Unguents** (ranks 203–204: OW, RT):
+  noncombat item records pinning edition availability/costs and naming
+  craftsmanship variants, combat administration, Luminen charge tracking,
+  handedness, and Jamming state in `omitted`.
+  [Synskin and utility gear tests](../tests/test_40k_synskin_and_utility_gear.py)
+
 ## Current queue coverage
 
-These batches cover 198 of the 2,763 distinct saved keys. There are 2,565
+These batches cover 214 of the 2,763 distinct saved keys. There are 2,549
 keys outside these batches, including the two original partial drafts.
-Of these 198 source-bound entries, 118 have an open mechanic recorded in
+Of these 214 source-bound entries, 134 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -879,10 +896,10 @@ installed and tested part remains available to the fight or scene loader.
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
 | 40K arms and armour | 493 | 44 | 449 |
-| 40K gear | 275 | 39 | 236 |
+| 40K gear | 275 | 55 | 220 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
 | 40K talents | 549 | 71 | 478 |
 | D&D 5e | 423 | 10 | 413 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **198** | **2,565** |
+| **Total** | **2,763** | **214** | **2,549** |
