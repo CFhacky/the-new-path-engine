@@ -1,0 +1,5338 @@
+{
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Absorb Disease": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "4fc5b397c4147aae8f388aff31e43763c02f8da501161ebc88ea9cd035fc53aa"
+  ],
+  "record": {
+   "name": "Absorb Disease",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "48",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (6 PP base; 2e Power Score Con -3, Initial 12, Maint na, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -3",
+    "initial_cost_2e": "12",
+    "maintenance_2e": "na",
+    "range_2e": "touch",
+    "pp_cost_35e": 6
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Absorb Disease",
+    "sha256": "4fc5b397c4147aae8f388aff31e43763c02f8da501161ebc88ea9cd035fc53aa"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Absorb Disease",
+   "points": 18,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Absorb Disease (Range touch, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 30. Complete Psionics Handbook (2e), PDF p. 48. Power Score Con -3, Initial Cost 12, Maintenance na, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Absorb Disease"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Adrenaline Control": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "fbb93706f911fe6f788dcf0184c04faeca7c2544e7e7940df9dd7c61173d857f"
+  ],
+  "record": {
+   "name": "Adrenaline Control",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "48",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Con -3, Initial 8, Maint 4/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -3",
+    "initial_cost_2e": "8",
+    "maintenance_2e": "4/round",
+    "range_2e": "0",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Adrenaline Control",
+    "sha256": "fbb93706f911fe6f788dcf0184c04faeca7c2544e7e7940df9dd7c61173d857f"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Adrenaline Control",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Adrenaline Control (Range 0, FP/ER maintenance 4/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 31. Complete Psionics Handbook (2e), PDF p. 48. Power Score Con -3, Initial Cost 8, Maintenance 4/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Adrenaline Control"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Aging": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "8bba794a594141431000aee9875c679d8ac27aca7b048afe9fa90023e71f56e7"
+  ],
+  "record": {
+   "name": "Aging",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "48",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (8 PP base; 2e Power Score Con -7, Initial 15, Maint na, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -7",
+    "initial_cost_2e": "15",
+    "maintenance_2e": "na",
+    "range_2e": "touch",
+    "pp_cost_35e": 8
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Aging",
+    "sha256": "8bba794a594141431000aee9875c679d8ac27aca7b048afe9fa90023e71f56e7"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Aging",
+   "points": 24,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Aging (Range touch, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 32. Complete Psionics Handbook (2e), PDF p. 48. Power Score Con -7, Initial Cost 15, Maintenance na, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Aging"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|All-Round Vision": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "ba0a38c7bd0271094e7de981d9908c55625444e239c9dfae7eba727f2ba8651b"
+  ],
+  "record": {
+   "name": "All-Round Vision",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "30",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Wis -3, Initial 6, Maint 4/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -3",
+    "initial_cost_2e": "6",
+    "maintenance_2e": "4/round",
+    "range_2e": "0",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "All-Round Vision",
+    "sha256": "ba0a38c7bd0271094e7de981d9908c55625444e239c9dfae7eba727f2ba8651b"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: All-Round Vision",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to All-Round Vision (Range 0, FP/ER maintenance 4/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 33. Complete Psionics Handbook (2e), PDF p. 30. Power Score Wis -3, Initial Cost 6, Maintenance 4/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for All-Round Vision"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Animal Affinity": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "556b8199d799ab6daf3029416ff6624409424c045dca741e0aa1533ef6660c5b"
+  ],
+  "record": {
+   "name": "Animal Affinity",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "45",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (8 PP base; 2e Power Score Con -4, Initial 15, Maint 4/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -4",
+    "initial_cost_2e": "15",
+    "maintenance_2e": "4/round",
+    "range_2e": "0",
+    "pp_cost_35e": 8
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Animal Affinity",
+    "sha256": "556b8199d799ab6daf3029416ff6624409424c045dca741e0aa1533ef6660c5b"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Animal Affinity",
+   "points": 24,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Animal Affinity (Range 0, FP/ER maintenance 4/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 34. Complete Psionics Handbook (2e), PDF p. 45. Power Score Con -4, Initial Cost 15, Maintenance 4/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Animal Affinity"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Animate Object": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "38457b6f08b28d70e9900b15ea3589267345bd7769e8d11757dd844f5c8bdc69"
+  ],
+  "record": {
+   "name": "Animate Object",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "38",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Int -3, Initial 8, Maint 3/round, Range 50 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Int -3",
+    "initial_cost_2e": "8",
+    "maintenance_2e": "3/round",
+    "range_2e": "50 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Animate Object",
+    "sha256": "38457b6f08b28d70e9900b15ea3589267345bd7769e8d11757dd844f5c8bdc69"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Animate Object",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Animate Object (Range 50 yards, FP/ER maintenance 3/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 35. Complete Psionics Handbook (2e), PDF p. 38. Power Score Int -3, Initial Cost 8, Maintenance 3/round, Range 50 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Animate Object"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Animate Shadow": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "6a4c8c6d016b700b1a46ecba973eaed420f20f4cbc08d957414eef8010d62bf0"
+  ],
+  "record": {
+   "name": "Animate Shadow",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "38",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis -3, Initial 7, Maint 3/round, Range 40 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -3",
+    "initial_cost_2e": "7",
+    "maintenance_2e": "3/round",
+    "range_2e": "40 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Animate Shadow",
+    "sha256": "6a4c8c6d016b700b1a46ecba973eaed420f20f4cbc08d957414eef8010d62bf0"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Animate Shadow",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Animate Shadow (Range 40 yards, FP/ER maintenance 3/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 36. Complete Psionics Handbook (2e), PDF p. 38. Power Score Wis -3, Initial Cost 7, Maintenance 3/round, Range 40 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Animate Shadow"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Astral Projection": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "1acaf93e3651e07703781428a5366eec0b904196c62f5ecab4c22bffa0e96af6"
+  ],
+  "record": {
+   "name": "Astral Projection",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "61",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Int, Initial 6, Maint 2/hour, Range na)."
+   ],
+   "fields": {
+    "power_score_2e": "Int",
+    "initial_cost_2e": "6",
+    "maintenance_2e": "2/hour",
+    "range_2e": "na",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Astral Projection",
+    "sha256": "1acaf93e3651e07703781428a5366eec0b904196c62f5ecab4c22bffa0e96af6"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Astral Projection",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Astral Projection (Range na, FP/ER maintenance 2/hour)."
+  },
+  "basis": [
+   "Other-editions queue rank 37. Complete Psionics Handbook (2e), PDF p. 61. Power Score Int, Initial Cost 6, Maintenance 2/hour, Range na.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Astral Projection"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Attraction": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "18f94296ceec608e27f5d2af7b5ba7f620a740b1244f429d655797c39c8131a2"
+  ],
+  "record": {
+   "name": "Attraction",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "70",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis –4, Initial contact, Maint 8/round, Range 200 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –4",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "8/round",
+    "range_2e": "200 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Attraction",
+    "sha256": "18f94296ceec608e27f5d2af7b5ba7f620a740b1244f429d655797c39c8131a2"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Attraction",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Attraction (Range 200 yards, FP/ER maintenance 8/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 38. Complete Psionics Handbook (2e), PDF p. 70. Power Score Wis –4, Initial Cost contact, Maintenance 8/round, Range 200 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Attraction"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Aura Alteration": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "bb626186e2e54cbbf31226505d64aacec1db0c46a7898fd7f40de33d9027794a"
+  ],
+  "record": {
+   "name": "Aura Alteration",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "84",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (5 PP base; 2e Power Score Wis -4, Initial 10, Maint na, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -4",
+    "initial_cost_2e": "10",
+    "maintenance_2e": "na",
+    "range_2e": "touch",
+    "pp_cost_35e": 5
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Aura Alteration",
+    "sha256": "bb626186e2e54cbbf31226505d64aacec1db0c46a7898fd7f40de33d9027794a"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Aura Alteration",
+   "points": 15,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Aura Alteration (Range touch, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 39. Complete Psionics Handbook (2e), PDF p. 84. Power Score Wis -4, Initial Cost 10, Maintenance na, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Aura Alteration"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Aura Sight": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "228b318ba3609f190b63eda3a1e89d479b611f10672f903d8d0d31b26fbe0995"
+  ],
+  "record": {
+   "name": "Aura Sight",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "27",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (5 PP base; 2e Power Score Wis -5, Initial 9, Maint 9/round, Range 50 yds.)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -5",
+    "initial_cost_2e": "9",
+    "maintenance_2e": "9/round",
+    "range_2e": "50 yds.",
+    "pp_cost_35e": 5
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Aura Sight",
+    "sha256": "228b318ba3609f190b63eda3a1e89d479b611f10672f903d8d0d31b26fbe0995"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Aura Sight",
+   "points": 15,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Aura Sight (Range 50 yds., FP/ER maintenance 9/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 40. Complete Psionics Handbook (2e), PDF p. 27. Power Score Wis -5, Initial Cost 9, Maintenance 9/round, Range 50 yds..",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Aura Sight"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Aversion": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "39f8516ead157e35c1ddf0f772a8c2e729b992e9f2f86e630e63f2b1bf28db1f"
+  ],
+  "record": {
+   "name": "Aversion",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "70",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis –4, Initial contact, Maint 8/turn, Range 200 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –4",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "8/turn",
+    "range_2e": "200 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Aversion",
+    "sha256": "39f8516ead157e35c1ddf0f772a8c2e729b992e9f2f86e630e63f2b1bf28db1f"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Aversion",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Aversion (Range 200 yards, FP/ER maintenance 8/turn)."
+  },
+  "basis": [
+   "Other-editions queue rank 41. Complete Psionics Handbook (2e), PDF p. 70. Power Score Wis –4, Initial Cost contact, Maintenance 8/turn, Range 200 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Aversion"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Awe": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "a6e373da217e9363e7d93872857a853c5a39414d1d2754c95791aa3742e8e6d2"
+  ],
+  "record": {
+   "name": "Awe",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "71",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Cha –2, Initial contact, Maint 4/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Cha –2",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "4/round",
+    "range_2e": "0",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Awe",
+    "sha256": "a6e373da217e9363e7d93872857a853c5a39414d1d2754c95791aa3742e8e6d2"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Awe",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Awe (Range 0, FP/ER maintenance 4/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 42. Complete Psionics Handbook (2e), PDF p. 71. Power Score Cha –2, Initial Cost contact, Maintenance 4/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Awe"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Banishment": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "f5d64b0bffcd3e3d9f489f58b38de82a1d971e0d00a8a1b6ad44f70a5f8d8714"
+  ],
+  "record": {
+   "name": "Banishment",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "57",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (15 PP base; 2e Power Score Int -1, Initial 30, Maint 10/round, Range 5 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Int -1",
+    "initial_cost_2e": "30",
+    "maintenance_2e": "10/round",
+    "range_2e": "5 yards",
+    "pp_cost_35e": 15
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Banishment",
+    "sha256": "f5d64b0bffcd3e3d9f489f58b38de82a1d971e0d00a8a1b6ad44f70a5f8d8714"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Banishment",
+   "points": 45,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Banishment (Range 5 yards, FP/ER maintenance 10/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 43. Complete Psionics Handbook (2e), PDF p. 57. Power Score Int -1, Initial Cost 30, Maintenance 10/round, Range 5 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Banishment"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Body Control": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "89c96dd851a92b0b88dc9de63dbba37f04b3a2f1310311527470cce3936c5cf0"
+  ],
+  "record": {
+   "name": "Body Control",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "49",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Con -4, Initial 7, Maint 5/turn, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -4",
+    "initial_cost_2e": "7",
+    "maintenance_2e": "5/turn",
+    "range_2e": "0",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Body Control",
+    "sha256": "89c96dd851a92b0b88dc9de63dbba37f04b3a2f1310311527470cce3936c5cf0"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Body Control",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Body Control (Range 0, FP/ER maintenance 5/turn)."
+  },
+  "basis": [
+   "Other-editions queue rank 44. Complete Psionics Handbook (2e), PDF p. 49. Power Score Con -4, Initial Cost 7, Maintenance 5/turn, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Body Control"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Body Equilibrium": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "6ba57ad3614df318748ea7dc873cb9c2f521cc8fb0743b307a030cf5423bfe62"
+  ],
+  "record": {
+   "name": "Body Equilibrium",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "49",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (1 PP base; 2e Power Score Con -3, Initial 2, Maint 2/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -3",
+    "initial_cost_2e": "2",
+    "maintenance_2e": "2/round",
+    "range_2e": "0",
+    "pp_cost_35e": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Body Equilibrium",
+    "sha256": "6ba57ad3614df318748ea7dc873cb9c2f521cc8fb0743b307a030cf5423bfe62"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Body Equilibrium",
+   "points": 5,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Body Equilibrium (Range 0, FP/ER maintenance 2/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 45. Complete Psionics Handbook (2e), PDF p. 49. Power Score Con -3, Initial Cost 2, Maintenance 2/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Body Equilibrium"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Body Weaponry": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "9f6d7f721b8e3be6b2ba74b4e0922fa57dc7c5eb12b6b289a178cc45a11d4045"
+  ],
+  "record": {
+   "name": "Body Weaponry",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "50",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (5 PP base; 2e Power Score Con -3, Initial 9, Maint 4/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -3",
+    "initial_cost_2e": "9",
+    "maintenance_2e": "4/round",
+    "range_2e": "0",
+    "pp_cost_35e": 5
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Body Weaponry",
+    "sha256": "9f6d7f721b8e3be6b2ba74b4e0922fa57dc7c5eb12b6b289a178cc45a11d4045"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Body Weaponry",
+   "points": 15,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Body Weaponry (Range 0, FP/ER maintenance 4/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 46. Complete Psionics Handbook (2e), PDF p. 50. Power Score Con -3, Initial Cost 9, Maintenance 4/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Body Weaponry"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Cannibalize": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "6983c8671912a2483b13a8ec734439a4e7c1227abb1266f105ced7d85a5e017a"
+  ],
+  "record": {
+   "name": "Cannibalize",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "88",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (1 PP base; 2e Power Score Con, Initial 0, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con",
+    "initial_cost_2e": "0",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Cannibalize",
+    "sha256": "6983c8671912a2483b13a8ec734439a4e7c1227abb1266f105ced7d85a5e017a"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Cannibalize",
+   "points": 5,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Cannibalize (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 47. Complete Psionics Handbook (2e), PDF p. 88. Power Score Con, Initial Cost 0, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Cannibalize"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Catfall": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "49853ce98b056d495a4c01c1d71fc96440d9f0ece9591617dd7549d933b97160"
+  ],
+  "record": {
+   "name": "Catfall",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "50",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (2 PP base; 2e Power Score Dex -2, Initial 4, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Dex -2",
+    "initial_cost_2e": "4",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Catfall",
+    "sha256": "49853ce98b056d495a4c01c1d71fc96440d9f0ece9591617dd7549d933b97160"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Catfall",
+   "points": 6,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Catfall (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 48. Complete Psionics Handbook (2e), PDF p. 50. Power Score Dex -2, Initial Cost 4, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Catfall"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Cause Decay": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "bc1bdec0e23fbe9fa070744cd353a13b2e2b3e2b703c175a353445e57a535c60"
+  ],
+  "record": {
+   "name": "Cause Decay",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "50",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (2 PP base; 2e Power Score Con -2, Initial 4, Maint na, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -2",
+    "initial_cost_2e": "4",
+    "maintenance_2e": "na",
+    "range_2e": "touch",
+    "pp_cost_35e": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Cause Decay",
+    "sha256": "bc1bdec0e23fbe9fa070744cd353a13b2e2b3e2b703c175a353445e57a535c60"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Cause Decay",
+   "points": 6,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Cause Decay (Range touch, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 49. Complete Psionics Handbook (2e), PDF p. 50. Power Score Con -2, Initial Cost 4, Maintenance na, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Cause Decay"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Chemical Simulation": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "f439b53cc9b9ab42c8f7445e44275a9c2073c21092d98141c3975604c38a6ce3"
+  ],
+  "record": {
+   "name": "Chemical Simulation",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "51",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (5 PP base; 2e Power Score Con -4, Initial 9, Maint 6/round, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -4",
+    "initial_cost_2e": "9",
+    "maintenance_2e": "6/round",
+    "range_2e": "touch",
+    "pp_cost_35e": 5
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Chemical Simulation",
+    "sha256": "f439b53cc9b9ab42c8f7445e44275a9c2073c21092d98141c3975604c38a6ce3"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Chemical Simulation",
+   "points": 15,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Chemical Simulation (Range touch, FP/ER maintenance 6/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 50. Complete Psionics Handbook (2e), PDF p. 51. Power Score Con -4, Initial Cost 9, Maintenance 6/round, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Chemical Simulation"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Clairaudience": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "22eb4edc1aeade7280e2f2fd87a53997825248d6b9073965913a8864977a9815"
+  ],
+  "record": {
+   "name": "Clairaudience",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "27",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Wis -3, Initial 6, Maint 4/round, Range unlimited)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -3",
+    "initial_cost_2e": "6",
+    "maintenance_2e": "4/round",
+    "range_2e": "unlimited",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Clairaudience",
+    "sha256": "22eb4edc1aeade7280e2f2fd87a53997825248d6b9073965913a8864977a9815"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Clairaudience",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Clairaudience (Range unlimited, FP/ER maintenance 4/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 51. Complete Psionics Handbook (2e), PDF p. 27. Power Score Wis -3, Initial Cost 6, Maintenance 4/round, Range unlimited.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Clairaudience"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Clairvoyance": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "f125c31a82322485cd934c837db6ab25eb4880bec1cb0611192e734154a6870a"
+  ],
+  "record": {
+   "name": "Clairvoyance",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "28",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis -4, Initial 7, Maint 4/round, Range unlimited)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -4",
+    "initial_cost_2e": "7",
+    "maintenance_2e": "4/round",
+    "range_2e": "unlimited",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Clairvoyance",
+    "sha256": "f125c31a82322485cd934c837db6ab25eb4880bec1cb0611192e734154a6870a"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Clairvoyance",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Clairvoyance (Range unlimited, FP/ER maintenance 4/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 52. Complete Psionics Handbook (2e), PDF p. 28. Power Score Wis -4, Initial Cost 7, Maintenance 4/round, Range unlimited.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Clairvoyance"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Complete Healing": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "449f9b3eb721db81a3bfd0b0939283b890d9c0efb77c0ae58a77da3cb9a43dca"
+  ],
+  "record": {
+   "name": "Complete Healing",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "45",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (15 PP base; 2e Power Score Con, Initial 30, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con",
+    "initial_cost_2e": "30",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 15
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Complete Healing",
+    "sha256": "449f9b3eb721db81a3bfd0b0939283b890d9c0efb77c0ae58a77da3cb9a43dca"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Complete Healing",
+   "points": 45,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Complete Healing (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 53. Complete Psionics Handbook (2e), PDF p. 45. Power Score Con, Initial Cost 30, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Complete Healing"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Conceal Thoughts": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "4ce8b363c324c68211a64f3b22acb3bb91a67571a5e27318a58b3027065c984b"
+  ],
+  "record": {
+   "name": "Conceal Thoughts",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "71",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Wis, Initial 5, Maint 3/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis",
+    "initial_cost_2e": "5",
+    "maintenance_2e": "3/round",
+    "range_2e": "0",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Conceal Thoughts",
+    "sha256": "4ce8b363c324c68211a64f3b22acb3bb91a67571a5e27318a58b3027065c984b"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Conceal Thoughts",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Conceal Thoughts (Range 0, FP/ER maintenance 3/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 54. Complete Psionics Handbook (2e), PDF p. 71. Power Score Wis, Initial Cost 5, Maintenance 3/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Conceal Thoughts"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Contact": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "8159fdb91e709539718277d0d3234a6bd08c045bb4482641ea0662ae3f62f93a"
+  ],
+  "record": {
+   "name": "Contact",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "71",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis, Initial varies, Maint 1/round, Range special)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis",
+    "initial_cost_2e": "varies",
+    "maintenance_2e": "1/round",
+    "range_2e": "special",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Contact",
+    "sha256": "8159fdb91e709539718277d0d3234a6bd08c045bb4482641ea0662ae3f62f93a"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Contact",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Contact (Range special, FP/ER maintenance 1/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 55. Complete Psionics Handbook (2e), PDF p. 71. Power Score Wis, Initial Cost varies, Maintenance 1/round, Range special.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Contact"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Control Body": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "250769976800fef26c801d0cb162c2a9a4257ebf4c56f1121bceb8ef3ea7a4a7"
+  ],
+  "record": {
+   "name": "Control Body",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "39",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Con -2, Initial 8, Maint 8/round, Range 80 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -2",
+    "initial_cost_2e": "8",
+    "maintenance_2e": "8/round",
+    "range_2e": "80 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Control Body",
+    "sha256": "250769976800fef26c801d0cb162c2a9a4257ebf4c56f1121bceb8ef3ea7a4a7"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Control Body",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Control Body (Range 80 yards, FP/ER maintenance 8/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 56. Complete Psionics Handbook (2e), PDF p. 39. Power Score Con -2, Initial Cost 8, Maintenance 8/round, Range 80 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Control Body"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Control Flames": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "d65eae6c2b1124cc869d317c0343de20ffd90b0621642962644e61e2aa1fb446"
+  ],
+  "record": {
+   "name": "Control Flames",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "40",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Wis -1, Initial 6, Maint 3/round, Range 40 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -1",
+    "initial_cost_2e": "6",
+    "maintenance_2e": "3/round",
+    "range_2e": "40 yards",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Control Flames",
+    "sha256": "d65eae6c2b1124cc869d317c0343de20ffd90b0621642962644e61e2aa1fb446"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Control Flames",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Control Flames (Range 40 yards, FP/ER maintenance 3/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 57. Complete Psionics Handbook (2e), PDF p. 40. Power Score Wis -1, Initial Cost 6, Maintenance 3/round, Range 40 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Control Flames"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Control Light": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "3db32e5e0d7aa736af8bbd713d21eaaeca800b6b3e61ba38dfc0fa34c1d2e42d"
+  ],
+  "record": {
+   "name": "Control Light",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "40",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (6 PP base; 2e Power Score Int, Initial 12, Maint 4/round, Range 25 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Int",
+    "initial_cost_2e": "12",
+    "maintenance_2e": "4/round",
+    "range_2e": "25 yards",
+    "pp_cost_35e": 6
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Control Light",
+    "sha256": "3db32e5e0d7aa736af8bbd713d21eaaeca800b6b3e61ba38dfc0fa34c1d2e42d"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Control Light",
+   "points": 18,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Control Light (Range 25 yards, FP/ER maintenance 4/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 58. Complete Psionics Handbook (2e), PDF p. 40. Power Score Int, Initial Cost 12, Maintenance 4/round, Range 25 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Control Light"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Control Wind": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "53e6aa0c4aee0defdbad94ac4390eff440d8841763e8a5109a795611d2c62eb1"
+  ],
+  "record": {
+   "name": "Control Wind",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "41",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (8 PP base; 2e Power Score Con -4, Initial 16, Maint 10/round, Range 500 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -4",
+    "initial_cost_2e": "16",
+    "maintenance_2e": "10/round",
+    "range_2e": "500 yards",
+    "pp_cost_35e": 8
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Control Wind",
+    "sha256": "53e6aa0c4aee0defdbad94ac4390eff440d8841763e8a5109a795611d2c62eb1"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Control Wind",
+   "points": 24,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Control Wind (Range 500 yards, FP/ER maintenance 10/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 59. Complete Psionics Handbook (2e), PDF p. 41. Power Score Con -4, Initial Cost 16, Maintenance 10/round, Range 500 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Control Wind"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Convergence": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "551a0ebb6656c498476932f0c5746569129a4d530e8b9ad9673a5218c9f41241"
+  ],
+  "record": {
+   "name": "Convergence",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "89",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis, Initial 8, Maint 0, Range 10 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis",
+    "initial_cost_2e": "8",
+    "maintenance_2e": "0",
+    "range_2e": "10 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Convergence",
+    "sha256": "551a0ebb6656c498476932f0c5746569129a4d530e8b9ad9673a5218c9f41241"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Convergence",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Convergence (Range 10 yards, FP/ER maintenance 0)."
+  },
+  "basis": [
+   "Other-editions queue rank 60. Complete Psionics Handbook (2e), PDF p. 89. Power Score Wis, Initial Cost 8, Maintenance 0, Range 10 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Convergence"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Danger Sense": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "b9fd8f70a8672aef366d641b1fcd5892c71f88a7b19a3adab0a41030ae322001"
+  ],
+  "record": {
+   "name": "Danger Sense",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "31",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (2 PP base; 2e Power Score Wis -3, Initial 4, Maint 3/turn, Range special)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -3",
+    "initial_cost_2e": "4",
+    "maintenance_2e": "3/turn",
+    "range_2e": "special",
+    "pp_cost_35e": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Danger Sense",
+    "sha256": "b9fd8f70a8672aef366d641b1fcd5892c71f88a7b19a3adab0a41030ae322001"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Danger Sense",
+   "points": 6,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Danger Sense (Range special, FP/ER maintenance 3/turn)."
+  },
+  "basis": [
+   "Other-editions queue rank 61. Complete Psionics Handbook (2e), PDF p. 31. Power Score Wis -3, Initial Cost 4, Maintenance 3/turn, Range special.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Danger Sense"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Death Field": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "a1f7f57e7d1a43686b7a8baf769aeec7a39399988b8617f7d9f66551f7e5ac22"
+  ],
+  "record": {
+   "name": "Death Field",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "46",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (20 PP base; 2e Power Score Con -8, Initial 40, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -8",
+    "initial_cost_2e": "40",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 20
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Death Field",
+    "sha256": "a1f7f57e7d1a43686b7a8baf769aeec7a39399988b8617f7d9f66551f7e5ac22"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Death Field",
+   "points": 60,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Death Field (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 62. Complete Psionics Handbook (2e), PDF p. 46. Power Score Con -8, Initial Cost 40, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Death Field"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Detonate": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "3f4f53c6da192034761e81b84c6095e4539aa8c089fff72a07d6fa28e3047e2b"
+  ],
+  "record": {
+   "name": "Detonate",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "35",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (9 PP base; 2e Power Score Con -3, Initial 18, Maint na, Range 60 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -3",
+    "initial_cost_2e": "18",
+    "maintenance_2e": "na",
+    "range_2e": "60 yards",
+    "pp_cost_35e": 9
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Detonate",
+    "sha256": "3f4f53c6da192034761e81b84c6095e4539aa8c089fff72a07d6fa28e3047e2b"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Detonate",
+   "points": 27,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Detonate (Range 60 yards, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 63. Complete Psionics Handbook (2e), PDF p. 35. Power Score Con -3, Initial Cost 18, Maintenance na, Range 60 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Detonate"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Dimensional Door": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "df8b52e4b355da788dfba85eef6a94e8b15039f7d49b4a9c88671510c50766c2"
+  ],
+  "record": {
+   "name": "Dimensional Door",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "61",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (2 PP base; 2e Power Score Con -1, Initial 4, Maint 2/round, Range 50 yards +)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -1",
+    "initial_cost_2e": "4",
+    "maintenance_2e": "2/round",
+    "range_2e": "50 yards +",
+    "pp_cost_35e": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Dimensional Door",
+    "sha256": "df8b52e4b355da788dfba85eef6a94e8b15039f7d49b4a9c88671510c50766c2"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Dimensional Door",
+   "points": 6,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Dimensional Door (Range 50 yards +, FP/ER maintenance 2/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 64. Complete Psionics Handbook (2e), PDF p. 61. Power Score Con -1, Initial Cost 4, Maintenance 2/round, Range 50 yards +.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Dimensional Door"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Disintegrate": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "67a2b282464f2ea004d57a2aec66cbbb54bbd5fcb147097c13505c25920e7ad7"
+  ],
+  "record": {
+   "name": "Disintegrate",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "36",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (20 PP base; 2e Power Score Wis -4, Initial 40, Maint na, Range 50 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -4",
+    "initial_cost_2e": "40",
+    "maintenance_2e": "na",
+    "range_2e": "50 yards",
+    "pp_cost_35e": 20
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Disintegrate",
+    "sha256": "67a2b282464f2ea004d57a2aec66cbbb54bbd5fcb147097c13505c25920e7ad7"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Disintegrate",
+   "points": 60,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Disintegrate (Range 50 yards, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 65. Complete Psionics Handbook (2e), PDF p. 36. Power Score Wis -4, Initial Cost 40, Maintenance na, Range 50 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Disintegrate"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Domination": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "aad6689ea32645bb0533b1b97ebfaaffbab840777bfc77c2a9381ee82cd37adc"
+  ],
+  "record": {
+   "name": "Domination",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "66",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis -4, Initial contact, Maint varies, Range 30 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -4",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "varies",
+    "range_2e": "30 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Domination",
+    "sha256": "aad6689ea32645bb0533b1b97ebfaaffbab840777bfc77c2a9381ee82cd37adc"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Domination",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Domination (Range 30 yards, FP/ER maintenance varies)."
+  },
+  "basis": [
+   "Other-editions queue rank 66. Complete Psionics Handbook (2e), PDF p. 66. Power Score Wis -4, Initial Cost contact, Maintenance varies, Range 30 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Domination"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Double Pain": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "3d4a2455840846e773a8967469e460bfc3a5354b1354fcdc35daf9c43c29f0b7"
+  ],
+  "record": {
+   "name": "Double Pain",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "52",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Con -3, Initial 7, Maint na, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -3",
+    "initial_cost_2e": "7",
+    "maintenance_2e": "na",
+    "range_2e": "touch",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Double Pain",
+    "sha256": "3d4a2455840846e773a8967469e460bfc3a5354b1354fcdc35daf9c43c29f0b7"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Double Pain",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Double Pain (Range touch, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 67. Complete Psionics Handbook (2e), PDF p. 52. Power Score Con -3, Initial Cost 7, Maintenance na, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Double Pain"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Dream Travel": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "799bdd79817d826c5ac3bd8af7aaded61f89b1ab8025c95b55b59140f91f5b1f"
+  ],
+  "record": {
+   "name": "Dream Travel",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "63",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (1 PP base; 2e Power Score Wis -4, Initial 1/25 miles, Maint na, Range 500 miles)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -4",
+    "initial_cost_2e": "1/25 miles",
+    "maintenance_2e": "na",
+    "range_2e": "500 miles",
+    "pp_cost_35e": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Dream Travel",
+    "sha256": "799bdd79817d826c5ac3bd8af7aaded61f89b1ab8025c95b55b59140f91f5b1f"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Dream Travel",
+   "points": 5,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Dream Travel (Range 500 miles, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 68. Complete Psionics Handbook (2e), PDF p. 63. Power Score Wis -4, Initial Cost 1/25 miles, Maintenance na, Range 500 miles.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Dream Travel"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Ego Whip": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "3a3c3fadcb7a64b61e2cd173995034269d384e6983207c44489ca3db252be406"
+  ],
+  "record": {
+   "name": "Ego Whip",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "74",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (2 PP base; 2e Power Score Wis –3, Initial 4, Maint na, Range 40/80/120 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –3",
+    "initial_cost_2e": "4",
+    "maintenance_2e": "na",
+    "range_2e": "40/80/120 yards",
+    "pp_cost_35e": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Ego Whip",
+    "sha256": "3a3c3fadcb7a64b61e2cd173995034269d384e6983207c44489ca3db252be406"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Ego Whip",
+   "points": 6,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Ego Whip (Range 40/80/120 yards, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 69. Complete Psionics Handbook (2e), PDF p. 74. Power Score Wis –3, Initial Cost 4, Maintenance na, Range 40/80/120 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Ego Whip"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Ejection": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "44719b8f9a4fe97fc7395f93cb4a5d71c915d4abd65710deb18710a4a3ff2939"
+  ],
+  "record": {
+   "name": "Ejection",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "66",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis –4, Initial varies, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –4",
+    "initial_cost_2e": "varies",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Ejection",
+    "sha256": "44719b8f9a4fe97fc7395f93cb4a5d71c915d4abd65710deb18710a4a3ff2939"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Ejection",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Ejection (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 70. Complete Psionics Handbook (2e), PDF p. 66. Power Score Wis –4, Initial Cost varies, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Ejection"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Empathy": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "e7e661c920d7d5bf986bc1f7a04d39844a1490a76f1fed84cb543caa8c128620"
+  ],
+  "record": {
+   "name": "Empathy",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "74",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis, Initial varies, Maint 1/round, Range unlimited)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis",
+    "initial_cost_2e": "varies",
+    "maintenance_2e": "1/round",
+    "range_2e": "unlimited",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Empathy",
+    "sha256": "e7e661c920d7d5bf986bc1f7a04d39844a1490a76f1fed84cb543caa8c128620"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Empathy",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Empathy (Range unlimited, FP/ER maintenance 1/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 71. Complete Psionics Handbook (2e), PDF p. 74. Power Score Wis, Initial Cost varies, Maintenance 1/round, Range unlimited.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Empathy"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Energy Containment": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "ba2a9545970d2ccb9cd53d3f3ad055f4f2ba1d1847195737e1022cf0df5462bf"
+  ],
+  "record": {
+   "name": "Energy Containment",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "46",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (5 PP base; 2e Power Score Con -2, Initial 10, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -2",
+    "initial_cost_2e": "10",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 5
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Energy Containment",
+    "sha256": "ba2a9545970d2ccb9cd53d3f3ad055f4f2ba1d1847195737e1022cf0df5462bf"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Energy Containment",
+   "points": 15,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Energy Containment (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 72. Complete Psionics Handbook (2e), PDF p. 46. Power Score Con -2, Initial Cost 10, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Energy Containment"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Enhanced Strength": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "2efb84bd37428b2804dac5cd78de2768141d70edaef4f2a0f67eede849a1a7d8"
+  ],
+  "record": {
+   "name": "Enhanced Strength",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "53",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis -3, Initial varies, Maint varies, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -3",
+    "initial_cost_2e": "varies",
+    "maintenance_2e": "varies",
+    "range_2e": "0",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Enhanced Strength",
+    "sha256": "2efb84bd37428b2804dac5cd78de2768141d70edaef4f2a0f67eede849a1a7d8"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Enhanced Strength",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Enhanced Strength (Range 0, FP/ER maintenance varies)."
+  },
+  "basis": [
+   "Other-editions queue rank 73. Complete Psionics Handbook (2e), PDF p. 53. Power Score Wis -3, Initial Cost varies, Maintenance varies, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Enhanced Strength"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Expansion": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "861bd5d31b36175ede55c15314b6dd984d5fc33b5ea07dc3898602ab66c2e640"
+  ],
+  "record": {
+   "name": "Expansion",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "53",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Con -2, Initial 6, Maint 1/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -2",
+    "initial_cost_2e": "6",
+    "maintenance_2e": "1/round",
+    "range_2e": "0",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Expansion",
+    "sha256": "861bd5d31b36175ede55c15314b6dd984d5fc33b5ea07dc3898602ab66c2e640"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Expansion",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Expansion (Range 0, FP/ER maintenance 1/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 74. Complete Psionics Handbook (2e), PDF p. 53. Power Score Con -2, Initial Cost 6, Maintenance 1/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Expansion"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Fate Link": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "d6e9ab40f2cc11ef0418a17e8a9837b6bb048520b311be5d80d93ef9353bec30"
+  ],
+  "record": {
+   "name": "Fate Link",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "66",
+   "edition": "35",
+   "category": "divination",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score varies, Initial contact, Maint 5/turn, Range 2 miles)."
+   ],
+   "fields": {
+    "power_score_2e": "varies",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "5/turn",
+    "range_2e": "2 miles",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Fate Link",
+    "sha256": "d6e9ab40f2cc11ef0418a17e8a9837b6bb048520b311be5d80d93ef9353bec30"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Fate Link",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Fate Link (Range 2 miles, FP/ER maintenance 5/turn)."
+  },
+  "basis": [
+   "Other-editions queue rank 75. Complete Psionics Handbook (2e), PDF p. 66. Power Score varies, Initial Cost contact, Maintenance 5/turn, Range 2 miles.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Fate Link"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Feel Light": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "94ba6a6d487b18ea048553cabf888e9d78a30581e73f7c086454858e25e36fa5"
+  ],
+  "record": {
+   "name": "Feel Light",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "31",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis -3, Initial 7, Maint 5/round, Range personal)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -3",
+    "initial_cost_2e": "7",
+    "maintenance_2e": "5/round",
+    "range_2e": "personal",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Feel Light",
+    "sha256": "94ba6a6d487b18ea048553cabf888e9d78a30581e73f7c086454858e25e36fa5"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Feel Light",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Feel Light (Range personal, FP/ER maintenance 5/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 76. Complete Psionics Handbook (2e), PDF p. 31. Power Score Wis -3, Initial Cost 7, Maintenance 5/round, Range personal.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Feel Light"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Feel Sound": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "8e654f8c82a9c88df2dbd5a108994a86f2db211acef605052bb7489a94767bc8"
+  ],
+  "record": {
+   "name": "Feel Sound",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "32",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Wis -3, Initial 5, Maint 3/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -3",
+    "initial_cost_2e": "5",
+    "maintenance_2e": "3/round",
+    "range_2e": "0",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Feel Sound",
+    "sha256": "8e654f8c82a9c88df2dbd5a108994a86f2db211acef605052bb7489a94767bc8"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Feel Sound",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Feel Sound (Range 0, FP/ER maintenance 3/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 77. Complete Psionics Handbook (2e), PDF p. 32. Power Score Wis -3, Initial Cost 5, Maintenance 3/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Feel Sound"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Flesh Armor": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "f79355cc78c29f1632e165435181c8b959b1680e95a0fae42bf5a8877692b610"
+  ],
+  "record": {
+   "name": "Flesh Armor",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "53",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Con -3, Initial 8, Maint 4/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -3",
+    "initial_cost_2e": "8",
+    "maintenance_2e": "4/round",
+    "range_2e": "0",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Flesh Armor",
+    "sha256": "f79355cc78c29f1632e165435181c8b959b1680e95a0fae42bf5a8877692b610"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Flesh Armor",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Flesh Armor (Range 0, FP/ER maintenance 4/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 78. Complete Psionics Handbook (2e), PDF p. 53. Power Score Con -3, Initial Cost 8, Maintenance 4/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Flesh Armor"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Gird": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "71c42e5213b768a394e17498e466ff323b5f3fb97f968e095c56f66f42fd98af"
+  ],
+  "record": {
+   "name": "Gird",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "89",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (1 PP base; 2e Power Score Int -3, Initial 0, Maint 2 x maintenance, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Int -3",
+    "initial_cost_2e": "0",
+    "maintenance_2e": "2 x maintenance",
+    "range_2e": "0",
+    "pp_cost_35e": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Gird",
+    "sha256": "71c42e5213b768a394e17498e466ff323b5f3fb97f968e095c56f66f42fd98af"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Gird",
+   "points": 5,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Gird (Range 0, FP/ER maintenance 2 x maintenance)."
+  },
+  "basis": [
+   "Other-editions queue rank 79. Complete Psionics Handbook (2e), PDF p. 89. Power Score Int -3, Initial Cost 0, Maintenance 2 x maintenance, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Gird"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Hear Light": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "0a7bf32d107458d7c985bfdc33c4a69d7aa9cf15e33c9a634f6eba48a144cd56"
+  ],
+  "record": {
+   "name": "Hear Light",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "32",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Wis -3, Initial 6, Maint 3/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -3",
+    "initial_cost_2e": "6",
+    "maintenance_2e": "3/round",
+    "range_2e": "0",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Hear Light",
+    "sha256": "0a7bf32d107458d7c985bfdc33c4a69d7aa9cf15e33c9a634f6eba48a144cd56"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Hear Light",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Hear Light (Range 0, FP/ER maintenance 3/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 80. Complete Psionics Handbook (2e), PDF p. 32. Power Score Wis -3, Initial Cost 6, Maintenance 3/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Hear Light"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Heightened Senses": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "9c4bef0fd21ee9d3b4470b8e28e9afc6233b26803600f72dd5d81e0e4ec08c23"
+  ],
+  "record": {
+   "name": "Heightened Senses",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "54",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Con, Initial 5, Maint 1/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con",
+    "initial_cost_2e": "5",
+    "maintenance_2e": "1/round",
+    "range_2e": "0",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Heightened Senses",
+    "sha256": "9c4bef0fd21ee9d3b4470b8e28e9afc6233b26803600f72dd5d81e0e4ec08c23"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Heightened Senses",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Heightened Senses (Range 0, FP/ER maintenance 1/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 81. Complete Psionics Handbook (2e), PDF p. 54. Power Score Con, Initial Cost 5, Maintenance 1/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Heightened Senses"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Id Insinuation": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "0e3ae503506de70354a36ece5c5136a3f0bad6e98e5f80f59f70eeaf06bb2b1b"
+  ],
+  "record": {
+   "name": "Id Insinuation",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "75",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Wis –4, Initial 5, Maint na, Range 60/120/180 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –4",
+    "initial_cost_2e": "5",
+    "maintenance_2e": "na",
+    "range_2e": "60/120/180 yards",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Id Insinuation",
+    "sha256": "0e3ae503506de70354a36ece5c5136a3f0bad6e98e5f80f59f70eeaf06bb2b1b"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Id Insinuation",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Id Insinuation (Range 60/120/180 yards, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 82. Complete Psionics Handbook (2e), PDF p. 75. Power Score Wis –4, Initial Cost 5, Maintenance na, Range 60/120/180 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Id Insinuation"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Inertial Barrier": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "651aa1df3a3599985caa3f1180aa64e1bda58e25b00f57d1ee760df64adb07f0"
+  ],
+  "record": {
+   "name": "Inertial Barrier",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "42",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Con -3, Initial 7, Maint 5/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -3",
+    "initial_cost_2e": "7",
+    "maintenance_2e": "5/round",
+    "range_2e": "0",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Inertial Barrier",
+    "sha256": "651aa1df3a3599985caa3f1180aa64e1bda58e25b00f57d1ee760df64adb07f0"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Inertial Barrier",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Inertial Barrier (Range 0, FP/ER maintenance 5/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 83. Complete Psionics Handbook (2e), PDF p. 42. Power Score Con -3, Initial Cost 7, Maintenance 5/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Inertial Barrier"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Inflict Pain": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "5e53952c19a28367032c2c8daf8bc021ff24210da6690ce0068e0615af772a29"
+  ],
+  "record": {
+   "name": "Inflict Pain",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "76",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Con –4, Initial contact, Maint 2/round, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Con –4",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "2/round",
+    "range_2e": "touch",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Inflict Pain",
+    "sha256": "5e53952c19a28367032c2c8daf8bc021ff24210da6690ce0068e0615af772a29"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Inflict Pain",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Inflict Pain (Range touch, FP/ER maintenance 2/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 84. Complete Psionics Handbook (2e), PDF p. 76. Power Score Con –4, Initial Cost contact, Maintenance 2/round, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Inflict Pain"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Intellect Fortress": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "7df08913706d15042799a9e4a431fc6e80f7ae5e08dbe9b5cc371cbb7e150fe0"
+  ],
+  "record": {
+   "name": "Intellect Fortress",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "76",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (2 PP base; 2e Power Score Wis –3, Initial 4, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –3",
+    "initial_cost_2e": "4",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Intellect Fortress",
+    "sha256": "7df08913706d15042799a9e4a431fc6e80f7ae5e08dbe9b5cc371cbb7e150fe0"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Intellect Fortress",
+   "points": 6,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Intellect Fortress (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 85. Complete Psionics Handbook (2e), PDF p. 76. Power Score Wis –3, Initial Cost 4, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Intellect Fortress"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Intensify": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "95dcd2a16c11957561dd01c29209193de42beef737d1c546d7cdecd49db4286d"
+  ],
+  "record": {
+   "name": "Intensify",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "90",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Affected -3, Initial 5/increase, Maint 1/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Affected -3",
+    "initial_cost_2e": "5/increase",
+    "maintenance_2e": "1/round",
+    "range_2e": "0",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Intensify",
+    "sha256": "95dcd2a16c11957561dd01c29209193de42beef737d1c546d7cdecd49db4286d"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Intensify",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Intensify (Range 0, FP/ER maintenance 1/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 86. Complete Psionics Handbook (2e), PDF p. 90. Power Score Affected -3, Initial Cost 5/increase, Maintenance 1/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Intensify"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Invincible Foes": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "627b996d7f18b1144e35b8d43aff7024f2194f2e1a7dd01464ae3f15d27614db"
+  ],
+  "record": {
+   "name": "Invincible Foes",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "77",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis –3, Initial contact, Maint 5/round, Range unlimited)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –3",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "5/round",
+    "range_2e": "unlimited",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Invincible Foes",
+    "sha256": "627b996d7f18b1144e35b8d43aff7024f2194f2e1a7dd01464ae3f15d27614db"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Invincible Foes",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Invincible Foes (Range unlimited, FP/ER maintenance 5/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 87. Complete Psionics Handbook (2e), PDF p. 77. Power Score Wis –3, Initial Cost contact, Maintenance 5/round, Range unlimited.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Invincible Foes"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Invisibility": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "58300bc9d40e9af17ae2a722cfcf66a4a351779b162fadc85911ac0873e2efa0"
+  ],
+  "record": {
+   "name": "Invisibility",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "77",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Int –5, Initial contact, Maint 2/rnd/creature, Range 100 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Int –5",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "2/rnd/creature",
+    "range_2e": "100 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Invisibility",
+    "sha256": "58300bc9d40e9af17ae2a722cfcf66a4a351779b162fadc85911ac0873e2efa0"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Invisibility",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Invisibility (Range 100 yards, FP/ER maintenance 2/rnd/creature)."
+  },
+  "basis": [
+   "Other-editions queue rank 88. Complete Psionics Handbook (2e), PDF p. 77. Power Score Int –5, Initial Cost contact, Maintenance 2/rnd/creature, Range 100 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Invisibility"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Lend Health": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "e19be8d41321cc24b7c943493981a16c5674620753b89e7792ffab66a56c591e"
+  ],
+  "record": {
+   "name": "Lend Health",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "55",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (2 PP base; 2e Power Score Con -1, Initial 4, Maint na, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -1",
+    "initial_cost_2e": "4",
+    "maintenance_2e": "na",
+    "range_2e": "touch",
+    "pp_cost_35e": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Lend Health",
+    "sha256": "e19be8d41321cc24b7c943493981a16c5674620753b89e7792ffab66a56c591e"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Lend Health",
+   "points": 6,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Lend Health (Range touch, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 89. Complete Psionics Handbook (2e), PDF p. 55. Power Score Con -1, Initial Cost 4, Maintenance na, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Lend Health"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Levitation": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "caeff231344ba6c1ae74c8963a987259d0a78155e3b080335876159f5044f8ac"
+  ],
+  "record": {
+   "name": "Levitation",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "42",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (6 PP base; 2e Power Score varies, Initial 12, Maint 2/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "varies",
+    "initial_cost_2e": "12",
+    "maintenance_2e": "2/round",
+    "range_2e": "0",
+    "pp_cost_35e": 6
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Levitation",
+    "sha256": "caeff231344ba6c1ae74c8963a987259d0a78155e3b080335876159f5044f8ac"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Levitation",
+   "points": 18,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Levitation (Range 0, FP/ER maintenance 2/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 90. Complete Psionics Handbook (2e), PDF p. 42. Power Score varies, Initial Cost 12, Maintenance 2/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Levitation"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Life Draining": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "bdb807dd1719573e672286d3bafcf532b5ded0bc2a7951292b8f4ad4c12ba588"
+  ],
+  "record": {
+   "name": "Life Draining",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "47",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (6 PP base; 2e Power Score Con -3, Initial 11, Maint 5/round, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -3",
+    "initial_cost_2e": "11",
+    "maintenance_2e": "5/round",
+    "range_2e": "touch",
+    "pp_cost_35e": 6
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Life Draining",
+    "sha256": "bdb807dd1719573e672286d3bafcf532b5ded0bc2a7951292b8f4ad4c12ba588"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Life Draining",
+   "points": 18,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Life Draining (Range touch, FP/ER maintenance 5/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 91. Complete Psionics Handbook (2e), PDF p. 47. Power Score Con -3, Initial Cost 11, Maintenance 5/round, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Life Draining"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Magnify": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "b425193d6a7ff0c25577489dd707f8d4f4cca2faa40897fd9e5992f4d6d1fbc4"
+  ],
+  "record": {
+   "name": "Magnify",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "90",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (13 PP base; 2e Power Score Wis -5, Initial 25 x magnification, Maint magnification/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -5",
+    "initial_cost_2e": "25 x magnification",
+    "maintenance_2e": "magnification/round",
+    "range_2e": "0",
+    "pp_cost_35e": 13
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Magnify",
+    "sha256": "b425193d6a7ff0c25577489dd707f8d4f4cca2faa40897fd9e5992f4d6d1fbc4"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Magnify",
+   "points": 39,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Magnify (Range 0, FP/ER maintenance magnification/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 92. Complete Psionics Handbook (2e), PDF p. 90. Power Score Wis -5, Initial Cost 25 x magnification, Maintenance magnification/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Magnify"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Martial Trance": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "93bfbebf9269ecd5d8124e27e7deb06d22a001b8c123d54a91cba965ea0157f4"
+  ],
+  "record": {
+   "name": "Martial Trance",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "91",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis -3, Initial 7, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -3",
+    "initial_cost_2e": "7",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Martial Trance",
+    "sha256": "93bfbebf9269ecd5d8124e27e7deb06d22a001b8c123d54a91cba965ea0157f4"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Martial Trance",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Martial Trance (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 93. Complete Psionics Handbook (2e), PDF p. 91. Power Score Wis -3, Initial Cost 7, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Martial Trance"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Mass Domination": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "d3b8bc14c3db6d9884c7f390364ba528de63ee4474c1ea9aa7f38512658c5c8b"
+  ],
+  "record": {
+   "name": "Mass Domination",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "67",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis –6, Initial contact, Maint varies, Range 40 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –6",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "varies",
+    "range_2e": "40 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Mass Domination",
+    "sha256": "d3b8bc14c3db6d9884c7f390364ba528de63ee4474c1ea9aa7f38512658c5c8b"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Mass Domination",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Mass Domination (Range 40 yards, FP/ER maintenance varies)."
+  },
+  "basis": [
+   "Other-editions queue rank 94. Complete Psionics Handbook (2e), PDF p. 67. Power Score Wis –6, Initial Cost contact, Maintenance varies, Range 40 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Mass Domination"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Mental Barrier": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "add2b55c6aadba3afd3ad5bf9913c969bd22fccfec0d3dbabda203cd69ffa960"
+  ],
+  "record": {
+   "name": "Mental Barrier",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "78",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (2 PP base; 2e Power Score Wis –2, Initial 3, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –2",
+    "initial_cost_2e": "3",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Mental Barrier",
+    "sha256": "add2b55c6aadba3afd3ad5bf9913c969bd22fccfec0d3dbabda203cd69ffa960"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Mental Barrier",
+   "points": 6,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Mental Barrier (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 95. Complete Psionics Handbook (2e), PDF p. 78. Power Score Wis –2, Initial Cost 3, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Mental Barrier"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Metamorphosis": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "6fec837db36d62f2c0dad446801a9f3dc3c1e0c2f5cb04dfdeea85e1598e1437"
+  ],
+  "record": {
+   "name": "Metamorphosis",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "47",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (11 PP base; 2e Power Score Con -6, Initial 21, Maint 1/turn, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -6",
+    "initial_cost_2e": "21",
+    "maintenance_2e": "1/turn",
+    "range_2e": "0",
+    "pp_cost_35e": 11
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Metamorphosis",
+    "sha256": "6fec837db36d62f2c0dad446801a9f3dc3c1e0c2f5cb04dfdeea85e1598e1437"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Metamorphosis",
+   "points": 33,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Metamorphosis (Range 0, FP/ER maintenance 1/turn)."
+  },
+  "basis": [
+   "Other-editions queue rank 96. Complete Psionics Handbook (2e), PDF p. 47. Power Score Con -6, Initial Cost 21, Maintenance 1/turn, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Metamorphosis"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Mind Bar": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "80fa08b3408e1b1c531999e64f5585f8061157000c2d44f49ca0e850af3a68b4"
+  ],
+  "record": {
+   "name": "Mind Bar",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "78",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Int –2, Initial 6, Maint 4/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Int –2",
+    "initial_cost_2e": "6",
+    "maintenance_2e": "4/round",
+    "range_2e": "0",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Mind Bar",
+    "sha256": "80fa08b3408e1b1c531999e64f5585f8061157000c2d44f49ca0e850af3a68b4"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Mind Bar",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Mind Bar (Range 0, FP/ER maintenance 4/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 97. Complete Psionics Handbook (2e), PDF p. 78. Power Score Int –2, Initial Cost 6, Maintenance 4/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Mind Bar"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Mind Blank": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "d4f82eccae805113a7fb7703985ee30e33d14f711d8902fb3537e5afa17ab03c"
+  ],
+  "record": {
+   "name": "Mind Blank",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "79",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (1 PP base; 2e Power Score Wis –7, Initial 0, Maint 0, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –7",
+    "initial_cost_2e": "0",
+    "maintenance_2e": "0",
+    "range_2e": "0",
+    "pp_cost_35e": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Mind Blank",
+    "sha256": "d4f82eccae805113a7fb7703985ee30e33d14f711d8902fb3537e5afa17ab03c"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Mind Blank",
+   "points": 5,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Mind Blank (Range 0, FP/ER maintenance 0)."
+  },
+  "basis": [
+   "Other-editions queue rank 98. Complete Psionics Handbook (2e), PDF p. 79. Power Score Wis –7, Initial Cost 0, Maintenance 0, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Mind Blank"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Mindlink": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "077ff6effa970de981743bbe3b974318dcf1ab1ce05687882404a7cbc96d5721"
+  ],
+  "record": {
+   "name": "Mindlink",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "67",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis –5, Initial contact, Maint 8/round, Range unlimited)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –5",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "8/round",
+    "range_2e": "unlimited",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Mindlink",
+    "sha256": "077ff6effa970de981743bbe3b974318dcf1ab1ce05687882404a7cbc96d5721"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Mindlink",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Mindlink (Range unlimited, FP/ER maintenance 8/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 99. Complete Psionics Handbook (2e), PDF p. 67. Power Score Wis –5, Initial Cost contact, Maintenance 8/round, Range unlimited.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Mindlink"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Mind Over Body": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "b1fcadab315ac91b36e8c8c5e324632b88bc71b6653fa3130e962e8bdb0a4e33"
+  ],
+  "record": {
+   "name": "Mind Over Body",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "55",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis -3, Initial na, Maint 10/day, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -3",
+    "initial_cost_2e": "na",
+    "maintenance_2e": "10/day",
+    "range_2e": "touch",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Mind Over Body",
+    "sha256": "b1fcadab315ac91b36e8c8c5e324632b88bc71b6653fa3130e962e8bdb0a4e33"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Mind Over Body",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Mind Over Body (Range touch, FP/ER maintenance 10/day)."
+  },
+  "basis": [
+   "Other-editions queue rank 100. Complete Psionics Handbook (2e), PDF p. 55. Power Score Wis -3, Initial Cost na, Maintenance 10/day, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Mind Over Body"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Mind Thrust": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "e6c3a0acc5f62405cf36ce32c11a82da2003dcc8acd344a9058714dddc38f7be"
+  ],
+  "record": {
+   "name": "Mind Thrust",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "79",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (1 PP base; 2e Power Score Wis –2, Initial 2, Maint na, Range 30/60/90 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –2",
+    "initial_cost_2e": "2",
+    "maintenance_2e": "na",
+    "range_2e": "30/60/90 yards",
+    "pp_cost_35e": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Mind Thrust",
+    "sha256": "e6c3a0acc5f62405cf36ce32c11a82da2003dcc8acd344a9058714dddc38f7be"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Mind Thrust",
+   "points": 5,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Mind Thrust (Range 30/60/90 yards, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 101. Complete Psionics Handbook (2e), PDF p. 79. Power Score Wis –2, Initial Cost 2, Maintenance na, Range 30/60/90 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Mind Thrust"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Mindwipe": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "96e09a01a21139b5d660905b78391b82263ab46de49bdf71e219112fe21aefe8"
+  ],
+  "record": {
+   "name": "Mindwipe",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "67",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Int –6, Initial contact, Maint 8/round, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Int –6",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "8/round",
+    "range_2e": "touch",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Mindwipe",
+    "sha256": "96e09a01a21139b5d660905b78391b82263ab46de49bdf71e219112fe21aefe8"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Mindwipe",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Mindwipe (Range touch, FP/ER maintenance 8/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 102. Complete Psionics Handbook (2e), PDF p. 67. Power Score Int –6, Initial Cost contact, Maintenance 8/round, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Mindwipe"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Molecular Agitation": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "c44befff538d76e7586927f46c4affcd659c75a5919d390c7577f52d6ff11de4"
+  ],
+  "record": {
+   "name": "Molecular Agitation",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "43",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis, Initial 7, Maint 6/round, Range 40 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis",
+    "initial_cost_2e": "7",
+    "maintenance_2e": "6/round",
+    "range_2e": "40 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Molecular Agitation",
+    "sha256": "c44befff538d76e7586927f46c4affcd659c75a5919d390c7577f52d6ff11de4"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Molecular Agitation",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Molecular Agitation (Range 40 yards, FP/ER maintenance 6/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 103. Complete Psionics Handbook (2e), PDF p. 43. Power Score Wis, Initial Cost 7, Maintenance 6/round, Range 40 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Molecular Agitation"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Molecular Manipulation": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "f12b358c0eb35576aa37e9349ce304db62f8c2452cea30db5d1949740ea2df94"
+  ],
+  "record": {
+   "name": "Molecular Manipulation",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "43",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score varies, Initial 6, Maint 5/round, Range 15 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "varies",
+    "initial_cost_2e": "6",
+    "maintenance_2e": "5/round",
+    "range_2e": "15 yards",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Molecular Manipulation",
+    "sha256": "f12b358c0eb35576aa37e9349ce304db62f8c2452cea30db5d1949740ea2df94"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Molecular Manipulation",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Molecular Manipulation (Range 15 yards, FP/ER maintenance 5/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 104. Complete Psionics Handbook (2e), PDF p. 43. Power Score varies, Initial Cost 6, Maintenance 5/round, Range 15 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Molecular Manipulation"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Molecular Rearrangement": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "248e97254a3a56ab4eab5d7eadd3ba2637476f3bf84fd14ca9122829f2f9ad76"
+  ],
+  "record": {
+   "name": "Molecular Rearrangement",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "36",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (10 PP base; 2e Power Score Int -5, Initial 20, Maint 10 per hour, Range 2 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Int -5",
+    "initial_cost_2e": "20",
+    "maintenance_2e": "10 per hour",
+    "range_2e": "2 yards",
+    "pp_cost_35e": 10
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Molecular Rearrangement",
+    "sha256": "248e97254a3a56ab4eab5d7eadd3ba2637476f3bf84fd14ca9122829f2f9ad76"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Molecular Rearrangement",
+   "points": 30,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Molecular Rearrangement (Range 2 yards, FP/ER maintenance 10 per hour)."
+  },
+  "basis": [
+   "Other-editions queue rank 105. Complete Psionics Handbook (2e), PDF p. 36. Power Score Int -5, Initial Cost 20, Maintenance 10 per hour, Range 2 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Molecular Rearrangement"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Phobia Amplification": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "997cc41c53c7f2d31c6ac0dd2dff357d77f025b523d4cc48471f5fb0a8944bfe"
+  ],
+  "record": {
+   "name": "Phobia Amplification",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "79",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis –2, Initial contact, Maint 4/round, Range unlimited)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –2",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "4/round",
+    "range_2e": "unlimited",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Phobia Amplification",
+    "sha256": "997cc41c53c7f2d31c6ac0dd2dff357d77f025b523d4cc48471f5fb0a8944bfe"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Phobia Amplification",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Phobia Amplification (Range unlimited, FP/ER maintenance 4/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 106. Complete Psionics Handbook (2e), PDF p. 79. Power Score Wis –2, Initial Cost contact, Maintenance 4/round, Range unlimited.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Phobia Amplification"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Poison Sense": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "73b6a44b7510b043bdd6782a7eddd5f8168df9e96977f239975814bd1f66b265"
+  ],
+  "record": {
+   "name": "Poison Sense",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "33",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (1 PP base; 2e Power Score Wis, Initial 1, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis",
+    "initial_cost_2e": "1",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Poison Sense",
+    "sha256": "73b6a44b7510b043bdd6782a7eddd5f8168df9e96977f239975814bd1f66b265"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Poison Sense",
+   "points": 5,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Poison Sense (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 107. Complete Psionics Handbook (2e), PDF p. 33. Power Score Wis, Initial Cost 1, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Poison Sense"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Precognition": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "f938aa4f732d55410261ee6e225a02bb3c86b55524a0a83ceaf727b5233cc38b"
+  ],
+  "record": {
+   "name": "Precognition",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "29",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (12 PP base; 2e Power Score Wis -5, Initial 24, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -5",
+    "initial_cost_2e": "24",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 12
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Precognition",
+    "sha256": "f938aa4f732d55410261ee6e225a02bb3c86b55524a0a83ceaf727b5233cc38b"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Precognition",
+   "points": 36,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Precognition (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 108. Complete Psionics Handbook (2e), PDF p. 29. Power Score Wis -5, Initial Cost 24, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Precognition"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Probability Travel": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "c01e0c7f59deb1b6e240819e8a4ff8d71d308e465a1dcc1cc874b9a5ad2a7b2f"
+  ],
+  "record": {
+   "name": "Probability Travel",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "58",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (10 PP base; 2e Power Score Int, Initial 20, Maint 8/hour, Range unlimited)."
+   ],
+   "fields": {
+    "power_score_2e": "Int",
+    "initial_cost_2e": "20",
+    "maintenance_2e": "8/hour",
+    "range_2e": "unlimited",
+    "pp_cost_35e": 10
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Probability Travel",
+    "sha256": "c01e0c7f59deb1b6e240819e8a4ff8d71d308e465a1dcc1cc874b9a5ad2a7b2f"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Probability Travel",
+   "points": 30,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Probability Travel (Range unlimited, FP/ER maintenance 8/hour)."
+  },
+  "basis": [
+   "Other-editions queue rank 109. Complete Psionics Handbook (2e), PDF p. 58. Power Score Int, Initial Cost 20, Maintenance 8/hour, Range unlimited.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Probability Travel"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Probe": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "87e9a1b67bfa15f6d08aca5a399c60a6a10ee4e0bb04452eb6960dc7d2588777"
+  ],
+  "record": {
+   "name": "Probe",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "68",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis –5, Initial contact, Maint 9/round, Range 2 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –5",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "9/round",
+    "range_2e": "2 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Probe",
+    "sha256": "87e9a1b67bfa15f6d08aca5a399c60a6a10ee4e0bb04452eb6960dc7d2588777"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Probe",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Probe (Range 2 yards, FP/ER maintenance 9/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 110. Complete Psionics Handbook (2e), PDF p. 68. Power Score Wis –5, Initial Cost contact, Maintenance 9/round, Range 2 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Probe"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Project Force": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "3e9bc7fd93e4e4227c6c3db4fdd96ca85dd49a94e536d469e21d4b6c03db0fa3"
+  ],
+  "record": {
+   "name": "Project Force",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "37",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (5 PP base; 2e Power Score Con -2, Initial 10, Maint na, Range 200 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -2",
+    "initial_cost_2e": "10",
+    "maintenance_2e": "na",
+    "range_2e": "200 yards",
+    "pp_cost_35e": 5
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Project Force",
+    "sha256": "3e9bc7fd93e4e4227c6c3db4fdd96ca85dd49a94e536d469e21d4b6c03db0fa3"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Project Force",
+   "points": 15,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Project Force (Range 200 yards, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 111. Complete Psionics Handbook (2e), PDF p. 37. Power Score Con -2, Initial Cost 10, Maintenance na, Range 200 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Project Force"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Psychic Clone": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "f7179d4ff432298a17e06d2030c8e1875805f16af3467c158c294ee3d709845f"
+  ],
+  "record": {
+   "name": "Psychic Clone",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "86",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (25 PP base; 2e Power Score Wis -8, Initial 50, Maint 5/round, Range 60 feet)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -8",
+    "initial_cost_2e": "50",
+    "maintenance_2e": "5/round",
+    "range_2e": "60 feet",
+    "pp_cost_35e": 25
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Psychic Clone",
+    "sha256": "f7179d4ff432298a17e06d2030c8e1875805f16af3467c158c294ee3d709845f"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Psychic Clone",
+   "points": 75,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Psychic Clone (Range 60 feet, FP/ER maintenance 5/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 112. Complete Psionics Handbook (2e), PDF p. 86. Power Score Wis -8, Initial Cost 50, Maintenance 5/round, Range 60 feet.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Psychic Clone"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Psychic Crush": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "b564cd7338166aee9f348be88e5cec0c0281694dd2eaba4f677cf8b7d05ceb22"
+  ],
+  "record": {
+   "name": "Psychic Crush",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "80",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis –4, Initial 7, Maint na, Range 50 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –4",
+    "initial_cost_2e": "7",
+    "maintenance_2e": "na",
+    "range_2e": "50 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Psychic Crush",
+    "sha256": "b564cd7338166aee9f348be88e5cec0c0281694dd2eaba4f677cf8b7d05ceb22"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Psychic Crush",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Psychic Crush (Range 50 yards, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 113. Complete Psionics Handbook (2e), PDF p. 80. Power Score Wis –4, Initial Cost 7, Maintenance na, Range 50 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Psychic Crush"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Psychic Drain": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "7c29edc8ce8159322fc46e95e755199c17ba5f5af690c2befde0f9762af48aed"
+  ],
+  "record": {
+   "name": "Psychic Drain",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "92",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (5 PP base; 2e Power Score Wis -6, Initial 10/person + contact, Maint none, Range 30 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -6",
+    "initial_cost_2e": "10/person + contact",
+    "maintenance_2e": "none",
+    "range_2e": "30 yards",
+    "pp_cost_35e": 5
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Psychic Drain",
+    "sha256": "7c29edc8ce8159322fc46e95e755199c17ba5f5af690c2befde0f9762af48aed"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Psychic Drain",
+   "points": 15,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Psychic Drain (Range 30 yards, FP/ER maintenance none)."
+  },
+  "basis": [
+   "Other-editions queue rank 114. Complete Psionics Handbook (2e), PDF p. 92. Power Score Wis -6, Initial Cost 10/person + contact, Maintenance none, Range 30 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Psychic Drain"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Psychic Surgery": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "f28123ff7ff7a31a648b5eba681044d7c5077e4a14785fc83128c10e44f65568"
+  ],
+  "record": {
+   "name": "Psychic Surgery",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "86",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis -5, Initial contact, Maint 10/turn, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -5",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "10/turn",
+    "range_2e": "touch",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Psychic Surgery",
+    "sha256": "f28123ff7ff7a31a648b5eba681044d7c5077e4a14785fc83128c10e44f65568"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Psychic Surgery",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Psychic Surgery (Range touch, FP/ER maintenance 10/turn)."
+  },
+  "basis": [
+   "Other-editions queue rank 115. Complete Psionics Handbook (2e), PDF p. 86. Power Score Wis -5, Initial Cost contact, Maintenance 10/turn, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Psychic Surgery"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Radial Navigation": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "5bab0929cfb9cd79ab62f6cf1f6c979f8dfa2b0ce6216ca94505e2aa49ca3e5e"
+  ],
+  "record": {
+   "name": "Radial Navigation",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "33",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (2 PP base; 2e Power Score Int -3, Initial 4, Maint 7/hour, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Int -3",
+    "initial_cost_2e": "4",
+    "maintenance_2e": "7/hour",
+    "range_2e": "0",
+    "pp_cost_35e": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Radial Navigation",
+    "sha256": "5bab0929cfb9cd79ab62f6cf1f6c979f8dfa2b0ce6216ca94505e2aa49ca3e5e"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Radial Navigation",
+   "points": 6,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Radial Navigation (Range 0, FP/ER maintenance 7/hour)."
+  },
+  "basis": [
+   "Other-editions queue rank 116. Complete Psionics Handbook (2e), PDF p. 33. Power Score Int -3, Initial Cost 4, Maintenance 7/hour, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Radial Navigation"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Receptacle": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "f5ef01c4fdee70821db30212c496562e49c3612077e132e708badbdaa27b5603"
+  ],
+  "record": {
+   "name": "Receptacle",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "93",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (1 PP base; 2e Power Score Wis -5, Initial 0, Maint 0, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -5",
+    "initial_cost_2e": "0",
+    "maintenance_2e": "0",
+    "range_2e": "touch",
+    "pp_cost_35e": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Receptacle",
+    "sha256": "f5ef01c4fdee70821db30212c496562e49c3612077e132e708badbdaa27b5603"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Receptacle",
+   "points": 5,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Receptacle (Range touch, FP/ER maintenance 0)."
+  },
+  "basis": [
+   "Other-editions queue rank 117. Complete Psionics Handbook (2e), PDF p. 93. Power Score Wis -5, Initial Cost 0, Maintenance 0, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Receptacle"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Reduction": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "02d497baed1d1d6cfc05f1d1d535646debde342743d8069150a0353687f41532"
+  ],
+  "record": {
+   "name": "Reduction",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "56",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Con -2, Initial varies, Maint 1/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -2",
+    "initial_cost_2e": "varies",
+    "maintenance_2e": "1/round",
+    "range_2e": "0",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Reduction",
+    "sha256": "02d497baed1d1d6cfc05f1d1d535646debde342743d8069150a0353687f41532"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Reduction",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Reduction (Range 0, FP/ER maintenance 1/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 118. Complete Psionics Handbook (2e), PDF p. 56. Power Score Con -2, Initial Cost varies, Maintenance 1/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Reduction"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Repugnance": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "4e37fb8f19aef567ece24481ce84217bc0f7d30c25c8d501a8d90a04ee24889c"
+  ],
+  "record": {
+   "name": "Repugnance",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "81",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis –5, Initial contact, Maint 8/round, Range 200 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –5",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "8/round",
+    "range_2e": "200 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Repugnance",
+    "sha256": "4e37fb8f19aef567ece24481ce84217bc0f7d30c25c8d501a8d90a04ee24889c"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Repugnance",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Repugnance (Range 200 yards, FP/ER maintenance 8/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 119. Complete Psionics Handbook (2e), PDF p. 81. Power Score Wis –5, Initial Cost contact, Maintenance 8/round, Range 200 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Repugnance"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|See Sound": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "860a1e273b65e100469fc3b56efbfc79d178ab9c59c14924b0e5e9b455a34b73"
+  ],
+  "record": {
+   "name": "See Sound",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "34",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Wis -3, Initial 6, Maint 3/round, Range special)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -3",
+    "initial_cost_2e": "6",
+    "maintenance_2e": "3/round",
+    "range_2e": "special",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "See Sound",
+    "sha256": "860a1e273b65e100469fc3b56efbfc79d178ab9c59c14924b0e5e9b455a34b73"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: See Sound",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to See Sound (Range special, FP/ER maintenance 3/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 120. Complete Psionics Handbook (2e), PDF p. 34. Power Score Wis -3, Initial Cost 6, Maintenance 3/round, Range special.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for See Sound"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Send Thoughts": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "110c7c706e7fc81b2a7f9cba96be24b4534fc7ec194905bbad2a2ad83a5916fd"
+  ],
+  "record": {
+   "name": "Send Thoughts",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "81",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Int –1, Initial varies, Maint 2/round, Range unlimited)."
+   ],
+   "fields": {
+    "power_score_2e": "Int –1",
+    "initial_cost_2e": "varies",
+    "maintenance_2e": "2/round",
+    "range_2e": "unlimited",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Send Thoughts",
+    "sha256": "110c7c706e7fc81b2a7f9cba96be24b4534fc7ec194905bbad2a2ad83a5916fd"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Send Thoughts",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Send Thoughts (Range unlimited, FP/ER maintenance 2/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 121. Complete Psionics Handbook (2e), PDF p. 81. Power Score Int –1, Initial Cost varies, Maintenance 2/round, Range unlimited.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Send Thoughts"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Sensitivity to Psychic Impressions": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "65e47e8f9ddbda6eca595bd40acee2c0e2b8d52194a47a8b2416767618d48fe8"
+  ],
+  "record": {
+   "name": "Sensitivity to Psychic Impressions",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "30",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (6 PP base; 2e Power Score Wis -4, Initial 12, Maint 2/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -4",
+    "initial_cost_2e": "12",
+    "maintenance_2e": "2/round",
+    "range_2e": "0",
+    "pp_cost_35e": 6
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Sensitivity to Psychic Impressions",
+    "sha256": "65e47e8f9ddbda6eca595bd40acee2c0e2b8d52194a47a8b2416767618d48fe8"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Sensitivity to Psychic Impressions",
+   "points": 18,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Sensitivity to Psychic Impressions (Range 0, FP/ER maintenance 2/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 122. Complete Psionics Handbook (2e), PDF p. 30. Power Score Wis -4, Initial Cost 12, Maintenance 2/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Sensitivity to Psychic Impressions"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Shadow-form": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "7843d4f7c6595f1a8bc1480a008563d0a2d3a09f45e93a2ee66b785d685a9dc8"
+  ],
+  "record": {
+   "name": "Shadow-form",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "47",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (6 PP base; 2e Power Score Con -6, Initial 12, Maint 3/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -6",
+    "initial_cost_2e": "12",
+    "maintenance_2e": "3/round",
+    "range_2e": "0",
+    "pp_cost_35e": 6
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Shadow-form",
+    "sha256": "7843d4f7c6595f1a8bc1480a008563d0a2d3a09f45e93a2ee66b785d685a9dc8"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Shadow-form",
+   "points": 18,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Shadow-form (Range 0, FP/ER maintenance 3/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 123. Complete Psionics Handbook (2e), PDF p. 47. Power Score Con -6, Initial Cost 12, Maintenance 3/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Shadow-form"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Share Strength": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "44925cdce6b78ce1bc8f7ac2db2bd7258a9d28f38b0d5af922fceff792b68e33"
+  ],
+  "record": {
+   "name": "Share Strength",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "56",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Con -4, Initial 6, Maint 2/round, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -4",
+    "initial_cost_2e": "6",
+    "maintenance_2e": "2/round",
+    "range_2e": "touch",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Share Strength",
+    "sha256": "44925cdce6b78ce1bc8f7ac2db2bd7258a9d28f38b0d5af922fceff792b68e33"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Share Strength",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Share Strength (Range touch, FP/ER maintenance 2/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 124. Complete Psionics Handbook (2e), PDF p. 56. Power Score Con -4, Initial Cost 6, Maintenance 2/round, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Share Strength"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Sight Link": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "1ff9c347f840a1da138288aad07542189a255120ae67439219cdbee8ba2ca2ed"
+  ],
+  "record": {
+   "name": "Sight Link",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "82",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Con –3, Initial contact, Maint 5/turn, Range unlimited)."
+   ],
+   "fields": {
+    "power_score_2e": "Con –3",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "5/turn",
+    "range_2e": "unlimited",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Sight Link",
+    "sha256": "1ff9c347f840a1da138288aad07542189a255120ae67439219cdbee8ba2ca2ed"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Sight Link",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Sight Link (Range unlimited, FP/ER maintenance 5/turn)."
+  },
+  "basis": [
+   "Other-editions queue rank 125. Complete Psionics Handbook (2e), PDF p. 82. Power Score Con –3, Initial Cost contact, Maintenance 5/turn, Range unlimited.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Sight Link"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Soften": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "e7f9b1893689b024d27131e5b40ad3d27c7fe49db625547e7b7005fc686d8546"
+  ],
+  "record": {
+   "name": "Soften",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "44",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (2 PP base; 2e Power Score Int, Initial 4, Maint 3/round, Range 30 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Int",
+    "initial_cost_2e": "4",
+    "maintenance_2e": "3/round",
+    "range_2e": "30 yards",
+    "pp_cost_35e": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Soften",
+    "sha256": "e7f9b1893689b024d27131e5b40ad3d27c7fe49db625547e7b7005fc686d8546"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Soften",
+   "points": 6,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Soften (Range 30 yards, FP/ER maintenance 3/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 126. Complete Psionics Handbook (2e), PDF p. 44. Power Score Int, Initial Cost 4, Maintenance 3/round, Range 30 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Soften"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Sound Link": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "efa2ffa6b6836973beb7514b6b0a4b2959070a27f6a7bd97e8debeadaeaadfa1"
+  ],
+  "record": {
+   "name": "Sound Link",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "82",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Con –2, Initial contact, Maint 4/turn, Range unlimited)."
+   ],
+   "fields": {
+    "power_score_2e": "Con –2",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "4/turn",
+    "range_2e": "unlimited",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Sound Link",
+    "sha256": "efa2ffa6b6836973beb7514b6b0a4b2959070a27f6a7bd97e8debeadaeaadfa1"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Sound Link",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Sound Link (Range unlimited, FP/ER maintenance 4/turn)."
+  },
+  "basis": [
+   "Other-editions queue rank 127. Complete Psionics Handbook (2e), PDF p. 82. Power Score Con –2, Initial Cost contact, Maintenance 4/turn, Range unlimited.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Sound Link"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Split Personality": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "7d650150bec73249eaf636525bf3c0999423af4fdd0cb6cf20517c4ec0d4977f"
+  ],
+  "record": {
+   "name": "Split Personality",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "87",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (20 PP base; 2e Power Score Wis -5, Initial 40, Maint 6/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -5",
+    "initial_cost_2e": "40",
+    "maintenance_2e": "6/round",
+    "range_2e": "0",
+    "pp_cost_35e": 20
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Split Personality",
+    "sha256": "7d650150bec73249eaf636525bf3c0999423af4fdd0cb6cf20517c4ec0d4977f"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Split Personality",
+   "points": 60,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Split Personality (Range 0, FP/ER maintenance 6/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 128. Complete Psionics Handbook (2e), PDF p. 87. Power Score Wis -5, Initial Cost 40, Maintenance 6/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Split Personality"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Stasis Field": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "f59f13d2f61109e8a1528e467c2e3eeecb1b0e13882f74cb4ff0b0664874ecdf"
+  ],
+  "record": {
+   "name": "Stasis Field",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "95",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (10 PP base; 2e Power Score Con -3, Initial 20, Maint 20/round or 1/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -3",
+    "initial_cost_2e": "20",
+    "maintenance_2e": "20/round or 1/round",
+    "range_2e": "0",
+    "pp_cost_35e": 10
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Stasis Field",
+    "sha256": "f59f13d2f61109e8a1528e467c2e3eeecb1b0e13882f74cb4ff0b0664874ecdf"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Stasis Field",
+   "points": 30,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Stasis Field (Range 0, FP/ER maintenance 20/round or 1/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 129. Complete Psionics Handbook (2e), PDF p. 95. Power Score Con -3, Initial Cost 20, Maintenance 20/round or 1/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Stasis Field"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Summon Planar Creature": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "c92a083e8c5c9557e26ba59b4ca5d3f012a6d154d06fe407213be47765db727a"
+  ],
+  "record": {
+   "name": "Summon Planar Creature",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "58",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (23 PP base; 2e Power Score Int –4, Initial 45/90, Maint na, Range 200 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Int –4",
+    "initial_cost_2e": "45/90",
+    "maintenance_2e": "na",
+    "range_2e": "200 yards",
+    "pp_cost_35e": 23
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Summon Planar Creature",
+    "sha256": "c92a083e8c5c9557e26ba59b4ca5d3f012a6d154d06fe407213be47765db727a"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Summon Planar Creature",
+   "points": 69,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Summon Planar Creature (Range 200 yards, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 130. Complete Psionics Handbook (2e), PDF p. 58. Power Score Int –4, Initial Cost 45/90, Maintenance na, Range 200 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Summon Planar Creature"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Superior Invisibility": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "d092cd1bdb0d7a88acc1136f01332dbe92757d3c35787c498118956ba4ab9163"
+  ],
+  "record": {
+   "name": "Superior Invisibility",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "69",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Int –5, Initial contact, Maint 5/round/creature, Range 100 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Int –5",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "5/round/creature",
+    "range_2e": "100 yards",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Superior Invisibility",
+    "sha256": "d092cd1bdb0d7a88acc1136f01332dbe92757d3c35787c498118956ba4ab9163"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Superior Invisibility",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Superior Invisibility (Range 100 yards, FP/ER maintenance 5/round/creature)."
+  },
+  "basis": [
+   "Other-editions queue rank 131. Complete Psionics Handbook (2e), PDF p. 69. Power Score Int –5, Initial Cost contact, Maintenance 5/round/creature, Range 100 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Superior Invisibility"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Suspend Animation": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "830eefe2973c434a8ac392457f50a1ed4df5caeee19f078f3ba106b6d2da2d0d"
+  ],
+  "record": {
+   "name": "Suspend Animation",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "57",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (6 PP base; 2e Power Score Con -3, Initial 12, Maint na, Range 0/touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Con -3",
+    "initial_cost_2e": "12",
+    "maintenance_2e": "na",
+    "range_2e": "0/touch",
+    "pp_cost_35e": 6
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Suspend Animation",
+    "sha256": "830eefe2973c434a8ac392457f50a1ed4df5caeee19f078f3ba106b6d2da2d0d"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Suspend Animation",
+   "points": 18,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Suspend Animation (Range 0/touch, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 132. Complete Psionics Handbook (2e), PDF p. 57. Power Score Con -3, Initial Cost 12, Maintenance na, Range 0/touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Suspend Animation"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Switch Personality": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "ae038fdb1926447905850251f7e321bf6a3643eb6a0afc5773941d011fba82a6"
+  ],
+  "record": {
+   "name": "Switch Personality",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "69",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (15 PP base; 2e Power Score Con –4, Initial contact +30, Maint na, Range touch)."
+   ],
+   "fields": {
+    "power_score_2e": "Con –4",
+    "initial_cost_2e": "contact +30",
+    "maintenance_2e": "na",
+    "range_2e": "touch",
+    "pp_cost_35e": 15
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Switch Personality",
+    "sha256": "ae038fdb1926447905850251f7e321bf6a3643eb6a0afc5773941d011fba82a6"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Switch Personality",
+   "points": 45,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Switch Personality (Range touch, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 133. Complete Psionics Handbook (2e), PDF p. 69. Power Score Con –4, Initial Cost contact +30, Maintenance na, Range touch.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Switch Personality"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Synaptic Static": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "464f7f9cecd19bd2c0afd9f410ce18eb6f3ce868ecd2cff25585b4e1811e50c3"
+  ],
+  "record": {
+   "name": "Synaptic Static",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "82",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (8 PP base; 2e Power Score Int –4, Initial 15, Maint 10/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Int –4",
+    "initial_cost_2e": "15",
+    "maintenance_2e": "10/round",
+    "range_2e": "0",
+    "pp_cost_35e": 8
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Synaptic Static",
+    "sha256": "464f7f9cecd19bd2c0afd9f410ce18eb6f3ce868ecd2cff25585b4e1811e50c3"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Synaptic Static",
+   "points": 24,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Synaptic Static (Range 0, FP/ER maintenance 10/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 134. Complete Psionics Handbook (2e), PDF p. 82. Power Score Int –4, Initial Cost 15, Maintenance 10/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Synaptic Static"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Taste Link": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "d3be0108d17edcb09b894c5405f80341a7a3f133da5c495e00704e7a58c19b61"
+  ],
+  "record": {
+   "name": "Taste Link",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "83",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Con –2, Initial contact, Maint 4/turn, Range unlimited)."
+   ],
+   "fields": {
+    "power_score_2e": "Con –2",
+    "initial_cost_2e": "contact",
+    "maintenance_2e": "4/turn",
+    "range_2e": "unlimited",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Taste Link",
+    "sha256": "d3be0108d17edcb09b894c5405f80341a7a3f133da5c495e00704e7a58c19b61"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Taste Link",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Taste Link (Range unlimited, FP/ER maintenance 4/turn)."
+  },
+  "basis": [
+   "Other-editions queue rank 135. Complete Psionics Handbook (2e), PDF p. 83. Power Score Con –2, Initial Cost contact, Maintenance 4/turn, Range unlimited.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Taste Link"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Telekinesis": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "a99b8f6b34a9f2c49511892fc9ec6c3cb38e32220cd3c122d486fb6797371ae9"
+  ],
+  "record": {
+   "name": "Telekinesis",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "37",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (2 PP base; 2e Power Score Wis -3, Initial 3+, Maint 1+/round, Range 30 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -3",
+    "initial_cost_2e": "3+",
+    "maintenance_2e": "1+/round",
+    "range_2e": "30 yards",
+    "pp_cost_35e": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Telekinesis",
+    "sha256": "a99b8f6b34a9f2c49511892fc9ec6c3cb38e32220cd3c122d486fb6797371ae9"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Telekinesis",
+   "points": 6,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Telekinesis (Range 30 yards, FP/ER maintenance 1+/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 136. Complete Psionics Handbook (2e), PDF p. 37. Power Score Wis -3, Initial Cost 3+, Maintenance 1+/round, Range 30 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Telekinesis"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Teleport": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "cd6c294eb62664fbd60410329e525cc627ed687ca17e5b42e1941d00baafc289"
+  ],
+  "record": {
+   "name": "Teleport",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "59",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (5 PP base; 2e Power Score Int, Initial 10 +, Maint na, Range infinite)."
+   ],
+   "fields": {
+    "power_score_2e": "Int",
+    "initial_cost_2e": "10 +",
+    "maintenance_2e": "na",
+    "range_2e": "infinite",
+    "pp_cost_35e": 5
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Teleport",
+    "sha256": "cd6c294eb62664fbd60410329e525cc627ed687ca17e5b42e1941d00baafc289"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Teleport",
+   "points": 15,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Teleport (Range infinite, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 137. Complete Psionics Handbook (2e), PDF p. 59. Power Score Int, Initial Cost 10 +, Maintenance na, Range infinite.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Teleport"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Teleport Other": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "689dd26393e4ae51afe9358fe59ffce7b0b8a3ae7bb04bf63e348a78787da393"
+  ],
+  "record": {
+   "name": "Teleport Other",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "60",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (10 PP base; 2e Power Score Int -2, Initial 20 +, Maint na, Range 10 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Int -2",
+    "initial_cost_2e": "20 +",
+    "maintenance_2e": "na",
+    "range_2e": "10 yards",
+    "pp_cost_35e": 10
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Teleport Other",
+    "sha256": "689dd26393e4ae51afe9358fe59ffce7b0b8a3ae7bb04bf63e348a78787da393"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Teleport Other",
+   "points": 30,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Teleport Other (Range 10 yards, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 138. Complete Psionics Handbook (2e), PDF p. 60. Power Score Int -2, Initial Cost 20 +, Maintenance na, Range 10 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Teleport Other"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Teleport Trigger": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "9930b1d9ea88063b0b400175e8f2c56ed4647ae65ab393a74fdc733bd439cde2"
+  ],
+  "record": {
+   "name": "Teleport Trigger",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "64",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (1 PP base; 2e Power Score Int +1, Initial 0, Maint 2/hour, Range infinite)."
+   ],
+   "fields": {
+    "power_score_2e": "Int +1",
+    "initial_cost_2e": "0",
+    "maintenance_2e": "2/hour",
+    "range_2e": "infinite",
+    "pp_cost_35e": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Teleport Trigger",
+    "sha256": "9930b1d9ea88063b0b400175e8f2c56ed4647ae65ab393a74fdc733bd439cde2"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Teleport Trigger",
+   "points": 5,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Teleport Trigger (Range infinite, FP/ER maintenance 2/hour)."
+  },
+  "basis": [
+   "Other-editions queue rank 139. Complete Psionics Handbook (2e), PDF p. 64. Power Score Int +1, Initial Cost 0, Maintenance 2/hour, Range infinite.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Teleport Trigger"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Thought Shield": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "278245dd4af05d7802dcb95b789fda6a65a0558d804a22cff01545189e890f35"
+  ],
+  "record": {
+   "name": "Thought Shield",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "83",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (1 PP base; 2e Power Score Wis –3, Initial 1, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –3",
+    "initial_cost_2e": "1",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Thought Shield",
+    "sha256": "278245dd4af05d7802dcb95b789fda6a65a0558d804a22cff01545189e890f35"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Thought Shield",
+   "points": 5,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Thought Shield (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 140. Complete Psionics Handbook (2e), PDF p. 83. Power Score Wis –3, Initial Cost 1, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Thought Shield"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Time Shift": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "9bf36ae5d154d3c9833392a486fbf550a1b0842c36fddfcc97fbc49d222082f7"
+  ],
+  "record": {
+   "name": "Time Shift",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "64",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (8 PP base; 2e Power Score Int, Initial 16, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Int",
+    "initial_cost_2e": "16",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 8
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Time Shift",
+    "sha256": "9bf36ae5d154d3c9833392a486fbf550a1b0842c36fddfcc97fbc49d222082f7"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Time Shift",
+   "points": 24,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Time Shift (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 141. Complete Psionics Handbook (2e), PDF p. 64. Power Score Int, Initial Cost 16, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Time Shift"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Time/Space Anchor": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "591f35a16f649fa16d7c6ad34417280ec05abadc8f19652e140bd0416263d9c9"
+  ],
+  "record": {
+   "name": "Time/Space Anchor",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "65",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Int, Initial 5, Maint 1/round, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Int",
+    "initial_cost_2e": "5",
+    "maintenance_2e": "1/round",
+    "range_2e": "0",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Time/Space Anchor",
+    "sha256": "591f35a16f649fa16d7c6ad34417280ec05abadc8f19652e140bd0416263d9c9"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Time/Space Anchor",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Time/Space Anchor (Range 0, FP/ER maintenance 1/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 142. Complete Psionics Handbook (2e), PDF p. 65. Power Score Int, Initial Cost 5, Maintenance 1/round, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Time/Space Anchor"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Tower of Iron Will": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "89bfe7fab0c41fa469f102c90d8dbbd9f244736512feec9bebe506bede9b0688"
+  ],
+  "record": {
+   "name": "Tower of Iron Will",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "70",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (3 PP base; 2e Power Score Wis –2, Initial 6, Maint na, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis –2",
+    "initial_cost_2e": "6",
+    "maintenance_2e": "na",
+    "range_2e": "0",
+    "pp_cost_35e": 3
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Tower of Iron Will",
+    "sha256": "89bfe7fab0c41fa469f102c90d8dbbd9f244736512feec9bebe506bede9b0688"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Tower of Iron Will",
+   "points": 9,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Tower of Iron Will (Range 0, FP/ER maintenance na)."
+  },
+  "basis": [
+   "Other-editions queue rank 143. Complete Psionics Handbook (2e), PDF p. 70. Power Score Wis –2, Initial Cost 6, Maintenance na, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Tower of Iron Will"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Ultrablast": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "3239c50e9df6b1f2ca9fc54385ea7803c63d27919f35c93a0bf67f61f7f42852"
+  ],
+  "record": {
+   "name": "Ultrablast",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "88",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (4 PP base; 2e Power Score Wis -10, Initial varies, Maint 0, Range 0)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -10",
+    "initial_cost_2e": "varies",
+    "maintenance_2e": "0",
+    "range_2e": "0",
+    "pp_cost_35e": 4
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Ultrablast",
+    "sha256": "3239c50e9df6b1f2ca9fc54385ea7803c63d27919f35c93a0bf67f61f7f42852"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Ultrablast",
+   "points": 12,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Ultrablast (Range 0, FP/ER maintenance 0)."
+  },
+  "basis": [
+   "Other-editions queue rank 144. Complete Psionics Handbook (2e), PDF p. 88. Power Score Wis -10, Initial Cost varies, Maintenance 0, Range 0.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Ultrablast"
+  ]
+ },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Wrench": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "2b40a415179261fcadb334f6f8a0176c3cd31c50ec964a5458868ea47001388f"
+  ],
+  "record": {
+   "name": "Wrench",
+   "family": "ad2e_psionic",
+   "book": "Complete Psionics Handbook (2e)",
+   "page": "96",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "AD&D 2e psionic power converted to 3.5e XPH psionics (8 PP base; 2e Power Score Wis -4, Initial 15, Maint 8/round, Range 30 yards)."
+   ],
+   "fields": {
+    "power_score_2e": "Wis -4",
+    "initial_cost_2e": "15",
+    "maintenance_2e": "8/round",
+    "range_2e": "30 yards",
+    "pp_cost_35e": 8
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_psionic",
+    "book": "Complete Psionics Handbook (2e)",
+    "name": "Wrench",
+    "sha256": "2b40a415179261fcadb334f6f8a0176c3cd31c50ec964a5458868ea47001388f"
+   }
+  },
+  "gurps": {
+   "trait": "Psionic Power: Wrench",
+   "points": 24,
+   "note": "GURPS Psionic Powers / Basic Set: Psionic (-10%) ability equivalent to Wrench (Range 30 yards, FP/ER maintenance 8/round)."
+  },
+  "basis": [
+   "Other-editions queue rank 145. Complete Psionics Handbook (2e), PDF p. 96. Power Score Wis -4, Initial Cost 15, Maintenance 8/round, Range 30 yards.",
+   "Converted from AD&D 2e Complete Psionics Handbook to 3.5e Expanded Psionics Handbook (~half PSP -> PP) and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Full 2e/3.5e psionic power manifestation, Power Score check, and maintenance tracking for Wrench"
+  ]
+ }
+}

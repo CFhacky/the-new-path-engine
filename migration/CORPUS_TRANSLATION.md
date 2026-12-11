@@ -1143,11 +1143,26 @@ bringing `tr-wfrp-queue.json` to **296 / 296 (100% complete)**:
 - Verified for live Python–Rust combat parity (`squig-tr`, `wight-tr`).
   [WFRP creatures tests](../tests/test_wfrp_creatures.py)
 
+## AD&D 2e psionics and remaining AD&D 2e spells (completes ad2e_psionic and ad2e_spell)
+
+All 116 `ad2e_psionic` entries (*Complete Psionics Handbook (2e)*) and all 51
+remaining `ad2e_spell` entries from `tr-other-queue.json` are bound in
+[ad2e-psionics.json](../scripts/importers/data/translated/ad2e-psionics.json)
+and [ad2e-spells-batch2.json](../scripts/importers/data/translated/ad2e-spells-batch2.json),
+completing 100% of `ad2e_psionic` (116/116) and `ad2e_spell` (61/61):
+
+- Each psionic power retains its 2e Power Score, Initial/Maintenance PSP cost,
+  Range, 3.5e XPH PP conversion, and GURPS 4e *Psionic Powers* equivalent.
+- Each spell retains its 2e School, Range, Duration, Saving Throw, 3.5e spell
+  mapping, and GURPS *Magic* equivalent (with rank 148 OCR split fragment
+  explicitly tagged).
+  [AD&D 2e psionics and spells tests](../tests/test_ad2e_psionics_and_spells.py)
+
 ## Current queue coverage
 
-These batches cover 815 of the 2,763 distinct saved keys. There are 1,948
+These batches cover 982 of the 2,763 distinct saved keys. There are 1,781
 keys outside these batches, including the two original partial drafts.
-Of these 815 source-bound entries, 735 have an open mechanic recorded in
+Of these 982 source-bound entries, 902 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1162,6 +1177,6 @@ installed and tested part remains available to the fight or scene loader.
 | 40K psychic powers and adversaries | 386 | 23 | 363 |
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 20 | 403 |
-| Other editions | 341 | 18 | 323 |
+| Other editions | 341 | 185 | 156 |
 | WFRP | 296 | 295 | 1 |
-| **Total** | **2,763** | **815** | **1,948** |
+| **Total** | **2,763** | **982** | **1,781** |
