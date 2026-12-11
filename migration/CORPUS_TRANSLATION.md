@@ -1175,11 +1175,28 @@ to **341 / 341 (100% complete)**:
   cleanly in `fight.py` (`hobgoblin+tr-calastar`, `hobgoblin+tr-beast-of-nurgle`).
   [Other editions completion tests](../tests/test_other_editions_completion.py)
 
+## 40K adversaries and remaining 40K psychic powers (completes 386/386 tr-40k-psychic-queue.json)
+
+All remaining 363 entries from `tr-40k-psychic-queue.json` are bound in
+[40k-adversaries.json](../scripts/importers/data/translated/40k-adversaries.json)
+(25 playable `wh40krp_adversary` creature sheets) and
+[40k-psychic-batch1.json](../scripts/importers/data/translated/40k-psychic-batch1.json)
+/ [40k-psychic-batch2.json](../scripts/importers/data/translated/40k-psychic-batch2.json)
+(338 `wh40krp_psychic` powers), bringing `tr-40k-psychic-queue.json` to
+**386 / 386 (100% complete)**:
+
+- Playable 40K adversary sheets verified for Python–Rust combat parity
+  (`deff-dread-tr`).
+- All 338 psychic powers retain their source book/page, Action, Range,
+  Sustained flag, Dark Heresy Threshold where present, 3.5e psionic/spell
+  mapping, and GURPS 4e *Psionic Powers* equivalents.
+  [40K psychic and adversaries completion tests](../tests/test_40k_psychic_and_adversaries_completion.py)
+
 ## Current queue coverage
 
-These batches cover 1,138 of the 2,763 distinct saved keys. There are 1,625
+These batches cover 1,501 of the 2,763 distinct saved keys. There are 1,262
 keys outside these batches, including the two original partial drafts.
-Of these 1,138 source-bound entries, 1,058 have an open mechanic recorded in
+Of these 1,501 source-bound entries, 1,421 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1191,9 +1208,9 @@ installed and tested part remains available to the fight or scene loader.
 |---|---:|---:|---:|
 | 40K arms and armour | 493 | 50 | 443 |
 | 40K gear | 275 | 275 | 0 |
-| 40K psychic powers and adversaries | 386 | 23 | 363 |
+| 40K psychic powers and adversaries | 386 | 386 | 0 |
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 20 | 403 |
 | Other editions | 341 | 341 | 0 |
 | WFRP | 296 | 295 | 1 |
-| **Total** | **2,763** | **1,138** | **1,625** |
+| **Total** | **2,763** | **1,501** | **1,262** |

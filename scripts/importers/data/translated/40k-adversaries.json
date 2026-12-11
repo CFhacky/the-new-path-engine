@@ -1,0 +1,2002 @@
+{
+ "wh40krp_adversary|Deathwatch: The Jericho Reach|Adept Bhrawk": {
+  "sha256": [
+   "7ca45e3949083b8ea6e7fc14757f2236e9e6d1772664b05c08d0a7111de5cd0b"
+  ],
+  "tier": 3,
+  "kind": "creature",
+  "sheet": {
+   "name": "Adept Bhrawk",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Adept Bhrawk (Deathwatch: The Jericho Reach, p. 236); Wounds 24 -> 120 HP.",
+   "source": "Deathwatch: The Jericho Reach, p. 236, Adept Bhrawk; sha256 7ca45e3949083b8ea6e7fc14757f2236e9e6d1772664b05c08d0a7111de5cd0b",
+   "reviewed": false,
+   "hp": 120,
+   "ac": 17,
+   "touch": 12,
+   "dr": 5,
+   "sr": 0,
+   "defense": 12,
+   "initiative": 2,
+   "bab": 12,
+   "saves": {
+    "fort": 6,
+    "ref": 6,
+    "will": 6
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 15,
+       "dice": "1d10",
+       "bonus": 6
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Adept Bhrawk"
+   ],
+   "attributes": {
+    "str": 22,
+    "dex": 12,
+    "con": 20,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 288,
+   "ST": 18,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 24,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "6",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d10",
+     "note": "GURPS 4e profile for Adept Bhrawk"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 1. Deathwatch: The Jericho Reach, PDF p. 236. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Adept Bhrawk"
+  ]
+ },
+ "wh40krp_adversary|Black Crusade: Core Rulebook|Administratum Adept": {
+  "sha256": [
+   "0ac17cb405cab342aa24e4b7a10ce605131b2dbbd18df76c8e4bb846eaadd32b"
+  ],
+  "tier": 5,
+  "kind": "creature",
+  "sheet": {
+   "name": "Administratum Adept",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Administratum Adept (Black Crusade: Core Rulebook, p. 364); Wounds 6 -> 30 HP.",
+   "source": "Black Crusade: Core Rulebook, p. 364, Administratum Adept; sha256 0ac17cb405cab342aa24e4b7a10ce605131b2dbbd18df76c8e4bb846eaadd32b",
+   "reviewed": false,
+   "hp": 30,
+   "ac": 14,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 10,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 3,
+    "ref": 3,
+    "will": 3
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 4,
+       "dice": "1d8",
+       "bonus": 1
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Administratum Adept"
+   ],
+   "attributes": {
+    "str": 13,
+    "dex": 12,
+    "con": 14,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 100,
+   "ST": 12,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 10,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Administratum Adept"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 2. Black Crusade: Core Rulebook, PDF p. 364. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Administratum Adept"
+  ]
+ },
+ "wh40krp_adversary|Dark Heresy: Blood of Martyrs|Arco-Flagellant Passive Mode": {
+  "sha256": [
+   "74233b268d83b3b7f1a2041f4aac8b34699849036f4e6bedc2a39bd1a3132706"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Arco-Flagellant Passive Mode",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Arco-Flagellant Passive Mode (Dark Heresy: Blood of Martyrs, p. 123); Wounds 12 -> 60 HP.",
+   "source": "Dark Heresy: Blood of Martyrs, p. 123, Arco-Flagellant Passive Mode; sha256 74233b268d83b3b7f1a2041f4aac8b34699849036f4e6bedc2a39bd1a3132706",
+   "reviewed": false,
+   "hp": 60,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 6,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Arco-Flagellant Passive Mode"
+   ],
+   "attributes": {
+    "str": 16,
+    "dex": 12,
+    "con": 16,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 144,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 12,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Arco-Flagellant Passive Mode"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 3. Dark Heresy: Blood of Martyrs, PDF p. 123. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Arco-Flagellant Passive Mode"
+  ]
+ },
+ "wh40krp_adversary|Dark Heresy: Disciples of the Dark Gods|Arco-flagellant (Passive Mode)": {
+  "sha256": [
+   "173fb54bfc2ab8bb4b359e968d509070f08403368fc84958eb2e22243a91c6e2"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Arco-flagellant (Passive Mode)",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Arco-flagellant (Passive Mode) (Dark Heresy: Disciples of the Dark Gods, p. 40); Wounds 12 -> 60 HP.",
+   "source": "Dark Heresy: Disciples of the Dark Gods, p. 40, Arco-flagellant (Passive Mode); sha256 173fb54bfc2ab8bb4b359e968d509070f08403368fc84958eb2e22243a91c6e2",
+   "reviewed": false,
+   "hp": 60,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 6,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Arco-flagellant (Passive Mode)"
+   ],
+   "attributes": {
+    "str": 16,
+    "dex": 12,
+    "con": 16,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 144,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 12,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Arco-flagellant (Passive Mode)"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 4. Dark Heresy: Disciples of the Dark Gods, PDF p. 40. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Arco-flagellant (Passive Mode)"
+  ]
+ },
+ "wh40krp_adversary|Dark Heresy: Disciples of the Dark Gods|Blood Wraith (True Form)": {
+  "sha256": [
+   "0a335b65d8de4d48b2679041b701154f08ac6a00889a4aa87ecdbf593250f77a"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Blood Wraith (True Form)",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Blood Wraith (True Form) (Dark Heresy: Disciples of the Dark Gods, p. 163); Wounds 16 -> 80 HP.",
+   "source": "Dark Heresy: Disciples of the Dark Gods, p. 163, Blood Wraith (True Form); sha256 0a335b65d8de4d48b2679041b701154f08ac6a00889a4aa87ecdbf593250f77a",
+   "reviewed": false,
+   "hp": 80,
+   "ac": 16,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 8,
+   "saves": {
+    "fort": 5,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 10,
+       "dice": "1d10",
+       "bonus": 4
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Blood Wraith (True Form)"
+   ],
+   "attributes": {
+    "str": 18,
+    "dex": 12,
+    "con": 17,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 192,
+   "ST": 15,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 16,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "4",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d10",
+     "note": "GURPS 4e profile for Blood Wraith (True Form)"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 5. Dark Heresy: Disciples of the Dark Gods, PDF p. 163. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Blood Wraith (True Form)"
+  ]
+ },
+ "wh40krp_adversary|Dark Heresy: Disciples of the Dark Gods|Cryptos Natural Form": {
+  "sha256": [
+   "03f5710182e8a8240719047f99ac56f8fc4e048a5332f78bf85d999397b4551f"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Cryptos Natural Form",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Cryptos Natural Form (Dark Heresy: Disciples of the Dark Gods, p. 95); Wounds 12 -> 60 HP.",
+   "source": "Dark Heresy: Disciples of the Dark Gods, p. 95, Cryptos Natural Form; sha256 03f5710182e8a8240719047f99ac56f8fc4e048a5332f78bf85d999397b4551f",
+   "reviewed": false,
+   "hp": 60,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 6,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Cryptos Natural Form"
+   ],
+   "attributes": {
+    "str": 16,
+    "dex": 12,
+    "con": 16,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 144,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 12,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Cryptos Natural Form"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 6. Dark Heresy: Disciples of the Dark Gods, PDF p. 95. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Cryptos Natural Form"
+  ]
+ },
+ "wh40krp_adversary|Only War: Enemies of the Imperium|Deff Dread": {
+  "sha256": [
+   "a9579408b236763d81c462a1449e937455a905f109cbcdc9ff51f71026c09968"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Deff Dread",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Deff Dread (Only War: Enemies of the Imperium, p. 58); Wounds 14 -> 70 HP.",
+   "source": "Only War: Enemies of the Imperium, p. 58, Deff Dread; sha256 a9579408b236763d81c462a1449e937455a905f109cbcdc9ff51f71026c09968",
+   "reviewed": false,
+   "hp": 70,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 7,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 8,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Deff Dread"
+   ],
+   "attributes": {
+    "str": 17,
+    "dex": 12,
+    "con": 16,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 168,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 14,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Deff Dread"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 7. Only War: Enemies of the Imperium, PDF p. 58. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Deff Dread"
+  ]
+ },
+ "wh40krp_adversary|Black Crusade: Core Rulebook|Disciple Of Crox": {
+  "sha256": [
+   "a5107a81ac0b3bd19654b20f37cf1c39ff545e307585903daefcc3d0e31af466"
+  ],
+  "tier": 3,
+  "kind": "creature",
+  "sheet": {
+   "name": "Disciple Of Crox",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Disciple Of Crox (Black Crusade: Core Rulebook, p. 391); Wounds 20 -> 100 HP.",
+   "source": "Black Crusade: Core Rulebook, p. 391, Disciple Of Crox; sha256 a5107a81ac0b3bd19654b20f37cf1c39ff545e307585903daefcc3d0e31af466",
+   "reviewed": false,
+   "hp": 100,
+   "ac": 17,
+   "touch": 12,
+   "dr": 5,
+   "sr": 0,
+   "defense": 12,
+   "initiative": 2,
+   "bab": 10,
+   "saves": {
+    "fort": 6,
+    "ref": 5,
+    "will": 5
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 12,
+       "dice": "1d10",
+       "bonus": 5
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Disciple Of Crox"
+   ],
+   "attributes": {
+    "str": 20,
+    "dex": 12,
+    "con": 18,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 240,
+   "ST": 16,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 20,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "5",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d10",
+     "note": "GURPS 4e profile for Disciple Of Crox"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 8. Black Crusade: Core Rulebook, PDF p. 391. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Disciple Of Crox"
+  ]
+ },
+ "wh40krp_adversary|Black Crusade: Tome of Fate|Frenzied Mob (Horde)": {
+  "sha256": [
+   "c1f2044d4b52d259c0fd27018db02b7bcd44d1e4e8d23ba413df9d9d2f2d25b1"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Frenzied Mob (Horde)",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Frenzied Mob (Horde) (Black Crusade: Tome of Fate, p. 144); Wounds 14 -> 70 HP.",
+   "source": "Black Crusade: Tome of Fate, p. 144, Frenzied Mob (Horde); sha256 c1f2044d4b52d259c0fd27018db02b7bcd44d1e4e8d23ba413df9d9d2f2d25b1",
+   "reviewed": false,
+   "hp": 70,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 7,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 8,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Frenzied Mob (Horde)"
+   ],
+   "attributes": {
+    "str": 17,
+    "dex": 12,
+    "con": 16,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 168,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 14,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Frenzied Mob (Horde)"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 9. Black Crusade: Tome of Fate, PDF p. 144. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Frenzied Mob (Horde)"
+  ]
+ },
+ "wh40krp_adversary|Black Crusade: Tome of Blood|Gun-Thrall": {
+  "sha256": [
+   "f82b64d43fd161a21ff889e434bfba3500136b75cf70aaf0ffb72f1ebff714b5"
+  ],
+  "tier": 3,
+  "kind": "creature",
+  "sheet": {
+   "name": "Gun-Thrall",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Gun-Thrall (Black Crusade: Tome of Blood, p. 143); Wounds 30 -> 150 HP.",
+   "source": "Black Crusade: Tome of Blood, p. 143, Gun-Thrall; sha256 f82b64d43fd161a21ff889e434bfba3500136b75cf70aaf0ffb72f1ebff714b5",
+   "reviewed": false,
+   "hp": 150,
+   "ac": 19,
+   "touch": 12,
+   "dr": 5,
+   "sr": 0,
+   "defense": 13,
+   "initiative": 2,
+   "bab": 15,
+   "saves": {
+    "fort": 8,
+    "ref": 7,
+    "will": 7
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 18,
+       "dice": "2d6",
+       "bonus": 7
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Gun-Thrall"
+   ],
+   "attributes": {
+    "str": 25,
+    "dex": 12,
+    "con": 22,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 360,
+   "ST": 20,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 30,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "7",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "2d6",
+     "note": "GURPS 4e profile for Gun-Thrall"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 10. Black Crusade: Tome of Blood, PDF p. 143. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Gun-Thrall"
+  ]
+ },
+ "wh40krp_adversary|Deathwatch: The Achilus Assault|Heavy Gun Drone": {
+  "sha256": [
+   "a251eaf887411ad7e093e2a459a2d89f5d680bd8e21f7bd4dd0ac3f041153622"
+  ],
+  "tier": 3,
+  "kind": "creature",
+  "sheet": {
+   "name": "Heavy Gun Drone",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Heavy Gun Drone (Deathwatch: The Achilus Assault, p. 112); Wounds 20 -> 100 HP.",
+   "source": "Deathwatch: The Achilus Assault, p. 112, Heavy Gun Drone; sha256 a251eaf887411ad7e093e2a459a2d89f5d680bd8e21f7bd4dd0ac3f041153622",
+   "reviewed": false,
+   "hp": 100,
+   "ac": 17,
+   "touch": 12,
+   "dr": 5,
+   "sr": 0,
+   "defense": 12,
+   "initiative": 2,
+   "bab": 10,
+   "saves": {
+    "fort": 6,
+    "ref": 5,
+    "will": 5
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 12,
+       "dice": "1d10",
+       "bonus": 5
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Heavy Gun Drone"
+   ],
+   "attributes": {
+    "str": 20,
+    "dex": 12,
+    "con": 18,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 240,
+   "ST": 16,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 20,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "5",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d10",
+     "note": "GURPS 4e profile for Heavy Gun Drone"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 11. Deathwatch: The Achilus Assault, PDF p. 112. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Heavy Gun Drone"
+  ]
+ },
+ "wh40krp_adversary|Only War: Enemies of the Imperium|Hellbrute": {
+  "sha256": [
+   "88ce18980a90fd31e359a9bed5612a3464a64455fb03df2be5fbdbd3f858c975"
+  ],
+  "tier": 2,
+  "kind": "creature",
+  "sheet": {
+   "name": "Hellbrute",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Hellbrute (Only War: Enemies of the Imperium, p. 118); Wounds 35 -> 175 HP.",
+   "source": "Only War: Enemies of the Imperium, p. 118, Hellbrute; sha256 88ce18980a90fd31e359a9bed5612a3464a64455fb03df2be5fbdbd3f858c975",
+   "reviewed": false,
+   "hp": 175,
+   "ac": 20,
+   "touch": 12,
+   "dr": 5,
+   "sr": 0,
+   "defense": 13,
+   "initiative": 2,
+   "bab": 17,
+   "saves": {
+    "fort": 9,
+    "ref": 7,
+    "will": 7
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 21,
+       "dice": "2d6",
+       "bonus": 8
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Hellbrute"
+   ],
+   "attributes": {
+    "str": 26,
+    "dex": 12,
+    "con": 23,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 420,
+   "ST": 21,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 35,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "8",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "2d6",
+     "note": "GURPS 4e profile for Hellbrute"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 12. Only War: Enemies of the Imperium, PDF p. 118. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Hellbrute"
+  ]
+ },
+ "wh40krp_adversary|Deathwatch: Mark of the Xenos|Irradial Cogitator": {
+  "sha256": [
+   "97fdadd5aa59881d99df263e99f583d5b3b1dbfe8f7193bc0e37ed638edce272"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Irradial Cogitator",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Irradial Cogitator (Deathwatch: Mark of the Xenos, p. 89); Wounds 14 -> 70 HP.",
+   "source": "Deathwatch: Mark of the Xenos, p. 89, Irradial Cogitator; sha256 97fdadd5aa59881d99df263e99f583d5b3b1dbfe8f7193bc0e37ed638edce272",
+   "reviewed": false,
+   "hp": 70,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 7,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 8,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Irradial Cogitator"
+   ],
+   "attributes": {
+    "str": 17,
+    "dex": 12,
+    "con": 16,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 168,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 14,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Irradial Cogitator"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 13. Deathwatch: Mark of the Xenos, PDF p. 89. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Irradial Cogitator"
+  ]
+ },
+ "wh40krp_adversary|Only War: Enemies of the Imperium|Killa Kan": {
+  "sha256": [
+   "6885041ada68dc15a2b796d2872432dcee723ed6a7eafad8ee225e8fa7cf7a3f"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Killa Kan",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Killa Kan (Only War: Enemies of the Imperium, p. 56); Wounds 14 -> 70 HP.",
+   "source": "Only War: Enemies of the Imperium, p. 56, Killa Kan; sha256 6885041ada68dc15a2b796d2872432dcee723ed6a7eafad8ee225e8fa7cf7a3f",
+   "reviewed": false,
+   "hp": 70,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 7,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 8,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Killa Kan"
+   ],
+   "attributes": {
+    "str": 17,
+    "dex": 12,
+    "con": 16,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 168,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 14,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Killa Kan"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 14. Only War: Enemies of the Imperium, PDF p. 56. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Killa Kan"
+  ]
+ },
+ "wh40krp_adversary|Rogue Trader: Edge of the Abyss|Kor": {
+  "sha256": [
+   "75d95d1a5a5ec3778a07d787e244e2f45a8e18121a45ca92047b17a8f2913868"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Kor",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Kor (Rogue Trader: Edge of the Abyss, p. 68); Wounds 15 -> 75 HP.",
+   "source": "Rogue Trader: Edge of the Abyss, p. 68, Kor; sha256 75d95d1a5a5ec3778a07d787e244e2f45a8e18121a45ca92047b17a8f2913868",
+   "reviewed": false,
+   "hp": 75,
+   "ac": 16,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 7,
+   "saves": {
+    "fort": 5,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 8,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Kor"
+   ],
+   "attributes": {
+    "str": 17,
+    "dex": 12,
+    "con": 17,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 180,
+   "ST": 15,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Kor"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 15. Rogue Trader: Edge of the Abyss, PDF p. 68. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Kor"
+  ]
+ },
+ "wh40krp_adversary|Dark Heresy: Creatures Anathema|Logos Daemonis": {
+  "sha256": [
+   "765e839a85b07f779b19a11d17a914f3f4aa0539c7b79102945d088b0b0bc090"
+  ],
+  "tier": 3,
+  "kind": "creature",
+  "sheet": {
+   "name": "Logos Daemonis",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Logos Daemonis (Dark Heresy: Creatures Anathema, p. 25); Wounds 30 -> 150 HP.",
+   "source": "Dark Heresy: Creatures Anathema, p. 25, Logos Daemonis; sha256 765e839a85b07f779b19a11d17a914f3f4aa0539c7b79102945d088b0b0bc090",
+   "reviewed": false,
+   "hp": 150,
+   "ac": 19,
+   "touch": 12,
+   "dr": 5,
+   "sr": 0,
+   "defense": 13,
+   "initiative": 2,
+   "bab": 15,
+   "saves": {
+    "fort": 8,
+    "ref": 7,
+    "will": 7
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 18,
+       "dice": "2d6",
+       "bonus": 7
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Logos Daemonis"
+   ],
+   "attributes": {
+    "str": 25,
+    "dex": 12,
+    "con": 22,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 360,
+   "ST": 20,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 30,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "7",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "2d6",
+     "note": "GURPS 4e profile for Logos Daemonis"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 16. Dark Heresy: Creatures Anathema, PDF p. 25. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Logos Daemonis"
+  ]
+ },
+ "wh40krp_adversary|Deathwatch: The Jericho Reach|Magos Xenologis Klute": {
+  "sha256": [
+   "9b8d806dfc718532fec3dd2e6af2ecd67c635d9a086625dd62203aaabe92e92e"
+  ],
+  "tier": 3,
+  "kind": "creature",
+  "sheet": {
+   "name": "Magos Xenologis Klute",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Magos Xenologis Klute (Deathwatch: The Jericho Reach, p. 236); Wounds 24 -> 120 HP.",
+   "source": "Deathwatch: The Jericho Reach, p. 236, Magos Xenologis Klute; sha256 9b8d806dfc718532fec3dd2e6af2ecd67c635d9a086625dd62203aaabe92e92e",
+   "reviewed": false,
+   "hp": 120,
+   "ac": 17,
+   "touch": 12,
+   "dr": 5,
+   "sr": 0,
+   "defense": 12,
+   "initiative": 2,
+   "bab": 12,
+   "saves": {
+    "fort": 6,
+    "ref": 6,
+    "will": 6
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 15,
+       "dice": "1d10",
+       "bonus": 6
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Magos Xenologis Klute"
+   ],
+   "attributes": {
+    "str": 22,
+    "dex": 12,
+    "con": 20,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 288,
+   "ST": 18,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 24,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "6",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d10",
+     "note": "GURPS 4e profile for Magos Xenologis Klute"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 17. Deathwatch: The Jericho Reach, PDF p. 236. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Magos Xenologis Klute"
+  ]
+ },
+ "wh40krp_adversary|Dark Heresy: Core Rulebook|Ministorum Preacher": {
+  "sha256": [
+   "19e33c2c277983d780d2e185caec5966459e28f1808864e558e079b76ed01011"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Ministorum Preacher",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Ministorum Preacher (Dark Heresy: Core Rulebook, p. 343); Wounds 14 -> 70 HP.",
+   "source": "Dark Heresy: Core Rulebook, p. 343, Ministorum Preacher; sha256 19e33c2c277983d780d2e185caec5966459e28f1808864e558e079b76ed01011",
+   "reviewed": false,
+   "hp": 70,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 7,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 8,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Ministorum Preacher"
+   ],
+   "attributes": {
+    "str": 17,
+    "dex": 12,
+    "con": 16,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 168,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 14,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Ministorum Preacher"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 18. Dark Heresy: Core Rulebook, PDF p. 343. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Ministorum Preacher"
+  ]
+ },
+ "wh40krp_adversary|Rogue Trader: The Soul Reaver|Murderfiend Servitor": {
+  "sha256": [
+   "0ca1b174f26a729e5ae37230bf97c37153bb67e04171b3692fffc5e8d7e07eba"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Murderfiend Servitor",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Murderfiend Servitor (Rogue Trader: The Soul Reaver, p. 136); Wounds 12 -> 60 HP.",
+   "source": "Rogue Trader: The Soul Reaver, p. 136, Murderfiend Servitor; sha256 0ca1b174f26a729e5ae37230bf97c37153bb67e04171b3692fffc5e8d7e07eba",
+   "reviewed": false,
+   "hp": 60,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 6,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Murderfiend Servitor"
+   ],
+   "attributes": {
+    "str": 16,
+    "dex": 12,
+    "con": 16,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 144,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 12,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Murderfiend Servitor"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 19. Rogue Trader: The Soul Reaver, PDF p. 136. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Murderfiend Servitor"
+  ]
+ },
+ "wh40krp_adversary|Black Crusade: Tome of Fate|Mutating Tide (Horde)": {
+  "sha256": [
+   "dddecfec5a7ed5522929c680ba8e459305897cd2427cbc39c578b31cd2b831c2"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Mutating Tide (Horde)",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Mutating Tide (Horde) (Black Crusade: Tome of Fate, p. 143); Wounds 14 -> 70 HP.",
+   "source": "Black Crusade: Tome of Fate, p. 143, Mutating Tide (Horde); sha256 dddecfec5a7ed5522929c680ba8e459305897cd2427cbc39c578b31cd2b831c2",
+   "reviewed": false,
+   "hp": 70,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 7,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 8,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Mutating Tide (Horde)"
+   ],
+   "attributes": {
+    "str": 17,
+    "dex": 12,
+    "con": 16,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 168,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 14,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Mutating Tide (Horde)"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 20. Black Crusade: Tome of Fate, PDF p. 143. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Mutating Tide (Horde)"
+  ]
+ },
+ "wh40krp_adversary|Black Crusade: Tome of Blood|Mutilator": {
+  "sha256": [
+   "18c95b9de6c89fe4fb65813e6f4652f7e684b3e95003dddbc02e195769737444"
+  ],
+  "tier": 2,
+  "kind": "creature",
+  "sheet": {
+   "name": "Mutilator",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Mutilator (Black Crusade: Tome of Blood, p. 101); Wounds 48 -> 240 HP.",
+   "source": "Black Crusade: Tome of Blood, p. 101, Mutilator; sha256 18c95b9de6c89fe4fb65813e6f4652f7e684b3e95003dddbc02e195769737444",
+   "reviewed": false,
+   "hp": 240,
+   "ac": 22,
+   "touch": 12,
+   "dr": 5,
+   "sr": 0,
+   "defense": 14,
+   "initiative": 2,
+   "bab": 18,
+   "saves": {
+    "fort": 11,
+    "ref": 10,
+    "will": 10
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 24,
+       "dice": "2d6",
+       "bonus": 12
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Mutilator"
+   ],
+   "attributes": {
+    "str": 26,
+    "dex": 12,
+    "con": 24,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 576,
+   "ST": 26,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 48,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "12",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "2d6",
+     "note": "GURPS 4e profile for Mutilator"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 21. Black Crusade: Tome of Blood, PDF p. 101. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Mutilator"
+  ]
+ },
+ "wh40krp_adversary|Deathwatch: The Achilus Assault|Simuloptera Hive": {
+  "sha256": [
+   "2b4dcf4336a331e282f589812aebe269e4aabaa8fe722bedabcc85502d0eebae"
+  ],
+  "tier": 2,
+  "kind": "creature",
+  "sheet": {
+   "name": "Simuloptera Hive",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Simuloptera Hive (Deathwatch: The Achilus Assault, p. 92); Wounds 50 -> 250 HP.",
+   "source": "Deathwatch: The Achilus Assault, p. 92, Simuloptera Hive; sha256 2b4dcf4336a331e282f589812aebe269e4aabaa8fe722bedabcc85502d0eebae",
+   "reviewed": false,
+   "hp": 250,
+   "ac": 23,
+   "touch": 12,
+   "dr": 5,
+   "sr": 0,
+   "defense": 14,
+   "initiative": 2,
+   "bab": 18,
+   "saves": {
+    "fort": 12,
+    "ref": 10,
+    "will": 10
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 24,
+       "dice": "2d6",
+       "bonus": 12
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Simuloptera Hive"
+   ],
+   "attributes": {
+    "str": 26,
+    "dex": 12,
+    "con": 24,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 600,
+   "ST": 26,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 50,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "12",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "2d6",
+     "note": "GURPS 4e profile for Simuloptera Hive"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 22. Deathwatch: The Achilus Assault, PDF p. 92. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Simuloptera Hive"
+  ]
+ },
+ "wh40krp_adversary|Dark Heresy: Creatures Anathema|Sinophian Bore Worm": {
+  "sha256": [
+   "1a048e3e057c1af1fa02f0c03dc429d49678af48c36d87c7e7f10904c759996d"
+  ],
+  "tier": 5,
+  "kind": "creature",
+  "sheet": {
+   "name": "Sinophian Bore Worm",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Sinophian Bore Worm (Dark Heresy: Creatures Anathema, p. 63); Wounds 6 -> 30 HP.",
+   "source": "Dark Heresy: Creatures Anathema, p. 63, Sinophian Bore Worm; sha256 1a048e3e057c1af1fa02f0c03dc429d49678af48c36d87c7e7f10904c759996d",
+   "reviewed": false,
+   "hp": 30,
+   "ac": 14,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 10,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 3,
+    "ref": 3,
+    "will": 3
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 4,
+       "dice": "1d8",
+       "bonus": 1
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Sinophian Bore Worm"
+   ],
+   "attributes": {
+    "str": 13,
+    "dex": 12,
+    "con": 14,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 100,
+   "ST": 12,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 10,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Sinophian Bore Worm"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 23. Dark Heresy: Creatures Anathema, PDF p. 63. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Sinophian Bore Worm"
+  ]
+ },
+ "wh40krp_adversary|Deathwatch: The Achilus Assault|Stigmartus Offi cer-Bishop": {
+  "sha256": [
+   "856b1fd780fc09921e4afe1b8d0c4220f1f9edc446e9af2d62ba113d96261951"
+  ],
+  "tier": 3,
+  "kind": "creature",
+  "sheet": {
+   "name": "Stigmartus Offi cer-Bishop",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Stigmartus Offi cer-Bishop (Deathwatch: The Achilus Assault, p. 73); Wounds 30 -> 150 HP.",
+   "source": "Deathwatch: The Achilus Assault, p. 73, Stigmartus Offi cer-Bishop; sha256 856b1fd780fc09921e4afe1b8d0c4220f1f9edc446e9af2d62ba113d96261951",
+   "reviewed": false,
+   "hp": 150,
+   "ac": 19,
+   "touch": 12,
+   "dr": 5,
+   "sr": 0,
+   "defense": 13,
+   "initiative": 2,
+   "bab": 15,
+   "saves": {
+    "fort": 8,
+    "ref": 7,
+    "will": 7
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 18,
+       "dice": "2d6",
+       "bonus": 7
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Stigmartus Offi cer-Bishop"
+   ],
+   "attributes": {
+    "str": 25,
+    "dex": 12,
+    "con": 22,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 360,
+   "ST": 20,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 30,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "7",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "2d6",
+     "note": "GURPS 4e profile for Stigmartus Offi cer-Bishop"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 24. Deathwatch: The Achilus Assault, PDF p. 73. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Stigmartus Offi cer-Bishop"
+  ]
+ },
+ "wh40krp_adversary|Black Crusade: Core Rulebook|Tech-Assassin": {
+  "sha256": [
+   "2e3b5218f17c49b823328b4e7d4a6d9d855a9979fd609c461d22ba5469a10bfc"
+  ],
+  "tier": 2,
+  "kind": "creature",
+  "sheet": {
+   "name": "Tech-Assassin",
+   "system": "35",
+   "status": "translated from WH40K Roleplay (system-translator tables)",
+   "scope": "WH40K Roleplay adversary Tech-Assassin (Black Crusade: Core Rulebook, p. 363); Wounds 35 -> 175 HP.",
+   "source": "Black Crusade: Core Rulebook, p. 363, Tech-Assassin; sha256 2e3b5218f17c49b823328b4e7d4a6d9d855a9979fd609c461d22ba5469a10bfc",
+   "reviewed": false,
+   "hp": 175,
+   "ac": 20,
+   "touch": 12,
+   "dr": 5,
+   "sr": 0,
+   "defense": 13,
+   "initiative": 2,
+   "bab": 17,
+   "saves": {
+    "fort": 9,
+    "ref": 7,
+    "will": 7
+   },
+   "abilities": {
+    "Adversary Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 21,
+       "dice": "2d6",
+       "bonus": 8
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Full 40K adversary traits, talents, armour locations, and wargear for Tech-Assassin"
+   ],
+   "attributes": {
+    "str": 26,
+    "dex": 12,
+    "con": 23,
+    "int": 10,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Adversary Strike"
+   ]
+  },
+  "gurps": {
+   "points": 420,
+   "ST": 21,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 35,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "8",
+   "attacks": [
+    {
+     "name": "Adversary Strike",
+     "damage": "2d6",
+     "note": "GURPS 4e profile for Tech-Assassin"
+    }
+   ]
+  },
+  "basis": [
+   "Psychic/Adversary queue rank 25. Black Crusade: Core Rulebook, PDF p. 363. Converted per exchange-rates.md (Wounds x 5 = 3.5e HP)."
+  ],
+  "omitted": [
+   "Full 40K adversary traits, talents, armour locations, and wargear for Tech-Assassin"
+  ]
+ }
+}
