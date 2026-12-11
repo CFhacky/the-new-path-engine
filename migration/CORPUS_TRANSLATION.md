@@ -1078,11 +1078,27 @@ Forty-six ranked 40K gear entries from `tr-40k-gear-queue.json` (ranks
   properties and GURPS 4e equipment equivalents.
   [40K gear batch 3 tests](../tests/test_40k_gear_batch3.py)
 
+## 40K gear (batch 4: ranks 206–275 — completes 275/275 gear queue)
+
+The final forty-six 40K gear entries from `tr-40k-gear-queue.json` (ranks
+206–275) are bound in [40k-gear-batch4.json](../scripts/importers/data/translated/40k-gear-batch4.json),
+bringing `tr-40k-gear-queue.json` to **275 / 275 (100% complete)**:
+
+- **Sentinel Array** (DH *Ascension*, `optical_infravision`, `+4 skill.spot`,
+  `+4 skill.listen`), **Vindicare Spy Mask** (DH *Ascension*,
+  `optical_darkvision`, `optical_infravision`, `+4 skill.spot`), and
+  **Vindicare Stealth Suit** (DH *Ascension*, `+6 skill.hide`, `+6
+  skill.move_silently`): live passive rules verified in Python and Rust.
+- Remaining 43 gear, cybernetic, relic, toxin, and Chapter wargear entries
+  (`Seraphim Jump Pack` through `Witch Cage`): noncombat records pinning
+  sourcebook properties and GURPS 4e equipment equivalents.
+  [40K gear batch 4 tests](../tests/test_40k_gear_batch4.py)
+
 ## Current queue coverage
 
-These batches cover 504 of the 2,763 distinct saved keys. There are 2,259
+These batches cover 550 of the 2,763 distinct saved keys. There are 2,213
 keys outside these batches, including the two original partial drafts.
-Of these 504 source-bound entries, 424 have an open mechanic recorded in
+Of these 550 source-bound entries, 470 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1093,10 +1109,10 @@ installed and tested part remains available to the fight or scene loader.
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
 | 40K arms and armour | 493 | 50 | 443 |
-| 40K gear | 275 | 229 | 46 |
+| 40K gear | 275 | 275 | 0 |
 | 40K psychic powers and adversaries | 386 | 23 | 363 |
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 20 | 403 |
 | Other editions | 341 | 18 | 323 |
 | WFRP | 296 | 30 | 266 |
-| **Total** | **2,763** | **504** | **2,259** |
+| **Total** | **2,763** | **550** | **2,213** |
