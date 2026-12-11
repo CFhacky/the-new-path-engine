@@ -1029,11 +1029,33 @@ Twelve ranked 40K psychic powers from `tr-40k-psychic-queue.json` (ranks
   psionic/spell equivalents and GURPS 4e Psionic Powers.
   [40K psychic utility and divination tests](../tests/test_40k_psychic_utility_divination.py)
 
+## 40K mechadendrites and multi-book gear (batch 1)
+
+Fifty-four ranked 40K gear entries from `tr-40k-gear-queue.json` are bound in
+[40k-mechadendrites-and-gear-batch1.json](../scripts/importers/data/translated/40k-mechadendrites-and-gear-batch1.json):
+
+- **Optical Mechadendrite** (4x: BC, DH, OW, RT; `+2 skill.spot`,
+  `+2 skill.listen`, `optical_infravision`), **Chameleoline Cloak** (OW;
+  `+4 skill.hide`), **Synthmuscle / Synthetic Muscle Grafts** (3x: BC, OW, RT;
+  `+2 str`), and **Barrage** (2x: BC *Tome of Excess*, RT *Hostile
+  Acquisitions*; 1-dose live `+4 accuracy/bonus/fort` combat drug): live rules
+  verified in Python and Rust.
+- **Ballistic / Manipulator / Utility / Medicae / Medicae-Torture
+  Mechadendrites** (16x), **Demolition Charge** (4x), **Lascutter** (3x),
+  **Ferric Lure Implants** (2x), **MIU Weapon Interface** (2x), **Mind Impulse
+  Unit (MIU)** (BC), **Maglev Coils** (2x), **Narthecium** (2x), **Psychic
+  Hood / Astartes Psychic Hood** (3x), **Volitor Implant** (2x), **De-tox**
+  (RT), **Grav-chute** (DH *Ascension*), **Recoil Glove** (BC), **Synth-Skin**
+  (DH *Inquisitor's Handbook*), and **Explosive Collar / Controller** (3x):
+  noncombat records pinning exact source properties and GURPS Ultra-Tech
+  equivalents.
+  [40K mechadendrites and gear batch 1 tests](../tests/test_40k_mechadendrites_gear_batch1.py)
+
 ## Current queue coverage
 
-These batches cover 358 of the 2,763 distinct saved keys. There are 2,405
+These batches cover 412 of the 2,763 distinct saved keys. There are 2,351
 keys outside these batches, including the two original partial drafts.
-Of these 358 source-bound entries, 278 have an open mechanic recorded in
+Of these 412 source-bound entries, 332 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1044,10 +1066,10 @@ installed and tested part remains available to the fight or scene loader.
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
 | 40K arms and armour | 493 | 50 | 443 |
-| 40K gear | 275 | 83 | 192 |
+| 40K gear | 275 | 137 | 138 |
 | 40K psychic powers and adversaries | 386 | 23 | 363 |
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 20 | 403 |
 | Other editions | 341 | 18 | 323 |
 | WFRP | 296 | 30 | 266 |
-| **Total** | **2,763** | **358** | **2,405** |
+| **Total** | **2,763** | **412** | **2,351** |
