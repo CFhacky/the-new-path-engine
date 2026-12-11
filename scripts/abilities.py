@@ -389,6 +389,10 @@ MODS = {
     "olfactory_fright_will",
     "night_visual_percentile",
     "photon_flash_immune",
+    "max_hp",
+    "stun_resist",
+    "frenzied_no_parry",
+    "battle_rage",
     # d100 points (D100_TEST): Fate points to spend on re-rolls, and the
     # Insanity and Corruption points a fight hands out.
     "fate",
@@ -732,12 +736,13 @@ def ability_delta(card, mods, k):
 
 def con_hp(card, mods):
     """D35E entity.js:776-779: Constitution adds con.mod x racial and class
-    HD to maximum HP. The card's HP already holds the base modifier."""
+    HD to maximum HP, plus active max_hp bonuses."""
+    hp_mod = mod_total([m for m in mods if m["stat"] == "max_hp"])
     if not ability_rows(mods, "con"):
-        return 0
+        return hp_mod
     hd = card.get("hd")
     require(type(hd) is int and hd >= 0, MISSING_SCORE)
-    return ability_delta(card, mods, "con") * hd
+    return ability_delta(card, mods, "con") * hd + hp_mod
 
 
 def check_ability_mod(card, stat):
@@ -2156,7 +2161,8 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         if e["stat"] in ("field_ranged_only", "cannot_be_flanked", "initiative_roll_twice",
                          "optical_darkvision", "optical_infravision", "night_visual_spot",
                          "sealed_toxin_disease_ht", "olfactory_fright_will",
-                         "night_visual_vision", "night_visual_percentile", "photon_flash_immune"):
+                         "night_visual_vision", "night_visual_percentile", "photon_flash_immune",
+                         "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage"):
             integer(e["value"], 1)
         if e["stat"] in ("force_field", "field_overload", "field_ranged_only"):
             require(isinstance(e.get("group"), str) and bool(e["group"].strip()),
@@ -4953,6 +4959,16 @@ class Turn:
         self.events.append(event)
 
     def apply_ffg_stun(self, j, rounds):
+        if self.mod(j, "stun_resist") > 0:
+            res = dict(actor=j, tester=j, test="t", kind="iron_jaw", modifier=0)
+            if "t" not in self.c[j].get("characteristics", {}):
+                res["result"] = "missing Toughness"
+                self.events.append(res)
+            else:
+                passed, _, _, _ = self.d100_roll(j, "t", "iron_jaw", 0, "tens", res)
+                self.events.append(res)
+                if passed:
+                    return
         unit = self.u[j]
         current = j == self.i and self.s.get("stun_duration") == "current"
         expiry = mod_expiry(unit["turns"], rounds, "end", current)
@@ -5297,10 +5313,10 @@ class Turn:
                 if base is None and "dodge_override" in u:
                     base = u["dodge_override"]["value"]
                     basis = "fixture override: " + u["dodge_override"]["label"]
-                primary = form.get("defense", t.defense_value)
+                primary = None if no_parry else form.get("defense", t.defense_value)
                 if e.get("ranged") or (form.get("unbalanced") and u.get("committed")):
                     primary = None
-                spare = None if e.get("ranged") else form.get("spare_defense") or None
+                spare = None if (e.get("ranged") or no_parry) else form.get("spare_defense") or None
                 prior = u["parries"]
                 repeat = form.get("repeat", c.get("repeat", 0))
                 if base is None:
@@ -5623,7 +5639,13 @@ class Turn:
             t.critical_immune = old_immune or self.form(j).get("critical_immune", False)
             was = t.all_out
             ffg_stunned = self.mod(j, "ffg_stunned") > 0
-            t.all_out = was or bool(self.mod(j, "skip")) or ffg_stunned
+            no_parry = self.mod(j, "frenzied_no_parry") > 0 and self.mod(j, "battle_rage") <= 0
+            has_dodge = (
+                self.form(j).get("dodge", self.c[j].get("dodge")) is not None
+                or "dodge_override" in self.u[j]
+            )
+            frenzied_no_defense = no_parry and not has_dodge
+            t.all_out = was or bool(self.mod(j, "skip")) or ffg_stunned or frenzied_no_defense
             # resolve_strike reads the defender's DR; an active "dr"
             # modifier raises it for this strike only.
             card_dr = t.dr
@@ -5640,6 +5662,8 @@ class Turn:
                 t.dr = card_dr
             if ffg_stunned and event.get("defense_note", "").startswith(f"{t.name} is All-Out this round"):
                 event["defense_note"] = f"{t.name} is Stunned - no active defenses."
+            elif frenzied_no_defense and event.get("defense_note", "").startswith(f"{t.name} is All-Out this round"):
+                event["defense_note"] = f"{t.name} is Frenzied - no active defenses."
             if armour_hit is not None:
                 event["armour"] = armour_hit
             if overcome and "dr_applied" in event:

@@ -49,11 +49,11 @@ class FortitudeResolveReceipts(unittest.TestCase):
 
     def test_noncombat_fortitude_and_command_talents_attach_to_cards(self):
         sc, _ = fight.sheet("hobgoblin+tr-sound-constitution-from-only-war-core-rulebook-wh40krp-talent", {})
-        self.assertEqual(sc["card"]["noncombat"]["Sound Constitution"]["fields"]["hp_bonus_per_rank"], 5)
-        self.assertEqual(sc["card"]["noncombat"]["Sound Constitution"]["fields"]["stack_cap"], "twice_toughness_bonus")
+        self.assertEqual(sc["rules"]["Sound Constitution"]["effects"][0]["stat"], "max_hp")
+        self.assertEqual(sc["rules"]["Sound Constitution"]["effects"][0]["value"], 5)
 
         ij, _ = fight.sheet("hobgoblin+tr-iron-jaw-from-black-crusade-core-rulebook-wh40krp-talent", {})
-        self.assertEqual(ij["card"]["noncombat"]["Iron Jaw"]["fields"]["negates"], "stunned")
+        self.assertEqual(ij["rules"]["Iron Jaw"]["effects"][0]["stat"], "stun_resist")
 
         id_ow, _ = fight.sheet("hobgoblin+tr-iron-discipline-from-only-war-core-rulebook-wh40krp-talent", {})
         self.assertEqual(id_ow["card"]["noncombat"]["Iron Discipline"]["fields"]["mechanic"], "fail_only_on_double")

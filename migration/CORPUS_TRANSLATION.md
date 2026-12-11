@@ -1249,13 +1249,21 @@ Added `proven`, `stun_test` (with optional `on_damage`), and `snare` to strike p
 - Bound count increased from **80** to **121** (+37 `wh40krp_weapon`, +4 `wfrp_gear`; **2,641** entries with open mechanics; 0 invalid, 0 source-mismatch).
 - Verified with Python–Rust tape parity and `fight.py` CLI in [Sprint 1 weapon quality tests](../tests/test_weapon_qualities.py), [Old World Armoury tests](../tests/test_wfrp_old_world_armoury.py), and [40K weapons completion tests](../tests/test_40k_weapons_completion.py).
 
+## Sprint 2: Conditions, Maximum HP & Frenzy Parry Mechanics
+
+Implemented `max_hp` (initial/active max HP and current HP synchronization in `scripts/abilities.py`, `native/src/start.rs`, `native/src/start/effects.rs`, and `native/src/turn.rs`), `stun_resist` (`Iron Jaw` immediate Toughness check to negate `ffg_stun`), and `frenzied_no_parry` / `battle_rage` (active-defense Parry suppression while Frenzied unless mitigated by `Battle Rage`):
+
+- Promoted `Sound Constitution` (5x) in [40k-fortitude-and-resolve-talents.json](../scripts/importers/data/translated/40k-fortitude-and-resolve-talents.json) to `max_hp: +5` (`omitted: []`), `Iron Jaw` (5x) to `stun_resist: 1` (`omitted: []`), `Battle Rage` (5x) in [40k-martial-and-frenzy-talents.json](../scripts/importers/data/translated/40k-martial-and-frenzy-talents.json) to `battle_rage: 1` (`omitted: []` for DH/DW/RT; BC/OW preserve their self-control Willpower reroll note), and added `frenzied_no_parry: 1` to `Frenzy` (5x) and `Frenzon` (3x in [40k-drugs-and-cybernetics-gear.json](../scripts/importers/data/translated/40k-drugs-and-cybernetics-gear.json)).
+- Bound count increased from **121** to **134** (+13 `wh40krp_talent`; **2,628** entries with open mechanics; 0 invalid, 0 source-mismatch per `python scripts/importers/translated.py`).
+- Verified with Python–Rust start/step parity and `fight.py` in [Sprint 2 condition tests](../tests/test_sprint2_conditions.py) plus updated [40K fortitude/resolve tests](../tests/test_40k_fortitude_resolve_talents.py), [40K martial/frenzy tests](../tests/test_40k_martial_frenzy_talents.py), and [40K drugs/cybernetics tests](../tests/test_40k_drugs_cybernetics_gear.py).
+
 ## Current queue coverage
 
 These batches cover 2,760 of the 2,763 distinct saved keys (plus the 2
 original `proof.json` entries = **2,762 / 2,762 real entries**, with only
 rank 16 `Primitive Armour` table heading excluded as a non-entry).
-Of these 2,760 batch entries, 2,639 have an open mechanic recorded in
-their receipts (2,641 including `proof.json`). The other 121 have no
+Of these 2,760 batch entries, 2,626 have an open mechanic recorded in
+their receipts (2,628 including `proof.json`). The other 134 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes

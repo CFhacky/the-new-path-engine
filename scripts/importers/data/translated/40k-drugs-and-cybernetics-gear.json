@@ -1,1355 +1,1376 @@
 {
- "wh40krp_gear|Dark Heresy — Core Rulebook|Frenzon": {
-  "sha256": [
-   "9a546cf0306b33329871f26540ad7866e82070a060e27c3c03be3074d37669ee"
-  ],
-  "tier": 5,
-  "kind": "rule",
-  "pools": {
-   "frenzon_doses": {
-    "max": 1
-   }
-  },
-  "rules": {
-   "Frenzon": {
-    "time": "main",
-    "manual": true,
-    "cost": {
-     "frenzon_doses": 1
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Frenzon": {
+    "sha256": [
+      "9a546cf0306b33329871f26540ad7866e82070a060e27c3c03be3074d37669ee"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "pools": {
+      "frenzon_doses": {
+        "max": 1
+      }
     },
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "accuracy",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.frenzon.accuracy"
-     },
-     {
-      "op": "mod",
-      "stat": "bonus",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.frenzon.damage"
-     },
-     {
-      "op": "mod",
-      "stat": "fort",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.frenzon.fort"
-     },
-     {
-      "op": "mod",
-      "stat": "will",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.frenzon.will"
-     },
-     {
-      "op": "mod",
-      "stat": "test_pass.fear",
-      "value": 1,
-      "until": "encounter",
-      "group": "tr.frenzon.fear_immune"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Frenzon Combat Drug (TL10^ consumable)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 206 (Combat Drugs / Berserker stim): equipment (0 pts); grants Berserk, High Pain Threshold, and Fearlessness/Unfazeable for 1d10 minutes."
-  },
-  "basis": [
-   "Queue rank 93. Dark Heresy — Core Rulebook, PDF p. 149. Cost 95 Thrones, Very Rare. Grants Frenzy talent and Fear immunity for 1d10 minutes.",
-   "Tier 5 (baseline): standard Penal Legion combat drug.",
-   "3.5e binding: 1-dose consumable applying Frenzy melee/save bonuses (+2 accuracy, +2 bonus, +2 fort, +2 will) and test_pass.fear for the encounter."
-  ],
-  "omitted": [
-   "1d10-minute exact duration beyond encounter length, Frenzy BS/Int/Fel penalties and Parry/retreat restrictions, and repeated-use overdose rules"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Frenzon": {
-  "sha256": [
-   "b95b4e917f8d210852daa786e178f45e9c529dd05a2105ce91dbb8c4fc9d5f2f"
-  ],
-  "tier": 5,
-  "kind": "rule",
-  "pools": {
-   "frenzon_doses": {
-    "max": 1
-   }
-  },
-  "rules": {
-   "Frenzon": {
-    "time": "main",
-    "manual": true,
-    "cost": {
-     "frenzon_doses": 1
+    "rules": {
+      "Frenzon": {
+        "time": "main",
+        "manual": true,
+        "cost": {
+          "frenzon_doses": 1
+        },
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "accuracy",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzon.accuracy"
+          },
+          {
+            "op": "mod",
+            "stat": "bonus",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzon.damage"
+          },
+          {
+            "op": "mod",
+            "stat": "fort",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzon.fort"
+          },
+          {
+            "op": "mod",
+            "stat": "will",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzon.will"
+          },
+          {
+            "op": "mod",
+            "stat": "test_pass.fear",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzon.fear_immune"
+          },
+          {
+            "op": "mod",
+            "stat": "frenzied_no_parry",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzon.no_parry"
+          }
+        ]
+      }
     },
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "accuracy",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.frenzon.accuracy"
-     },
-     {
-      "op": "mod",
-      "stat": "bonus",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.frenzon.damage"
-     },
-     {
-      "op": "mod",
-      "stat": "fort",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.frenzon.fort"
-     },
-     {
-      "op": "mod",
-      "stat": "will",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.frenzon.will"
-     },
-     {
-      "op": "mod",
-      "stat": "test_pass.fear",
-      "value": 1,
-      "until": "encounter",
-      "group": "tr.frenzon.fear_immune"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Frenzon Combat Drug (TL10^ consumable)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 206 (Combat Drugs / Berserker stim): equipment (0 pts); grants Berserk, High Pain Threshold, and Fearlessness/Unfazeable for 1d10 minutes."
-  },
-  "basis": [
-   "Queue rank 94. Only War — Core Rulebook, PDF p. 199. Very Rare. Grants Frenzy talent and Fear immunity for 1d10 minutes.",
-   "Tier 5 (baseline): standard Penal Legion combat drug.",
-   "3.5e binding: 1-dose consumable applying Frenzy melee/save bonuses (+2 accuracy, +2 bonus, +2 fort, +2 will) and test_pass.fear for the encounter."
-  ],
-  "omitted": [
-   "1d10-minute exact duration beyond encounter length, Frenzy BS/Int/Fel penalties and Parry/retreat restrictions, and repeated-use overdose rules"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Frenzon": {
-  "sha256": [
-   "c4d19707e5da166bdb9c0665dc10e338e0c0611a40565937941635ff911d7ccf"
-  ],
-  "tier": 5,
-  "kind": "rule",
-  "pools": {
-   "frenzon_doses": {
-    "max": 1
-   }
-  },
-  "rules": {
-   "Frenzon": {
-    "time": "main",
-    "manual": true,
-    "cost": {
-     "frenzon_doses": 1
+    "gurps": {
+      "trait": "Frenzon Combat Drug (TL10^ consumable)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 206 (Combat Drugs / Berserker stim): equipment (0 pts); grants Berserk, High Pain Threshold, and Fearlessness/Unfazeable for 1d10 minutes."
     },
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "accuracy",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.frenzon.accuracy"
-     },
-     {
-      "op": "mod",
-      "stat": "bonus",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.frenzon.damage"
-     },
-     {
-      "op": "mod",
-      "stat": "fort",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.frenzon.fort"
-     },
-     {
-      "op": "mod",
-      "stat": "will",
-      "value": 2,
-      "until": "encounter",
-      "group": "tr.frenzon.will"
-     },
-     {
-      "op": "mod",
-      "stat": "test_pass.fear",
-      "value": 1,
-      "until": "encounter",
-      "group": "tr.frenzon.fear_immune"
-     }
+    "basis": [
+      "Queue rank 93. Dark Heresy — Core Rulebook, PDF p. 149. Cost 95 Thrones, Very Rare. Grants Frenzy talent and Fear immunity for 1d10 minutes.",
+      "Tier 5 (baseline): standard Penal Legion combat drug.",
+      "3.5e binding: 1-dose consumable applying Frenzy melee/save bonuses (+2 accuracy, +2 bonus, +2 fort, +2 will) and test_pass.fear for the encounter."
+    ],
+    "omitted": [
+      "1d10-minute exact duration beyond encounter length, Frenzy BS/Int/Fel penalties and retreat restrictions, and repeated-use overdose rules"
     ]
-   }
   },
-  "gurps": {
-   "trait": "Frenzon Combat Drug (TL10^ consumable)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 206 (Combat Drugs / Berserker stim): equipment (0 pts); grants Berserk, High Pain Threshold, and Fearlessness/Unfazeable for 1d10 minutes."
-  },
-  "basis": [
-   "Queue rank 95. Rogue Trader — Core Rulebook, PDF p. 143. Very Rare. Grants Frenzy talent and Fear immunity for 1d10 minutes.",
-   "Tier 5 (baseline): standard Penal Legion combat drug.",
-   "3.5e binding: 1-dose consumable applying Frenzy melee/save bonuses (+2 accuracy, +2 bonus, +2 fort, +2 will) and test_pass.fear for the encounter."
-  ],
-  "omitted": [
-   "1d10-minute exact duration beyond encounter length, Frenzy BS/Int/Fel penalties and Parry/retreat restrictions, and repeated-use overdose rules"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Slaught": {
-  "sha256": [
-   "37f5fa50b775e1e484ef682805e3b9b33780857403846f6bce49d43a13e17673"
-  ],
-  "tier": 5,
-  "kind": "rule",
-  "pools": {
-   "slaught_doses": {
-    "max": 1
-   }
-  },
-  "rules": {
-   "Slaught": {
-    "time": "main",
-    "manual": true,
-    "cost": {
-     "slaught_doses": 1
+  "wh40krp_gear|Only War — Core Rulebook|Frenzon": {
+    "sha256": [
+      "b95b4e917f8d210852daa786e178f45e9c529dd05a2105ce91dbb8c4fc9d5f2f"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "pools": {
+      "frenzon_doses": {
+        "max": 1
+      }
     },
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "ref",
-      "value": 3,
-      "until": "encounter",
-      "group": "tr.slaught.ref"
-     },
-     {
-      "op": "mod",
-      "stat": "skill.spot",
-      "value": 3,
-      "until": "encounter",
-      "group": "tr.slaught.spot"
-     },
-     {
-      "op": "mod",
-      "stat": "skill.listen",
-      "value": 3,
-      "until": "encounter",
-      "group": "tr.slaught.listen"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Slaught / Onslaught Reflex Stimulant (TL10^ consumable)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 206 (Hyper-reflex combat drug): equipment (0 pts); grants +3 Basic Speed/DX-reflex and +3 Perception for 2d10 minutes, followed by HT roll or -4 DX/Per crash for 1d5 hours."
-  },
-  "basis": [
-   "Queue rank 218. Dark Heresy — Core Rulebook, PDF p. 149. Cost 75 Thrones, Scarce. +3 Agility Bonus and +3 Perception Bonus for 2d10 minutes; on expiry Toughness Test or -20 Agility/Perception for 1d5 hours.",
-   "Tier 5 (baseline): Scarce neural reflex stimulant.",
-   "3.5e binding: 1-dose consumable granting +3 Reflex and +3 Spot/Listen for the encounter."
-  ],
-  "omitted": [
-   "Pre-initiative +3 Initiative boost, 2d10-minute post-combat duration, and post-expiry Toughness Test or -20 Agility/Perception crash for 1d5 hours"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Slaught": {
-  "sha256": [
-   "04daa71b3b81908a5ca86419a9b4a8f629cb2f9d19424e8437de210c999b973c"
-  ],
-  "tier": 5,
-  "kind": "rule",
-  "pools": {
-   "slaught_doses": {
-    "max": 1
-   }
-  },
-  "rules": {
-   "Slaught": {
-    "time": "main",
-    "manual": true,
-    "cost": {
-     "slaught_doses": 1
+    "rules": {
+      "Frenzon": {
+        "time": "main",
+        "manual": true,
+        "cost": {
+          "frenzon_doses": 1
+        },
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "accuracy",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzon.accuracy"
+          },
+          {
+            "op": "mod",
+            "stat": "bonus",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzon.damage"
+          },
+          {
+            "op": "mod",
+            "stat": "fort",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzon.fort"
+          },
+          {
+            "op": "mod",
+            "stat": "will",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzon.will"
+          },
+          {
+            "op": "mod",
+            "stat": "test_pass.fear",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzon.fear_immune"
+          },
+          {
+            "op": "mod",
+            "stat": "frenzied_no_parry",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzon.no_parry"
+          }
+        ]
+      }
     },
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "ref",
-      "value": 3,
-      "until": "encounter",
-      "group": "tr.slaught.ref"
-     },
-     {
-      "op": "mod",
-      "stat": "skill.spot",
-      "value": 3,
-      "until": "encounter",
-      "group": "tr.slaught.spot"
-     },
-     {
-      "op": "mod",
-      "stat": "skill.listen",
-      "value": 3,
-      "until": "encounter",
-      "group": "tr.slaught.listen"
-     }
-    ]
-   }
-  },
-  "gurps": {
-   "trait": "Slaught / Onslaught Reflex Stimulant (TL10^ consumable)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 206 (Hyper-reflex combat drug): equipment (0 pts); grants +3 Basic Speed/DX-reflex and +3 Perception for 2d10 minutes, followed by HT roll or -4 DX/Per crash for 1d5 hours."
-  },
-  "basis": [
-   "Queue rank 219. Only War — Core Rulebook, PDF p. 199. Scarce. +3 Agility Bonus and +3 Perception Bonus for 2d10 minutes; on expiry Toughness Test or -20 Agility/Perception for 1d5 hours.",
-   "Tier 5 (baseline): Scarce neural reflex stimulant.",
-   "3.5e binding: 1-dose consumable granting +3 Reflex and +3 Spot/Listen for the encounter."
-  ],
-  "omitted": [
-   "Pre-initiative +3 Initiative boost, 2d10-minute post-combat duration, and post-expiry Toughness Test or -20 Agility/Perception crash for 1d5 hours"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Slaught": {
-  "sha256": [
-   "ca01417c9a9cae35156ea4666d9f6d97dbadf1caab89bfc14b57442189bc693e"
-  ],
-  "tier": 5,
-  "kind": "rule",
-  "pools": {
-   "slaught_doses": {
-    "max": 1
-   }
-  },
-  "rules": {
-   "Slaught": {
-    "time": "main",
-    "manual": true,
-    "cost": {
-     "slaught_doses": 1
+    "gurps": {
+      "trait": "Frenzon Combat Drug (TL10^ consumable)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 206 (Combat Drugs / Berserker stim): equipment (0 pts); grants Berserk, High Pain Threshold, and Fearlessness/Unfazeable for 1d10 minutes."
     },
-    "effects": [
-     {
-      "op": "mod",
-      "stat": "ref",
-      "value": 3,
-      "until": "encounter",
-      "group": "tr.slaught.ref"
-     },
-     {
-      "op": "mod",
-      "stat": "skill.spot",
-      "value": 3,
-      "until": "encounter",
-      "group": "tr.slaught.spot"
-     },
-     {
-      "op": "mod",
-      "stat": "skill.listen",
-      "value": 3,
-      "until": "encounter",
-      "group": "tr.slaught.listen"
-     }
+    "basis": [
+      "Queue rank 94. Only War — Core Rulebook, PDF p. 199. Very Rare. Grants Frenzy talent and Fear immunity for 1d10 minutes.",
+      "Tier 5 (baseline): standard Penal Legion combat drug.",
+      "3.5e binding: 1-dose consumable applying Frenzy melee/save bonuses (+2 accuracy, +2 bonus, +2 fort, +2 will) and test_pass.fear for the encounter."
+    ],
+    "omitted": [
+      "1d10-minute exact duration beyond encounter length, Frenzy BS/Int/Fel penalties and retreat restrictions, and repeated-use overdose rules"
     ]
-   }
   },
-  "gurps": {
-   "trait": "Slaught / Onslaught Reflex Stimulant (TL10^ consumable)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 206 (Hyper-reflex combat drug): equipment (0 pts); grants +3 Basic Speed/DX-reflex and +3 Perception for 2d10 minutes, followed by HT roll or -4 DX/Per crash for 1d5 hours."
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Frenzon": {
+    "sha256": [
+      "c4d19707e5da166bdb9c0665dc10e338e0c0611a40565937941635ff911d7ccf"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "pools": {
+      "frenzon_doses": {
+        "max": 1
+      }
+    },
+    "rules": {
+      "Frenzon": {
+        "time": "main",
+        "manual": true,
+        "cost": {
+          "frenzon_doses": 1
+        },
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "accuracy",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzon.accuracy"
+          },
+          {
+            "op": "mod",
+            "stat": "bonus",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzon.damage"
+          },
+          {
+            "op": "mod",
+            "stat": "fort",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzon.fort"
+          },
+          {
+            "op": "mod",
+            "stat": "will",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzon.will"
+          },
+          {
+            "op": "mod",
+            "stat": "test_pass.fear",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzon.fear_immune"
+          },
+          {
+            "op": "mod",
+            "stat": "frenzied_no_parry",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzon.no_parry"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Frenzon Combat Drug (TL10^ consumable)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 206 (Combat Drugs / Berserker stim): equipment (0 pts); grants Berserk, High Pain Threshold, and Fearlessness/Unfazeable for 1d10 minutes."
+    },
+    "basis": [
+      "Queue rank 95. Rogue Trader — Core Rulebook, PDF p. 143. Very Rare. Grants Frenzy talent and Fear immunity for 1d10 minutes.",
+      "Tier 5 (baseline): standard Penal Legion combat drug.",
+      "3.5e binding: 1-dose consumable applying Frenzy melee/save bonuses (+2 accuracy, +2 bonus, +2 fort, +2 will) and test_pass.fear for the encounter."
+    ],
+    "omitted": [
+      "1d10-minute exact duration beyond encounter length, Frenzy BS/Int/Fel penalties and retreat restrictions, and repeated-use overdose rules"
+    ]
   },
-  "basis": [
-   "Queue rank 220. Rogue Trader — Core Rulebook, PDF p. 143. Scarce. +3 Agility Bonus and +3 Perception Bonus for 2d10 minutes; on expiry Toughness Test or -20 Agility/Perception for 1d5 hours.",
-   "Tier 5 (baseline): Scarce neural reflex stimulant.",
-   "3.5e binding: 1-dose consumable granting +3 Reflex and +3 Spot/Listen for the encounter."
-  ],
-  "omitted": [
-   "Pre-initiative +3 Initiative boost, 2d10-minute post-combat duration, and post-expiry Toughness Test or -20 Agility/Perception crash for 1d5 hours"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Stimm": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "324db25d8206fbcc6d571b657364afb40ec8067074ffe3780ba7676e9c768a68"
-  ],
-  "record": {
-   "name": "Stimm",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "149",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Consumable combat painkiller lasting 3d10 rounds: ignores characteristic penalties from Damage/Critical Damage and grants immunity to Stunned; on expiry suffers -4 (-20%) to Strength, Toughness/Con, and Agility/Dex checks for 1 hour."
-   ],
-   "fields": {
-    "duration_rounds": "3d10",
-    "immune_to_stunned": true,
-    "crash_penalty_pct": -20,
-    "crash_duration_hours": 1
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Stimm",
-    "sha256": "324db25d8206fbcc6d571b657364afb40ec8067074ffe3780ba7676e9c768a68"
-   }
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Slaught": {
+    "sha256": [
+      "37f5fa50b775e1e484ef682805e3b9b33780857403846f6bce49d43a13e17673"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "pools": {
+      "slaught_doses": {
+        "max": 1
+      }
+    },
+    "rules": {
+      "Slaught": {
+        "time": "main",
+        "manual": true,
+        "cost": {
+          "slaught_doses": 1
+        },
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "ref",
+            "value": 3,
+            "until": "encounter",
+            "group": "tr.slaught.ref"
+          },
+          {
+            "op": "mod",
+            "stat": "skill.spot",
+            "value": 3,
+            "until": "encounter",
+            "group": "tr.slaught.spot"
+          },
+          {
+            "op": "mod",
+            "stat": "skill.listen",
+            "value": 3,
+            "until": "encounter",
+            "group": "tr.slaught.listen"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Slaught / Onslaught Reflex Stimulant (TL10^ consumable)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 206 (Hyper-reflex combat drug): equipment (0 pts); grants +3 Basic Speed/DX-reflex and +3 Perception for 2d10 minutes, followed by HT roll or -4 DX/Per crash for 1d5 hours."
+    },
+    "basis": [
+      "Queue rank 218. Dark Heresy — Core Rulebook, PDF p. 149. Cost 75 Thrones, Scarce. +3 Agility Bonus and +3 Perception Bonus for 2d10 minutes; on expiry Toughness Test or -20 Agility/Perception for 1d5 hours.",
+      "Tier 5 (baseline): Scarce neural reflex stimulant.",
+      "3.5e binding: 1-dose consumable granting +3 Reflex and +3 Spot/Listen for the encounter."
+    ],
+    "omitted": [
+      "Pre-initiative +3 Initiative boost, 2d10-minute post-combat duration, and post-expiry Toughness Test or -20 Agility/Perception crash for 1d5 hours"
+    ]
   },
-  "gurps": {
-   "trait": "Stimm Painkiller / Combat Stimulant (TL10^ consumable)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 206: equipment (0 pts); grants High Pain Threshold and stun immunity for 3d10 turns, followed by -4 ST/HT/DX crash for 1 hour."
+  "wh40krp_gear|Only War — Core Rulebook|Slaught": {
+    "sha256": [
+      "04daa71b3b81908a5ca86419a9b4a8f629cb2f9d19424e8437de210c999b973c"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "pools": {
+      "slaught_doses": {
+        "max": 1
+      }
+    },
+    "rules": {
+      "Slaught": {
+        "time": "main",
+        "manual": true,
+        "cost": {
+          "slaught_doses": 1
+        },
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "ref",
+            "value": 3,
+            "until": "encounter",
+            "group": "tr.slaught.ref"
+          },
+          {
+            "op": "mod",
+            "stat": "skill.spot",
+            "value": 3,
+            "until": "encounter",
+            "group": "tr.slaught.spot"
+          },
+          {
+            "op": "mod",
+            "stat": "skill.listen",
+            "value": 3,
+            "until": "encounter",
+            "group": "tr.slaught.listen"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Slaught / Onslaught Reflex Stimulant (TL10^ consumable)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 206 (Hyper-reflex combat drug): equipment (0 pts); grants +3 Basic Speed/DX-reflex and +3 Perception for 2d10 minutes, followed by HT roll or -4 DX/Per crash for 1d5 hours."
+    },
+    "basis": [
+      "Queue rank 219. Only War — Core Rulebook, PDF p. 199. Scarce. +3 Agility Bonus and +3 Perception Bonus for 2d10 minutes; on expiry Toughness Test or -20 Agility/Perception for 1d5 hours.",
+      "Tier 5 (baseline): Scarce neural reflex stimulant.",
+      "3.5e binding: 1-dose consumable granting +3 Reflex and +3 Spot/Listen for the encounter."
+    ],
+    "omitted": [
+      "Pre-initiative +3 Initiative boost, 2d10-minute post-combat duration, and post-expiry Toughness Test or -20 Agility/Perception crash for 1d5 hours"
+    ]
   },
-  "basis": [
-   "Queue rank 228. Dark Heresy — Core Rulebook, PDF p. 149. Cost 20 Thrones, Average. Lasts 3d10 rounds; ignores characteristic penalties from Damage/Critical Damage and cannot be Stunned; -20 S/T/Ag for 1 hour on expiry.",
-   "Tier 5 (baseline): Average availability standard Imperial combat stimulant."
-  ],
-  "omitted": [
-   "3d10-round active stun immunity and wound-penalty suppression, plus 1-hour post-expiry -20 S/T/Ag crash"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Stimm": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "60e181ebc5359ee7ec13c730ce970244bf6f048fa7eb89e3fe59d26bbdc3b128"
-  ],
-  "record": {
-   "name": "Stimm",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "199",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Consumable combat painkiller lasting 3d10 rounds: ignores characteristic penalties from Damage/Critical Damage and grants immunity to Stunned; on expiry suffers -4 (-20%) to Strength, Toughness/Con, and Agility/Dex checks for 1 hour."
-   ],
-   "fields": {
-    "duration_rounds": "3d10",
-    "immune_to_stunned": true,
-    "crash_penalty_pct": -20,
-    "crash_duration_hours": 1
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Stimm",
-    "sha256": "60e181ebc5359ee7ec13c730ce970244bf6f048fa7eb89e3fe59d26bbdc3b128"
-   }
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Slaught": {
+    "sha256": [
+      "ca01417c9a9cae35156ea4666d9f6d97dbadf1caab89bfc14b57442189bc693e"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "pools": {
+      "slaught_doses": {
+        "max": 1
+      }
+    },
+    "rules": {
+      "Slaught": {
+        "time": "main",
+        "manual": true,
+        "cost": {
+          "slaught_doses": 1
+        },
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "ref",
+            "value": 3,
+            "until": "encounter",
+            "group": "tr.slaught.ref"
+          },
+          {
+            "op": "mod",
+            "stat": "skill.spot",
+            "value": 3,
+            "until": "encounter",
+            "group": "tr.slaught.spot"
+          },
+          {
+            "op": "mod",
+            "stat": "skill.listen",
+            "value": 3,
+            "until": "encounter",
+            "group": "tr.slaught.listen"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Slaught / Onslaught Reflex Stimulant (TL10^ consumable)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 206 (Hyper-reflex combat drug): equipment (0 pts); grants +3 Basic Speed/DX-reflex and +3 Perception for 2d10 minutes, followed by HT roll or -4 DX/Per crash for 1d5 hours."
+    },
+    "basis": [
+      "Queue rank 220. Rogue Trader — Core Rulebook, PDF p. 143. Scarce. +3 Agility Bonus and +3 Perception Bonus for 2d10 minutes; on expiry Toughness Test or -20 Agility/Perception for 1d5 hours.",
+      "Tier 5 (baseline): Scarce neural reflex stimulant.",
+      "3.5e binding: 1-dose consumable granting +3 Reflex and +3 Spot/Listen for the encounter."
+    ],
+    "omitted": [
+      "Pre-initiative +3 Initiative boost, 2d10-minute post-combat duration, and post-expiry Toughness Test or -20 Agility/Perception crash for 1d5 hours"
+    ]
   },
-  "gurps": {
-   "trait": "Stimm Painkiller / Combat Stimulant (TL10^ consumable)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 206: equipment (0 pts); grants High Pain Threshold and stun immunity for 3d10 turns, followed by -4 ST/HT/DX crash for 1 hour."
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Stimm": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "324db25d8206fbcc6d571b657364afb40ec8067074ffe3780ba7676e9c768a68"
+    ],
+    "record": {
+      "name": "Stimm",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "149",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Consumable combat painkiller lasting 3d10 rounds: ignores characteristic penalties from Damage/Critical Damage and grants immunity to Stunned; on expiry suffers -4 (-20%) to Strength, Toughness/Con, and Agility/Dex checks for 1 hour."
+      ],
+      "fields": {
+        "duration_rounds": "3d10",
+        "immune_to_stunned": true,
+        "crash_penalty_pct": -20,
+        "crash_duration_hours": 1
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Stimm",
+        "sha256": "324db25d8206fbcc6d571b657364afb40ec8067074ffe3780ba7676e9c768a68"
+      }
+    },
+    "gurps": {
+      "trait": "Stimm Painkiller / Combat Stimulant (TL10^ consumable)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 206: equipment (0 pts); grants High Pain Threshold and stun immunity for 3d10 turns, followed by -4 ST/HT/DX crash for 1 hour."
+    },
+    "basis": [
+      "Queue rank 228. Dark Heresy — Core Rulebook, PDF p. 149. Cost 20 Thrones, Average. Lasts 3d10 rounds; ignores characteristic penalties from Damage/Critical Damage and cannot be Stunned; -20 S/T/Ag for 1 hour on expiry.",
+      "Tier 5 (baseline): Average availability standard Imperial combat stimulant."
+    ],
+    "omitted": [
+      "3d10-round active stun immunity and wound-penalty suppression, plus 1-hour post-expiry -20 S/T/Ag crash"
+    ]
   },
-  "basis": [
-   "Queue rank 229. Only War — Core Rulebook, PDF p. 199. Average. Lasts 3d10 rounds; ignores characteristic penalties from Damage/Critical Damage and cannot be Stunned; -20 S/T/Ag for 1 hour on expiry.",
-   "Tier 5 (baseline): Average availability standard Imperial combat stimulant."
-  ],
-  "omitted": [
-   "3d10-round active stun immunity and wound-penalty suppression, plus 1-hour post-expiry -20 S/T/Ag crash"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Stimm": {
-  "kind": "noncombat",
-  "tier": 5,
-  "sha256": [
-   "302fa208bfcf5b96a597cc97c341ea2d3ac8a35899fbf5801e29320bad344c98"
-  ],
-  "record": {
-   "name": "Stimm",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "143",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Consumable combat painkiller lasting 3d10 rounds: ignores characteristic penalties from Damage/Critical Damage and grants immunity to Stunned; on expiry suffers -4 (-20%) to Strength, Toughness/Con, and Agility/Dex checks for 1 hour."
-   ],
-   "fields": {
-    "duration_rounds": "3d10",
-    "immune_to_stunned": true,
-    "crash_penalty_pct": -20,
-    "crash_duration_hours": 1
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Stimm",
-    "sha256": "302fa208bfcf5b96a597cc97c341ea2d3ac8a35899fbf5801e29320bad344c98"
-   }
+  "wh40krp_gear|Only War — Core Rulebook|Stimm": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "60e181ebc5359ee7ec13c730ce970244bf6f048fa7eb89e3fe59d26bbdc3b128"
+    ],
+    "record": {
+      "name": "Stimm",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "199",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Consumable combat painkiller lasting 3d10 rounds: ignores characteristic penalties from Damage/Critical Damage and grants immunity to Stunned; on expiry suffers -4 (-20%) to Strength, Toughness/Con, and Agility/Dex checks for 1 hour."
+      ],
+      "fields": {
+        "duration_rounds": "3d10",
+        "immune_to_stunned": true,
+        "crash_penalty_pct": -20,
+        "crash_duration_hours": 1
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Stimm",
+        "sha256": "60e181ebc5359ee7ec13c730ce970244bf6f048fa7eb89e3fe59d26bbdc3b128"
+      }
+    },
+    "gurps": {
+      "trait": "Stimm Painkiller / Combat Stimulant (TL10^ consumable)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 206: equipment (0 pts); grants High Pain Threshold and stun immunity for 3d10 turns, followed by -4 ST/HT/DX crash for 1 hour."
+    },
+    "basis": [
+      "Queue rank 229. Only War — Core Rulebook, PDF p. 199. Average. Lasts 3d10 rounds; ignores characteristic penalties from Damage/Critical Damage and cannot be Stunned; -20 S/T/Ag for 1 hour on expiry.",
+      "Tier 5 (baseline): Average availability standard Imperial combat stimulant."
+    ],
+    "omitted": [
+      "3d10-round active stun immunity and wound-penalty suppression, plus 1-hour post-expiry -20 S/T/Ag crash"
+    ]
   },
-  "gurps": {
-   "trait": "Stimm Painkiller / Combat Stimulant (TL10^ consumable)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 206: equipment (0 pts); grants High Pain Threshold and stun immunity for 3d10 turns, followed by -4 ST/HT/DX crash for 1 hour."
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Stimm": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "302fa208bfcf5b96a597cc97c341ea2d3ac8a35899fbf5801e29320bad344c98"
+    ],
+    "record": {
+      "name": "Stimm",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "143",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Consumable combat painkiller lasting 3d10 rounds: ignores characteristic penalties from Damage/Critical Damage and grants immunity to Stunned; on expiry suffers -4 (-20%) to Strength, Toughness/Con, and Agility/Dex checks for 1 hour."
+      ],
+      "fields": {
+        "duration_rounds": "3d10",
+        "immune_to_stunned": true,
+        "crash_penalty_pct": -20,
+        "crash_duration_hours": 1
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Stimm",
+        "sha256": "302fa208bfcf5b96a597cc97c341ea2d3ac8a35899fbf5801e29320bad344c98"
+      }
+    },
+    "gurps": {
+      "trait": "Stimm Painkiller / Combat Stimulant (TL10^ consumable)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 206: equipment (0 pts); grants High Pain Threshold and stun immunity for 3d10 turns, followed by -4 ST/HT/DX crash for 1 hour."
+    },
+    "basis": [
+      "Queue rank 230. Rogue Trader — Core Rulebook, PDF p. 143. Average. Lasts 3d10 rounds; ignores characteristic penalties from Damage/Critical Damage and cannot be Stunned; -20 S/T/Ag for 1 hour on expiry.",
+      "Tier 5 (baseline): Average availability standard Imperial combat stimulant."
+    ],
+    "omitted": [
+      "3d10-round active stun immunity and wound-penalty suppression, plus 1-hour post-expiry -20 S/T/Ag crash"
+    ]
   },
-  "basis": [
-   "Queue rank 230. Rogue Trader — Core Rulebook, PDF p. 143. Average. Lasts 3d10 rounds; ignores characteristic penalties from Damage/Critical Damage and cannot be Stunned; -20 S/T/Ag for 1 hour on expiry.",
-   "Tier 5 (baseline): Average availability standard Imperial combat stimulant."
-  ],
-  "omitted": [
-   "3d10-round active stun immunity and wound-penalty suppression, plus 1-hour post-expiry -20 S/T/Ag crash"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Obscura": {
-  "kind": "noncombat",
-  "tier": 6,
-  "sha256": [
-   "828aece419ba61df5be9b0202636813e81c5d38fd4fae455b6ff58be11c121f4"
-  ],
-  "record": {
-   "name": "Obscura",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "149",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Illicit narcotic inducing a dream-like hallucinogenic state for 1d5 hours (counts as Hallucinogen Grenade if forced into combat), followed by 1d10 hours of deep depression unless another dose is taken."
-   ],
-   "fields": {
-    "duration_hours": "1d5",
-    "crash_depression_hours": "1d10",
-    "combat_effect": "hallucinogen_grenade"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Obscura",
-    "sha256": "828aece419ba61df5be9b0202636813e81c5d38fd4fae455b6ff58be11c121f4"
-   }
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Obscura": {
+    "kind": "noncombat",
+    "tier": 6,
+    "sha256": [
+      "828aece419ba61df5be9b0202636813e81c5d38fd4fae455b6ff58be11c121f4"
+    ],
+    "record": {
+      "name": "Obscura",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "149",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Illicit narcotic inducing a dream-like hallucinogenic state for 1d5 hours (counts as Hallucinogen Grenade if forced into combat), followed by 1d10 hours of deep depression unless another dose is taken."
+      ],
+      "fields": {
+        "duration_hours": "1d5",
+        "crash_depression_hours": "1d10",
+        "combat_effect": "hallucinogen_grenade"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Obscura",
+        "sha256": "828aece419ba61df5be9b0202636813e81c5d38fd4fae455b6ff58be11c121f4"
+      }
+    },
+    "gurps": {
+      "trait": "Obscura Narcotic (TL9^ illicit consumable)",
+      "points": 0,
+      "note": "GURPS Basic Set B440 (Narcotics/Hallucinogens): equipment (0 pts); 1d5 hours Euphoria/Hallucinating, followed by 1d10 hours Severe Depression."
+    },
+    "basis": [
+      "Queue rank 164. Dark Heresy — Core Rulebook, PDF p. 149. Cost 285 Thrones, Rare. Dream-like state for 1d5 hours (Hallucinogen Grenade effects in combat), then 1d10 hours deep depression.",
+      "Tier 6 (mundane/illicit consumable): non-enhancing recreational narcotic."
+    ],
+    "omitted": [
+      "Hallucinogen Grenade table effects if forced into combat and 1d10-hour withdrawal depression"
+    ]
   },
-  "gurps": {
-   "trait": "Obscura Narcotic (TL9^ illicit consumable)",
-   "points": 0,
-   "note": "GURPS Basic Set B440 (Narcotics/Hallucinogens): equipment (0 pts); 1d5 hours Euphoria/Hallucinating, followed by 1d10 hours Severe Depression."
+  "wh40krp_gear|Only War — Core Rulebook|Obscura": {
+    "kind": "noncombat",
+    "tier": 6,
+    "sha256": [
+      "5ed498fda825a72aff6b9ae059f1d12b984ac2db648358a8e1c818b586bef9f7"
+    ],
+    "record": {
+      "name": "Obscura",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "199",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Illicit narcotic inducing a dream-like hallucinogenic state for 1d5 hours (counts as Hallucinogen Grenade if forced into combat), followed by 1d10 hours of deep depression unless another dose is taken."
+      ],
+      "fields": {
+        "duration_hours": "1d5",
+        "crash_depression_hours": "1d10",
+        "combat_effect": "hallucinogen_grenade"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Obscura",
+        "sha256": "5ed498fda825a72aff6b9ae059f1d12b984ac2db648358a8e1c818b586bef9f7"
+      }
+    },
+    "gurps": {
+      "trait": "Obscura Narcotic (TL9^ illicit consumable)",
+      "points": 0,
+      "note": "GURPS Basic Set B440 (Narcotics/Hallucinogens): equipment (0 pts); 1d5 hours Euphoria/Hallucinating, followed by 1d10 hours Severe Depression."
+    },
+    "basis": [
+      "Queue rank 165. Only War — Core Rulebook, PDF p. 199. Rare. Dream-like state for 1d5 hours (Hallucinogen Grenade effects in combat), then 1d10 hours deep depression.",
+      "Tier 6 (mundane/illicit consumable): non-enhancing recreational narcotic."
+    ],
+    "omitted": [
+      "Hallucinogen Grenade table effects if forced into combat and 1d10-hour withdrawal depression"
+    ]
   },
-  "basis": [
-   "Queue rank 164. Dark Heresy — Core Rulebook, PDF p. 149. Cost 285 Thrones, Rare. Dream-like state for 1d5 hours (Hallucinogen Grenade effects in combat), then 1d10 hours deep depression.",
-   "Tier 6 (mundane/illicit consumable): non-enhancing recreational narcotic."
-  ],
-  "omitted": [
-   "Hallucinogen Grenade table effects if forced into combat and 1d10-hour withdrawal depression"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Obscura": {
-  "kind": "noncombat",
-  "tier": 6,
-  "sha256": [
-   "5ed498fda825a72aff6b9ae059f1d12b984ac2db648358a8e1c818b586bef9f7"
-  ],
-  "record": {
-   "name": "Obscura",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "199",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Illicit narcotic inducing a dream-like hallucinogenic state for 1d5 hours (counts as Hallucinogen Grenade if forced into combat), followed by 1d10 hours of deep depression unless another dose is taken."
-   ],
-   "fields": {
-    "duration_hours": "1d5",
-    "crash_depression_hours": "1d10",
-    "combat_effect": "hallucinogen_grenade"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Obscura",
-    "sha256": "5ed498fda825a72aff6b9ae059f1d12b984ac2db648358a8e1c818b586bef9f7"
-   }
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Obscura": {
+    "kind": "noncombat",
+    "tier": 6,
+    "sha256": [
+      "7ae1a530a83acb8082c1d55ce7b543230a11a8f4bc55c5a15ac4ca0b07d58754"
+    ],
+    "record": {
+      "name": "Obscura",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "143",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Illicit narcotic inducing a dream-like hallucinogenic state for 1d5 hours (counts as Hallucinogen Grenade if forced into combat), followed by 1d10 hours of deep depression unless another dose is taken."
+      ],
+      "fields": {
+        "duration_hours": "1d5",
+        "crash_depression_hours": "1d10",
+        "combat_effect": "hallucinogen_grenade"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Obscura",
+        "sha256": "7ae1a530a83acb8082c1d55ce7b543230a11a8f4bc55c5a15ac4ca0b07d58754"
+      }
+    },
+    "gurps": {
+      "trait": "Obscura Narcotic (TL9^ illicit consumable)",
+      "points": 0,
+      "note": "GURPS Basic Set B440 (Narcotics/Hallucinogens): equipment (0 pts); 1d5 hours Euphoria/Hallucinating, followed by 1d10 hours Severe Depression."
+    },
+    "basis": [
+      "Queue rank 166. Rogue Trader — Core Rulebook, PDF p. 143. Rare. Dream-like state for 1d5 hours (Hallucinogen Grenade effects in combat), then 1d10 hours deep depression.",
+      "Tier 6 (mundane/illicit consumable): non-enhancing recreational narcotic."
+    ],
+    "omitted": [
+      "Hallucinogen Grenade table effects if forced into combat and 1d10-hour withdrawal depression"
+    ]
   },
-  "gurps": {
-   "trait": "Obscura Narcotic (TL9^ illicit consumable)",
-   "points": 0,
-   "note": "GURPS Basic Set B440 (Narcotics/Hallucinogens): equipment (0 pts); 1d5 hours Euphoria/Hallucinating, followed by 1d10 hours Severe Depression."
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Spook": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "fe3a90caf9d655e65197b67220bd243c7f76fd50da23aea07c0826607ca7ea4a"
+    ],
+    "record": {
+      "name": "Spook",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "149",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Warp-reactive psychic drug: non-psykers must pass a Challenging (+0) Willpower Test or gain 1d5 Insanity Points, gaining a temporary minor psychic power on success; psykers gain temporary Psy Rating boost with heightened Perils risk."
+      ],
+      "fields": {
+        "non_psyker_wp_fail_insanity": "1d5",
+        "grants_temporary_psychic_effect": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Spook",
+        "sha256": "fe3a90caf9d655e65197b67220bd243c7f76fd50da23aea07c0826607ca7ea4a"
+      }
+    },
+    "gurps": {
+      "trait": "Spook Warp-Psychic Enhancer (TL10^ illicit consumable)",
+      "points": 0,
+      "note": "GURPS Psionic Powers / Ultra-Tech: equipment (0 pts); temporary Psi Talent boost or minor latent psi power at risk of Fright Check / corruption."
+    },
+    "basis": [
+      "Queue rank 225. Dark Heresy — Core Rulebook, PDF p. 149. Cost 395 Thrones, Rare. Non-psyker passes Willpower Test (else 1d5 Insanity) to manifest temporary psychic power; augments existing psykers.",
+      "Tier 4 (competent): Rare warp-reactive drug."
+    ],
+    "omitted": [
+      "Temporary psychic power/Psy Rating grant, 1d5 Insanity Willpower Test, and Perils of the Warp modifier"
+    ]
   },
-  "basis": [
-   "Queue rank 165. Only War — Core Rulebook, PDF p. 199. Rare. Dream-like state for 1d5 hours (Hallucinogen Grenade effects in combat), then 1d10 hours deep depression.",
-   "Tier 6 (mundane/illicit consumable): non-enhancing recreational narcotic."
-  ],
-  "omitted": [
-   "Hallucinogen Grenade table effects if forced into combat and 1d10-hour withdrawal depression"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Obscura": {
-  "kind": "noncombat",
-  "tier": 6,
-  "sha256": [
-   "7ae1a530a83acb8082c1d55ce7b543230a11a8f4bc55c5a15ac4ca0b07d58754"
-  ],
-  "record": {
-   "name": "Obscura",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "143",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Illicit narcotic inducing a dream-like hallucinogenic state for 1d5 hours (counts as Hallucinogen Grenade if forced into combat), followed by 1d10 hours of deep depression unless another dose is taken."
-   ],
-   "fields": {
-    "duration_hours": "1d5",
-    "crash_depression_hours": "1d10",
-    "combat_effect": "hallucinogen_grenade"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Obscura",
-    "sha256": "7ae1a530a83acb8082c1d55ce7b543230a11a8f4bc55c5a15ac4ca0b07d58754"
-   }
+  "wh40krp_gear|Only War — Core Rulebook|Spook": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "e27333267e4a8b39fd1e37e2ec2ded30eba64580f990168dc7880cafa6d7446e"
+    ],
+    "record": {
+      "name": "Spook",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "199",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Warp-reactive psychic drug: non-psykers must pass a Challenging (+0) Willpower Test or gain 1d5 Insanity Points, gaining a temporary minor psychic power on success; psykers gain temporary Psy Rating boost with heightened Perils risk."
+      ],
+      "fields": {
+        "non_psyker_wp_fail_insanity": "1d5",
+        "grants_temporary_psychic_effect": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Spook",
+        "sha256": "e27333267e4a8b39fd1e37e2ec2ded30eba64580f990168dc7880cafa6d7446e"
+      }
+    },
+    "gurps": {
+      "trait": "Spook Warp-Psychic Enhancer (TL10^ illicit consumable)",
+      "points": 0,
+      "note": "GURPS Psionic Powers / Ultra-Tech: equipment (0 pts); temporary Psi Talent boost or minor latent psi power at risk of Fright Check / corruption."
+    },
+    "basis": [
+      "Queue rank 226. Only War — Core Rulebook, PDF p. 199. Rare. Non-psyker passes Willpower Test (else 1d5 Insanity) to manifest temporary psychic power; augments existing psykers.",
+      "Tier 4 (competent): Rare warp-reactive drug."
+    ],
+    "omitted": [
+      "Temporary psychic power/Psy Rating grant, 1d5 Insanity Willpower Test, and Perils of the Warp modifier"
+    ]
   },
-  "gurps": {
-   "trait": "Obscura Narcotic (TL9^ illicit consumable)",
-   "points": 0,
-   "note": "GURPS Basic Set B440 (Narcotics/Hallucinogens): equipment (0 pts); 1d5 hours Euphoria/Hallucinating, followed by 1d10 hours Severe Depression."
+  "wh40krp_gear|Black Crusade — Core Rulebook|Jump Pack": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "a12d1edd507a1c7ca7ed77ae3d74a331b35a8bd842fca6831ec1f1d83931bac3"
+    ],
+    "record": {
+      "name": "Jump Pack",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "189",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "Powered thruster backpack (25 kg; requires Operate (Aeronautica)): safe descent from any height, unlimited short thruster jumps up to double base move, or short-duration powered flight (Flyer 12 / ~60 ft fly speed for up to ~1 minute)."
+      ],
+      "fields": {
+        "weight_kg": 25,
+        "required_skill": "Operate (Aeronautica)",
+        "safe_descent": true,
+        "burst_flight_minutes": 1
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Jump Pack",
+        "sha256": "a12d1edd507a1c7ca7ed77ae3d74a331b35a8bd842fca6831ec1f1d83931bac3"
+      }
+    },
+    "gurps": {
+      "trait": "Jump Pack (TL10^ thruster flight harness, 55 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 227 (Jet Pack / Thruster Pack): equipment (0 pts); safe descent, Super Jump bursts, and ~1 minute powered Flight."
+    },
+    "basis": [
+      "Queue rank 125. Black Crusade — Core Rulebook, PDF p. 189. 25 kg, Rare. Requires Operate (Aeronautica); safe fall from any height, short jumps up to 2x Base Movement, or ~1-minute sustained Flyer burst.",
+      "Tier 4 (competent): Rare assault-troop mobility wargear."
+    ],
+    "omitted": [
+      "3D vertical jump-pack flight, Flyer (12) 1-minute burst fuel tracking, and Operate/Pilot mishap rolls"
+    ]
   },
-  "basis": [
-   "Queue rank 166. Rogue Trader — Core Rulebook, PDF p. 143. Rare. Dream-like state for 1d5 hours (Hallucinogen Grenade effects in combat), then 1d10 hours deep depression.",
-   "Tier 6 (mundane/illicit consumable): non-enhancing recreational narcotic."
-  ],
-  "omitted": [
-   "Hallucinogen Grenade table effects if forced into combat and 1d10-hour withdrawal depression"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Spook": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "fe3a90caf9d655e65197b67220bd243c7f76fd50da23aea07c0826607ca7ea4a"
-  ],
-  "record": {
-   "name": "Spook",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "149",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Warp-reactive psychic drug: non-psykers must pass a Challenging (+0) Willpower Test or gain 1d5 Insanity Points, gaining a temporary minor psychic power on success; psykers gain temporary Psy Rating boost with heightened Perils risk."
-   ],
-   "fields": {
-    "non_psyker_wp_fail_insanity": "1d5",
-    "grants_temporary_psychic_effect": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Spook",
-    "sha256": "fe3a90caf9d655e65197b67220bd243c7f76fd50da23aea07c0826607ca7ea4a"
-   }
+  "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Jump Pack": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "33e445bd8b0564e26484df9b1715743a7f6bb49fe81e7c9e58f32253e945516e"
+    ],
+    "record": {
+      "name": "Jump Pack",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — The Inquisitor's Handbook",
+      "page": "166",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "Powered thruster backpack (25 kg; requires Pilot (Jump Pack)): safe descent from any height, unlimited short thruster jumps up to double base move, or short-duration powered flight (Flyer 12 / ~60 ft fly speed for up to ~1 minute)."
+      ],
+      "fields": {
+        "weight_kg": 25,
+        "required_skill": "Pilot (Jump Pack)",
+        "safe_descent": true,
+        "burst_flight_minutes": 1
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — The Inquisitor's Handbook",
+        "name": "Jump Pack",
+        "sha256": "33e445bd8b0564e26484df9b1715743a7f6bb49fe81e7c9e58f32253e945516e"
+      }
+    },
+    "gurps": {
+      "trait": "Jump Pack (TL10^ thruster flight harness, 55 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 227 (Jet Pack / Thruster Pack): equipment (0 pts); safe descent, Super Jump bursts, and ~1 minute powered Flight."
+    },
+    "basis": [
+      "Queue rank 126. Dark Heresy — The Inquisitor's Handbook, PDF p. 166. Cost 2,000 Thrones, 25 kg, Rare. Requires Pilot (Jump Pack); safe fall from any height, short jumps up to 2x Base Movement, or ~1-minute sustained Flyer burst.",
+      "Tier 4 (competent): Rare assault-troop mobility wargear."
+    ],
+    "omitted": [
+      "3D vertical jump-pack flight, Flyer (12) 1-minute burst fuel tracking, and Operate/Pilot mishap rolls"
+    ]
   },
-  "gurps": {
-   "trait": "Spook Warp-Psychic Enhancer (TL10^ illicit consumable)",
-   "points": 0,
-   "note": "GURPS Psionic Powers / Ultra-Tech: equipment (0 pts); temporary Psi Talent boost or minor latent psi power at risk of Fright Check / corruption."
+  "wh40krp_gear|Black Crusade — Core Rulebook|Grav Chute": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "2e650f92f716d8422ef073ce08794013fe2b72d1f2809472b844a2bfd761cd6c"
+    ],
+    "record": {
+      "name": "Grav Chute",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "189",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "Gravitic suspensor drop-pack (15 kg): enables safe guided descent from any height (like Feather Fall in 3.5e); edition activation/control tests and RT 1-minute hover preserved in fields."
+      ],
+      "fields": {
+        "weight_kg": 15,
+        "safe_descent": true,
+        "requires_control_test": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Grav Chute",
+        "sha256": "2e650f92f716d8422ef073ce08794013fe2b72d1f2809472b844a2bfd761cd6c"
+      }
+    },
+    "gurps": {
+      "trait": "Grav Chute (TL10^ contragrav drop harness, 33 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 227 (Grav Chute / Contragrav Belt): equipment (0 pts); negates falling damage from orbital/aerial drops."
+    },
+    "basis": [
+      "Queue rank 103. Black Crusade — Core Rulebook, PDF p. 189. 15 kg, Rare. Auto-activates at altitude (1 on d10 fails -> +10 Ag or +20 Operate (Aeronautica) per 100 m fallen; 50 m activation).",
+      "Tier 4 (competent): Rare airborne drop equipment."
+    ],
+    "omitted": [
+      "Falling damage negation, altitude/hover timing, and BC/OW activation or Operate (Aeronautica) failure distance"
+    ]
   },
-  "basis": [
-   "Queue rank 225. Dark Heresy — Core Rulebook, PDF p. 149. Cost 395 Thrones, Rare. Non-psyker passes Willpower Test (else 1d5 Insanity) to manifest temporary psychic power; augments existing psykers.",
-   "Tier 4 (competent): Rare warp-reactive drug."
-  ],
-  "omitted": [
-   "Temporary psychic power/Psy Rating grant, 1d5 Insanity Willpower Test, and Perils of the Warp modifier"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Spook": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "e27333267e4a8b39fd1e37e2ec2ded30eba64580f990168dc7880cafa6d7446e"
-  ],
-  "record": {
-   "name": "Spook",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "199",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Warp-reactive psychic drug: non-psykers must pass a Challenging (+0) Willpower Test or gain 1d5 Insanity Points, gaining a temporary minor psychic power on success; psykers gain temporary Psy Rating boost with heightened Perils risk."
-   ],
-   "fields": {
-    "non_psyker_wp_fail_insanity": "1d5",
-    "grants_temporary_psychic_effect": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Spook",
-    "sha256": "e27333267e4a8b39fd1e37e2ec2ded30eba64580f990168dc7880cafa6d7446e"
-   }
+  "wh40krp_gear|Only War — Core Rulebook|Grav Chute": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "df0a2fcb7978a45a5565e465b0bc52190308984e49cb1d97bc212e142ce2d7e5"
+    ],
+    "record": {
+      "name": "Grav Chute",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "202",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "Gravitic suspensor drop-pack (15 kg): enables safe guided descent from any height (like Feather Fall in 3.5e); edition activation/control tests and RT 1-minute hover preserved in fields."
+      ],
+      "fields": {
+        "weight_kg": 15,
+        "safe_descent": true,
+        "requires_control_test": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Grav Chute",
+        "sha256": "df0a2fcb7978a45a5565e465b0bc52190308984e49cb1d97bc212e142ce2d7e5"
+      }
+    },
+    "gurps": {
+      "trait": "Grav Chute (TL10^ contragrav drop harness, 33 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 227 (Grav Chute / Contragrav Belt): equipment (0 pts); negates falling damage from orbital/aerial drops."
+    },
+    "basis": [
+      "Queue rank 105. Only War — Core Rulebook, PDF p. 202. 15 kg, Rare. Challenging (+0) Agility or Routine (+20) Operate (Aeronautica) for safe guided fall from any height; else counts as falling 2 m per DoF.",
+      "Tier 4 (competent): Rare airborne drop equipment."
+    ],
+    "omitted": [
+      "Falling damage negation, altitude/hover timing, and BC/OW activation or Operate (Aeronautica) failure distance"
+    ]
   },
-  "gurps": {
-   "trait": "Spook Warp-Psychic Enhancer (TL10^ illicit consumable)",
-   "points": 0,
-   "note": "GURPS Psionic Powers / Ultra-Tech: equipment (0 pts); temporary Psi Talent boost or minor latent psi power at risk of Fright Check / corruption."
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Grav Chute": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "152927decb27d832a42b79dbb9af1e3fe7cc3c53f86cd14298cd2f6a42d2399d"
+    ],
+    "record": {
+      "name": "Grav Chute",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "144",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "Gravitic suspensor drop-pack (15 kg): enables safe guided descent from any height (like Feather Fall in 3.5e); edition activation/control tests and RT 1-minute hover preserved in fields."
+      ],
+      "fields": {
+        "weight_kg": 15,
+        "safe_descent": true,
+        "requires_control_test": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Grav Chute",
+        "sha256": "152927decb27d832a42b79dbb9af1e3fe7cc3c53f86cd14298cd2f6a42d2399d"
+      }
+    },
+    "gurps": {
+      "trait": "Grav Chute (TL10^ contragrav drop harness, 33 lbs)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 227 (Grav Chute / Contragrav Belt): equipment (0 pts); negates falling damage from orbital/aerial drops."
+    },
+    "basis": [
+      "Queue rank 106. Rogue Trader — Core Rulebook, PDF p. 144. 15 kg, Rare. Safe guided fall from any height; can hover in place up to 1 minute; power supply lasts 1 hour of use.",
+      "Tier 4 (competent): Rare airborne drop equipment."
+    ],
+    "omitted": [
+      "Falling damage negation, altitude/hover timing, and BC/OW activation or Operate (Aeronautica) failure distance"
+    ]
   },
-  "basis": [
-   "Queue rank 226. Only War — Core Rulebook, PDF p. 199. Rare. Non-psyker passes Willpower Test (else 1d5 Insanity) to manifest temporary psychic power; augments existing psykers.",
-   "Tier 4 (competent): Rare warp-reactive drug."
-  ],
-  "omitted": [
-   "Temporary psychic power/Psy Rating grant, 1d5 Insanity Willpower Test, and Perils of the Warp modifier"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Jump Pack": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "a12d1edd507a1c7ca7ed77ae3d74a331b35a8bd842fca6831ec1f1d83931bac3"
-  ],
-  "record": {
-   "name": "Jump Pack",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "189",
-   "edition": "35",
-   "category": "movement",
-   "verdict": [
-    "Powered thruster backpack (25 kg; requires Operate (Aeronautica)): safe descent from any height, unlimited short thruster jumps up to double base move, or short-duration powered flight (Flyer 12 / ~60 ft fly speed for up to ~1 minute)."
-   ],
-   "fields": {
-    "weight_kg": 25,
-    "required_skill": "Operate (Aeronautica)",
-    "safe_descent": true,
-    "burst_flight_minutes": 1
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Jump Pack",
-    "sha256": "a12d1edd507a1c7ca7ed77ae3d74a331b35a8bd842fca6831ec1f1d83931bac3"
-   }
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Mind Impulse Unit": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "6cabdfaebd74391754e4f229b95bc037fda40520d3cc0fe486c5fcb68592e35f"
+    ],
+    "record": {
+      "name": "Mind Impulse Unit",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "154",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "Neural machine-interface implant (Common craftsmanship): grants +2 circumstance bonus (+10%) on Tech-Use, Pilot, Drive checks with MIU-linked machines."
+      ],
+      "fields": {
+        "linked_skill_bonus_pct": 10,
+        "linked_skill_bonus_35e": 2,
+        "linked_skills": "Tech-Use, Pilot, Drive"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Mind Impulse Unit",
+        "sha256": "6cabdfaebd74391754e4f229b95bc037fda40520d3cc0fe486c5fcb68592e35f"
+      }
+    },
+    "gurps": {
+      "trait": "Neural Interface Jack (Cable Jack, TL9^ cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 216 (Neural Jack): equipment/cyberware (0 pts when bought with cash); +2 to Electronics Operation / Piloting / Driving with compatible neural-linked vehicles and devices."
+    },
+    "basis": [
+      "Queue rank 148. Dark Heresy — Core Rulebook, PDF p. 154. Cost 1,750 Thrones, Rare. Common MIU grants +10 to Tech-Use, Pilot, or Drive Tests with MIU-linked devices.",
+      "Tier 4 (competent): Rare Mechanicus neural-link cybernetic."
+    ],
+    "omitted": [
+      "MIU-linked conditional +10 Tech-Use/Operate/Pilot/Drive checks, Poor/Good/Best craftsmanship variants, and machine-spirit communication modifiers"
+    ]
   },
-  "gurps": {
-   "trait": "Jump Pack (TL10^ thruster flight harness, 55 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 227 (Jet Pack / Thruster Pack): equipment (0 pts); safe descent, Super Jump bursts, and ~1 minute powered Flight."
+  "wh40krp_gear|Only War — Core Rulebook|Mind Impulse Unit": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "d664fbbeb2b5c2301b9c72dd8afcfb87d2b3d6cfe13d116ccb441229a6a3962a"
+    ],
+    "record": {
+      "name": "Mind Impulse Unit",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "205",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "Neural machine-interface implant (Common craftsmanship): grants +2 circumstance bonus (+10%) on Tech-Use, Operate checks with MIU-linked machines."
+      ],
+      "fields": {
+        "linked_skill_bonus_pct": 10,
+        "linked_skill_bonus_35e": 2,
+        "linked_skills": "Tech-Use, Operate"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Mind Impulse Unit",
+        "sha256": "d664fbbeb2b5c2301b9c72dd8afcfb87d2b3d6cfe13d116ccb441229a6a3962a"
+      }
+    },
+    "gurps": {
+      "trait": "Neural Interface Jack (Cable Jack, TL9^ cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 216 (Neural Jack): equipment/cyberware (0 pts when bought with cash); +2 to Electronics Operation / Piloting / Driving with compatible neural-linked vehicles and devices."
+    },
+    "basis": [
+      "Queue rank 149. Only War — Core Rulebook, PDF p. 205. Rare. Common MIU grants +10 to Tech-Use or Operate Tests with MIU-linked devices.",
+      "Tier 4 (competent): Rare Mechanicus neural-link cybernetic."
+    ],
+    "omitted": [
+      "MIU-linked conditional +10 Tech-Use/Operate/Pilot/Drive checks, Poor/Good/Best craftsmanship variants, and machine-spirit communication modifiers"
+    ]
   },
-  "basis": [
-   "Queue rank 125. Black Crusade — Core Rulebook, PDF p. 189. 25 kg, Rare. Requires Operate (Aeronautica); safe fall from any height, short jumps up to 2x Base Movement, or ~1-minute sustained Flyer burst.",
-   "Tier 4 (competent): Rare assault-troop mobility wargear."
-  ],
-  "omitted": [
-   "3D vertical jump-pack flight, Flyer (12) 1-minute burst fuel tracking, and Operate/Pilot mishap rolls"
-  ]
- },
- "wh40krp_gear|Dark Heresy — The Inquisitor's Handbook|Jump Pack": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "33e445bd8b0564e26484df9b1715743a7f6bb49fe81e7c9e58f32253e945516e"
-  ],
-  "record": {
-   "name": "Jump Pack",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — The Inquisitor's Handbook",
-   "page": "166",
-   "edition": "35",
-   "category": "movement",
-   "verdict": [
-    "Powered thruster backpack (25 kg; requires Pilot (Jump Pack)): safe descent from any height, unlimited short thruster jumps up to double base move, or short-duration powered flight (Flyer 12 / ~60 ft fly speed for up to ~1 minute)."
-   ],
-   "fields": {
-    "weight_kg": 25,
-    "required_skill": "Pilot (Jump Pack)",
-    "safe_descent": true,
-    "burst_flight_minutes": 1
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — The Inquisitor's Handbook",
-    "name": "Jump Pack",
-    "sha256": "33e445bd8b0564e26484df9b1715743a7f6bb49fe81e7c9e58f32253e945516e"
-   }
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Mind Impulse Unit": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "a29db5ff46cd771050bffabd8a80cf1a913b73981258c348ab18a29ec7a02747"
+    ],
+    "record": {
+      "name": "Mind Impulse Unit",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "153",
+      "edition": "35",
+      "category": "technical",
+      "verdict": [
+        "Neural machine-interface implant (Common craftsmanship): grants +2 circumstance bonus (+10%) on Tech-Use, Pilot, Drive checks with MIU-linked machines."
+      ],
+      "fields": {
+        "linked_skill_bonus_pct": 10,
+        "linked_skill_bonus_35e": 2,
+        "linked_skills": "Tech-Use, Pilot, Drive"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Mind Impulse Unit",
+        "sha256": "a29db5ff46cd771050bffabd8a80cf1a913b73981258c348ab18a29ec7a02747"
+      }
+    },
+    "gurps": {
+      "trait": "Neural Interface Jack (Cable Jack, TL9^ cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 216 (Neural Jack): equipment/cyberware (0 pts when bought with cash); +2 to Electronics Operation / Piloting / Driving with compatible neural-linked vehicles and devices."
+    },
+    "basis": [
+      "Queue rank 150. Rogue Trader — Core Rulebook, PDF p. 153. Rare. Common MIU grants +10 to Tech-Use, Pilot, or Drive Tests with MIU-linked devices.",
+      "Tier 4 (competent): Rare Mechanicus neural-link cybernetic."
+    ],
+    "omitted": [
+      "MIU-linked conditional +10 Tech-Use/Operate/Pilot/Drive checks, Poor/Good/Best craftsmanship variants, and machine-spirit communication modifiers"
+    ]
   },
-  "gurps": {
-   "trait": "Jump Pack (TL10^ thruster flight harness, 55 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 227 (Jet Pack / Thruster Pack): equipment (0 pts); safe descent, Super Jump bursts, and ~1 minute powered Flight."
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Cortex Implants": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "ef63c6a81e9f3dea25d50f1c75f9fabd77506f6ae037d92966bb882bf6a6a0e4"
+    ],
+    "record": {
+      "name": "Cortex Implants",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "154",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Brain-repair/augmentation cybernetic: Common implants restore brain-damaged subjects at the cost of -1d10 WS/BS/Ag/Int/Fel and +1d10 Insanity; Good/Best variants augment mental processing (Unnatural Intelligence)."
+      ],
+      "fields": {
+        "common_stat_loss": "1d10",
+        "common_insanity_gain": "1d10"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Cortex Implants",
+        "sha256": "ef63c6a81e9f3dea25d50f1c75f9fabd77506f6ae037d92966bb882bf6a6a0e4"
+      }
+    },
+    "gurps": {
+      "trait": "Neural Prosthesis / Cortex Implant (TL10^ cybernetic)",
+      "points": 0,
+      "note": "GURPS Bio-Tech / Ultra-Tech: equipment/cyberware (0 pts); Common restores severe brain trauma with attribute loss; Good/Best grants IQ/Eidetic Memory augmentation."
+    },
+    "basis": [
+      "Queue rank 51. Dark Heresy — Core Rulebook, PDF p. 154. Cost 5,000 Thrones, Very Rare. Common restores damaged brain (-1d10 WS/BS/Ag/Int/Fel, +1d10 Insanity); Poor creates servitor; Good/Best augments cognition.",
+      "Tier 3 (heroic): Very Rare high-grade neural cybernetic."
+    ],
+    "omitted": [
+      "Permanent characteristic restoration/loss, 1d10 Insanity gain, and Good/Best craftsmanship Unnatural Intelligence variants"
+    ]
   },
-  "basis": [
-   "Queue rank 126. Dark Heresy — The Inquisitor's Handbook, PDF p. 166. Cost 2,000 Thrones, 25 kg, Rare. Requires Pilot (Jump Pack); safe fall from any height, short jumps up to 2x Base Movement, or ~1-minute sustained Flyer burst.",
-   "Tier 4 (competent): Rare assault-troop mobility wargear."
-  ],
-  "omitted": [
-   "3D vertical jump-pack flight, Flyer (12) 1-minute burst fuel tracking, and Operate/Pilot mishap rolls"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Grav Chute": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "2e650f92f716d8422ef073ce08794013fe2b72d1f2809472b844a2bfd761cd6c"
-  ],
-  "record": {
-   "name": "Grav Chute",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "189",
-   "edition": "35",
-   "category": "movement",
-   "verdict": [
-    "Gravitic suspensor drop-pack (15 kg): enables safe guided descent from any height (like Feather Fall in 3.5e); edition activation/control tests and RT 1-minute hover preserved in fields."
-   ],
-   "fields": {
-    "weight_kg": 15,
-    "safe_descent": true,
-    "requires_control_test": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Grav Chute",
-    "sha256": "2e650f92f716d8422ef073ce08794013fe2b72d1f2809472b844a2bfd761cd6c"
-   }
+  "wh40krp_gear|Rogue Trader — Core Rulebook|Cortex Implants": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "f00d8b8628a5e06b8078fda437ef45f46a998429478a962f610ca97ab9958150"
+    ],
+    "record": {
+      "name": "Cortex Implants",
+      "family": "wh40krp_gear",
+      "book": "Rogue Trader — Core Rulebook",
+      "page": "153",
+      "edition": "35",
+      "category": "item",
+      "verdict": [
+        "Brain-repair/augmentation cybernetic: Common implants restore brain-damaged subjects at the cost of -1d10 WS/BS/Ag/Int/Fel and +1d10 Insanity; Good/Best variants augment mental processing (Unnatural Intelligence)."
+      ],
+      "fields": {
+        "common_stat_loss": "1d10",
+        "common_insanity_gain": "1d10"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Rogue Trader — Core Rulebook",
+        "name": "Cortex Implants",
+        "sha256": "f00d8b8628a5e06b8078fda437ef45f46a998429478a962f610ca97ab9958150"
+      }
+    },
+    "gurps": {
+      "trait": "Neural Prosthesis / Cortex Implant (TL10^ cybernetic)",
+      "points": 0,
+      "note": "GURPS Bio-Tech / Ultra-Tech: equipment/cyberware (0 pts); Common restores severe brain trauma with attribute loss; Good/Best grants IQ/Eidetic Memory augmentation."
+    },
+    "basis": [
+      "Queue rank 52. Rogue Trader — Core Rulebook, PDF p. 153. Very Rare. Common restores damaged brain (-1d10 WS/BS/Ag/Int/Fel, +1d10 Insanity); Poor creates servitor; Good/Best augments cognition.",
+      "Tier 3 (heroic): Very Rare high-grade neural cybernetic."
+    ],
+    "omitted": [
+      "Permanent characteristic restoration/loss, 1d10 Insanity gain, and Good/Best craftsmanship Unnatural Intelligence variants"
+    ]
   },
-  "gurps": {
-   "trait": "Grav Chute (TL10^ contragrav drop harness, 33 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 227 (Grav Chute / Contragrav Belt): equipment (0 pts); negates falling damage from orbital/aerial drops."
+  "wh40krp_gear|Black Crusade — Core Rulebook|Cybernetic Senses": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "912215bf62da26ff7e58405c281a5c6c0881e5db09859147f35494e720097569"
+    ],
+    "record": {
+      "name": "Cybernetic Senses",
+      "family": "wh40krp_gear",
+      "book": "Black Crusade — Core Rulebook",
+      "page": "193",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "Artificial replacement sensory organ (sight, hearing, smell, touch, or taste): Common restores normal human baseline with no modifier; Poor imposes -20 (-4 in 3.5e); Good grants Heightened Senses (+10 / +2 in 3.5e) for that sense."
+      ],
+      "fields": {
+        "common_modifier": 0,
+        "poor_penalty_pct": -20,
+        "good_grants_heightened_senses": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Black Crusade — Core Rulebook",
+        "name": "Cybernetic Senses",
+        "sha256": "912215bf62da26ff7e58405c281a5c6c0881e5db09859147f35494e720097569"
+      }
+    },
+    "gurps": {
+      "trait": "Bionic Sensory Prosthesis (TL9^ cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 209 (Bionic Eyes/Ears): equipment/cyberware (0 pts); Common restores baseline sense; Good adds Acute Sense +2."
+    },
+    "basis": [
+      "Queue rank 58. Black Crusade — Core Rulebook, PDF p. 193. Rare. Common duplicates normal human sense with no game effect; Poor imposes -20; Good grants Heightened Senses.",
+      "Tier 4 (competent): Rare cybernetic sensory replacement."
+    ],
+    "omitted": [
+      "Poor (-20) and Good/Best (Heightened Senses +10 / +20) craftsmanship variants and bionic organ replacement tracking"
+    ]
   },
-  "basis": [
-   "Queue rank 103. Black Crusade — Core Rulebook, PDF p. 189. 15 kg, Rare. Auto-activates at altitude (1 on d10 fails -> +10 Ag or +20 Operate (Aeronautica) per 100 m fallen; 50 m activation).",
-   "Tier 4 (competent): Rare airborne drop equipment."
-  ],
-  "omitted": [
-   "Falling damage negation, altitude/hover timing, and BC/OW activation or Operate (Aeronautica) failure distance"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Grav Chute": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "df0a2fcb7978a45a5565e465b0bc52190308984e49cb1d97bc212e142ce2d7e5"
-  ],
-  "record": {
-   "name": "Grav Chute",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "202",
-   "edition": "35",
-   "category": "movement",
-   "verdict": [
-    "Gravitic suspensor drop-pack (15 kg): enables safe guided descent from any height (like Feather Fall in 3.5e); edition activation/control tests and RT 1-minute hover preserved in fields."
-   ],
-   "fields": {
-    "weight_kg": 15,
-    "safe_descent": true,
-    "requires_control_test": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Grav Chute",
-    "sha256": "df0a2fcb7978a45a5565e465b0bc52190308984e49cb1d97bc212e142ce2d7e5"
-   }
+  "wh40krp_gear|Dark Heresy — Core Rulebook|Cybernetic Senses": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "ef046138ad06264e476c186958c9e932bca755d202013f65ed531fe2948a5152"
+    ],
+    "record": {
+      "name": "Cybernetic Senses",
+      "family": "wh40krp_gear",
+      "book": "Dark Heresy — Core Rulebook",
+      "page": "154",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "Artificial replacement sensory organ (sight, hearing, smell, touch, or taste): Common restores normal human baseline with no modifier; Poor imposes -20 (-4 in 3.5e); Good grants Heightened Senses (+10 / +2 in 3.5e) for that sense."
+      ],
+      "fields": {
+        "common_modifier": 0,
+        "poor_penalty_pct": -20,
+        "good_grants_heightened_senses": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Dark Heresy — Core Rulebook",
+        "name": "Cybernetic Senses",
+        "sha256": "ef046138ad06264e476c186958c9e932bca755d202013f65ed531fe2948a5152"
+      }
+    },
+    "gurps": {
+      "trait": "Bionic Sensory Prosthesis (TL9^ cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 209 (Bionic Eyes/Ears): equipment/cyberware (0 pts); Common restores baseline sense; Good adds Acute Sense +2."
+    },
+    "basis": [
+      "Queue rank 59. Dark Heresy — Core Rulebook, PDF p. 154. Cost 2,250 Thrones, Rare. Common duplicates normal human sense with no game effect; Poor imposes -20; Good grants Heightened Senses.",
+      "Tier 4 (competent): Rare cybernetic sensory replacement."
+    ],
+    "omitted": [
+      "Poor (-20) and Good/Best (Heightened Senses +10 / +20) craftsmanship variants and bionic organ replacement tracking"
+    ]
   },
-  "gurps": {
-   "trait": "Grav Chute (TL10^ contragrav drop harness, 33 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 227 (Grav Chute / Contragrav Belt): equipment (0 pts); negates falling damage from orbital/aerial drops."
+  "wh40krp_gear|Deathwatch — Core Rulebook|Cybernetic Senses": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "bd19cb8358eb1e4b7b3d1a2adca1f5332b04c9ff7d353b520f990df9ecbea58d"
+    ],
+    "record": {
+      "name": "Cybernetic Senses",
+      "family": "wh40krp_gear",
+      "book": "Deathwatch — Core Rulebook",
+      "page": "179",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "Artificial replacement sensory organ (sight, hearing, smell, touch, or taste): Common restores normal human baseline with no modifier; Poor imposes -20 (-4 in 3.5e); Good grants Heightened Senses (+10 / +2 in 3.5e) for that sense."
+      ],
+      "fields": {
+        "common_modifier": 0,
+        "poor_penalty_pct": -20,
+        "good_grants_heightened_senses": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Deathwatch — Core Rulebook",
+        "name": "Cybernetic Senses",
+        "sha256": "bd19cb8358eb1e4b7b3d1a2adca1f5332b04c9ff7d353b520f990df9ecbea58d"
+      }
+    },
+    "gurps": {
+      "trait": "Bionic Sensory Prosthesis (TL9^ cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 209 (Bionic Eyes/Ears): equipment/cyberware (0 pts); Common restores baseline sense; Good adds Acute Sense +2."
+    },
+    "basis": [
+      "Queue rank 60. Deathwatch — Core Rulebook, PDF p. 179. Req 15, Renown -. Common duplicates normal human sense with no game effect; Poor imposes -20; Good grants Heightened Senses.",
+      "Tier 4 (competent): Rare cybernetic sensory replacement."
+    ],
+    "omitted": [
+      "Poor (-20) and Good/Best (Heightened Senses +10 / +20) craftsmanship variants and bionic organ replacement tracking"
+    ]
   },
-  "basis": [
-   "Queue rank 105. Only War — Core Rulebook, PDF p. 202. 15 kg, Rare. Challenging (+0) Agility or Routine (+20) Operate (Aeronautica) for safe guided fall from any height; else counts as falling 2 m per DoF.",
-   "Tier 4 (competent): Rare airborne drop equipment."
-  ],
-  "omitted": [
-   "Falling damage negation, altitude/hover timing, and BC/OW activation or Operate (Aeronautica) failure distance"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Grav Chute": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "152927decb27d832a42b79dbb9af1e3fe7cc3c53f86cd14298cd2f6a42d2399d"
-  ],
-  "record": {
-   "name": "Grav Chute",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "144",
-   "edition": "35",
-   "category": "movement",
-   "verdict": [
-    "Gravitic suspensor drop-pack (15 kg): enables safe guided descent from any height (like Feather Fall in 3.5e); edition activation/control tests and RT 1-minute hover preserved in fields."
-   ],
-   "fields": {
-    "weight_kg": 15,
-    "safe_descent": true,
-    "requires_control_test": false
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Grav Chute",
-    "sha256": "152927decb27d832a42b79dbb9af1e3fe7cc3c53f86cd14298cd2f6a42d2399d"
-   }
-  },
-  "gurps": {
-   "trait": "Grav Chute (TL10^ contragrav drop harness, 33 lbs)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 227 (Grav Chute / Contragrav Belt): equipment (0 pts); negates falling damage from orbital/aerial drops."
-  },
-  "basis": [
-   "Queue rank 106. Rogue Trader — Core Rulebook, PDF p. 144. 15 kg, Rare. Safe guided fall from any height; can hover in place up to 1 minute; power supply lasts 1 hour of use.",
-   "Tier 4 (competent): Rare airborne drop equipment."
-  ],
-  "omitted": [
-   "Falling damage negation, altitude/hover timing, and BC/OW activation or Operate (Aeronautica) failure distance"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Mind Impulse Unit": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "6cabdfaebd74391754e4f229b95bc037fda40520d3cc0fe486c5fcb68592e35f"
-  ],
-  "record": {
-   "name": "Mind Impulse Unit",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "154",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "Neural machine-interface implant (Common craftsmanship): grants +2 circumstance bonus (+10%) on Tech-Use, Pilot, Drive checks with MIU-linked machines."
-   ],
-   "fields": {
-    "linked_skill_bonus_pct": 10,
-    "linked_skill_bonus_35e": 2,
-    "linked_skills": "Tech-Use, Pilot, Drive"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Mind Impulse Unit",
-    "sha256": "6cabdfaebd74391754e4f229b95bc037fda40520d3cc0fe486c5fcb68592e35f"
-   }
-  },
-  "gurps": {
-   "trait": "Neural Interface Jack (Cable Jack, TL9^ cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 216 (Neural Jack): equipment/cyberware (0 pts when bought with cash); +2 to Electronics Operation / Piloting / Driving with compatible neural-linked vehicles and devices."
-  },
-  "basis": [
-   "Queue rank 148. Dark Heresy — Core Rulebook, PDF p. 154. Cost 1,750 Thrones, Rare. Common MIU grants +10 to Tech-Use, Pilot, or Drive Tests with MIU-linked devices.",
-   "Tier 4 (competent): Rare Mechanicus neural-link cybernetic."
-  ],
-  "omitted": [
-   "MIU-linked conditional +10 Tech-Use/Operate/Pilot/Drive checks, Poor/Good/Best craftsmanship variants, and machine-spirit communication modifiers"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Mind Impulse Unit": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "d664fbbeb2b5c2301b9c72dd8afcfb87d2b3d6cfe13d116ccb441229a6a3962a"
-  ],
-  "record": {
-   "name": "Mind Impulse Unit",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "205",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "Neural machine-interface implant (Common craftsmanship): grants +2 circumstance bonus (+10%) on Tech-Use, Operate checks with MIU-linked machines."
-   ],
-   "fields": {
-    "linked_skill_bonus_pct": 10,
-    "linked_skill_bonus_35e": 2,
-    "linked_skills": "Tech-Use, Operate"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Mind Impulse Unit",
-    "sha256": "d664fbbeb2b5c2301b9c72dd8afcfb87d2b3d6cfe13d116ccb441229a6a3962a"
-   }
-  },
-  "gurps": {
-   "trait": "Neural Interface Jack (Cable Jack, TL9^ cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 216 (Neural Jack): equipment/cyberware (0 pts when bought with cash); +2 to Electronics Operation / Piloting / Driving with compatible neural-linked vehicles and devices."
-  },
-  "basis": [
-   "Queue rank 149. Only War — Core Rulebook, PDF p. 205. Rare. Common MIU grants +10 to Tech-Use or Operate Tests with MIU-linked devices.",
-   "Tier 4 (competent): Rare Mechanicus neural-link cybernetic."
-  ],
-  "omitted": [
-   "MIU-linked conditional +10 Tech-Use/Operate/Pilot/Drive checks, Poor/Good/Best craftsmanship variants, and machine-spirit communication modifiers"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Mind Impulse Unit": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "a29db5ff46cd771050bffabd8a80cf1a913b73981258c348ab18a29ec7a02747"
-  ],
-  "record": {
-   "name": "Mind Impulse Unit",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "153",
-   "edition": "35",
-   "category": "technical",
-   "verdict": [
-    "Neural machine-interface implant (Common craftsmanship): grants +2 circumstance bonus (+10%) on Tech-Use, Pilot, Drive checks with MIU-linked machines."
-   ],
-   "fields": {
-    "linked_skill_bonus_pct": 10,
-    "linked_skill_bonus_35e": 2,
-    "linked_skills": "Tech-Use, Pilot, Drive"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Mind Impulse Unit",
-    "sha256": "a29db5ff46cd771050bffabd8a80cf1a913b73981258c348ab18a29ec7a02747"
-   }
-  },
-  "gurps": {
-   "trait": "Neural Interface Jack (Cable Jack, TL9^ cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 216 (Neural Jack): equipment/cyberware (0 pts when bought with cash); +2 to Electronics Operation / Piloting / Driving with compatible neural-linked vehicles and devices."
-  },
-  "basis": [
-   "Queue rank 150. Rogue Trader — Core Rulebook, PDF p. 153. Rare. Common MIU grants +10 to Tech-Use, Pilot, or Drive Tests with MIU-linked devices.",
-   "Tier 4 (competent): Rare Mechanicus neural-link cybernetic."
-  ],
-  "omitted": [
-   "MIU-linked conditional +10 Tech-Use/Operate/Pilot/Drive checks, Poor/Good/Best craftsmanship variants, and machine-spirit communication modifiers"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Cortex Implants": {
-  "kind": "noncombat",
-  "tier": 3,
-  "sha256": [
-   "ef63c6a81e9f3dea25d50f1c75f9fabd77506f6ae037d92966bb882bf6a6a0e4"
-  ],
-  "record": {
-   "name": "Cortex Implants",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "154",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Brain-repair/augmentation cybernetic: Common implants restore brain-damaged subjects at the cost of -1d10 WS/BS/Ag/Int/Fel and +1d10 Insanity; Good/Best variants augment mental processing (Unnatural Intelligence)."
-   ],
-   "fields": {
-    "common_stat_loss": "1d10",
-    "common_insanity_gain": "1d10"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Cortex Implants",
-    "sha256": "ef63c6a81e9f3dea25d50f1c75f9fabd77506f6ae037d92966bb882bf6a6a0e4"
-   }
-  },
-  "gurps": {
-   "trait": "Neural Prosthesis / Cortex Implant (TL10^ cybernetic)",
-   "points": 0,
-   "note": "GURPS Bio-Tech / Ultra-Tech: equipment/cyberware (0 pts); Common restores severe brain trauma with attribute loss; Good/Best grants IQ/Eidetic Memory augmentation."
-  },
-  "basis": [
-   "Queue rank 51. Dark Heresy — Core Rulebook, PDF p. 154. Cost 5,000 Thrones, Very Rare. Common restores damaged brain (-1d10 WS/BS/Ag/Int/Fel, +1d10 Insanity); Poor creates servitor; Good/Best augments cognition.",
-   "Tier 3 (heroic): Very Rare high-grade neural cybernetic."
-  ],
-  "omitted": [
-   "Permanent characteristic restoration/loss, 1d10 Insanity gain, and Good/Best craftsmanship Unnatural Intelligence variants"
-  ]
- },
- "wh40krp_gear|Rogue Trader — Core Rulebook|Cortex Implants": {
-  "kind": "noncombat",
-  "tier": 3,
-  "sha256": [
-   "f00d8b8628a5e06b8078fda437ef45f46a998429478a962f610ca97ab9958150"
-  ],
-  "record": {
-   "name": "Cortex Implants",
-   "family": "wh40krp_gear",
-   "book": "Rogue Trader — Core Rulebook",
-   "page": "153",
-   "edition": "35",
-   "category": "item",
-   "verdict": [
-    "Brain-repair/augmentation cybernetic: Common implants restore brain-damaged subjects at the cost of -1d10 WS/BS/Ag/Int/Fel and +1d10 Insanity; Good/Best variants augment mental processing (Unnatural Intelligence)."
-   ],
-   "fields": {
-    "common_stat_loss": "1d10",
-    "common_insanity_gain": "1d10"
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Rogue Trader — Core Rulebook",
-    "name": "Cortex Implants",
-    "sha256": "f00d8b8628a5e06b8078fda437ef45f46a998429478a962f610ca97ab9958150"
-   }
-  },
-  "gurps": {
-   "trait": "Neural Prosthesis / Cortex Implant (TL10^ cybernetic)",
-   "points": 0,
-   "note": "GURPS Bio-Tech / Ultra-Tech: equipment/cyberware (0 pts); Common restores severe brain trauma with attribute loss; Good/Best grants IQ/Eidetic Memory augmentation."
-  },
-  "basis": [
-   "Queue rank 52. Rogue Trader — Core Rulebook, PDF p. 153. Very Rare. Common restores damaged brain (-1d10 WS/BS/Ag/Int/Fel, +1d10 Insanity); Poor creates servitor; Good/Best augments cognition.",
-   "Tier 3 (heroic): Very Rare high-grade neural cybernetic."
-  ],
-  "omitted": [
-   "Permanent characteristic restoration/loss, 1d10 Insanity gain, and Good/Best craftsmanship Unnatural Intelligence variants"
-  ]
- },
- "wh40krp_gear|Black Crusade — Core Rulebook|Cybernetic Senses": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "912215bf62da26ff7e58405c281a5c6c0881e5db09859147f35494e720097569"
-  ],
-  "record": {
-   "name": "Cybernetic Senses",
-   "family": "wh40krp_gear",
-   "book": "Black Crusade — Core Rulebook",
-   "page": "193",
-   "edition": "35",
-   "category": "sensory",
-   "verdict": [
-    "Artificial replacement sensory organ (sight, hearing, smell, touch, or taste): Common restores normal human baseline with no modifier; Poor imposes -20 (-4 in 3.5e); Good grants Heightened Senses (+10 / +2 in 3.5e) for that sense."
-   ],
-   "fields": {
-    "common_modifier": 0,
-    "poor_penalty_pct": -20,
-    "good_grants_heightened_senses": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Black Crusade — Core Rulebook",
-    "name": "Cybernetic Senses",
-    "sha256": "912215bf62da26ff7e58405c281a5c6c0881e5db09859147f35494e720097569"
-   }
-  },
-  "gurps": {
-   "trait": "Bionic Sensory Prosthesis (TL9^ cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 209 (Bionic Eyes/Ears): equipment/cyberware (0 pts); Common restores baseline sense; Good adds Acute Sense +2."
-  },
-  "basis": [
-   "Queue rank 58. Black Crusade — Core Rulebook, PDF p. 193. Rare. Common duplicates normal human sense with no game effect; Poor imposes -20; Good grants Heightened Senses.",
-   "Tier 4 (competent): Rare cybernetic sensory replacement."
-  ],
-  "omitted": [
-   "Poor (-20) and Good/Best (Heightened Senses +10 / +20) craftsmanship variants and bionic organ replacement tracking"
-  ]
- },
- "wh40krp_gear|Dark Heresy — Core Rulebook|Cybernetic Senses": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "ef046138ad06264e476c186958c9e932bca755d202013f65ed531fe2948a5152"
-  ],
-  "record": {
-   "name": "Cybernetic Senses",
-   "family": "wh40krp_gear",
-   "book": "Dark Heresy — Core Rulebook",
-   "page": "154",
-   "edition": "35",
-   "category": "sensory",
-   "verdict": [
-    "Artificial replacement sensory organ (sight, hearing, smell, touch, or taste): Common restores normal human baseline with no modifier; Poor imposes -20 (-4 in 3.5e); Good grants Heightened Senses (+10 / +2 in 3.5e) for that sense."
-   ],
-   "fields": {
-    "common_modifier": 0,
-    "poor_penalty_pct": -20,
-    "good_grants_heightened_senses": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Dark Heresy — Core Rulebook",
-    "name": "Cybernetic Senses",
-    "sha256": "ef046138ad06264e476c186958c9e932bca755d202013f65ed531fe2948a5152"
-   }
-  },
-  "gurps": {
-   "trait": "Bionic Sensory Prosthesis (TL9^ cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 209 (Bionic Eyes/Ears): equipment/cyberware (0 pts); Common restores baseline sense; Good adds Acute Sense +2."
-  },
-  "basis": [
-   "Queue rank 59. Dark Heresy — Core Rulebook, PDF p. 154. Cost 2,250 Thrones, Rare. Common duplicates normal human sense with no game effect; Poor imposes -20; Good grants Heightened Senses.",
-   "Tier 4 (competent): Rare cybernetic sensory replacement."
-  ],
-  "omitted": [
-   "Poor (-20) and Good/Best (Heightened Senses +10 / +20) craftsmanship variants and bionic organ replacement tracking"
-  ]
- },
- "wh40krp_gear|Deathwatch — Core Rulebook|Cybernetic Senses": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "bd19cb8358eb1e4b7b3d1a2adca1f5332b04c9ff7d353b520f990df9ecbea58d"
-  ],
-  "record": {
-   "name": "Cybernetic Senses",
-   "family": "wh40krp_gear",
-   "book": "Deathwatch — Core Rulebook",
-   "page": "179",
-   "edition": "35",
-   "category": "sensory",
-   "verdict": [
-    "Artificial replacement sensory organ (sight, hearing, smell, touch, or taste): Common restores normal human baseline with no modifier; Poor imposes -20 (-4 in 3.5e); Good grants Heightened Senses (+10 / +2 in 3.5e) for that sense."
-   ],
-   "fields": {
-    "common_modifier": 0,
-    "poor_penalty_pct": -20,
-    "good_grants_heightened_senses": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Deathwatch — Core Rulebook",
-    "name": "Cybernetic Senses",
-    "sha256": "bd19cb8358eb1e4b7b3d1a2adca1f5332b04c9ff7d353b520f990df9ecbea58d"
-   }
-  },
-  "gurps": {
-   "trait": "Bionic Sensory Prosthesis (TL9^ cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 209 (Bionic Eyes/Ears): equipment/cyberware (0 pts); Common restores baseline sense; Good adds Acute Sense +2."
-  },
-  "basis": [
-   "Queue rank 60. Deathwatch — Core Rulebook, PDF p. 179. Req 15, Renown -. Common duplicates normal human sense with no game effect; Poor imposes -20; Good grants Heightened Senses.",
-   "Tier 4 (competent): Rare cybernetic sensory replacement."
-  ],
-  "omitted": [
-   "Poor (-20) and Good/Best (Heightened Senses +10 / +20) craftsmanship variants and bionic organ replacement tracking"
-  ]
- },
- "wh40krp_gear|Only War — Core Rulebook|Cybernetic Senses": {
-  "kind": "noncombat",
-  "tier": 4,
-  "sha256": [
-   "dbac33b36789ba6e801eb2680dfcf315712a28a1eec7b6ff331bf19b6969fc77"
-  ],
-  "record": {
-   "name": "Cybernetic Senses",
-   "family": "wh40krp_gear",
-   "book": "Only War — Core Rulebook",
-   "page": "205",
-   "edition": "35",
-   "category": "sensory",
-   "verdict": [
-    "Artificial replacement sensory organ (sight, hearing, smell, touch, or taste): Common restores normal human baseline with no modifier; Poor imposes -20 (-4 in 3.5e); Good grants Heightened Senses (+10 / +2 in 3.5e) for that sense."
-   ],
-   "fields": {
-    "common_modifier": 0,
-    "poor_penalty_pct": -20,
-    "good_grants_heightened_senses": true
-   },
-   "timing": {},
-   "effects": [],
-   "text": {
-    "export": "codex",
-    "family": "wh40krp_gear",
-    "book": "Only War — Core Rulebook",
-    "name": "Cybernetic Senses",
-    "sha256": "dbac33b36789ba6e801eb2680dfcf315712a28a1eec7b6ff331bf19b6969fc77"
-   }
-  },
-  "gurps": {
-   "trait": "Bionic Sensory Prosthesis (TL9^ cybernetic)",
-   "points": 0,
-   "note": "GURPS Ultra-Tech p. 209 (Bionic Eyes/Ears): equipment/cyberware (0 pts); Common restores baseline sense; Good adds Acute Sense +2."
-  },
-  "basis": [
-   "Queue rank 61. Only War — Core Rulebook, PDF p. 205. Rare. Common duplicates normal human sense with no game effect; Poor imposes -20; Good grants Heightened Senses.",
-   "Tier 4 (competent): Rare cybernetic sensory replacement."
-  ],
-  "omitted": [
-   "Poor (-20) and Good/Best (Heightened Senses +10 / +20) craftsmanship variants and bionic organ replacement tracking"
-  ]
- }
+  "wh40krp_gear|Only War — Core Rulebook|Cybernetic Senses": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "dbac33b36789ba6e801eb2680dfcf315712a28a1eec7b6ff331bf19b6969fc77"
+    ],
+    "record": {
+      "name": "Cybernetic Senses",
+      "family": "wh40krp_gear",
+      "book": "Only War — Core Rulebook",
+      "page": "205",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "Artificial replacement sensory organ (sight, hearing, smell, touch, or taste): Common restores normal human baseline with no modifier; Poor imposes -20 (-4 in 3.5e); Good grants Heightened Senses (+10 / +2 in 3.5e) for that sense."
+      ],
+      "fields": {
+        "common_modifier": 0,
+        "poor_penalty_pct": -20,
+        "good_grants_heightened_senses": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_gear",
+        "book": "Only War — Core Rulebook",
+        "name": "Cybernetic Senses",
+        "sha256": "dbac33b36789ba6e801eb2680dfcf315712a28a1eec7b6ff331bf19b6969fc77"
+      }
+    },
+    "gurps": {
+      "trait": "Bionic Sensory Prosthesis (TL9^ cybernetic)",
+      "points": 0,
+      "note": "GURPS Ultra-Tech p. 209 (Bionic Eyes/Ears): equipment/cyberware (0 pts); Common restores baseline sense; Good adds Acute Sense +2."
+    },
+    "basis": [
+      "Queue rank 61. Only War — Core Rulebook, PDF p. 205. Rare. Common duplicates normal human sense with no game effect; Poor imposes -20; Good grants Heightened Senses.",
+      "Tier 4 (competent): Rare cybernetic sensory replacement."
+    ],
+    "omitted": [
+      "Poor (-20) and Good/Best (Heightened Senses +10 / +20) craftsmanship variants and bionic organ replacement tracking"
+    ]
+  }
 }

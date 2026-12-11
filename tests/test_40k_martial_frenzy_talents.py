@@ -62,9 +62,9 @@ class MartialFrenzyReceipts(unittest.TestCase):
         self.assertEqual(amb["card"]["noncombat"]["Ambidextrous"]["fields"]["two_weapon_penalty_pct"], -10)
 
         br_ow, _ = fight.sheet("hobgoblin+tr-battle-rage-from-only-war-core-rulebook-wh40krp-talent", {})
-        self.assertTrue(br_ow["card"]["noncombat"]["Battle Rage"]["fields"]["frenzy_control_reroll"])
+        self.assertEqual(br_ow["rules"]["Battle Rage"]["effects"][0]["stat"], "battle_rage")
         br_rt, _ = fight.sheet("hobgoblin+tr-battle-rage-from-rogue-trader-core-rulebook-wh40krp-talent", {})
-        self.assertFalse(br_rt["card"]["noncombat"]["Battle Rage"]["fields"]["frenzy_control_reroll"])
+        self.assertEqual(br_rt["rules"]["Battle Rage"]["effects"][0]["stat"], "battle_rage")
 
         hat_bc, _ = fight.sheet("hobgoblin+tr-hatred-from-black-crusade-core-rulebook-wh40krp-talent", {})
         self.assertTrue(hat_bc["card"]["noncombat"]["Hatred"]["fields"]["requires_wp_to_retreat"])

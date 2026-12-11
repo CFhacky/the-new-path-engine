@@ -449,6 +449,7 @@ const MOD_STATS: &[&str] = &[
     "optical_darkvision", "optical_infravision", "night_visual_spot", "night_visual_vision",
     "sealed_toxin_disease_ht", "olfactory_fright_will",
     "night_visual_percentile", "photon_flash_immune",
+    "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage",
     // abilities.MODS DR_BYPASS: the wielder's enhancement against DR.
     "enhancement",
     // abilities.MODS: d100 Fate, Insanity and Corruption points.
@@ -731,13 +732,19 @@ fn card_hd(card: &Value) -> R<i64> {
         _ => reject(MISSING_SCORE),
     }
 }
-/// abilities.con_hp (D35E entity.js:776-779).
+/// abilities.con_hp (D35E entity.js:776-779) + max_hp bonuses.
 fn con_hp(card: &Value, mods: &Value) -> R<i64> {
+    let hp_mod = mod_total(
+        mods.as_array()
+            .into_iter()
+            .flatten()
+            .filter(|m| m.get("stat").and_then(Value::as_str) == Some("max_hp")),
+    );
     if ability_rows(mods, "con").is_empty() {
-        return Ok(0);
+        return Ok(hp_mod);
     }
     let hd = card_hd(card)?;
-    Ok(ability_delta(card, mods, "con")? * hd)
+    Ok(ability_delta(card, mods, "con")? * hd + hp_mod)
 }
 /// abilities.check_ability_mod.
 fn check_ability_mod(card: &Value, stat: &str) -> R<()> {
@@ -9133,6 +9140,19 @@ impl Turn {
     }
 
     fn apply_ffg_stun(&mut self, j: usize, rounds: i64) -> R<()> {
+        if self.mod_sum(j, "stun_resist") > 0 {
+            let mut res = json!({"actor": j, "tester": j, "test": "t", "kind": "iron_jaw", "modifier": 0});
+            if self.sheets[j]["card"]["characteristics"].get("t").is_none() {
+                res["result"] = json!("missing Toughness");
+                self.event(res);
+            } else {
+                let (passed, _, _) = self.d100_roll(j, "t", Some("iron_jaw"), 0, "tens", &mut res, "", 101)?;
+                self.event(res);
+                if passed {
+                    return Ok(());
+                }
+            }
+        }
         let current = j == self.i && self.s["stun_duration"] == json!("current");
         let expiry = self.op("mod_expiry", json!({"turns": self.s["units"][j]["turns"],
                                                  "duration": rounds, "until": "end", "own_turn": current}))?;
@@ -10963,7 +10983,12 @@ impl Turn {
         let old_immune = self.nb(j, "critical_immune");
         let crit_immune = old_immune || truthy(form_j.get("critical_immune"));
         let ffg_stunned = self.mod_sum(j, "ffg_stunned") > 0;
-        let all_out = self.nb(j, "all_out") || self.mod_sum(j, "skip") != 0 || ffg_stunned;
+        let no_parry = self.mod_sum(j, "frenzied_no_parry") > 0 && self.mod_sum(j, "battle_rage") <= 0;
+        let has_dodge = form_j.get("dodge").filter(|v| !v.is_null()).is_some()
+            || card.get("dodge").is_some_and(|v| !v.is_null())
+            || self.s["units"][j].get("dodge_override").is_some();
+        let frenzied_no_defense = no_parry && !has_dodge;
+        let all_out = self.nb(j, "all_out") || self.mod_sum(j, "skip") != 0 || ffg_stunned || frenzied_no_defense;
         // resolve_strike sees the form's immunity and a skipped turn's
         // All-Out on the defender itself, restored once it survives.
         let was = [("critical_immune", self.nb(j, "critical_immune"), crit_immune), ("all_out", self.nb(j, "all_out"), all_out)];
@@ -11111,6 +11136,7 @@ impl Turn {
                 Some("suppressed") if unconscious => "Unconscious from nonlethal damage.".to_string(),
                 Some("suppressed") => "Critical suppression through the next affected own turn.".to_string(),
                 Some("all_out") if ffg_stunned => format!("{} is Stunned - no active defenses.", self.name(j)),
+                Some("all_out") if frenzied_no_defense => format!("{} is Frenzied - no active defenses.", self.name(j)),
                 Some("all_out") => format!("{} is All-Out this round — no active defenses.", self.name(j)),
                 _ => {
                     // The rating hook: Dodge against the best Parry.
@@ -11123,12 +11149,16 @@ impl Turn {
                             basis = Some(format!("fixture override: {}", o["label"].as_str().unwrap_or("")));
                         }
                     }
-                    let mut primary = Some(form.get("defense").and_then(Value::as_i64).unwrap_or(self.ni(j, "defense_value")));
+                    let mut primary = if no_parry {
+                        None
+                    } else {
+                        Some(form.get("defense").and_then(Value::as_i64).unwrap_or(self.ni(j, "defense_value")))
+                    };
                     let unbalanced = form.get("unbalanced") == Some(&json!(true));
                     if ranged || (unbalanced && self.s["units"][j]["committed"] == json!(true)) {
                         primary = None;
                     }
-                    let spare = if ranged {
+                    let spare = if ranged || no_parry {
                         None
                     } else {
                         form.get("spare_defense").and_then(Value::as_i64).filter(|v| *v != 0)

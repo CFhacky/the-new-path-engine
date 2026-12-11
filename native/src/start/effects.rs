@@ -1159,7 +1159,11 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
         if stat == "concealment" {
             integer(idx(e, "value")?, 1, 100)?;
         }
-        if matches!(stat, "field_ranged_only" | "cannot_be_flanked" | "initiative_roll_twice") {
+        if matches!(
+            stat,
+            "field_ranged_only" | "cannot_be_flanked" | "initiative_roll_twice"
+                | "max_hp" | "stun_resist" | "frenzied_no_parry" | "battle_rage"
+        ) {
             integer(idx(e, "value")?, 1, BIG)?;
         }
         if let Some(label) = e.get("dr_bypass") {

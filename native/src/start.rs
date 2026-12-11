@@ -678,8 +678,21 @@ fn unit(report: &J) -> R<J> {
         .map(str::to_owned).collect();
     mods.retain(|m| !m.get("group").and_then(J::as_str)
         .is_some_and(|group| disabled_fields.iter().any(|g| g == group)));
+    let max_hp_bonus: i128 = mods.iter()
+        .filter(|m| m.get("stat").is_some_and(|stat| stat.is_str("max_hp")))
+        .filter_map(|m| m.get("value").and_then(J::py_int))
+        .sum();
+    if max_hp_bonus != 0 {
+        let base_max = native.get("max_hp").and_then(J::py_int).unwrap_or(0);
+        let base_hp = native.get("hp").and_then(J::py_int).unwrap_or(0);
+        let new_max = i64::try_from(base_max + max_hp_bonus).map_err(|_| Stop::Error("max_hp overflow".into()))?;
+        let new_hp = i64::try_from((base_hp + max_hp_bonus).min(base_max + max_hp_bonus))
+            .map_err(|_| Stop::Error("hp overflow".into()))?;
+        native.set("max_hp", J::int(new_max));
+        native.set("hp", J::int(new_hp));
+    }
     let om = J::Num((opportunity_max as i64).into());
-    Ok(J::Obj(vec![
+    let mut unit_fields = vec![
         ("form".into(), opt(c, "initial_form")?.cloned().unwrap_or(J::Null)),
         ("fatigue".into(), J::int(0)),
         ("committed".into(), J::Bool(false)),
@@ -698,7 +711,12 @@ fn unit(report: &J) -> R<J> {
         ("observed".into(), J::Arr(Vec::new())),
         ("conceded".into(), J::Bool(false)),
         ("turns".into(), J::int(0)),
-    ]))
+    ];
+    if max_hp_bonus != 0 {
+        let con_hp = i64::try_from(max_hp_bonus).map_err(|_| Stop::Error("con_hp overflow".into()))?;
+        unit_fields.push(("con_hp".into(), J::int(con_hp)));
+    }
+    Ok(J::Obj(unit_fields))
 }
 
 /// `sensing.validate_senses`.
