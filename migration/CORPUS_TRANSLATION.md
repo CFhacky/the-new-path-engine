@@ -902,11 +902,31 @@ bound in [40k-fortitude-and-resolve-talents.json](../scripts/importers/data/tran
   `+5` voidship Morale).
   [Fortitude and resolve talent tests](../tests/test_40k_fortitude_resolve_talents.py)
 
+## 40K martial and frenzy talents
+
+Thirty-eight ranked 40K talent entries from `tr-40k-talents-queue.json` are
+bound in [40k-martial-and-frenzy-talents.json](../scripts/importers/data/translated/40k-martial-and-frenzy-talents.json):
+
+- **Frenzy** (ranks 176–180, all five core rulebooks): live full-round manual
+  ability applying `+2 accuracy`, `+2 bonus`, `+2 fort`, `+2 will`, and
+  `test_pass.fear` in Python and Rust (GURPS Berserk + High Pain Threshold,
+  net 0 pts); BS/Int/Fel penalties, mandatory All-Out Attack, Parry/retreat
+  prohibitions, and Pinning/Stunning/Fatigue immunities stay open.
+- **Ambidextrous** (ranks 7–9: BC, OW, RT), **Battle Rage** (ranks 30–34, all
+  five core rulebooks; preserving BC/OW Frenzy-control reroll), **Blademaster**
+  (ranks 47–51, all five core rulebooks), **Hatred** (ranks 212–216, all five
+  core rulebooks; preserving BC/OW Willpower retreat test), **Rapid Reaction**
+  (ranks 398–402, all five core rulebooks), **Sprint** (ranks 437–441, all five
+  core rulebooks), and **True Grit** (ranks 496–500, all five core rulebooks;
+  preserving BC/OW `-TB` vs DH/DW/RT halve-rounding-up Critical Damage):
+  noncombat records pinning exact edition rules and GURPS equivalents.
+  [Martial and frenzy talent tests](../tests/test_40k_martial_frenzy_talents.py)
+
 ## Current queue coverage
 
-These batches cover 239 of the 2,763 distinct saved keys. There are 2,524
+These batches cover 277 of the 2,763 distinct saved keys. There are 2,486
 keys outside these batches, including the two original partial drafts.
-Of these 239 source-bound entries, 159 have an open mechanic recorded in
+Of these 277 source-bound entries, 197 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -919,8 +939,8 @@ installed and tested part remains available to the fight or scene loader.
 | 40K arms and armour | 493 | 44 | 449 |
 | 40K gear | 275 | 55 | 220 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
-| 40K talents | 549 | 96 | 453 |
+| 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 10 | 413 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **239** | **2,524** |
+| **Total** | **2,763** | **277** | **2,486** |
