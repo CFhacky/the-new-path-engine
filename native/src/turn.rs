@@ -441,7 +441,7 @@ const MOD_STATS: &[&str] = &[
     "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate", "gurps_regeneration_interval", "ambush",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
-    "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload",
+    "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload", "field_ranged_only",
     "optical_darkvision", "optical_infravision", "night_visual_spot", "night_visual_vision",
     "sealed_toxin_disease_ht", "olfactory_fright_will",
     "night_visual_percentile", "photon_flash_immune",
@@ -5094,12 +5094,20 @@ impl Turn {
     }
     /// abilities.Turn.force_field_miss. The same percentile roll tests
     /// protection and overload. An overloaded field loses the whole group.
-    fn force_field_miss(&mut self, i: usize, j: usize) -> R<bool> {
+    fn force_field_miss(&mut self, i: usize, j: usize, ranged: bool) -> R<bool> {
         let mods = self.s["units"][j]["mods"].as_array().unwrap();
         let Some(field) = mods.iter().find(|m| m["stat"] == "force_field") else {
             return Ok(false);
         };
         let group = field["group"].clone();
+        let min_range = mods.iter()
+            .find(|m| m["stat"] == "field_ranged_only" && m["group"] == group)
+            .and_then(|m| m["value"].as_i64());
+        if let Some(min_ft) = min_range {
+            if !ranged || dist(self.pos(i), self.pos(j)) < min_ft as f64 {
+                return Ok(false);
+            }
+        }
         let protection = field["value"].as_i64().unwrap();
         let overload = mods.iter()
             .find(|m| m["stat"] == "field_overload" && m["group"] == group)
@@ -8822,7 +8830,7 @@ impl Turn {
             if dist(center, self.pos(j)) > radius || !self.clear(&centre_at, &self.s["actors"][j]["position"], &["solid", "barrier"]) {
                 continue;
             }
-            if blast.is_some() && self.force_field_miss(i, j)? {
+            if blast.is_some() && self.force_field_miss(i, j, true)? {
                 continue;
             }
             if frightening {
@@ -11056,7 +11064,7 @@ impl Turn {
                     phased = rolls[rolls.len() - 1] <= chance;
                 }
             }
-            if phased || self.force_field_miss(i, j)? {
+            if phased || self.force_field_miss(i, j, truthy(e.get("ranged")))? {
                 x.insert("result".into(), json!("phase"));
                 x.insert("damage_dealt".into(), json!(0));
                 break 'strike;

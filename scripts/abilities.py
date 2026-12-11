@@ -378,6 +378,7 @@ MODS = {
     "concealment",
     "force_field",
     "field_overload",
+    "field_ranged_only",
     "optical_darkvision",
     "optical_infravision",
     "night_visual_spot",
@@ -2147,11 +2148,11 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
             integer(e["value"], 1)
         if e["stat"] in ("concealment", "force_field", "field_overload"):
             integer(e["value"], 1, 100)
-        if e["stat"] in ("optical_darkvision", "optical_infravision", "night_visual_spot",
+        if e["stat"] in ("field_ranged_only", "optical_darkvision", "optical_infravision", "night_visual_spot",
                          "sealed_toxin_disease_ht", "olfactory_fright_will",
                          "night_visual_vision", "night_visual_percentile", "photon_flash_immune"):
             integer(e["value"], 1)
-        if e["stat"] in ("force_field", "field_overload"):
+        if e["stat"] in ("force_field", "field_overload", "field_ranged_only"):
             require(isinstance(e.get("group"), str) and bool(e["group"].strip()),
                     "force field modifiers require a group")
         if e["stat"].startswith("resist."):
@@ -3629,7 +3630,7 @@ class Turn:
         """The pair engine has no sight: only j's concealment modifiers."""
         return mod_concealment(self.u[j]["mods"])
 
-    def force_field_miss(self, i, j):
+    def force_field_miss(self, i, j, *, ranged=False):
         """Roll for the active field after other miss checks. A low roll
         can stop the current strike and shut the field down on the same hit."""
         mods = self.u[j]["mods"]
@@ -3637,6 +3638,10 @@ class Turn:
         if field is None:
             return False
         group = field["group"]
+        min_range = next((m["value"] for m in mods
+                          if m["stat"] == "field_ranged_only" and m["group"] == group), None)
+        if min_range is not None and (not ranged or self.pair_distance(i, j) < min_range):
+            return False
         protection = field["value"]
         overload = next((m["value"] for m in mods
                          if m["stat"] == "field_overload" and m["group"] == group), 0)
@@ -3653,6 +3658,9 @@ class Turn:
 
     def distance(self, i):
         return self.s.get("distance_ft", 0)
+
+    def pair_distance(self, i, j):
+        return self.distance(i)
 
     def target_engaged_in_melee(self, i, j):
         return False
@@ -5473,7 +5481,7 @@ class Turn:
                     self.events.append(dict(actor=i, concealment=chance, rolls=rolls))
                     if rolls[-1] <= chance:
                         return True
-                return self.force_field_miss(i, j)
+                return self.force_field_miss(i, j, ranged=bool(e.get("ranged")))
 
             # ALIGNED_DICE: the entries whose alignment the target sets.
             aligned = [x for x in aligned_entries(e, self.u[i]["mods"])

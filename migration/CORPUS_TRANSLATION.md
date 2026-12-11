@@ -749,11 +749,34 @@ rule. The source-strength version and the conversion's doubled version
 have different roll distributions. Keep those eleven keys open pending the
 roll convention before using the scaled profile.
 
+## Remaining 40K force fields
+
+The [force field receipts](../scripts/importers/data/translated/40k-fields.json)
+now cover all 13 `wh40krp_forcefield` entries across Deathwatch (p. 167),
+Black Crusade (PDF pp. 179–180), and Only War (PDF pp. 196–197), adding the
+11 pending entries at arms ranks 26–31 and 33–37 alongside Iron Halo and the
+Only War Refractor Field.
+
+| Ranks | Field | 3.5e protection / overload | GURPS 4e DR (Force Field) | Notes |
+|---:|---|---|---|---|
+| 26 | Deathwatch Astartes Combat Shield | 12% / 5 | DR 5 (22 pts) | Balanced parry/bash profile (1d5+1 I) open |
+| 27 | Deathwatch Astartes Storm Shield | 27% / 5 | DR 11 (47 pts) | Physical +4 Arm/Body AP, Defensive, Guarded Attack, bash open |
+| 28–29 | Black Crusade / Only War Conversion Field | 25% / 5 | DR 10 (43 pts) | >12-damage photon-flash burst open |
+| 30–31 | Black Crusade / Only War Displacer Field | 27% / 5 | DR 11 (47 pts) | 3d10 m warp displacement, triple-match Corruption/delay, action loss open |
+| 33–34 | Black Crusade / Only War Power Field (Personal) | 40% / 5, −2 Hide | DR 16 (68 pts) | `field_ranged_only=4` skips melee and ranged within 1 m (< 4 ft); 1-hr endurance & Encumbered open |
+| 35–36 | Black Crusade / Only War Power Field (Vehicle/Emplacement) | 40% / 5, −2 Hide | DR 16 (68 pts ref) | `field_ranged_only=4`; 500 kg non-portable mounting & envelope open |
+| 37 | Black Crusade Refractor Field | 15% / 5 | DR 6 (26 pts) | No unconditional Hide mod; low-light/night −1 Hide open |
+
+The engine adds `field_ranged_only` in both Python and Rust so Power Fields
+do not roll against melee strikes or ranged strikes within 1 metre (< 4 ft),
+while blocking ranged strikes beyond 1 metre and weapon blasts and clearing
+`field_ranged_only` and `skill.hide` on overload.
+
 ## Current queue coverage
 
-These batches cover 122 of the 2,763 distinct saved keys. There are 2,641
+These batches cover 133 of the 2,763 distinct saved keys. There are 2,630
 keys outside these batches, including the two original partial drafts.
-Of these 122 source-bound entries, 82 have an open mechanic recorded in
+Of these 133 source-bound entries, 93 have an open mechanic recorded in
 their receipts. The other 40 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -763,11 +786,11 @@ installed and tested part remains available to the fight or scene loader.
 
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
-| 40K arms and armour | 493 | 28 | 465 |
+| 40K arms and armour | 493 | 39 | 454 |
 | 40K gear | 275 | 24 | 251 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
 | 40K talents | 549 | 26 | 523 |
 | D&D 5e | 423 | 10 | 413 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **122** | **2,641** |
+| **Total** | **2,763** | **133** | **2,630** |

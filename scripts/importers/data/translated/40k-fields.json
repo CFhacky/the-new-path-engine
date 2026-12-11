@@ -1,4 +1,347 @@
 {
+ "wh40krp_forcefield|Deathwatch — Core Rulebook|Astartes Combat Shield": {
+  "sha256": [
+   "33b948069f550b59bab195875dcea8e7fa515647469b0a489f8d798fc21c44bf"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Astartes Combat Shield": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 12,
+      "until": "encounter",
+      "group": "tr.astartes_combat_shield"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 5,
+      "until": "encounter",
+      "group": "tr.astartes_combat_shield"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Astartes Combat Shield",
+   "points": 22,
+   "DR": "5 (Force Field)",
+   "notes": "One active field. Straps to arm leaving hand free. When it absorbs damage, roll 3d6; 15+ overloads until Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10%"
+  },
+  "basis": [
+   "Queue rank 26. FFG Deathwatch — Core Rulebook, p. 167 (Table 5-14). Protection Rating 25; source overload target 01-10; Wt 3 kg; Req 20; Renown Distinguished.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 25 becomes 12% independent strike negation in 3.5e (floor PR/2) and DR 5 (Force Field) in GURPS (PR/5).",
+   "3.5e overload target 5 (half-rate conversion of 01-10): the same d100 roll stops the strike and shuts down the field and its linked effects. One active field per wearer.",
+   "GURPS Basic Set p. 101: DR 5 costs 25 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, rounding up to 22 points. 3d6 overload on 15+.",
+   "Adjudicated market price 15,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
+  ],
+  "omitted": [
+   "Balanced strapped-arm parry and melee bash profile (1d5+1 Impact)",
+   "Requisition and Renown acquisition requirements"
+  ],
+  "pools": {
+   "tr.astartes_combat_shield": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Deathwatch core p. 166, field overload and repair",
+     "sha256": "602009eb394712c91de5d198f3496dfac2bdfc2ba40699ac9c1f738e8d728770"
+    }
+   }
+  }
+ },
+ "wh40krp_forcefield|Deathwatch — Core Rulebook|Astartes Storm Shield": {
+  "sha256": [
+   "45bf1936de6d5b9e285223a3a0e38fab479430602cd398d8240f3c3a89feb171"
+  ],
+  "tier": 3,
+  "kind": "rule",
+  "rules": {
+   "Astartes Storm Shield": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 27,
+      "until": "encounter",
+      "group": "tr.astartes_storm_shield"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 5,
+      "until": "encounter",
+      "group": "tr.astartes_storm_shield"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Astartes Storm Shield",
+   "points": 47,
+   "DR": "11 (Force Field)",
+   "notes": "One active field. Large heavy shield. When it absorbs damage, roll 3d6; 15+ overloads until Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10%"
+  },
+  "basis": [
+   "Queue rank 27. FFG Deathwatch — Core Rulebook, p. 167 (Table 5-14). Protection Rating 55; source overload target 01-10; Wt 10 kg; Req 35; Renown Distinguished.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 55 becomes 27% independent strike negation in 3.5e (floor PR/2) and DR 11 (Force Field) in GURPS (PR/5).",
+   "3.5e overload target 5 (half-rate conversion of 01-10): the same d100 roll stops the strike and shuts down the field and its linked effects. One active field per wearer.",
+   "GURPS Basic Set p. 101: DR 11 costs 55 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, rounding up to 47 points. 3d6 overload on 15+.",
+   "Adjudicated market price 33,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
+  ],
+  "omitted": [
+   "Physical +4 Armour Points to shield-wielding Arm and Body locations (persists independently of field overload)",
+   "Defensive quality, Guarded Attack Half Action reduction, and shield bash profile (1d10 Impact at -20 to attack)",
+   "Requisition and Renown acquisition requirements"
+  ],
+  "pools": {
+   "tr.astartes_storm_shield": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Deathwatch core p. 166, field overload and repair",
+     "sha256": "602009eb394712c91de5d198f3496dfac2bdfc2ba40699ac9c1f738e8d728770"
+    }
+   }
+  }
+ },
+ "wh40krp_forcefield|Black Crusade — Core Rulebook|Conversion Field": {
+  "sha256": [
+   "3d12c503c3e9c8c50afb8d7656017853a923f0070ae7e2c3f505b1ad2266a1e3"
+  ],
+  "tier": 3,
+  "kind": "rule",
+  "rules": {
+   "Conversion Field": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 25,
+      "until": "encounter",
+      "group": "tr.conversion_field_bc"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 5,
+      "until": "encounter",
+      "group": "tr.conversion_field_bc"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Conversion Field",
+   "points": 43,
+   "DR": "10 (Force Field)",
+   "notes": "One active field. When it absorbs damage, roll 3d6; 15+ overloads until Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10%"
+  },
+  "basis": [
+   "Queue rank 28. FFG Black Crusade — Core Rulebook, PDF p. 180 (Table 5-13, printed pp. 178-179). Protection Rating 50; Common-craftsmanship overload 01-10 (Table 5-12); Wt 1 kg; Extremely Rare.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 50 becomes 25% independent strike negation in 3.5e and DR 10 (Force Field) in GURPS.",
+   "3.5e overload target 5 (half-rate conversion of Common 01-10): the same d100 roll stops the strike and shuts down the field and its linked effects. One active field per wearer.",
+   "GURPS Basic Set p. 101: DR 10 costs 50 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, rounding up to 43 points. 3d6 overload on 15+.",
+   "Adjudicated market price 30,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
+  ],
+  "omitted": [
+   "Photon flash grenade burst centred on the wearer (wearer unaffected) when blocking more than 12 points of Damage from a single attack",
+   "Non-Common craftsmanship overload tiers (Poor 01-15, Good 01-05, Best 01)"
+  ],
+  "pools": {
+   "tr.conversion_field_bc": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Black Crusade core PDF p. 179 (printed p. 178), field overload and repair",
+     "sha256": "6ae82ccb3224cb533a4cda55455b04c84bb78f800d488af4d0f627e30a3e2dc0"
+    }
+   }
+  }
+ },
+ "wh40krp_forcefield|Only War — Core Rulebook|Conversion Field": {
+  "sha256": [
+   "918d7aab9001dcb681d36d0004003bba5375080f828d14e44e77447b3c9839b0"
+  ],
+  "tier": 3,
+  "kind": "rule",
+  "rules": {
+   "Conversion Field": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 25,
+      "until": "encounter",
+      "group": "tr.conversion_field_ow"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 5,
+      "until": "encounter",
+      "group": "tr.conversion_field_ow"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Conversion Field",
+   "points": 43,
+   "DR": "10 (Force Field)",
+   "notes": "One active field. When it absorbs damage, roll 3d6; 15+ overloads until Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10%"
+  },
+  "basis": [
+   "Queue rank 29. FFG Only War — Core Rulebook, PDF p. 197 (Table 6-19). Protection Rating 50; Common-craftsmanship overload 01-10 (Table 6-18); Wt 1 kg; Extremely Rare.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 50 becomes 25% independent strike negation in 3.5e and DR 10 (Force Field) in GURPS.",
+   "3.5e overload target 5 (half-rate conversion of Common 01-10): the same d100 roll stops the strike and shuts down the field and its linked effects. One active field per wearer.",
+   "GURPS Basic Set p. 101: DR 10 costs 50 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, rounding up to 43 points. 3d6 overload on 15+.",
+   "Adjudicated market price 30,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
+  ],
+  "omitted": [
+   "Photon flash grenade burst centred on the wearer (wearer unaffected) when blocking more than 12 points of Damage from a single attack",
+   "Non-Common craftsmanship overload tiers"
+  ],
+  "pools": {
+   "tr.conversion_field_ow": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Only War core p. 196, field overload and repair",
+     "sha256": "0f30eacb0deb86fe8594b63a75f10d54abcbb787958956026ba7a19e0ddc057c"
+    }
+   }
+  }
+ },
+ "wh40krp_forcefield|Black Crusade — Core Rulebook|Displacer Field": {
+  "sha256": [
+   "375dbf61d0257703d4170d522198537195095512e26a5d01806519b1b34c9aa3"
+  ],
+  "tier": 3,
+  "kind": "rule",
+  "rules": {
+   "Displacer Field": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 27,
+      "until": "encounter",
+      "group": "tr.displacer_field_bc"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 5,
+      "until": "encounter",
+      "group": "tr.displacer_field_bc"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Displacer Field",
+   "points": 47,
+   "DR": "11 (Force Field)",
+   "notes": "One active field. Miniature warp-jump displacement on trigger. When it absorbs damage, roll 3d6; 15+ overloads until Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10%"
+  },
+  "basis": [
+   "Queue rank 30. FFG Black Crusade — Core Rulebook, PDF p. 180 (Table 5-13). Protection Rating 55; Common-craftsmanship overload 01-10 (Table 5-12); Wt 2 kg; Near Unique.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 55 becomes 27% independent strike negation in 3.5e (floor PR/2) and DR 11 (Force Field) in GURPS (PR/5).",
+   "3.5e overload target 5 (half-rate conversion of Common 01-10): the same d100 roll stops the strike and shuts down the field and its linked effects. One active field per wearer.",
+   "GURPS Basic Set p. 101: DR 11 costs 55 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, rounding up to 47 points. 3d6 overload on 15+.",
+   "Adjudicated market price 33,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
+  ],
+  "omitted": [
+   "3d10-metre warp displacement onto solid empty space on activation, triple-match 1d5-round disappearance and 1 Corruption Point, unexpected-activation 1-round action loss, and manual activation",
+   "Non-Common craftsmanship overload tiers (Poor 01-15, Good 01-05, Best 01)"
+  ],
+  "pools": {
+   "tr.displacer_field_bc": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Black Crusade core PDF p. 179 (printed p. 178), field overload and repair",
+     "sha256": "6ae82ccb3224cb533a4cda55455b04c84bb78f800d488af4d0f627e30a3e2dc0"
+    }
+   }
+  }
+ },
+ "wh40krp_forcefield|Only War — Core Rulebook|Displacer Field": {
+  "sha256": [
+   "6edadc29322bd5beda88870d58d5746119636decf5e15e0ecb803696b2e77e07"
+  ],
+  "tier": 3,
+  "kind": "rule",
+  "rules": {
+   "Displacer Field": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 27,
+      "until": "encounter",
+      "group": "tr.displacer_field_ow"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 5,
+      "until": "encounter",
+      "group": "tr.displacer_field_ow"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Displacer Field",
+   "points": 47,
+   "DR": "11 (Force Field)",
+   "notes": "One active field. Miniature warp-jump displacement on trigger. When it absorbs damage, roll 3d6; 15+ overloads until Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10%"
+  },
+  "basis": [
+   "Queue rank 31. FFG Only War — Core Rulebook, PDF p. 197 (Table 6-19). Protection Rating 55; Common-craftsmanship overload 01-10 (Table 6-18); Wt 2 kg; Near Unique.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 55 becomes 27% independent strike negation in 3.5e (floor PR/2) and DR 11 (Force Field) in GURPS (PR/5).",
+   "3.5e overload target 5 (half-rate conversion of Common 01-10): the same d100 roll stops the strike and shuts down the field and its linked effects. One active field per wearer.",
+   "GURPS Basic Set p. 101: DR 11 costs 55 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, rounding up to 47 points. 3d6 overload on 15+.",
+   "Adjudicated market price 33,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
+  ],
+  "omitted": [
+   "3d10-metre warp displacement onto solid empty space on activation, triple-match 1d5-round disappearance and 1 Corruption Point, unexpected-activation 1-round action loss, and manual activation",
+   "Non-Common craftsmanship overload tiers"
+  ],
+  "pools": {
+   "tr.displacer_field_ow": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Only War core p. 196, field overload and repair",
+     "sha256": "0f30eacb0deb86fe8594b63a75f10d54abcbb787958956026ba7a19e0ddc057c"
+    }
+   }
+  }
+ },
  "wh40krp_forcefield|Deathwatch — Core Rulebook|Iron Halo": {
   "sha256": [
    "76b976e290196472a724fa2c7268d3ae36c8630640bae142ea84ec726e1cf67a"
@@ -51,6 +394,356 @@
     "reset_source": {
      "name": "Deathwatch core p. 166, field overload and repair",
      "sha256": "602009eb394712c91de5d198f3496dfac2bdfc2ba40699ac9c1f738e8d728770"
+    }
+   }
+  }
+ },
+ "wh40krp_forcefield|Black Crusade — Core Rulebook|Power Field (Personal)": {
+  "sha256": [
+   "ab025b9a192287cd5b158560f30e1053339c01f41c93a8d01233bebdb50f9da3"
+  ],
+  "tier": 2,
+  "kind": "rule",
+  "rules": {
+   "Power Field (Personal)": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 40,
+      "until": "encounter",
+      "group": "tr.power_field_personal_bc"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 5,
+      "until": "encounter",
+      "group": "tr.power_field_personal_bc"
+     },
+     {
+      "op": "mod",
+      "stat": "field_ranged_only",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.power_field_personal_bc"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": -2,
+      "until": "encounter",
+      "group": "tr.power_field_personal_bc"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Power Field (Personal)",
+   "points": 68,
+   "DR": "16 (Force Field)",
+   "notes": "One active field. -2 Stealth while active; does not defend against melee or ranged attacks within 1 yard. Heavy 50 kg backpack unit (1 hour endurance). When it absorbs damage, roll 3d6; 15+ overloads until Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10%"
+  },
+  "basis": [
+   "Queue rank 33. FFG Black Crusade — Core Rulebook, PDF p. 180 (Table 5-13). Protection Rating 80; Common-craftsmanship overload 01-10 (Table 5-12); Wt 50 kg; Near Unique.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 80 becomes 40% independent strike negation in 3.5e and DR 16 (Force Field) in GURPS (PR/5).",
+   "3.5e overload target 5 (half-rate conversion of Common 01-10) and -2 Hide from -20 Stealth while active; both are removed on overload.",
+   "field_ranged_only=4 enforces the source exclusion against melee attacks and ranged attacks made within 1 metre (3.28 ft).",
+   "GURPS Basic Set p. 101: DR 16 costs 80 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, for 68 points. 3d6 overload on 15+.",
+   "Adjudicated market price 48,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
+  ],
+  "omitted": [
+   "One-hour active power depletion clock and automatic Encumbered status (50 kg backpack unit)",
+   "The normal fight planner does not declare Hide checks. The scoped -2 Hide modifier is carried and removed on overload.",
+   "Non-Common craftsmanship overload tiers (Poor 01-15, Good 01-05, Best 01)"
+  ],
+  "pools": {
+   "tr.power_field_personal_bc": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Black Crusade core PDF p. 179 (printed p. 178), field overload and repair",
+     "sha256": "6ae82ccb3224cb533a4cda55455b04c84bb78f800d488af4d0f627e30a3e2dc0"
+    }
+   }
+  }
+ },
+ "wh40krp_forcefield|Only War — Core Rulebook|Power Field (Personal)": {
+  "sha256": [
+   "97a851f18e3652f78b64accf7781950171128b267d8601deb2fb8e7cc87b1ddb"
+  ],
+  "tier": 2,
+  "kind": "rule",
+  "rules": {
+   "Power Field (Personal)": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 40,
+      "until": "encounter",
+      "group": "tr.power_field_personal_ow"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 5,
+      "until": "encounter",
+      "group": "tr.power_field_personal_ow"
+     },
+     {
+      "op": "mod",
+      "stat": "field_ranged_only",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.power_field_personal_ow"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": -2,
+      "until": "encounter",
+      "group": "tr.power_field_personal_ow"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Power Field (Personal)",
+   "points": 68,
+   "DR": "16 (Force Field)",
+   "notes": "One active field. -2 Stealth while active; does not defend against melee or ranged attacks within 1 yard. Heavy 50 kg backpack unit (1 hour endurance). When it absorbs damage, roll 3d6; 15+ overloads until Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10%"
+  },
+  "basis": [
+   "Queue rank 34. FFG Only War — Core Rulebook, PDF p. 197 (Table 6-19). Protection Rating 80; Common-craftsmanship overload 01-10 (Table 6-18); Wt 50 kg; Near Unique.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 80 becomes 40% independent strike negation in 3.5e and DR 16 (Force Field) in GURPS (PR/5).",
+   "3.5e overload target 5 (half-rate conversion of Common 01-10) and -2 Hide from -20 Stealth while active; both are removed on overload.",
+   "field_ranged_only=4 enforces the source exclusion against melee attacks and ranged attacks made within 1 metre (3.28 ft).",
+   "GURPS Basic Set p. 101: DR 16 costs 80 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, for 68 points. 3d6 overload on 15+.",
+   "Adjudicated market price 48,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
+  ],
+  "omitted": [
+   "One-hour active power depletion clock and automatic Encumbered status (50 kg backpack unit)",
+   "The normal fight planner does not declare Hide checks. The scoped -2 Hide modifier is carried and removed on overload.",
+   "Non-Common craftsmanship overload tiers"
+  ],
+  "pools": {
+   "tr.power_field_personal_ow": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Only War core p. 196, field overload and repair",
+     "sha256": "0f30eacb0deb86fe8594b63a75f10d54abcbb787958956026ba7a19e0ddc057c"
+    }
+   }
+  }
+ },
+ "wh40krp_forcefield|Black Crusade — Core Rulebook|Power Field (Vehicle/Emplacement)": {
+  "sha256": [
+   "fa9af5d3a40f4339738409ef2fdfe6cbf5b8b9c1e8fbdb108e055688af0126c7"
+  ],
+  "tier": 2,
+  "kind": "rule",
+  "rules": {
+   "Power Field (Vehicle/Emplacement)": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 40,
+      "until": "encounter",
+      "group": "tr.power_field_vehicle_bc"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 5,
+      "until": "encounter",
+      "group": "tr.power_field_vehicle_bc"
+     },
+     {
+      "op": "mod",
+      "stat": "field_ranged_only",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.power_field_vehicle_bc"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": -2,
+      "until": "encounter",
+      "group": "tr.power_field_vehicle_bc"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Power Field (Vehicle/Emplacement)",
+   "points": 68,
+   "DR": "16 (Force Field)",
+   "notes": "Stationary or vehicle-mounted 500 kg emplacement unit (not personal-carry). -2 Stealth while active; does not defend against melee or ranged attacks within 1 yard. When it absorbs damage, roll 3d6; 15+ overloads until Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10% (reference hardware build; installation-bound in play)"
+  },
+  "basis": [
+   "Queue rank 35. FFG Black Crusade — Core Rulebook, PDF p. 180 (Table 5-13). Protection Rating 80; Common-craftsmanship overload 01-10 (Table 5-12); Wt 500 kg; Very Rare.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 80 becomes 40% independent strike negation in 3.5e and DR 16 (Force Field) in GURPS (PR/5).",
+   "3.5e overload target 5 (half-rate conversion of Common 01-10) and -2 Hide from -20 Stealth while active; both are removed on overload.",
+   "field_ranged_only=4 enforces the source exclusion against melee attacks and ranged attacks made within 1 metre (3.28 ft).",
+   "GURPS Basic Set p. 101: DR 16 reference Gadget build costs 68 points; in play the 500 kg unit is vehicle or emplacement equipment rather than personal character points. 3d6 overload on 15+.",
+   "Adjudicated market price 48,000 gp (emplacement hardware), proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
+  ],
+  "omitted": [
+   "Vehicle or emplacement mounting, multi-occupant envelope coverage, and non-portability (500 kg unit cannot be carried by an individual)",
+   "The normal fight planner does not declare Hide checks. The scoped -2 Hide modifier is carried and removed on overload.",
+   "Non-Common craftsmanship overload tiers (Poor 01-15, Good 01-05, Best 01)"
+  ],
+  "pools": {
+   "tr.power_field_vehicle_bc": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Black Crusade core PDF p. 179 (printed p. 178), field overload and repair",
+     "sha256": "6ae82ccb3224cb533a4cda55455b04c84bb78f800d488af4d0f627e30a3e2dc0"
+    }
+   }
+  }
+ },
+ "wh40krp_forcefield|Only War — Core Rulebook|Power Field (Vehicle/Emplacement)": {
+  "sha256": [
+   "a3f927bc9836cafe9f0f98dc86eeeb5fcaa9fced527d02275b938f001b0d9828"
+  ],
+  "tier": 2,
+  "kind": "rule",
+  "rules": {
+   "Power Field (Vehicle/Emplacement)": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 40,
+      "until": "encounter",
+      "group": "tr.power_field_vehicle_ow"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 5,
+      "until": "encounter",
+      "group": "tr.power_field_vehicle_ow"
+     },
+     {
+      "op": "mod",
+      "stat": "field_ranged_only",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.power_field_vehicle_ow"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": -2,
+      "until": "encounter",
+      "group": "tr.power_field_vehicle_ow"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Power Field (Vehicle/Emplacement)",
+   "points": 68,
+   "DR": "16 (Force Field)",
+   "notes": "Stationary or vehicle-mounted 500 kg emplacement unit (not personal-carry). -2 Stealth while active; does not defend against melee or ranged attacks within 1 yard. When it absorbs damage, roll 3d6; 15+ overloads until Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10% (reference hardware build; installation-bound in play)"
+  },
+  "basis": [
+   "Queue rank 36. FFG Only War — Core Rulebook, PDF p. 197 (Table 6-19). Protection Rating 80; Common-craftsmanship overload 01-10 (Table 6-18); Wt 500 kg; Very Rare.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 80 becomes 40% independent strike negation in 3.5e and DR 16 (Force Field) in GURPS (PR/5).",
+   "3.5e overload target 5 (half-rate conversion of Common 01-10) and -2 Hide from -20 Stealth while active; both are removed on overload.",
+   "field_ranged_only=4 enforces the source exclusion against melee attacks and ranged attacks made within 1 metre (3.28 ft).",
+   "GURPS Basic Set p. 101: DR 16 reference Gadget build costs 68 points; in play the 500 kg unit is vehicle or emplacement equipment rather than personal character points. 3d6 overload on 15+.",
+   "Adjudicated market price 48,000 gp (emplacement hardware), proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
+  ],
+  "omitted": [
+   "Vehicle or emplacement mounting, multi-occupant envelope coverage, and non-portability (500 kg unit cannot be carried by an individual)",
+   "The normal fight planner does not declare Hide checks. The scoped -2 Hide modifier is carried and removed on overload.",
+   "Non-Common craftsmanship overload tiers"
+  ],
+  "pools": {
+   "tr.power_field_vehicle_ow": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Only War core p. 196, field overload and repair",
+     "sha256": "0f30eacb0deb86fe8594b63a75f10d54abcbb787958956026ba7a19e0ddc057c"
+    }
+   }
+  }
+ },
+ "wh40krp_forcefield|Black Crusade — Core Rulebook|Refractor Field": {
+  "sha256": [
+   "2d0755ffaf70840714cac8e4cc151a2b1034f381c044f6fda2fcad64092876b5"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Refractor Field": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "force_field",
+      "value": 15,
+      "until": "encounter",
+      "group": "tr.refractor_field_bc"
+     },
+     {
+      "op": "mod",
+      "stat": "field_overload",
+      "value": 5,
+      "until": "encounter",
+      "group": "tr.refractor_field_bc"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Refractor Field",
+   "points": 26,
+   "DR": "6 (Force Field)",
+   "notes": "One active field. -1 Stealth in low lighting or night while active. When it absorbs damage, roll 3d6; 15+ overloads until Electronics Repair at -3.",
+   "gadget": "Breakable (DR 6) -25%, Can Be Stolen (grab first) -10%"
+  },
+  "basis": [
+   "Queue rank 37. FFG Black Crusade — Core Rulebook, PDF p. 180 (Table 5-13, printed pp. 178-179). Protection Rating 30; Common-craftsmanship overload 01-10 (Table 5-12); Wt 2 kg; Very Rare.",
+   "Use the wargame-profile-conversion ward-save anchor: Protection Rating 30 becomes 15% independent strike negation in 3.5e and DR 6 (Force Field) in GURPS.",
+   "3.5e overload target 5 (half-rate conversion of Common 01-10): the same d100 roll stops the strike and shuts down the field and its linked effects. One active field per wearer.",
+   "Unlike Only War's unconditional Stealth penalty, Black Crusade imposes -10 Stealth only in low lighting or night; no unconditional Hide modifier is attached.",
+   "GURPS Basic Set p. 101: DR 6 costs 30 points before Force Field +20%, Breakable (DR 6) -25%, and Can Be Stolen -10%, rounding up to 26 points. 3d6 overload on 15+.",
+   "Adjudicated market price 18,000 gp, proportional to the 24,000 gp minor cloak of displacement benchmark.",
+   "Overload exhausts a one-unit manual pool carried by encounter handoff. Recharging or repair restores the pool after the GM records the completed work with its source."
+  ],
+  "omitted": [
+   "Light-dependent -1 Hide (-1 Stealth in GURPS) penalty in low lighting or night while active",
+   "Non-Common craftsmanship overload tiers (Poor 01-15, Good 01-05, Best 01)"
+  ],
+  "pools": {
+   "tr.refractor_field_bc": {
+    "max": 1,
+    "reset": "manual",
+    "reset_source": {
+     "name": "Black Crusade core PDF p. 179 (printed p. 178), field overload and repair",
+     "sha256": "6ae82ccb3224cb533a4cda55455b04c84bb78f800d488af4d0f627e30a3e2dc0"
     }
    }
   }

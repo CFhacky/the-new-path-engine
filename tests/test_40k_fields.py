@@ -17,13 +17,36 @@ import roster  # noqa: E402
 from native_gate import kernel  # noqa: E402
 
 
+OW_REFRACTOR = "refractor-field-from-only-war-core-rulebook-wh40krp-forcefield"
+BC_REFRACTOR = "refractor-field-from-black-crusade-core-rulebook-wh40krp-forcefield"
+OW_POWER_PERSONAL = "power-field-personal-from-only-war-core-rulebook-wh40krp-forcefield"
+BC_POWER_PERSONAL = "power-field-personal-from-black-crusade-core-rulebook-wh40krp-forcefield"
+OW_POWER_VEHICLE = "power-field-vehicle-emplacement-from-only-war-core-rulebook-wh40krp-forcefield"
+BC_POWER_VEHICLE = "power-field-vehicle-emplacement-from-black-crusade-core-rulebook-wh40krp-forcefield"
+OW_CONVERSION = "conversion-field-from-only-war-core-rulebook-wh40krp-forcefield"
+BC_CONVERSION = "conversion-field-from-black-crusade-core-rulebook-wh40krp-forcefield"
+OW_DISPLACER = "displacer-field-from-only-war-core-rulebook-wh40krp-forcefield"
+BC_DISPLACER = "displacer-field-from-black-crusade-core-rulebook-wh40krp-forcefield"
+
+
 class ForceField(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.exe = kernel()
 
     def test_source_fields_stop_strikes_and_overload_at_the_recorded_boundaries(self):
-        for name, protection, overload in (("iron-halo", 25, 1), ("refractor-field", 15, 5)):
+        cases = (
+            ("iron-halo", 25, 1, None),
+            (OW_REFRACTOR, 15, 5, -1),
+            (BC_REFRACTOR, 15, 5, None),
+            ("astartes-combat-shield", 12, 5, None),
+            ("astartes-storm-shield", 27, 5, None),
+            (BC_CONVERSION, 25, 5, None),
+            (OW_CONVERSION, 25, 5, None),
+            (BC_DISPLACER, 27, 5, None),
+            (OW_DISPLACER, 27, 5, None),
+        )
+        for name, protection, overload, hide_mod in cases:
             for face, exhausted in ((protection, False), (overload, True)):
                 with self.subTest(name=name, face=face):
                     state, _ = fight.build(["hobgoblin"], [f"troll+tr-{name}"], 0)
@@ -46,9 +69,55 @@ class ForceField(unittest.TestCase):
                                      state["units"][1]["native"]["hp"])
                     if exhausted:
                         self.assertFalse([m for m in reference["units"][1]["mods"] if m["group"] == field["force_field"]])
-                    elif name == "refractor-field":
-                        self.assertTrue(any(m["stat"] == "skill.hide" and m["value"] == -1
+                    elif hide_mod is not None:
+                        self.assertTrue(any(m["stat"] == "skill.hide" and m["value"] == hide_mod
                                             for m in reference["units"][1]["mods"]))
+                    else:
+                        self.assertFalse(any(m["stat"] == "skill.hide" for m in reference["units"][1]["mods"]))
+
+    def test_power_fields_ignore_melee_and_close_ranged_but_block_distant_ranged(self):
+        shot = dict(time="main", effects=[dict(op="profile", accuracy=20, dice="1d8", bonus=2,
+                                               ranged=True, max_range=100)])
+        for name in (BC_POWER_PERSONAL, OW_POWER_PERSONAL, BC_POWER_VEHICLE, OW_POWER_VEHICLE):
+            with self.subTest(name=name):
+                # Melee strike at 5 ft: power field does not roll at all.
+                melee, _ = fight.build(["hobgoblin"], [f"troll+tr-{name}"], 0)
+                melee.update(order=[0, 1], tape=[[20, 17], [6, 6], [6, 6], [6, 6], [8, 4]], cursor=0)
+                ref_m, log_m = roster.step(copy.deepcopy(melee), {"main": "Longsword"})
+                with bridge.native(self.exe, "replay"):
+                    nat_m, nat_log_m = bridge.turn(copy.deepcopy(melee), {"main": "Longsword"})
+                self.assertEqual((nat_m, nat_log_m), (ref_m, log_m))
+                self.assertFalse(any("force_field" in e for e in log_m["events"]))
+                self.assertTrue(any(m["stat"] == "skill.hide" and m["value"] == -2
+                                    for m in ref_m["units"][1]["mods"]))
+
+                # Ranged strike within 1 metre (3 ft): power field does not roll.
+                close, _ = fight.build(["hobgoblin"], [f"troll+tr-{name}"], 0)
+                close["actors"][1]["position"] = [3, 0, 0]
+                fight._add_rule(close["sheets"][0], "Shot", shot, {})
+                close.update(order=[0, 1], tape=[[20, 17], [6, 6], [6, 6], [6, 6], [8, 4]], cursor=0)
+                ref_c, log_c = roster.step(copy.deepcopy(close), {"main": "Shot"})
+                with bridge.native(self.exe, "replay"):
+                    nat_c, nat_log_c = bridge.turn(copy.deepcopy(close), {"main": "Shot"})
+                self.assertEqual((nat_c, nat_log_c), (ref_c, log_c))
+                self.assertFalse(any("force_field" in e for e in log_c["events"]))
+
+                # Ranged strike beyond 1 metre (20 ft): field stops at 40 and overloads at 5.
+                for face, overloaded in ((40, False), (5, True)):
+                    distant, _ = fight.build(["hobgoblin"], [f"troll+tr-{name}"], 0)
+                    distant["actors"][1]["position"] = [20, 0, 0]
+                    fight._add_rule(distant["sheets"][0], "Shot", shot, {})
+                    distant.update(order=[0, 1], tape=[[20, 17], [100, face]], cursor=0)
+                    ref_d, log_d = roster.step(copy.deepcopy(distant), {"main": "Shot"})
+                    with bridge.native(self.exe, "replay"):
+                        nat_d, nat_log_d = bridge.turn(copy.deepcopy(distant), {"main": "Shot"})
+                    self.assertEqual((nat_d, nat_log_d), (ref_d, log_d))
+                    field = next(e for e in log_d["events"] if "force_field" in e)
+                    self.assertEqual((field["protection"], field["overload"], field["stopped"], field["overloaded"]),
+                                     (40, 5, True, overloaded))
+                    if overloaded:
+                        self.assertFalse(any(m["group"] == field["force_field"]
+                                             for m in ref_d["units"][1]["mods"]))
 
     def test_source_blast_rolls_a_field_only_for_the_protected_creature(self):
         # Deathwatch core Blast rolls damage individually. Only War core Blast
@@ -61,7 +130,7 @@ class ForceField(unittest.TestCase):
         for mode, tape in tapes.items():
             with self.subTest(mode=mode):
                 state, _ = fight.build(["hobgoblin", "hobgoblin"],
-                                       ["troll+tr-refractor-field", "troll"], 0)
+                                       [f"troll+tr-{OW_REFRACTOR}", "troll"], 0)
                 state.update(order=[0, 1, 2, 3], tape=tape, cursor=0)
                 for index, at in enumerate((0, 28, 25, 29)):
                     state["actors"][index]["position"] = [at, 0, 0]
@@ -105,7 +174,7 @@ class ForceField(unittest.TestCase):
     def test_overload_carries_through_a_committed_handoff(self):
         for name, group, overload, protection in (
             ("iron-halo", "tr.iron_halo", 1, 25),
-            ("refractor-field", "tr.refractor_field", 5, 15),
+            (OW_REFRACTOR, "tr.refractor_field", 5, 15),
         ):
             with self.subTest(name=name):
                 state, _ = fight.build(["hobgoblin"], [f"troll+tr-{name}"], 0)
@@ -159,11 +228,11 @@ class ForceField(unittest.TestCase):
                                     for e in defended["events"]))
 
     def test_normal_fight_and_single_equipped_field(self):
-        trace, _, _, engine = fight.run(["hobgoblin"], ["troll+tr-refractor-field"], 0)
+        trace, _, _, engine = fight.run(["hobgoblin"], [f"troll+tr-{OW_REFRACTOR}"], 0)
         self.assertEqual(engine, "Rust kernel")
         self.assertIn("force field rolls", fight.prose(trace))
         with self.assertRaisesRegex(SystemExit, "Equip one field per fight"):
-            fight.sheet("troll+tr-iron-halo+tr-refractor-field", {})
+            fight.sheet(f"troll+tr-iron-halo+tr-{OW_REFRACTOR}", {})
 
 
 if __name__ == "__main__":

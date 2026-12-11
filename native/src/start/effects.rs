@@ -1137,6 +1137,9 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
         if stat == "concealment" {
             integer(idx(e, "value")?, 1, 100)?;
         }
+        if stat == "field_ranged_only" {
+            integer(idx(e, "value")?, 1, BIG)?;
+        }
         if let Some(label) = e.get("dr_bypass") {
             require(stat == "dr" && label.as_str().is_some_and(|s| !blank(s)), "invalid DR bypass label")?;
             dr_label(label.as_str().unwrap_or(""))?;

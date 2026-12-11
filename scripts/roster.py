@@ -1100,6 +1100,11 @@ class Turn(a.Turn):
             return math.inf
         return math.dist(self.people[i]["position"], self.people[self.other(i)]["position"])
 
+    def pair_distance(self, i, j):
+        if not self.same_plane(i, j):
+            return math.inf
+        return math.dist(self.people[i]["position"], self.people[j]["position"])
+
     def target_engaged_in_melee(self, i, j):
         return any(
             k != j
@@ -2700,7 +2705,7 @@ class Turn(a.Turn):
                         self.zones, center, pos, {"solid", "barrier"}
                     ):
                         continue
-                    if blast and self.force_field_miss(i, j):
+                    if blast and self.force_field_miss(i, j, ranged=True):
                         continue
                     self.pair = {i: j, j: i}
                     if frightening:
