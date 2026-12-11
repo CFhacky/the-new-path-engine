@@ -1051,11 +1051,25 @@ Fifty-four ranked 40K gear entries from `tr-40k-gear-queue.json` are bound in
   equivalents.
   [40K mechadendrites and gear batch 1 tests](../tests/test_40k_mechadendrites_gear_batch1.py)
 
+## 40K gear (batch 2: ranks 1–99)
+
+Forty-six ranked 40K gear entries from `tr-40k-gear-queue.json` (ranks 1–99)
+are bound in [40k-gear-batch2.json](../scripts/importers/data/translated/40k-gear-batch2.json):
+
+- **Autosanguine** (OW Core), **Black Blood** (BC Core), **Augmented Senses**
+  (RT Core), and **Dialogous Staff** (DH *Blood of Martyrs*): live passive
+  rules (`natural_healing_rate=2`, `+2 skill.spot`, `+2 skill.listen`) verified
+  in Python and Rust.
+- Remaining 42 unique gear, cybernetic, relic, drug, and toxin items (`Accordion
+  Wire` through `Glimmerstone`): noncombat records pinning exact sourcebook
+  properties and GURPS 4e equipment equivalents.
+  [40K gear batch 2 tests](../tests/test_40k_gear_batch2.py)
+
 ## Current queue coverage
 
-These batches cover 412 of the 2,763 distinct saved keys. There are 2,351
+These batches cover 458 of the 2,763 distinct saved keys. There are 2,305
 keys outside these batches, including the two original partial drafts.
-Of these 412 source-bound entries, 332 have an open mechanic recorded in
+Of these 458 source-bound entries, 378 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1066,10 +1080,10 @@ installed and tested part remains available to the fight or scene loader.
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
 | 40K arms and armour | 493 | 50 | 443 |
-| 40K gear | 275 | 137 | 138 |
+| 40K gear | 275 | 183 | 92 |
 | 40K psychic powers and adversaries | 386 | 23 | 363 |
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 20 | 403 |
 | Other editions | 341 | 18 | 323 |
 | WFRP | 296 | 30 | 266 |
-| **Total** | **2,763** | **412** | **2,351** |
+| **Total** | **2,763** | **458** | **2,305** |
