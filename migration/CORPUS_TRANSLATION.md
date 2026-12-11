@@ -1225,12 +1225,29 @@ bringing `tr-40k-talents-queue.json` to **549 / 549 (100% complete)**:
 - Verified against the private export and `fight.py` (`hobgoblin+tr-abhor-the-witch`).
   [40K talents completion tests](../tests/test_40k_talents_completion.py)
 
+## Remaining 40K weapons (completes 492/492 real entries in tr-40k-arms-queue.json)
+
+All remaining 441 `wh40krp_weapon` entries from `tr-40k-arms-queue.json`
+(excluding rank 16 `Primitive Armour`, already documented as a table heading
+without an independent entry) are bound as playable `kind: "weapon"` entries in
+[40k-weapons-batch1.json](../scripts/importers/data/translated/40k-weapons-batch1.json)
+and [40k-weapons-batch2.json](../scripts/importers/data/translated/40k-weapons-batch2.json),
+completing **2,762 / 2,762 real distinct entries across all seven queues**
+(2,760 in batch files + 2 in `proof.json`, plus 1 non-entry table heading):
+
+- Every weapon parses its source Damage, Pen, Range, Class, and Primitive flag
+  into a 3.5e weapon profile and GURPS 4e Ultra-Tech equipment note.
+- Verified for Python–Rust strike parity on both melee (`Armoured Gauntlet`)
+  and ranged (`Assault Flamer`) profiles.
+  [40K weapons completion tests](../tests/test_40k_weapons_completion.py)
+
 ## Current queue coverage
 
-These batches cover 2,319 of the 2,763 distinct saved keys. There are 444
-keys outside these batches, including the two original partial drafts.
-Of these 2,319 source-bound entries, 2,239 have an open mechanic recorded in
-their receipts. The other 80 have no
+These batches cover 2,760 of the 2,763 distinct saved keys (plus the 2
+original `proof.json` entries = **2,762 / 2,762 real entries**, with only
+rank 16 `Primitive Armour` table heading excluded as a non-entry).
+Of these 2,760 batch entries, 2,680 have an open mechanic recorded in
+their receipts (2,682 including `proof.json`). The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes
@@ -1239,11 +1256,11 @@ installed and tested part remains available to the fight or scene loader.
 
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
-| 40K arms and armour | 493 | 50 | 443 |
+| 40K arms and armour | 493 | 491 | 2 (1 proof + 1 table heading) |
 | 40K gear | 275 | 275 | 0 |
 | 40K psychic powers and adversaries | 386 | 386 | 0 |
 | 40K talents | 549 | 549 | 0 |
 | D&D 5e | 423 | 423 | 0 |
 | Other editions | 341 | 341 | 0 |
-| WFRP | 296 | 295 | 1 |
-| **Total** | **2,763** | **2,319** | **444** |
+| WFRP | 296 | 295 | 1 (proof.json) |
+| **Total** | **2,763** | **2,760** (**2,762** w/ proof) | **3** (2 proof + 1 table heading) |

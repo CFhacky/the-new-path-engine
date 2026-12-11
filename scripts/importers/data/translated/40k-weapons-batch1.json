@@ -1,0 +1,6258 @@
+{
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Aetherfare": {
+  "sha256": [
+   "a09f3f886b2cec9c120b2742d76b20d8acae10e668c27c64c46587ff6229252f"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98
+  },
+  "gurps": {
+   "trait": "40K Weapon: Aetherfare",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 burn; Pen 0, Rogue Trader — Hostile Acquisitions p. 53."
+  },
+  "basis": [
+   "Arms queue rank 40. Rogue Trader — Hostile Acquisitions, PDF p. 53. Source profile 1d10+6 E Pen 0; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Aetherfare"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Anguish": {
+  "sha256": [
+   "b3e99f5ff4665256e0a4a2eee56ff045d20918c799b01ee64d6290e7cc44cf42"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 7
+  },
+  "gurps": {
+   "trait": "40K Weapon: Anguish",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 cut (3); Pen 7, Dark Heresy — The Radical's Handbook p. 183."
+  },
+  "basis": [
+   "Arms queue rank 41. Dark Heresy — The Radical's Handbook, PDF p. 183. Source profile 1d10+7 R Pen 7; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Anguish"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Apostatic Matrix": {
+  "sha256": [
+   "00e02140df3271e02a8fb37902fd47170315d8e847c7395fc4cf6118237dbf0d"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Apostatic Matrix",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Dark Heresy — The Radical's Handbook p. 192."
+  },
+  "basis": [
+   "Arms queue rank 42. Dark Heresy — The Radical's Handbook, PDF p. 192. Source profile 1d10+0 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Apostatic Matrix"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Arbites Ultima-pattern Power Maul (High Power)": {
+  "sha256": [
+   "ee19784733cfecb95b73883e15bf56a9bb7a5683c7f89375a6432686cdb10403"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Arbites Ultima-pattern Power Maul (High Power)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi (2); Pen 5, Dark Heresy — Ascension p. 142."
+  },
+  "basis": [
+   "Arms queue rank 43. Dark Heresy — Ascension, PDF p. 142. Source profile 1d10+5 I Pen 5; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Arbites Ultima-pattern Power Maul (High Power)"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Armoured Gauntlet": {
+  "sha256": [
+   "ca8ec03b3b35801f0c98d4eebcc477c40d4a93312158723f4e321e68985d1708"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Armoured Gauntlet",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Black Crusade — Core Rulebook p. 166."
+  },
+  "basis": [
+   "Arms queue rank 44. Black Crusade — Core Rulebook, PDF p. 166. Source profile 1d5+1 I Pen 0; converted to 3.5e weapon profile (1d6+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Armoured Gauntlet"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Artifcer Omnissian Axe": {
+  "sha256": [
+   "667bf11e2d53ea012462b8862cd2855a342315525e4d566ce76665905071a543"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 4,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 7
+  },
+  "gurps": {
+   "trait": "40K Weapon: Artifcer Omnissian Axe",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+4 burn (3); Pen 7, Deathwatch — First Founding p. 100."
+  },
+  "basis": [
+   "Arms queue rank 45. Deathwatch — First Founding, PDF p. 100. Source profile 1d10+9 E Pen 7; converted to 3.5e weapon profile (1d10+4) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Artifcer Omnissian Axe"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Assault Cannon": {
+  "sha256": [
+   "5ba9b3ff4938f5be460a757a9663ba83cbb8cbae850dfef2cce3333dad531ff2"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "3d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 394,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Assault Cannon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 6d+2 cr/pi (2); Pen 5, Dark Heresy — The Inquisitor's Handbook p. 178."
+  },
+  "basis": [
+   "Arms queue rank 46. Dark Heresy — The Inquisitor's Handbook, PDF p. 178. Source profile 3d10+5 I Pen 5; converted to 3.5e weapon profile (3d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Assault Cannon"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Assault Flamer": {
+  "sha256": [
+   "323f8a8df6aba67e04be4bc9b08f4711e000c80cb8efb9825d8c87dd8b49a711"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 33,
+   "pen": 1
+  },
+  "gurps": {
+   "trait": "40K Weapon: Assault Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 1, Rogue Trader — Into the Storm (Explorer's Handbook) p. 114."
+  },
+  "basis": [
+   "Arms queue rank 47. Rogue Trader — Into the Storm (Explorer's Handbook), PDF p. 114. Source profile 1d10+4 E Pen 1; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Assault Flamer"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Assault Shotgun": {
+  "sha256": [
+   "9a7cdada2f5dbc74c9ea275ab1b6d3e3398fc76faba9de5137305fff24b13b1b"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98
+  },
+  "gurps": {
+   "trait": "40K Weapon: Assault Shotgun",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 0, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 48. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+4 I Pen 0; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Assault Shotgun"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Assault Stubber": {
+  "sha256": [
+   "90810076b86f6a439e23013bddc7350ea6911bff345a9a90fb918292f1bb124b"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 328,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Assault Stubber",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 3, Rogue Trader — Into the Storm (Explorer's Handbook) p. 114."
+  },
+  "basis": [
+   "Arms queue rank 49. Rogue Trader — Into the Storm (Explorer's Handbook), PDF p. 114. Source profile 1d10+4 I Pen 3; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Assault Stubber"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Bolt Pistol": {
+  "sha256": [
+   "8f9174fd1c5009d16ddcc69c96510e622d2866e4ef1cd553bc2e4d40c54e6ed8"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Bolt Pistol",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+2 cr/pi (2); Pen 5, Deathwatch — Core Rulebook p. 146."
+  },
+  "basis": [
+   "Arms queue rank 50. Deathwatch — Core Rulebook, PDF p. 146. Source profile 2d10+5 X Pen 5; converted to 3.5e weapon profile (2d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Bolt Pistol"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Chainfist": {
+  "sha256": [
+   "2076dbbefeafffd45d0ea262ba89d639d25fad906b20b7ad5d350c8a6ba12950"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 10
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Chainfist",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cr/pi (5); Pen 10, Deathwatch — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 51. Deathwatch — Core Rulebook, PDF p. 155. Source profile 2d10+0 I Pen 10; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Chainfist"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Chainsword": {
+  "sha256": [
+   "e1aa0c0f75b37d3bc84784763668d76ddb6241b16eff68e5943e4895dfab1427"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Chainsword",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut (2); Pen 4, Deathwatch — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 52. Deathwatch — Core Rulebook, PDF p. 155. Source profile 1d10+3 R Pen 4; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Chainsword"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Flamer": {
+  "sha256": [
+   "7b4f12ca7664c7e4b1c49887f028dd5cb1611b27744cced4c589c9a05b2bcd68"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 66,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+1 burn; Pen 3, Deathwatch — Core Rulebook p. 146."
+  },
+  "basis": [
+   "Arms queue rank 53. Deathwatch — Core Rulebook, PDF p. 146. Source profile 2d10+2 E Pen 3; converted to 3.5e weapon profile (2d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Flamer"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Force Staff": {
+  "sha256": [
+   "1aea861f42dff0ee30f1150f9f2061919b2a4751e20056030675300a2fef423d"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Force Staff",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Deathwatch — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 54. Deathwatch — Core Rulebook, PDF p. 155. Source profile 1d10+1 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Force Staff"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Force Sword": {
+  "sha256": [
+   "ca0cd14ea2465522ab89283723aa4871993811cb2c96db7d4504327477c7f5e4"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Force Sword",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 2, Deathwatch — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 55. Deathwatch — Core Rulebook, PDF p. 155. Source profile 1d10+2 R Pen 2; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Force Sword"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Hand Flamer": {
+  "sha256": [
+   "9892f9cdb259ab1ade25dfa24b9aed9e50675eb8291670223c91c4c3a81f7321"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 33,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Hand Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+1 burn; Pen 3, Deathwatch — Core Rulebook p. 146."
+  },
+  "basis": [
+   "Arms queue rank 56. Deathwatch — Core Rulebook, PDF p. 146. Source profile 2d10+2 E Pen 3; converted to 3.5e weapon profile (2d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Hand Flamer"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Heavy Flamer": {
+  "sha256": [
+   "b364b3dfb450fa013986b9111b9517db4772cc3bb15821247578d515f22c6021"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Heavy Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+3 burn (3); Pen 6, Deathwatch — Core Rulebook p. 146."
+  },
+  "basis": [
+   "Arms queue rank 57. Deathwatch — Core Rulebook, PDF p. 146. Source profile 2d10+6 E Pen 6; converted to 3.5e weapon profile (2d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Heavy Flamer"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Lightning Claw": {
+  "sha256": [
+   "d516c979ecb106a535cbea35e344ad55016eb178d69d85eb370c53cc734afa39"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 8
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Lightning Claw",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 burn (4); Pen 8, Deathwatch — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 58. Deathwatch — Core Rulebook, PDF p. 155. Source profile 1d10+6 E Pen 8; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Lightning Claw"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Multi-melta (Maxima)": {
+  "sha256": [
+   "e118974fed932fa54dadb96a17ead9c91c279290bd7314605cd25ee01553b923"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "4d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 197,
+   "pen": 13
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Multi-melta (Maxima)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 8d+3 burn (6); Pen 13, Deathwatch — Core Rulebook p. 146."
+  },
+  "basis": [
+   "Arms queue rank 59. Deathwatch — Core Rulebook, PDF p. 146. Source profile 4d10+6 E Pen 13; converted to 3.5e weapon profile (4d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Multi-melta (Maxima)"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Plasma Gun (Ragefire)": {
+  "sha256": [
+   "a60bfcfb4ce199679b022b7611e43963274b20c370728ca1fb2f0130faf8cb8f"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 4,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 328,
+   "pen": 8
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Plasma Gun (Ragefire)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+4 burn (4); Pen 8, Deathwatch — Core Rulebook p. 146."
+  },
+  "basis": [
+   "Arms queue rank 60. Deathwatch — Core Rulebook, PDF p. 146. Source profile 1d10+9 E Pen 8; converted to 3.5e weapon profile (1d10+4) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Plasma Gun (Ragefire)"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Plasma Pistol": {
+  "sha256": [
+   "914dfaf629c2f01e9219557f03fec949f039c26bc35adc5a834bdb1ace0c6f04"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 4,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 8
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Plasma Pistol",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+4 burn (4); Pen 8, Deathwatch — Core Rulebook p. 146."
+  },
+  "basis": [
+   "Arms queue rank 61. Deathwatch — Core Rulebook, PDF p. 146. Source profile 1d10+8 E Pen 8; converted to 3.5e weapon profile (1d10+4) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Plasma Pistol"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Power Axe": {
+  "sha256": [
+   "64a931187b642516a98bad93093e6d053cb205f908b36a74e18f6231b10006a6"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 4,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Power Axe",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+4 burn (3); Pen 6, Deathwatch — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 62. Deathwatch — Core Rulebook, PDF p. 155. Source profile 1d10+8 E Pen 6; converted to 3.5e weapon profile (1d10+4) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Power Axe"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Power Fist": {
+  "sha256": [
+   "8e9728f8303c555f07efa58dbe4dad437f496268ab5bae89141aa8fe135b5e39"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 9
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Power Fist",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cr/pi (4); Pen 9, Deathwatch — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 63. Deathwatch — Core Rulebook, PDF p. 155. Source profile 2d10+0 I Pen 9; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Power Fist"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Power Sword": {
+  "sha256": [
+   "b9547bb438d26fc69bfef71a6c0fe970f3a28604c0971c83cc68154e53c557a7"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Power Sword",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 burn (3); Pen 6, Deathwatch — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 64. Deathwatch — Core Rulebook, PDF p. 155. Source profile 1d10+6 E Pen 6; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Power Sword"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Shotgun": {
+  "sha256": [
+   "3db5cb96016d5b8176e2bc863c0534861737b3ff5f8f391494a767e785dd4fbf"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Shotgun",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+1 cr/pi; Pen 0, Deathwatch — Core Rulebook p. 146."
+  },
+  "basis": [
+   "Arms queue rank 65. Deathwatch — Core Rulebook, PDF p. 146. Source profile 2d10+3 I Pen 0; converted to 3.5e weapon profile (2d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Shotgun"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Storm Bolter": {
+  "sha256": [
+   "7e3b5b7249d38c5fd0d9e5dbfc3ff712780a816f49e6bf0f1ba007efe9734051"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 328,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Storm Bolter",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+2 cr/pi (2); Pen 5, Deathwatch — Core Rulebook p. 146."
+  },
+  "basis": [
+   "Arms queue rank 66. Deathwatch — Core Rulebook, PDF p. 146. Source profile 2d10+5 X Pen 5; converted to 3.5e weapon profile (2d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Storm Bolter"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Astartes Thunder Hammer": {
+  "sha256": [
+   "bab6061748d79c5376a2adc1a2673030be258ecb981b185ad607fdaf4e4fa705"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 8
+  },
+  "gurps": {
+   "trait": "40K Weapon: Astartes Thunder Hammer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+2 burn (4); Pen 8, Deathwatch — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 67. Deathwatch — Core Rulebook, PDF p. 155. Source profile 2d10+5 E Pen 8; converted to 3.5e weapon profile (2d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Astartes Thunder Hammer"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Auto-Stubber": {
+  "sha256": [
+   "f0a49320373851cf1390f52f9d9de6398bdebc31a9289552717e053dd6663d2c"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 197
+  },
+  "gurps": {
+   "trait": "40K Weapon: Auto-Stubber",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 0, Rogue Trader — Hostile Acquisitions p. 50."
+  },
+  "basis": [
+   "Arms queue rank 68. Rogue Trader — Hostile Acquisitions, PDF p. 50. Source profile 1d10+4 I Pen 0; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Auto-Stubber"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Axe": {
+  "sha256": [
+   "2e5d6ba428c6b1250f5a2fe276e1532e22358e0d53b0df579d4bf546c070d797"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Axe",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Black Crusade — Core Rulebook p. 166."
+  },
+  "basis": [
+   "Arms queue rank 69. Black Crusade — Core Rulebook, PDF p. 166. Source profile 1d10+1 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Axe"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Axon Razor": {
+  "sha256": [
+   "45318922f2a09db9b8927d81c45626928be49ec949715b51d1b2e7e4a4debb3d"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Axon Razor",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut (2); Pen 4, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 72. Black Crusade — Core Rulebook, PDF p. 165. Source profile 1d5+0 R Pen 4; converted to 3.5e weapon profile (1d6+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Axon Razor"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Bedlam Staff": {
+  "sha256": [
+   "10886e2a8de11808a56ed5e7dc76577b9da7a4aa133d97f7c35deb30ea9bfe15"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Bedlam Staff",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi (2); Pen 4, Black Crusade — Tome of Fate p. 40."
+  },
+  "basis": [
+   "Arms queue rank 73. Black Crusade — Tome of Fate, PDF p. 40. Source profile 1d10+4 I Pen 4; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Bedlam Staff"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Big Choppa": {
+  "sha256": [
+   "bbad636eba78d428fa14b7dc8afed1d7c419f008db1dd5f00da2df364b645d93"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Big Choppa",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cut; Pen 2, Rogue Trader — Into the Storm (Explorer's Handbook) p. 145."
+  },
+  "basis": [
+   "Arms queue rank 74. Rogue Trader — Into the Storm (Explorer's Handbook), PDF p. 145. Source profile 2d10+0 R Pen 2; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Big Choppa"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Big Shoota": {
+  "sha256": [
+   "11201929e5bb2b74b444e40162889503ddd3b1c5a3ef999efb20a05766fa85ad"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 262,
+   "pen": 1
+  },
+  "gurps": {
+   "trait": "40K Weapon: Big Shoota",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 cr/pi; Pen 1, Rogue Trader — Into the Storm (Explorer's Handbook) p. 144."
+  },
+  "basis": [
+   "Arms queue rank 75. Rogue Trader — Into the Storm (Explorer's Handbook), PDF p. 144. Source profile 1d10+6 I Pen 1; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Big Shoota"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Blind Grenade": {
+  "sha256": [
+   "84eb3114c680b3028b33e64ce48abd65440c9dc24b853d616f958478a77639d7"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98
+  },
+  "gurps": {
+   "trait": "40K Weapon: Blind Grenade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d burn; Pen 0, Only War — Core Rulebook p. 184."
+  },
+  "basis": [
+   "Arms queue rank 76. Only War — Core Rulebook, PDF p. 184. Source profile 2d10+0 E Pen 0; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Blind Grenade"
+  ]
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Blowgun": {
+  "sha256": [
+   "46fcce6fd2669b519ae7cd4035c18c611c78408d5ee9ff3108dcdc26e790bebb"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 33
+  },
+  "gurps": {
+   "trait": "40K Weapon: Blowgun",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Only War — Hammer of the Emperor p. 114."
+  },
+  "basis": [
+   "Arms queue rank 77. Only War — Hammer of the Emperor, PDF p. 114. Source profile 1d5+2 I Pen 0; converted to 3.5e weapon profile (1d6+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Blowgun"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Blunderbuss": {
+  "sha256": [
+   "ef4874a09cd2e0f603a1cd75d1eedb96d261b6cd0ce7700c7e1cd56cad64bbb0"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Blunderbuss",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Rogue Trader — Into the Storm (Explorer's Handbook) p. 114."
+  },
+  "basis": [
+   "Arms queue rank 78. Rogue Trader — Into the Storm (Explorer's Handbook), PDF p. 114. Source profile 1d10+2 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Blunderbuss"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Boarding Gun": {
+  "sha256": [
+   "f7c3275170959c91a3f868880810d2675a6a4749a94b0e4f77539407591bc118"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 1
+  },
+  "gurps": {
+   "trait": "40K Weapon: Boarding Gun",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 1, Rogue Trader — Hostile Acquisitions p. 50."
+  },
+  "basis": [
+   "Arms queue rank 79. Rogue Trader — Hostile Acquisitions, PDF p. 50. Source profile 1d10+5 I Pen 1; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Boarding Gun"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Boiler Cannon": {
+  "sha256": [
+   "51aafa07eeb6c4ef4c4a23be04b0a548db45d4ca1fb0daea9389d530ef105bf5"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "3d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 66,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Boiler Cannon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 6d burn; Pen 0, Black Crusade — Tome of Blood p. 38."
+  },
+  "basis": [
+   "Arms queue rank 80. Black Crusade — Tome of Blood, PDF p. 38. Source profile 3d10+0 E Pen 0; converted to 3.5e weapon profile (3d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Boiler Cannon"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Bola Launcher": {
+  "sha256": [
+   "13207799eb40aa20125fa5364cf3cce169dfdfd91d05d1a5849370f530e71760"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 66,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Bola Launcher",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Rogue Trader — Into the Storm (Explorer's Handbook) p. 114."
+  },
+  "basis": [
+   "Arms queue rank 81. Rogue Trader — Into the Storm (Explorer's Handbook), PDF p. 114. Source profile 1d10+0 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Bola Launcher"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Bolter Cane": {
+  "sha256": [
+   "a86394f3ab279aa661f2b7b553dd7cacd4a0906d980a9b8e93963c99bd41bbc1"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Bolter Cane",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi (2); Pen 4, Rogue Trader — Into the Storm (Explorer's Handbook) p. 114."
+  },
+  "basis": [
+   "Arms queue rank 82. Rogue Trader — Into the Storm (Explorer's Handbook), PDF p. 114. Source profile 1d10+5 X Pen 4; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Bolter Cane"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Bolt Pistol": {
+  "sha256": [
+   "e256e9ad3507c065f79589df2b2222b7063166c739ca1c5b55d133204af5cfe3"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Bolt Pistol",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi (2); Pen 4, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 83. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+5 X Pen 4; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Bolt Pistol"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Bolt Pistol": {
+  "sha256": [
+   "2910e3b9790798eecef06281da725a4e177fc813d9342412a2b129f46e7b61c9"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Bolt Pistol",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi (2); Pen 4, Only War — Core Rulebook p. 175."
+  },
+  "basis": [
+   "Arms queue rank 84. Only War — Core Rulebook, PDF p. 175. Source profile 1d10+5 X Pen 4; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Bolt Pistol"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Bolt Pistol (Ceres)": {
+  "sha256": [
+   "fc50fa60794a35f36c5c4dcf5237f422e77f0d7cf19846aa58b1169f1f7a2376"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Bolt Pistol (Ceres)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi (2); Pen 4, Rogue Trader — Core Rulebook p. 119."
+  },
+  "basis": [
+   "Arms queue rank 85. Rogue Trader — Core Rulebook, PDF p. 119. Source profile 1d10+5 X Pen 4; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Bolt Pistol (Ceres)"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Bone Maul": {
+  "sha256": [
+   "f6108fb964d4ffec97c79eb2139697c5e5bb766f663492effc1e14ca102621df"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Bone Maul",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cr/pi; Pen 2, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 86. Black Crusade — Core Rulebook, PDF p. 165. Source profile 2d10+0 I Pen 2; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Bone Maul"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Bow": {
+  "sha256": [
+   "37198a8179f19c3cba7773e878eab68964fce5007399563868006cda0a51d24b"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 131,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Bow",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 87. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Bow"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Bow": {
+  "sha256": [
+   "a28e9de9c5cc3fe5c8397022189b5e62b3b7f7d3af6d03370153910b1231a013"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Bow",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Only War — Core Rulebook p. 176."
+  },
+  "basis": [
+   "Arms queue rank 88. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Bow"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Breacher": {
+  "sha256": [
+   "fe3a9dab424003c605a2433186ef4a3f23301bca9bac31bd39b8bcdae90becdf"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Breacher",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cut (2); Pen 4, Dark Heresy — The Inquisitor's Handbook p. 136."
+  },
+  "basis": [
+   "Arms queue rank 89. Dark Heresy — The Inquisitor's Handbook, PDF p. 136. Source profile 1d10+5 R Pen 4; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Breacher"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Buckler": {
+  "sha256": [
+   "4936d4ffb75ef5b26abaca7c9b36efbb3960da45ae196512ad484e7614f23ebb"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Buckler",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Dark Heresy — The Inquisitor's Handbook p. 100."
+  },
+  "basis": [
+   "Arms queue rank 90. Dark Heresy — The Inquisitor's Handbook, PDF p. 100. Source profile 1d5-2 I Pen 0; converted to 3.5e weapon profile (1d6+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Buckler"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Buggy Busta": {
+  "sha256": [
+   "6916a634d65d4fb4add057fe4176b3af44aa3ff0b2d036e019b63d904f490565"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 8
+  },
+  "gurps": {
+   "trait": "40K Weapon: Buggy Busta",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi (4); Pen 8, Black Crusade — Tome of Blood p. 84."
+  },
+  "basis": [
+   "Arms queue rank 91. Black Crusade — Tome of Blood, PDF p. 84. Source profile 1d10+2 I Pen 8; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Buggy Busta"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Burna": {
+  "sha256": [
+   "0a1237145ef6522a984423653eb684adc80cf77a12c3ef40599bb377085f72e7"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 49,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Burna",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 3, Rogue Trader — Into the Storm (Explorer's Handbook) p. 144."
+  },
+  "basis": [
+   "Arms queue rank 92. Rogue Trader — Into the Storm (Explorer's Handbook), PDF p. 144. Source profile 1d10+5 E Pen 3; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Burna"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Buzza Bomb": {
+  "sha256": [
+   "67fbf22c9c23163d821406f75c08316a7ef2f0f9dc4eebf4a5466602b1498362"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Buzza Bomb",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cut; Pen 0, Black Crusade — Tome of Blood p. 84."
+  },
+  "basis": [
+   "Arms queue rank 93. Black Crusade — Tome of Blood, PDF p. 84. Source profile 1d10+5 R Pen 0; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Buzza Bomb"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Castir Lightning Khopesh": {
+  "sha256": [
+   "ee7922cd3b65e3671206ab2322a60a4f13379040fdae7b77414eb4485d14f637"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Castir Lightning Khopesh",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn (2); Pen 4, Black Crusade — Tome of Fate p. 40."
+  },
+  "basis": [
+   "Arms queue rank 94. Black Crusade — Tome of Fate, PDF p. 40. Source profile 1d10+4 E Pen 4; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Castir Lightning Khopesh"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Catechist": {
+  "sha256": [
+   "1cf6bb5cf5a741630487d9b90facf82d857877d0f9c1cd8d22529bdb648897db"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 131,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Catechist",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cut; Pen 3, Dark Heresy — The Inquisitor's Handbook p. 188."
+  },
+  "basis": [
+   "Arms queue rank 95. Dark Heresy — The Inquisitor's Handbook, PDF p. 188. Source profile 1d10+4 R Pen 3; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Catechist"
+  ]
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Cavalry Sabre": {
+  "sha256": [
+   "6ca33aa5aa9a44003ca186b01db8fdacb05d1a4fb004cfd420f5dd08390a2703"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Cavalry Sabre",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 burn (2); Pen 4, Only War — Hammer of the Emperor p. 118."
+  },
+  "basis": [
+   "Arms queue rank 96. Only War — Hammer of the Emperor, PDF p. 118. Source profile 1d10+6 E Pen 4; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Cavalry Sabre"
+  ]
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Cavalry Spear": {
+  "sha256": [
+   "589ade1e0460e5499fd901db7bf05b3db49a9da6f9b5f58a5296e24f468ee424"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Cavalry Spear",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Only War — Hammer of the Emperor p. 120."
+  },
+  "basis": [
+   "Arms queue rank 97. Only War — Hammer of the Emperor, PDF p. 120. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Cavalry Spear"
+  ]
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Chainaxe": {
+  "sha256": [
+   "f9c9c2b50834c0294d82b58d4df57f1d693444aa0db9cceabe334127645ba193"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chainaxe",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 2, Only War — Hammer of the Emperor p. 117."
+  },
+  "basis": [
+   "Arms queue rank 99. Only War — Hammer of the Emperor, PDF p. 117. Source profile 1d10+3 R Pen 2; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chainaxe"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Chain Axe": {
+  "sha256": [
+   "9f565831d1203dede9acb547c11e1ef54a28062b110ea6266394a3d0df83b884"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chain Axe",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cut; Pen 2, Rogue Trader — Core Rulebook p. 132."
+  },
+  "basis": [
+   "Arms queue rank 100. Rogue Trader — Core Rulebook, PDF p. 132. Source profile 1d10+4 R Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chain Axe"
+  ]
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Chainflail": {
+  "sha256": [
+   "4316a18d94f50c1fb77e3d55b266f92012b6cd51bcd1a1d233108577f4f63080"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chainflail",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cut; Pen 2, Only War — Hammer of the Emperor p. 117."
+  },
+  "basis": [
+   "Arms queue rank 101. Only War — Hammer of the Emperor, PDF p. 117. Source profile 1d10+4 R Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chainflail"
+  ]
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Chain Glaive": {
+  "sha256": [
+   "d3deedae58b41a852da403dbc27e3c0b599a8c8ff5ab0a9546f1e516e36a9c16"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chain Glaive",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 2, Only War — Hammer of the Emperor p. 117."
+  },
+  "basis": [
+   "Arms queue rank 102. Only War — Hammer of the Emperor, PDF p. 117. Source profile 1d10+3 R Pen 2; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chain Glaive"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Chain Greatsword": {
+  "sha256": [
+   "0f3cd4a6be4b61738dc4e92bcecd986ab7f73d4fceba7bcad2ce9c3343e1f3ac"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chain Greatsword",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+1 cut; Pen 3, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 103. Black Crusade — Core Rulebook, PDF p. 165. Source profile 2d10+2 R Pen 3; converted to 3.5e weapon profile (2d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chain Greatsword"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Chain-Stick": {
+  "sha256": [
+   "c722bcfef66a2a3c4df63c36387d081ee57ebb993bcab28b1d8a9ebbc4eec124"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chain-Stick",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Dark Heresy — The Inquisitor's Handbook p. 100."
+  },
+  "basis": [
+   "Arms queue rank 104. Dark Heresy — The Inquisitor's Handbook, PDF p. 100. Source profile 1d10+1 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chain-Stick"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Chainsword": {
+  "sha256": [
+   "3db23a5510ba7874481db178ad8449dec6caade0842303b12cedc02a80d9a835"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chainsword",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 2, Dark Heresy — Core Rulebook p. 140."
+  },
+  "basis": [
+   "Arms queue rank 105. Dark Heresy — Core Rulebook, PDF p. 140. Source profile 1d10+2 R Pen 2; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chainsword"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Chainsword": {
+  "sha256": [
+   "258ca234ceea81ff056ffc7be008cd694934f89ee4ccc668468899fb85150880"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chainsword",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 2, Only War — Core Rulebook p. 186."
+  },
+  "basis": [
+   "Arms queue rank 106. Only War — Core Rulebook, PDF p. 186. Source profile 1d10+2 R Pen 2; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chainsword"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Chainsword (Eldar)": {
+  "sha256": [
+   "1c9bca8fea863824c603e54034306b7c749039f7922fac01a4aabf64f0e55e87"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chainsword (Eldar)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cut; Pen 3, Rogue Trader — Hostile Acquisitions p. 56."
+  },
+  "basis": [
+   "Arms queue rank 107. Rogue Trader — Hostile Acquisitions, PDF p. 56. Source profile 1d10+4 R Pen 3; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chainsword (Eldar)"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Chainsword (Hecate)": {
+  "sha256": [
+   "60876dfa09b88eb5a6efaeea5d0650c7f5cf3f87889e2d0edb28c779fba2411d"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chainsword (Hecate)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 2, Rogue Trader — Core Rulebook p. 132."
+  },
+  "basis": [
+   "Arms queue rank 108. Rogue Trader — Core Rulebook, PDF p. 132. Source profile 1d10+2 R Pen 2; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chainsword (Hecate)"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Chainsword (human)": {
+  "sha256": [
+   "7a2bec38dae5a2fb4363dbb560bda36279daac2967cbdb7cccc0566dc83d32b3"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chainsword (human)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 2, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 109. Black Crusade — Core Rulebook, PDF p. 165. Source profile 1d10+2 R Pen 2; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chainsword (human)"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Chainsword (Hydraphur)": {
+  "sha256": [
+   "e1299a273d067fc907ad5cc2a5b303a67795799bcce4629402f011ed489d8dcc"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chainsword (Hydraphur)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 2, Rogue Trader — Hostile Acquisitions p. 56."
+  },
+  "basis": [
+   "Arms queue rank 110. Rogue Trader — Hostile Acquisitions, PDF p. 56. Source profile 1d10+3 R Pen 2; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chainsword (Hydraphur)"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Chainsword (Legion)": {
+  "sha256": [
+   "f6abca77a737dc8815db895024eea6ebd739c530c820499e60ef47df08939998"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chainsword (Legion)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 3, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 111. Black Crusade — Core Rulebook, PDF p. 165. Source profile 1d10+3 R Pen 3; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chainsword (Legion)"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Chogoris Lightning Blade": {
+  "sha256": [
+   "862d290d32181f5396e48dc74f7c7f0c0550c05b67fbc1b335a2e272acf952e7"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 10
+  },
+  "gurps": {
+   "trait": "40K Weapon: Chogoris Lightning Blade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 burn (5); Pen 10, Deathwatch — First Founding p. 100."
+  },
+  "basis": [
+   "Arms queue rank 112. Deathwatch — First Founding, PDF p. 100. Source profile 1d10+7 E Pen 10; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Chogoris Lightning Blade"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Clovis Plasma Gun": {
+  "sha256": [
+   "c6157794b2438a4e57115eed39027db589f343510431f9a64cd9d809c48300d1"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 197,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Clovis Plasma Gun",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn (3); Pen 6, Rogue Trader — Into the Storm (Explorer's Handbook) p. 114."
+  },
+  "basis": [
+   "Arms queue rank 113. Rogue Trader — Into the Storm (Explorer's Handbook), PDF p. 114. Source profile 1d10+5 E Pen 6; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Clovis Plasma Gun"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Combat Shotgun": {
+  "sha256": [
+   "0f38f587093ac52f13d513e607fdd33ac46cfda712d18e0738256e7fc061569f"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98
+  },
+  "gurps": {
+   "trait": "40K Weapon: Combat Shotgun",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 0, Dark Heresy — Core Rulebook p. 131."
+  },
+  "basis": [
+   "Arms queue rank 114. Dark Heresy — Core Rulebook, PDF p. 131. Source profile 1d10+4 I Pen 0; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Combat Shotgun"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Combat Shotgun": {
+  "sha256": [
+   "3c6d01b4578e53cf76b17124833ba1b5dfee8823ae5b07d1dabc86a531ff8139"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98
+  },
+  "gurps": {
+   "trait": "40K Weapon: Combat Shotgun",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 0, Only War — Core Rulebook p. 175."
+  },
+  "basis": [
+   "Arms queue rank 115. Only War — Core Rulebook, PDF p. 175. Source profile 1d10+4 I Pen 0; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Combat Shotgun"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Combi-Bolter": {
+  "sha256": [
+   "83e27af42469d37d0701b967baaeaf978297beea7afef446ca007a38882241f0"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 262,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Combi-Bolter",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi (2); Pen 4, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 116. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+5 X Pen 4; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Combi-Bolter"
+  ]
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Command Baton": {
+  "sha256": [
+   "5e6972cbfa3714f9777e199ac8dd78705492d22c8a916292710dcb47044e84d9"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Command Baton",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d burn; Pen 0, Only War — Hammer of the Emperor p. 119."
+  },
+  "basis": [
+   "Arms queue rank 117. Only War — Hammer of the Emperor, PDF p. 119. Source profile 1d10+1 E Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Command Baton"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Crossbow": {
+  "sha256": [
+   "867e81bd7f6485dd3b42f1269c942894d896ff61e348449c78055c53e369a182"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Crossbow",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 118. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+1 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Crossbow"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Crossbow": {
+  "sha256": [
+   "6e21073627a64dd137fa7fd797aef9624d955e9a21d63d3c1b5bb819054e8e9c"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Crossbow",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Only War — Core Rulebook p. 176."
+  },
+  "basis": [
+   "Arms queue rank 119. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Crossbow"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Cruciform of the Crusade": {
+  "sha256": [
+   "47bbbc0f88e65a21a5fee691eb0cac932100bb3ba990b242699f94bda74bf8b2"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Cruciform of the Crusade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+2 cr/pi; Pen 0, Deathwatch — First Founding p. 100."
+  },
+  "basis": [
+   "Arms queue rank 120. Deathwatch — First Founding, PDF p. 100. Source profile 2d10+5 I Pen 0; converted to 3.5e weapon profile (2d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Cruciform of the Crusade"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Crux Beam Gun": {
+  "sha256": [
+   "e264ad01b31f7c23cc8597b9e465392904b50ed04cc168e0949f1961b0831ef5"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 262,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Crux Beam Gun",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+2 burn (3); Pen 6, Rogue Trader — Core Rulebook p. 129."
+  },
+  "basis": [
+   "Arms queue rank 121. Rogue Trader — Core Rulebook, PDF p. 129. Source profile 2d10+5 E Pen 6; converted to 3.5e weapon profile (2d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Crux Beam Gun"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Daemonhammer": {
+  "sha256": [
+   "42e5d3d824f2f6deda4e700a21caf43ff3d71699bdfd98989498a55d14ab28eb"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Daemonhammer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cr/pi; Pen 0, Dark Heresy — Ascension p. 142."
+  },
+  "basis": [
+   "Arms queue rank 123. Dark Heresy — Ascension, PDF p. 142. Source profile 2d10+1 I Pen 0; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Daemonhammer"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Daemon Pike": {
+  "sha256": [
+   "027c132e4ea591eeb1613d9a97687ad96ca165bbea35d74c6ef0be9ccce63cfc"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Daemon Pike",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 2, Dark Heresy — Blood of Martyrs p. 117."
+  },
+  "basis": [
+   "Arms queue rank 124. Dark Heresy — Blood of Martyrs, PDF p. 117. Source profile 1d10+0 R Pen 2; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Daemon Pike"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Dark Eldar Scissorhand": {
+  "sha256": [
+   "70b0ceae94be28736a29ae98ab406b696d4dd65b82b8ccc987630878603af37e"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "3d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Dark Eldar Scissorhand",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 6d cut; Pen 2, Rogue Trader — Hostile Acquisitions p. 56."
+  },
+  "basis": [
+   "Arms queue rank 125. Rogue Trader — Hostile Acquisitions, PDF p. 56. Source profile 3d5+0 R Pen 2; converted to 3.5e weapon profile (3d6+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Dark Eldar Scissorhand"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Dartcaster": {
+  "sha256": [
+   "1da6a20044f82b2f0a05bc2989abdcb76ff2a2095e9b805010f4d735b6386505"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98
+  },
+  "gurps": {
+   "trait": "40K Weapon: Dartcaster",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Rogue Trader — Core Rulebook p. 129."
+  },
+  "basis": [
+   "Arms queue rank 126. Rogue Trader — Core Rulebook, PDF p. 129. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Dartcaster"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Deffgun": {
+  "sha256": [
+   "05cf9a28026499a08311766868d2e63fdf30745721d008089b6e86dce6c9635e"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 5,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 295,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Deffgun",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+5 cr/pi; Pen 2, Rogue Trader — Into the Storm (Explorer's Handbook) p. 144."
+  },
+  "basis": [
+   "Arms queue rank 127. Rogue Trader — Into the Storm (Explorer's Handbook), PDF p. 144. Source profile 1d10+10 I Pen 2; converted to 3.5e weapon profile (1d10+5) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Deffgun"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Destroyer": {
+  "sha256": [
+   "250416e2d4b929a4d6717c2c9db02825d19d3d503ee400a7776beeb8bcb040d2"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 49,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Destroyer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 2, Dark Heresy — The Inquisitor's Handbook p. 121."
+  },
+  "basis": [
+   "Arms queue rank 128. Dark Heresy — The Inquisitor's Handbook, PDF p. 121. Source profile 1d10+5 E Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Destroyer"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Deuce Pistol": {
+  "sha256": [
+   "4ca506ca35d29223a71333e125d1b33a2f45b0d5b2ae74d9f82b3b874a4c98de"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 49,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Deuce Pistol",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Dark Heresy — The Inquisitor's Handbook p. 96."
+  },
+  "basis": [
+   "Arms queue rank 129. Dark Heresy — The Inquisitor's Handbook, PDF p. 96. Source profile 1d10+2 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Deuce Pistol"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Devil’s Kiss": {
+  "sha256": [
+   "7a5c9f23bf47f1f5201fe3d1857d8bee1e3e4cc844c85a520b42bacf2a42fae5"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 3,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Devil’s Kiss",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 3, Dark Heresy — The Inquisitor's Handbook p. 125."
+  },
+  "basis": [
+   "Arms queue rank 130. Dark Heresy — The Inquisitor's Handbook, PDF p. 125. Source profile 1d5+0 R Pen 3; converted to 3.5e weapon profile (1d6+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Devil’s Kiss"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Digi-flame": {
+  "sha256": [
+   "f8d9db9224d71569d35ab80e2a44caeab83c74be00420cf0d7710bb32db77008"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 10,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Digi-flame",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 2, Rogue Trader — Core Rulebook p. 129."
+  },
+  "basis": [
+   "Arms queue rank 131. Rogue Trader — Core Rulebook, PDF p. 129. Source profile 1d10+4 E Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Digi-flame"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Digi-melta": {
+  "sha256": [
+   "226bcb73f825a1554e563c59da6f7ca8bdf7c16e78fafcb377c0b1f37a8a8659"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 10,
+   "pen": 12
+  },
+  "gurps": {
+   "trait": "40K Weapon: Digi-melta",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+2 burn (6); Pen 12, Rogue Trader — Core Rulebook p. 129."
+  },
+  "basis": [
+   "Arms queue rank 132. Rogue Trader — Core Rulebook, PDF p. 129. Source profile 2d10+4 E Pen 12; converted to 3.5e weapon profile (2d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Digi-melta"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Digi-needler": {
+  "sha256": [
+   "733fd56cf003565d7a48287d288fa78703cd453c35edc83d1d08d7c3151a13b7"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 10
+  },
+  "gurps": {
+   "trait": "40K Weapon: Digi-needler",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Rogue Trader — Core Rulebook p. 129."
+  },
+  "basis": [
+   "Arms queue rank 133. Rogue Trader — Core Rulebook, PDF p. 129. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Digi-needler"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Digital Explosive": {
+  "sha256": [
+   "f588a9a31fdbcb7bc20550531d73a2c7a2a92679396c8f8f1cbd242b0a231db1"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "3d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Digital Explosive",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 6d cr/pi (2); Pen 5, Dark Heresy — Ascension p. 138."
+  },
+  "basis": [
+   "Arms queue rank 134. Dark Heresy — Ascension, PDF p. 138. Source profile 3d10+0 X Pen 5; converted to 3.5e weapon profile (3d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Digital Explosive"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Dispersion Shield": {
+  "sha256": [
+   "8488df06e8d73f637eef81d907a2ff516fe25eeba0b209b99f5acfa38ca93758"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 12,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Dispersion Shield",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+12 cr/pi; Pen 0, Black Crusade — Tome of Fate p. 122."
+  },
+  "basis": [
+   "Arms queue rank 135. Black Crusade — Tome of Fate, PDF p. 122. Source profile 1d10+25 I Pen 0; converted to 3.5e weapon profile (1d10+12) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Dispersion Shield"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Disposable Handgun": {
+  "sha256": [
+   "50912c42759b703c6ecab3194dba030e31631d224d65981c226ab9465f67e523"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98
+  },
+  "gurps": {
+   "trait": "40K Weapon: Disposable Handgun",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Rogue Trader — Into the Storm (Explorer's Handbook) p. 114."
+  },
+  "basis": [
+   "Arms queue rank 136. Rogue Trader — Into the Storm (Explorer's Handbook), PDF p. 114. Source profile 1d10+2 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Disposable Handgun"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Double Flail": {
+  "sha256": [
+   "e3d56ce22525e9d05257c745b09d95c153c8099ea16de28d786cbc5444b68e23"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Double Flail",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Dark Heresy — The Inquisitor's Handbook p. 100."
+  },
+  "basis": [
+   "Arms queue rank 137. Dark Heresy — The Inquisitor's Handbook, PDF p. 100. Source profile 1d10+0 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Double Flail"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Drive Nailer": {
+  "sha256": [
+   "360e4846589050bdd17f48e52c118adb6e219cbaf28bba690785ced8197ea7bd"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 16,
+   "pen": 4,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Drive Nailer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut (2); Pen 4, Dark Heresy — The Inquisitor's Handbook p. 121."
+  },
+  "basis": [
+   "Arms queue rank 138. Dark Heresy — The Inquisitor's Handbook, PDF p. 121. Source profile 1d10+1 R Pen 4; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Drive Nailer"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Duelling Las": {
+  "sha256": [
+   "3ec7c2744f6c46ae2d8b0ac7f50d80dff07523ab130e754d71c63b952976e1aa"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Duelling Las",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn (2); Pen 4, Dark Heresy — The Inquisitor's Handbook p. 121."
+  },
+  "basis": [
+   "Arms queue rank 139. Dark Heresy — The Inquisitor's Handbook, PDF p. 121. Source profile 1d10+4 E Pen 4; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Duelling Las"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Ecclesiarchy Corsesque": {
+  "sha256": [
+   "687ba306140206383c2017dae99b829a4a97e35fbe66cfb0d6951cde24564859"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Ecclesiarchy Corsesque",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 2, Dark Heresy — Blood of Martyrs p. 117."
+  },
+  "basis": [
+   "Arms queue rank 141. Dark Heresy — Blood of Martyrs, PDF p. 117. Source profile 1d10+0 R Pen 2; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Ecclesiarchy Corsesque"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Eldar Biting Blade": {
+  "sha256": [
+   "86290064a9d45b9a5b0818ed77312ad679f91433c4122108c9a1e1aa6f2bbe64"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Eldar Biting Blade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 cut; Pen 2, Rogue Trader — Hostile Acquisitions p. 56."
+  },
+  "basis": [
+   "Arms queue rank 142. Rogue Trader — Hostile Acquisitions, PDF p. 56. Source profile 1d10+6 R Pen 2; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Eldar Biting Blade"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Eldar Mirrorswords": {
+  "sha256": [
+   "8a6e86739105e1aa66879a7c8ded490590832a47ff38f9a02f96e84963314645"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 8
+  },
+  "gurps": {
+   "trait": "40K Weapon: Eldar Mirrorswords",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn (4); Pen 8, Rogue Trader — Hostile Acquisitions p. 56."
+  },
+  "basis": [
+   "Arms queue rank 143. Rogue Trader — Hostile Acquisitions, PDF p. 56. Source profile 1d10+5 E Pen 8; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Eldar Mirrorswords"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Electro-Flail": {
+  "sha256": [
+   "e9a49d62e09667abc542900a8af949be0293649ee0aee76aa227e02d277a90a3"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Electro-Flail",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 144. Black Crusade — Core Rulebook, PDF p. 165. Source profile 1d10+2 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Electro-Flail"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Electro-Flail": {
+  "sha256": [
+   "002b02e07ff340fecbacfd1eeee8cbe8b2eb3caee79722eb1affdba4441606db"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Electro-Flail",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Dark Heresy — Core Rulebook p. 140."
+  },
+  "basis": [
+   "Arms queue rank 145. Dark Heresy — Core Rulebook, PDF p. 140. Source profile 1d10+2 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Electro-Flail"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Emperor’s Whisper": {
+  "sha256": [
+   "bd5f14c03b5605ec4762af027af2ba4fe70285fd752038be66d0d3d2521b566b"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 16,
+   "pen": 2,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Emperor’s Whisper",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 2, Dark Heresy — The Inquisitor's Handbook p. 125."
+  },
+  "basis": [
+   "Arms queue rank 146. Dark Heresy — The Inquisitor's Handbook, PDF p. 125. Source profile 1d5+1 R Pen 2; converted to 3.5e weapon profile (1d6+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Emperor’s Whisper"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Empyric Conduit Blade": {
+  "sha256": [
+   "8b52362a72588b6040b94d0de71568a78e92e00bc2475959373c3428bc76a500"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Empyric Conduit Blade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 2, Dark Heresy — The Radical's Handbook p. 192."
+  },
+  "basis": [
+   "Arms queue rank 147. Dark Heresy — The Radical's Handbook, PDF p. 192. Source profile 1d10+0 R Pen 2; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Empyric Conduit Blade"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Energy Blade": {
+  "sha256": [
+   "4209356d3d5e9f29834eef91627c4d13f147e55a18e5ae6a8ae42f8a4af2fd6e"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 7
+  },
+  "gurps": {
+   "trait": "40K Weapon: Energy Blade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 burn (3); Pen 7, Dark Heresy — The Inquisitor's Handbook p. 136."
+  },
+  "basis": [
+   "Arms queue rank 148. Dark Heresy — The Inquisitor's Handbook, PDF p. 136. Source profile 1d10+6 E Pen 7; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Energy Blade"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Eviscerator": {
+  "sha256": [
+   "481ecd05c45f985bacfa9fcf95d32905e5204318109f880d93b0805119c185ad"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 5,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Eviscerator",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+5 cut (2); Pen 5, Dark Heresy — The Inquisitor's Handbook p. 189."
+  },
+  "basis": [
+   "Arms queue rank 149. Dark Heresy — The Inquisitor's Handbook, PDF p. 189. Source profile 1d10+10 R Pen 5; converted to 3.5e weapon profile (1d10+5) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Eviscerator"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Eviscerator": {
+  "sha256": [
+   "1162698cc0dea78db03ea7f7d8bf6c2c1f2bc6207e2f94f5df02174281758489"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 9
+  },
+  "gurps": {
+   "trait": "40K Weapon: Eviscerator",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cut (4); Pen 9, Only War — Core Rulebook p. 186."
+  },
+  "basis": [
+   "Arms queue rank 150. Only War — Core Rulebook, PDF p. 186. Source profile 2d10+0 R Pen 9; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Eviscerator"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Executor Pistol (Needle)": {
+  "sha256": [
+   "5a5d63c0bc35c3b617d9ef0887842f6b5c9c461d32a514dee30d4366b03aa25c"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Executor Pistol (Needle)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cut; Pen 3, Dark Heresy — Ascension p. 138."
+  },
+  "basis": [
+   "Arms queue rank 151. Dark Heresy — Ascension, PDF p. 138. Source profile 1d10+5 R Pen 3; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Executor Pistol (Needle)"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Exotics Bulkhead Cutters": {
+  "sha256": [
+   "28bd6000be94c2fc0e66881a469a03b73e908cbf62be95bba0a6c20d06d3654a"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 6,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Exotics Bulkhead Cutters",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut (3); Pen 6, Dark Heresy — The Inquisitor's Handbook p. 164."
+  },
+  "basis": [
+   "Arms queue rank 152. Dark Heresy — The Inquisitor's Handbook, PDF p. 164. Source profile 1d10+3 R Pen 6; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Exotics Bulkhead Cutters"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Fallen Magos Power Axe": {
+  "sha256": [
+   "52709e4cf85b3951926d1bf1d6f82643b2cf37ba66ee1385f09767f587715aa8"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Fallen Magos Power Axe",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+2 burn (3); Pen 6, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 153. Black Crusade — Core Rulebook, PDF p. 165. Source profile 2d10+4 E Pen 6; converted to 3.5e weapon profile (2d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Fallen Magos Power Axe"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Fang Dagger": {
+  "sha256": [
+   "042a9a263f2759d2e69ec2a630a64c84edb00cf92726a7e5d2ade8da54e0b7f3"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Fang Dagger",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 2, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 154. Black Crusade — Core Rulebook, PDF p. 165. Source profile 1d10+0 R Pen 2; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Fang Dagger"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Filament": {
+  "sha256": [
+   "5d5bf4ef2df309d76f8829d36d30be958d5e35dc78a0de832270c100d5c51a0b"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "4d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Filament",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 8d+2 cut (3); Pen 6, Rogue Trader — Core Rulebook p. 128."
+  },
+  "basis": [
+   "Arms queue rank 155. Rogue Trader — Core Rulebook, PDF p. 128. Source profile 4d10+4 R Pen 6; converted to 3.5e weapon profile (4d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Filament"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Fire Bomb": {
+  "sha256": [
+   "0f7bb8a9972e715719b8bad0f6d912ee448df0b80edd0d691d3b119e6a8a3a89"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Fire Bomb",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 burn (3); Pen 6, Dark Heresy — Core Rulebook p. 132."
+  },
+  "basis": [
+   "Arms queue rank 156. Dark Heresy — Core Rulebook, PDF p. 132. Source profile 1d10+3 E Pen 6; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Fire Bomb"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Fire Bomb Grenade": {
+  "sha256": [
+   "b2f8f5b1c979c8ac9e7dcd9d9c39b22f3fa53431736f4e5ebbf2ac6523efff7e"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Fire Bomb Grenade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 burn (3); Pen 6, Only War — Core Rulebook p. 184."
+  },
+  "basis": [
+   "Arms queue rank 157. Only War — Core Rulebook, PDF p. 184. Source profile 1d10+3 E Pen 6; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Fire Bomb Grenade"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Fire Lance": {
+  "sha256": [
+   "720d17b074423e7e46b5438b39a96572f273d8fb027f4b8eed29d115d60a826d"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Fire Lance",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Dark Heresy — Blood of Martyrs p. 117."
+  },
+  "basis": [
+   "Arms queue rank 158. Dark Heresy — Blood of Martyrs, PDF p. 117. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Fire Lance"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Firestorm Blade (Ranged)": {
+  "sha256": [
+   "83016096c148ec54721dbd8924087df20508de5750825cb535f90fdddf6792a3"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 164,
+   "pen": 8
+  },
+  "gurps": {
+   "trait": "40K Weapon: Firestorm Blade (Ranged)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 cut (4); Pen 8, Black Crusade — Tome of Blood p. 43."
+  },
+  "basis": [
+   "Arms queue rank 159. Black Crusade — Tome of Blood, PDF p. 43. Source profile 1d10+6 R Pen 8; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Firestorm Blade (Ranged)"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Flail": {
+  "sha256": [
+   "ccff47abba3462bbf8153dcaf45c90a2540582bc12e6ad6b6f24c44632160406"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flail",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Dark Heresy — Core Rulebook p. 140."
+  },
+  "basis": [
+   "Arms queue rank 160. Dark Heresy — Core Rulebook, PDF p. 140. Source profile 1d10+2 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flail"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Flame Hammer": {
+  "sha256": [
+   "01e1b3b9dadec5aaf7dd4f984ba4f9289ac97c8c41b93e7757b7c82e0c6b44dd"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flame Hammer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cr/pi; Pen 2, Dark Heresy — Blood of Martyrs p. 117."
+  },
+  "basis": [
+   "Arms queue rank 161. Dark Heresy — Blood of Martyrs, PDF p. 117. Source profile 2d10+0 I Pen 2; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flame Hammer"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Flamer": {
+  "sha256": [
+   "6d22e26875dad3152a5850983e2c8017a1d56f51de163283b12f8a65e5f03ca6"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 66,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 2, Black Crusade — Core Rulebook p. 156."
+  },
+  "basis": [
+   "Arms queue rank 162. Black Crusade — Core Rulebook, PDF p. 156. Source profile 1d10+4 E Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flamer"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Flamer": {
+  "sha256": [
+   "1c3ea6ccf16467a1fa7d64b1ac1f0a1d1df09e6374a77f573a6995ffe0c1ce0e"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 66,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 3, Dark Heresy — Core Rulebook p. 132."
+  },
+  "basis": [
+   "Arms queue rank 163. Dark Heresy — Core Rulebook, PDF p. 132. Source profile 1d10+4 E Pen 3; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flamer"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Flamer": {
+  "sha256": [
+   "1860649352b73e1652b347da605797219b3eac7812bc71c02fe3d4746460f0b3"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 66,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 2, Only War — Core Rulebook p. 176."
+  },
+  "basis": [
+   "Arms queue rank 164. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+4 E Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flamer"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Flamer (Mezoa)": {
+  "sha256": [
+   "aeb805b12905b3d29f2f7a16cf9f528a0b6f1e47167a1b9af61216f2c19a26f7"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 66,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flamer (Mezoa)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 2, Rogue Trader — Core Rulebook p. 119."
+  },
+  "basis": [
+   "Arms queue rank 165. Rogue Trader — Core Rulebook, PDF p. 119. Source profile 1d10+4 E Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flamer (Mezoa)"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Flamers Burst": {
+  "sha256": [
+   "d09ff2afe3ceb934ffdfd9d8c694e0e762cce6d6b24579d4229f2284ca9c346a"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 16,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flamers Burst",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d burn; Pen 0, Dark Heresy — The Inquisitor's Handbook p. 162."
+  },
+  "basis": [
+   "Arms queue rank 166. Dark Heresy — The Inquisitor's Handbook, PDF p. 162. Source profile 1d5+0 E Pen 0; converted to 3.5e weapon profile (1d6+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flamers Burst"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Flensing Blade": {
+  "sha256": [
+   "0318e99344368b88a45a008326d253f4deea5c054a723cbd17dffee63c058e92"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flensing Blade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cut; Pen 3, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 167. Black Crusade — Core Rulebook, PDF p. 165. Source profile 1d10+5 R Pen 3; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flensing Blade"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Flick Bow": {
+  "sha256": [
+   "00bfe36fdfd269b18c60844a1a37998744927551bbe6251f817bf9e0998587db"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 49,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flick Bow",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Dark Heresy — The Inquisitor's Handbook p. 96."
+  },
+  "basis": [
+   "Arms queue rank 168. Dark Heresy — The Inquisitor's Handbook, PDF p. 96. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flick Bow"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Flintlock Musket": {
+  "sha256": [
+   "1a05b83a1801a0e759a9f60d29a2605a997786188f2377281b6fa502576b9a38"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flintlock Musket",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 169. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+3 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flintlock Musket"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Flintlock Musket": {
+  "sha256": [
+   "f554ddde9e2097a3fe9df57a184a72c9262b80fce369f6c8c26225500c0f3969"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flintlock Musket",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Only War — Core Rulebook p. 176."
+  },
+  "basis": [
+   "Arms queue rank 170. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+3 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flintlock Musket"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Flintlock Pistol": {
+  "sha256": [
+   "1154be60d61d403ce6af49155e47ea038b1200ac558468b66a8443de4462110d"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 49,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flintlock Pistol",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 171. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+2 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flintlock Pistol"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Flintlock Pistol": {
+  "sha256": [
+   "f1d3591fd03905ac97e769f0009008d0a52fd9246ed8275d267f03b5b75c14fd"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 49,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flintlock Pistol",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Dark Heresy — Core Rulebook p. 132."
+  },
+  "basis": [
+   "Arms queue rank 172. Dark Heresy — Core Rulebook, PDF p. 132. Source profile 1d10+2 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flintlock Pistol"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Flintlock Pistol": {
+  "sha256": [
+   "385dee03b1efb0e491d082c765e81dd714613ad840804405a119a15ba7d01aed"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 49,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Flintlock Pistol",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Only War — Core Rulebook p. 176."
+  },
+  "basis": [
+   "Arms queue rank 173. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+2 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Flintlock Pistol"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Force Axe": {
+  "sha256": [
+   "d381d3159c1c03903b374ab53af65d77803de708b322199bb1aa58fe6ebd1e77"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Force Axe",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 2, Dark Heresy — The Inquisitor's Handbook p. 189."
+  },
+  "basis": [
+   "Arms queue rank 174. Dark Heresy — The Inquisitor's Handbook, PDF p. 189. Source profile 1d10+3 R Pen 2; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Force Axe"
+  ]
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Force Axe": {
+  "sha256": [
+   "1074135b9779d033a7026b8ee9e7c538bbb84e1041da4a45c82204101343ca4a"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Force Axe",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 2, Only War — Hammer of the Emperor p. 118."
+  },
+  "basis": [
+   "Arms queue rank 175. Only War — Hammer of the Emperor, PDF p. 118. Source profile 1d10+3 R Pen 2; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Force Axe"
+  ]
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Force Dagger": {
+  "sha256": [
+   "8d4ea57b0970971f9bc51392483443f9f46df6ce8ee9ef074bd904080b2069c4"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Force Dagger",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 2, Only War — Hammer of the Emperor p. 118."
+  },
+  "basis": [
+   "Arms queue rank 176. Only War — Hammer of the Emperor, PDF p. 118. Source profile 1d5+2 R Pen 2; converted to 3.5e weapon profile (1d6+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Force Dagger"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Force Rod": {
+  "sha256": [
+   "836c6d16698f98eeb2f423599a911416c518ec2611e9baa1928cc21af8ed6f58"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Force Rod",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 177. Black Crusade — Core Rulebook, PDF p. 165. Source profile 1d5+0 I Pen 0; converted to 3.5e weapon profile (1d6+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Force Rod"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Force Scythe": {
+  "sha256": [
+   "e44fd68edac8a4ec7258199b3011e68d6dd819219803f4ec9fc667745b574e9c"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Force Scythe",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cut; Pen 3, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 178. Black Crusade — Core Rulebook, PDF p. 165. Source profile 1d10+4 R Pen 3; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Force Scythe"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Force Staff": {
+  "sha256": [
+   "613622c5e8007968bbc3d759008883eb5a04b70cdbf3cb3f6931b57aa3642532"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Force Staff",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 179. Black Crusade — Core Rulebook, PDF p. 165. Source profile 1d10+0 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Force Staff"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Force Staff": {
+  "sha256": [
+   "d3313af6540fb55b39bbc6a6b1d83bcdc5dde45dea8af3c8d6270265146c3b63"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Force Staff",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Dark Heresy — The Inquisitor's Handbook p. 189."
+  },
+  "basis": [
+   "Arms queue rank 180. Dark Heresy — The Inquisitor's Handbook, PDF p. 189. Source profile 1d10+0 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Force Staff"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Force Staff": {
+  "sha256": [
+   "f00683477e22f148076387d982ab03bf206105ccddd1ccbefc4eb77e2c407699"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Force Staff",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 2, Only War — Core Rulebook p. 186."
+  },
+  "basis": [
+   "Arms queue rank 181. Only War — Core Rulebook, PDF p. 186. Source profile 1d10+0 I Pen 2; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Force Staff"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Force Sword": {
+  "sha256": [
+   "d9968af1cdbab16a696a061b532eab62423d0d15b789391584e617bb3579206a"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Force Sword",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 2, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 182. Black Crusade — Core Rulebook, PDF p. 165. Source profile 1d10+2 R Pen 2; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Force Sword"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Force Sword": {
+  "sha256": [
+   "024c74bfcb29c33820f4497f076b4aad558ae0df9a4d532186f43006a8a14a13"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Force Sword",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 2, Dark Heresy — The Inquisitor's Handbook p. 189."
+  },
+  "basis": [
+   "Arms queue rank 183. Dark Heresy — The Inquisitor's Handbook, PDF p. 189. Source profile 1d10+1 R Pen 2; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Force Sword"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Force Sword": {
+  "sha256": [
+   "e58534771e9291310ef2b2cdb8cd813c6456e0dd72318708ab4196fe8621b6d9"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Force Sword",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 2, Only War — Core Rulebook p. 186."
+  },
+  "basis": [
+   "Arms queue rank 184. Only War — Core Rulebook, PDF p. 186. Source profile 1d10+1 R Pen 2; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Force Sword"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Foul Sceptre": {
+  "sha256": [
+   "414c7de68c095a744cc53bdd028b3f0cc4e0b689ed74bfa7a0e4f0c7b2d85289"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 230,
+   "pen": 10
+  },
+  "gurps": {
+   "trait": "40K Weapon: Foul Sceptre",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+2 burn (5); Pen 10, Rogue Trader — Hostile Acquisitions p. 54."
+  },
+  "basis": [
+   "Arms queue rank 185. Rogue Trader — Hostile Acquisitions, PDF p. 54. Source profile 2d10+5 E Pen 10; converted to 3.5e weapon profile (2d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Foul Sceptre"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Fractal Blade": {
+  "sha256": [
+   "1ac83172eb1f8fbb67a187d3f7a8d6a9480b2fe26c42496d03ac3375042aaccd"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 7
+  },
+  "gurps": {
+   "trait": "40K Weapon: Fractal Blade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut (3); Pen 7, Rogue Trader — Core Rulebook p. 132."
+  },
+  "basis": [
+   "Arms queue rank 186. Rogue Trader — Core Rulebook, PDF p. 132. Source profile 1d10+1 R Pen 7; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Fractal Blade"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Frag": {
+  "sha256": [
+   "97e23e153cf6db6d4a316afcb199191af84cc96f4884d302b8b608b1a1df7e44"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98
+  },
+  "gurps": {
+   "trait": "40K Weapon: Frag",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cr/pi; Pen 0, Dark Heresy — Core Rulebook p. 132."
+  },
+  "basis": [
+   "Arms queue rank 187. Dark Heresy — Core Rulebook, PDF p. 132. Source profile 2d10+0 X Pen 0; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Frag"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Frag": {
+  "sha256": [
+   "fc8d2e5123d4820d3c913773f0507c91b179f8b2ddb47aacbd72182f47fc041a"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98
+  },
+  "gurps": {
+   "trait": "40K Weapon: Frag",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cr/pi; Pen 0, Rogue Trader — Core Rulebook p. 128."
+  },
+  "basis": [
+   "Arms queue rank 188. Rogue Trader — Core Rulebook, PDF p. 128. Source profile 2d10+0 X Pen 0; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Frag"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Frag Cannon": {
+  "sha256": [
+   "1b84d6383c8e5234e92097df39c8d56da9b83c1825ca53f1ba22ca58e6130e5e"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "3d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 66,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Frag Cannon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 6d+2 cut (2); Pen 4, Deathwatch — First Founding p. 43."
+  },
+  "basis": [
+   "Arms queue rank 189. Deathwatch — First Founding, PDF p. 43. Source profile 3d10+5 R Pen 4; converted to 3.5e weapon profile (3d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Frag Cannon"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Frag Grenade": {
+  "sha256": [
+   "c7640b4bee648bcb76f690157d01eb086edc93b62b67ba4a4199985eb825822b"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98
+  },
+  "gurps": {
+   "trait": "40K Weapon: Frag Grenade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cr/pi; Pen 0, Only War — Core Rulebook p. 184."
+  },
+  "basis": [
+   "Arms queue rank 190. Only War — Core Rulebook, PDF p. 184. Source profile 2d10+0 X Pen 0; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Frag Grenade"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Frozen Shard": {
+  "sha256": [
+   "a66dd1f9178a5634c35794b2944912e78bfe41c9fe8683103798074605cd59e9"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 8
+  },
+  "gurps": {
+   "trait": "40K Weapon: Frozen Shard",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 cut (4); Pen 8, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 191. Black Crusade — Core Rulebook, PDF p. 165. Source profile 1d10+6 R Pen 8; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Frozen Shard"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Galvian Needler": {
+  "sha256": [
+   "a3c7e068c7953551a52df1cfc3961c35c6380483300622587b3493743757aeff"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98
+  },
+  "gurps": {
+   "trait": "40K Weapon: Galvian Needler",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Dark Heresy — The Inquisitor's Handbook p. 121."
+  },
+  "basis": [
+   "Arms queue rank 192. Dark Heresy — The Inquisitor's Handbook, PDF p. 121. Source profile 1d10-1 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Galvian Needler"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Garrotte": {
+  "sha256": [
+   "7aec655b248b5695e1dca287da1e784f5b613ff9267b923573fca53fa211799e"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Garrotte",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Dark Heresy — The Radical's Handbook p. 153."
+  },
+  "basis": [
+   "Arms queue rank 193. Dark Heresy — The Radical's Handbook, PDF p. 153. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Garrotte"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Gas Torch": {
+  "sha256": [
+   "f84a8093543c122228eca5b36081ab623ce1112954bd4706f9d82334031b19cd"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 16,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Gas Torch",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d burn; Pen 2, Dark Heresy — The Inquisitor's Handbook p. 121."
+  },
+  "basis": [
+   "Arms queue rank 194. Dark Heresy — The Inquisitor's Handbook, PDF p. 121. Source profile 1d10+1 E Pen 2; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Gas Torch"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Gauntlet of Fire (Melee)": {
+  "sha256": [
+   "1c95a482230395c5878ccf8d680bcec9f133826a3e14e403305fecbd5d8622fc"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Gauntlet of Fire (Melee)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 burn (2); Pen 5, Black Crusade — Tome of Fate p. 122."
+  },
+  "basis": [
+   "Arms queue rank 195. Black Crusade — Tome of Fate, PDF p. 122. Source profile 1d10+6 E Pen 5; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Gauntlet of Fire (Melee)"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Gauntlet of Fire (Ranged)": {
+  "sha256": [
+   "214b8d822fcde51454b732bc06c05be0f4547ddb9017ff155a0ab28f289537d0"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 4,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 49,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Gauntlet of Fire (Ranged)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+4 burn (2); Pen 5, Black Crusade — Tome of Fate p. 122."
+  },
+  "basis": [
+   "Arms queue rank 196. Black Crusade — Tome of Fate, PDF p. 122. Source profile 1d10+9 E Pen 5; converted to 3.5e weapon profile (1d10+4) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Gauntlet of Fire (Ranged)"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Gauss Cannon": {
+  "sha256": [
+   "c4f1b55c31ea70d5fde36dd41b163261c3aa35fb606c67fbf80b4cd14af1d231"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 6,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 328,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Gauss Cannon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+6 burn (2); Pen 5, Black Crusade — Tome of Fate p. 122."
+  },
+  "basis": [
+   "Arms queue rank 197. Black Crusade — Tome of Fate, PDF p. 122. Source profile 1d10+12 E Pen 5; converted to 3.5e weapon profile (1d10+6) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Gauss Cannon"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Geode": {
+  "sha256": [
+   "acb52b8a87dfe7f95a7bd182c9f7cca9e067f56a304b4cbdc3b92ac30e8f400e"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Geode",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+1 cut (2); Pen 4, Rogue Trader — Core Rulebook p. 128."
+  },
+  "basis": [
+   "Arms queue rank 198. Rogue Trader — Core Rulebook, PDF p. 128. Source profile 2d10+3 R Pen 4; converted to 3.5e weapon profile (2d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Geode"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Excess|Ghibelline Howler Rifle": {
+  "sha256": [
+   "7de42bb49729070874b00026214e263961380e5a8c5de76e1a32e72066af9d5c"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 295,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Ghibelline Howler Rifle",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d burn (2); Pen 4, Black Crusade — Tome of Excess p. 38."
+  },
+  "basis": [
+   "Arms queue rank 199. Black Crusade — Tome of Excess, PDF p. 38. Source profile 2d10+0 E Pen 4; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Ghibelline Howler Rifle"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Excess|Ghibelline Hyperwave Clarion Cannon": {
+  "sha256": [
+   "2a7e4ba7c04cc2e86c8101ffc9ff47063fdbc13aa376281f81b5aa90ebcd63d7"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "6d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 131,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Ghibelline Hyperwave Clarion Cannon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 12d burn (3); Pen 6, Black Crusade — Tome of Excess p. 38."
+  },
+  "basis": [
+   "Arms queue rank 200. Black Crusade — Tome of Excess, PDF p. 38. Source profile 6d10+0 E Pen 6; converted to 3.5e weapon profile (6d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Ghibelline Hyperwave Clarion Cannon"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Excess|Ghibelline Shrieking Pistol": {
+  "sha256": [
+   "17278b18e6fe7c71b2d541b9e1c18b9273c8ee2d9869ec4f05cc3959855a543c"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 131,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Ghibelline Shrieking Pistol",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn (2); Pen 4, Black Crusade — Tome of Excess p. 38."
+  },
+  "basis": [
+   "Arms queue rank 201. Black Crusade — Tome of Excess, PDF p. 38. Source profile 1d10+4 E Pen 4; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Ghibelline Shrieking Pistol"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Ghost Sword": {
+  "sha256": [
+   "fb5e0d25f877577f896a335c9331273194c321513295108ba384713463c78a75"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Ghost Sword",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 burn (3); Pen 6, Rogue Trader — Core Rulebook p. 132."
+  },
+  "basis": [
+   "Arms queue rank 202. Rogue Trader — Core Rulebook, PDF p. 132. Source profile 1d10+3 E Pen 6; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Ghost Sword"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Glaive Encarmine": {
+  "sha256": [
+   "c1b6e52938ffe967630931acf6ca20f5873930a28cfc3216d5ff5684a0988bd8"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Glaive Encarmine",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+1 burn (3); Pen 6, Deathwatch — First Founding p. 100."
+  },
+  "basis": [
+   "Arms queue rank 203. Deathwatch — First Founding, PDF p. 100. Source profile 2d10+2 E Pen 6; converted to 3.5e weapon profile (2d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Glaive Encarmine"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Godwyn-De'az Storm Bolter": {
+  "sha256": [
+   "b548be4603d616966dcef78bf796345462a7d7e793a64e7e47d8a117f4dded25"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 295,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Godwyn-De'az Storm Bolter",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi (2); Pen 4, Dark Heresy — Blood of Martyrs p. 115."
+  },
+  "basis": [
+   "Arms queue rank 204. Dark Heresy — Blood of Martyrs, PDF p. 115. Source profile 1d10+5 X Pen 4; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Godwyn-De'az Storm Bolter"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Gore Thirster": {
+  "sha256": [
+   "d95b63568e0742fb84a553bc90685c7a73085a2abbc11b3aebda586f0886dec8"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Gore Thirster",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 cut (2); Pen 5, Dark Heresy — The Radical's Handbook p. 183."
+  },
+  "basis": [
+   "Arms queue rank 205. Dark Heresy — The Radical's Handbook, PDF p. 183. Source profile 1d10+7 R Pen 5; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Gore Thirster"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Great Weapon": {
+  "sha256": [
+   "771f23088a3fa487eaaff67d41420a768ead2767992c7d5a4990104c980a13a1"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Great Weapon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cr/pi; Pen 0, Black Crusade — Core Rulebook p. 166."
+  },
+  "basis": [
+   "Arms queue rank 206. Black Crusade — Core Rulebook, PDF p. 166. Source profile 2d10+0 I Pen 0; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Great Weapon"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Great Weapon": {
+  "sha256": [
+   "b35726e09397edaffc7cef9074e400f12d7fc904a7994ab381af6de784cccede"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 2,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Great Weapon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cut; Pen 2, Dark Heresy — Core Rulebook p. 140."
+  },
+  "basis": [
+   "Arms queue rank 207. Dark Heresy — Core Rulebook, PDF p. 140. Source profile 2d10+0 R Pen 2; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Great Weapon"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Great Weapon": {
+  "sha256": [
+   "1391ce3250ada09c295b33587e2a6bee224d1f6b2b35a3243f9a8a6ac8d0f199"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Great Weapon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cut; Pen 0, Only War — Core Rulebook p. 186."
+  },
+  "basis": [
+   "Arms queue rank 208. Only War — Core Rulebook, PDF p. 186. Source profile 2d10+0 R Pen 0; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Great Weapon"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Great Weapon": {
+  "sha256": [
+   "73b637ca5a80eca30b1f9b6d47be8287741d9f90cc56f01944648317db858e89"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Great Weapon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cut; Pen 0, Rogue Trader — Core Rulebook p. 132."
+  },
+  "basis": [
+   "Arms queue rank 209. Rogue Trader — Core Rulebook, PDF p. 132. Source profile 2d10+0 R Pen 0; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Great Weapon"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Groxwhip": {
+  "sha256": [
+   "e2f5440f67382c59cda599c9dacdea02fc67d3e9eaa0296ce4c35b3c0f48dd63"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Groxwhip",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 0, Only War — Core Rulebook p. 186."
+  },
+  "basis": [
+   "Arms queue rank 210. Only War — Core Rulebook, PDF p. 186. Source profile 1d10+3 R Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Groxwhip"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Groxwhip": {
+  "sha256": [
+   "c32f71a0bff79d68fe192a290f35f9c992890c1b8fec5af99bd171085daadd90"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Groxwhip",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cut; Pen 0, Rogue Trader — Core Rulebook p. 132."
+  },
+  "basis": [
+   "Arms queue rank 211. Rogue Trader — Core Rulebook, PDF p. 132. Source profile 1d10+3 R Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Groxwhip"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Guard Shield": {
+  "sha256": [
+   "b2548b2e13eac9c83beda735f3b47e173e8f667be828769e65aa8164aaafb208"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Guard Shield",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Dark Heresy — The Inquisitor's Handbook p. 181."
+  },
+  "basis": [
+   "Arms queue rank 212. Dark Heresy — The Inquisitor's Handbook, PDF p. 181. Source profile 1d5+0 I Pen 0; converted to 3.5e weapon profile (1d6+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Guard Shield"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Hack Shotgun": {
+  "sha256": [
+   "9f9c6769cfe0365c34fe254bac65162644f2fe7591f1f0ef4c2719e37a71e5a6"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 33
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hack Shotgun",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 0, Dark Heresy — The Inquisitor's Handbook p. 122."
+  },
+  "basis": [
+   "Arms queue rank 213. Dark Heresy — The Inquisitor's Handbook, PDF p. 122. Source profile 1d10+4 I Pen 0; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hack Shotgun"
+  ]
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Hades Assault Flamer": {
+  "sha256": [
+   "e38a6652b717fc9c619de9629c6d1c2972a36e4da299462bfd30b477e9690aab"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 66,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hades Assault Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 2, Only War — Hammer of the Emperor p. 113."
+  },
+  "basis": [
+   "Arms queue rank 214. Only War — Hammer of the Emperor, PDF p. 113. Source profile 1d10+4 E Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hades Assault Flamer"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Hammer": {
+  "sha256": [
+   "0b7edd82aa872e6ca74c0128b940faf850a22d433b9e827e2ee5d1b682cd3562"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hammer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Black Crusade — Core Rulebook p. 166."
+  },
+  "basis": [
+   "Arms queue rank 215. Black Crusade — Core Rulebook, PDF p. 166. Source profile 1d10+1 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hammer"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Hand Bow": {
+  "sha256": [
+   "c237ac0337b99d9409f3884e3333f36d708f6c6404b959ba9c02094828735cf9"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 49,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hand Bow",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Only War — Core Rulebook p. 176."
+  },
+  "basis": [
+   "Arms queue rank 217. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hand Bow"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Hand Cannon": {
+  "sha256": [
+   "dfb166fcc6faef5d2aa38dce2c7277216dfb9592a2b2f76f541fa40fa8651ab3"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 115,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hand Cannon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 2, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 218. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+4 I Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hand Cannon"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Hand Cannon": {
+  "sha256": [
+   "4c8156ef786c3c22aaa084b465a9c02112ed0867d668ecf1c8e9c79ff7739b0b"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 115,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hand Cannon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 2, Only War — Core Rulebook p. 175."
+  },
+  "basis": [
+   "Arms queue rank 219. Only War — Core Rulebook, PDF p. 175. Source profile 1d10+4 I Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hand Cannon"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Hand Cannon": {
+  "sha256": [
+   "a6ba2a0d4cb7997ecb0c78cf36b4ad47822ace444128c05360802481d9fa9b43"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 115,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hand Cannon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 2, Rogue Trader — Core Rulebook p. 119."
+  },
+  "basis": [
+   "Arms queue rank 220. Rogue Trader — Core Rulebook, PDF p. 119. Source profile 1d10+4 I Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hand Cannon"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Hand Flamer": {
+  "sha256": [
+   "0e86339e806faab880e0a3d0cefbb256d9cf2bf55891ad7c7ba08e203780f89a"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 33,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hand Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 2, Black Crusade — Core Rulebook p. 156."
+  },
+  "basis": [
+   "Arms queue rank 221. Black Crusade — Core Rulebook, PDF p. 156. Source profile 1d10+4 E Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hand Flamer"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Hand Flamer": {
+  "sha256": [
+   "a292c70eec2b5273245b5bf1c4bafbee2478f019a04c2c35b8082dba91bd5d3f"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 33,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hand Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 2, Dark Heresy — Core Rulebook p. 132."
+  },
+  "basis": [
+   "Arms queue rank 222. Dark Heresy — Core Rulebook, PDF p. 132. Source profile 1d10+4 E Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hand Flamer"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Hand Flamer": {
+  "sha256": [
+   "4e2c2d8f599bb53089976d6aed2a692a86fa25ed9f9730cf0ad210fa92274e6a"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 33,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hand Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 2, Only War — Core Rulebook p. 176."
+  },
+  "basis": [
+   "Arms queue rank 223. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+4 E Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hand Flamer"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Hand Flamer (Mezoa)": {
+  "sha256": [
+   "670fafe0abd924d678c70b10f2614b9650034adf1cb3540ef237f742af9f2b86"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 33,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hand Flamer (Mezoa)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn; Pen 2, Rogue Trader — Core Rulebook p. 119."
+  },
+  "basis": [
+   "Arms queue rank 224. Rogue Trader — Core Rulebook, PDF p. 119. Source profile 1d10+4 E Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hand Flamer (Mezoa)"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Harpoon Gun": {
+  "sha256": [
+   "cce04aa2d4cc26926c070754bb83b7c9c107a18f5f999477a7ef0efcf018b371"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 131,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Harpoon Gun",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+1 cut; Pen 0, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 225. Black Crusade — Core Rulebook, PDF p. 155. Source profile 2d10+2 R Pen 0; converted to 3.5e weapon profile (2d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Harpoon Gun"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Haywire Rifle": {
+  "sha256": [
+   "e7d52a63d1024c03fed26bda049ae262614e21b09a181ced7cb8861eb1cbbce2"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 33,
+   "pen": 2
+  },
+  "gurps": {
+   "trait": "40K Weapon: Haywire Rifle",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 2, Dark Heresy — The Radical's Handbook p. 153."
+  },
+  "basis": [
+   "Arms queue rank 226. Dark Heresy — The Radical's Handbook, PDF p. 153. Source profile 1d10+3 I Pen 2; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Haywire Rifle"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Heart-Ripper": {
+  "sha256": [
+   "0485aca04032d54489d97a140acde380ad637d4afa2482dfa5525201c1511a6c"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 984,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heart-Ripper",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 cut (3); Pen 6, Black Crusade — Tome of Blood p. 43."
+  },
+  "basis": [
+   "Arms queue rank 227. Black Crusade — Tome of Blood, PDF p. 43. Source profile 1d10+6 R Pen 6; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heart-Ripper"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Heavy Bolter": {
+  "sha256": [
+   "e065647a37e1f3d91b29af9d689d56c406c687aeea4148af421bc18f1b2f2614"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 4,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 492,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Bolter",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+4 cr/pi (2); Pen 5, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 228. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+8 X Pen 5; converted to 3.5e weapon profile (1d10+4) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Bolter"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Heavy Bolter": {
+  "sha256": [
+   "758c85111f6477b1a93d0180f8b95416dfbb820624104b1f058770a7d699e9bb"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 394,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Bolter",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d cr/pi (2); Pen 5, Dark Heresy — Core Rulebook p. 131."
+  },
+  "basis": [
+   "Arms queue rank 229. Dark Heresy — Core Rulebook, PDF p. 131. Source profile 2d10+0 X Pen 5; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Bolter"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Heavy Bolter": {
+  "sha256": [
+   "ef77769e46e680ad88626c100166eca2c3f5d16f59391d2894b6d9a85f7baa04"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 4,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 492,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Bolter",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+4 cr/pi (2); Pen 5, Only War — Core Rulebook p. 175."
+  },
+  "basis": [
+   "Arms queue rank 230. Only War — Core Rulebook, PDF p. 175. Source profile 1d10+8 X Pen 5; converted to 3.5e weapon profile (1d10+4) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Bolter"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Heavy Bolter (Solar)": {
+  "sha256": [
+   "5a9cf2f7a2fe6776bda499ba8bf3dc2159581156c0b63fced9e6bc5e59ac07bd"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 394,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Bolter (Solar)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+1 cr/pi (2); Pen 5, Rogue Trader — Core Rulebook p. 119."
+  },
+  "basis": [
+   "Arms queue rank 231. Rogue Trader — Core Rulebook, PDF p. 119. Source profile 2d10+2 X Pen 5; converted to 3.5e weapon profile (2d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Bolter (Solar)"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Heavy Flamer": {
+  "sha256": [
+   "607560f4c346881e07e5a085c1bea1cac8d4a27d381d7eecad21d3010e0738e7"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 4,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+4 burn (2); Pen 5, Black Crusade — Core Rulebook p. 156."
+  },
+  "basis": [
+   "Arms queue rank 232. Black Crusade — Core Rulebook, PDF p. 156. Source profile 1d10+8 E Pen 5; converted to 3.5e weapon profile (1d10+4) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Flamer"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Heavy Flamer": {
+  "sha256": [
+   "6cb6d461237f05dc6f674755bb2da6752ebcab8b74df42810a160b460481b33e"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+2 burn (2); Pen 4, Dark Heresy — The Inquisitor's Handbook p. 178."
+  },
+  "basis": [
+   "Arms queue rank 233. Dark Heresy — The Inquisitor's Handbook, PDF p. 178. Source profile 2d10+4 E Pen 4; converted to 3.5e weapon profile (2d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Flamer"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Heavy Flamer": {
+  "sha256": [
+   "657c70522980ada367f68000d70eaa54cac30a3a82e68f24624e606b5fd9fedf"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Flamer",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 burn (2); Pen 4, Only War — Core Rulebook p. 176."
+  },
+  "basis": [
+   "Arms queue rank 234. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+5 E Pen 4; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Flamer"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Heavy Flamer (Locke)": {
+  "sha256": [
+   "4036d165a0d21ccc994232eb7b8e498f99fac4ce248326b5665fbe65a2f111af"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 4
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Flamer (Locke)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+2 burn (2); Pen 4, Rogue Trader — Core Rulebook p. 119."
+  },
+  "basis": [
+   "Arms queue rank 235. Rogue Trader — Core Rulebook, PDF p. 119. Source profile 2d10+4 E Pen 4; converted to 3.5e weapon profile (2d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Flamer (Locke)"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Heavy Gauss Cannon": {
+  "sha256": [
+   "dc55022065aa18d925de59f174aed2bf3dc6f0aa6f7ced3d744b6a2cc78429dc"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "4d10",
+   "bonus": 5,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 656,
+   "pen": 10
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Gauss Cannon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 8d+5 burn (5); Pen 10, Black Crusade — Tome of Fate p. 122."
+  },
+  "basis": [
+   "Arms queue rank 236. Black Crusade — Tome of Fate, PDF p. 122. Source profile 4d10+10 E Pen 10; converted to 3.5e weapon profile (4d10+5) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Gauss Cannon"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Heavy Stubber": {
+  "sha256": [
+   "63c6db6a419e2984b979ec46ceed3745e40513e663f74085d59ec99b39e27997"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 328,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Stubber",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 3, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 237. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+5 I Pen 3; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Stubber"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Heavy Stubber": {
+  "sha256": [
+   "5ce32277ac0be7c3feda890cf07648ef30042cfddde18db373439cbf9ebe0b8a"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 394,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Stubber",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 3, Dark Heresy — Core Rulebook p. 131."
+  },
+  "basis": [
+   "Arms queue rank 238. Dark Heresy — Core Rulebook, PDF p. 131. Source profile 1d10+4 I Pen 3; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Stubber"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Heavy Stubber (Orthlack)": {
+  "sha256": [
+   "76236775838cfe1bd6cc092ccb1d6f13e965c611318d7a6202b5d0fc4e9f1539"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 394,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Stubber (Orthlack)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 3, Rogue Trader — Core Rulebook p. 119."
+  },
+  "basis": [
+   "Arms queue rank 239. Rogue Trader — Core Rulebook, PDF p. 119. Source profile 1d10+5 I Pen 3; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Stubber (Orthlack)"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Heavy Stubber (Ursid)": {
+  "sha256": [
+   "6181a484dd92b44a6cbfbf3d31b385262bb29efcd4f18d6c809c2a2a3cbfdeda"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 394,
+   "pen": 3
+  },
+  "gurps": {
+   "trait": "40K Weapon: Heavy Stubber (Ursid)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 3, Rogue Trader — Core Rulebook p. 119."
+  },
+  "basis": [
+   "Arms queue rank 240. Rogue Trader — Core Rulebook, PDF p. 119. Source profile 1d10+5 I Pen 3; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Heavy Stubber (Ursid)"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Ascension|Hellax Infernus": {
+  "sha256": [
+   "3b3be28fd6fdc6812323a4cf0ec82e78dc4d12a953fd66bbe26c9c171e62fbb1"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 33,
+   "pen": 14
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hellax Infernus",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+3 burn (7); Pen 14, Dark Heresy — Ascension p. 138."
+  },
+  "basis": [
+   "Arms queue rank 241. Dark Heresy — Ascension, PDF p. 138. Source profile 2d10+6 E Pen 14; converted to 3.5e weapon profile (2d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hellax Infernus"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Hellblade": {
+  "sha256": [
+   "e1de8eff6151cb078eac22e110e2e7e1fb0ecef9753fd706e5787ed041a22965"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 10
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hellblade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 cut (5); Pen 10, Black Crusade — Core Rulebook p. 165."
+  },
+  "basis": [
+   "Arms queue rank 242. Black Crusade — Core Rulebook, PDF p. 165. Source profile 1d10+6 R Pen 10; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hellblade"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Hell Hammer Lascannon": {
+  "sha256": [
+   "32e2b35113de052d1fcb75ff3d0b9d4c79900bece15cbced9c18cc0f4c141f39"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "5d10",
+   "bonus": 5,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 984,
+   "pen": 10
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hell Hammer Lascannon",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 10d+5 burn (5); Pen 10, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 243. Black Crusade — Core Rulebook, PDF p. 155. Source profile 5d10+10 E Pen 10; converted to 3.5e weapon profile (5d10+5) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hell Hammer Lascannon"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Hellstrike Missiles": {
+  "sha256": [
+   "6bc1bc3a60d121053e66d5b13c17fd7e83a13869e825f68540c88be8a4643fe9"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "3d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 984,
+   "pen": 7
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hellstrike Missiles",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 6d+3 cr/pi (3); Pen 7, Only War — Core Rulebook p. 176."
+  },
+  "basis": [
+   "Arms queue rank 244. Only War — Core Rulebook, PDF p. 176. Source profile 3d10+7 X Pen 7; converted to 3.5e weapon profile (3d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hellstrike Missiles"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Radical's Handbook|Hesht": {
+  "sha256": [
+   "96d2f5f8edc50f6d9af70a369afa824c4f2d53d4a4288520aca6f8d16192ab9b"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 10
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hesht",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 cut; Pen 0, Dark Heresy — The Radical's Handbook p. 183."
+  },
+  "basis": [
+   "Arms queue rank 245. Dark Heresy — The Radical's Handbook, PDF p. 183. Source profile 1d10+7 R Pen 0; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hesht"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — First Founding|Honour Blades": {
+  "sha256": [
+   "d5cf47aefa6e594c6bfe2c73b592cc0d6121fccbe9f9e7b710fcad883647302c"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "40K Weapon: Honour Blades",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 0, Deathwatch — First Founding p. 100."
+  },
+  "basis": [
+   "Arms queue rank 246. Deathwatch — First Founding, PDF p. 100. Source profile 1d10+5 I Pen 0; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Honour Blades"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Into the Storm (Explorer's Handbook)|Hunter-Killer Missile": {
+  "sha256": [
+   "ca8aca3e40db679d6bc9defef9292e43322f0ba3e85c4c8440f125ea300d1436"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "3d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 1000,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hunter-Killer Missile",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 6d+3 cr/pi (3); Pen 6, Rogue Trader — Into the Storm (Explorer's Handbook) p. 114."
+  },
+  "basis": [
+   "Arms queue rank 247. Rogue Trader — Into the Storm (Explorer's Handbook), PDF p. 114. Source profile 3d10+6 X Pen 6; converted to 3.5e weapon profile (3d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hunter-Killer Missile"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Hunting Lance": {
+  "sha256": [
+   "82c044409cf861b061f6adf2afdc1b1f46f21b2d1eefbc55a6520d9e3d921f52"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 7
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hunting Lance",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+1 cr/pi (3); Pen 7, Only War — Core Rulebook p. 186."
+  },
+  "basis": [
+   "Arms queue rank 248. Only War — Core Rulebook, PDF p. 186. Source profile 2d10+3 X Pen 7; converted to 3.5e weapon profile (2d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hunting Lance"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Fate|Hyperphase Sword": {
+  "sha256": [
+   "b155de039a5265db033b90c1048684b5cf0c7a684b06cdf3d6ad45985ed87ea3"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 8,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Hyperphase Sword",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+8 burn (3); Pen 6, Black Crusade — Tome of Fate p. 122."
+  },
+  "basis": [
+   "Arms queue rank 249. Black Crusade — Tome of Fate, PDF p. 122. Source profile 1d10+17 E Pen 6; converted to 3.5e weapon profile (1d10+8) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Hyperphase Sword"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Impaler": {
+  "sha256": [
+   "736cf4ab1adfcd750c2eb2adaf1b90886c8169ab8d8d433317f48738349f5232"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 2,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Impaler",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+2 cr/pi; Pen 2, Dark Heresy — The Inquisitor's Handbook p. 121."
+  },
+  "basis": [
+   "Arms queue rank 250. Dark Heresy — The Inquisitor's Handbook, PDF p. 121. Source profile 1d10+5 I Pen 2; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Impaler"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Improvised": {
+  "sha256": [
+   "1ee92760a7c850c93dbff99d1aa31cb5feee299b9fbd42e592ff93aceec19fc6"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Improvised",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Black Crusade — Core Rulebook p. 166."
+  },
+  "basis": [
+   "Arms queue rank 251. Black Crusade — Core Rulebook, PDF p. 166. Source profile 1d10+0 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Improvised"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Improvised": {
+  "sha256": [
+   "d29fb0a1ea7300cf8966f522910256a7fc4661bf9d84e020302a8b6704e0ecf2"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Improvised",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Dark Heresy — Core Rulebook p. 140."
+  },
+  "basis": [
+   "Arms queue rank 252. Dark Heresy — Core Rulebook, PDF p. 140. Source profile 1d10-2 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Improvised"
+  ]
+ },
+ "wh40krp_weapon|Deathwatch — Core Rulebook|Improvised": {
+  "sha256": [
+   "c4ddbe3c3e2fa7a283a0da55d0e2df7617e80a851be23997ff6317c8071cc6d2"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Improvised",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Deathwatch — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 253. Deathwatch — Core Rulebook, PDF p. 155. Source profile 1d10-2 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Improvised"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Improvised": {
+  "sha256": [
+   "83fff454c527c18e2011fe69620117edd6c6c21c367ffe5650b1fd630150c1e5"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 16,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Improvised",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Only War — Core Rulebook p. 186."
+  },
+  "basis": [
+   "Arms queue rank 254. Only War — Core Rulebook, PDF p. 186. Source profile 1d10-2 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Improvised"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Core Rulebook|Improvised": {
+  "sha256": [
+   "bd23e704ea767b92729fa0746afda28cfcbdd3f9d451b1925a7a6c7d426901d5"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 16,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Improvised",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Rogue Trader — Core Rulebook p. 132."
+  },
+  "basis": [
+   "Arms queue rank 255. Rogue Trader — Core Rulebook, PDF p. 132. Source profile 1d10-2 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Improvised"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Core Rulebook|Inferno Pistol": {
+  "sha256": [
+   "36c354a794d0bf4a8cf086562671a3e13fe2b38c107a148d494bd23253b9468f"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 5,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 33,
+   "pen": 12
+  },
+  "gurps": {
+   "trait": "40K Weapon: Inferno Pistol",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+5 burn (6); Pen 12, Black Crusade — Core Rulebook p. 155."
+  },
+  "basis": [
+   "Arms queue rank 256. Black Crusade — Core Rulebook, PDF p. 155. Source profile 2d10+10 E Pen 12; converted to 3.5e weapon profile (2d10+5) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Inferno Pistol"
+  ]
+ },
+ "wh40krp_weapon|Only War — Hammer of the Emperor|Iron-Eater Grenade": {
+  "sha256": [
+   "be412aa6fb8583bf64be44218a8737dab6c295fcb88c1e1088b2f5daf0deecd6"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Iron-Eater Grenade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d burn (2); Pen 5, Only War — Hammer of the Emperor p. 116."
+  },
+  "basis": [
+   "Arms queue rank 257. Only War — Hammer of the Emperor, PDF p. 116. Source profile 2d10+0 E Pen 5; converted to 3.5e weapon profile (2d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Iron-Eater Grenade"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — Blood of Martyrs|Issued Only Eviscerator": {
+  "sha256": [
+   "cd46d4cfc1396d16bfb9144b5f5cfea126c4cc59b2a962dcfdad26a7116ee31d"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 5,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false,
+   "pen": 5
+  },
+  "gurps": {
+   "trait": "40K Weapon: Issued Only Eviscerator",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+5 cut (2); Pen 5, Dark Heresy — Blood of Martyrs p. 117."
+  },
+  "basis": [
+   "Arms queue rank 258. Dark Heresy — Blood of Martyrs, PDF p. 117. Source profile 1d10+10 R Pen 5; converted to 3.5e weapon profile (1d10+5) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Issued Only Eviscerator"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Knife": {
+  "sha256": [
+   "839cdf3d29d283d9f64f16165f597052f9740da0307dd4c3a3ea79ea5aee6b71"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 16
+  },
+  "gurps": {
+   "trait": "40K Weapon: Knife",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Only War — Core Rulebook p. 186."
+  },
+  "basis": [
+   "Arms queue rank 259. Only War — Core Rulebook, PDF p. 186. Source profile 1d5+0 R Pen 0; converted to 3.5e weapon profile (1d6+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Knife"
+  ]
+ },
+ "wh40krp_weapon|Only War — Core Rulebook|Krak Grenade": {
+  "sha256": [
+   "b61dbbc51f8f28c81af15f7e17c727e2c4c75bd9ac153dfed38a29ab8262e1e6"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 2,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Krak Grenade",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+2 cr/pi (3); Pen 6, Only War — Core Rulebook p. 184."
+  },
+  "basis": [
+   "Arms queue rank 260. Only War — Core Rulebook, PDF p. 184. Source profile 2d10+4 X Pen 6; converted to 3.5e weapon profile (2d10+2) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Krak Grenade"
+  ]
+ },
+ "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Kronos": {
+  "sha256": [
+   "d701c47fb36af87fe1387ec7af40384db723b09d6c3b8c18ba60f43af7342f7f"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 3,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "pen": 6
+  },
+  "gurps": {
+   "trait": "40K Weapon: Kronos",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+3 burn (3); Pen 6, Dark Heresy — The Inquisitor's Handbook p. 135."
+  },
+  "basis": [
+   "Arms queue rank 261. Dark Heresy — The Inquisitor's Handbook, PDF p. 135. Source profile 1d10+6 E Pen 6; converted to 3.5e weapon profile (1d10+3) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Kronos"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Kroot Flintlock": {
+  "sha256": [
+   "c62475b65a23524cbb321918959a356b1ab7487126653aa006432157e996ffaf"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 1,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Kroot Flintlock",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d+1 cr/pi; Pen 0, Black Crusade — Tome of Blood p. 80."
+  },
+  "basis": [
+   "Arms queue rank 262. Black Crusade — Tome of Blood, PDF p. 80. Source profile 1d10+3 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Kroot Flintlock"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Kroot Shortbow": {
+  "sha256": [
+   "09c73ee12924cd46a48557f5d9537847d8504e5b5bdcd0053d688e402454fdf5"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 98,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Kroot Shortbow",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cut; Pen 0, Black Crusade — Tome of Blood p. 80."
+  },
+  "basis": [
+   "Arms queue rank 263. Black Crusade — Tome of Blood, PDF p. 80. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Kroot Shortbow"
+  ]
+ },
+ "wh40krp_weapon|Black Crusade — Tome of Blood|Kursian": {
+  "sha256": [
+   "44333191d74bfd0ed58a1c4ea9c480083b5c1777d2c98dc7c720e7c26d1f2774"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 10,
+   "primitive": true
+  },
+  "gurps": {
+   "trait": "40K Weapon: Kursian",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 2d cr/pi; Pen 0, Black Crusade — Tome of Blood p. 39."
+  },
+  "basis": [
+   "Arms queue rank 264. Black Crusade — Tome of Blood, PDF p. 39. Source profile 1d10+0 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Kursian"
+  ]
+ },
+ "wh40krp_weapon|Rogue Trader — Hostile Acquisitions|Kustom Blasta": {
+  "sha256": [
+   "cb581b4ed82df89ae10b26aa25585fa70fc534274e9eca7e7a2199a72f6d0dbb"
+  ],
+  "tier": 2,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d10",
+   "bonus": 4,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 295,
+   "pen": 8
+  },
+  "gurps": {
+   "trait": "40K Weapon: Kustom Blasta",
+   "points": 0,
+   "note": "GURPS Ultra-Tech equipment (0 CP): 4d+4 burn (4); Pen 8, Rogue Trader — Hostile Acquisitions p. 54."
+  },
+  "basis": [
+   "Arms queue rank 265. Rogue Trader — Hostile Acquisitions, PDF p. 54. Source profile 2d10+8 E Pen 8; converted to 3.5e weapon profile (2d10+4) and GURPS 4e Ultra-Tech."
+  ],
+  "omitted": [
+   "Full 40K special qualities, RoF/Clip/Reload, and weapon-specific rules for Kustom Blasta"
+  ]
+ }
+}
