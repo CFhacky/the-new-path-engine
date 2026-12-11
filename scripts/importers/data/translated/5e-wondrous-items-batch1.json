@@ -1,0 +1,445 @@
+{
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Amulet of Appearance": {
+  "sha256": [
+   "317ddbf60f1d9f449dfe79d0c559de423d1e43cee21674b2c399af515bdfd017"
+  ],
+  "tier": 3,
+  "kind": "rule",
+  "rules": {
+   "Amulet of Appearance": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "test_pass.fear",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.amulet_of_appearance.fear_immune"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Unfazeable + Immunity to Poison (Gadget: Can Be Stolen, Unique/Cursed Deflection)",
+   "points": 0,
+   "note": "GURPS Basic Set B95/B81: Gadget-limited treasure (0 CP as loot); grants Fear and Poison immunity while redirecting negated afflictions to a random non-evil acquaintance on the Material Plane."
+  },
+  "basis": [
+   "5e queue rank 43. Chains of Asmodeus (5e, 3pp), PDF p. 268. Medium wondrous item · CL 7th · Moderate abjuration and illusion · Throat slot · Continuous.",
+   "5e-conversion-dictionary §6: 5e item header replaced with 3.5e MIC/DMG header; rarity and attunement labels dropped.",
+   "Engine binding: grants passive test_pass.fear (fear immunity) in Python and Rust."
+  ],
+  "omitted": [
+   "Poison immunity, cosmetic pristine gear/hidden wounds illusion, and cursed redirection of negated fear/poison to a random non-evil Material Plane acquaintance"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Abyssal Band": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "40c3c8f718803454ec5837f422fb927596232c7c9afb06eb3bc505a721fe48b3"
+  ],
+  "record": {
+   "name": "Abyssal Band",
+   "family": "dnd5e_item",
+   "book": "Diabolical Designs (5e, 3pp)",
+   "page": "113",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Command word (standard action): cast the 0-level necromancy spell abyssal grasp at will (Save DC 10)."
+   ],
+   "fields": {
+    "slot": "ring",
+    "caster_level": 1,
+    "at_will_spell": "abyssal grasp",
+    "save_dc": 10
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "dnd5e_item",
+    "book": "Diabolical Designs (5e, 3pp)",
+    "name": "Abyssal Band",
+    "sha256": "40c3c8f718803454ec5837f422fb927596232c7c9afb06eb3bc505a721fe48b3"
+   }
+  },
+  "gurps": {
+   "trait": "Abyssal Band (Gadget-limited Innate Attack ring)",
+   "points": 0,
+   "note": "GURPS treasure (0 CP); at-will minor Toxic/Necrotic Innate Attack (Will/HT-0)."
+  },
+  "basis": [
+   "5e queue rank 35. Diabolical Designs (5e, 3pp), PDF p. 113. Minor ring · CL 1st · Faint necromancy · Ring slot · Standard action (command word).",
+   "Converted per binding 5e-conversion-dictionary.md (3.5e MIC/DMG item header, no 5e rarity/attunement/advantage/bonus-action/proficiency wording; GURPS Gadget-limited treasure)."
+  ],
+  "omitted": [
+   "At-will 0-level abyssal grasp spell activation (abyssal grasp spell itself not yet bound)"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Abyssal Bone Ring": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "8b0b7b8a529939319a683f3806bbebe0cc3399a00cc80de49ae28e613b1069a4"
+  ],
+  "record": {
+   "name": "Abyssal Bone Ring",
+   "family": "dnd5e_item",
+   "book": "Diabolical Designs (5e, 3pp)",
+   "page": "113",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Roll twice and take the higher result on saving throws against fear effects; grants passive comprehension of Abyssal (cannot speak it)."
+   ],
+   "fields": {
+    "slot": "ring",
+    "caster_level": 3,
+    "fear_save_roll_twice_higher": true,
+    "understands_language": "Abyssal"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "dnd5e_item",
+    "book": "Diabolical Designs (5e, 3pp)",
+    "name": "Abyssal Bone Ring",
+    "sha256": "8b0b7b8a529939319a683f3806bbebe0cc3399a00cc80de49ae28e613b1069a4"
+   }
+  },
+  "gurps": {
+   "trait": "Fearlessness 2 + Language: Abyssal (Comprehension Only)",
+   "points": 0,
+   "note": "GURPS Basic Set B55/B24: Gadget-limited treasure ring (0 CP); +2 on Fright Checks and spoken/written Abyssal comprehension."
+  },
+  "basis": [
+   "5e queue rank 36. Diabolical Designs (5e, 3pp), PDF p. 113. Minor ring · CL 3rd · Faint abjuration and divination · Ring slot · Continuous.",
+   "Converted per binding 5e-conversion-dictionary.md (3.5e MIC/DMG item header, no 5e rarity/attunement/advantage/bonus-action/proficiency wording; GURPS Gadget-limited treasure)."
+  ],
+  "omitted": [
+   "Roll-twice-take-higher saving throws against fear effects (5e-conversion-dictionary §1) and passive Abyssal language comprehension"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Abyssal Ink": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "cdfee2ab04694ef43821e814f59de21985e1231ca24dc9a55bac1f10006e0b12"
+  ],
+  "record": {
+   "name": "Abyssal Ink",
+   "family": "dnd5e_item",
+   "book": "Diabolical Designs (5e, 3pp)",
+   "page": "112",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "Infinite ink that writes only in Abyssal on any surface, cannot be removed non-magically (requires dispel magic), sustains at most 10 words simultaneously (oldest word vanishes), and glows ominously in darkness."
+   ],
+   "fields": {
+    "slot": "slotless",
+    "caster_level": 1,
+    "language_only": "Abyssal",
+    "max_active_words": 10,
+    "glows_in_darkness": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "dnd5e_item",
+    "book": "Diabolical Designs (5e, 3pp)",
+    "name": "Abyssal Ink",
+    "sha256": "cdfee2ab04694ef43821e814f59de21985e1231ca24dc9a55bac1f10006e0b12"
+   }
+  },
+  "gurps": {
+   "trait": "Abyssal Ink (Magical utility ink, 10-word cap)",
+   "points": 0,
+   "note": "GURPS treasure (0 CP); indelible luminous Abyssal script removable only by Dispel Magic."
+  },
+  "basis": [
+   "5e queue rank 40. Diabolical Designs (5e, 3pp), PDF p. 112. Minor wondrous item · CL 1st · Faint transmutation and evocation · Slotless · Use-activated.",
+   "Converted per binding 5e-conversion-dictionary.md (3.5e MIC/DMG item header, no 5e rarity/attunement/advantage/bonus-action/proficiency wording; GURPS Gadget-limited treasure)."
+  ],
+  "omitted": [
+   "Out-of-combat indelible luminous Abyssal writing utility"
+  ]
+ },
+ "dnd5e_item|Diabolical Designs (5e, 3pp)|Abyssal Tattoo Ink": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "879e2a29994d3fab22c158c5e76611ad2cfb699778a13b92f7a1ff2ed7507e67"
+  ],
+  "record": {
+   "name": "Abyssal Tattoo Ink",
+   "family": "dnd5e_item",
+   "book": "Diabolical Designs (5e, 3pp)",
+   "page": "114",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Single-use tattoo ink granting poison resistance 10 (flat 3.5e resistance band) and +4 resistance bonus on Fortitude saves against poison for 24 hours before fading."
+   ],
+   "fields": {
+    "slot": "slotless",
+    "caster_level": 3,
+    "consumable": true,
+    "poison_resistance_flat": 10,
+    "duration_hours": 24
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "dnd5e_item",
+    "book": "Diabolical Designs (5e, 3pp)",
+    "name": "Abyssal Tattoo Ink",
+    "sha256": "879e2a29994d3fab22c158c5e76611ad2cfb699778a13b92f7a1ff2ed7507e67"
+   }
+  },
+  "gurps": {
+   "trait": "Abyssal Tattoo Ink (Single-use 24-hour Resistant to Poison +3)",
+   "points": 0,
+   "note": "GURPS Basic Set B81: consumable treasure (0 CP); grants Resistant to Poison (+3) for 24 hours."
+  },
+  "basis": [
+   "5e queue rank 41. Diabolical Designs (5e, 3pp), PDF p. 114. Minor wondrous item (consumable) · CL 3rd · Faint abjuration · Slotless · Single-use application.",
+   "Converted per binding 5e-conversion-dictionary.md (3.5e MIC/DMG item header, no 5e rarity/attunement/advantage/bonus-action/proficiency wording; GURPS Gadget-limited treasure)."
+  ],
+  "omitted": [
+   "24-hour consumable flat poison resistance 10 and +4 Fortitude bonus vs poison (5e-conversion-dictionary §6)"
+  ]
+ },
+ "dnd5e_item|Tasha's Cauldron of Everything (5e)|ALL-PURPOSE TOOL": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "99761423335514428eab4b325d8938434d059322660bcd387cfb9a3013ea47b3"
+  ],
+  "record": {
+   "name": "ALL-PURPOSE TOOL",
+   "family": "dnd5e_item",
+   "book": "Tasha's Cauldron of Everything (5e)",
+   "page": "120",
+   "edition": "35",
+   "category": "technical",
+   "verdict": [
+    "Transforms as a standard action into any masterwork artisan tool (+2 circumstance bonus on Craft checks); while held grants +1/+2/+3 bonus on artificer touch attacks and save DCs; 1/day (standard action) unlocks one 0-level spell from any class list for 8 hours."
+   ],
+   "fields": {
+    "slot": "held",
+    "dc_and_touch_bonus_tiers": "+1/+2/+3",
+    "daily_cantrip_hours": 8,
+    "masterwork_craft_bonus": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "dnd5e_item",
+    "book": "Tasha's Cauldron of Everything (5e)",
+    "name": "ALL-PURPOSE TOOL",
+    "sha256": "99761423335514428eab4b325d8938434d059322660bcd387cfb9a3013ea47b3"
+   }
+  },
+  "gurps": {
+   "trait": "All-Purpose Tool (Gizmo / Universal Fine Quality Artisan Kit + Spell Focus)",
+   "points": 0,
+   "note": "GURPS Basic Set B345: Gadget-limited treasure (0 CP); acts as Fine Quality (+2) artisan tools and +1/+2/+3 Magic/Artifice skill bonus."
+  },
+  "basis": [
+   "5e queue rank 42. Tasha's Cauldron of Everything (5e), PDF p. 120. Minor/medium/major wondrous item · CL 5th/9th/13th · Faint/moderate/strong transmutation · Held · Standard action.",
+   "Converted per binding 5e-conversion-dictionary.md (3.5e MIC/DMG item header, no 5e rarity/attunement/advantage/bonus-action/proficiency wording; GURPS Gadget-limited treasure)."
+  ],
+  "omitted": [
+   "Artisan tool morphing (+2 Craft), +1/+2/+3 artificer spell/infusion DC and touch attack bonus, and 1/day 8-hour 0-level spell unlock"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Amulet of Betrayal": {
+  "kind": "noncombat",
+  "tier": 2,
+  "sha256": [
+   "ee0df9fcd55f82588ed50c6991ebdb4491f8c48809d291778d83f56b8733b4c2"
+  ],
+  "record": {
+   "name": "Amulet of Betrayal",
+   "family": "dnd5e_item",
+   "book": "Chains of Asmodeus (5e, 3pp)",
+   "page": "268",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "As a swift action, transfer one active condition (blinded, deafened, frightened/shaken, poisoned, stunned, or all Fatigue Ladder exhaustion stages) from the wearer to an ally within 60 ft; fails if the ally is immune."
+   ],
+   "fields": {
+    "slot": "throat",
+    "caster_level": 11,
+    "action": "swift",
+    "range_feet": 60,
+    "transfers_conditions": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "dnd5e_item",
+    "book": "Chains of Asmodeus (5e, 3pp)",
+    "name": "Amulet of Betrayal",
+    "sha256": "ee0df9fcd55f82588ed50c6991ebdb4491f8c48809d291778d83f56b8733b4c2"
+   }
+  },
+  "gurps": {
+   "trait": "Amulet of Betrayal (Affliction/Condition Transfer, 20 yd, Swift)",
+   "points": 0,
+   "note": "GURPS treasure (0 CP); swift-action transfer of blindness, deafness, fear, poison, stun, or fatigue to an ally within 20 yards."
+  },
+  "basis": [
+   "5e queue rank 44. Chains of Asmodeus (5e, 3pp), PDF p. 268. Major wondrous item · CL 11th · Moderate necromancy · Throat slot · Swift action.",
+   "Converted per binding 5e-conversion-dictionary.md (3.5e MIC/DMG item header, no 5e rarity/attunement/advantage/bonus-action/proficiency wording; GURPS Gadget-limited treasure)."
+  ],
+  "omitted": [
+   "Swift-action 60-ft condition transfer to an ally (requires multi-unit ally target and full condition-transfer table)"
+  ]
+ },
+ "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Amulet of Duplicity": {
+  "kind": "noncombat",
+  "tier": 2,
+  "sha256": [
+   "26d0f33ba89a542293edf10bcefab132778df9b2c506df72adb30cc9d0210d13"
+  ],
+  "record": {
+   "name": "Amulet of Duplicity",
+   "family": "dnd5e_item",
+   "book": "Chains of Asmodeus (5e, 3pp)",
+   "page": "268",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "On death, teleports wearer to an extradimensional pocket stabilized at 0 hp and leaves a gearless corpse duplicate; returns wearer after 24 hours at 1 hp with permanently altered facial features (restorable only by wish; roll twice take lower on Diplomacy/Bluff checks to prove identity). Cursed secrecy prevents describing the amulet; remove curse reveals but does not lift the curse."
+   ],
+   "fields": {
+    "slot": "throat",
+    "caster_level": 13,
+    "cursed": true,
+    "return_delay_hours": 24,
+    "return_hp": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "dnd5e_item",
+    "book": "Chains of Asmodeus (5e, 3pp)",
+    "name": "Amulet of Duplicity",
+    "sha256": "26d0f33ba89a542293edf10bcefab132778df9b2c506df72adb30cc9d0210d13"
+   }
+  },
+  "gurps": {
+   "trait": "Amulet of Duplicity (Extra Life + Extradimensional Escape + Permanent Disguise Curse)",
+   "points": 0,
+   "note": "GURPS Basic Set B55: Gadget-limited cursed treasure (0 CP); prevents death once per trigger with 24-hour extradimensional stasis and permanent facial alteration."
+  },
+  "basis": [
+   "5e queue rank 45. Chains of Asmodeus (5e, 3pp), PDF p. 268. Major wondrous item (cursed) · CL 13th · Strong conjuration · Throat slot · Continuous / triggered on death.",
+   "Converted per binding 5e-conversion-dictionary.md (3.5e MIC/DMG item header, no 5e rarity/attunement/advantage/bonus-action/proficiency wording; GURPS Gadget-limited treasure)."
+  ],
+  "omitted": [
+   "Death-triggered extradimensional stasis, corpse duplicate, permanent facial alteration, roll-twice-take-lower identity checks, and cursed secrecy"
+  ]
+ },
+ "dnd5e_item|Tasha's Cauldron of Everything (5e)|AMULET OF THE DEVOUT": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "1f915fb5e6365f7317e433862d6a7e200eb2e28fa1851af689da8a8ea0c3dbbc"
+  ],
+  "record": {
+   "name": "AMULET OF THE DEVOUT",
+   "family": "dnd5e_item",
+   "book": "Tasha's Cauldron of Everything (5e)",
+   "page": "120",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Holy symbol granting +1/+2/+3 bonus on divine spell touch attacks and saving throw DCs for cleric or paladin spells, plus 1/day free use of Turn/Rebuke Undead or divine channeling without expending a daily use."
+   ],
+   "fields": {
+    "slot": "throat",
+    "dc_and_touch_bonus_tiers": "+1/+2/+3",
+    "extra_divine_channel_per_day": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "dnd5e_item",
+    "book": "Tasha's Cauldron of Everything (5e)",
+    "name": "AMULET OF THE DEVOUT",
+    "sha256": "1f915fb5e6365f7317e433862d6a7e200eb2e28fa1851af689da8a8ea0c3dbbc"
+   }
+  },
+  "gurps": {
+   "trait": "Amulet of the Devout (Sanctified Holy Symbol, +1/+2/+3 Power Investiture focus)",
+   "points": 0,
+   "note": "GURPS treasure (0 CP); grants +1/+2/+3 to divine casting rolls and 1/day free Energy Reserve / divine channeling activation."
+  },
+  "basis": [
+   "5e queue rank 46. Tasha's Cauldron of Everything (5e), PDF p. 120. Minor/medium/major wondrous item · CL 5th/9th/13th · Faint/moderate/strong abjuration · Throat (holy symbol) · Continuous / 1/day.",
+   "Converted per binding 5e-conversion-dictionary.md (3.5e MIC/DMG item header, no 5e rarity/attunement/advantage/bonus-action/proficiency wording; GURPS Gadget-limited treasure)."
+  ],
+  "omitted": [
+   "+1/+2/+3 cleric/paladin spell DC and touch attack bonus and 1/day free Turn/Rebuke Undead or divine channel activation"
+  ]
+ },
+ "dnd5e_item|Treasures of Avernus (5e, 3pp)|Amulet of the Yugoloths": {
+  "kind": "noncombat",
+  "tier": 2,
+  "sha256": [
+   "017a371e9f0d6e3b90a6ca8edecd3f93431071bd03afc621909f3e3c8296ca7d"
+  ],
+  "record": {
+   "name": "Amulet of the Yugoloths",
+   "family": "dnd5e_item",
+   "book": "Treasures of Avernus (5e, 3pp)",
+   "page": "8",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Holds 3 charges (recharges 1d3 at dawn). Standard action and 1 charge to cast summon lesser yugoloth or summon greater yugoloth (fiendish conjuration)."
+   ],
+   "fields": {
+    "slot": "throat",
+    "caster_level": 13,
+    "max_charges": 3,
+    "recharge_dawn": "1d3",
+    "summons": "yugoloth"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "dnd5e_item",
+    "book": "Treasures of Avernus (5e, 3pp)",
+    "name": "Amulet of the Yugoloths",
+    "sha256": "017a371e9f0d6e3b90a6ca8edecd3f93431071bd03afc621909f3e3c8296ca7d"
+   }
+  },
+  "gurps": {
+   "trait": "Amulet of the Yugoloths (Summonable Fiend Ally, 3 charges)",
+   "points": 0,
+   "note": "GURPS Basic Set B36: Gadget-limited treasure (0 CP); 3-charge summoning focus calling mercenary fiends (recharges 1d3/day)."
+  },
+  "basis": [
+   "5e queue rank 47. Treasures of Avernus (5e, 3pp), PDF p. 8. Major wondrous item · CL 13th · Strong conjuration · Throat slot · Standard action (1 charge; 3 charges max, recharges 1d3/dawn).",
+   "Converted per binding 5e-conversion-dictionary.md (3.5e MIC/DMG item header, no 5e rarity/attunement/advantage/bonus-action/proficiency wording; GURPS Gadget-limited treasure)."
+  ],
+  "omitted": [
+   "3-charge dawn-recharging summon lesser/greater yugoloth conjuration (requires summoned ally stat blocks)"
+  ]
+ }
+}

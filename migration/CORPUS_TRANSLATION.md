@@ -957,11 +957,30 @@ bound in [wfrp-chaos-mutations-batch1.json](../scripts/importers/data/translated
   Double-Jointed + Extra HP.
   [WFRP Chaos mutations batch 1 tests](../tests/test_wfrp_chaos_mutations_batch1.py)
 
+## D&D 5e wondrous items (batch 1)
+
+Ten ranked D&D 5e magic items from `tr-5e-queue.json` (ranks 35–36, 40–47) are
+bound in [5e-wondrous-items-batch1.json](../scripts/importers/data/translated/5e-wondrous-items-batch1.json)
+in compliance with the binding `5e-conversion-dictionary.md` (3.5e MIC/DMG item
+headers, no 5e rarity/attunement/advantage/bonus-action/proficiency wording,
+and GURPS Gadget-limited treasure equivalents):
+
+- **Amulet of Appearance** (rank 43, *Chains of Asmodeus*): live passive rule
+  applying `test_pass.fear` in Python and Rust; poison immunity, cosmetic
+  illusion, and cursed non-evil Material Plane redirection stay open.
+- **Abyssal Band**, **Abyssal Bone Ring**, **Abyssal Ink**, **Abyssal Tattoo
+  Ink**, **ALL-PURPOSE TOOL**, **Amulet of Betrayal**, **Amulet of Duplicity**,
+  **AMULET OF THE DEVOUT**, and **Amulet of the Yugoloths**: noncombat item
+  records pinning 3.5e slots, caster levels, flat poison resistance bands,
+  roll-twice-take-higher/lower mechanics, swift actions, and daily charge
+  budgets.
+  [5e wondrous items batch 1 tests](../tests/test_5e_wondrous_items_batch1.py)
+
 ## Current queue coverage
 
-These batches cover 320 of the 2,763 distinct saved keys. There are 2,443
+These batches cover 330 of the 2,763 distinct saved keys. There are 2,433
 keys outside these batches, including the two original partial drafts.
-Of these 320 source-bound entries, 240 have an open mechanic recorded in
+Of these 330 source-bound entries, 250 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -975,7 +994,7 @@ installed and tested part remains available to the fight or scene loader.
 | 40K gear | 275 | 83 | 192 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
 | 40K talents | 549 | 134 | 415 |
-| D&D 5e | 423 | 10 | 413 |
+| D&D 5e | 423 | 20 | 403 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 30 | 266 |
-| **Total** | **2,763** | **320** | **2,443** |
+| **Total** | **2,763** | **330** | **2,433** |
