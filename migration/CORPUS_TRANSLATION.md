@@ -826,12 +826,29 @@ Seventeen ranked 40K talents from `tr-40k-talents-queue.json` are bound in
   only, −20%) [4].
   [Endurance and awareness talent tests](../tests/test_40k_endurance_awareness_talents.py)
 
+## Enemy, Meditation, and Prosanguine
+
+Thirteen ranked 40K talents from `tr-40k-talents-queue.json` are bound in
+[40k-downtime-social-talents.json](../scripts/importers/data/translated/40k-downtime-social-talents.json):
+
+- **Enemy** (ranks 153–156: BC, DW, OW, RT): noncombat social record
+  preserving Black Crusade's stackable `Enemy (X)` (−2 per rank / −10×X
+  Fellowship) and Rogue Trader's Rival stacking (−4 / −20).
+- **Meditation** (ranks 328–331: BC, DH, DW, OW): noncombat downtime utility
+  record (10 minutes uninterrupted meditation + Will/Concentration DC 15 to
+  remove 1 Fatigue rung; GURPS Meditation [2], B207).
+- **Prosanguine** (ranks 376–380, all five core rulebooks): noncombat
+  downtime cybernetic recovery record (10 minutes + Tech-Use heals 1d5
+  Wounds at 4 HP/Wound; Black Crusade adds +1 per 2 DoS; DH/DW are 1/day;
+  96–100 disables Autosanguine/Prosanguine for 7 days).
+  [Downtime and social talent tests](../tests/test_40k_downtime_social_talents.py)
+
 ## Current queue coverage
 
-These batches cover 170 of the 2,763 distinct saved keys. There are 2,593
+These batches cover 183 of the 2,763 distinct saved keys. There are 2,580
 keys outside these batches, including the two original partial drafts.
-Of these 170 source-bound entries, 107 have an open mechanic recorded in
-their receipts. The other 63 have no
+Of these 183 source-bound entries, 107 have an open mechanic recorded in
+their receipts. The other 76 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes
@@ -843,8 +860,8 @@ installed and tested part remains available to the fight or scene loader.
 | 40K arms and armour | 493 | 44 | 449 |
 | 40K gear | 275 | 24 | 251 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
-| 40K talents | 549 | 58 | 491 |
+| 40K talents | 549 | 71 | 478 |
 | D&D 5e | 423 | 10 | 413 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **170** | **2,593** |
+| **Total** | **2,763** | **183** | **2,580** |
