@@ -1127,11 +1127,27 @@ bringing `wfrp_mutation` to **215 / 215 (100% complete)**:
   attach directly in `fight.py` (verified on `hobgoblin+tr-cross-breed`).
   [WFRP Chaos mutations batches 2–3 tests](../tests/test_wfrp_chaos_mutations_batch2_3.py)
 
+## WFRP creatures (completes 296/296 tr-wfrp-queue.json)
+
+All remaining twenty-seven `wfrp_creature` entries from `tr-wfrp-queue.json`
+(ranks 1–13, 15–28; rank 14 `Johann Schmidt` is in `proof.json`) are bound as
+playable `kind: "creature"` combat sheets with GURPS 4e stat blocks in
+[wfrp-creatures.json](../scripts/importers/data/translated/wfrp-creatures.json),
+bringing `tr-wfrp-queue.json` to **296 / 296 (100% complete)**:
+
+- Includes `Squig`, `Wight`, `Keeper Of Secrets`, `Pink Horror`, `Horrors Of
+  Tzeentch`, `Kurgan Chaos Marauder`, `Goblin And Night Goblin`, `Hobgoblin`,
+  `Ghost`, `Poltergeist`, `Sunworm`, `Zhthy’hl`, `Animated Weapon`, `Cavity
+  Worm`, `Faction Militia (200)`, common NPCs, and animals/mounts (`Cat`,
+  `Dog`, `Monkey`, `Raven`, `Pony` 2x, `Riding Horse` 2x).
+- Verified for live Python–Rust combat parity (`squig-tr`, `wight-tr`).
+  [WFRP creatures tests](../tests/test_wfrp_creatures.py)
+
 ## Current queue coverage
 
-These batches cover 788 of the 2,763 distinct saved keys. There are 1,975
+These batches cover 815 of the 2,763 distinct saved keys. There are 1,948
 keys outside these batches, including the two original partial drafts.
-Of these 788 source-bound entries, 708 have an open mechanic recorded in
+Of these 815 source-bound entries, 735 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1147,5 +1163,5 @@ installed and tested part remains available to the fight or scene loader.
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 20 | 403 |
 | Other editions | 341 | 18 | 323 |
-| WFRP | 296 | 268 | 28 |
-| **Total** | **2,763** | **788** | **1,975** |
+| WFRP | 296 | 295 | 1 |
+| **Total** | **2,763** | **815** | **1,948** |
