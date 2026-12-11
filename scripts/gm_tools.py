@@ -22,6 +22,7 @@ if not __package__:
     sys.modules["scripts.gm_tools"] = sys.modules[__name__]
 
 from . import gm_evidence, gm_recorder, gm_rules
+from .gm_dm_screen import DM_SCREEN_TOOLS, lookup_dm_table, open_dm_screen
 from .gm_scene import SCENE_TOOLS
 from .gm_close import reconcile_session_close
 from .gm_nemesis import inspect_nemesis_npc
@@ -369,6 +370,8 @@ def serve():
     except ImportError:
         raise SystemExit("Install the Python mcp package to serve these tools.") from None
     server = FastMCP("new-path-gm-tools", instructions=(
+        "Start a play turn or module-authoring pass with open_dm_screen(mode='play'|'author') "
+        "to select the right tool, consult book-RAW tables via lookup_dm_table, and read active scene coherence. "
         "During campaign play, when the player engages a civilian, call engage_npc "
         "and use decide_npc for their decision. If it returns consider_responses, "
         "complete its follow-up yourself before narrating. Keep private evidence "
@@ -385,8 +388,21 @@ def serve():
     server.add_tool(plan_gm_record)
     server.add_tool(keep_gm_record)
     server.add_tool(inspect_nemesis_npc)
-    for tool in (*PLANNING_TOOLS, *SCENE_TOOLS):
+    for tool in (*DM_SCREEN_TOOLS, *PLANNING_TOOLS, *SCENE_TOOLS):
         server.add_tool(tool)
+
+    @server.resource("dm-screen://play", mime_type="application/json")
+    def dm_screen_play_resource() -> str:
+        return json.dumps(open_dm_screen(mode="play"), indent=2)
+
+    @server.resource("dm-screen://author", mime_type="application/json")
+    def dm_screen_author_resource() -> str:
+        return json.dumps(open_dm_screen(mode="author"), indent=2)
+
+    @server.resource("dm-screen://tables", mime_type="application/json")
+    def dm_screen_tables_resource() -> str:
+        return json.dumps(lookup_dm_table(), indent=2)
+
     server.run(transport="stdio")
 
 
@@ -414,7 +430,7 @@ def main():
         "plan-gm-record": plan_gm_record,
         "keep-gm-record": keep_gm_record,
         "inspect-nemesis-npc": inspect_nemesis_npc,
-        **{tool.__name__.replace("_", "-"): tool for tool in (*PLANNING_TOOLS, *SCENE_TOOLS)},
+        **{tool.__name__.replace("_", "-"): tool for tool in (*DM_SCREEN_TOOLS, *PLANNING_TOOLS, *SCENE_TOOLS)},
     }
     for name in extra:
         command = commands.add_parser(name)
@@ -434,7 +450,14 @@ def main():
                               args.universe, args.in_world_date, args.actor, args.governing_page)
     else:
         try:
-            payload = json.loads(args.input.read_text(encoding="utf-8-sig") if args.input else sys.stdin.read())
+            if args.input:
+                raw = args.input.read_text(encoding="utf-8-sig")
+            elif args.command in ("open-dm-screen", "lookup-dm-table"):
+                raw = "" if sys.stdin.isatty() else sys.stdin.read()
+                raw = raw.strip() or "{}"
+            else:
+                raw = sys.stdin.read()
+            payload = json.loads(raw)
             result = extra[args.command](**payload)
         except (KeyError, OSError, TypeError, ValueError) as exc:
             result = {"status": "invalid_request", "error": str(exc)}

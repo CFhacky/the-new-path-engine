@@ -12,7 +12,7 @@ Run any tool through a local MCP client or the Python CLI. They use the
 and the [engine authority order](../../AUTHORITY.md). The tools return GM-only
 material, including private beliefs and unpublished adventure details.
 
-For GM assistants, look up live combat abilities, conditions, weapons, spells, and the authoring schema in [the fight engine reference](../FIGHT_ENGINE_REFERENCE.md), or query compiled entries directly with `python fight.py --search <term>` and `python fight.py --inspect <selector>`.
+For GM assistants, open the 4-panel [AI DM Screen](GM_DM_SCREEN.md) first (`open_dm_screen` / `lookup_dm_table`) to route situations, inspect verified 3.5e and GURPS 4e book tables, and read active scene coherence. For live combat abilities, conditions, weapons, spells, and the authoring schema, see [the fight engine reference](../FIGHT_ENGINE_REFERENCE.md) or query `python fight.py --search <term>` and `python fight.py --inspect <selector>`.
 
 | Tool | What the GM gets |
 | --- | --- |
