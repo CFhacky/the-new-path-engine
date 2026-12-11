@@ -997,11 +997,27 @@ bringing `wh40krp_armour` to 24/24 real entries:
   extracts.
   [40K armour accessories tests](../tests/test_40k_armour_accessories.py)
 
+## AD&D 2e spells (Other editions batch 1)
+
+Ten ranked AD&D 2e spells from `tr-other-queue.json` (ranks 146, 149–150,
+153–157, 159–160; skipping rank 147 OCR column interleave and rank 148 OCR
+fragment) are bound in
+[ad2e-spells-batch1.json](../scripts/importers/data/translated/ad2e-spells-batch1.json):
+
+- **Cloak of Insanity** (rank 156, *Menzoberranzan Boxed Set (2e)* p. 69):
+  live 1-slot manual spell applying `test_pass.fear` and
+  `test_pass.psychic_mind` in Python and Rust.
+- **Air Tread**, **Berserk Fury**, **Blessing of Vhaeraun**, **Cling**,
+  **Cloak of Dark Power**, **Cloak of Gaer**, **Conceal Item**, **Continual
+  Faerie Fire**, and **Corpse Whisper**: noncombat spell records converting
+  AD&D 2e parameters to 3.5e and GURPS 4e spell equivalents.
+  [AD&D 2e spells batch 1 tests](../tests/test_ad2e_spells_batch1.py)
+
 ## Current queue coverage
 
-These batches cover 336 of the 2,763 distinct saved keys. There are 2,427
+These batches cover 346 of the 2,763 distinct saved keys. There are 2,417
 keys outside these batches, including the two original partial drafts.
-Of these 336 source-bound entries, 256 have an open mechanic recorded in
+Of these 346 source-bound entries, 266 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1016,6 +1032,6 @@ installed and tested part remains available to the fight or scene loader.
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 20 | 403 |
-| Other editions | 341 | 8 | 333 |
+| Other editions | 341 | 18 | 323 |
 | WFRP | 296 | 30 | 266 |
-| **Total** | **2,763** | **336** | **2,427** |
+| **Total** | **2,763** | **346** | **2,417** |
