@@ -59,8 +59,8 @@ class FiveECreatureRuntime(unittest.TestCase):
 
     def test_abyssal_sorcerer_fights_in_python_and_rust(self):
         state, _ = fight.build(["abyssal-sorcerer-tr"], ["troll"], 1)
-        state.update(order=[0, 1], tape=[[20, 18], [6, 6], [6, 6], [6, 6], [8, 5]], cursor=0)
-        plan = {"main": "Rebuilt Strike"}
+        state.update(order=[0, 1], tape=[[20, 18], [6, 6], [6, 6], [6, 6], [12, 5], [12, 4]], cursor=0)
+        plan = {"main": "Necrotic Touch"}
         ref = fight.r.step(copy.deepcopy(state), plan)
         nat = fight.kernel_bridge.default_step(copy.deepcopy(state), plan)
         self.assertEqual(nat, ref)

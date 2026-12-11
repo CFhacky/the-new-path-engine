@@ -1274,6 +1274,14 @@ Populated structured `scripts/noncombat.py` `effects` (`proficiency`, `check_mod
 - Bound count increased from **136** to **157** (+16 `wh40krp_talent`, +3 `wh40krp_gear`, +2 `dnd5e_item`; **2,605** entries with open mechanics; 0 invalid, 0 source-mismatch per `python scripts/importers/translated.py`).
 - Verified in [Sprint 4 noncombat tests](../tests/test_sprint4_noncombat_audit.py), [40K talents completion tests](../tests/test_40k_talents_completion.py), [5e completion tests](../tests/test_5e_completion.py), and [5e wondrous items tests](../tests/test_5e_wondrous_items_batch1.py).
 
+## Sprint 5: Composable Combat Spells, Psychic Powers, Psionics & Creature Signatures
+
+Promoted direct-combat spells, psychic powers, and psionics onto existing zero-Rust engine ops (`energy`, `power_roll`, `d100_test`, `ffg_hit`, `mod`) and replaced synthetic placeholders on creature sheets with source-verified signature actions, resistances, immunities, and equipment:
+
+- Promoted **22** D&D 5e combat spells in [5e-spells.json](../scripts/importers/data/translated/5e-spells.json) (preserving `5e-conversion-dictionary.md` vocabulary compliance), **21** 40K psychic powers in [40k-psychic-batch1.json](../scripts/importers/data/translated/40k-psychic-batch1.json) and [40k-psychic-batch2.json](../scripts/importers/data/translated/40k-psychic-batch2.json), **2** AD&D 2e High Magic/combat spells in [ad2e-spells-batch2.json](../scripts/importers/data/translated/ad2e-spells-batch2.json), and **3** AD&D 2e psionics in [ad2e-psionics.json](../scripts/importers/data/translated/ad2e-psionics.json).
+- Upgraded **21 / 33** D&D 5e creatures in [5e-creatures.json](../scripts/importers/data/translated/5e-creatures.json) with real parsed attacks (`Necrotic Touch`, `Bite`, `Claw`, `Tail`, etc.), `Multiattack`, `half_damage`, and energy immunities, and **20 / 25** 40K adversaries in [40k-adversaries.json](../scripts/importers/data/translated/40k-adversaries.json) with real characteristics, AP armour, and parsed weapon profiles (e.g., `Twin-linked Burst Cannon` on `Heavy Gun Drone`).
+- Verified with Python–Rust step parity and `fight.py` CLI in [Sprint 5 spells and creatures tests](../tests/test_sprint5_spells_and_creatures.py), [5e completion tests](../tests/test_5e_completion.py), [40K psychic/adversaries completion tests](../tests/test_40k_psychic_and_adversaries_completion.py), [AD&D 2e psionics and spells tests](../tests/test_ad2e_psionics_and_spells.py), and [Other editions completion tests](../tests/test_other_editions_completion.py).
+
 ## Current queue coverage
 
 These batches cover 2,760 of the 2,763 distinct saved keys (plus the 2
