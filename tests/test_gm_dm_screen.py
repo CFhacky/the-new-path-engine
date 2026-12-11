@@ -212,6 +212,28 @@ class DmScreenPanelsTests(unittest.TestCase):
             self.assertTrue(model["present"])
             self.assertGreater(model["scene_count"], 0)
             self.assertIn("confirmed", model["fact_counts_by_status"])
+            self.assertIn("Lirien", model["actors"])
+
+    def test_v12_ergonomics_marsh_and_normalization(self):
+        # Alias support: table / table_name -> topic
+        marsh = gm_dm_screen.lookup_dm_table(table="marsh_and_bog")
+        self.assertEqual(marsh["topic"], "marsh_and_bog")
+        self.assertIn("quicksand", marsh["table"])
+        swim = gm_dm_screen.lookup_dm_table(table_name="swim")
+        self.assertEqual(swim["table"]["rough water"], 15)
+
+        # Windows-1252 \u0096 normalized in prone.mdx
+        prone = gm_dm_screen.lookup_dm_table(topic="conditions_35e", query="prone")
+        prone_entry = next(h["value"] for h in prone["hits"] if h["key"] == "prone")
+        self.assertNotIn("\u0096", prone_entry["summary"])
+
+        # Planning model file path + npc/name aliases
+        from scripts.gm import gm_planning
+        candlekeep = str(ROOT / "examples" / "gm_tools" / "candlekeep.json")
+        brief = gm_planning.npc_decision_brief(npc="Lirien", model=candlekeep)
+        self.assertEqual(brief["actor"], "Lirien")
+        branch = gm_planning.check_adventure_branch(model=candlekeep)
+        self.assertIn("vault", branch["scenes"])
 
 
 class DmScreenCliAndMcpTests(unittest.TestCase):

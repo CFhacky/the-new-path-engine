@@ -10,8 +10,8 @@ EXAMPLE = Path(__file__).resolve().parents[2] / "examples/gm_tools/candlekeep.js
 
 
 def material(model):
-    if model is None:
-        location = os.getenv("GM_TOOLS_PLANNING_MODEL")
+    if model is None or isinstance(model, (str, Path)):
+        location = str(model) if model is not None else os.getenv("GM_TOOLS_PLANNING_MODEL")
         if location and location.startswith("https://"):
             from .gm_evidence import notion_id
             from .gm_notion import page_text
@@ -256,8 +256,17 @@ def check_continuity(entity: str, place: str, start: int, end: int, clock: str, 
             "coverage": "Only commitments and routes in the supplied source model"}
 
 
-def npc_decision_brief(actor: str, assumptions: dict | None = None, model: dict | None = None) -> dict:
+def npc_decision_brief(
+    actor: str | None = None,
+    assumptions: dict | None = None,
+    model: dict | str | None = None,
+    npc: str | None = None,
+    name: str | None = None,
+) -> dict:
     """Rank plausible moves against the actor's constraints, knowledge and available means."""
+    actor = actor or npc or name
+    if not actor:
+        raise ValueError("Provide an actor name (actor, npc, or name)")
     model = material(model)
     actors = model["npcs"]
     if actor not in actors:

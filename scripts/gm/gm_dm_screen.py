@@ -319,6 +319,7 @@ TABLE_META = {
     "light_and_vision": ("3.5e", "PH p.165 (Table 9-7)", "VERIFIED"),
     "breaking_objects": ("3.5e", "PH p.165-166 (Tables 9-8 to 9-12)", "VERIFIED"),
     "falling_and_hazards": ("3.5e", "DMG p.303-305", "VERIFIED"),
+    "marsh_and_bog": ("3.5e", "DMG p.88 (Marsh Terrain)", "VERIFIED"),
     "conditions_35e": ("3.5e", "vendor/arcanum-srd/condition/*.mdx (SRD 3.5e)", "VERIFIED"),
     "gurps_task_modifiers": ("gurps4", "GURPS 4e Basic Set: Campaigns p.345-346", "VERIFIED"),
     "gurps_familiarity": ("gurps4", "GURPS 4e Basic Set: Characters p.23, 168-169 & Campaigns p.345", "VERIFIED"),
@@ -376,6 +377,7 @@ def _load_srd_conditions() -> dict[str, dict]:
             body = text
         lore_split = re.split(r"^##\s+Lore\b", body, maxsplit=1, flags=re.MULTILINE)[0]
         cleaned = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", lore_split)
+        cleaned = cleaned.replace("\u0096", "\u2013").replace("\u0097", "\u2014")
         cleaned = " ".join(cleaned.replace("**", "").split())
         entries[path.stem] = {
             "name": name,
@@ -460,12 +462,20 @@ def _search_tables(query: str, *, topic: str | None = None, system: str | None =
     }
 
 
-def lookup_dm_table(topic: str | None = None, system: str | None = None, query: str | None = None) -> dict:
+def lookup_dm_table(
+    topic: str | None = None,
+    system: str | None = None,
+    query: str | None = None,
+    table: str | None = None,
+    table_name: str | None = None,
+) -> dict:
     """Look up book-RAW DM Screen tables (3.5e, GURPS 4e, SRD conditions, 40K/WFRP).
 
-    Pass ``topic`` to fetch one full table, ``query`` to search across tables,
-    or omit both (optionally setting ``system``) to list available topics.
+    Pass ``topic`` (or alias ``table`` / ``table_name``) to fetch one full table,
+    ``query`` to search across tables, or omit both (optionally setting ``system``)
+    to list available topics.
     """
+    topic = topic or table or table_name
     if system is not None and system not in VALID_SYSTEMS:
         raise ValueError(f"Unknown system {system!r}. Valid: {list(VALID_SYSTEMS)}")
     tables = _all_tables()
@@ -603,6 +613,7 @@ def _inspect_planning_model(planning_model: str | None) -> dict:
         str(v.get("status", "unknown")) if isinstance(v, dict) else "raw"
         for v in facts.values()
     )
+    actor_map = data.get("npcs") if isinstance(data.get("npcs"), dict) else data.get("actors")
     return {
         "present": True,
         "source": str(p),
@@ -610,7 +621,7 @@ def _inspect_planning_model(planning_model: str | None) -> dict:
         "source_count": len(data.get("sources") or {}),
         "fact_counts_by_status": dict(sorted(fact_counts.items())),
         "scene_count": len(data.get("scenes") or {}),
-        "actors": sorted((data.get("actors") or {}).keys()) if isinstance(data.get("actors"), dict) else [],
+        "actors": sorted(actor_map.keys()) if isinstance(actor_map, dict) else [],
     }
 
 

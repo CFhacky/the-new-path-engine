@@ -484,6 +484,34 @@ FALLING_AND_HAZARDS = {
     "source": "DMG p.303-305",
 }
 
+MARSH_AND_BOG = {
+    "shallow_bog": {
+        "movement_cost": "2 squares per square (1 ft. deep water/mud)",
+        "tumble_dc_mod": "+2",
+        "move_silently_dc_mod": "+2",
+    },
+    "deep_bog": {
+        "movement_cost": "4 squares per square for Medium creatures (4 ft. deep); Small or smaller must swim",
+        "tumble": "impossible",
+        "cover_for_medium": "improved cover (+8 AC, +4 Ref) if crouching, or standard cover (+4 AC) in water",
+    },
+    "quicksand": {
+        "spot_dc": "Survival DC 8 to spot (auto if moving at half speed or slower and probing); otherwise walk in",
+        "swim_to_tread": "Swim DC 10 each round to tread water; fail by 5+ = sink below surface (drowning rules)",
+        "swim_to_move": "Swim DC 15 to move 5 ft. toward solid ground",
+        "pull_out_str_dc": "Str DC 15 (+5 if victim doesn't hold onto branch/rope); victim Swim DC 10 to keep head above",
+    },
+    "undergrowth": {
+        "light": "2 squares movement, 20% concealment, +2 Tumble and Move Silently DC, +2 Hide",
+        "heavy": "4 squares movement, 30% concealment, +5 Tumble and Move Silently DC, +5 Hide, no run/charge",
+    },
+    "hedgerows": {
+        "narrow": "3 squares movement or Jump DC 10; 20% concealment",
+        "wide": "requires Climb DC 10 or 4 squares movement; cover (+4 AC) and concealment",
+    },
+    "source": "DMG p.88 (Marsh Terrain)",
+}
+
 
 # ============================================================================
 # GURPS 4e REFERENCE -- verified from Basic Set: Characters and Campaigns.
@@ -708,6 +736,7 @@ _TABLES = {
     "light_and_vision": LIGHT_AND_VISION,
     "breaking_objects": BREAKING_OBJECTS,
     "falling_and_hazards": FALLING_AND_HAZARDS,
+    "marsh_and_bog": MARSH_AND_BOG,
     "gurps_task_modifiers": GURPS_TASK_MODIFIERS,
     "gurps_familiarity": GURPS_FAMILIARITY_PENALTIES,
     "gurps_size_speed_range": GURPS_SIZE_SPEED_RANGE,

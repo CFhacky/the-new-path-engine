@@ -24,6 +24,7 @@ Avoid dumping thousands of lines with `python fight.py --list` when looking for 
 python fight.py --search shocking --source tr
 python fight.py --search "iron jaw" --source tr --limit 20
 python fight.py --search fireball --source addable
+python fight.py --search troll --source fighters   # fast monster/fighter-only lookup
 
 # Inspect any + add-on, disambiguate duplicate tr- slugs, or inspect a built fighter/combo
 python fight.py --inspect tr-cavalry-spear
@@ -31,6 +32,13 @@ python fight.py --inspect tr-iron-jaw
 python fight.py --inspect abyssal-sorcerer-tr
 python fight.py --inspect hobgoblin+tr-cavalry-spear
 ```
+
+### Custom 3.5e Fighter `.json` Checklist
+
+When authoring standalone 3.5e `.json` fighter sheets (for module playtesting or custom bosses):
+- **Active defenses**: Set both `"defense": 0` and `"dodge": 0` for pure 3.5e AC-only creatures. Omitting `"dodge"` causes ranged attackers to fail closed with `hybrid Dodge unresolved`.
+- **Weapon `power_category`**: Valid values are `"one_hand"`, `"two_hand"`, `"light"`, and `"natural"`. **Omit** `power_category` on ranged weapon profiles (`"ranged": true`); `"ranged"` is not a Power Attack category.
+- **Flat regeneration / fast healing**: Model start-of-turn recovery with `"time": "start"` and `{"op": "heal", "value": N}` (record fire/acid suppression in `"omitted"` for table play).
 
 ### Attaching Add-Ons with `+`
 

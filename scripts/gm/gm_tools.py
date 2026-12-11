@@ -505,6 +505,9 @@ def main():
                 result = extra[args.command](**payload)
         except (KeyError, OSError, TypeError, ValueError) as exc:
             result = {"status": "invalid_request", "error": str(exc)}
+            if isinstance(exc, TypeError) and args.command in extra:
+                import inspect
+                result["expected_params"] = list(inspect.signature(extra[args.command]).parameters)
 
     if getattr(args, "html", False) and result.get("status") in {"projected", "ruling_required"}:
         from .gm_paper_doll_view import render_paper_doll
