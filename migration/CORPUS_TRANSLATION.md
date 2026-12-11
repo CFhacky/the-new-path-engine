@@ -1013,11 +1013,27 @@ fragment) are bound in
   AD&D 2e parameters to 3.5e and GURPS 4e spell equivalents.
   [AD&D 2e spells batch 1 tests](../tests/test_ad2e_spells_batch1.py)
 
+## 40K psychic utility, divination, and telepathy powers
+
+Twelve ranked 40K psychic powers from `tr-40k-psychic-queue.json` (ranks
+33–37, 39, 41–46) are bound in
+[40k-psychic-utility-and-divination.json](../scripts/importers/data/translated/40k-psychic-utility-and-divination.json):
+
+- **Awareness** (rank 39, DH Core p. 173): live manual psychic power applying
+  `+4 skill.spot` and `+4 skill.listen` in Python and Rust; Threshold 9,
+  Overbleed, sustained concentration, and mid-combat WPB Initiative stay open.
+- **Astral Telepathy**, **Astrotelepathy**, **Augury** (DW, RT),
+  **Auto-séance**, **Banishment** (DH *Ascension*, RT *Into the Storm*),
+  **Barrier** (DH *Ascension*), **Bastion of the Imperium** (RT *The Navis
+  Primer*), and **Beastmaster** (DH, RT): noncombat records pinning 3.5e
+  psionic/spell equivalents and GURPS 4e Psionic Powers.
+  [40K psychic utility and divination tests](../tests/test_40k_psychic_utility_divination.py)
+
 ## Current queue coverage
 
-These batches cover 346 of the 2,763 distinct saved keys. There are 2,417
+These batches cover 358 of the 2,763 distinct saved keys. There are 2,405
 keys outside these batches, including the two original partial drafts.
-Of these 346 source-bound entries, 266 have an open mechanic recorded in
+Of these 358 source-bound entries, 278 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1029,9 +1045,9 @@ installed and tested part remains available to the fight or scene loader.
 |---|---:|---:|---:|
 | 40K arms and armour | 493 | 50 | 443 |
 | 40K gear | 275 | 83 | 192 |
-| 40K psychic powers and adversaries | 386 | 11 | 375 |
+| 40K psychic powers and adversaries | 386 | 23 | 363 |
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 20 | 403 |
 | Other editions | 341 | 18 | 323 |
 | WFRP | 296 | 30 | 266 |
-| **Total** | **2,763** | **346** | **2,417** |
+| **Total** | **2,763** | **358** | **2,405** |
