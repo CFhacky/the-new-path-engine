@@ -512,6 +512,68 @@ MARSH_AND_BOG = {
     "source": "DMG p.88 (Marsh Terrain)",
 }
 
+TREASURE_BY_EL = {
+    "average_gp_by_el": {
+        "1": 300, "2": 600, "3": 900, "4": 1200, "5": 1600,
+        "6": 2000, "7": 2600, "8": 3400, "9": 4500, "10": 5800,
+        "11": 7500, "12": 9800, "13": 13000, "14": 17000, "15": 22000,
+        "16": 28000, "17": 36000, "18": 47000, "19": 61000, "20": 80000,
+    },
+    "guidelines": {
+        "standard_split": "Roll Coins, Goods (gems/art), and Items separately per DMG Table 3-5 (p.52-55); intelligent bosses carry usable magic gear counted against their encounter treasure.",
+        "npc_gear_rule": "Classed NPCs/bosses with gear equal to DMG Table 4-23 (p.127) drop that gear as their treasure; beasts/vermin hold incidental salvage or lair hoards.",
+        "resale_value": "Standard arms/armor/magic items sell at 50% list; trade goods, coins, and gems at 100%.",
+    },
+    "source": "DMG p.51-55 (Table 3-3: Treasure Values per Encounter) & p.127",
+}
+
+XP_AND_EL = {
+    "xp_for_4_pc_party_per_pc": {
+        "cr_equals_party_level": "300 x Party Level (e.g., L8 vs CR 8 = 2,400 XP; L12 vs CR 12 = 3,600 XP; L13 vs CR 13 = 3,900 XP)",
+        "cr_plus_1": "450 x Party Level (1.5x)",
+        "cr_plus_2": "600 x Party Level (2x)",
+        "cr_plus_3": "900 x Party Level (3x)",
+        "cr_plus_4": "1,200 x Party Level (4x)",
+        "cr_minus_1": "200 x Party Level (2/3x)",
+        "cr_minus_2": "150 x Party Level (1/2x)",
+        "cr_minus_3": "100 x Party Level (1/3x)",
+        "cr_minus_4": "75 x Party Level (1/4x)",
+        "party_size_rule": "Compute total XP for a 4-character party (4 x table value), then divide equally among actual participants.",
+    },
+    "el_pairing_rules": {
+        "2_creatures": "CR + 2",
+        "3_creatures": "CR + 3",
+        "4_creatures": "CR + 4",
+        "6_creatures": "CR + 5",
+        "8_creatures": "CR + 6",
+        "mixed_pairs": "Combine two equal ELs by adding +2 to EL.",
+    },
+    "encounter_difficulty_mix": {
+        "easy (EL < party)": "10% of encounters",
+        "challenging (EL = party)": "50% of encounters",
+        "very_difficult (EL = party +1 to +4)": "15% of encounters",
+        "overpowering (EL = party +5+)": "5% of encounters",
+        "easy_if_handled_well": "20% of encounters",
+    },
+    "source": "DMG p.38 (Table 2-6: XP Awards) & p.49 (Table 3-1 & 3-2)",
+}
+
+WEALTH_BY_LEVEL = {
+    "pc_expected_gp": {
+        "1": 0, "2": 900, "3": 2700, "4": 5400, "5": 9000,
+        "6": 13000, "7": 19000, "8": 27000, "9": 36000, "10": 49000,
+        "11": 66000, "12": 88000, "13": 110000, "14": 150000, "15": 200000,
+        "16": 260000, "17": 340000, "18": 440000, "19": 580000, "20": 760000,
+    },
+    "npc_gear_gp": {
+        "1": 900, "2": 2000, "3": 2500, "4": 3300, "5": 4300,
+        "6": 5600, "7": 7200, "8": 9400, "9": 12000, "10": 16000,
+        "11": 21000, "12": 27000, "13": 35000, "14": 45000, "15": 59000,
+        "16": 77000, "17": 100000, "18": 130000, "19": 170000, "20": 220000,
+    },
+    "source": "DMG p.135 (Table 5-1: Character Wealth by Level) & p.127 (Table 4-23: NPC Gear Value)",
+}
+
 
 # ============================================================================
 # GURPS 4e REFERENCE -- verified from Basic Set: Characters and Campaigns.
@@ -737,6 +799,9 @@ _TABLES = {
     "breaking_objects": BREAKING_OBJECTS,
     "falling_and_hazards": FALLING_AND_HAZARDS,
     "marsh_and_bog": MARSH_AND_BOG,
+    "treasure_by_el": TREASURE_BY_EL,
+    "xp_and_el": XP_AND_EL,
+    "wealth_by_level": WEALTH_BY_LEVEL,
     "gurps_task_modifiers": GURPS_TASK_MODIFIERS,
     "gurps_familiarity": GURPS_FAMILIARITY_PENALTIES,
     "gurps_size_speed_range": GURPS_SIZE_SPEED_RANGE,

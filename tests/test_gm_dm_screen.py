@@ -243,6 +243,14 @@ class DmScreenPanelsTests(unittest.TestCase):
         eco_screen = gm_dm_screen.open_dm_screen(mode="play", panel="router", situation="ecology")
         self.assertIn("ecology_and_encounter_escalation", {r["id"] for r in eco_screen["panels"]["router"]["routes"]})
 
+        # DMG Treasure, XP/EL, and Wealth tables (v1.4)
+        treas = gm_dm_screen.lookup_dm_table(topic="treasure_by_el", system="3.5e")
+        self.assertEqual(treas["table"]["average_gp_by_el"]["13"], 13000)
+        xp = gm_dm_screen.lookup_dm_table(topic="xp_and_el", system="3.5e")
+        self.assertIn("el_pairing_rules", xp["table"])
+        wbl = gm_dm_screen.lookup_dm_table(topic="wealth_by_level", system="3.5e")
+        self.assertEqual(wbl["table"]["npc_gear_gp"]["13"], 35000)
+
 
 class DmScreenCliAndMcpTests(unittest.TestCase):
     def test_cli_open_dm_screen_and_lookup_dm_table(self):
