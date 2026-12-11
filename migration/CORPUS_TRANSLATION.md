@@ -1212,11 +1212,24 @@ All remaining 403 entries from `tr-5e-queue.json` are bound in
   (`abyssal-sorcerer-tr`).
   [D&D 5e completion tests](../tests/test_5e_completion.py)
 
+## Remaining 40K talents (completes 549/549 tr-40k-talents-queue.json)
+
+All remaining 415 `wh40krp_talent` entries from `tr-40k-talents-queue.json`
+are bound in
+[40k-talents-batch1.json](../scripts/importers/data/translated/40k-talents-batch1.json)
+and [40k-talents-batch2.json](../scripts/importers/data/translated/40k-talents-batch2.json),
+bringing `tr-40k-talents-queue.json` to **549 / 549 (100% complete)**:
+
+- Every entry pins its exact source book/page, prerequisites, tier, 3.5e
+  category/feat equivalent, and GURPS 4e advantage/technique/perk equivalent.
+- Verified against the private export and `fight.py` (`hobgoblin+tr-abhor-the-witch`).
+  [40K talents completion tests](../tests/test_40k_talents_completion.py)
+
 ## Current queue coverage
 
-These batches cover 1,904 of the 2,763 distinct saved keys. There are 859
+These batches cover 2,319 of the 2,763 distinct saved keys. There are 444
 keys outside these batches, including the two original partial drafts.
-Of these 1,904 source-bound entries, 1,824 have an open mechanic recorded in
+Of these 2,319 source-bound entries, 2,239 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1229,8 +1242,8 @@ installed and tested part remains available to the fight or scene loader.
 | 40K arms and armour | 493 | 50 | 443 |
 | 40K gear | 275 | 275 | 0 |
 | 40K psychic powers and adversaries | 386 | 386 | 0 |
-| 40K talents | 549 | 134 | 415 |
+| 40K talents | 549 | 549 | 0 |
 | D&D 5e | 423 | 423 | 0 |
 | Other editions | 341 | 341 | 0 |
 | WFRP | 296 | 295 | 1 |
-| **Total** | **2,763** | **1,904** | **859** |
+| **Total** | **2,763** | **2,319** | **444** |
