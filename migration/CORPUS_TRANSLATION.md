@@ -976,11 +976,32 @@ and GURPS Gadget-limited treasure equivalents):
   budgets.
   [5e wondrous items batch 1 tests](../tests/test_5e_wondrous_items_batch1.py)
 
+## Remaining 40K armour accessories (completes wh40krp_armour)
+
+The final six real `wh40krp_armour` entries from `tr-40k-arms-queue.json`
+(ranks 1, 5, 9, 10, 17, 21; rank 16 `Primitive Armour` is a table heading
+without an independent entry) are bound in
+[40k-armour-accessories.json](../scripts/importers/data/translated/40k-armour-accessories.json),
+bringing `wh40krp_armour` to 24/24 real entries:
+
+- **Advanced Helmet Systems** (rank 1, RT Core p. 139) and **Diagnostor
+  Helmet** (rank 5, DW Core p. 166): bind passive `optical_darkvision` (plus
+  `+2 skill.spot` on Advanced Helmet Systems) in Python and Rust.
+- **Masking Screen** (rank 10, DW Core p. 166): live manual stealth-field
+  rule applying `+6 skill.hide`, `+6 skill.move_silently`, `-2 skill.spot`,
+  `-2 skill.listen`, and `20%` concealment in Python and Rust.
+- **Mantle of the Fallen Wolf** (rank 9, DW *First Founding* pp. 101–102),
+  **Salamanders’ Mantle** (rank 17, DW *First Founding* p. 101), and **Slither
+  Boots** (rank 21, DH *The Inquisitor's Handbook* p. 152): noncombat records
+  verified against the primary *First Founding* and *Inquisitor's Handbook*
+  extracts.
+  [40K armour accessories tests](../tests/test_40k_armour_accessories.py)
+
 ## Current queue coverage
 
-These batches cover 330 of the 2,763 distinct saved keys. There are 2,433
+These batches cover 336 of the 2,763 distinct saved keys. There are 2,427
 keys outside these batches, including the two original partial drafts.
-Of these 330 source-bound entries, 250 have an open mechanic recorded in
+Of these 336 source-bound entries, 256 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -990,11 +1011,11 @@ installed and tested part remains available to the fight or scene loader.
 
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
-| 40K arms and armour | 493 | 44 | 449 |
+| 40K arms and armour | 493 | 50 | 443 |
 | 40K gear | 275 | 83 | 192 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 20 | 403 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 30 | 266 |
-| **Total** | **2,763** | **330** | **2,433** |
+| **Total** | **2,763** | **336** | **2,427** |
