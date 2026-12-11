@@ -235,6 +235,14 @@ class DmScreenPanelsTests(unittest.TestCase):
         branch = gm_planning.check_adventure_branch(model=candlekeep)
         self.assertIn("vault", branch["scenes"])
 
+        # Campaign ecology tables & router entry (v1.3)
+        eco = gm_dm_screen.lookup_dm_table(topic="udrp_monster_ecology", system="campaign")
+        self.assertIn("layer_1a_category_d12", eco["table"])
+        idx = gm_dm_screen.lookup_dm_table(topic="ecology_regional_index", system="campaign")
+        self.assertEqual(len(idx["table"]["regions"]), 17)
+        eco_screen = gm_dm_screen.open_dm_screen(mode="play", panel="router", situation="ecology")
+        self.assertIn("ecology_and_encounter_escalation", {r["id"] for r in eco_screen["panels"]["router"]["routes"]})
+
 
 class DmScreenCliAndMcpTests(unittest.TestCase):
     def test_cli_open_dm_screen_and_lookup_dm_table(self):

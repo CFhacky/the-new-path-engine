@@ -32,7 +32,7 @@ RELEASE_DIR = ROOT / "native" / "target" / "release"
 
 VALID_MODES = ("play", "author")
 VALID_PANELS = ("all", "router", "tables", "state", "guardrails")
-VALID_SYSTEMS = ("3.5e", "gurps4", "40k_wfrp")
+VALID_SYSTEMS = ("3.5e", "gurps4", "40k_wfrp", "campaign")
 
 
 FORTY_K_WFRP_QUALITIES = {
@@ -86,6 +86,105 @@ FORTY_K_WFRP_QUALITIES = {
 }
 
 
+UDRP_MONSTER_ECOLOGY = {
+    "ecology_test": "Every monster situation must pass the Ecology Test: does this creature exist here for a reason that makes biological/magical sense?",
+    "layer_0_scale_d6": {
+        "1": "Individual nuisance (single creature or mated pair; one patrol)",
+        "2-3": "Population pressure (pack or colony overlapping operations; ongoing management)",
+        "4-5": "Migration/displacement event (driven into territory; temporary but intense)",
+        "6": "Apex predator establishment (large, territorial in strategic area; sustained response)",
+    },
+    "layer_1a_category_d12": {
+        "1": "Beast (mundane): wolves, bears, boar, dire variants",
+        "2": "Beast (exotic/magical): owlbears, displacer beasts, worgs",
+        "3": "Aerial threat: wyverns, griffons, stirges",
+        "4": "Burrowing/subterranean: ankhegs, bulettes, cave fishers",
+        "5": "Aquatic/riparian: giant crocodiles, scrags",
+        "6": "Insectoid/vermin (swarm): giant spiders, ettercaps, centipede swarms",
+        "7": "Plant/fungal: shambling mounds, assassin vines, blights",
+        "8": "Undead (ambient): old battlefields, cursed ground, planar leakage",
+        "9": "Giant-kin: ogres, trolls, hill giants",
+        "10": "Elemental/fey (wild): unbound elementals, dryads, brownies",
+        "11": "Dragon-adjacent: drakes, wyverns, young dragon",
+        "12": "Aberration/exotic: Underdark surfacing, Far Realm leakage (ecology broken)",
+    },
+    "layer_1b_behavior_d8": {
+        "1": "Hunting in humanoid territory",
+        "2": "Nesting/breeding (eggs/young complication)",
+        "3": "Territorial defense (was here first)",
+        "4": "Migration path conflict",
+        "5": "Resource competition (water, minerals, forest)",
+        "6": "Infestation/colonization in structures",
+        "7": "Displacement aggression (something bigger pushed them here)",
+        "8": "Symbiotic/parasitic (following caravans or exhaust)",
+    },
+    "layer_1c_factor_d8": {
+        "1": "Seasonal change",
+        "2": "Empire activity disturbed something",
+        "3": "Predator/prey imbalance",
+        "4": "Magical environmental shift",
+        "5": "Competitor species decline",
+        "6": "Food source change",
+        "7": "Climate/weather anomaly",
+        "8": "Ancient cycle resuming",
+    },
+    "layer_4a_cascade_d6": {
+        "1": "No cascade (invasive/anomalous; clean removal)",
+        "2-3": "Minor rebalancing (prey spike, different nuisance fills niche)",
+        "4-5": "Significant shift (trade one problem for another)",
+        "6": "Cascading collapse (keystone species removed; cure worse than disease)",
+    },
+    "seasonal_activity_d6": {
+        "1": "Dormant (minimal activity; maintenance window)",
+        "2-3": "Background (1-2 nuisances, maybe 1 population pressure)",
+        "4-5": "Active (2-3 situations including migrations; patrols strained)",
+        "6": "Surge (3-5 simultaneous situations; military redeployment)",
+    },
+    "play_time_roll_protocol": {
+        "rapid_generation": "3-4 visible rolls on ordinary travel/transition beats (encounter threshold, human traffic, seasonal modifier).",
+        "full_generation": "8-14 visible rolls for session-defining journeys or first entry into a new sector.",
+        "90_10_rule": "2-3 ambient vignettes per transition: 90% non-interactive flavor, 10% optional hook; never force engagement.",
+        "banned_approaches": [
+            "Creatures as labeled combat encounters without ecological reason",
+            "Kill-as-default (always include at least one non-lethal/bypass option)",
+            "Creatures without food sources or infinite respawning",
+        ],
+    },
+    "notion_pages": {
+        "udrp_monster_ecology": "https://app.notion.com/p/334e821484b081209333e9ee9656ae4c",
+        "ambiance_and_ecology_protocol": "https://app.notion.com/p/394e821484b08198a867f493ca66450f",
+        "module_difficulty_ramp": "https://app.notion.com/p/383e821484b08142a557ebc9c722b8f2",
+    },
+    "source": "Notion: UDRP Monster Ecology Module (334e8214-84b0-8120-9333-e9ee9656ae4c) & Ambiance/Ecology Protocol (394e8214-84b0-8198-a867-f493ca66450f)",
+}
+
+
+ECOLOGY_REGIONAL_INDEX = {
+    "master_index": "https://app.notion.com/p/392e821484b081969e48f42b18d785a9",
+    "regions": {
+        "Northern Sword Coast": {"tier": 1, "notion": "https://app.notion.com/p/334e821484b0810c9b5bd26b2d0f4540", "biomes": "Coastal, Neverwinter River/Wood, Spine of the World, Mere of Dead Men"},
+        "Underdark": {"tier": 1, "notion": "https://app.notion.com/p/334e821484b081e5937ff2d1ddd07ef5", "biomes": "Upperdark/Forgedeep, Middledark/Menzoberranzan, Fungal Ecology"},
+        "Anauroch & Eastern Deployment": {"tier": 1, "notion": "https://app.notion.com/p/334e821484b0815bafd3ec226f478afe", "biomes": "Desert Surface, Netherese Ruins, Oases, Plains of Purple Dust, Shoal of Thirst"},
+        "Waterdeep Environs": {"tier": 1, "notion": "https://app.notion.com/p/392e821484b08170a795e442182960f6", "biomes": "Sewers/Undermountain, Harbor, Ardeep Forest, Rat Hills, Thornhold"},
+        "Amn / Athkatla": {"tier": 1, "notion": "https://app.notion.com/p/392e821484b08143a15acffc538ca1b8", "biomes": "Cloud Peaks, Tethir Road, Small Teeth, Lake Esmel, Shoon Ruins"},
+        "Tethyamar & Dalelands": {"tier": 1, "notion": "https://app.notion.com/p/392e821484b081d4bf18fb005f0fc016", "biomes": "Desertsmouth/Galena Mtns, Dalelands Forest, Moonsea, Zhentil Keep"},
+        "Baldur's Gate": {"tier": 1, "notion": "https://app.notion.com/p/392e821484b08109b056e2041e7a5aed", "biomes": "Chionthar River/Canals, Wyrm's Crossing, Undercity"},
+        "Trade Way": {"tier": 2, "notion": "https://app.notion.com/p/395e821484b081b8a8a7f5a6680d6ec6", "biomes": "Delimbiyr/Chionthar crossings, Fields of the Dead, Trollbark/Troll Hills, Wood of Sharp Teeth"},
+        "High Road": {"tier": 2, "notion": "https://app.notion.com/p/395e821484b08174b984c97035e6b525", "biomes": "Sword Coast Lowlands, Mere of Dead Men edge, Kryptgarden, Sword Mtns"},
+        "Long Road": {"tier": 2, "notion": "https://app.notion.com/p/395e821484b081a38f49c4233b020043", "biomes": "Dessarin Valley, Sumber Hills, High Moor edge, Graypeak Mtns"},
+        "Cormanthor": {"tier": 3, "notion": "https://app.notion.com/p/392e821484b0814cb616d12454ea0c28", "biomes": "Myth Drannor, Tangled Trees, Elven Court Ruins"},
+        "Cormyr": {"tier": 3, "notion": "https://app.notion.com/p/392e821484b081fdbc2ce1541ce081a2", "biomes": "Hullack Forest, Storm Horns, Goblin Marches, Thunder Peaks"},
+        "Sembia": {"tier": 3, "notion": "https://app.notion.com/p/392e821484b081af9cc0fc41042ba647", "biomes": "Selgaunt Coast, Arch Wood, Sembia-Dalelands Corridor"},
+        "Calimshan / Shoon Coast": {"tier": 3, "notion": "https://app.notion.com/p/392e821484b081e68758ee7b43bccea7", "biomes": "Calim Desert, Marching Mtns, Shoon Ruins"},
+        "Luruar / Silver Marches": {"tier": 3, "notion": "https://app.notion.com/p/392e821484b0816a8903f899d4dc3a13", "biomes": "Moonwood, Rauvin Vale, Nether/Rauvin Mtns, Evermoors"},
+        "Phlegethos": {"tier": 4, "notion": "https://app.notion.com/p/392e821484b08137aeabd11074b8a785", "biomes": "Abriymoch Environs, Native Wildlife vs Imported Servants"},
+        "Arvandor": {"tier": 4, "notion": "https://app.notion.com/p/392e821484b0813298fad1b5743eadd4", "biomes": "Arvandor Above, Gruumsh Wound, Guardians"},
+    },
+    "hardening_rule": "Every module must carry Difficulty Ramp options to harden BOTH regular mobs and bosses (never mid-fight inflation), plus a biome-grounded ecology roll table.",
+    "source": "Notion: Ecology Master Index (392e8214-84b0-8196-9e48-f42b18d785a9)",
+}
+
+
 SITUATION_ROUTER = [
     {
         "id": "dm_screen_open",
@@ -113,6 +212,15 @@ SITUATION_ROUTER = [
         "cli": "python fight.py --search <term> --source tr && python fight.py --inspect <selector>",
         "when": "Inspecting conditions (3.5e SRD / 40K qualities), composing + add-ons, or running multi-seed combat tests with --count.",
         "guardrail": "Consult docs/FIGHT_ENGINE_REFERENCE.md before inventing custom rule keys; disclose any omitted caveats.",
+    },
+    {
+        "id": "ecology_and_encounter_escalation",
+        "situation": "Roll visible UDRP monster ecology, introduce region-relevant mobs, or harden mobs and bosses via Difficulty Ramp",
+        "modes": ["play", "author"],
+        "tools": ["lookup_dm_table", "lookup_canon", "resolve_rule"],
+        "cli": "python scripts/gm_tools.py lookup-dm-table (topic=udrp_monster_ecology | ecology_regional_index)",
+        "when": "Transitioning locations, rolling wilderness/fen/road ecology, adding biome-fitting mobs, or scaling hardened mob/boss statlines for steamrolling parties.",
+        "guardrail": "Pass the Ecology Test (no off-biome or banned-type mobs), roll visibly, harden both mobs and bosses before round 1 (never mid-fight inflation), and include a non-lethal/bypass option.",
     },
     {
         "id": "campaign_skill_and_canon",
@@ -330,6 +438,8 @@ TABLE_META = {
     "gurps_reaction": ("gurps4", "GURPS 4e Basic Set: Campaigns p.560-561", "VERIFIED"),
     "gurps_fright_check": ("gurps4", "GURPS 4e Basic Set: Campaigns p.360-361", "VERIFIED"),
     "40k_weapon_qualities": ("40k_wfrp", "scripts/abilities.py & scripts/importers/translated.py", "VERIFIED"),
+    "udrp_monster_ecology": ("campaign", "Notion: UDRP Monster Ecology Module (334e8214-84b0-8120-9333-e9ee9656ae4c)", "VERIFIED"),
+    "ecology_regional_index": ("campaign", "Notion: Ecology Master Index (392e8214-84b0-8196-9e48-f42b18d785a9)", "VERIFIED"),
 }
 
 
@@ -337,16 +447,18 @@ GUARDRAILS = {
     "play": [
         "Canon authority: Notion Canon Change Log and governing Notion pages win on any conflict.",
         "Real dice only: consult lookup_dm_table before rolling; never invent a DC when a book table exists.",
+        "Ecology & escalation: use visible ecology rolls (udrp_monster_ecology + matching regional Notion ecology table) to introduce biome-relevant mobs; apply hardened mob/boss statlines only on steamroll triggers before Round 1.",
         "Knowledge firewall: reveal only what the PC observes; never echo GM-only views or unlearned NPC secrets.",
         "State hygiene: commit played events through remember_scene / record_campaign_change; previews write nothing.",
         "Player agency: stop at genuine PC choices and never decide a PC's spoken answer or build choice.",
     ],
     "author": [
         "Canon & queue anchor: verify module slot, firing gate, and NPC continuity against Notion + check_triggers before drafting.",
-        "Reuse engine catalog first: query python fight.py --search / --inspect before writing custom monster or item sheets.",
+        "Reuse engine catalog first: query python fight.py --search <term> --source fighters|tr and --inspect before writing custom sheets.",
+        "Hardening & ecology required: include Difficulty Ramp hardened statlines for BOTH mobs and bosses (not just the boss) plus a biome-grounded DM Screen ecology roll table from ecology_regional_index / udrp_monster_ecology.",
         "Schema fidelity: author custom rules strictly from docs/FIGHT_ENGINE_REFERENCE.md; verify Python-Rust parity.",
         "Honest coverage: flag any translated open-mechanics omitted lines clearly as GM-resolved table notes.",
-        "Playtest before shipping: run fight.py --count 20 on key encounters and validate scene graphs with check_adventure_branch and check_continuity.",
+        "Playtest before shipping: run fight.py --count 20 with the full expected party on key encounters and validate scene graphs with check_adventure_branch and check_continuity.",
     ],
 }
 
@@ -396,6 +508,8 @@ def _all_tables() -> dict[str, tuple[str, str, str, dict]]:
     srd = _load_srd_conditions()
     out["conditions_35e"] = ("3.5e", TABLE_META["conditions_35e"][1], "VERIFIED", srd)
     out["40k_weapon_qualities"] = ("40k_wfrp", TABLE_META["40k_weapon_qualities"][1], "VERIFIED", FORTY_K_WFRP_QUALITIES)
+    out["udrp_monster_ecology"] = ("campaign", TABLE_META["udrp_monster_ecology"][1], "VERIFIED", UDRP_MONSTER_ECOLOGY)
+    out["ecology_regional_index"] = ("campaign", TABLE_META["ecology_regional_index"][1], "VERIFIED", ECOLOGY_REGIONAL_INDEX)
     return out
 
 
