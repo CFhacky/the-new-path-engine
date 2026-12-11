@@ -42,6 +42,45 @@ class IndexedRouting(unittest.TestCase):
     def test_changed_governing_wording_stops_automatic_result(self):
         self.assertEqual(self.ask(source_reads={self.url:{"text":"New ruling","complete":True}},route_facts={"permit":True})["matches"][0]["status"],"uncertain")
 
+    def set_route_options(self, **options):
+        path = Path(os.environ["GM_TOOLS_ROUTE_PROFILE"])
+        profile = json.loads(path.read_text())
+        profile["The bridge"].update(options)
+        path.write_text(json.dumps(profile, ensure_ascii=False), encoding="utf-8")
+
+    def test_scoped_arik_routes_legacy_profile_and_compares_native_clock(self):
+        self.set_route_options(lanes=["Arik"], clock={"domain": ["hell"], "day": [7], "year": [1495]})
+        hell_clock = {"day": 7, "year": 1495, "domain": "hell"}
+        for lane in ("Arik", "Arik–Hell", "Arik Avernus"):
+            with self.subTest(lane=lane):
+                result = self.ask(lane=lane, clock=hell_clock, route_facts={"permit": True})
+                self.assertEqual(result["matches"][0]["status"], "available")
+                self.assertEqual((result["lane"], result["clock"]), (lane, hell_clock))
+        span_clock = {"day": 7, "year": 1496, "domain": "span"}
+        result = self.ask(lane="Arik–Span", clock=span_clock, route_facts={"permit": True})
+        self.assertEqual(result["matches"][0]["status"], "blocked")
+        self.assertEqual(set(result["matches"][0]["failed"]), {"clock.domain", "clock.year"})
+        self.assertEqual(result["clock"], span_clock)
+
+    def test_explicit_scope_constrains_legacy_family_fallback(self):
+        self.set_route_options(lanes=["Arik", "Arik–Span"], clock={"domain": ["span"], "day": [4]})
+        span_clock = {"domain": "span", "day": 4}
+        for lane in ("Arik", "Arik–Span", "Arik Span ROC"):
+            with self.subTest(lane=lane):
+                result = self.ask(lane=lane, clock=span_clock, route_facts={"permit": True})
+                self.assertEqual(result["matches"][0]["status"], "available")
+        self.assertEqual(self.ask(lane="Arik–Hell", clock=span_clock)["matches"], [])
+        self.assertEqual(self.ask(lane="Arik–surface", clock=span_clock)["matches"], [])
+        self.set_route_options(lanes=["Arik–Span"])
+        self.assertEqual(self.ask(lane="Arik", clock=span_clock)["matches"], [])
+
+    def test_waterdeep_alias_loads_shivans_surface_arc(self):
+        self.set_route_options(lanes=["Shi’van"], skill=gm_tools.SURFACE_SKILL)
+        with patch.object(gm_tools, "load_gm_skill", return_value={"complete": True}) as loader:
+            result = self.ask(lane="Shi’van Waterdeep", route_facts={"permit": True}, load_skills=True)
+        self.assertEqual(result["matches"][0]["status"], "available")
+        loader.assert_called_once_with(skill=gm_tools.SURFACE_SKILL, arc="shivan-waterdeep")
+
 
 class SharedRegister(unittest.TestCase):
     def test_fifth_retry_and_conflicting_id(self):

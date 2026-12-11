@@ -19,17 +19,22 @@ from urllib.request import Request, urlopen
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     __package__ = "scripts"
+if __name__ == "__main__":
     sys.modules["scripts.gm_tools"] = sys.modules[__name__]
 
 from . import gm_evidence, gm_recorder, gm_rules
 from .gm_dm_screen import DM_SCREEN_TOOLS, lookup_dm_table, open_dm_screen
 from .gm_scene import SCENE_TOOLS
+from .gm_table_tools import TABLE_TOOLS, register_table_tools
 from .gm_close import reconcile_session_close
 from .gm_nemesis import inspect_nemesis_npc
 from .gm_ordinary_writer import keep_gm_record, plan_gm_record
 from .gm_record_check import check as check_ordinary_record
 from .gm_impact import ruling_impact_report
 from .gm_planning import check_adventure_branch, check_continuity, npc_decision_brief, trace_information
+from .gm_workflow import run_gm_workflow
+from .gm_s076_hosted import route_campaign_recovery
+from .gm_campaign_inspections import add_campaign_inspection_tool, individual_inspection_tools
 
 PLANNING_TOOLS = (check_adventure_branch, check_continuity, npc_decision_brief,
                   trace_information, ruling_impact_report, reconcile_session_close)
@@ -48,7 +53,7 @@ from . import gm_catalog
 # Explicit host settings (including an isolated test register) always win.
 def _desk_settings():
     p = Path(os.getenv("GM_TOOLS_SETTINGS") or Path(__file__).with_name("gm_desk.private.json"))
-    if p.is_file() and (not __package__ or sys.argv[1:2] == ["serve"]):
+    if p.is_file() and (__name__ == "__main__" or sys.argv[1:2] == ["serve"]):
         allowed = {"GM_TOOLS_ADVENTURE_INDEX", "GM_TOOLS_ROUTE_PROFILE", "GM_TOOLS_SKILL_INDEX",
                    "GM_TOOLS_SKILL_CACHE", "GM_TOOLS_SHARED_CLOSE_URL", "GM_TOOLS_RECORD_PAGES"}
         for key, value in json.loads(p.read_text(encoding="utf-8-sig")).items():
@@ -367,15 +372,28 @@ def validate_gm_record(readback: str | dict, expected_source: str | None = None,
 def serve():
     try:
         from mcp.server.fastmcp import FastMCP
+        from mcp.types import ToolAnnotations
     except ImportError:
         raise SystemExit("Install the Python mcp package to serve these tools.") from None
     server = FastMCP("new-path-gm-tools", instructions=(
         "Start a play turn or module-authoring pass with open_dm_screen(mode='play'|'author') "
         "to select the right tool, consult book-RAW tables via lookup_dm_table, and read active scene coherence. "
+        "For Arik or Shi'van, use run_gm_workflow for table decisions. Start without inputs "
+        "to read the matching campaign sources and skill files. Use that skill procedure "
+        "and those records to prepare inputs. Follow the native record destination "
+        "and its normal write and readback procedure for a played outcome. "
         "During campaign play, when the player engages a civilian, call engage_npc "
         "and use decide_npc for their decision. If it returns consider_responses, "
         "complete its follow-up yourself before narrating. Keep private evidence "
-        "backstage. Use remember_scene for what was actually played. Before reporting "
+        "backstage. Use the table tools with the exact checkpoint, governing skill and "
+        "evidence you actually opened. Gate the player's declaration before translating it "
+        "into a turn. Review a refused action before proposing a different declaration. "
+        "Audit player-facing factual clauses against the viewpoint's evidence. "
+        "Trace dispatch delivery and test authority before using an order. Forecast elapsed time "
+        "and world moves before advancing play. Check personnel, supplies and funds against "
+        "their own registers. Reconcile the exact checkpoint and read back a prior GM's receipt "
+        "before treating a transfer as settled. "
+        "Use remember_scene for what was actually played. Before reporting "
         "an ordinary GM note verified, read the saved Notion page and call validate_gm_record. "
         "For an ordinary filing, use keep_gm_record on authorized slots or plan_gm_record with your private Notion connector. Replay the request on a fresh fetch before acknowledging it; check claims and receipts independently."
     ))
@@ -388,8 +406,19 @@ def serve():
     server.add_tool(plan_gm_record)
     server.add_tool(keep_gm_record)
     server.add_tool(inspect_nemesis_npc)
-    for tool in (*DM_SCREEN_TOOLS, *PLANNING_TOOLS, *SCENE_TOOLS):
+    for tool in DM_SCREEN_TOOLS:
+        server.add_tool(tool, annotations=ToolAnnotations(
+            readOnlyHint=True, destructiveHint=False, openWorldHint=False))
+    server.add_tool(run_gm_workflow, annotations=ToolAnnotations(
+        readOnlyHint=True, destructiveHint=False, openWorldHint=False))
+    server.add_tool(route_campaign_recovery, annotations=ToolAnnotations(
+        readOnlyHint=True, destructiveHint=False, openWorldHint=False))
+    add_campaign_inspection_tool(server, {"universe-2-readonly": {"campaign_inspections": True}})
+    for tool in individual_inspection_tools():
+        server.add_tool(tool, annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False))
+    for tool in (*PLANNING_TOOLS, *SCENE_TOOLS):
         server.add_tool(tool)
+    register_table_tools(server)
 
     @server.resource("dm-screen://play", mime_type="application/json")
     def dm_screen_play_resource() -> str:
@@ -422,6 +451,7 @@ def main():
     canon.add_argument("--in-world-date")
     canon.add_argument("--actor")
     canon.add_argument("--governing-page")
+    inspections = {tool.__name__.replace("_", "-"): tool for tool in individual_inspection_tools()}
     extra = {
         "check-triggers": check_triggers,
         "resolve-rule": resolve_rule,
@@ -430,11 +460,18 @@ def main():
         "plan-gm-record": plan_gm_record,
         "keep-gm-record": keep_gm_record,
         "inspect-nemesis-npc": inspect_nemesis_npc,
-        **{tool.__name__.replace("_", "-"): tool for tool in (*DM_SCREEN_TOOLS, *PLANNING_TOOLS, *SCENE_TOOLS)},
+        "run-gm-workflow": run_gm_workflow,
+        "route-campaign-recovery": route_campaign_recovery,
+        **{tool.__name__.replace("_", "-"): tool for tool in (
+            *DM_SCREEN_TOOLS, *PLANNING_TOOLS, *SCENE_TOOLS, *TABLE_TOOLS,
+        )},
+        **inspections,
     }
     for name in extra:
         command = commands.add_parser(name)
         command.add_argument("--input", type=Path, help="JSON request file; defaults to stdin")
+        if name == "project-paper-doll":
+            command.add_argument("--html", action="store_true", help="render the read-only paper-doll view")
     commands.add_parser("serve")
     args = parser.parse_args()
     if args.command == "serve":
@@ -458,14 +495,27 @@ def main():
             else:
                 raw = sys.stdin.read()
             payload = json.loads(raw)
-            result = extra[args.command](**payload)
+            if args.command in inspections:
+                if not isinstance(payload, dict):
+                    raise ValueError("Provide a typed inspection object or the existing request envelope")
+                request = payload["request"] if set(payload) == {"request"} else payload
+                result = inspections[args.command](request)
+            else:
+                result = extra[args.command](**payload)
         except (KeyError, OSError, TypeError, ValueError) as exc:
             result = {"status": "invalid_request", "error": str(exc)}
 
-    print(json.dumps(result, indent=2))
+    if getattr(args, "html", False) and result.get("status") in {"projected", "ruling_required"}:
+        from .gm_paper_doll_view import render_paper_doll
+        print(render_paper_doll(result))
+    else:
+        print(json.dumps(result, indent=2))
+    if (extra.get(args.command) in TABLE_TOOLS or args.command in inspections or args.command == "run-gm-workflow"
+            ) and result.get("status") == "invalid_request":
+        return 1
     return 1 if result.get("complete") is False or "error" in result or result.get("status") in {
         "ruling_required", "writer_waiting", "blocked", "incomplete", "needs_reconciliation",
-        "needs_review", "conflict", "artifact_pending",
+        "needs_review", "conflict", "artifact_pending", "checkpoint_mismatch",
     } else 0
 
 

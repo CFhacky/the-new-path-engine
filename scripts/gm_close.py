@@ -11,6 +11,10 @@ from pathlib import Path
 
 TAG = re.compile(r"\[\[[^\]\n]+\]\]")
 HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+GLOBAL_HEADING_ID = re.compile(r"(?:^#{1,6}\s+\[?|\bsession\s+)(S[0-9]+(?:\.[0-9]+)?)\b", re.I)
+GLOBAL_SESSION_TAG = re.compile(r"\[\[SESSION:U2-([0-9]+)(?::[^\]\n]*)?\]\]", re.I)
+UNPLAYED_HEADING = re.compile(r"\b(?:prep|preparation|unplayed|hypothetical|rehearsal|synthetic|playtest)\b", re.I)
+REHEARSAL_SCOPE = re.compile(r"(?:rehearsal|synthetic|playtest)\b", re.I)
 PENDING = re.compile(r"\b(plans? to|planning|propos(?:ed|al)|will|might|scheduled|not yet|would|intends? to)\b", re.I)
 SIGNALS = {
     "XP": re.compile(r"\b(?:gained|earned|awarded|received)\b.{0,45}\bXP\b|\b\d[\d,]*\s+XP\b", re.I),
@@ -39,6 +43,38 @@ def session_section(markdown, heading):
     while len(section) > 1 and (not section[-1].strip() or section[-1].strip() in {"---", "***", "___"}):
         section.pop()
     return first, section
+
+
+def shared_close_source_issue(lines, session):
+    """Identify a wrong session or an explicitly non-live original section."""
+    if UNPLAYED_HEADING.search(lines[0]):
+        return "The selected source heading identifies unplayed or rehearsal material"
+    markers = set(GLOBAL_HEADING_ID.findall(lines[0]))
+    markers.update("S" + number for number in GLOBAL_SESSION_TAG.findall(lines[0]))
+    for line in lines[1:]:
+        if HEADING.match(line):
+            break
+        field, _, value = line.partition(":")
+        label = field.strip(" *_").casefold()
+        if label in {"mode", "scope", "branch", "universe", "universe / lane / branch"}:
+            parts = [part.strip(" *_`") for part in value.split("/")]
+            if label in {"scope", "universe", "universe / lane / branch"} and re.fullmatch(r"(?:universe\s*1|u1)", parts[0], re.I):
+                return "The selected source declares Universe 1 scope"
+            if REHEARSAL_SCOPE.match(parts[-1]):
+                return "The selected source declares a rehearsal or synthetic scope"
+        tag_line = value.strip(" *_") if label == "tags" else line.strip()
+        if tag_line and not TAG.sub("", tag_line).strip():
+            if re.search(r"\[\[SESSION:U1-", tag_line, re.I):
+                return "The selected source carries a Universe 1 session tag"
+            markers.update("S" + number for number in GLOBAL_SESSION_TAG.findall(tag_line))
+
+    def canonical(marker):
+        return f"S{int(marker[1:]):03d}" if re.fullmatch(r"S[0-9]+", marker, re.I) else marker.casefold()
+
+    original = {canonical(marker) for marker in markers}
+    if original and original != {canonical(session)}:
+        return f"Original session markers {', '.join(sorted(original))} must match requested session {session}"
+    return None
 
 
 def candidate_lines(lines, first):
@@ -299,6 +335,9 @@ def reconcile_session_close(session: str, heading: str, source: str, claims: lis
     first, lines = session_section(master_markdown, heading)
     if re.search(r"\buniverse\s*1\b|\bSESSION:U1-", lines[0], re.I):
         return {"status": "out_of_scope", "universe": "Universe 1"}
+    common = os.getenv("GM_TOOLS_SHARED_CLOSE_URL") or register_url
+    if save and common and (issue := shared_close_source_issue(lines, session)):
+        return {"status": "needs_review", "session": session, "findings": [issue], "writes": 0}
     if save and re.search(r"\b(?:prep|preparation|unplayed|hypothetical)\b", lines[0], re.I):
         return {"status": "needs_review", "findings": ["The selected source heading identifies unplayed material"]}
     if claims is None:
@@ -323,7 +362,6 @@ def reconcile_session_close(session: str, heading: str, source: str, claims: lis
     if findings or not played or not reviewed or not any(line.strip() for line in lines[1:]):
         return {"status": "needs_review", "session": session, "findings": findings,
                 "requires": "Confirmed played session with reviewed prose and reconciled receipts"}
-    common = os.getenv("GM_TOOLS_SHARED_CLOSE_URL") or register_url
     if common:
         from .gm_shared_close import plan
         if register_url and register_url != common:
