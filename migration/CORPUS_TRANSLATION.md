@@ -1094,11 +1094,27 @@ bringing `tr-40k-gear-queue.json` to **275 / 275 (100% complete)**:
   sourcebook properties and GURPS 4e equipment equivalents.
   [40K gear batch 4 tests](../tests/test_40k_gear_batch4.py)
 
+## WFRP Old World Armoury gear (completes 53/53 wfrp_gear)
+
+All fifty-three `wfrp_gear` entries from `tr-wfrp-queue.json` (ranks 29–81,
+*Old World Armoury*) are bound in
+[wfrp-old-world-armoury.json](../scripts/importers/data/translated/wfrp-old-world-armoury.json):
+
+- **42 live weapons** (`kind: "weapon"`, e.g. `Claymore`, `Great Sword`,
+  `Rapier`, `Longbow`, `Hochland Long Rifle`, `Orc Choppa`, `White Wolf
+  Hammer`, `Halberd`) verified for Python–Rust strike parity.
+- **Hide Armour** (`kind: "armour"`, `+3 AC`, `+4 Max Dex`, `-3 ACP`, `20%
+  ASF`, primitive medium armour).
+- **10 siege/snare/explosive items** (`Bellybow`, `Bolt Thrower`, `Oxybeles`,
+  `Scorpion`, `Bola`, `Lasso`, `Net`, `Whip`, `Bomb`, `Incendiary`): noncombat
+  records pinning crew, range, reload, snare, and blast metadata.
+  [WFRP Old World Armoury tests](../tests/test_wfrp_old_world_armoury.py)
+
 ## Current queue coverage
 
-These batches cover 550 of the 2,763 distinct saved keys. There are 2,213
+These batches cover 603 of the 2,763 distinct saved keys. There are 2,160
 keys outside these batches, including the two original partial drafts.
-Of these 550 source-bound entries, 470 have an open mechanic recorded in
+Of these 603 source-bound entries, 523 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -1114,5 +1130,5 @@ installed and tested part remains available to the fight or scene loader.
 | 40K talents | 549 | 134 | 415 |
 | D&D 5e | 423 | 20 | 403 |
 | Other editions | 341 | 18 | 323 |
-| WFRP | 296 | 30 | 266 |
-| **Total** | **2,763** | **550** | **2,213** |
+| WFRP | 296 | 83 | 213 |
+| **Total** | **2,763** | **603** | **2,160** |

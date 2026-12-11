@@ -1,0 +1,1608 @@
+{
+ "wfrp_gear|Old World Armoury|Blunderbuss": {
+  "sha256": [
+   "6a3473f06bacb1eeb721d5700c291d07827ffbf567f741d2378478845b3e17d5"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 96
+  },
+  "gurps": {
+   "trait": "Blunderbuss",
+   "points": 0,
+   "note": "Blunderbuss (GURPS B278: 1d+1 pi, Range 32 yd, Unreliable). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 30. Old World Armoury, PDF p. 49. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Shrapnel cone spread, 3-Full reload, Unreliable misfire"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Buckler": {
+  "sha256": [
+   "226acd89eb9988f469c6ffa9171e752853ad6ca85ee1c73f9b477274b65e0484"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d3",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Buckler",
+   "points": 0,
+   "note": "Buckler (GURPS B287: DB +1, bashing thr cr). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 34. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Balanced/Defensive parry bonus and Pummelling stun"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Claymore": {
+  "sha256": [
+   "1e7e281845b8c4930d3497f12414f7d63c0f779bc8c53a8cb01f2cc83bea2158"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1.5,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Claymore",
+   "points": 0,
+   "note": "Bastard Sword / Claymore (GURPS B271: sw+1 cut / thr+2 imp, 1H/2H). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 35. Old World Armoury, PDF p. 38. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "One-hand vs two-hand grip toggle"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Crossbow": {
+  "sha256": [
+   "445cc9992893ebf4ddec6535d122e7cc2376fd3c6f25866384e2767f2fa3f069"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 180
+  },
+  "gurps": {
+   "trait": "Crossbow",
+   "points": 0,
+   "note": "Crossbow (GURPS B276: thr+4 imp, Range 30/60 yd). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 36. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Full-action reload time"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Crossbow Pistol": {
+  "sha256": [
+   "4d42e08badca609659312e0857d637e9534868cea386d6d9c4b274238d4dfd9a"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d4",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 48
+  },
+  "gurps": {
+   "trait": "Crossbow Pistol",
+   "points": 0,
+   "note": "Hand Crossbow (GURPS B276: thr+1 imp, Range 8/16 yd). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 37. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Full-action reload time"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Demilance (Cavalry Spear)": {
+  "sha256": [
+   "5366d7797eca1fd49bf50376e1aca218b82a42c4d2814a9957f3ca10839ed300"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Demilance (Cavalry Spear)",
+   "points": 0,
+   "note": "Cavalry Demilance (GURPS B272: thr+2 imp, Reach 2-3). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 38. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Fast, Impact, Tiring, and mounted charge bonus"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Duck-Foot": {
+  "sha256": [
+   "a3651ebc6ab16cc2ad1654f5611cf2e6b877165f00aed7e06aa5fec2572d8a72"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 48
+  },
+  "gurps": {
+   "trait": "Duck-Foot",
+   "points": 0,
+   "note": "Duck-Foot Volley Pistol (GURPS HT: 4-barrel spread pistol). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 39. Old World Armoury, PDF p. 49. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Multi-barrel fan spread, 4-Full reload, Experimental misfire"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Firearm": {
+  "sha256": [
+   "4a55e50c0c914899f516624021b41cdb20deea3ee76f9fb2322450dc6fe17edb"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": true,
+   "max_range": 144
+  },
+  "gurps": {
+   "trait": "Firearm",
+   "points": 0,
+   "note": "Matchlock/Flintlock Arquebus (GURPS B278: 2d pi+, Range 24/48 yd). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 40. Old World Armoury, PDF p. 49. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Impact, 2-Full reload, Unreliable misfire"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Flail": {
+  "sha256": [
+   "d9d34afdbe19896028144f428c805302c2d3b00cd8c206242b5563963375cc50"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Flail",
+   "points": 0,
+   "note": "Flail (GURPS B272: sw+4 cr, -2 to parry). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 41. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Impact and Tiring qualities"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Foil": {
+  "sha256": [
+   "70cbb4aa4c5e56bdfe5da18ec304da366b9a32a6b5db6c51e942a8907f6d9817"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 18,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Foil",
+   "points": 0,
+   "note": "Small Sword / Foil (GURPS B273: thr+1 imp, Fencing parry). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 42. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Fast and Precise qualities"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Gauntlet/Knuckle-duster": {
+  "sha256": [
+   "64cfa005f415f7ed8a8827c9277fa106e6a0bffe2b9a29d11ba668b1045dd2d6"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d3",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Gauntlet/Knuckle-duster",
+   "points": 0,
+   "note": "Brass Knuckles / Gauntlet (GURPS B271: thr cr). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 43. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Pummelling stun quality"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Great Axe": {
+  "sha256": [
+   "d9c8967763052fcf2be392b4dbd6dece9198ae50bddce5e1d7a54a9047324055"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d12",
+   "bonus": 0,
+   "attack": 1,
+   "strength": 1.5,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Great Axe",
+   "points": 0,
+   "note": "Best-Craft Great Axe (GURPS B274: sw+3 cut, Fine). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 44. Old World Armoury, PDF p. 39. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Impact, Slow, Tiring qualities"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Great Mace/Warhammer": {
+  "sha256": [
+   "0cc4ff35614cfa3270c3c8b9f87a0e30a3be22d265ced97fb2f0216809e6ec83"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d12",
+   "bonus": 0,
+   "attack": 1,
+   "strength": 1.5,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Great Mace/Warhammer",
+   "points": 0,
+   "note": "Best-Craft Maul / Great Warhammer (GURPS B274: sw+4 cr, Fine). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 45. Old World Armoury, PDF p. 39. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Impact, Pummelling, Slow qualities"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Great Pick": {
+  "sha256": [
+   "2f2db879e51163066ce35067db630495b2b4666a2e12ba8cae63229e154e2497"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 1,
+   "strength": 1.5,
+   "critical": 20,
+   "multiplier": 4,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Great Pick",
+   "points": 0,
+   "note": "Best-Craft Great Pick (GURPS B274: sw+3 imp, Fine, AP). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 46. Old World Armoury, PDF p. 39. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Armour Piercing, Impact, Slow qualities"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Great Sword": {
+  "sha256": [
+   "b3aaabb26746de825cbc8b40695d474a615d3b8a5ad6bc4b0363edea7aae2170"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d6",
+   "bonus": 0,
+   "attack": 1,
+   "strength": 1.5,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Great Sword",
+   "points": 0,
+   "note": "Best-Craft Greatsword (GURPS B274: sw+3 cut / thr+2 imp, Fine). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 47. Old World Armoury, PDF p. 39. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Impact and Slow qualities"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Great weapon": {
+  "sha256": [
+   "15387c33fc874584e4023cc0afd3497e36147b38cb574c1d70698b868d47281c"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1.5,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Great weapon",
+   "points": 0,
+   "note": "Two-Handed Great Weapon (GURPS B274: sw+3 cut/cr). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 48. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Impact and Slow qualities"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Halberd": {
+  "sha256": [
+   "fe8b265c4b81e76c7317461d49f9137a7c982aaba2793b611f78c2bc1ceaec9b"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1.5,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Halberd",
+   "points": 0,
+   "note": "Halberd (GURPS B272: sw+5 cut / thr+3 imp, Reach 2-3). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 49. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Special versatile polearm modes and brace vs charge"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Hochland Long Rifle": {
+  "sha256": [
+   "79fca68a087310c06bf997e56482899df4d4160abaee15f920d1f36c140abd0c"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d12",
+   "bonus": 0,
+   "attack": 1,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": true,
+   "max_range": 288
+  },
+  "gurps": {
+   "trait": "Hochland Long Rifle",
+   "points": 0,
+   "note": "Hochland Long Rifle (GURPS HT: rifled flintlock sniper musket, 2d+1 pi+). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 51. Old World Armoury, PDF p. 49. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Impact, sniper aimed-shot bonus, 2-Full reload, Unreliable"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Jezzail": {
+  "sha256": [
+   "368e88ef2cbc17a7ab30371758fd3503618a21d512307bc5a044c616c240d468"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": true,
+   "max_range": 216
+  },
+  "gurps": {
+   "trait": "Jezzail",
+   "points": 0,
+   "note": "Araby Jezzail (GURPS HT: long-barrelled arquebus, 2d pi+). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 53. Old World Armoury, PDF p. 49. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "2-Full reload time"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Khopesh": {
+  "sha256": [
+   "564fe456551691afc4f60a5d491dac11c47081ec440839c420d2ff7adc4400a0"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Khopesh",
+   "points": 0,
+   "note": "Khemri Khopesh (GURPS LT: sw+1 cut sickle-sword). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 54. Old World Armoury, PDF p. 33. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Sickle-blade shield-hooking properties"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Lance": {
+  "sha256": [
+   "47ec25066bd5187232e5aa6b0147e8c9daf79dcce2652db9352ad6b7afbf5525"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Lance",
+   "points": 0,
+   "note": "Heavy Lance (GURPS B272: thr+3 imp, mounted charge). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 55. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Fast, Impact, Tiring, and mounted charge damage doubling"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Longbow": {
+  "sha256": [
+   "e2b2f6ccca438121ec9d1636c49005dd11e244e055a6e99c5107e042c27c67ae"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": true,
+   "max_range": 180
+  },
+  "gurps": {
+   "trait": "Longbow",
+   "points": 0,
+   "note": "Longbow (GURPS B275: thr+2 imp, Range 30/60 yd). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 57. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Armour Piercing quality and Half-action reload"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Mace/Hammer": {
+  "sha256": [
+   "3d52ddcf760a02419e1db8a981edbdc584687ea9cebe491ad00d0144d7fa871c"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 1,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Mace/Hammer",
+   "points": 0,
+   "note": "Best-Craft Mace/Warhammer (GURPS B271: sw+3 cr, Fine). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 58. Old World Armoury, PDF p. 31. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Pummelling stun quality"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Main Gauche": {
+  "sha256": [
+   "5dfad5c6fd00a150f41d4610397a29760d5e720a55496302169da0bb2f5b5f8c"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d4",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Main Gauche",
+   "points": 0,
+   "note": "Main Gauche (GURPS B272: thr-1 imp, Fencing parry). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 59. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Balanced and Defensive off-hand parry bonus"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Military Pick": {
+  "sha256": [
+   "e18c377f96694823e5dfdba2a84563dba24b175c322fdc3debbc8eb23359a7c3"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 1,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 4,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Military Pick",
+   "points": 0,
+   "note": "Best-Craft Military Pick (GURPS B271: sw+1 imp, Fine). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 60. Old World Armoury, PDF p. 31. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Armour Piercing and Slow qualities"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Morning Star": {
+  "sha256": [
+   "731805f41c80505948d35fb077fdb650b96ec2919de02dc059cd39cd5f3b537e"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Morning Star",
+   "points": 0,
+   "note": "Morningstar (GURPS B273: sw+3 cr, Flail). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 61. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Impact and Tiring qualities"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Orc Choppa": {
+  "sha256": [
+   "533394fab47630680dd4ec0fde66a7770113f41c94e9c5d20a0b9dc2e54803e2"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Orc Choppa",
+   "points": 0,
+   "note": "Orc Choppa (GURPS LT: heavy wedge cleaver sw+2 cut; Orc-only proficiency). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 63. Old World Armoury, PDF p. 38. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Orc-only ordinary proficiency and armour-cleaving bonus"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Pistol": {
+  "sha256": [
+   "8a20f8b9df8d43e6555948da857c4a58f98f23b54366d50df4004046b1cdd0ae"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": true,
+   "max_range": 48
+  },
+  "gurps": {
+   "trait": "Pistol",
+   "points": 0,
+   "note": "Flintlock Duelling Pistol (GURPS B278: 1d+2 pi+, Range 8/16 yd). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 65. Old World Armoury, PDF p. 49. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Impact, 2-Full reload, Unreliable misfire"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Quarterstaff": {
+  "sha256": [
+   "3a88964638a52f179869dd8366abafa82d7b8f7bc5602082b05d1c190c34cb94"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1.5,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Quarterstaff",
+   "points": 0,
+   "note": "Quarterstaff (GURPS B273: sw+2 cr / thr+2 cr, +2 parry). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 66. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Defensive and Pummelling qualities"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Rapier": {
+  "sha256": [
+   "9daa1cd26a1f79f48ed01b36be1e45b34813017ccbc498306634253cddaea3f5"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 18,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Rapier",
+   "points": 0,
+   "note": "Rapier (GURPS B273: thr+1 imp, Fencing parry). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 67. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Fast quality"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Repeater Crossbow": {
+  "sha256": [
+   "de2af59214d1d4db40ffb834e4009e94fcb3a1e2dd3ba58e27ad9b8aed640012"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 96
+  },
+  "gurps": {
+   "trait": "Repeater Crossbow",
+   "points": 0,
+   "note": "Nuln Repeater Crossbow (GURPS LT: magazine-fed crossbow, Free reload). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 68. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Magazine capacity and Free-action repeater firing"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Repeater Handgun": {
+  "sha256": [
+   "3e60d516b7a26f19070cbbd613ae4df652555361772b6fe84c34f7ca7bca7933"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": true,
+   "max_range": 144
+  },
+  "gurps": {
+   "trait": "Repeater Handgun",
+   "points": 0,
+   "note": "Repeater Handgun (GURPS HT: multi-barrel rotary arquebus). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 69. Old World Armoury, PDF p. 49. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Experimental misfire, multi-shot burst, and reload"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Repeater Pistol": {
+  "sha256": [
+   "4a36bb0df6c6dee804d4e9cd12d34f5f1a40bbd20c1c671847f8f65f614ac5b9"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": true,
+   "max_range": 48
+  },
+  "gurps": {
+   "trait": "Repeater Pistol",
+   "points": 0,
+   "note": "Repeater Pistol (GURPS HT: multi-barrel rotary pistol). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 70. Old World Armoury, PDF p. 49. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Experimental misfire, multi-shot burst, and reload"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Shield": {
+  "sha256": [
+   "412bb7676696da29a8dff09b8bd8f647650032eddb3d7396471518f1d4017eee"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d4",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Shield",
+   "points": 0,
+   "note": "Medium Shield (GURPS B287: DB +2, shield bash thr cr). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 72. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Defensive parry bonus and Special shield cover rules"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Sling": {
+  "sha256": [
+   "e0650ee4fdef8decdb39f8508952e837048e49f330b06155dbf6ed31f12d7c15"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d4",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 96
+  },
+  "gurps": {
+   "trait": "Sling",
+   "points": 0,
+   "note": "Sling (GURPS B276: sw pi, Range 16/32 yd). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 73. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Half-action reload"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Spear": {
+  "sha256": [
+   "ef54cc51f6984fb973b4000f9a3e82a0ffa042a269bda9e804451496b23c831d",
+   "b7b7bdd6c0e06f7bb914dc4e6edecc2feeb44fa6af11abfcc77e6eb36f414af0"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1.5,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Spear",
+   "points": 0,
+   "note": "Spear (GURPS B272: thr+2 imp, Reach 1-2). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 74. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Fast quality"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Staff Sling": {
+  "sha256": [
+   "4c34ff6b3a007e5babee2be559af09820cc95803441dcd7fed7d8456b72abff9"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "ranged": true,
+   "max_range": 144
+  },
+  "gurps": {
+   "trait": "Staff Sling",
+   "points": 0,
+   "note": "Staff Sling (GURPS LT: sw+1 cr, Range 24/48 yd). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 75. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Full-action reload"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Sword": {
+  "sha256": [
+   "63ed9fd57f587910fcab77b65b205a6030703248d648783aef5195074600a47e"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 1,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Sword",
+   "points": 0,
+   "note": "Best-Craft Arming Sword (GURPS B271: sw+1 cut / thr+1 imp, Fine). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 76. Old World Armoury, PDF p. 31. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Defensive quality"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Sword-breaker": {
+  "sha256": [
+   "3e7c851d6d4c2a669683b0e4fcff8f583a9c0c0ee078d71ace33c9e015a5042c"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d4",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 19,
+   "multiplier": 2,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Sword-breaker",
+   "points": 0,
+   "note": "Sword-Breaker (GURPS LT: notched parrying dagger). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 77. Old World Armoury, PDF p. 42. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Balanced parry and Special blade-snapping disarm"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Tilean Pike": {
+  "sha256": [
+   "688f90605b6a2940694d05eb74ec424a23bfd6c3cbb280a5273451f4422d9ba6"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d10",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1.5,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Tilean Pike",
+   "points": 0,
+   "note": "Tilean Pike (GURPS B272: thr+3 imp, Reach 4-5, brace vs cavalry). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 78. Old World Armoury, PDF p. 34. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Long reach and set-vs-charge anti-cavalry mechanics"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|White Wolf Hammer": {
+  "sha256": [
+   "9c69540d8980ec23efb4c3bc420e908f63427041e4584315f96b00bc188328de"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d6",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1.5,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "White Wolf Hammer",
+   "points": 0,
+   "note": "White Wolf Great Hammer (GURPS B274: sw+4 cr, heavy knightly maul). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 80. Old World Armoury, PDF p. 38. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Armour-crushing knightly proficiency requirements"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Wood Elf Hunting Spear": {
+  "sha256": [
+   "54e280f4aad234b2b0710b7df215f08dfe3294add4b54f8d5bfe67cb11f2074b"
+  ],
+  "tier": 5,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 0,
+   "attack": 0,
+   "strength": 1,
+   "critical": 20,
+   "multiplier": 3,
+   "ranged": false
+  },
+  "gurps": {
+   "trait": "Wood Elf Hunting Spear",
+   "points": 0,
+   "note": "Wood Elf Barbed Hunting Spear (GURPS B272: thr+2 imp, barbed extraction). Equipment (0 CP)."
+  },
+  "basis": [
+   "WFRP queue rank 81. Old World Armoury, PDF p. 34. Source-checked Old World Armoury weapon converted to 3.5e weapon profile and GURPS 4e Low-Tech/Basic Set."
+  ],
+  "omitted": [
+   "Barbed extraction tearing wound damage"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Hide Armour": {
+  "sha256": [
+   "8bc7e4578149d0b55e1ba3839b81c92a52ec2c95ece0751349983b002ade3d79"
+  ],
+  "tier": 6,
+  "kind": "armour",
+  "armour": {
+   "ac": 3,
+   "max_dex": 4,
+   "check_penalty": -3,
+   "spell_failure": 20,
+   "primitive": true,
+   "category": "medium",
+   "points": {
+    "head": 0,
+    "arms": 1,
+    "body": 1,
+    "legs": 1
+   }
+  },
+  "gurps": {
+   "trait": "Heavy Fur / Norscan Hide Armour (DR 2 Torso/Limbs)",
+   "points": 0,
+   "note": "GURPS Basic Set B283: equipment (0 CP); uncured polar-bear/wolf hides (DR 2, cold protection)."
+  },
+  "basis": [
+   "WFRP queue rank 50. Old World Armoury, PDF p. 20. Norscan uncured animal hide armour mapped to 3.5e Hide Armor (PHB p. 123: +3 AC, +4 Max Dex, -3 ACP, 20% ASF)."
+  ],
+  "omitted": [
+   "Cold-weather survival insulation and primitive-armour hit-location AP split"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Bellybow": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "f6095e667d88cdb9622c07669bcf6a96bd362fa0c71c7f3b28bf453c6521f26e"
+  ],
+  "record": {
+   "name": "Bellybow",
+   "family": "wfrp_gear",
+   "book": "Old World Armoury",
+   "page": "51",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Crew 1 heavy waist-braced bolt thrower (150 gc, Damage 5, Range 50/100 yd, Reload 6)."
+   ],
+   "fields": {
+    "crew": 1,
+    "range_yd": "50/100",
+    "reload": 6
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_gear",
+    "book": "Old World Armoury",
+    "name": "Bellybow",
+    "sha256": "f6095e667d88cdb9622c07669bcf6a96bd362fa0c71c7f3b28bf453c6521f26e"
+   }
+  },
+  "gurps": {
+   "trait": "Bellybow / Gastraphetes (GURPS LT: heavy siege crossbow)",
+   "points": 0,
+   "note": "GURPS 4e equipment (0 CP): Bellybow / Gastraphetes (GURPS LT: heavy siege crossbow)."
+  },
+  "basis": [
+   "WFRP queue rank 29. Old World Armoury, PDF p. 51. Old World Armoury siege/entangling/explosive gear converted to 3.5e and GURPS 4e."
+  ],
+  "omitted": [
+   "Crew-served siege reload/aiming, Snare entanglement grapple, or black-powder/incendiary blast area rules"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Bolt Thrower": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "6fa913ce215c62b63aa2c465f0d1a98ed0c5c562a41e0f6910bc294a16d7d906"
+  ],
+  "record": {
+   "name": "Bolt Thrower",
+   "family": "wfrp_gear",
+   "book": "Old World Armoury",
+   "page": "51",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Crew 8 heavy siege ballista (750 gc, Damage 12, Range 150/300 yd, Reload 15, Armour Piercing)."
+   ],
+   "fields": {
+    "crew": 8,
+    "range_yd": "150/300",
+    "reload": 15,
+    "armour_piercing": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_gear",
+    "book": "Old World Armoury",
+    "name": "Bolt Thrower",
+    "sha256": "6fa913ce215c62b63aa2c465f0d1a98ed0c5c562a41e0f6910bc294a16d7d906"
+   }
+  },
+  "gurps": {
+   "trait": "Siege Bolt Thrower / Ballista (Crew 8 artillery)",
+   "points": 0,
+   "note": "GURPS 4e equipment (0 CP): Siege Bolt Thrower / Ballista (Crew 8 artillery)."
+  },
+  "basis": [
+   "WFRP queue rank 32. Old World Armoury, PDF p. 51. Old World Armoury siege/entangling/explosive gear converted to 3.5e and GURPS 4e."
+  ],
+  "omitted": [
+   "Crew-served siege reload/aiming, Snare entanglement grapple, or black-powder/incendiary blast area rules"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Oxybeles": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "95ccbe0b829978bf98d850f75a18f5f977bb4cd6cf38706694c97e09ca13ca44"
+  ],
+  "record": {
+   "name": "Oxybeles",
+   "family": "wfrp_gear",
+   "book": "Old World Armoury",
+   "page": "51",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Crew 7 torsion bolt thrower (550 gc, Damage 10, Range 70/150 yd, Reload 12)."
+   ],
+   "fields": {
+    "crew": 7,
+    "range_yd": "70/150",
+    "reload": 12
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_gear",
+    "book": "Old World Armoury",
+    "name": "Oxybeles",
+    "sha256": "95ccbe0b829978bf98d850f75a18f5f977bb4cd6cf38706694c97e09ca13ca44"
+   }
+  },
+  "gurps": {
+   "trait": "Oxybeles Torsion Ballista (Crew 7 artillery)",
+   "points": 0,
+   "note": "GURPS 4e equipment (0 CP): Oxybeles Torsion Ballista (Crew 7 artillery)."
+  },
+  "basis": [
+   "WFRP queue rank 64. Old World Armoury, PDF p. 51. Old World Armoury siege/entangling/explosive gear converted to 3.5e and GURPS 4e."
+  ],
+  "omitted": [
+   "Crew-served siege reload/aiming, Snare entanglement grapple, or black-powder/incendiary blast area rules"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Scorpion": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "30852cf3fd8fb69e4678c7f877ba66e1d1780b247ca7a98cb949072231463a00"
+  ],
+  "record": {
+   "name": "Scorpion",
+   "family": "wfrp_gear",
+   "book": "Old World Armoury",
+   "page": "51",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Crew 6 light torsion scorpion ballista (375 gc, Damage 8, Range 100/200 yd, Reload 10)."
+   ],
+   "fields": {
+    "crew": 6,
+    "range_yd": "100/200",
+    "reload": 10
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_gear",
+    "book": "Old World Armoury",
+    "name": "Scorpion",
+    "sha256": "30852cf3fd8fb69e4678c7f877ba66e1d1780b247ca7a98cb949072231463a00"
+   }
+  },
+  "gurps": {
+   "trait": "Scorpion Light Ballista (Crew 6 artillery)",
+   "points": 0,
+   "note": "GURPS 4e equipment (0 CP): Scorpion Light Ballista (Crew 6 artillery)."
+  },
+  "basis": [
+   "WFRP queue rank 71. Old World Armoury, PDF p. 51. Old World Armoury siege/entangling/explosive gear converted to 3.5e and GURPS 4e."
+  ],
+  "omitted": [
+   "Crew-served siege reload/aiming, Snare entanglement grapple, or black-powder/incendiary blast area rules"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Bola": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "cbc92aee00e0f1cfccc12268b0e7943f82f87e08cec772cb3abb2c5af49a945a"
+  ],
+  "record": {
+   "name": "Bola",
+   "family": "wfrp_gear",
+   "book": "Old World Armoury",
+   "page": "42",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Weighted throwing bola (7 s, Damage 1, Range 8/16 yd, Reload Half, Snare) entangling targets."
+   ],
+   "fields": {
+    "range_yd": "8/16",
+    "snare": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_gear",
+    "book": "Old World Armoury",
+    "name": "Bola",
+    "sha256": "cbc92aee00e0f1cfccc12268b0e7943f82f87e08cec772cb3abb2c5af49a945a"
+   }
+  },
+  "gurps": {
+   "trait": "Bola (GURPS B276: entangling thrown snare)",
+   "points": 0,
+   "note": "GURPS 4e equipment (0 CP): Bola (GURPS B276: entangling thrown snare)."
+  },
+  "basis": [
+   "WFRP queue rank 31. Old World Armoury, PDF p. 42. Old World Armoury siege/entangling/explosive gear converted to 3.5e and GURPS 4e."
+  ],
+  "omitted": [
+   "Crew-served siege reload/aiming, Snare entanglement grapple, or black-powder/incendiary blast area rules"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Lasso": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "1fe2bd52c064850ac6d1c121b0fee0651caa4cfb02b6ff609f176162e0a2177c"
+  ],
+  "record": {
+   "name": "Lasso",
+   "family": "wfrp_gear",
+   "book": "Old World Armoury",
+   "page": "42",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Entangling rope lasso (1 gc, Range 8 yd, Reload Half, Snare) immobilising targets without direct damage."
+   ],
+   "fields": {
+    "range_yd": "8",
+    "snare": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_gear",
+    "book": "Old World Armoury",
+    "name": "Lasso",
+    "sha256": "1fe2bd52c064850ac6d1c121b0fee0651caa4cfb02b6ff609f176162e0a2177c"
+   }
+  },
+  "gurps": {
+   "trait": "Lasso (GURPS B276: entangling rope loop)",
+   "points": 0,
+   "note": "GURPS 4e equipment (0 CP): Lasso (GURPS B276: entangling rope loop)."
+  },
+  "basis": [
+   "WFRP queue rank 56. Old World Armoury, PDF p. 42. Old World Armoury siege/entangling/explosive gear converted to 3.5e and GURPS 4e."
+  ],
+  "omitted": [
+   "Crew-served siege reload/aiming, Snare entanglement grapple, or black-powder/incendiary blast area rules"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Net": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "f1a3a3cdc34a7d30638ff8ea51bb7bf03bd911852dbc98a74ac3b109ba9f4395"
+  ],
+  "record": {
+   "name": "Net",
+   "family": "wfrp_gear",
+   "book": "Old World Armoury",
+   "page": "42",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Weighted throwing net (3 gc, Range 4/8 yd, Reload Full, Snare) entangling targets without direct damage."
+   ],
+   "fields": {
+    "range_yd": "4/8",
+    "snare": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_gear",
+    "book": "Old World Armoury",
+    "name": "Net",
+    "sha256": "f1a3a3cdc34a7d30638ff8ea51bb7bf03bd911852dbc98a74ac3b109ba9f4395"
+   }
+  },
+  "gurps": {
+   "trait": "Gladiator/Hunting Net (GURPS B276: entangling mesh)",
+   "points": 0,
+   "note": "GURPS 4e equipment (0 CP): Gladiator/Hunting Net (GURPS B276: entangling mesh)."
+  },
+  "basis": [
+   "WFRP queue rank 62. Old World Armoury, PDF p. 42. Old World Armoury siege/entangling/explosive gear converted to 3.5e and GURPS 4e."
+  ],
+  "omitted": [
+   "Crew-served siege reload/aiming, Snare entanglement grapple, or black-powder/incendiary blast area rules"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Whip": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "0ea86b699031e2f0cacf7ce8d3e39755354c0ca820fbcde76f3be676c1f04f9a"
+  ],
+  "record": {
+   "name": "Whip",
+   "family": "wfrp_gear",
+   "book": "Old World Armoury",
+   "page": "42",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Leather whip (2 gc, Damage SB-4, Range 6 yd, Fast, Snare) entangling or disarming at reach."
+   ],
+   "fields": {
+    "range_yd": "6",
+    "snare": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_gear",
+    "book": "Old World Armoury",
+    "name": "Whip",
+    "sha256": "0ea86b699031e2f0cacf7ce8d3e39755354c0ca820fbcde76f3be676c1f04f9a"
+   }
+  },
+  "gurps": {
+   "trait": "Whip (GURPS B274: Reach 1-6, entangling/disarming)",
+   "points": 0,
+   "note": "GURPS 4e equipment (0 CP): Whip (GURPS B274: Reach 1-6, entangling/disarming)."
+  },
+  "basis": [
+   "WFRP queue rank 79. Old World Armoury, PDF p. 42. Old World Armoury siege/entangling/explosive gear converted to 3.5e and GURPS 4e."
+  ],
+  "omitted": [
+   "Crew-served siege reload/aiming, Snare entanglement grapple, or black-powder/incendiary blast area rules"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Bomb": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "df002d854120d2428d3432e2fd70343ba68e2e32f171628a6828f29f725e3c08"
+  ],
+  "record": {
+   "name": "Bomb",
+   "family": "wfrp_gear",
+   "book": "Old World Armoury",
+   "page": "49",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Ceramic/metal black-powder hand bomb (75 gc, Damage 6, Range 4/20 yd, Unreliable) dealing explosive blast damage."
+   ],
+   "fields": {
+    "range_yd": "4/20",
+    "explosive": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_gear",
+    "book": "Old World Armoury",
+    "name": "Bomb",
+    "sha256": "df002d854120d2428d3432e2fd70343ba68e2e32f171628a6828f29f725e3c08"
+   }
+  },
+  "gurps": {
+   "trait": "Black-Powder Hand Bomb (TL4 grenade, 3d cr ex, Unreliable)",
+   "points": 0,
+   "note": "GURPS 4e equipment (0 CP): Black-Powder Hand Bomb (TL4 grenade, 3d cr ex, Unreliable)."
+  },
+  "basis": [
+   "WFRP queue rank 33. Old World Armoury, PDF p. 49. Old World Armoury siege/entangling/explosive gear converted to 3.5e and GURPS 4e."
+  ],
+  "omitted": [
+   "Crew-served siege reload/aiming, Snare entanglement grapple, or black-powder/incendiary blast area rules"
+  ]
+ },
+ "wfrp_gear|Old World Armoury|Incendiary": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "1a0df9b551476fa9d3119409a42b23727c1c15ff47c06f84c6383502f23a5690"
+  ],
+  "record": {
+   "name": "Incendiary",
+   "family": "wfrp_gear",
+   "book": "Old World Armoury",
+   "page": "49",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Glass/ceramic flammable liquid firebomb (5 gc, Damage 4, Range 4/20 yd, Special) igniting target area."
+   ],
+   "fields": {
+    "range_yd": "4/20",
+    "incendiary": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_gear",
+    "book": "Old World Armoury",
+    "name": "Incendiary",
+    "sha256": "1a0df9b551476fa9d3119409a42b23727c1c15ff47c06f84c6383502f23a5690"
+   }
+  },
+  "gurps": {
+   "trait": "Incendiary Firebomb (TL3-4 Molotov/alchemist fire flask)",
+   "points": 0,
+   "note": "GURPS 4e equipment (0 CP): Incendiary Firebomb (TL3-4 Molotov/alchemist fire flask)."
+  },
+  "basis": [
+   "WFRP queue rank 52. Old World Armoury, PDF p. 49. Old World Armoury siege/entangling/explosive gear converted to 3.5e and GURPS 4e."
+  ],
+  "omitted": [
+   "Crew-served siege reload/aiming, Snare entanglement grapple, or black-powder/incendiary blast area rules"
+  ]
+ }
+}
