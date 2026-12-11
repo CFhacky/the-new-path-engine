@@ -1,0 +1,1069 @@
+{
+ "wh40krp_talent|Black Crusade Core Rulebook|Strong Minded": {
+  "sha256": [
+   "fb804c6fdc7b22ab81168aedc805f8ce12c1389880219e10f58a309e69f4fe2c"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Strong Minded": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "test_reroll.psychic_mind",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.strong_minded.reroll"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Mind Shield 2 (Telepathic/Psychic mind-affecting resistance)",
+   "points": 8,
+   "note": "GURPS Basic Set B70: Mind Shield 2 (4 pts/level) grants +2 to Will/IQ rolls to resist telepathic and mind-affecting psychic intrusions; physical/kinetic psychic powers are unaffected."
+  },
+  "basis": [
+   "Queue rank 456. Black Crusade Core Rulebook, PDF p. 132. Tier 2 talent; prerequisite Willpower 30, Resistance (Psychic Techniques). May reroll failed Willpower Tests to resist Psychic Powers affecting his mind (excludes physical effects such as Doombolt).",
+   "Tier 4 (competent): requires Willpower 30 and Resistance (Psychic).",
+   "Engine binding: grants passive test_reroll.psychic_mind so failed d100 Willpower tests resisting mind-affecting psychic powers automatically re-roll once without spending Fate."
+  ],
+  "omitted": [
+   "3.5e Will-save reroll against non-d100 mind-affecting spells/psionics (bound to d100 test_reroll.psychic_mind)"
+  ]
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Strong Minded": {
+  "sha256": [
+   "8a280b382e0b3cbe8f0d29217b1c8d769d5288898196c65a638ee35e396d3e6e"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Strong Minded": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "test_reroll.psychic_mind",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.strong_minded.reroll"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Mind Shield 2 (Telepathic/Psychic mind-affecting resistance)",
+   "points": 8,
+   "note": "GURPS Basic Set B70: Mind Shield 2 (4 pts/level) grants +2 to Will/IQ rolls to resist telepathic and mind-affecting psychic intrusions; physical/kinetic psychic powers are unaffected."
+  },
+  "basis": [
+   "Queue rank 457. Dark Heresy Core Rulebook, PDF p. 113. Prerequisite WP 30, Resistance (Psychic Powers). Re-roll failed Willpower Tests made to resist Psychic Powers.",
+   "Tier 4 (competent): requires Willpower 30 and Resistance (Psychic).",
+   "Engine binding: grants passive test_reroll.psychic_mind so failed d100 Willpower tests resisting mind-affecting psychic powers automatically re-roll once without spending Fate."
+  ],
+  "omitted": [
+   "3.5e Will-save reroll against non-d100 mind-affecting spells/psionics (bound to d100 test_reroll.psychic_mind)"
+  ]
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Strong Minded": {
+  "sha256": [
+   "2b6463fda4cd39a49c671d04e29e726074a492a0865854230ab1fcaf617d83b5"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Strong Minded": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "test_reroll.psychic_mind",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.strong_minded.reroll"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Mind Shield 2 (Telepathic/Psychic mind-affecting resistance)",
+   "points": 8,
+   "note": "GURPS Basic Set B70: Mind Shield 2 (4 pts/level) grants +2 to Will/IQ rolls to resist telepathic and mind-affecting psychic intrusions; physical/kinetic psychic powers are unaffected."
+  },
+  "basis": [
+   "Queue rank 458. Deathwatch Core Rulebook, PDF p. 113. Prerequisite WP 30, Resistance (Psychic). Re-roll failed Willpower Tests made to resist Psychic Powers.",
+   "Tier 4 (competent): requires Willpower 30 and Resistance (Psychic).",
+   "Engine binding: grants passive test_reroll.psychic_mind so failed d100 Willpower tests resisting mind-affecting psychic powers automatically re-roll once without spending Fate."
+  ],
+  "omitted": [
+   "3.5e Will-save reroll against non-d100 mind-affecting spells/psionics (bound to d100 test_reroll.psychic_mind)"
+  ]
+ },
+ "wh40krp_talent|Only War Core Rulebook|Strong Minded": {
+  "sha256": [
+   "41788b098129f46f98e28faf88638ee5deba5ade799333495475929b931f82ad"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Strong Minded": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "test_reroll.psychic_mind",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.strong_minded.reroll"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Mind Shield 2 (Telepathic/Psychic mind-affecting resistance)",
+   "points": 8,
+   "note": "GURPS Basic Set B70: Mind Shield 2 (4 pts/level) grants +2 to Will/IQ rolls to resist telepathic and mind-affecting psychic intrusions; physical/kinetic psychic powers are unaffected."
+  },
+  "basis": [
+   "Queue rank 459. Only War Core Rulebook, PDF p. 152. Tier 2 talent; prerequisite Willpower 30, Resistance (Psychic Powers); aptitudes Willpower, Defence. May re-roll failed Willpower Tests to resist Psychic Powers affecting his mind (excludes physical effects such as Engulf).",
+   "Tier 4 (competent): requires Willpower 30 and Resistance (Psychic).",
+   "Engine binding: grants passive test_reroll.psychic_mind so failed d100 Willpower tests resisting mind-affecting psychic powers automatically re-roll once without spending Fate."
+  ],
+  "omitted": [
+   "3.5e Will-save reroll against non-d100 mind-affecting spells/psionics (bound to d100 test_reroll.psychic_mind)"
+  ]
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Strong Minded": {
+  "sha256": [
+   "acab49e24c87b8a117cd6b64486f549145eb37ab1f217a1ee126109ae07f7980"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Strong Minded": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "test_reroll.psychic_mind",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.strong_minded.reroll"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Mind Shield 2 (Telepathic/Psychic mind-affecting resistance)",
+   "points": 8,
+   "note": "GURPS Basic Set B70: Mind Shield 2 (4 pts/level) grants +2 to Will/IQ rolls to resist telepathic and mind-affecting psychic intrusions; physical/kinetic psychic powers are unaffected."
+  },
+  "basis": [
+   "Queue rank 460. Rogue Trader Core Rulebook, PDF p. 107. Prerequisite Willpower 30, Resistance (Psychic Techniques). May re-roll failed Willpower Tests to resist Psychic Techniques affecting his mind (excludes physical effects such as Telekinesis).",
+   "Tier 4 (competent): requires Willpower 30 and Resistance (Psychic).",
+   "Engine binding: grants passive test_reroll.psychic_mind so failed d100 Willpower tests resisting mind-affecting psychic powers automatically re-roll once without spending Fate."
+  ],
+  "omitted": [
+   "3.5e Will-save reroll against non-d100 mind-affecting spells/psionics (bound to d100 test_reroll.psychic_mind)"
+  ]
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Sound Constitution": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "0ed9e54c63df88a58d1fdf84648dfa8ec2166d00188de299dcf57fdb2a012fb6"
+  ],
+  "record": {
+   "name": "Sound Constitution",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade Core Rulebook",
+   "page": "132",
+   "edition": "35",
+   "category": "background",
+   "verdict": [
+    "Gain +5 maximum hit points per rank (1 Wound at the 40K-to-3.5e 4-6 HP/Wound exchange rate); stackable up to the source edition cap."
+   ],
+   "fields": {
+    "hp_bonus_per_rank": 5,
+    "wounds_per_rank": 1,
+    "stack_cap": "toughness_bonus"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade Core Rulebook",
+    "name": "Sound Constitution",
+    "sha256": "0ed9e54c63df88a58d1fdf84648dfa8ec2166d00188de299dcf57fdb2a012fb6"
+   }
+  },
+  "gurps": {
+   "trait": "Extra Hit Points +1 (stackable)",
+   "points": 2,
+   "note": "GURPS Basic Set B16: +1 HP costs 2 character points per rank; mirrors +1 Wound per purchase of Sound Constitution."
+  },
+  "basis": [
+   "Queue rank 431. Black Crusade Core Rulebook, PDF p. 132. Tier 1 talent; no prerequisite. Gains +1 Wound; may be purchased multiple times up to Toughness Bonus.",
+   "Tier 5 (baseline): Tier 1 / entry-level talent with no prerequisite.",
+   "System Translator exchange rate: 40K Wounds x 4-6 = 3.5e HP (midpoint +5 HP per Wound)."
+  ],
+  "omitted": [
+   "Character-sheet maximum HP addition (engine mods do not alter sheet max_hp at encounter start; apply +5 max_hp per rank on the compiled character sheet)"
+  ]
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Sound Constitution": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "92b49330289a22227e438bdcefcb40775de18dc59245b1fcba514ad200125ec8"
+  ],
+  "record": {
+   "name": "Sound Constitution",
+   "family": "wh40krp_talent",
+   "book": "Dark Heresy Core Rulebook",
+   "page": "113",
+   "edition": "35",
+   "category": "background",
+   "verdict": [
+    "Gain +5 maximum hit points per rank (1 Wound at the 40K-to-3.5e 4-6 HP/Wound exchange rate); stackable up to the source edition cap."
+   ],
+   "fields": {
+    "hp_bonus_per_rank": 5,
+    "wounds_per_rank": 1,
+    "stack_cap": "career_advances"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Dark Heresy Core Rulebook",
+    "name": "Sound Constitution",
+    "sha256": "92b49330289a22227e438bdcefcb40775de18dc59245b1fcba514ad200125ec8"
+   }
+  },
+  "gurps": {
+   "trait": "Extra Hit Points +1 (stackable)",
+   "points": 2,
+   "note": "GURPS Basic Set B16: +1 HP costs 2 character points per rank; mirrors +1 Wound per purchase of Sound Constitution."
+  },
+  "basis": [
+   "Queue rank 432. Dark Heresy Core Rulebook, PDF p. 113. No prerequisite. Gains +1 Wound (stackable per career advances).",
+   "Tier 5 (baseline): Tier 1 / entry-level talent with no prerequisite.",
+   "System Translator exchange rate: 40K Wounds x 4-6 = 3.5e HP (midpoint +5 HP per Wound)."
+  ],
+  "omitted": [
+   "Character-sheet maximum HP addition (engine mods do not alter sheet max_hp at encounter start; apply +5 max_hp per rank on the compiled character sheet)"
+  ]
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Sound Constitution": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "b42d4771d71d512114d811db250097edc9252a8a8d73f11e0daa8211fff3039b"
+  ],
+  "record": {
+   "name": "Sound Constitution",
+   "family": "wh40krp_talent",
+   "book": "Deathwatch Core Rulebook",
+   "page": "112",
+   "edition": "35",
+   "category": "background",
+   "verdict": [
+    "Gain +5 maximum hit points per rank (1 Wound at the 40K-to-3.5e 4-6 HP/Wound exchange rate); stackable up to the source edition cap."
+   ],
+   "fields": {
+    "hp_bonus_per_rank": 5,
+    "wounds_per_rank": 1,
+    "stack_cap": "career_advances"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Deathwatch Core Rulebook",
+    "name": "Sound Constitution",
+    "sha256": "b42d4771d71d512114d811db250097edc9252a8a8d73f11e0daa8211fff3039b"
+   }
+  },
+  "gurps": {
+   "trait": "Extra Hit Points +1 (stackable)",
+   "points": 2,
+   "note": "GURPS Basic Set B16: +1 HP costs 2 character points per rank; mirrors +1 Wound per purchase of Sound Constitution."
+  },
+  "basis": [
+   "Queue rank 433. Deathwatch Core Rulebook, PDF p. 112. No prerequisite. Gains +1 Wound (stackable per career advances).",
+   "Tier 5 (baseline): Tier 1 / entry-level talent with no prerequisite.",
+   "System Translator exchange rate: 40K Wounds x 4-6 = 3.5e HP (midpoint +5 HP per Wound)."
+  ],
+  "omitted": [
+   "Character-sheet maximum HP addition (engine mods do not alter sheet max_hp at encounter start; apply +5 max_hp per rank on the compiled character sheet)"
+  ]
+ },
+ "wh40krp_talent|Only War Core Rulebook|Sound Constitution": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "723170d1c0c136dfb0cedd1bb25f9ddfe11e1bac4250495f7e09d27f6f31635e"
+  ],
+  "record": {
+   "name": "Sound Constitution",
+   "family": "wh40krp_talent",
+   "book": "Only War Core Rulebook",
+   "page": "152",
+   "edition": "35",
+   "category": "background",
+   "verdict": [
+    "Gain +5 maximum hit points per rank (1 Wound at the 40K-to-3.5e 4-6 HP/Wound exchange rate); stackable up to the source edition cap."
+   ],
+   "fields": {
+    "hp_bonus_per_rank": 5,
+    "wounds_per_rank": 1,
+    "stack_cap": "twice_toughness_bonus"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Only War Core Rulebook",
+    "name": "Sound Constitution",
+    "sha256": "723170d1c0c136dfb0cedd1bb25f9ddfe11e1bac4250495f7e09d27f6f31635e"
+   }
+  },
+  "gurps": {
+   "trait": "Extra Hit Points +1 (stackable)",
+   "points": 2,
+   "note": "GURPS Basic Set B16: +1 HP costs 2 character points per rank; mirrors +1 Wound per purchase of Sound Constitution."
+  },
+  "basis": [
+   "Queue rank 434. Only War Core Rulebook, PDF p. 152. Tier 1 talent; no prerequisite; aptitudes Toughness, General. Gains +1 Wound; may be purchased multiple times up to 2x Toughness Bonus.",
+   "Tier 5 (baseline): Tier 1 / entry-level talent with no prerequisite.",
+   "System Translator exchange rate: 40K Wounds x 4-6 = 3.5e HP (midpoint +5 HP per Wound)."
+  ],
+  "omitted": [
+   "Character-sheet maximum HP addition (engine mods do not alter sheet max_hp at encounter start; apply +5 max_hp per rank on the compiled character sheet)"
+  ]
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Sound Constitution": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "965189e1360dac7182c88dedb6ea6453e8744947c8a9956aac49bd24cd349fa2"
+  ],
+  "record": {
+   "name": "Sound Constitution",
+   "family": "wh40krp_talent",
+   "book": "Rogue Trader Core Rulebook",
+   "page": "107",
+   "edition": "35",
+   "category": "background",
+   "verdict": [
+    "Gain +5 maximum hit points per rank (1 Wound at the 40K-to-3.5e 4-6 HP/Wound exchange rate); stackable up to the source edition cap."
+   ],
+   "fields": {
+    "hp_bonus_per_rank": 5,
+    "wounds_per_rank": 1,
+    "stack_cap": "career_advances"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Rogue Trader Core Rulebook",
+    "name": "Sound Constitution",
+    "sha256": "965189e1360dac7182c88dedb6ea6453e8744947c8a9956aac49bd24cd349fa2"
+   }
+  },
+  "gurps": {
+   "trait": "Extra Hit Points +1 (stackable)",
+   "points": 2,
+   "note": "GURPS Basic Set B16: +1 HP costs 2 character points per rank; mirrors +1 Wound per purchase of Sound Constitution."
+  },
+  "basis": [
+   "Queue rank 435. Rogue Trader Core Rulebook, PDF p. 107. No prerequisite. Gains +1 Wound; may be purchased multiple times per Career Advances.",
+   "Tier 5 (baseline): Tier 1 / entry-level talent with no prerequisite.",
+   "System Translator exchange rate: 40K Wounds x 4-6 = 3.5e HP (midpoint +5 HP per Wound)."
+  ],
+  "omitted": [
+   "Character-sheet maximum HP addition (engine mods do not alter sheet max_hp at encounter start; apply +5 max_hp per rank on the compiled character sheet)"
+  ]
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Iron Jaw": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "e18339d3a5781c5344bac72c8edf286c0b37d935060a65ec98454dad30cc8953"
+  ],
+  "record": {
+   "name": "Iron Jaw",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade Core Rulebook",
+   "page": "127",
+   "edition": "35",
+   "category": "test_modifier",
+   "verdict": [
+    "Whenever Stunned, immediately attempt a Fortitude save (or Toughness Test in 40K) to negate the Stunned condition."
+   ],
+   "fields": {
+    "trigger": "on_stunned",
+    "check": "toughness_or_fortitude",
+    "negates": "stunned"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade Core Rulebook",
+    "name": "Iron Jaw",
+    "sha256": "e18339d3a5781c5344bac72c8edf286c0b37d935060a65ec98454dad30cc8953"
+   }
+  },
+  "gurps": {
+   "trait": "Hard to Subdue 2",
+   "points": 4,
+   "note": "GURPS Basic Set B59: +2 per level (2 pts/lvl) on HT rolls to avoid unconsciousness and recover from physical stun/knockout blows."
+  },
+  "basis": [
+   "Queue rank 251. Black Crusade Core Rulebook, PDF p. 127. Tier 1 talent; prerequisite Toughness 40. If ever Stunned, a successful Toughness Test allows the character to ignore the effects.",
+   "Tier 4 (competent): requires Toughness 40.",
+   "3.5e: grants an immediate Fortitude save (DC equal to stun source DC, or DC 15 for un-saved critical stun) to negate Stunned."
+  ],
+  "omitted": [
+   "Reactive Toughness/Fortitude test trigger to negate arbitrary Stunned conditions in the fight engine"
+  ]
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Iron Jaw": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "5cb93a8c205ae1b57fed85f46e4c6ba513ac19842bcf7601045a8c4765c8b10f"
+  ],
+  "record": {
+   "name": "Iron Jaw",
+   "family": "wh40krp_talent",
+   "book": "Dark Heresy Core Rulebook",
+   "page": "112",
+   "edition": "35",
+   "category": "test_modifier",
+   "verdict": [
+    "Whenever Stunned, immediately attempt a Fortitude save (or Toughness Test in 40K) to negate the Stunned condition."
+   ],
+   "fields": {
+    "trigger": "on_stunned",
+    "check": "toughness_or_fortitude",
+    "negates": "stunned"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Dark Heresy Core Rulebook",
+    "name": "Iron Jaw",
+    "sha256": "5cb93a8c205ae1b57fed85f46e4c6ba513ac19842bcf7601045a8c4765c8b10f"
+   }
+  },
+  "gurps": {
+   "trait": "Hard to Subdue 2",
+   "points": 4,
+   "note": "GURPS Basic Set B59: +2 per level (2 pts/lvl) on HT rolls to avoid unconsciousness and recover from physical stun/knockout blows."
+  },
+  "basis": [
+   "Queue rank 252. Dark Heresy Core Rulebook, PDF p. 112. Prerequisite T 40. Toughness Test to overcome Stunning.",
+   "Tier 4 (competent): requires Toughness 40.",
+   "3.5e: grants an immediate Fortitude save (DC equal to stun source DC, or DC 15 for un-saved critical stun) to negate Stunned."
+  ],
+  "omitted": [
+   "Reactive Toughness/Fortitude test trigger to negate arbitrary Stunned conditions in the fight engine"
+  ]
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Iron Jaw": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "8ed0784bb6813d7df58b37cc18b0ad0666c5686b55615ad2d6691d371c3e1fa6"
+  ],
+  "record": {
+   "name": "Iron Jaw",
+   "family": "wh40krp_talent",
+   "book": "Deathwatch Core Rulebook",
+   "page": "111",
+   "edition": "35",
+   "category": "test_modifier",
+   "verdict": [
+    "Whenever Stunned, immediately attempt a Fortitude save (or Toughness Test in 40K) to negate the Stunned condition."
+   ],
+   "fields": {
+    "trigger": "on_stunned",
+    "check": "toughness_or_fortitude",
+    "negates": "stunned"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Deathwatch Core Rulebook",
+    "name": "Iron Jaw",
+    "sha256": "8ed0784bb6813d7df58b37cc18b0ad0666c5686b55615ad2d6691d371c3e1fa6"
+   }
+  },
+  "gurps": {
+   "trait": "Hard to Subdue 2",
+   "points": 4,
+   "note": "GURPS Basic Set B59: +2 per level (2 pts/lvl) on HT rolls to avoid unconsciousness and recover from physical stun/knockout blows."
+  },
+  "basis": [
+   "Queue rank 253. Deathwatch Core Rulebook, PDF p. 111. Prerequisite T 40. Test Toughness to overcome Stunning.",
+   "Tier 4 (competent): requires Toughness 40.",
+   "3.5e: grants an immediate Fortitude save (DC equal to stun source DC, or DC 15 for un-saved critical stun) to negate Stunned."
+  ],
+  "omitted": [
+   "Reactive Toughness/Fortitude test trigger to negate arbitrary Stunned conditions in the fight engine"
+  ]
+ },
+ "wh40krp_talent|Only War Core Rulebook|Iron Jaw": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "29af35dee8a7489652abe2c950f02b185f70275467df9030830a11ef70dc5b93"
+  ],
+  "record": {
+   "name": "Iron Jaw",
+   "family": "wh40krp_talent",
+   "book": "Only War Core Rulebook",
+   "page": "147",
+   "edition": "35",
+   "category": "test_modifier",
+   "verdict": [
+    "Whenever Stunned, immediately attempt a Fortitude save (or Toughness Test in 40K) to negate the Stunned condition."
+   ],
+   "fields": {
+    "trigger": "on_stunned",
+    "check": "toughness_or_fortitude",
+    "negates": "stunned"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Only War Core Rulebook",
+    "name": "Iron Jaw",
+    "sha256": "29af35dee8a7489652abe2c950f02b185f70275467df9030830a11ef70dc5b93"
+   }
+  },
+  "gurps": {
+   "trait": "Hard to Subdue 2",
+   "points": 4,
+   "note": "GURPS Basic Set B59: +2 per level (2 pts/lvl) on HT rolls to avoid unconsciousness and recover from physical stun/knockout blows."
+  },
+  "basis": [
+   "Queue rank 254. Only War Core Rulebook, PDF p. 147. Tier 1 talent; prerequisite Toughness 40; aptitudes Toughness, Defence. If ever Stunned, a successful Toughness Test allows the character to ignore the effects.",
+   "Tier 4 (competent): requires Toughness 40.",
+   "3.5e: grants an immediate Fortitude save (DC equal to stun source DC, or DC 15 for un-saved critical stun) to negate Stunned."
+  ],
+  "omitted": [
+   "Reactive Toughness/Fortitude test trigger to negate arbitrary Stunned conditions in the fight engine"
+  ]
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Iron Jaw": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "4308ef18f8039139fb6aa589a0a028d78582e5823935db352674cb034c7b2e9b"
+  ],
+  "record": {
+   "name": "Iron Jaw",
+   "family": "wh40krp_talent",
+   "book": "Rogue Trader Core Rulebook",
+   "page": "101",
+   "edition": "35",
+   "category": "test_modifier",
+   "verdict": [
+    "Whenever Stunned, immediately attempt a Fortitude save (or Toughness Test in 40K) to negate the Stunned condition."
+   ],
+   "fields": {
+    "trigger": "on_stunned",
+    "check": "toughness_or_fortitude",
+    "negates": "stunned"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Rogue Trader Core Rulebook",
+    "name": "Iron Jaw",
+    "sha256": "4308ef18f8039139fb6aa589a0a028d78582e5823935db352674cb034c7b2e9b"
+   }
+  },
+  "gurps": {
+   "trait": "Hard to Subdue 2",
+   "points": 4,
+   "note": "GURPS Basic Set B59: +2 per level (2 pts/lvl) on HT rolls to avoid unconsciousness and recover from physical stun/knockout blows."
+  },
+  "basis": [
+   "Queue rank 255. Rogue Trader Core Rulebook, PDF p. 101. Prerequisite Toughness 40. If ever Stunned, a successful Toughness Test allows the Explorer to ignore the effects.",
+   "Tier 4 (competent): requires Toughness 40.",
+   "3.5e: grants an immediate Fortitude save (DC equal to stun source DC, or DC 15 for un-saved critical stun) to negate Stunned."
+  ],
+  "omitted": [
+   "Reactive Toughness/Fortitude test trigger to negate arbitrary Stunned conditions in the fight engine"
+  ]
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Iron Discipline": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "394c4a2a32c2799e144a6e9b7b34102e793f7213d577ea1b0ccd5a6962b3426f"
+  ],
+  "record": {
+   "name": "Iron Discipline",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade Core Rulebook",
+   "page": "127",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Visible followers (in person or via vox/pict) may reroll failed Will saves against Fear and Pinning; other Heretics cannot benefit."
+   ],
+   "fields": {
+    "scope": "visible_followers_or_vox",
+    "affects": "fear_and_pinning",
+    "mechanic": "reroll",
+    "excludes_heretics": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade Core Rulebook",
+    "name": "Iron Discipline",
+    "sha256": "394c4a2a32c2799e144a6e9b7b34102e793f7213d577ea1b0ccd5a6962b3426f"
+   }
+  },
+  "gurps": {
+   "trait": "Fearlessness 2 (Affects Others, +50%; Visual/Comms Link, -10%)",
+   "points": 6,
+   "note": "GURPS Basic Set B55 (Fearlessness 2 [4 base]) with B107 Affects Others (+50%) and visual/vox presence limitation (-10%), granting subordinates +2 on Fright Checks and morale rolls while led."
+  },
+  "basis": [
+   "Queue rank 246. Black Crusade Core Rulebook, PDF p. 127. Tier 2 talent; prerequisite Fellowship 30. Visible followers (in person or via vox/pict-caster) may reroll failed Willpower Tests to resist Fear and Pinning; Heretics cannot benefit from another Heretic.",
+   "Tier 4 (competent): Tier 2 / WP 30 or Fel 30 leadership talent."
+  ],
+  "omitted": [
+   "Follower command-aura Fear/Pinning reroll (no multi-unit follower/morale aura in single-duel fight engine)"
+  ]
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Iron Discipline": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "cc61539938de343d61537b4764946b19909cd1c7e0264870965fa0ad4307ec73"
+  ],
+  "record": {
+   "name": "Iron Discipline",
+   "family": "wh40krp_talent",
+   "book": "Dark Heresy Core Rulebook",
+   "page": "112",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Minions under command may reroll failed Will saves against Fear and Pinning."
+   ],
+   "fields": {
+    "scope": "minions",
+    "affects": "fear_and_pinning",
+    "mechanic": "reroll"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Dark Heresy Core Rulebook",
+    "name": "Iron Discipline",
+    "sha256": "cc61539938de343d61537b4764946b19909cd1c7e0264870965fa0ad4307ec73"
+   }
+  },
+  "gurps": {
+   "trait": "Fearlessness 2 (Affects Others, +50%; Visual/Comms Link, -10%)",
+   "points": 6,
+   "note": "GURPS Basic Set B55 (Fearlessness 2 [4 base]) with B107 Affects Others (+50%) and visual/vox presence limitation (-10%), granting subordinates +2 on Fright Checks and morale rolls while led."
+  },
+  "basis": [
+   "Queue rank 247. Dark Heresy Core Rulebook, PDF p. 112. Prerequisite WP 30, Command. Minions can re-roll Fear and Pinning Tests.",
+   "Tier 4 (competent): Tier 2 / WP 30 or Fel 30 leadership talent."
+  ],
+  "omitted": [
+   "Minion command-aura Fear/Pinning reroll (no multi-unit minion/morale aura in single-duel fight engine)"
+  ]
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Iron Discipline": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "f761569495e877cd83b994368ab75d48334a20d47883de9dc7e1187428258db2"
+  ],
+  "record": {
+   "name": "Iron Discipline",
+   "family": "wh40krp_talent",
+   "book": "Deathwatch Core Rulebook",
+   "page": "111",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Minions under command may reroll failed Will saves against Fear and Pinning."
+   ],
+   "fields": {
+    "scope": "minions",
+    "affects": "fear_and_pinning",
+    "mechanic": "reroll"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Deathwatch Core Rulebook",
+    "name": "Iron Discipline",
+    "sha256": "f761569495e877cd83b994368ab75d48334a20d47883de9dc7e1187428258db2"
+   }
+  },
+  "gurps": {
+   "trait": "Fearlessness 2 (Affects Others, +50%; Visual/Comms Link, -10%)",
+   "points": 6,
+   "note": "GURPS Basic Set B55 (Fearlessness 2 [4 base]) with B107 Affects Others (+50%) and visual/vox presence limitation (-10%), granting subordinates +2 on Fright Checks and morale rolls while led."
+  },
+  "basis": [
+   "Queue rank 248. Deathwatch Core Rulebook, PDF p. 111. Prerequisite WP 30, Command. Minions can re-roll Fear and Pinning Tests.",
+   "Tier 4 (competent): Tier 2 / WP 30 or Fel 30 leadership talent."
+  ],
+  "omitted": [
+   "Minion command-aura Fear/Pinning reroll (no multi-unit minion/morale aura in single-duel fight engine)"
+  ]
+ },
+ "wh40krp_talent|Only War Core Rulebook|Iron Discipline": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "ae7ee009d0ccde600d143f1fe697763ce71d0f877308d3183bc10b88c999f729"
+  ],
+  "record": {
+   "name": "Iron Discipline",
+   "family": "wh40krp_talent",
+   "book": "Only War Core Rulebook",
+   "page": "147",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "When the leader fails a Fear or Pinning check, his Comrade only fails if the d100 roll was a double (approx. 10% failure chance / +4 morale save in 3.5e)."
+   ],
+   "fields": {
+    "scope": "comrade",
+    "affects": "fear_and_pinning",
+    "mechanic": "fail_only_on_double"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Only War Core Rulebook",
+    "name": "Iron Discipline",
+    "sha256": "ae7ee009d0ccde600d143f1fe697763ce71d0f877308d3183bc10b88c999f729"
+   }
+  },
+  "gurps": {
+   "trait": "Fearlessness 2 (Affects Others, +50%; Visual/Comms Link, -10%)",
+   "points": 6,
+   "note": "GURPS Basic Set B55 (Fearlessness 2 [4 base]) with B107 Affects Others (+50%) and visual/vox presence limitation (-10%), granting subordinates +2 on Fright Checks and morale rolls while led."
+  },
+  "basis": [
+   "Queue rank 249. Only War Core Rulebook, PDF p. 147. Tier 2 talent; prerequisite Fellowship 30; aptitudes Fellowship, Leadership. If the PC fails a Fear or Pinning Test, his Comrade only fails if the roll was a double.",
+   "Tier 4 (competent): Tier 2 / WP 30 or Fel 30 leadership talent."
+  ],
+  "omitted": [
+   "Comrade Fear/Pinning double-roll protection (no Comrade squad unit in single-duel fight engine)"
+  ]
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Iron Discipline": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "1c88691df283357ab564dd38168d137eb1cf6a7eecadadc2be6b710bbdaf9a95"
+  ],
+  "record": {
+   "name": "Iron Discipline",
+   "family": "wh40krp_talent",
+   "book": "Rogue Trader Core Rulebook",
+   "page": "101",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Up to Willpower Bonus visible followers (in person or via vox/pict) may reroll failed Will saves against Fear and Pinning; +2 circumstance bonus (+10%) on Command checks when leading a boarding action."
+   ],
+   "fields": {
+    "scope": "wp_bonus_followers_or_vox",
+    "affects": "fear_and_pinning",
+    "mechanic": "reroll",
+    "boarding_command_bonus_pct": 10
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Rogue Trader Core Rulebook",
+    "name": "Iron Discipline",
+    "sha256": "1c88691df283357ab564dd38168d137eb1cf6a7eecadadc2be6b710bbdaf9a95"
+   }
+  },
+  "gurps": {
+   "trait": "Fearlessness 2 (Affects Others, +50%; Visual/Comms Link, -10%)",
+   "points": 6,
+   "note": "GURPS Basic Set B55 (Fearlessness 2 [4 base]) with B107 Affects Others (+50%) and visual/vox presence limitation (-10%), granting subordinates +2 on Fright Checks and morale rolls while led."
+  },
+  "basis": [
+   "Queue rank 250. Rogue Trader Core Rulebook, PDF p. 101. Prerequisite Willpower 30, Command. Visible followers (in person or vox/pict, up to WPB targets under command; PCs benefit if official leader) may reroll failed WP Tests vs Fear and Pinning; +10 Command Tests when leading a boarding action (p. 215).",
+   "Tier 4 (competent): Tier 2 / WP 30 or Fel 30 leadership talent."
+  ],
+  "omitted": [
+   "Follower command-aura Fear/Pinning reroll (no multi-unit follower/morale aura in single-duel fight engine)",
+   "Boarding-action Command +10 strategic mass-combat modifier"
+  ]
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Into the Jaws of Hell": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "9cc5ab6520e50e73291fc7c9fcd34723d1e53e35dc8ffc7599eb6ab3b690f753"
+  ],
+  "record": {
+   "name": "Into the Jaws of Hell",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade Core Rulebook",
+   "page": "127",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Followers who can see the leader physically leading by example are immune to Fear and Pinning; other Heretics cannot benefit."
+   ],
+   "fields": {
+    "scope": "visible_followers_in_person",
+    "affects": "fear_and_pinning",
+    "mechanic": "immunity",
+    "excludes_heretics": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade Core Rulebook",
+    "name": "Into the Jaws of Hell",
+    "sha256": "9cc5ab6520e50e73291fc7c9fcd34723d1e53e35dc8ffc7599eb6ab3b690f753"
+   }
+  },
+  "gurps": {
+   "trait": "Unfazeable (Affects Others, Area Effect 10 yd, +150%; Physical Presence/Visible Only, -20%)",
+   "points": 35,
+   "note": "GURPS Basic Set B95 (Unfazeable [15 base]), B102 (Area Effect 10 yd), B107 (Affects Others) with physical presence limitation: followers in sight/10 m ignore Fright Checks and suppression."
+  },
+  "basis": [
+   "Queue rank 241. Black Crusade Core Rulebook, PDF p. 127. Tier 3 talent; prerequisite Iron Discipline, Fellowship 50. Followers become immune to Fear and Pinning while physically led and visible; Heretics cannot benefit from another Heretic.",
+   "Tier 3 (heroic): Tier 3 talent requiring Iron Discipline and Fellowship 50."
+  ],
+  "omitted": [
+   "Follower command-aura immunity to Fear and Pinning (no multi-unit follower/morale aura in single-duel fight engine)"
+  ]
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Into the Jaws of Hell": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "3d68da9db326ef3f0d90ba67a1b50d7215e66fd65d1a664f7e87a8d26b58e1f5"
+  ],
+  "record": {
+   "name": "Into the Jaws of Hell",
+   "family": "wh40krp_talent",
+   "book": "Dark Heresy Core Rulebook",
+   "page": "112",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Minions in the character presence are immune to Fear and Pinning."
+   ],
+   "fields": {
+    "scope": "minions_in_presence",
+    "affects": "fear_and_pinning",
+    "mechanic": "immunity"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Dark Heresy Core Rulebook",
+    "name": "Into the Jaws of Hell",
+    "sha256": "3d68da9db326ef3f0d90ba67a1b50d7215e66fd65d1a664f7e87a8d26b58e1f5"
+   }
+  },
+  "gurps": {
+   "trait": "Unfazeable (Affects Others, Area Effect 10 yd, +150%; Physical Presence/Visible Only, -20%)",
+   "points": 35,
+   "note": "GURPS Basic Set B95 (Unfazeable [15 base]), B102 (Area Effect 10 yd), B107 (Affects Others) with physical presence limitation: followers in sight/10 m ignore Fright Checks and suppression."
+  },
+  "basis": [
+   "Queue rank 242. Dark Heresy Core Rulebook, PDF p. 112. Prerequisite Iron Discipline. Minions gain immunity to Pinning and Fear whilst in your presence.",
+   "Tier 3 (heroic): Tier 3 talent requiring Iron Discipline and Fellowship 50."
+  ],
+  "omitted": [
+   "Minion command-aura immunity to Fear and Pinning (no multi-unit minion/morale aura in single-duel fight engine)"
+  ]
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Into the Jaws of Hell": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "45a9bbf41ebc9ac88313c1b3721f95e8dbd737b9b8cf477bc6091c113064531e"
+  ],
+  "record": {
+   "name": "Into the Jaws of Hell",
+   "family": "wh40krp_talent",
+   "book": "Deathwatch Core Rulebook",
+   "page": "111",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Minions in the character presence are immune to Fear and Pinning."
+   ],
+   "fields": {
+    "scope": "minions_in_presence",
+    "affects": "fear_and_pinning",
+    "mechanic": "immunity"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Deathwatch Core Rulebook",
+    "name": "Into the Jaws of Hell",
+    "sha256": "45a9bbf41ebc9ac88313c1b3721f95e8dbd737b9b8cf477bc6091c113064531e"
+   }
+  },
+  "gurps": {
+   "trait": "Unfazeable (Affects Others, Area Effect 10 yd, +150%; Physical Presence/Visible Only, -20%)",
+   "points": 35,
+   "note": "GURPS Basic Set B95 (Unfazeable [15 base]), B102 (Area Effect 10 yd), B107 (Affects Others) with physical presence limitation: followers in sight/10 m ignore Fright Checks and suppression."
+  },
+  "basis": [
+   "Queue rank 243. Deathwatch Core Rulebook, PDF p. 111. Prerequisite Iron Discipline. Minions gain immunity to Pinning and Fear whilst in character presence.",
+   "Tier 3 (heroic): Tier 3 talent requiring Iron Discipline and Fellowship 50."
+  ],
+  "omitted": [
+   "Minion command-aura immunity to Fear and Pinning (no multi-unit minion/morale aura in single-duel fight engine)"
+  ]
+ },
+ "wh40krp_talent|Only War Core Rulebook|Into the Jaws of Hell": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "6d3345957ac73f9332bac5d8a4ffcee1e08a9732f5c4a413dc8af01073a05fea"
+  ],
+  "record": {
+   "name": "Into the Jaws of Hell",
+   "family": "wh40krp_talent",
+   "book": "Only War Core Rulebook",
+   "page": "147",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Comrades within 35 ft (10 m) of the leader are immune to Fear and Pinning."
+   ],
+   "fields": {
+    "scope": "comrades_10m",
+    "radius_feet": 35,
+    "affects": "fear_and_pinning",
+    "mechanic": "immunity"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Only War Core Rulebook",
+    "name": "Into the Jaws of Hell",
+    "sha256": "6d3345957ac73f9332bac5d8a4ffcee1e08a9732f5c4a413dc8af01073a05fea"
+   }
+  },
+  "gurps": {
+   "trait": "Unfazeable (Affects Others, Area Effect 10 yd, +150%; Physical Presence/Visible Only, -20%)",
+   "points": 35,
+   "note": "GURPS Basic Set B95 (Unfazeable [15 base]), B102 (Area Effect 10 yd), B107 (Affects Others) with physical presence limitation: followers in sight/10 m ignore Fright Checks and suppression."
+  },
+  "basis": [
+   "Queue rank 244. Only War Core Rulebook, PDF p. 147. Tier 3 talent; prerequisite Iron Discipline, Fellowship 50; aptitudes Fellowship, Leadership. Comrades become immune to Fear and Pinning within 10 metres (~35 ft).",
+   "Tier 3 (heroic): Tier 3 talent requiring Iron Discipline and Fellowship 50."
+  ],
+  "omitted": [
+   "Comrade 10 m command-aura immunity to Fear and Pinning (no Comrade squad unit in single-duel fight engine)"
+  ]
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Into the Jaws of Hell": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "2d9276d982ae1d6ae7208e4f4ed612d4f5af61bbae9072b795197707d97a6503"
+  ],
+  "record": {
+   "name": "Into the Jaws of Hell",
+   "family": "wh40krp_talent",
+   "book": "Rogue Trader Core Rulebook",
+   "page": "101",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Visible followers are immune to Fear and Pinning in personal combat; the vessel gains +5 Morale while the leader is known to be aboard."
+   ],
+   "fields": {
+    "scope": "visible_followers",
+    "affects": "fear_and_pinning",
+    "mechanic": "immunity",
+    "ship_morale_bonus": 5
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Rogue Trader Core Rulebook",
+    "name": "Into the Jaws of Hell",
+    "sha256": "2d9276d982ae1d6ae7208e4f4ed612d4f5af61bbae9072b795197707d97a6503"
+   }
+  },
+  "gurps": {
+   "trait": "Unfazeable (Affects Others, Area Effect 10 yd, +150%; Physical Presence/Visible Only, -20%)",
+   "points": 35,
+   "note": "GURPS Basic Set B95 (Unfazeable [15 base]), B102 (Area Effect 10 yd), B107 (Affects Others) with physical presence limitation: followers in sight/10 m ignore Fright Checks and suppression."
+  },
+  "basis": [
+   "Queue rank 245. Rogue Trader Core Rulebook, PDF p. 101. Prerequisite Iron Discipline. Followers visible to the Explorer are immune to Fear and Pinning in personal combat; ship gains +5 Morale while he is known to be aboard.",
+   "Tier 3 (heroic): Tier 3 talent requiring Iron Discipline and Fellowship 50."
+  ],
+  "omitted": [
+   "Follower command-aura immunity to Fear and Pinning (no multi-unit follower/morale aura in single-duel fight engine)",
+   "Strategic voidship +5 Morale bonus while aboard"
+  ]
+ }
+}

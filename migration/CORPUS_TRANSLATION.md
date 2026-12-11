@@ -881,11 +881,32 @@ Sixteen ranked 40K gear entries from `tr-40k-gear-queue.json` are bound in
   handedness, and Jamming state in `omitted`.
   [Synskin and utility gear tests](../tests/test_40k_synskin_and_utility_gear.py)
 
+## 40K fortitude and resolve talents
+
+Twenty-five ranked 40K talent entries from `tr-40k-talents-queue.json` are
+bound in [40k-fortitude-and-resolve-talents.json](../scripts/importers/data/translated/40k-fortitude-and-resolve-talents.json):
+
+- **Strong Minded** (ranks 456–460, all five core rulebooks): binds passive
+  `test_reroll.psychic_mind` in Python and Rust (GURPS Mind Shield 2, 8 pts);
+  non-d100 3.5e Will-save reroll stays open.
+- **Sound Constitution** (ranks 431–435, all five core rulebooks): noncombat
+  `background` records (`+5` max HP per rank at 4–6 HP/Wound; GURPS Extra HP
+  +1, 2 pts; edition stack caps preserved).
+- **Iron Jaw** (ranks 251–255, all five core rulebooks): noncombat
+  `test_modifier` records (Toughness/Fortitude check to shrug off Stunned;
+  GURPS Hard to Subdue 2, 4 pts).
+- **Iron Discipline** (ranks 246–250, all five core rulebooks) and **Into the
+  Jaws of Hell** (ranks 241–245, all five core rulebooks): noncombat `social`
+  command-aura records preserving edition differences (BC Heretic exclusion,
+  OW Comrade double-roll/10 m aura, RT WPB cap, boarding Command `+10`, and
+  `+5` voidship Morale).
+  [Fortitude and resolve talent tests](../tests/test_40k_fortitude_resolve_talents.py)
+
 ## Current queue coverage
 
-These batches cover 214 of the 2,763 distinct saved keys. There are 2,549
+These batches cover 239 of the 2,763 distinct saved keys. There are 2,524
 keys outside these batches, including the two original partial drafts.
-Of these 214 source-bound entries, 134 have an open mechanic recorded in
+Of these 239 source-bound entries, 159 have an open mechanic recorded in
 their receipts. The other 80 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
@@ -898,8 +919,8 @@ installed and tested part remains available to the fight or scene loader.
 | 40K arms and armour | 493 | 44 | 449 |
 | 40K gear | 275 | 55 | 220 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
-| 40K talents | 549 | 71 | 478 |
+| 40K talents | 549 | 96 | 453 |
 | D&D 5e | 423 | 10 | 413 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **214** | **2,549** |
+| **Total** | **2,763** | **239** | **2,524** |
