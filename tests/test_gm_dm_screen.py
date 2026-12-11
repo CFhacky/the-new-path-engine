@@ -18,7 +18,15 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts import abilities, gm_dm_screen, gm_scene, gm_tools, skill_check  # noqa: E402
+from scripts import (  # noqa: E402
+    abilities,
+    gm_campaign_inspections,
+    gm_dm_screen,
+    gm_scene,
+    gm_table_tools,
+    gm_tools,
+    skill_check,
+)
 from scripts.importers import translated  # noqa: E402
 
 
@@ -126,14 +134,20 @@ class DmScreenPanelsTests(unittest.TestCase):
             "plan_gm_record",
             "keep_gm_record",
             "inspect_nemesis_npc",
+            "run_gm_workflow",
+            "route_campaign_recovery",
+            "route_campaign_inspection",
         }
         all_tools = (
             explicit_tools
             | {t.__name__ for t in gm_tools.PLANNING_TOOLS}
             | {t.__name__ for t in gm_scene.SCENE_TOOLS}
             | {t.__name__ for t in gm_dm_screen.DM_SCREEN_TOOLS}
+            | {t.__name__ for t in gm_table_tools.TABLE_TOOLS}
+            | {t.__name__ for t in gm_campaign_inspections.individual_inspection_tools()}
         )
         routed_tools = {t for entry in gm_dm_screen.SITUATION_ROUTER for t in entry["tools"]}
+        self.assertEqual(len(all_tools), 78)
         self.assertEqual(sorted(all_tools - routed_tools), [])
 
     def test_lookup_dm_table_filtering_and_search(self):
