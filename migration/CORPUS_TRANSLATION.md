@@ -806,12 +806,32 @@ Fifteen ranked 40K talents from `tr-40k-talents-queue.json` are bound in
   Corruption Point in Black Crusade vs 1 Insanity Point in the other four).
   [Combat and social talent tests](../tests/test_40k_combat_social_talents.py)
 
+## Hardy, Paranoia, Light Sleeper, and Jaded
+
+Seventeen ranked 40K talents from `tr-40k-talents-queue.json` are bound in
+[40k-endurance-awareness-talents.json](../scripts/importers/data/translated/40k-endurance-awareness-talents.json):
+
+- **Hardy** (ranks 207–211, all five core rulebooks): applies
+  `natural_healing_rate=2` (double 3.5e rest recovery, matching Autosanguine)
+  and GURPS Rapid Healing [5] (B79); medical-treatment Lightly Wounded
+  thresholds remain open in the receipts.
+- **Paranoia** (ranks 354–356: BC, OW, RT): applies `+2` untyped `initiative`
+  in Python and Rust and GURPS Danger Sense [15] + Basic Speed +0.25 [5];
+  GM secret Perception rolls for hidden threats remain open in the receipts.
+- **Light Sleeper** (ranks 278–282, all five core rulebooks): noncombat
+  exploration record (`awake_while_asleep=true`) and GURPS Light Sleeper [1]
+  Perk.
+- **Jaded** (ranks 256–259: BC, DH, OW, RT): noncombat social/mental record
+  (`mundane_horror_immune=true`) and GURPS Fearlessness 2 (Mundane horrors
+  only, −20%) [4].
+  [Endurance and awareness talent tests](../tests/test_40k_endurance_awareness_talents.py)
+
 ## Current queue coverage
 
-These batches cover 153 of the 2,763 distinct saved keys. There are 2,610
+These batches cover 170 of the 2,763 distinct saved keys. There are 2,593
 keys outside these batches, including the two original partial drafts.
-Of these 153 source-bound entries, 99 have an open mechanic recorded in
-their receipts. The other 54 have no
+Of these 170 source-bound entries, 107 have an open mechanic recorded in
+their receipts. The other 63 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes
@@ -823,8 +843,8 @@ installed and tested part remains available to the fight or scene loader.
 | 40K arms and armour | 493 | 44 | 449 |
 | 40K gear | 275 | 24 | 251 |
 | 40K psychic powers and adversaries | 386 | 11 | 375 |
-| 40K talents | 549 | 41 | 508 |
+| 40K talents | 549 | 58 | 491 |
 | D&D 5e | 423 | 10 | 413 |
 | Other editions | 341 | 8 | 333 |
 | WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **153** | **2,610** |
+| **Total** | **2,763** | **170** | **2,593** |
