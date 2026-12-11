@@ -33,7 +33,7 @@ class OldWorldArmouryReceipts(unittest.TestCase):
         self.assertEqual(hide["card"]["armor_check_penalty"], -3)
         self.assertEqual(hide["card"]["armor_spell_failure"], 20)
 
-        bt, _ = fight.sheet("hobgoblin+tr-bolt-thrower", {})
+        bt, _ = fight.sheet("hobgoblin+tr-bolt-thrower-from-old-world-armoury-wfrp-gear", {})
         self.assertEqual(bt["card"]["noncombat"]["Bolt Thrower"]["fields"]["crew"], 8)
 
 

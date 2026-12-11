@@ -140,7 +140,7 @@ UNCONVERTED = "allip"
 SHEET = ROOT / "examples" / "characters" / "retsu.json"
 RESPIRATORY = "hobgoblin+tr-rebreather-from-only-war-core-rulebook-wh40krp-gear dire-rat"
 TRANSLATED = [
-    "arik+tr-power-sword troll",
+    "arik+tr-power-sword-from-dark-heresy-core-rulebook-wh40krp-weapon troll",
     "hobgoblin troll+tr-refractor-field-from-only-war-core-rulebook-wh40krp-forcefield",
     "hobgoblin+tr-extra-fingers-or-toes troll",
     "hobgoblin+tr-berserk-charge-from-rogue-trader-core-rulebook-wh40krp-talent dire-rat",
