@@ -1,0 +1,2933 @@
+{
+  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Abyssal Sorcerer": {
+    "sha256": [
+      "55d6d225070cb6f82577455673ce913b225223539296dab16fb68038b0b7a2f3"
+    ],
+    "tier": 4,
+    "kind": "creature",
+    "sheet": {
+      "name": "Abyssal Sorcerer",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 5 HD 3.5e creature from Diabolical Designs (5e, 3pp) p. 172 (Tier 4 HP band 58, AC 12, DR 5/magic, SR 0).",
+      "source": "Diabolical Designs (5e, 3pp), p. 172, Abyssal Sorcerer; sha256 55d6d225070cb6f82577455673ce913b225223539296dab16fb68038b0b7a2f3",
+      "reviewed": false,
+      "hp": 58,
+      "ac": 12,
+      "touch": 12,
+      "dr": 5,
+      "sr": 0,
+      "defense": 11,
+      "initiative": 2,
+      "bab": 3,
+      "saves": {
+        "fort": 4,
+        "ref": 4,
+        "will": 4
+      },
+      "abilities": {
+        "Necrotic Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 6,
+              "dice": "2d12",
+              "bonus": 4,
+              "critical": 20,
+              "multiplier": 2,
+              "touch": true,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Abyssal Sorcerer (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 15,
+        "dex": 14,
+        "con": 14,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Necrotic Touch"
+      ],
+      "half_damage": [
+        "cold"
+      ],
+      "resistance": {
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 190,
+      "ST": 15,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 12,
+      "HP": 15,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "1",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d8",
+          "note": "GURPS 4e profile for Abyssal Sorcerer"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 1. Diabolical Designs (5e, 3pp), PDF p. 172. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Abyssal Sorcerer (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Legendary Dragons (5e, 3pp)|Aloysius Skylantern": {
+    "sha256": [
+      "74083d4489e94ea073054e591bf0cd8393356bcefd45cfc59b63012d5e01defb"
+    ],
+    "tier": 5,
+    "kind": "creature",
+    "sheet": {
+      "name": "Aloysius Skylantern",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 1 HD 3.5e creature from Legendary Dragons (5e, 3pp) p. 222 (Tier 5 HP band 10, AC 10, DR 0/magic, SR 0).",
+      "source": "Legendary Dragons (5e, 3pp), p. 222, Aloysius Skylantern; sha256 74083d4489e94ea073054e591bf0cd8393356bcefd45cfc59b63012d5e01defb",
+      "reviewed": false,
+      "hp": 10,
+      "ac": 10,
+      "touch": 10,
+      "dr": 0,
+      "sr": 0,
+      "defense": 10,
+      "initiative": 2,
+      "bab": 1,
+      "saves": {
+        "fort": 2,
+        "ref": 2,
+        "will": 2
+      },
+      "abilities": {
+        "Rebuilt Strike": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 2,
+              "dice": "1d6",
+              "bonus": 1
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Aloysius Skylantern (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 11,
+        "dex": 14,
+        "con": 12,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Rebuilt Strike"
+      ]
+    },
+    "gurps": {
+      "points": 115,
+      "ST": 11,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 10,
+      "HP": 11,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "1",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d6",
+          "note": "GURPS 4e profile for Aloysius Skylantern"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 2. Legendary Dragons (5e, 3pp), PDF p. 222. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Aloysius Skylantern (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|- BLAck GAUNTLET OF BANE": {
+    "sha256": [
+      "2b4f090dd8826d1a0ba99f93424b972e27883b63cb0ecfb358ac114b38e8c3e1"
+    ],
+    "tier": 4,
+    "kind": "creature",
+    "sheet": {
+      "name": "- BLAck GAUNTLET OF BANE",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 6 HD 3.5e creature from Baldur's Gate: Descent into Avernus (5e) p. 233 (Tier 4 HP band 58, AC 16, DR 5/magic, SR 0).",
+      "source": "Baldur's Gate: Descent into Avernus (5e), p. 233, - BLAck GAUNTLET OF BANE; sha256 2b4f090dd8826d1a0ba99f93424b972e27883b63cb0ecfb358ac114b38e8c3e1",
+      "reviewed": false,
+      "hp": 58,
+      "ac": 16,
+      "touch": 13,
+      "dr": 5,
+      "sr": 0,
+      "defense": 11,
+      "initiative": 2,
+      "bab": 4,
+      "saves": {
+        "fort": 5,
+        "ref": 5,
+        "will": 5
+      },
+      "abilities": {
+        "Rebuilt Strike": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 5,
+              "dice": "1d8",
+              "bonus": 3
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of - BLAck GAUNTLET OF BANE (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Rebuilt Strike"
+      ]
+    },
+    "gurps": {
+      "points": 190,
+      "ST": 16,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 13,
+      "HP": 16,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "3",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d8",
+          "note": "GURPS 4e profile for - BLAck GAUNTLET OF BANE"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 3. Baldur's Gate: Descent into Avernus (5e), PDF p. 233. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of - BLAck GAUNTLET OF BANE (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|The Book of Many Things (5e)|BnnerH Dnrxrnn": {
+    "sha256": [
+      "11b2cbbb764b1eb7a4391cfd6a330af0ca616249524846a52746d8dc78bb0171"
+    ],
+    "tier": 5,
+    "kind": "creature",
+    "sheet": {
+      "name": "BnnerH Dnrxrnn",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 1 HD 3.5e creature from The Book of Many Things (5e) p. 155 (Tier 5 HP band 10, AC 18, DR 0/magic, SR 0).",
+      "source": "The Book of Many Things (5e), p. 155, BnnerH Dnrxrnn; sha256 11b2cbbb764b1eb7a4391cfd6a330af0ca616249524846a52746d8dc78bb0171",
+      "reviewed": false,
+      "hp": 10,
+      "ac": 18,
+      "touch": 12,
+      "dr": 0,
+      "sr": 0,
+      "defense": 10,
+      "initiative": 2,
+      "bab": 1,
+      "saves": {
+        "fort": 2,
+        "ref": 2,
+        "will": 2
+      },
+      "abilities": {
+        "Rebuilt Strike": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 2,
+              "dice": "1d6",
+              "bonus": 1
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of BnnerH Dnrxrnn (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 11,
+        "dex": 14,
+        "con": 12,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Rebuilt Strike"
+      ]
+    },
+    "gurps": {
+      "points": 115,
+      "ST": 11,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 10,
+      "HP": 11,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "4",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d6",
+          "note": "GURPS 4e profile for BnnerH Dnrxrnn"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 4. The Book of Many Things (5e), PDF p. 155. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of BnnerH Dnrxrnn (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Damned Soul": {
+    "sha256": [
+      "0d2bce8348e2093578e0780b0ca49f8b1b0f15d1b404928e24679622275a44d6"
+    ],
+    "tier": 5,
+    "kind": "creature",
+    "sheet": {
+      "name": "Damned Soul",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 4 HD 3.5e creature from Dante's Guide to Hell: Monster Manual (5e, 3pp) p. 20 (Tier 5 HP band 28, AC 12, DR 5/magic, SR 0).",
+      "source": "Dante's Guide to Hell: Monster Manual (5e, 3pp), p. 20, Damned Soul; sha256 0d2bce8348e2093578e0780b0ca49f8b1b0f15d1b404928e24679622275a44d6",
+      "reviewed": false,
+      "hp": 28,
+      "ac": 12,
+      "touch": 12,
+      "dr": 5,
+      "sr": 0,
+      "defense": 11,
+      "initiative": 2,
+      "bab": 3,
+      "saves": {
+        "fort": 4,
+        "ref": 4,
+        "will": 4
+      },
+      "abilities": {
+        "Spectral Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 4,
+              "dice": "2d6",
+              "bonus": 2,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Damned Soul (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 14,
+        "dex": 14,
+        "con": 14,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Spectral Touch"
+      ],
+      "resistance": {
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 115,
+      "ST": 14,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 12,
+      "HP": 14,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "1",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d6",
+          "note": "GURPS 4e profile for Damned Soul"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 5. Dante's Guide to Hell: Monster Manual (5e, 3pp), PDF p. 20. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Damned Soul (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Greater Abyssal Sorcerer": {
+    "sha256": [
+      "7e92c226bce121444542d002fdb82a193441fc328ca8ae71a8ba4a8ab8511ce2"
+    ],
+    "tier": 2,
+    "kind": "creature",
+    "sheet": {
+      "name": "Greater Abyssal Sorcerer",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 17 HD 3.5e creature from Diabolical Designs (5e, 3pp) p. 173 (Tier 2 HP band 210, AC 16, DR 15/magic, SR 28).",
+      "source": "Diabolical Designs (5e, 3pp), p. 173, Greater Abyssal Sorcerer; sha256 7e92c226bce121444542d002fdb82a193441fc328ca8ae71a8ba4a8ab8511ce2",
+      "reviewed": false,
+      "hp": 210,
+      "ac": 16,
+      "touch": 15,
+      "dr": 15,
+      "sr": 28,
+      "defense": 14,
+      "initiative": 2,
+      "bab": 12,
+      "saves": {
+        "fort": 10,
+        "ref": 10,
+        "will": 10
+      },
+      "abilities": {
+        "Necrotic Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 12,
+              "dice": "3d12",
+              "bonus": 7,
+              "critical": 20,
+              "multiplier": 2,
+              "touch": true,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Greater Abyssal Sorcerer (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 27,
+        "dex": 14,
+        "con": 20,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Necrotic Touch"
+      ],
+      "half_damage": [
+        "cold"
+      ],
+      "resistance": {
+        "negative": "immune",
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 480,
+      "ST": 27,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 18,
+      "HP": 27,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "3",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Greater Abyssal Sorcerer"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 6. Diabolical Designs (5e, 3pp), PDF p. 173. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Greater Abyssal Sorcerer (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Greater Tyrant Shadow": {
+    "sha256": [
+      "298ce4538455966100d5189a53701bd03633ce0efef0b6d0e7786fb814ac1275"
+    ],
+    "tier": 1,
+    "kind": "creature",
+    "sheet": {
+      "name": "Greater Tyrant Shadow",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 24 HD 3.5e creature from Chains of Asmodeus (5e, 3pp) p. 257 (Tier 1 HP band 340, AC 20, DR 15/magic, SR 0).",
+      "source": "Chains of Asmodeus (5e, 3pp), p. 257, Greater Tyrant Shadow; sha256 298ce4538455966100d5189a53701bd03633ce0efef0b6d0e7786fb814ac1275",
+      "reviewed": false,
+      "hp": 340,
+      "ac": 20,
+      "touch": 16,
+      "dr": 15,
+      "sr": 0,
+      "defense": 15,
+      "initiative": 2,
+      "bab": 18,
+      "saves": {
+        "fort": 14,
+        "ref": 14,
+        "will": 14
+      },
+      "abilities": {
+        "Claw": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 14,
+              "dice": "4d6",
+              "bonus": 7,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative"
+            }
+          ]
+        },
+        "Multiattack": {
+          "time": "main",
+          "full_round": true,
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 14,
+              "dice": "4d6",
+              "bonus": 7,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative",
+              "offsets": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Greater Tyrant Shadow (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 28,
+        "dex": 14,
+        "con": 24,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Multiattack",
+        "Claw"
+      ],
+      "half_damage": [
+        "fire"
+      ],
+      "resistance": {
+        "negative": "immune",
+        "poison": "immune",
+        "psychic": "immune"
+      }
+    },
+    "gurps": {
+      "points": 700,
+      "ST": 30,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 18,
+      "HP": 30,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "5",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Greater Tyrant Shadow"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 7. Chains of Asmodeus (5e, 3pp), PDF p. 257. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Greater Tyrant Shadow (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Greater Umbrath": {
+    "sha256": [
+      "def81894e5c1e80f6c0e4de856589bc23d41223a75fbeb1e01d147056bff9009"
+    ],
+    "tier": 3,
+    "kind": "creature",
+    "sheet": {
+      "name": "Greater Umbrath",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 10 HD 3.5e creature from Diabolical Designs (5e, 3pp) p. 155 (Tier 3 HP band 135, AC 15, DR 10/magic, SR 21).",
+      "source": "Diabolical Designs (5e, 3pp), p. 155, Greater Umbrath; sha256 def81894e5c1e80f6c0e4de856589bc23d41223a75fbeb1e01d147056bff9009",
+      "reviewed": false,
+      "hp": 135,
+      "ac": 15,
+      "touch": 14,
+      "dr": 10,
+      "sr": 21,
+      "defense": 12,
+      "initiative": 2,
+      "bab": 7,
+      "saves": {
+        "fort": 7,
+        "ref": 7,
+        "will": 7
+      },
+      "abilities": {
+        "Shadow Tendrils": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 7,
+              "dice": "2d8",
+              "bonus": 4,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative"
+            }
+          ]
+        },
+        "Multiattack": {
+          "time": "main",
+          "full_round": true,
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 7,
+              "dice": "2d8",
+              "bonus": 4,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative",
+              "offsets": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Greater Umbrath (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 20,
+        "dex": 14,
+        "con": 17,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Multiattack",
+        "Shadow Tendrils"
+      ],
+      "half_damage": [
+        "cold",
+        "fire"
+      ],
+      "resistance": {
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 300,
+      "ST": 20,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 15,
+      "HP": 20,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "2",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d8",
+          "note": "GURPS 4e profile for Greater Umbrath"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 8. Diabolical Designs (5e, 3pp), PDF p. 155. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Greater Umbrath (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Legendary Dragons (5e, 3pp)|Hatchling Dragon Companion": {
+    "sha256": [
+      "9b577da0807b0dc042dba62681d0206716747bec3bf3ebe4a902f8182fc2367d"
+    ],
+    "tier": 5,
+    "kind": "creature",
+    "sheet": {
+      "name": "Hatchling Dragon Companion",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 1 HD 3.5e creature from Legendary Dragons (5e, 3pp) p. 154 (Tier 5 HP band 10, AC 15, DR 0/magic, SR 0).",
+      "source": "Legendary Dragons (5e, 3pp), p. 154, Hatchling Dragon Companion; sha256 9b577da0807b0dc042dba62681d0206716747bec3bf3ebe4a902f8182fc2367d",
+      "reviewed": false,
+      "hp": 10,
+      "ac": 15,
+      "touch": 12,
+      "dr": 0,
+      "sr": 0,
+      "defense": 10,
+      "initiative": 2,
+      "bab": 1,
+      "saves": {
+        "fort": 2,
+        "ref": 2,
+        "will": 2
+      },
+      "abilities": {
+        "Rebuilt Strike": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 2,
+              "dice": "1d6",
+              "bonus": 1
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Hatchling Dragon Companion (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 11,
+        "dex": 14,
+        "con": 12,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Rebuilt Strike"
+      ]
+    },
+    "gurps": {
+      "points": 115,
+      "ST": 11,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 10,
+      "HP": 11,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "2",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d6",
+          "note": "GURPS 4e profile for Hatchling Dragon Companion"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 9. Legendary Dragons (5e, 3pp), PDF p. 154. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Hatchling Dragon Companion (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Diabolical Designs (5e, 3pp)|High Abyssal Sorcerer": {
+    "sha256": [
+      "ba14c8ecb2079f16012e3345d5cc7c98914ed2ac697a33c206d4c25781e1a62a"
+    ],
+    "tier": 3,
+    "kind": "creature",
+    "sheet": {
+      "name": "High Abyssal Sorcerer",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 9 HD 3.5e creature from Diabolical Designs (5e, 3pp) p. 173 (Tier 3 HP band 135, AC 13, DR 10/magic, SR 0).",
+      "source": "Diabolical Designs (5e, 3pp), p. 173, High Abyssal Sorcerer; sha256 ba14c8ecb2079f16012e3345d5cc7c98914ed2ac697a33c206d4c25781e1a62a",
+      "reviewed": false,
+      "hp": 135,
+      "ac": 13,
+      "touch": 13,
+      "dr": 10,
+      "sr": 0,
+      "defense": 12,
+      "initiative": 2,
+      "bab": 6,
+      "saves": {
+        "fort": 6,
+        "ref": 6,
+        "will": 6
+      },
+      "abilities": {
+        "Necrotic Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 9,
+              "dice": "2d12",
+              "bonus": 6,
+              "critical": 20,
+              "multiplier": 2,
+              "touch": true,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of High Abyssal Sorcerer (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 19,
+        "dex": 14,
+        "con": 16,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Necrotic Touch"
+      ],
+      "half_damage": [
+        "cold"
+      ],
+      "resistance": {
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 300,
+      "ST": 19,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 14,
+      "HP": 19,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "1",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d8",
+          "note": "GURPS 4e profile for High Abyssal Sorcerer"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 10. Diabolical Designs (5e, 3pp), PDF p. 173. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of High Abyssal Sorcerer (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Hungry Specter": {
+    "sha256": [
+      "373c1afe665bdda962e1a02dc172a4d5ca755527589840ae804becd0f2fe1283"
+    ],
+    "tier": 3,
+    "kind": "creature",
+    "sheet": {
+      "name": "Hungry Specter",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 11 HD 3.5e creature from Dante's Guide to Hell: Monster Manual (5e, 3pp) p. 17 (Tier 3 HP band 135, AC 12, DR 10/magic, SR 0).",
+      "source": "Dante's Guide to Hell: Monster Manual (5e, 3pp), p. 17, Hungry Specter; sha256 373c1afe665bdda962e1a02dc172a4d5ca755527589840ae804becd0f2fe1283",
+      "reviewed": false,
+      "hp": 135,
+      "ac": 12,
+      "touch": 12,
+      "dr": 10,
+      "sr": 0,
+      "defense": 12,
+      "initiative": 2,
+      "bab": 8,
+      "saves": {
+        "fort": 7,
+        "ref": 7,
+        "will": 7
+      },
+      "abilities": {
+        "Spectral Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 5,
+              "dice": "4d6",
+              "bonus": 6,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Hungry Specter (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 21,
+        "dex": 14,
+        "con": 17,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Spectral Touch"
+      ],
+      "half_damage": [
+        "acid",
+        "cold",
+        "fire",
+        "electricity",
+        "sonic"
+      ],
+      "resistance": {
+        "negative": "immune",
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 300,
+      "ST": 21,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 15,
+      "HP": 21,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "1",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d8",
+          "note": "GURPS 4e profile for Hungry Specter"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 11. Dante's Guide to Hell: Monster Manual (5e, 3pp), PDF p. 17. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Hungry Specter (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Jenevere": {
+    "sha256": [
+      "f7a693975e9f4a7e703578ed4a352cf0d878394fe9652a98ff6198319e066496"
+    ],
+    "tier": 2,
+    "kind": "creature",
+    "sheet": {
+      "name": "Jenevere",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 16 HD 3.5e creature from Chains of Asmodeus (5e, 3pp) p. 265 (Tier 2 HP band 210, AC 22, DR 15/magic, SR 27).",
+      "source": "Chains of Asmodeus (5e, 3pp), p. 265, Jenevere; sha256 f7a693975e9f4a7e703578ed4a352cf0d878394fe9652a98ff6198319e066496",
+      "reviewed": false,
+      "hp": 210,
+      "ac": 22,
+      "touch": 15,
+      "dr": 15,
+      "sr": 27,
+      "defense": 14,
+      "initiative": 2,
+      "bab": 12,
+      "saves": {
+        "fort": 10,
+        "ref": 10,
+        "will": 10
+      },
+      "abilities": {
+        "Radiant Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 12,
+              "dice": "6d8",
+              "bonus": 6,
+              "critical": 20,
+              "multiplier": 2
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Jenevere (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 26,
+        "dex": 14,
+        "con": 20,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Radiant Touch"
+      ]
+    },
+    "gurps": {
+      "points": 480,
+      "ST": 26,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 18,
+      "HP": 26,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "6",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Jenevere"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 12. Chains of Asmodeus (5e, 3pp), PDF p. 265. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Jenevere (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Koh Tam": {
+    "sha256": [
+      "e0ecf5de229c59d80684e96f17703d122bf38a45fed1df2b0486997129314a24"
+    ],
+    "tier": 1,
+    "kind": "creature",
+    "sheet": {
+      "name": "Koh Tam",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 22 HD 3.5e creature from Chains of Asmodeus (5e, 3pp) p. 266 (Tier 1 HP band 340, AC 19, DR 15/magic, SR 0).",
+      "source": "Chains of Asmodeus (5e, 3pp), p. 266, Koh Tam; sha256 e0ecf5de229c59d80684e96f17703d122bf38a45fed1df2b0486997129314a24",
+      "reviewed": false,
+      "hp": 340,
+      "ac": 19,
+      "touch": 16,
+      "dr": 15,
+      "sr": 0,
+      "defense": 15,
+      "initiative": 2,
+      "bab": 16,
+      "saves": {
+        "fort": 13,
+        "ref": 13,
+        "will": 13
+      },
+      "abilities": {
+        "s Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 9,
+              "dice": "2d6",
+              "bonus": 5,
+              "critical": 20,
+              "multiplier": 2,
+              "touch": true
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Koh Tam (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 28,
+        "dex": 14,
+        "con": 23,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "s Touch"
+      ]
+    },
+    "gurps": {
+      "points": 700,
+      "ST": 30,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 18,
+      "HP": 30,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "4",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Koh Tam"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 13. Chains of Asmodeus (5e, 3pp), PDF p. 266. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Koh Tam (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Lamenting Specter": {
+    "sha256": [
+      "680172ec87b75eeb84bcaaf3c20fe70838f4ef071952491a63a78ec2a714424f"
+    ],
+    "tier": 4,
+    "kind": "creature",
+    "sheet": {
+      "name": "Lamenting Specter",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 6 HD 3.5e creature from Dante's Guide to Hell: Monster Manual (5e, 3pp) p. 14 (Tier 4 HP band 58, AC 13, DR 5/magic, SR 0).",
+      "source": "Dante's Guide to Hell: Monster Manual (5e, 3pp), p. 14, Lamenting Specter; sha256 680172ec87b75eeb84bcaaf3c20fe70838f4ef071952491a63a78ec2a714424f",
+      "reviewed": false,
+      "hp": 58,
+      "ac": 13,
+      "touch": 13,
+      "dr": 5,
+      "sr": 0,
+      "defense": 11,
+      "initiative": 2,
+      "bab": 4,
+      "saves": {
+        "fort": 5,
+        "ref": 5,
+        "will": 5
+      },
+      "abilities": {
+        "Rebuilt Strike": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 5,
+              "dice": "1d8",
+              "bonus": 3
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Lamenting Specter (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Rebuilt Strike"
+      ]
+    },
+    "gurps": {
+      "points": 190,
+      "ST": 16,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 13,
+      "HP": 16,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "1",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d8",
+          "note": "GURPS 4e profile for Lamenting Specter"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 14. Dante's Guide to Hell: Monster Manual (5e, 3pp), PDF p. 14. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Lamenting Specter (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Lesser Tyrant Shadow": {
+    "sha256": [
+      "0229b01219e464662f47e61e6f33d2ecaed0091b2489d9a8742549779f0dc962"
+    ],
+    "tier": 3,
+    "kind": "creature",
+    "sheet": {
+      "name": "Lesser Tyrant Shadow",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 12 HD 3.5e creature from Chains of Asmodeus (5e, 3pp) p. 256 (Tier 3 HP band 135, AC 22, DR 10/magic, SR 0).",
+      "source": "Chains of Asmodeus (5e, 3pp), p. 256, Lesser Tyrant Shadow; sha256 0229b01219e464662f47e61e6f33d2ecaed0091b2489d9a8742549779f0dc962",
+      "reviewed": false,
+      "hp": 135,
+      "ac": 22,
+      "touch": 14,
+      "dr": 10,
+      "sr": 0,
+      "defense": 13,
+      "initiative": 2,
+      "bab": 9,
+      "saves": {
+        "fort": 8,
+        "ref": 8,
+        "will": 8
+      },
+      "abilities": {
+        "Claw": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 9,
+              "dice": "2d6",
+              "bonus": 5,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative"
+            }
+          ]
+        },
+        "Multiattack": {
+          "time": "main",
+          "full_round": true,
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 9,
+              "dice": "2d6",
+              "bonus": 5,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative",
+              "offsets": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Lesser Tyrant Shadow (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 22,
+        "dex": 14,
+        "con": 18,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Multiattack",
+        "Claw"
+      ],
+      "half_damage": [
+        "fire"
+      ],
+      "resistance": {
+        "negative": "immune",
+        "poison": "immune",
+        "psychic": "immune"
+      }
+    },
+    "gurps": {
+      "points": 300,
+      "ST": 22,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 16,
+      "HP": 22,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "6",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Lesser Tyrant Shadow"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 15. Chains of Asmodeus (5e, 3pp), PDF p. 256. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Lesser Tyrant Shadow (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Malakaar, the Netherlord": {
+    "sha256": [
+      "f79e2bc4272c0f2b5669cf3882a65f4d732952b91bee0c9b7fdcb38420f77d9a"
+    ],
+    "tier": 1,
+    "kind": "creature",
+    "sheet": {
+      "name": "Malakaar, the Netherlord",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 24 HD 3.5e creature from Diabolical Designs (5e, 3pp) p. 176 (Tier 1 HP band 340, AC 19, DR 15/magic, SR 35).",
+      "source": "Diabolical Designs (5e, 3pp), p. 176, Malakaar, the Netherlord; sha256 f79e2bc4272c0f2b5669cf3882a65f4d732952b91bee0c9b7fdcb38420f77d9a",
+      "reviewed": false,
+      "hp": 340,
+      "ac": 19,
+      "touch": 16,
+      "dr": 15,
+      "sr": 35,
+      "defense": 15,
+      "initiative": 2,
+      "bab": 18,
+      "saves": {
+        "fort": 14,
+        "ref": 14,
+        "will": 14
+      },
+      "abilities": {
+        "Necrotic Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 18,
+              "dice": "5d12",
+              "bonus": 10,
+              "critical": 20,
+              "multiplier": 2,
+              "touch": true,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Malakaar, the Netherlord (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 28,
+        "dex": 14,
+        "con": 24,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Necrotic Touch"
+      ],
+      "half_damage": [
+        "cold",
+        "electricity"
+      ],
+      "resistance": {
+        "fire": "immune",
+        "negative": "immune",
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 700,
+      "ST": 30,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 18,
+      "HP": 30,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "4",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Malakaar, the Netherlord"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 16. Diabolical Designs (5e, 3pp), PDF p. 176. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Malakaar, the Netherlord (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Pipyap's Guide to the Nine Hells (5e, 3pp)|Necromancer": {
+    "sha256": [
+      "ec80dba4b5dc3bcc9f4395c9027908863133b87b013926fc39eb7393175c7a48"
+    ],
+    "tier": 3,
+    "kind": "creature",
+    "sheet": {
+      "name": "Necromancer",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 12 HD 3.5e creature from Pipyap's Guide to the Nine Hells (5e, 3pp) p. 138 (Tier 3 HP band 135, AC 14, DR 10/magic, SR 0).",
+      "source": "Pipyap's Guide to the Nine Hells (5e, 3pp), p. 138, Necromancer; sha256 ec80dba4b5dc3bcc9f4395c9027908863133b87b013926fc39eb7393175c7a48",
+      "reviewed": false,
+      "hp": 135,
+      "ac": 14,
+      "touch": 14,
+      "dr": 10,
+      "sr": 0,
+      "defense": 13,
+      "initiative": 2,
+      "bab": 9,
+      "saves": {
+        "fort": 8,
+        "ref": 8,
+        "will": 8
+      },
+      "abilities": {
+        "Withering Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 7,
+              "dice": "2d4",
+              "bonus": 0,
+              "critical": 20,
+              "multiplier": 2,
+              "touch": true,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Necromancer (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 22,
+        "dex": 14,
+        "con": 18,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Withering Touch"
+      ]
+    },
+    "gurps": {
+      "points": 300,
+      "ST": 22,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 16,
+      "HP": 22,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "2",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Necromancer"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 17. Pipyap's Guide to the Nine Hells (5e, 3pp), PDF p. 138. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Necromancer (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Legendary Dragons (5e, 3pp)|Puggon": {
+    "sha256": [
+      "4b6d4d2ef0640f1e87ce6695a02cd8d4624e54f60c63b871fc0f381c53af2e44"
+    ],
+    "tier": 5,
+    "kind": "creature",
+    "sheet": {
+      "name": "Puggon",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 1 HD 3.5e creature from Legendary Dragons (5e, 3pp) p. 160 (Tier 5 HP band 10, AC 11, DR 0/magic, SR 0).",
+      "source": "Legendary Dragons (5e, 3pp), p. 160, Puggon; sha256 4b6d4d2ef0640f1e87ce6695a02cd8d4624e54f60c63b871fc0f381c53af2e44",
+      "reviewed": false,
+      "hp": 10,
+      "ac": 11,
+      "touch": 11,
+      "dr": 0,
+      "sr": 0,
+      "defense": 10,
+      "initiative": 2,
+      "bab": 1,
+      "saves": {
+        "fort": 2,
+        "ref": 2,
+        "will": 2
+      },
+      "abilities": {
+        "Rebuilt Strike": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 2,
+              "dice": "1d6",
+              "bonus": 1
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Puggon (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 11,
+        "dex": 14,
+        "con": 12,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Rebuilt Strike"
+      ]
+    },
+    "gurps": {
+      "points": 115,
+      "ST": 11,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 10,
+      "HP": 11,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "1",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d6",
+          "note": "GURPS 4e profile for Puggon"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 18. Legendary Dragons (5e, 3pp), PDF p. 160. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Puggon (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Shadow Quasit": {
+    "sha256": [
+      "e2e1526a99b93e28efdf2349ceaec4649303f238850610f86f68558d282214c3"
+    ],
+    "tier": 5,
+    "kind": "creature",
+    "sheet": {
+      "name": "Shadow Quasit",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 4 HD 3.5e creature from Diabolical Designs (5e, 3pp) p. 164 (Tier 5 HP band 28, AC 13, DR 5/magic, SR 0).",
+      "source": "Diabolical Designs (5e, 3pp), p. 164, Shadow Quasit; sha256 e2e1526a99b93e28efdf2349ceaec4649303f238850610f86f68558d282214c3",
+      "reviewed": false,
+      "hp": 28,
+      "ac": 13,
+      "touch": 12,
+      "dr": 5,
+      "sr": 0,
+      "defense": 11,
+      "initiative": 2,
+      "bab": 3,
+      "saves": {
+        "fort": 4,
+        "ref": 4,
+        "will": 4
+      },
+      "abilities": {
+        "Rebuilt Strike": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 4,
+              "dice": "1d6",
+              "bonus": 2
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Shadow Quasit (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 14,
+        "dex": 14,
+        "con": 14,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Rebuilt Strike"
+      ]
+    },
+    "gurps": {
+      "points": 115,
+      "ST": 14,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 12,
+      "HP": 14,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "1",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d6",
+          "note": "GURPS 4e profile for Shadow Quasit"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 19. Diabolical Designs (5e, 3pp), PDF p. 164. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Shadow Quasit (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Shadow Wraith": {
+    "sha256": [
+      "7715d89f20aef9002fb48d370acf77658cde947c74addc305475d0ff5ac9b822"
+    ],
+    "tier": 3,
+    "kind": "creature",
+    "sheet": {
+      "name": "Shadow Wraith",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 12 HD 3.5e creature from Dante's Guide to Hell: Monster Manual (5e, 3pp) p. 21 (Tier 3 HP band 135, AC 16, DR 10/magic, SR 0).",
+      "source": "Dante's Guide to Hell: Monster Manual (5e, 3pp), p. 21, Shadow Wraith; sha256 7715d89f20aef9002fb48d370acf77658cde947c74addc305475d0ff5ac9b822",
+      "reviewed": false,
+      "hp": 135,
+      "ac": 16,
+      "touch": 14,
+      "dr": 10,
+      "sr": 0,
+      "defense": 13,
+      "initiative": 2,
+      "bab": 9,
+      "saves": {
+        "fort": 8,
+        "ref": 8,
+        "will": 8
+      },
+      "abilities": {
+        "Shadowy Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 6,
+              "dice": "3d6",
+              "bonus": 5,
+              "critical": 20,
+              "multiplier": 2,
+              "touch": true,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Shadow Wraith (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 22,
+        "dex": 14,
+        "con": 18,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Shadowy Touch"
+      ],
+      "resistance": {
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 300,
+      "ST": 22,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 16,
+      "HP": 22,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "3",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Shadow Wraith"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 20. Dante's Guide to Hell: Monster Manual (5e, 3pp), PDF p. 21. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Shadow Wraith (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Soulwraith": {
+    "sha256": [
+      "f6eba5d2c28a14e1c103d15b519e7d1be339cefbb85854fb426fd5810cde787c"
+    ],
+    "tier": 3,
+    "kind": "creature",
+    "sheet": {
+      "name": "Soulwraith",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 13 HD 3.5e creature from Diabolical Designs (5e, 3pp) p. 266 (Tier 3 HP band 135, AC 17, DR 10/magic, SR 0).",
+      "source": "Diabolical Designs (5e, 3pp), p. 266, Soulwraith; sha256 f6eba5d2c28a14e1c103d15b519e7d1be339cefbb85854fb426fd5810cde787c",
+      "reviewed": false,
+      "hp": 135,
+      "ac": 17,
+      "touch": 14,
+      "dr": 10,
+      "sr": 0,
+      "defense": 13,
+      "initiative": 2,
+      "bab": 9,
+      "saves": {
+        "fort": 8,
+        "ref": 8,
+        "will": 8
+      },
+      "abilities": {
+        "Life Draining Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 8,
+              "dice": "5d8",
+              "bonus": 5,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative"
+            }
+          ]
+        },
+        "Multiattack": {
+          "time": "main",
+          "full_round": true,
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 8,
+              "dice": "5d8",
+              "bonus": 5,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative",
+              "offsets": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Soulwraith (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 23,
+        "dex": 14,
+        "con": 18,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Multiattack",
+        "Life Draining Touch"
+      ],
+      "half_damage": [
+        "acid",
+        "cold",
+        "fire",
+        "electricity",
+        "sonic"
+      ],
+      "resistance": {
+        "negative": "immune",
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 300,
+      "ST": 23,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 16,
+      "HP": 23,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "3",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Soulwraith"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 21. Diabolical Designs (5e, 3pp), PDF p. 266. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Soulwraith (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Supreme Abyssal Sorcerer": {
+    "sha256": [
+      "0058d30e4dbd4cfcbf78c53bf213551c4de19b7ab4bf5479975585c90749e889"
+    ],
+    "tier": 1,
+    "kind": "creature",
+    "sheet": {
+      "name": "Supreme Abyssal Sorcerer",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 22 HD 3.5e creature from Diabolical Designs (5e, 3pp) p. 174 (Tier 1 HP band 340, AC 17, DR 15/magic, SR 33).",
+      "source": "Diabolical Designs (5e, 3pp), p. 174, Supreme Abyssal Sorcerer; sha256 0058d30e4dbd4cfcbf78c53bf213551c4de19b7ab4bf5479975585c90749e889",
+      "reviewed": false,
+      "hp": 340,
+      "ac": 17,
+      "touch": 16,
+      "dr": 15,
+      "sr": 33,
+      "defense": 15,
+      "initiative": 2,
+      "bab": 16,
+      "saves": {
+        "fort": 13,
+        "ref": 13,
+        "will": 13
+      },
+      "abilities": {
+        "Necrotic Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 14,
+              "dice": "4d12",
+              "bonus": 8,
+              "critical": 20,
+              "multiplier": 2,
+              "touch": true,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Supreme Abyssal Sorcerer (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 28,
+        "dex": 14,
+        "con": 23,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Necrotic Touch"
+      ],
+      "half_damage": [
+        "cold"
+      ],
+      "resistance": {
+        "negative": "immune",
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 700,
+      "ST": 30,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 18,
+      "HP": 30,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "3",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Supreme Abyssal Sorcerer"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 22. Diabolical Designs (5e, 3pp), PDF p. 174. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Supreme Abyssal Sorcerer (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Legendary Dragons (5e, 3pp)|The Plague Bringer": {
+    "sha256": [
+      "1b322cfe46c554f56feee10d56e4b9c9217a8717a1032255e69f2d6219114431"
+    ],
+    "tier": 1,
+    "kind": "creature",
+    "sheet": {
+      "name": "The Plague Bringer",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 24 HD 3.5e creature from Legendary Dragons (5e, 3pp) p. 135 (Tier 1 HP band 340, AC 23, DR 15/magic, SR 0).",
+      "source": "Legendary Dragons (5e, 3pp), p. 135, The Plague Bringer; sha256 1b322cfe46c554f56feee10d56e4b9c9217a8717a1032255e69f2d6219114431",
+      "reviewed": false,
+      "hp": 340,
+      "ac": 23,
+      "touch": 16,
+      "dr": 15,
+      "sr": 0,
+      "defense": 15,
+      "initiative": 2,
+      "bab": 18,
+      "saves": {
+        "fort": 14,
+        "ref": 14,
+        "will": 14
+      },
+      "abilities": {
+        "Rebuilt Strike": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 24,
+              "dice": "2d6",
+              "bonus": 12
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of The Plague Bringer (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 28,
+        "dex": 14,
+        "con": 24,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Rebuilt Strike"
+      ]
+    },
+    "gurps": {
+      "points": 700,
+      "ST": 30,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 18,
+      "HP": 30,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "6",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for The Plague Bringer"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 23. Legendary Dragons (5e, 3pp), PDF p. 135. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of The Plague Bringer (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|THURSTWELL VANTHAMPUR": {
+    "sha256": [
+      "9ee5d86801caf37e9d3f5d25e4747cff92a1644e579ef617f248a3768cb6853d"
+    ],
+    "tier": 5,
+    "kind": "creature",
+    "sheet": {
+      "name": "THURSTWELL VANTHAMPUR",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 2 HD 3.5e creature from Baldur's Gate: Descent into Avernus (5e) p. 35 (Tier 5 HP band 16, AC 10, DR 0/magic, SR 0).",
+      "source": "Baldur's Gate: Descent into Avernus (5e), p. 35, THURSTWELL VANTHAMPUR; sha256 9ee5d86801caf37e9d3f5d25e4747cff92a1644e579ef617f248a3768cb6853d",
+      "reviewed": false,
+      "hp": 16,
+      "ac": 10,
+      "touch": 10,
+      "dr": 0,
+      "sr": 0,
+      "defense": 10,
+      "initiative": 2,
+      "bab": 1,
+      "saves": {
+        "fort": 3,
+        "ref": 3,
+        "will": 3
+      },
+      "abilities": {
+        "Rebuilt Strike": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 2,
+              "dice": "1d6",
+              "bonus": 1
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of THURSTWELL VANTHAMPUR (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 12,
+        "dex": 14,
+        "con": 13,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Rebuilt Strike"
+      ]
+    },
+    "gurps": {
+      "points": 115,
+      "ST": 12,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 11,
+      "HP": 12,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "1",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d6",
+          "note": "GURPS 4e profile for THURSTWELL VANTHAMPUR"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 24. Baldur's Gate: Descent into Avernus (5e), PDF p. 35. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of THURSTWELL VANTHAMPUR (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Tiax": {
+    "sha256": [
+      "3eaaa0283f089d7f0e297686cfd51c8b7f7c07cfe1e92400a6d74d3c2bd03984"
+    ],
+    "tier": 1,
+    "kind": "creature",
+    "sheet": {
+      "name": "Tiax",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 20 HD 3.5e creature from Chains of Asmodeus (5e, 3pp) p. 267 (Tier 1 HP band 340, AC 15, DR 15/magic, SR 0).",
+      "source": "Chains of Asmodeus (5e, 3pp), p. 267, Tiax; sha256 3eaaa0283f089d7f0e297686cfd51c8b7f7c07cfe1e92400a6d74d3c2bd03984",
+      "reviewed": false,
+      "hp": 340,
+      "ac": 15,
+      "touch": 15,
+      "dr": 15,
+      "sr": 0,
+      "defense": 15,
+      "initiative": 2,
+      "bab": 15,
+      "saves": {
+        "fort": 12,
+        "ref": 12,
+        "will": 12
+      },
+      "abilities": {
+        "Touch of Decay": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 8,
+              "dice": "6d10",
+              "bonus": 4,
+              "critical": 20,
+              "multiplier": 2,
+              "touch": true,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Tiax (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 28,
+        "dex": 14,
+        "con": 22,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Touch of Decay"
+      ]
+    },
+    "gurps": {
+      "points": 700,
+      "ST": 30,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 18,
+      "HP": 30,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "2",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Tiax"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 25. Chains of Asmodeus (5e, 3pp), PDF p. 267. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Tiax (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Tormenting Shadow": {
+    "sha256": [
+      "2c68df0068f49792975fd78583f9326c9c4ca4eac8e7dbcc5b14536aae56eb05"
+    ],
+    "tier": 3,
+    "kind": "creature",
+    "sheet": {
+      "name": "Tormenting Shadow",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 13 HD 3.5e creature from Dante's Guide to Hell: Monster Manual (5e, 3pp) p. 12 (Tier 3 HP band 135, AC 16, DR 10/magic, SR 0).",
+      "source": "Dante's Guide to Hell: Monster Manual (5e, 3pp), p. 12, Tormenting Shadow; sha256 2c68df0068f49792975fd78583f9326c9c4ca4eac8e7dbcc5b14536aae56eb05",
+      "reviewed": false,
+      "hp": 135,
+      "ac": 16,
+      "touch": 14,
+      "dr": 10,
+      "sr": 0,
+      "defense": 13,
+      "initiative": 2,
+      "bab": 9,
+      "saves": {
+        "fort": 8,
+        "ref": 8,
+        "will": 8
+      },
+      "abilities": {
+        "Shadowy Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 6,
+              "dice": "3d8",
+              "bonus": 0,
+              "critical": 20,
+              "multiplier": 2,
+              "touch": true,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Tormenting Shadow (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 23,
+        "dex": 14,
+        "con": 18,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Shadowy Touch"
+      ],
+      "resistance": {
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 300,
+      "ST": 23,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 16,
+      "HP": 23,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "3",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Tormenting Shadow"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 26. Dante's Guide to Hell: Monster Manual (5e, 3pp), PDF p. 12. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Tormenting Shadow (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Baldur's Gate: Descent into Avernus (5e)|TRESSYM": {
+    "sha256": [
+      "30cb7ea3b69f0d2f853419a191d0040c17f03b564715cfcb9030405a66399003"
+    ],
+    "tier": 5,
+    "kind": "creature",
+    "sheet": {
+      "name": "TRESSYM",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 2 HD 3.5e creature from Baldur's Gate: Descent into Avernus (5e) p. 242 (Tier 5 HP band 16, AC 12, DR 0/magic, SR 0).",
+      "source": "Baldur's Gate: Descent into Avernus (5e), p. 242, TRESSYM; sha256 30cb7ea3b69f0d2f853419a191d0040c17f03b564715cfcb9030405a66399003",
+      "reviewed": false,
+      "hp": 16,
+      "ac": 12,
+      "touch": 12,
+      "dr": 0,
+      "sr": 0,
+      "defense": 10,
+      "initiative": 2,
+      "bab": 1,
+      "saves": {
+        "fort": 3,
+        "ref": 3,
+        "will": 3
+      },
+      "abilities": {
+        "Rebuilt Strike": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 2,
+              "dice": "1d6",
+              "bonus": 1
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of TRESSYM (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 12,
+        "dex": 14,
+        "con": 13,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Rebuilt Strike"
+      ]
+    },
+    "gurps": {
+      "points": 115,
+      "ST": 12,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 11,
+      "HP": 12,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "1",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d6",
+          "note": "GURPS 4e profile for TRESSYM"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 27. Baldur's Gate: Descent into Avernus (5e), PDF p. 242. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of TRESSYM (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Chains of Asmodeus (5e, 3pp)|Tyrant Shadow": {
+    "sha256": [
+      "f23587bed6dc23029be95fba0680b7c8716f1138ee27059d1b7ac97edabfe9d7"
+    ],
+    "tier": 2,
+    "kind": "creature",
+    "sheet": {
+      "name": "Tyrant Shadow",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 18 HD 3.5e creature from Chains of Asmodeus (5e, 3pp) p. 256 (Tier 2 HP band 210, AC 21, DR 15/magic, SR 0).",
+      "source": "Chains of Asmodeus (5e, 3pp), p. 256, Tyrant Shadow; sha256 f23587bed6dc23029be95fba0680b7c8716f1138ee27059d1b7ac97edabfe9d7",
+      "reviewed": false,
+      "hp": 210,
+      "ac": 21,
+      "touch": 15,
+      "dr": 15,
+      "sr": 0,
+      "defense": 14,
+      "initiative": 2,
+      "bab": 13,
+      "saves": {
+        "fort": 11,
+        "ref": 11,
+        "will": 11
+      },
+      "abilities": {
+        "Claw": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 12,
+              "dice": "3d6",
+              "bonus": 6,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative"
+            }
+          ]
+        },
+        "Multiattack": {
+          "time": "main",
+          "full_round": true,
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 12,
+              "dice": "3d6",
+              "bonus": 6,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative",
+              "offsets": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Tyrant Shadow (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 28,
+        "dex": 14,
+        "con": 21,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Multiattack",
+        "Claw"
+      ],
+      "half_damage": [
+        "fire"
+      ],
+      "resistance": {
+        "negative": "immune",
+        "poison": "immune",
+        "psychic": "immune"
+      }
+    },
+    "gurps": {
+      "points": 480,
+      "ST": 28,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 18,
+      "HP": 28,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "5",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Tyrant Shadow"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 28. Chains of Asmodeus (5e, 3pp), PDF p. 256. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Tyrant Shadow (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Diabolical Designs (5e, 3pp)|Umbrath": {
+    "sha256": [
+      "e81bd49679bf414dd83353cd03559e1decfbe0c06ff75fc8d6ec2bea4fc93979"
+    ],
+    "tier": 5,
+    "kind": "creature",
+    "sheet": {
+      "name": "Umbrath",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 2 HD 3.5e creature from Diabolical Designs (5e, 3pp) p. 154 (Tier 5 HP band 16, AC 13, DR 0/magic, SR 0).",
+      "source": "Diabolical Designs (5e, 3pp), p. 154, Umbrath; sha256 e81bd49679bf414dd83353cd03559e1decfbe0c06ff75fc8d6ec2bea4fc93979",
+      "reviewed": false,
+      "hp": 16,
+      "ac": 13,
+      "touch": 12,
+      "dr": 0,
+      "sr": 0,
+      "defense": 10,
+      "initiative": 2,
+      "bab": 1,
+      "saves": {
+        "fort": 3,
+        "ref": 3,
+        "will": 3
+      },
+      "abilities": {
+        "Shadow Tendrils": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 4,
+              "dice": "1d6",
+              "bonus": 2,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Umbrath (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 12,
+        "dex": 14,
+        "con": 13,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Shadow Tendrils"
+      ],
+      "half_damage": [
+        "cold",
+        "fire"
+      ],
+      "resistance": {
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 115,
+      "ST": 12,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 11,
+      "HP": 12,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "1",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d6",
+          "note": "GURPS 4e profile for Umbrath"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 29. Diabolical Designs (5e, 3pp), PDF p. 154. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Umbrath (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Vengeful Phantom": {
+    "sha256": [
+      "daab8430bd56bb4a0b74939e3d8816b916e72bacfd3d80e8019714e9b75112ca"
+    ],
+    "tier": 3,
+    "kind": "creature",
+    "sheet": {
+      "name": "Vengeful Phantom",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 12 HD 3.5e creature from Dante's Guide to Hell: Monster Manual (5e, 3pp) p. 22 (Tier 3 HP band 135, AC 15, DR 10/magic, SR 0).",
+      "source": "Dante's Guide to Hell: Monster Manual (5e, 3pp), p. 22, Vengeful Phantom; sha256 daab8430bd56bb4a0b74939e3d8816b916e72bacfd3d80e8019714e9b75112ca",
+      "reviewed": false,
+      "hp": 135,
+      "ac": 15,
+      "touch": 14,
+      "dr": 10,
+      "sr": 0,
+      "defense": 13,
+      "initiative": 2,
+      "bab": 9,
+      "saves": {
+        "fort": 8,
+        "ref": 8,
+        "will": 8
+      },
+      "abilities": {
+        "Ghostly Fire Touch": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 6,
+              "dice": "3d6",
+              "bonus": 1,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Vengeful Phantom (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 22,
+        "dex": 14,
+        "con": 18,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Ghostly Fire Touch"
+      ],
+      "resistance": {
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 300,
+      "ST": 22,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 16,
+      "HP": 22,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "2",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Vengeful Phantom"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 30. Dante's Guide to Hell: Monster Manual (5e, 3pp), PDF p. 22. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Vengeful Phantom (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Vengeful Shadows": {
+    "sha256": [
+      "16a6d941039fcd17775c8bd3b4ec13c674adafb23d7bca3ebdee769b234cc004"
+    ],
+    "tier": 2,
+    "kind": "creature",
+    "sheet": {
+      "name": "Vengeful Shadows",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 17 HD 3.5e creature from Dante's Guide to Hell: Monster Manual (5e, 3pp) p. 24 (Tier 2 HP band 210, AC 18, DR 15/magic, SR 0).",
+      "source": "Dante's Guide to Hell: Monster Manual (5e, 3pp), p. 24, Vengeful Shadows; sha256 16a6d941039fcd17775c8bd3b4ec13c674adafb23d7bca3ebdee769b234cc004",
+      "reviewed": false,
+      "hp": 210,
+      "ac": 18,
+      "touch": 15,
+      "dr": 15,
+      "sr": 0,
+      "defense": 14,
+      "initiative": 2,
+      "bab": 12,
+      "saves": {
+        "fort": 10,
+        "ref": 10,
+        "will": 10
+      },
+      "abilities": {
+        "Rebuilt Strike": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 16,
+              "dice": "2d6",
+              "bonus": 8
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Vengeful Shadows (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 27,
+        "dex": 14,
+        "con": 20,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Rebuilt Strike"
+      ]
+    },
+    "gurps": {
+      "points": 480,
+      "ST": 27,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 18,
+      "HP": 27,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "4",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Vengeful Shadows"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 31. Dante's Guide to Hell: Monster Manual (5e, 3pp), PDF p. 24. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Vengeful Shadows (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Wailing Banshee": {
+    "sha256": [
+      "8ba61a2de1282e7ad397d04f0f95e0cf1467eac9145b8b5eed2287e05c3efe32"
+    ],
+    "tier": 3,
+    "kind": "creature",
+    "sheet": {
+      "name": "Wailing Banshee",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 12 HD 3.5e creature from Dante's Guide to Hell: Monster Manual (5e, 3pp) p. 23 (Tier 3 HP band 135, AC 17, DR 10/magic, SR 0).",
+      "source": "Dante's Guide to Hell: Monster Manual (5e, 3pp), p. 23, Wailing Banshee; sha256 8ba61a2de1282e7ad397d04f0f95e0cf1467eac9145b8b5eed2287e05c3efe32",
+      "reviewed": false,
+      "hp": 135,
+      "ac": 17,
+      "touch": 14,
+      "dr": 10,
+      "sr": 0,
+      "defense": 13,
+      "initiative": 2,
+      "bab": 9,
+      "saves": {
+        "fort": 8,
+        "ref": 8,
+        "will": 8
+      },
+      "abilities": {
+        "Rebuilt Strike": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 12,
+              "dice": "2d6",
+              "bonus": 6
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Wailing Banshee (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 22,
+        "dex": 14,
+        "con": 18,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Rebuilt Strike"
+      ]
+    },
+    "gurps": {
+      "points": 300,
+      "ST": 22,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 16,
+      "HP": 22,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "3",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "2d6",
+          "note": "GURPS 4e profile for Wailing Banshee"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 32. Dante's Guide to Hell: Monster Manual (5e, 3pp), PDF p. 23. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Wailing Banshee (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  },
+  "dnd5e_creature|Dante's Guide to Hell: Monster Manual (5e, 3pp)|Wandering Specter": {
+    "sha256": [
+      "0b48e01259795881d68afbc07f7b8ae5ac53f0c07eba27e8173f47d50166e392"
+    ],
+    "tier": 4,
+    "kind": "creature",
+    "sheet": {
+      "name": "Wandering Specter",
+      "system": "35",
+      "status": "rebuilt in D&D 3.5e per binding 5e-conversion-dictionary.md",
+      "scope": "Rebuilt 6 HD 3.5e creature from Dante's Guide to Hell: Monster Manual (5e, 3pp) p. 15 (Tier 4 HP band 58, AC 12, DR 5/magic, SR 0).",
+      "source": "Dante's Guide to Hell: Monster Manual (5e, 3pp), p. 15, Wandering Specter; sha256 0b48e01259795881d68afbc07f7b8ae5ac53f0c07eba27e8173f47d50166e392",
+      "reviewed": false,
+      "hp": 58,
+      "ac": 12,
+      "touch": 12,
+      "dr": 5,
+      "sr": 0,
+      "defense": 11,
+      "initiative": 2,
+      "bab": 4,
+      "saves": {
+        "fort": 5,
+        "ref": 5,
+        "will": 5
+      },
+      "abilities": {
+        "Life Drain": {
+          "time": "main",
+          "effects": [
+            {
+              "op": "profile",
+              "accuracy": 5,
+              "dice": "3d6",
+              "bonus": 0,
+              "critical": 20,
+              "multiplier": 2,
+              "damage_kind": "negative"
+            }
+          ]
+        }
+      },
+      "omitted": [
+        "Spell-like abilities, legendary/special actions, and energy resistances of Wandering Specter (rebuilt per 5e-conversion-dictionary.md)"
+      ],
+      "attributes": {
+        "str": 16,
+        "dex": 14,
+        "con": 15,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      },
+      "policy": [
+        "Life Drain"
+      ],
+      "half_damage": [
+        "acid",
+        "fire",
+        "electricity",
+        "sonic"
+      ],
+      "resistance": {
+        "cold": "immune",
+        "negative": "immune",
+        "poison": "immune"
+      }
+    },
+    "gurps": {
+      "points": 190,
+      "ST": 16,
+      "DX": 12,
+      "IQ": 11,
+      "HT": 13,
+      "HP": 16,
+      "Will": 12,
+      "Per": 12,
+      "Move": 6,
+      "DR": "1",
+      "attacks": [
+        {
+          "name": "Rebuilt Strike",
+          "damage": "1d8",
+          "note": "GURPS 4e profile for Wandering Specter"
+        }
+      ]
+    },
+    "basis": [
+      "5e queue rank 33. Dante's Guide to Hell: Monster Manual (5e, 3pp), PDF p. 15. Rebuilt from ground up per 5e-conversion-dictionary.md §6 (tier HP band, BAB, DR/magic ladder, SR only for high outsiders)."
+    ],
+    "omitted": [
+      "Spell-like abilities, legendary/special actions, and energy resistances of Wandering Specter (rebuilt per 5e-conversion-dictionary.md)"
+    ]
+  }
+}

@@ -1,0 +1,283 @@
+{
+ "wh40krp_armour|Rogue Trader — Core Rulebook|Advanced Helmet Systems": {
+  "sha256": [
+   "0c4dc5cd4266c2067e56d48947a31e6bc0f54145c4fb8a4053ac7701a6338424"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Advanced Helmet Systems": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "skill.spot",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.adv_helmet.spot"
+     },
+     {
+      "op": "mod",
+      "stat": "optical_darkvision",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.adv_helmet.darkvision"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Advanced Helmet Systems (TL10^ helmet upgrade package)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech p. 176 (Helmet Comm + Hyperspectral/Night Vision + Acute Vision +2): equipment (0 CP); includes microbead/vox-caster, Heightened Senses (Sight), and Dark Vision/Infravision."
+  },
+  "basis": [
+   "Arms queue rank 1. Rogue Trader — Core Rulebook, PDF p. 139. Very Rare helmet upgrade package: Communications (Microbead/Vox-caster), Auto-senses (Heightened Senses: Sight -> +2 Spot), Preysense (Dark Sight -> optical_darkvision).",
+   "Tier 4 (competent): Very Rare personal armour helmet sensory upgrade.",
+   "Engine binding: applies +2 skill.spot and optical_darkvision in Python and Rust."
+  ],
+  "omitted": [
+   "Inbuilt Microbead/Vox-caster communications and Best Craftsmanship free-action Awareness roll against hidden targets"
+  ]
+ },
+ "wh40krp_armour|Deathwatch — Core Rulebook|Diagnostor Helmet": {
+  "sha256": [
+   "044fac3b4bc4e5f6a3107a1a5b93d20abc5bb15700e474077438046c95948d73"
+  ],
+  "tier": 3,
+  "kind": "rule",
+  "rules": {
+   "Diagnostor Helmet": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "optical_darkvision",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.diagnostor.darkvision"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Apothecary Diagnostor Helmet (TL10^ Power Armour medical helmet, DR 20 Skull)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech p. 176/197: equipment (0 CP); Head AP 8 (DR 20 Skull), +2 Diagnosis/First Aid/Physician (+10 Medicae), and Infravision/Preysense imager."
+  },
+  "basis": [
+   "Arms queue rank 5. Deathwatch — Core Rulebook, PDF p. 166. Head AP 8, 30 kg (Power Armour replacement), Req 15. Grants +10 Medicae when working directly on a patient and duplicates Preysense sight.",
+   "Tier 3 (heroic): Astartes Apothecary specialist Power Armour helmet.",
+   "Engine binding: applies optical_darkvision (Preysense sight) in Python and Rust."
+  ],
+  "omitted": [
+   "Head-only AP 8 Power Armour helmet slot replacement, +10 Medicae (+2 Heal) direct patient diagnosis bonus, and x-ray imaging through power armour"
+  ]
+ },
+ "wh40krp_armour|Deathwatch — Core Rulebook|Masking Screen": {
+  "sha256": [
+   "e7bc5333abceb83100031eeb875bd10aadd90a564bf054c0af0a04eece3627ea"
+  ],
+  "tier": 3,
+  "kind": "rule",
+  "rules": {
+   "Masking Screen": {
+    "time": "main",
+    "manual": true,
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": 6,
+      "until": "encounter",
+      "group": "tr.masking_screen.hide"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.move_silently",
+      "value": 6,
+      "until": "encounter",
+      "group": "tr.masking_screen.move_silently"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.spot",
+      "value": -2,
+      "until": "encounter",
+      "group": "tr.masking_screen.spot"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.listen",
+      "value": -2,
+      "until": "encounter",
+      "group": "tr.masking_screen.listen"
+     },
+     {
+      "op": "mod",
+      "stat": "concealment",
+      "value": 20,
+      "until": "encounter",
+      "group": "tr.masking_screen.concealment"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Masking Screen Stealth Field (TL11^ shoulder-mounted optical/acoustic chameleon, +1.1 lbs)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech p. 100 (Holobelt / Chameleon Cloak + Silence Field): equipment (0 CP); +6 Stealth, -2 Perception, -2 to be hit (-4 at >30 yd; -2 own attacks at >30 yd)."
+  },
+  "basis": [
+   "Arms queue rank 10. Deathwatch — Core Rulebook, PDF p. 166. +0.5 kg, Req 25, Distinguished. Active: +30 Concealment/Shadowing/Silent Move (+6 Hide/Move Silently), -10 Perception (-2 Spot/Listen), -10 to attacks against wearer (-20 at >30 yd; wearer -10 to attack at >30 yd). Ready Action toggle.",
+   "Tier 3 (heroic): Distinguished Deathwatch stealth-field emanator.",
+   "Engine binding: manual activation applying +6 skill.hide, +6 skill.move_silently, -2 skill.spot, -2 skill.listen, and 20% concealment in Python and Rust."
+  ],
+  "omitted": [
+   "Ready-action deactivation toggle, >30 yd escalation (-20 incoming / -10 outgoing attacks), and Shadowing check bonus"
+  ]
+ },
+ "wh40krp_armour|Deathwatch — First Founding|Mantle of the Fallen Wolf": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "95dcba0f812242738e110288f411ebf62b719c7309159619927f8fb347b72159"
+  ],
+  "record": {
+   "name": "Mantle of the Fallen Wolf",
+   "family": "wh40krp_armour",
+   "book": "Deathwatch — First Founding",
+   "page": "101",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Space Wolves Wolf Priest relic cloak (Body AP 0, 2 kg, Req 20, Distinguished): counts as a Wolf Pelt (Deathwatch p. 170) and, when worn by the Squad Leader, adds +2d10 Requisition to the Kill-team pool and reduces Renown restrictions on non-relic/non-Chapter gear by 10."
+   ],
+   "fields": {
+    "locations": "Body",
+    "ap": 0,
+    "weight_kg": 2,
+    "req": 20,
+    "renown": "Distinguished",
+    "squad_leader_bonus_req": "2d10",
+    "renown_reduction": 10
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_armour",
+    "book": "Deathwatch — First Founding",
+    "name": "Mantle of the Fallen Wolf",
+    "sha256": "95dcba0f812242738e110288f411ebf62b719c7309159619927f8fb347b72159"
+   }
+  },
+  "gurps": {
+   "trait": "Mantle of the Fallen Wolf (Fenrisian Relic Cloak, 4.4 lbs)",
+   "points": 0,
+   "note": "GURPS treasure/Chapter relic (0 CP); grants Wolf Pelt prestige/cold-weather protection plus strategic Kill-team Requisition (+2d10) and Rank/Status requisition latitude."
+  },
+  "basis": [
+   "Arms queue rank 9. Deathwatch — First Founding, PDF pp. 101-102. Body AP 0, 2 kg, Req 20, Distinguished. Counts as Wolf Pelt (DW p. 170); Squad Leader gains +2d10 Kill-team Requisition and -10 Renown restriction on standard wargear.",
+   "Tier 3 (heroic): Distinguished Space Wolves Chapter relic."
+  ],
+  "omitted": [
+   "Wolf Pelt base properties (DW p. 170) and strategic Kill-team Requisition (+2d10) / Renown (-10) logistics"
+  ]
+ },
+ "wh40krp_armour|Deathwatch — First Founding|Salamanders’ Mantle": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "98e51adf1b141fe0c1d1df5be663de7d1a139d1162600b24309956a1a0b03404"
+  ],
+  "record": {
+   "name": "Salamanders’ Mantle",
+   "family": "wh40krp_armour",
+   "book": "Deathwatch — First Founding",
+   "page": "101",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Salamanders Chapter drake-scale cloak (Body AP 0, 2 kg, Req 20, Respected): counts as an Adamantine Mantle (Deathwatch p. 168) and renders the wearer immune to being set on fire (never rolls Agility vs Flame quality ignition)."
+   ],
+   "fields": {
+    "locations": "Body",
+    "ap": 0,
+    "weight_kg": 2,
+    "req": 20,
+    "renown": "Respected",
+    "counts_as": "Adamantine Mantle",
+    "immune_to_ignition": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_armour",
+    "book": "Deathwatch — First Founding",
+    "name": "Salamanders’ Mantle",
+    "sha256": "98e51adf1b141fe0c1d1df5be663de7d1a139d1162600b24309956a1a0b03404"
+   }
+  },
+  "gurps": {
+   "trait": "Salamanders Mantle (Nocturne Firedrake Scale Cloak, 4.4 lbs)",
+   "points": 0,
+   "note": "GURPS treasure/Chapter wargear (0 CP); Adamantine Mantle protection plus complete immunity to catching fire from flame weapons."
+  },
+  "basis": [
+   "Arms queue rank 17. Deathwatch — First Founding, PDF p. 101. Body AP 0, 2 kg, Req 20, Respected. Counts as Adamantine Mantle (DW p. 168); wearer cannot be set on fire and ignores Flame quality Agility tests.",
+   "Tier 3 (heroic): Respected Salamanders Chapter cloak."
+  ],
+  "omitted": [
+   "Adamantine Mantle base properties (DW p. 168) and Flame weapon ignition immunity"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy — The Inquisitor's Handbook|Slither Boots": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "1f2303074748c2d1b52cd8cd68799988cb8ae4288bc327ad649b45efa534c4b2"
+  ],
+  "record": {
+   "name": "Slither Boots",
+   "family": "wh40krp_armour",
+   "book": "Dark Heresy — The Inquisitor's Handbook",
+   "page": "152",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "Frontier protective boots (Legs AP 3, 6 kg, 500 Thrones, Rare): +2 circumstance bonus (+10% Agility) to keep footing on slick/treacherous surfaces and Legs AP 6 (Acid Resistance 10 on lower extremities) against corrosives."
+   ],
+   "fields": {
+    "locations": "Legs",
+    "ap": 3,
+    "corrosive_ap": 6,
+    "weight_kg": 6,
+    "cost_thrones": 500,
+    "footing_bonus_pct": 10
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_armour",
+    "book": "Dark Heresy — The Inquisitor's Handbook",
+    "name": "Slither Boots",
+    "sha256": "1f2303074748c2d1b52cd8cd68799988cb8ae4288bc327ad649b45efa534c4b2"
+   }
+  },
+  "gurps": {
+   "trait": "Slither Boots (TL9^ traction & acid-resistant boots, 13.2 lbs)",
+   "points": 0,
+   "note": "GURPS Ultra-Tech: equipment (0 CP); DR 8 Legs (DR 15 vs acid/corrosives) and +2 DX/Acrobatics to maintain footing on slick terrain."
+  },
+  "basis": [
+   "Arms queue rank 21. Dark Heresy — The Inquisitor's Handbook, PDF p. 152. Legs AP 3 (6 vs corrosives), 6 kg, 500 Thrones, Rare. +10 Agility to maintain footing in treacherous/slick conditions.",
+   "Tier 5 (baseline): Rare frontier environmental footwear."
+  ],
+  "omitted": [
+   "Legs-only AP 3 (AP 6 vs corrosives) location armour and slick-terrain +10 Agility footing bonus"
+  ]
+ }
+}

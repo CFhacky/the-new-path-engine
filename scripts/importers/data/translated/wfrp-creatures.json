@@ -1,0 +1,2320 @@
+{
+ "wfrp_creature|WFRP: Tome of Corruption|Animated Weapon": {
+  "sha256": [
+   "cda763fd50b74d4b90a6f65ade2cb11a21a1c9a9cdcdfc3353e491ca93fcc826"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Animated Weapon",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "Mindless Chaos Animated Weapon construct.",
+   "source": "WFRP: Tome of Corruption, p. 185, Animated Weapon; sha256 cda763fd50b74d4b90a6f65ade2cb11a21a1c9a9cdcdfc3353e491ca93fcc826",
+   "reviewed": false,
+   "hp": 36,
+   "ac": 15,
+   "touch": 12,
+   "dr": 5,
+   "sr": 0,
+   "defense": 10,
+   "initiative": 2,
+   "bab": 4,
+   "saves": {
+    "fort": 2,
+    "ref": 4,
+    "will": 2
+   },
+   "abilities": {
+    "Animated Slash": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    },
+    "Animated Slash full attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d8",
+       "bonus": 2
+      },
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Mindless construct immunities and flight/hover"
+   ],
+   "attributes": {
+    "str": 14,
+    "dex": 14,
+    "con": 10,
+    "int": 1,
+    "wis": 10,
+    "cha": 1
+   },
+   "policy": [
+    "Animated Slash full attack",
+    "Animated Slash"
+   ]
+  },
+  "gurps": {
+   "points": 140,
+   "ST": 12,
+   "DX": 12,
+   "IQ": 6,
+   "HT": 12,
+   "HP": 12,
+   "Will": 6,
+   "Per": 6,
+   "Move": 5,
+   "DR": "4 (metal)",
+   "attacks": [
+    {
+     "name": "Animated Slash",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Animated Weapon"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 1. WFRP: Tome of Corruption, PDF p. 185. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Mindless construct immunities and flight/hover"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Armoury|Cat": {
+  "sha256": [
+   "c2217cda9a813f095dae24522ceacd992f49e0e9b95de0f419b1d0e210724c53"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Cat",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Cat (WS 25, Ag 38, W 6).",
+   "source": "WFRP: Old World Armoury, p. 81, Cat; sha256 c2217cda9a813f095dae24522ceacd992f49e0e9b95de0f419b1d0e210724c53",
+   "reviewed": false,
+   "hp": 4,
+   "ac": 14,
+   "touch": 14,
+   "dr": 0,
+   "sr": 0,
+   "defense": 10,
+   "initiative": 2,
+   "bab": 0,
+   "saves": {
+    "fort": 2,
+    "ref": 4,
+    "will": 1
+   },
+   "abilities": {
+    "Claw": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 4,
+       "dice": "1d2",
+       "bonus": -4
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Alley Cat, Flee!, Keen Senses, Climb/Stealth skills"
+   ],
+   "attributes": {
+    "str": 3,
+    "dex": 15,
+    "con": 10,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   },
+   "policy": [
+    "Claw"
+   ]
+  },
+  "gurps": {
+   "points": 35,
+   "ST": 3,
+   "DX": 14,
+   "IQ": 4,
+   "HT": 10,
+   "HP": 4,
+   "Will": 4,
+   "Per": 4,
+   "Move": 6,
+   "DR": "0",
+   "attacks": [
+    {
+     "name": "Claw",
+     "damage": "1d2",
+     "note": "GURPS 4e profile for Cat"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 2. WFRP: Old World Armoury, PDF p. 81. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Alley Cat, Flee!, Keen Senses, Climb/Stealth skills"
+  ]
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Cavity Worm": {
+  "sha256": [
+   "7f508e848a640eae6a99dae5b2ff94f33d278ad8d9e22f9a4b2aaf61ce1fbbdc"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Cavity Worm",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "Chaos Cavity Worm parasite.",
+   "source": "WFRP: Tome of Corruption, p. 115, Cavity Worm; sha256 7f508e848a640eae6a99dae5b2ff94f33d278ad8d9e22f9a4b2aaf61ce1fbbdc",
+   "reviewed": false,
+   "hp": 6,
+   "ac": 12,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 8,
+   "initiative": 0,
+   "bab": 1,
+   "saves": {
+    "fort": 2,
+    "ref": 1,
+    "will": 0
+   },
+   "abilities": {
+    "Burrow Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d3",
+       "bonus": -3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Ingestion anaesthetic burrow and daily Perception test"
+   ],
+   "attributes": {
+    "str": 4,
+    "dex": 10,
+    "con": 10,
+    "int": 1,
+    "wis": 10,
+    "cha": 2
+   },
+   "policy": [
+    "Burrow Bite"
+   ]
+  },
+  "gurps": {
+   "points": 30,
+   "ST": 4,
+   "DX": 9,
+   "IQ": 2,
+   "HT": 10,
+   "HP": 4,
+   "Will": 2,
+   "Per": 2,
+   "Move": 2,
+   "DR": "0",
+   "attacks": [
+    {
+     "name": "Burrow Bite",
+     "damage": "1d3",
+     "note": "GURPS 4e profile for Cavity Worm"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 3. WFRP: Tome of Corruption, PDF p. 115. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Ingestion anaesthetic burrow and daily Perception test"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Armoury|Common Craftsman": {
+  "sha256": [
+   "e26a8241546cf85831e4cad1d8c486b35dcafc77ebdebb6d4876fd62e5d2e7c3"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Common Craftsman",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Common Craftsman (WS 30, S 30, T 32, Int 36).",
+   "source": "WFRP: Old World Armoury, p. 98, Common Craftsman; sha256 e26a8241546cf85831e4cad1d8c486b35dcafc77ebdebb6d4876fd62e5d2e7c3",
+   "reviewed": false,
+   "hp": 14,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 8,
+   "initiative": 0,
+   "bab": 1,
+   "saves": {
+    "fort": 1,
+    "ref": 1,
+    "will": 1
+   },
+   "abilities": {
+    "Tool Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 1,
+       "dice": "1d4",
+       "bonus": 0
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Trade and Craft skills"
+   ],
+   "attributes": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 11,
+    "wis": 10,
+    "cha": 10
+   },
+   "policy": [
+    "Tool Strike"
+   ]
+  },
+  "gurps": {
+   "points": 55,
+   "ST": 10,
+   "DX": 10,
+   "IQ": 11,
+   "HT": 10,
+   "HP": 10,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "0",
+   "attacks": [
+    {
+     "name": "Tool Strike",
+     "damage": "1d4",
+     "note": "GURPS 4e profile for Common Craftsman"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 4. WFRP: Old World Armoury, PDF p. 98. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Trade and Craft skills"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Armoury|Common Entertainer": {
+  "sha256": [
+   "344abe471545b1f32bef89eaeeb9ec8d0e2dbc6623b5eba575bdc685e034dde0"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Common Entertainer",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Common Entertainer (WS 29, Ag 32, Fel 36, W 11).",
+   "source": "WFRP: Old World Armoury, p. 99, Common Entertainer; sha256 344abe471545b1f32bef89eaeeb9ec8d0e2dbc6623b5eba575bdc685e034dde0",
+   "reviewed": false,
+   "hp": 12,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 8,
+   "initiative": 1,
+   "bab": 1,
+   "saves": {
+    "fort": 1,
+    "ref": 2,
+    "will": 1
+   },
+   "abilities": {
+    "Dagger": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 1,
+       "dice": "1d4",
+       "bonus": -1
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Performer, Charm, Gossip, Sleight of Hand skills"
+   ],
+   "attributes": {
+    "str": 9,
+    "dex": 11,
+    "con": 10,
+    "int": 11,
+    "wis": 10,
+    "cha": 12
+   },
+   "policy": [
+    "Dagger"
+   ]
+  },
+  "gurps": {
+   "points": 55,
+   "ST": 9,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 10,
+   "HP": 10,
+   "Will": 10,
+   "Per": 10,
+   "Move": 5,
+   "DR": "0",
+   "attacks": [
+    {
+     "name": "Dagger",
+     "damage": "1d4",
+     "note": "GURPS 4e profile for Common Entertainer"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 5. WFRP: Old World Armoury, PDF p. 99. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Performer, Charm, Gossip, Sleight of Hand skills"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Armoury|Common Servant": {
+  "sha256": [
+   "a7fd391bacb22e8bf9ee865e09fea5ee7ca0cf33e426ed7989af905c47afbb6f"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Common Servant",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Common Servant (WS 28, WP 36, Fel 34, W 11).",
+   "source": "WFRP: Old World Armoury, p. 100, Common Servant; sha256 a7fd391bacb22e8bf9ee865e09fea5ee7ca0cf33e426ed7989af905c47afbb6f",
+   "reviewed": false,
+   "hp": 12,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 8,
+   "initiative": 0,
+   "bab": 1,
+   "saves": {
+    "fort": 1,
+    "ref": 1,
+    "will": 2
+   },
+   "abilities": {
+    "Club": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 1,
+       "dice": "1d4",
+       "bonus": 0
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Dodge Blow, Blather, Haggle, Gossip skills"
+   ],
+   "attributes": {
+    "str": 10,
+    "dex": 9,
+    "con": 10,
+    "int": 10,
+    "wis": 12,
+    "cha": 11
+   },
+   "policy": [
+    "Club"
+   ]
+  },
+  "gurps": {
+   "points": 50,
+   "ST": 9,
+   "DX": 9,
+   "IQ": 10,
+   "HT": 10,
+   "HP": 10,
+   "Will": 10,
+   "Per": 10,
+   "Move": 5,
+   "DR": "0",
+   "attacks": [
+    {
+     "name": "Club",
+     "damage": "1d4",
+     "note": "GURPS 4e profile for Common Servant"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 6. WFRP: Old World Armoury, PDF p. 100. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Dodge Blow, Blather, Haggle, Gossip skills"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Armoury|Common Specialist": {
+  "sha256": [
+   "1935082947fe2b9b92819220344495af4074128af9bb3ae02a0b7fe1d60ce6e4"
+  ],
+  "tier": 5,
+  "kind": "creature",
+  "sheet": {
+   "name": "Common Specialist",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Common Specialist (WS 36, Ag 51, Int 56, WP 46, W 15).",
+   "source": "WFRP: Old World Armoury, p. 101, Common Specialist; sha256 1935082947fe2b9b92819220344495af4074128af9bb3ae02a0b7fe1d60ce6e4",
+   "reviewed": false,
+   "hp": 22,
+   "ac": 12,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 10,
+   "initiative": 2,
+   "bab": 2,
+   "saves": {
+    "fort": 2,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Dagger": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 4,
+       "dice": "1d4",
+       "bonus": 0
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Academic Knowledge, Heal +20%, Prepare Poison"
+   ],
+   "attributes": {
+    "str": 10,
+    "dex": 15,
+    "con": 10,
+    "int": 16,
+    "wis": 14,
+    "cha": 14
+   },
+   "policy": [
+    "Dagger"
+   ]
+  },
+  "gurps": {
+   "points": 115,
+   "ST": 10,
+   "DX": 13,
+   "IQ": 14,
+   "HT": 10,
+   "HP": 11,
+   "Will": 14,
+   "Per": 14,
+   "Move": 5,
+   "DR": "0",
+   "attacks": [
+    {
+     "name": "Dagger",
+     "damage": "1d4",
+     "note": "GURPS 4e profile for Common Specialist"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 7. WFRP: Old World Armoury, PDF p. 101. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Academic Knowledge, Heal +20%, Prepare Poison"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Armoury|Dog": {
+  "sha256": [
+   "103d40a02e5a62c9e46ff68eabbbfdea8a9916370aef94d02b5d53d46bcd52e5"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Dog",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Dog (WS 25, S 21, T 21, Ag 30, W 6).",
+   "source": "WFRP: Old World Armoury, p. 82, Dog; sha256 103d40a02e5a62c9e46ff68eabbbfdea8a9916370aef94d02b5d53d46bcd52e5",
+   "reviewed": false,
+   "hp": 9,
+   "ac": 13,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 1,
+   "bab": 1,
+   "saves": {
+    "fort": 3,
+    "ref": 3,
+    "will": 1
+   },
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d4",
+       "bonus": 0
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Follow Trail, Keen Senses, Flee!"
+   ],
+   "attributes": {
+    "str": 10,
+    "dex": 12,
+    "con": 11,
+    "int": 2,
+    "wis": 12,
+    "cha": 6
+   },
+   "policy": [
+    "Bite"
+   ]
+  },
+  "gurps": {
+   "points": 45,
+   "ST": 7,
+   "DX": 11,
+   "IQ": 4,
+   "HT": 11,
+   "HP": 7,
+   "Will": 4,
+   "Per": 4,
+   "Move": 7,
+   "DR": "1 (fur)",
+   "attacks": [
+    {
+     "name": "Bite",
+     "damage": "1d4",
+     "note": "GURPS 4e profile for Dog"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 8. WFRP: Old World Armoury, PDF p. 82. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Follow Trail, Keen Senses, Flee!"
+  ]
+ },
+ "wfrp_creature|WFRP: The Thousand Thrones|Faction Militia (200)": {
+  "sha256": [
+   "6b34627d86b3f5269f5ba03b5890788f6bbb3e1175007599b1044673f1451c38"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Faction Militia (200)",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "Thousand Thrones Faction Militia Zealot (WS 31, T 43).",
+   "source": "WFRP: The Thousand Thrones, p. 78, Faction Militia (200); sha256 6b34627d86b3f5269f5ba03b5890788f6bbb3e1175007599b1044673f1451c38",
+   "reviewed": false,
+   "hp": 16,
+   "ac": 12,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 8,
+   "initiative": 0,
+   "bab": 2,
+   "saves": {
+    "fort": 3,
+    "ref": 1,
+    "will": 1
+   },
+   "abilities": {
+    "Hand Weapon": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d6",
+       "bonus": -1
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Insanity Points and fanatic morale"
+   ],
+   "attributes": {
+    "str": 9,
+    "dex": 10,
+    "con": 13,
+    "int": 9,
+    "wis": 11,
+    "cha": 9
+   },
+   "policy": [
+    "Hand Weapon"
+   ]
+  },
+  "gurps": {
+   "points": 65,
+   "ST": 9,
+   "DX": 10,
+   "IQ": 9,
+   "HT": 12,
+   "HP": 12,
+   "Will": 9,
+   "Per": 9,
+   "Move": 5,
+   "DR": "2 (leather)",
+   "attacks": [
+    {
+     "name": "Hand Weapon",
+     "damage": "1d6",
+     "note": "GURPS 4e profile for Faction Militia (200)"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 9. WFRP: The Thousand Thrones, PDF p. 78. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Insanity Points and fanatic morale"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Ghost": {
+  "sha256": [
+   "5f30504032307610684859b7aa0970fbaa5c32151444aeb1dbc535678f1c2a92"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Ghost",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Old World Bestiary Ghost (incorporeal undead).",
+   "source": "WFRP: Old World Bestiary, p. 111, Ghost; sha256 5f30504032307610684859b7aa0970fbaa5c32151444aeb1dbc535678f1c2a92",
+   "reviewed": false,
+   "hp": 32,
+   "ac": 14,
+   "touch": 14,
+   "dr": 5,
+   "sr": 0,
+   "defense": 10,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 2,
+    "ref": 4,
+    "will": 5
+   },
+   "abilities": {
+    "Fearful Touch": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d4",
+       "bonus": 0
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Incorporeal/ethereal form, Fear Test touch, invisibility"
+   ],
+   "attributes": {
+    "str": 10,
+    "dex": 14,
+    "con": 10,
+    "int": 10,
+    "wis": 14,
+    "cha": 14
+   },
+   "policy": [
+    "Fearful Touch"
+   ]
+  },
+  "gurps": {
+   "points": 175,
+   "ST": 10,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 12,
+   "Will": 10,
+   "Per": 10,
+   "Move": 6,
+   "DR": "Insubstantial",
+   "attacks": [
+    {
+     "name": "Fearful Touch",
+     "damage": "1d4",
+     "note": "GURPS 4e profile for Ghost"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 10. WFRP: Old World Bestiary, PDF p. 111. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Incorporeal/ethereal form, Fear Test touch, invisibility"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Goblin And Night Goblin": {
+  "sha256": [
+   "a5a4103f1236d99251603c73f34a82e0c8ef8632f87f76c18da5bda57ebb97e8"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Goblin And Night Goblin",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Goblin / Night Goblin.",
+   "source": "WFRP: Old World Bestiary, p. 99, Goblin And Night Goblin; sha256 a5a4103f1236d99251603c73f34a82e0c8ef8632f87f76c18da5bda57ebb97e8",
+   "reviewed": false,
+   "hp": 8,
+   "ac": 13,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 1,
+   "bab": 1,
+   "saves": {
+    "fort": 2,
+    "ref": 2,
+    "will": 0
+   },
+   "abilities": {
+    "Short Sword": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d6",
+       "bonus": -1
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Animosity Willpower test, Night Vision, Fungus brew"
+   ],
+   "attributes": {
+    "str": 8,
+    "dex": 13,
+    "con": 10,
+    "int": 9,
+    "wis": 9,
+    "cha": 7
+   },
+   "policy": [
+    "Short Sword"
+   ]
+  },
+  "gurps": {
+   "points": 50,
+   "ST": 8,
+   "DX": 11,
+   "IQ": 9,
+   "HT": 10,
+   "HP": 8,
+   "Will": 9,
+   "Per": 9,
+   "Move": 5,
+   "DR": "2 (leather)",
+   "attacks": [
+    {
+     "name": "Short Sword",
+     "damage": "1d6",
+     "note": "GURPS 4e profile for Goblin And Night Goblin"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 11. WFRP: Old World Bestiary, PDF p. 99. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Animosity Willpower test, Night Vision, Fungus brew"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Hobgoblin": {
+  "sha256": [
+   "86fa8d120182dd255175bc9328669c0d9bcea944d1c37328770c497d5e04ff04"
+  ],
+  "tier": 5,
+  "kind": "creature",
+  "sheet": {
+   "name": "Hobgoblin",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Old World Bestiary Hobgoblin.",
+   "source": "WFRP: Old World Bestiary, p. 102, Hobgoblin; sha256 86fa8d120182dd255175bc9328669c0d9bcea944d1c37328770c497d5e04ff04",
+   "reviewed": false,
+   "hp": 14,
+   "ac": 14,
+   "touch": 11,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 1,
+   "bab": 2,
+   "saves": {
+    "fort": 3,
+    "ref": 2,
+    "will": 1
+   },
+   "abilities": {
+    "Scimitar": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 3,
+       "dice": "1d6",
+       "bonus": 1
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Animosity Willpower test and treacherous ambush"
+   ],
+   "attributes": {
+    "str": 12,
+    "dex": 12,
+    "con": 12,
+    "int": 10,
+    "wis": 10,
+    "cha": 8
+   },
+   "policy": [
+    "Scimitar"
+   ]
+  },
+  "gurps": {
+   "points": 85,
+   "ST": 11,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 11,
+   "HP": 11,
+   "Will": 10,
+   "Per": 10,
+   "Move": 5,
+   "DR": "3 (mail)",
+   "attacks": [
+    {
+     "name": "Scimitar",
+     "damage": "1d6",
+     "note": "GURPS 4e profile for Hobgoblin"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 12. WFRP: Old World Bestiary, PDF p. 102. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Animosity Willpower test and treacherous ambush"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Horrors Of Tzeentch": {
+  "sha256": [
+   "f7c89ff52716054a22e7417ab67a202b1f5efcf1687e3dbbf0ed67b2c8614bc8"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Horrors Of Tzeentch",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Horrors of Tzeentch (Chaos Daemons).",
+   "source": "WFRP: Old World Bestiary, p. 91, Horrors Of Tzeentch; sha256 f7c89ff52716054a22e7417ab67a202b1f5efcf1687e3dbbf0ed67b2c8614bc8",
+   "reviewed": false,
+   "hp": 42,
+   "ac": 15,
+   "touch": 12,
+   "dr": 5,
+   "sr": 12,
+   "defense": 10,
+   "initiative": 2,
+   "bab": 5,
+   "saves": {
+    "fort": 4,
+    "ref": 5,
+    "will": 5
+   },
+   "abilities": {
+    "Daemon Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d6",
+       "bonus": 2
+      }
+     ]
+    },
+    "Daemon Claws full attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d6",
+       "bonus": 2
+      },
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d6",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "75% extra Chaos Mutation, Daemonic Instability, Blue Horror split"
+   ],
+   "attributes": {
+    "str": 12,
+    "dex": 14,
+    "con": 14,
+    "int": 12,
+    "wis": 12,
+    "cha": 12
+   },
+   "policy": [
+    "Daemon Claws full attack",
+    "Daemon Claws"
+   ]
+  },
+  "gurps": {
+   "points": 190,
+   "ST": 11,
+   "DX": 12,
+   "IQ": 11,
+   "HT": 12,
+   "HP": 13,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3 (daemonic)",
+   "attacks": [
+    {
+     "name": "Daemon Claws",
+     "damage": "1d6",
+     "note": "GURPS 4e profile for Horrors Of Tzeentch"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 13. WFRP: Old World Bestiary, PDF p. 91. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "75% extra Chaos Mutation, Daemonic Instability, Blue Horror split"
+  ]
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Keeper Of Secrets": {
+  "sha256": [
+   "372696663f7cb24d9587c3029d4fa864b3cfe6ebb153c2bdaf9b867908739d0f"
+  ],
+  "tier": 1,
+  "kind": "creature",
+  "sheet": {
+   "name": "Keeper Of Secrets",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Tome of Corruption Keeper of Secrets (Greater Daemon of Slaanesh).",
+   "source": "WFRP: Tome of Corruption, p. 248, Keeper Of Secrets; sha256 372696663f7cb24d9587c3029d4fa864b3cfe6ebb153c2bdaf9b867908739d0f",
+   "reviewed": false,
+   "hp": 220,
+   "ac": 24,
+   "touch": 16,
+   "dr": 15,
+   "sr": 26,
+   "defense": 14,
+   "initiative": 6,
+   "bab": 16,
+   "saves": {
+    "fort": 14,
+    "ref": 16,
+    "will": 15
+   },
+   "abilities": {
+    "Slaaneshi Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 23,
+       "dice": "2d6",
+       "bonus": 7
+      }
+     ]
+    },
+    "Slaaneshi Claws full attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 23,
+       "dice": "2d6",
+       "bonus": 7
+      },
+      {
+       "op": "profile",
+       "accuracy": 23,
+       "dice": "2d6",
+       "bonus": 7
+      },
+      {
+       "op": "profile",
+       "accuracy": 23,
+       "dice": "2d6",
+       "bonus": 7
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Aura of Slaanesh (-10% WS/WP within 16 yd), Chaos spellcasting, Daemonic Instability"
+   ],
+   "attributes": {
+    "str": 24,
+    "dex": 22,
+    "con": 22,
+    "int": 18,
+    "wis": 18,
+    "cha": 24
+   },
+   "policy": [
+    "Slaaneshi Claws full attack",
+    "Slaaneshi Claws"
+   ]
+  },
+  "gurps": {
+   "points": 720,
+   "ST": 22,
+   "DX": 16,
+   "IQ": 14,
+   "HT": 16,
+   "HP": 24,
+   "Will": 14,
+   "Per": 14,
+   "Move": 8,
+   "DR": "8 (Chaos Armour)",
+   "attacks": [
+    {
+     "name": "Slaaneshi Claws",
+     "damage": "2d6",
+     "note": "GURPS 4e profile for Keeper Of Secrets"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 15. WFRP: Tome of Corruption, PDF p. 248. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Aura of Slaanesh (-10% WS/WP within 16 yd), Chaos spellcasting, Daemonic Instability"
+  ]
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Kurgan Chaos Marauder": {
+  "sha256": [
+   "9b614a14eec8ab5b5e508b442d3e10eccdcedd923c9aa9d51a132535097270a6"
+  ],
+  "tier": 5,
+  "kind": "creature",
+  "sheet": {
+   "name": "Kurgan Chaos Marauder",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Tome of Corruption Kurgan Chaos Marauder.",
+   "source": "WFRP: Tome of Corruption, p. 157, Kurgan Chaos Marauder; sha256 9b614a14eec8ab5b5e508b442d3e10eccdcedd923c9aa9d51a132535097270a6",
+   "reviewed": false,
+   "hp": 28,
+   "ac": 14,
+   "touch": 11,
+   "dr": 0,
+   "sr": 0,
+   "defense": 10,
+   "initiative": 1,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 2,
+    "will": 2
+   },
+   "abilities": {
+    "Great Axe": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d12",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Optional Chaos Mutations (Bizarre Colouration, Prehensile Tail)"
+   ],
+   "attributes": {
+    "str": 14,
+    "dex": 12,
+    "con": 14,
+    "int": 10,
+    "wis": 10,
+    "cha": 9
+   },
+   "policy": [
+    "Great Axe"
+   ]
+  },
+  "gurps": {
+   "points": 125,
+   "ST": 12,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 13,
+   "Will": 10,
+   "Per": 10,
+   "Move": 5,
+   "DR": "3 (mail/furs)",
+   "attacks": [
+    {
+     "name": "Great Axe",
+     "damage": "1d12",
+     "note": "GURPS 4e profile for Kurgan Chaos Marauder"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 16. WFRP: Tome of Corruption, PDF p. 157. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Optional Chaos Mutations (Bizarre Colouration, Prehensile Tail)"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Armoury|Monkey": {
+  "sha256": [
+   "50aeef66ed4a0b6a5247f7c4b13fc0155b21bcc055d3323dac4fa9b33a0286d1"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Monkey",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Monkey (WS 20, BS 25, Ag 40, W 6).",
+   "source": "WFRP: Old World Armoury, p. 83, Monkey; sha256 50aeef66ed4a0b6a5247f7c4b13fc0155b21bcc055d3323dac4fa9b33a0286d1",
+   "reviewed": false,
+   "hp": 5,
+   "ac": 13,
+   "touch": 13,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 2,
+   "bab": 0,
+   "saves": {
+    "fort": 2,
+    "ref": 4,
+    "will": 0
+   },
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d3",
+       "bonus": -3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Climb/Scale Sheer Surface, Concealment, Flee!"
+   ],
+   "attributes": {
+    "str": 4,
+    "dex": 15,
+    "con": 10,
+    "int": 4,
+    "wis": 10,
+    "cha": 6
+   },
+   "policy": [
+    "Bite"
+   ]
+  },
+  "gurps": {
+   "points": 30,
+   "ST": 4,
+   "DX": 13,
+   "IQ": 5,
+   "HT": 10,
+   "HP": 5,
+   "Will": 5,
+   "Per": 5,
+   "Move": 5,
+   "DR": "0",
+   "attacks": [
+    {
+     "name": "Bite",
+     "damage": "1d3",
+     "note": "GURPS 4e profile for Monkey"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 17. WFRP: Old World Armoury, PDF p. 83. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Climb/Scale Sheer Surface, Concealment, Flee!"
+  ]
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Pink Horror": {
+  "sha256": [
+   "a775eb61608386decc7928dfbb5e6005c196a5e20ffd7264ee4dde7a062d2fc3"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Pink Horror",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Tome of Corruption Pink Horror of Tzeentch.",
+   "source": "WFRP: Tome of Corruption, p. 235, Pink Horror; sha256 a775eb61608386decc7928dfbb5e6005c196a5e20ffd7264ee4dde7a062d2fc3",
+   "reviewed": false,
+   "hp": 42,
+   "ac": 15,
+   "touch": 12,
+   "dr": 5,
+   "sr": 12,
+   "defense": 10,
+   "initiative": 2,
+   "bab": 5,
+   "saves": {
+    "fort": 4,
+    "ref": 5,
+    "will": 5
+   },
+   "abilities": {
+    "Pink Horror Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d6",
+       "bonus": 2
+      }
+     ]
+    },
+    "Pink Horror Claws full attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d6",
+       "bonus": 2
+      },
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d6",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "75% extra Chaos Mutation, Daemonic Instability, Tzeentch magic"
+   ],
+   "attributes": {
+    "str": 12,
+    "dex": 14,
+    "con": 14,
+    "int": 12,
+    "wis": 12,
+    "cha": 12
+   },
+   "policy": [
+    "Pink Horror Claws full attack",
+    "Pink Horror Claws"
+   ]
+  },
+  "gurps": {
+   "points": 190,
+   "ST": 11,
+   "DX": 12,
+   "IQ": 11,
+   "HT": 12,
+   "HP": 13,
+   "Will": 11,
+   "Per": 11,
+   "Move": 5,
+   "DR": "3 (daemonic)",
+   "attacks": [
+    {
+     "name": "Pink Horror Claws",
+     "damage": "1d6",
+     "note": "GURPS 4e profile for Pink Horror"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 18. WFRP: Tome of Corruption, PDF p. 235. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "75% extra Chaos Mutation, Daemonic Instability, Tzeentch magic"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Poltergeist": {
+  "sha256": [
+   "8d117571682aa1613b9c38c4b2cecd434c80a5af9948a8bfb3ad22962613d86a"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Poltergeist",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Old World Bestiary Poltergeist.",
+   "source": "WFRP: Old World Bestiary, p. 112, Poltergeist; sha256 8d117571682aa1613b9c38c4b2cecd434c80a5af9948a8bfb3ad22962613d86a",
+   "reviewed": false,
+   "hp": 28,
+   "ac": 14,
+   "touch": 14,
+   "dr": 5,
+   "sr": 0,
+   "defense": 10,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 2,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Spirit Push": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d4",
+       "bonus": 0
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Invisibility, telekinetic Spirit Push of light items up to 12 yd"
+   ],
+   "attributes": {
+    "str": 10,
+    "dex": 14,
+    "con": 10,
+    "int": 10,
+    "wis": 12,
+    "cha": 12
+   },
+   "policy": [
+    "Spirit Push"
+   ]
+  },
+  "gurps": {
+   "points": 165,
+   "ST": 10,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 12,
+   "Will": 10,
+   "Per": 10,
+   "Move": 6,
+   "DR": "Insubstantial",
+   "attacks": [
+    {
+     "name": "Spirit Push",
+     "damage": "1d4",
+     "note": "GURPS 4e profile for Poltergeist"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 19. WFRP: Old World Bestiary, PDF p. 112. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Invisibility, telekinetic Spirit Push of light items up to 12 yd"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Armoury|Pony": {
+  "sha256": [
+   "7054edae25651d8adb4c3323e4a1d3223e0fd8242a6c995502401420c9d67225"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Pony",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Old World Armoury Pony (S 35, T 35, Ag 35, W 12).",
+   "source": "WFRP: Old World Armoury, p. 84, Pony; sha256 7054edae25651d8adb4c3323e4a1d3223e0fd8242a6c995502401420c9d67225",
+   "reviewed": false,
+   "hp": 15,
+   "ac": 12,
+   "touch": 11,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 1,
+   "bab": 1,
+   "saves": {
+    "fort": 4,
+    "ref": 3,
+    "will": 1
+   },
+   "abilities": {
+    "Hoof": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d4",
+       "bonus": 1
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Acute Hearing, Keen Senses, mount carrying rules"
+   ],
+   "attributes": {
+    "str": 13,
+    "dex": 12,
+    "con": 13,
+    "int": 2,
+    "wis": 11,
+    "cha": 5
+   },
+   "policy": [
+    "Hoof"
+   ]
+  },
+  "gurps": {
+   "points": 65,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 3,
+   "HT": 12,
+   "HP": 14,
+   "Will": 3,
+   "Per": 3,
+   "Move": 7,
+   "DR": "1 (hide)",
+   "attacks": [
+    {
+     "name": "Hoof",
+     "damage": "1d4",
+     "note": "GURPS 4e profile for Pony"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 20. WFRP: Old World Armoury, PDF p. 84. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Acute Hearing, Keen Senses, mount carrying rules"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Pony": {
+  "sha256": [
+   "3ba4f126d131fba179c5fdd5e3e6e15c7cf1b30b020654c5c0e2b33f353eb1c3"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Pony",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Old World Bestiary Pony (S 35, T 35, Ag 35, W 12).",
+   "source": "WFRP: Old World Bestiary, p. 125, Pony; sha256 3ba4f126d131fba179c5fdd5e3e6e15c7cf1b30b020654c5c0e2b33f353eb1c3",
+   "reviewed": false,
+   "hp": 15,
+   "ac": 12,
+   "touch": 11,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 1,
+   "bab": 1,
+   "saves": {
+    "fort": 4,
+    "ref": 3,
+    "will": 1
+   },
+   "abilities": {
+    "Hoof": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d4",
+       "bonus": 1
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Acute Hearing, Keen Senses, mount carrying rules"
+   ],
+   "attributes": {
+    "str": 13,
+    "dex": 12,
+    "con": 13,
+    "int": 2,
+    "wis": 11,
+    "cha": 5
+   },
+   "policy": [
+    "Hoof"
+   ]
+  },
+  "gurps": {
+   "points": 65,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 3,
+   "HT": 12,
+   "HP": 14,
+   "Will": 3,
+   "Per": 3,
+   "Move": 7,
+   "DR": "1 (hide)",
+   "attacks": [
+    {
+     "name": "Hoof",
+     "damage": "1d4",
+     "note": "GURPS 4e profile for Pony"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 21. WFRP: Old World Bestiary, PDF p. 125. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Acute Hearing, Keen Senses, mount carrying rules"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Armoury|Raven": {
+  "sha256": [
+   "22f6eb3c3a6a7e2b1c4e9f0a2518b9229f9a05548915e4c9f0af516d4180a3f5"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Raven",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Raven (WS 38, Ag 38, A 2, W 6, Flier).",
+   "source": "WFRP: Old World Armoury, p. 83, Raven; sha256 22f6eb3c3a6a7e2b1c4e9f0a2518b9229f9a05548915e4c9f0af516d4180a3f5",
+   "reviewed": false,
+   "hp": 5,
+   "ac": 14,
+   "touch": 14,
+   "dr": 0,
+   "sr": 0,
+   "defense": 10,
+   "initiative": 2,
+   "bab": 1,
+   "saves": {
+    "fort": 2,
+    "ref": 4,
+    "will": 2
+   },
+   "abilities": {
+    "Beak": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 4,
+       "dice": "1d3",
+       "bonus": -3
+      }
+     ]
+    },
+    "Beak full attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 4,
+       "dice": "1d3",
+       "bonus": -3
+      },
+      {
+       "op": "profile",
+       "accuracy": 4,
+       "dice": "1d3",
+       "bonus": -3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Flight (Move 8), Excellent Vision, Keen Senses"
+   ],
+   "attributes": {
+    "str": 3,
+    "dex": 15,
+    "con": 10,
+    "int": 3,
+    "wis": 13,
+    "cha": 5
+   },
+   "policy": [
+    "Beak full attack",
+    "Beak"
+   ]
+  },
+  "gurps": {
+   "points": 40,
+   "ST": 3,
+   "DX": 13,
+   "IQ": 5,
+   "HT": 10,
+   "HP": 4,
+   "Will": 5,
+   "Per": 5,
+   "Move": 8,
+   "DR": "0",
+   "attacks": [
+    {
+     "name": "Beak",
+     "damage": "1d3",
+     "note": "GURPS 4e profile for Raven"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 22. WFRP: Old World Armoury, PDF p. 83. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Flight (Move 8), Excellent Vision, Keen Senses"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Armoury|Riding Horse": {
+  "sha256": [
+   "86c0f589da40cd81c5c5f5177018a3acc40fae260f12cdc939ae2280a4e02af8"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Riding Horse",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Old World Armoury Riding Horse (S 38, T 38, W 12, M 8).",
+   "source": "WFRP: Old World Armoury, p. 84, Riding Horse; sha256 86c0f589da40cd81c5c5f5177018a3acc40fae260f12cdc939ae2280a4e02af8",
+   "reviewed": false,
+   "hp": 19,
+   "ac": 12,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 1,
+   "bab": 2,
+   "saves": {
+    "fort": 5,
+    "ref": 3,
+    "will": 1
+   },
+   "abilities": {
+    "Hoof": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 3,
+       "dice": "1d4",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Acute Hearing, Keen Senses, mount rules"
+   ],
+   "attributes": {
+    "str": 14,
+    "dex": 12,
+    "con": 14,
+    "int": 2,
+    "wis": 11,
+    "cha": 6
+   },
+   "policy": [
+    "Hoof"
+   ]
+  },
+  "gurps": {
+   "points": 80,
+   "ST": 16,
+   "DX": 10,
+   "IQ": 3,
+   "HT": 12,
+   "HP": 16,
+   "Will": 3,
+   "Per": 3,
+   "Move": 9,
+   "DR": "1 (hide)",
+   "attacks": [
+    {
+     "name": "Hoof",
+     "damage": "1d4",
+     "note": "GURPS 4e profile for Riding Horse"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 23. WFRP: Old World Armoury, PDF p. 84. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Acute Hearing, Keen Senses, mount rules"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Riding Horse": {
+  "sha256": [
+   "2f490f88ee4f770b6ec5c7c096f9c0fd98df07109f096fbaa043b8098c8416d2"
+  ],
+  "tier": 6,
+  "kind": "creature",
+  "sheet": {
+   "name": "Riding Horse",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Old World Bestiary Riding Horse (S 38, T 38, W 12, M 8).",
+   "source": "WFRP: Old World Bestiary, p. 125, Riding Horse; sha256 2f490f88ee4f770b6ec5c7c096f9c0fd98df07109f096fbaa043b8098c8416d2",
+   "reviewed": false,
+   "hp": 19,
+   "ac": 12,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 1,
+   "bab": 2,
+   "saves": {
+    "fort": 5,
+    "ref": 3,
+    "will": 1
+   },
+   "abilities": {
+    "Hoof": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 3,
+       "dice": "1d4",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Acute Hearing, Keen Senses, mount rules"
+   ],
+   "attributes": {
+    "str": 14,
+    "dex": 12,
+    "con": 14,
+    "int": 2,
+    "wis": 11,
+    "cha": 6
+   },
+   "policy": [
+    "Hoof"
+   ]
+  },
+  "gurps": {
+   "points": 80,
+   "ST": 16,
+   "DX": 10,
+   "IQ": 3,
+   "HT": 12,
+   "HP": 16,
+   "Will": 3,
+   "Per": 3,
+   "Move": 9,
+   "DR": "1 (hide)",
+   "attacks": [
+    {
+     "name": "Hoof",
+     "damage": "1d4",
+     "note": "GURPS 4e profile for Riding Horse"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 24. WFRP: Old World Bestiary, PDF p. 125. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Acute Hearing, Keen Senses, mount rules"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Squig": {
+  "sha256": [
+   "775bbb1a64bd481e86b6f0bc51ef33a785705f41614159b241828de88245cc98"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Squig",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Old World Bestiary Squig (WS 42, S 53, T 35, Ag 56, A 2, W 10).",
+   "source": "WFRP: Old World Bestiary, p. 110, Squig; sha256 775bbb1a64bd481e86b6f0bc51ef33a785705f41614159b241828de88245cc98",
+   "reviewed": false,
+   "hp": 38,
+   "ac": 15,
+   "touch": 13,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 3,
+   "bab": 5,
+   "saves": {
+    "fort": 5,
+    "ref": 6,
+    "will": 2
+   },
+   "abilities": {
+    "Massive Jaws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 8,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    },
+    "Massive Jaws full attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 8,
+       "dice": "1d8",
+       "bonus": 3
+      },
+      {
+       "op": "profile",
+       "accuracy": 8,
+       "dice": "1d8",
+       "bonus": 3
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Random 1d10 bounding Movement"
+   ],
+   "attributes": {
+    "str": 16,
+    "dex": 17,
+    "con": 14,
+    "int": 2,
+    "wis": 10,
+    "cha": 4
+   },
+   "policy": [
+    "Massive Jaws full attack",
+    "Massive Jaws"
+   ]
+  },
+  "gurps": {
+   "points": 145,
+   "ST": 15,
+   "DX": 14,
+   "IQ": 3,
+   "HT": 12,
+   "HP": 14,
+   "Will": 3,
+   "Per": 3,
+   "Move": 6,
+   "DR": "2 (tough hide)",
+   "attacks": [
+    {
+     "name": "Massive Jaws",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Squig"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 25. WFRP: Old World Bestiary, PDF p. 110. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Random 1d10 bounding Movement"
+  ]
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Sunworm": {
+  "sha256": [
+   "27c28a1e1fd1cc5b1aee72708fd1cf333d421a5109f086af0074ebb320933571"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Sunworm",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Tome of Corruption Sunworm.",
+   "source": "WFRP: Tome of Corruption, p. 123, Sunworm; sha256 27c28a1e1fd1cc5b1aee72708fd1cf333d421a5109f086af0074ebb320933571",
+   "reviewed": false,
+   "hp": 34,
+   "ac": 14,
+   "touch": 11,
+   "dr": 0,
+   "sr": 0,
+   "defense": 9,
+   "initiative": 1,
+   "bab": 4,
+   "saves": {
+    "fort": 5,
+    "ref": 3,
+    "will": 2
+   },
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d6",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Adjacent Electrical Discharge (Challenging -10% Agility test, armour-ignoring shock)"
+   ],
+   "attributes": {
+    "str": 14,
+    "dex": 12,
+    "con": 14,
+    "int": 2,
+    "wis": 10,
+    "cha": 4
+   },
+   "policy": [
+    "Bite"
+   ]
+  },
+  "gurps": {
+   "points": 135,
+   "ST": 13,
+   "DX": 11,
+   "IQ": 3,
+   "HT": 12,
+   "HP": 13,
+   "Will": 3,
+   "Per": 3,
+   "Move": 4,
+   "DR": "3 (carapace)",
+   "attacks": [
+    {
+     "name": "Bite",
+     "damage": "1d6",
+     "note": "GURPS 4e profile for Sunworm"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 26. WFRP: Tome of Corruption, PDF p. 123. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Adjacent Electrical Discharge (Challenging -10% Agility test, armour-ignoring shock)"
+  ]
+ },
+ "wfrp_creature|WFRP: Old World Bestiary|Wight": {
+  "sha256": [
+   "0781671d02da24a59b39ed5911f0b7dac79ba32f94de73efcf171abbbbc60b83"
+  ],
+  "tier": 3,
+  "kind": "creature",
+  "sheet": {
+   "name": "Wight",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Old World Bestiary Wight (undead barrow warrior).",
+   "source": "WFRP: Old World Bestiary, p. 120, Wight; sha256 0781671d02da24a59b39ed5911f0b7dac79ba32f94de73efcf171abbbbc60b83",
+   "reviewed": false,
+   "hp": 58,
+   "ac": 17,
+   "touch": 11,
+   "dr": 5,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 1,
+   "bab": 6,
+   "saves": {
+    "fort": 6,
+    "ref": 3,
+    "will": 6
+   },
+   "abilities": {
+    "Wight Blade": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 10,
+       "dice": "1d8",
+       "bonus": 5
+      }
+     ]
+    },
+    "Wight Blade full attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 10,
+       "dice": "1d8",
+       "bonus": 5
+      },
+      {
+       "op": "profile",
+       "accuracy": 10,
+       "dice": "1d8",
+       "bonus": 5
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Wight Blade magical double-critical roll and Undead immunities"
+   ],
+   "attributes": {
+    "str": 16,
+    "dex": 12,
+    "con": 14,
+    "int": 10,
+    "wis": 14,
+    "cha": 12
+   },
+   "policy": [
+    "Wight Blade full attack",
+    "Wight Blade"
+   ]
+  },
+  "gurps": {
+   "points": 235,
+   "ST": 14,
+   "DX": 11,
+   "IQ": 10,
+   "HT": 13,
+   "HP": 16,
+   "Will": 10,
+   "Per": 10,
+   "Move": 5,
+   "DR": "5 (ancient plate)",
+   "attacks": [
+    {
+     "name": "Wight Blade",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Wight"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 27. WFRP: Old World Bestiary, PDF p. 120. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Wight Blade magical double-critical roll and Undead immunities"
+  ]
+ },
+ "wfrp_creature|WFRP: Tome of Corruption|Zhthy’hl": {
+  "sha256": [
+   "7a54c6f3235e09837425021a13442c374a2214e86a96fe9a8ca67a171f4e3b9f"
+  ],
+  "tier": 3,
+  "kind": "creature",
+  "sheet": {
+   "name": "Zhthy’hl",
+   "system": "35",
+   "status": "translated from WFRP 2e (system-translator tables)",
+   "scope": "WFRP Tome of Corruption Zhthy hl (mutated Daemon).",
+   "source": "WFRP: Tome of Corruption, p. 242, Zhthy’hl; sha256 7a54c6f3235e09837425021a13442c374a2214e86a96fe9a8ca67a171f4e3b9f",
+   "reviewed": false,
+   "hp": 72,
+   "ac": 17,
+   "touch": 12,
+   "dr": 10,
+   "sr": 15,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 8,
+   "saves": {
+    "fort": 7,
+    "ref": 5,
+    "will": 6
+   },
+   "abilities": {
+    "Daemonic Gore & Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 12,
+       "dice": "1d8",
+       "bonus": 4
+      }
+     ]
+    },
+    "Daemonic Gore & Claws full attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 12,
+       "dice": "1d8",
+       "bonus": 4
+      },
+      {
+       "op": "profile",
+       "accuracy": 12,
+       "dice": "1d8",
+       "bonus": 4
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Horns, Strong, Zoological Mutation, and Daemonic Instability"
+   ],
+   "attributes": {
+    "str": 18,
+    "dex": 14,
+    "con": 16,
+    "int": 12,
+    "wis": 12,
+    "cha": 12
+   },
+   "policy": [
+    "Daemonic Gore & Claws full attack",
+    "Daemonic Gore & Claws"
+   ]
+  },
+  "gurps": {
+   "points": 280,
+   "ST": 16,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 14,
+   "HP": 18,
+   "Will": 10,
+   "Per": 10,
+   "Move": 6,
+   "DR": "4 (daemonic hide)",
+   "attacks": [
+    {
+     "name": "Daemonic Gore & Claws",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Zhthy’hl"
+    }
+   ]
+  },
+  "basis": [
+   "WFRP queue rank 28. WFRP: Tome of Corruption, PDF p. 242. Converted per wargame-profile-conversion.md and exchange-rates.md (WFRP 2e -> D&D 3.5e & GURPS 4e)."
+  ],
+  "omitted": [
+   "Horns, Strong, Zoological Mutation, and Daemonic Instability"
+  ]
+ }
+}

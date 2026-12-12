@@ -1,0 +1,460 @@
+{
+ "ad2e_spell|Menzoberranzan Boxed Set (2e)|Cloak of Insanity": {
+  "sha256": [
+   "9cd2135b438a31de5311db19cd5bdd8d7628034ddf6fbeef7a38d81f8aee319c"
+  ],
+  "tier": 3,
+  "kind": "rule",
+  "pools": {
+   "cloak_of_insanity_slots": {
+    "max": 1
+   }
+  },
+  "rules": {
+   "Cloak of Insanity": {
+    "time": "main",
+    "manual": true,
+    "cost": {
+     "cloak_of_insanity_slots": 1
+    },
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "test_pass.fear",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.cloak_of_insanity.fear"
+     },
+     {
+      "op": "mod",
+      "stat": "test_pass.psychic_mind",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.cloak_of_insanity.psychic"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Mind Shield / Mindlessness (Temporary Abjuration Spell, 6-30 sec)",
+   "points": 0,
+   "note": "GURPS Magic / Powers: spell effect (0 CP on character sheet); grants temporary Immunity to Mind Control, Telepathy, and Fright Checks for 1+1d4 rounds (6-30 GURPS turns); penetrated only by Wish/Limited Wish."
+  },
+  "basis": [
+   "Other-editions queue rank 156. Menzoberranzan Boxed Set (2e), PDF p. 69. AD&D 2e Abjuration (Range 0, V/S, Duration 1+1d4 rounds, Casting Time 3, Self). Confers short-term immunity to psionic attack and mind-affecting spells (charm, command, confusion, ESP, fear, feeblemind, phantasmal killer, possession, suggestion, telepathy).",
+   "Tier 3 (heroic): high-potency temporary mind-blank abjuration (3.5e Abjuration, Personal, 1+1d4 rounds).",
+   "Engine binding: 1-slot manual spell applying test_pass.fear and test_pass.psychic_mind in Python and Rust."
+  ],
+  "omitted": [
+   "1+1d4 round exact duration expiry, non-d100 3.5e mind-affecting spell/scrying immunity, and Limited Wish / Wish penetration exception"
+  ]
+ },
+ "ad2e_spell|Menzoberranzan Boxed Set (2e)|Air Tread": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "67d82f0d5fc96b94d63639982a5f50da8c9b81af410bfc3154cd090ffbd3bcc5"
+  ],
+  "record": {
+   "name": "Air Tread",
+   "family": "ad2e_spell",
+   "book": "Menzoberranzan Boxed Set (2e)",
+   "page": "84",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "Touched creature (Large or smaller) walks on air or liquids with normal balance and base speed; halts a fall within one body length."
+   ],
+   "fields": {
+    "school": "Transmutation",
+    "range": "touch",
+    "duration": "1 round + 1 round/level",
+    "max_size": "Large",
+    "halts_fall": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_spell",
+    "book": "Menzoberranzan Boxed Set (2e)",
+    "name": "Air Tread",
+    "sha256": "67d82f0d5fc96b94d63639982a5f50da8c9b81af410bfc3154cd090ffbd3bcc5"
+   }
+  },
+  "gurps": {
+   "trait": "Walk on Air + Walk on Liquid (Spell, 6s + 6s/level)",
+   "points": 0,
+   "note": "GURPS Magic p. 142 (Walk on Air / Walk on Water): spell effect (0 CP); allows air/liquid walking and arrests falls."
+  },
+  "basis": [
+   "Other-editions queue rank 146. Menzoberranzan Boxed Set (2e), PDF p. 84. 3.5e Transmutation (Cleric/Drow Priest, Touch, V/S/M, 1 round + 1 round/level, 1 full-round action).",
+   "Converted from AD&D 2e to D&D 3.5e and GURPS 4e spell/effect profiles."
+  ],
+  "omitted": [
+   "3D air/liquid locomotion and fall-arrest trigger"
+  ]
+ },
+ "ad2e_spell|FOR7 Giantcraft (2e)|Berserk Fury": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "e1e327df1c2e0e126d9841cfb2a17384e595f5684a221203b7b6c290f5db415c"
+  ],
+  "record": {
+   "name": "Berserk Fury",
+   "family": "ad2e_spell",
+   "book": "FOR7 Giantcraft (2e)",
+   "page": "52",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Caster enters berserk rage and shouts to inspire up to 1 ally/level within 15 ft/level to enter berserk fury while continuing to attack and defend normally."
+   ],
+   "fields": {
+    "school": "Enchantment",
+    "range_yards_per_level": 5,
+    "duration": "1 round/level",
+    "targets": "1 creature/level"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_spell",
+    "book": "FOR7 Giantcraft (2e)",
+    "name": "Berserk Fury",
+    "sha256": "e1e327df1c2e0e126d9841cfb2a17384e595f5684a221203b7b6c290f5db415c"
+   }
+  },
+  "gurps": {
+   "trait": "Berserk Aura / Mass Rage (Clerical Spell, 6s/level)",
+   "points": 0,
+   "note": "GURPS Magic: spell effect (0 CP); induces Berserk rage in caster and allies within earshot."
+  },
+  "basis": [
+   "Other-editions queue rank 149. FOR7 Giantcraft (2e), PDF p. 52. 3.5e Enchantment (Compulsion) [Mind-Affecting] (Cleric of Grolantor, Medium range 5 yd/level, V, 1 round/level).",
+   "Converted from AD&D 2e to D&D 3.5e and GURPS 4e spell/effect profiles."
+  ],
+  "omitted": [
+   "Multi-target ally berserk rage propagation and continuous shouting duration"
+  ]
+ },
+ "ad2e_spell|Menzoberranzan Boxed Set (2e)|Blessing of Vhaeraun": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "cb61f063883d20669df159cf98f1ed5ed5fc76d4229323a9f784184aae04bc09"
+  ],
+  "record": {
+   "name": "Blessing of Vhaeraun",
+   "family": "ad2e_spell",
+   "book": "Menzoberranzan Boxed Set (2e)",
+   "page": "84",
+   "edition": "35",
+   "category": "test_modifier",
+   "verdict": [
+    "Grants +5 sacred bonus on one chosen weapon attack roll or +5 (+25%) on one Rogue/thief skill check within 10 minutes; on 1-6 on 1d8 (75%), damage from that action is maximized."
+   ],
+   "fields": {
+    "school": "Conjuration",
+    "attack_bonus": 5,
+    "skill_bonus_35e": 5,
+    "maximize_chance_d8": "1-6"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_spell",
+    "book": "Menzoberranzan Boxed Set (2e)",
+    "name": "Blessing of Vhaeraun",
+    "sha256": "cb61f063883d20669df159cf98f1ed5ed5fc76d4229323a9f784184aae04bc09"
+   }
+  },
+  "gurps": {
+   "trait": "Blessing of Vhaeraun (+2 attack/skill + 75% max damage on next action)",
+   "points": 0,
+   "note": "GURPS Magic / Divine Favor: spell effect (0 CP); +2 on one declared attack or Thief skill roll with 75% chance of maximum damage."
+  },
+  "basis": [
+   "Other-editions queue rank 150. Menzoberranzan Boxed Set (2e), PDF p. 84. 3.5e Conjuration (Cleric of Vhaeraun, Touch, V/S, 10 minutes or until discharged, standard action).",
+   "Converted from AD&D 2e to D&D 3.5e and GURPS 4e spell/effect profiles."
+  ],
+  "omitted": [
+   "Single-use declared +5 attack or +5 Rogue skill check and 1-6/8 damage maximization roll"
+  ]
+ },
+ "ad2e_spell|Menzoberranzan Boxed Set (2e)|Cling": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "10325bc8877dc79d25f67c6dbaf3a8f4374a58de6e7819baf0b4ce2c37489c7c"
+  ],
+  "record": {
+   "name": "Cling",
+   "family": "ad2e_spell",
+   "book": "Menzoberranzan Boxed Set (2e)",
+   "page": "66",
+   "edition": "35",
+   "category": "movement",
+   "verdict": [
+    "Touched creature adheres firmly by one chosen body area to any surface regardless of gravity, wind, weight, or slipperiness (cannot crawl like spider climb); caster can dismiss with a word."
+   ],
+   "fields": {
+    "school": "Transmutation",
+    "range": "touch",
+    "duration": "1 round + 1 round/level",
+    "allows_movement": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_spell",
+    "book": "Menzoberranzan Boxed Set (2e)",
+    "name": "Cling",
+    "sha256": "10325bc8877dc79d25f67c6dbaf3a8f4374a58de6e7819baf0b4ce2c37489c7c"
+   }
+  },
+  "gurps": {
+   "trait": "Clinging (Anchored Hold Only, Spell)",
+   "points": 0,
+   "note": "GURPS Basic Set B43 / Magic: spell effect (0 CP); immovable surface adhesion without climbing movement."
+  },
+  "basis": [
+   "Other-editions queue rank 153. Menzoberranzan Boxed Set (2e), PDF p. 66. 3.5e Transmutation (Wizard/Drow, Touch, V/S, 1 round + 1 round/level, swift/standard action).",
+   "Converted from AD&D 2e to D&D 3.5e and GURPS 4e spell/effect profiles."
+  ],
+  "omitted": [
+   "Surface adhesion and fall/slip arrest (non-locomotive spider climb anchor)"
+  ]
+ },
+ "ad2e_spell|Menzoberranzan Boxed Set (2e)|Cloak of Dark Power": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "1fedd24617e98dc46bbf55c60e66308e6ac9aaf7a95646bae81a8eff59b22f96"
+  ],
+  "record": {
+   "name": "Cloak of Dark Power",
+   "family": "ad2e_spell",
+   "book": "Menzoberranzan Boxed Set (2e)",
+   "page": "78",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "Dark aura shields the caster and worn/carried Underdark-forged gear from full sunlight: negates drow light-blindness/bright-light combat penalties, prevents Underdark item decay, and counters light spells."
+   ],
+   "fields": {
+    "school": "Evocation",
+    "range": "personal",
+    "duration": "1 round/level",
+    "negates_sunlight_penalties": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_spell",
+    "book": "Menzoberranzan Boxed Set (2e)",
+    "name": "Cloak of Dark Power",
+    "sha256": "1fedd24617e98dc46bbf55c60e66308e6ac9aaf7a95646bae81a8eff59b22f96"
+   }
+  },
+  "gurps": {
+   "trait": "Cloak of Dark Power (Sunlight Shield Spell, 6s/level)",
+   "points": 0,
+   "note": "GURPS Magic: spell effect (0 CP); negates Light Sensitivity/Vulnerability to Sunlight and protects drow gear from solar decay."
+  },
+  "basis": [
+   "Other-editions queue rank 154. Menzoberranzan Boxed Set (2e), PDF p. 78. 3.5e Evocation/Transmutation (Drow Cleric, Personal, V/S, 1 round/level, standard action).",
+   "Converted from AD&D 2e to D&D 3.5e and GURPS 4e spell/effect profiles."
+  ],
+  "omitted": [
+   "Sunlight penalty negation, Underdark gear preservation, and light-spell countering"
+  ]
+ },
+ "ad2e_spell|Menzoberranzan Boxed Set (2e)|Cloak of Gaer": {
+  "kind": "noncombat",
+  "tier": 2,
+  "sha256": [
+   "df01adfbb956a9a93bb817cf30f44b5038a5e947cf3f3316b17c46bd5a372dd2"
+  ],
+  "record": {
+   "name": "Cloak of Gaer",
+   "family": "ad2e_spell",
+   "book": "Menzoberranzan Boxed Set (2e)",
+   "page": "82",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "Contingent protective aura triggering automatically on a massive-damage/system-shock Fortitude save or dropping to <=6 hp: auto-passes the shock save and regenerates severed/missing limbs in the same round."
+   ],
+   "fields": {
+    "school": "Necromancy",
+    "range": "touch",
+    "trigger_hp": 6,
+    "auto_pass_system_shock": true,
+    "regenerates_limbs": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_spell",
+    "book": "Menzoberranzan Boxed Set (2e)",
+    "name": "Cloak of Gaer",
+    "sha256": "df01adfbb956a9a93bb817cf30f44b5038a5e947cf3f3316b17c46bd5a372dd2"
+   }
+  },
+  "gurps": {
+   "trait": "Cloak of Gaer (Contingent Instant Regeneration + Auto-HT Survival)",
+   "points": 0,
+   "note": "GURPS Magic: contingent spell effect (0 CP); triggers at critical HP or major wound to pass HT survival and regrow limbs."
+  },
+  "basis": [
+   "Other-editions queue rank 155. Menzoberranzan Boxed Set (2e), PDF p. 82. 3.5e Necromancy [Healing] (Drow Cleric, Touch, V/S/M, Contingent until triggered, 1 full-round+ casting).",
+   "Converted from AD&D 2e to D&D 3.5e and GURPS 4e spell/effect profiles."
+  ],
+  "omitted": [
+   "Long-duration contingent trigger at <=6 hp, automatic system-shock survival, and limb regeneration"
+  ]
+ },
+ "ad2e_spell|Menzoberranzan Boxed Set (2e)|Conceal Item": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "fc52a86757b38779da934bbb004bcfa81edc81528973de6ffe20cdc75fae1cd8"
+  ],
+  "record": {
+   "name": "Conceal Item",
+   "family": "ad2e_spell",
+   "book": "Menzoberranzan Boxed Set (2e)",
+   "page": "79",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "Renders one held/carried non-living item smaller than the caster utterly undetectable (including magical and alignment auras); appears only as shifting white fog to true seeing."
+   ],
+   "fields": {
+    "school": "Illusion",
+    "range": "touch",
+    "duration": "2 rounds + 1 round/level",
+    "hides_magic_and_alignment_auras": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_spell",
+    "book": "Menzoberranzan Boxed Set (2e)",
+    "name": "Conceal Item",
+    "sha256": "fc52a86757b38779da934bbb004bcfa81edc81528973de6ffe20cdc75fae1cd8"
+   }
+  },
+  "gurps": {
+   "trait": "Conceal Item (Invisibility + Aura Masking on Carried Object)",
+   "points": 0,
+   "note": "GURPS Magic p. 114 (Hide Object): spell effect (0 CP); hides carried item from sight, Detect Magic, and True Sight."
+  },
+  "basis": [
+   "Other-editions queue rank 157. Menzoberranzan Boxed Set (2e), PDF p. 79. 3.5e Illusion (Glamer) (Drow Cleric of Vhaeraun, Touch, V/S/M, 2 rounds + 1 round/level, standard action).",
+   "Converted from AD&D 2e to D&D 3.5e and GURPS 4e spell/effect profiles."
+  ],
+  "omitted": [
+   "Carried-object concealment against normal vision, Detect Magic, and True Seeing"
+  ]
+ },
+ "ad2e_spell|FOR2 Drow of the Underdark (2e)|Continual Faerie Fire": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "2bdeff1c8020d195289ae786ecc725ab509557afc63913b23967a1eddcfa8312"
+  ],
+  "record": {
+   "name": "Continual Faerie Fire",
+   "family": "ad2e_spell",
+   "book": "FOR2 Drow of the Underdark (2e)",
+   "page": "62",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "Permanently paints a continuous object surface (12 sq ft/level within 70-ft radius) with pale glowing faerie light of chosen hue."
+   ],
+   "fields": {
+    "school": "Evocation",
+    "range_feet": 360,
+    "duration": "permanent",
+    "area_sqft_per_level": 12
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_spell",
+    "book": "FOR2 Drow of the Underdark (2e)",
+    "name": "Continual Faerie Fire",
+    "sha256": "2bdeff1c8020d195289ae786ecc725ab509557afc63913b23967a1eddcfa8312"
+   }
+  },
+  "gurps": {
+   "trait": "Continual Faerie Fire (Permanent Low-Light Illumination)",
+   "points": 0,
+   "note": "GURPS Magic p. 110 (Continual Light, dim/colored): spell effect (0 CP); permanent glowing outline on objects."
+  },
+  "basis": [
+   "Other-editions queue rank 159. FOR2 Drow of the Underdark (2e), PDF p. 62. 3.5e Evocation [Light] (Drow Cleric, Long range 360 ft, V/M, Permanent, standard action).",
+   "Converted from AD&D 2e to D&D 3.5e and GURPS 4e spell/effect profiles."
+  ],
+  "omitted": [
+   "Permanent object illumination and visual outlining"
+  ]
+ },
+ "ad2e_spell|Ravenloft Campaign Setting (2e)|Corpse Whisper": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "ba0cf639f03c0e0139a16d54cd1db2cf0b3f8ac4afbf02789342f9891afebdc7"
+  ],
+  "record": {
+   "name": "Corpse Whisper",
+   "family": "ad2e_spell",
+   "book": "Ravenloft Campaign Setting (2e)",
+   "page": "101",
+   "edition": "35",
+   "category": "information",
+   "verdict": [
+    "Silently transmits a mental message to 1 undead creature within 60 ft (no line of sight needed if controlled); mindless uncontrolled undead (zombies, skeletons) are compelled to obey."
+   ],
+   "fields": {
+    "school": "Necromancy",
+    "spell_level": 3,
+    "range_feet": 60,
+    "duration_max": "1 day",
+    "compels_uncontrolled_mindless_undead": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_spell",
+    "book": "Ravenloft Campaign Setting (2e)",
+    "name": "Corpse Whisper",
+    "sha256": "ba0cf639f03c0e0139a16d54cd1db2cf0b3f8ac4afbf02789342f9891afebdc7"
+   }
+  },
+  "gurps": {
+   "trait": "Corpse Whisper (Undead Telepathic Command, 20 yd)",
+   "points": 0,
+   "note": "GURPS Magic (Necromancy): spell effect (0 CP); silent mental dispatch to one undead creature with compulsion on mindless uncontrolled corpses."
+  },
+  "basis": [
+   "Other-editions queue rank 160. Ravenloft Campaign Setting (2e), PDF p. 101. 3.5e Necromancy (Cleric 3, Close/60 ft, S/M, up to 1 day, standard action).",
+   "Converted from AD&D 2e to D&D 3.5e and GURPS 4e spell/effect profiles."
+  ],
+  "omitted": [
+   "Silent mental communication with undead and command compulsion over uncontrolled mindless undead"
+  ]
+ }
+}

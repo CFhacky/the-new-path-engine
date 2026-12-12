@@ -620,6 +620,9 @@ fn graft(dir: &Path, f: &mut Fighter, donor_name: &str) -> Result<(), String> {
                     let name = card_name(&f.report)?;
                     card_mut(&mut f.report)?.set("name", J::s(&format!("{name} with {label}")));
                 }
+                if let Some(side_rule) = a.get("side_rule").filter(|r| r.truthy()) {
+                    add_rule(f, &format!("{label} (passive)"), side_rule.clone(), a)?;
+                }
                 note_translation(f, label, a);
                 return Ok(());
             }

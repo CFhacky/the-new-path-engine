@@ -121,3 +121,29 @@ class NamedWeaponFight(unittest.TestCase):
         strikes, hp = self.attack(SHIERE, first, action="+3 Longsword")
         self.assertEqual(len(strikes), 1)
         self.assertEqual(hp, 68)
+
+    def test_shiere_is_immune_to_magic_missile_but_takes_other_force(self):
+        evoker, _ = fight.sheet("examples/characters/controls/evoker.json", {})
+        cases = ((SHIERE, "Magic Missile", [], 48, True),
+                 ("hobgoblin", "Magic Missile", [[20, 10], [4, 1], [4, 1]], 2, False),
+                 (SHIERE, "Force damage control", [], 45, False))
+        for defender, spell, tape, expected_hp, immune in cases:
+            with self.subTest(defender=defender, spell=spell):
+                caster = copy.deepcopy(evoker)
+                target, actor = fight.sheet(defender, {})
+                actor.update(id="Target", team="b", position=[30, 0, 0])
+                if spell == "Force damage control":
+                    force = {"op": "energy", "target": "other", "kind": "force", "value": 3}
+                    fight._add_rule(caster, spell, {"time": "main", "effects": [force]}, {})
+                people = [dict(id="Evoker", team="a", position=[0, 0, 0]), actor]
+                state = roster.start([caster, target], people, 0, scoped=True)
+                state.update(order=[0, 1], tape=tape, cursor=0)
+                plan = {"main": spell, "target": "Target"}
+                expected = roster.step(copy.deepcopy(state), plan)
+                with bridge.native(self.exe, "replay"):
+                    actual = bridge.turn(state, plan)
+                self.assertEqual(actual, expected)
+                final, log = actual
+                self.assertEqual(final["units"][1]["native"]["hp"], expected_hp)
+                self.assertEqual({"actor": 1, "immune": "magic missile"} in log["events"], immune)
+                self.assertEqual(final["cursor"], len(tape))

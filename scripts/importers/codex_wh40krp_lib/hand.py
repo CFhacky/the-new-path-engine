@@ -85,6 +85,11 @@ HAND = {
                    unnatural=dict(s=["+", 5], t=["+", 5], ag=None), dodge=10, natural_armour=True,
                    weapons=[weapon("Razor-sharp beak", 1, 10, 10, "R", 12),
                             weapon("Grasping talons", 1, 10, 16, "R", 2)])),
+    # The source layout puts the power armour's location values after Total TB.
+    K + "only war enemies of the imperium|chaos space marine": dict(
+        row_sha256="fc34a2879d18f1baaa0f9c3e13a83757493a0ef330cef46240e89635587e5855",
+        source="Only War: Enemies of the Imperium printed p. 115, PDF p. 116 (power armour)",
+        stats=dict(armour=10, armour_locations=dict(head=8, arms=8, body=10, legs=8)), omitted=[]),
     # Rogue Trader: The Soul Reaver p.120 (PDF text layer): the export clipped
     # the right half of every line of the block.
     K + "rogue trader the soul reaver|archon salaine morn": dict(
@@ -201,6 +206,11 @@ HAND = {
                                    qualities=["razor sharp", "tearing"]),
                             weapon("Tormentor cannon", 2, 10, 6, "E", 2, range=180, single=True,
                                    qualities=["other quality", "proven", "recharge", "reliable"])])),
+    # The unqualified 8 is the power armour's base AP; Body overrides it.
+    K + "black crusade tome of excess|warp talon": dict(
+        row_sha256="f7340841bf96a6eee68efed0d9d066192dc33eda68c4e1b531d054ebff618d08",
+        source="Black Crusade: Tome of Excess printed p. 109, PDF p. 110 (power armour)",
+        stats=dict(armour_locations=dict(head=8, arms=8, body=10, legs=8)), omitted=[]),
     # Black Crusade core p.368 (PDF text layer).
     K + "black crusade core rulebook|victoria aldrich": dict(
         source="PDF page 368 (text layer)", omitted=[],

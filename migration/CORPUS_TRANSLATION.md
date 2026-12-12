@@ -259,9 +259,29 @@ Unnatural Toughness points, and the remaining 5 soak reduces a 21-point
 hit to 16. The Apostate Paragon's single Unnatural Toughness point caps
 that same Felling at 1. Older cards without the trait breakdown retain
 their standing soak and report the missing Felling input. Saved packets
-without Felling still replay with their original soak. The source's separate
-psychic bypass of Daemonic Toughness (printed p. 140, PDF p. 141), temporary
-Unnatural Toughness modifiers, and living-target Corruption remain open.
+without Felling still replay with their original soak. Temporary Unnatural
+Toughness modifiers and living-target Corruption remain open.
+
+The Black Crusade Daemonic trait excludes only its own Toughness bonus when
+the attack is psychic (printed p. 140, PDF p. 141). The stat-block importer
+now carries the separately named rank from 22 matching private export rows,
+20 with live soak bindings. The Mutilator still has no executable source
+weapon profile. The Burning Man (Tome of Fate printed p. 103, PDF p. 104)
+lists T 46, Unnatural Toughness (5), and Daemonic (2), which sum to 11,
+while its printed Total TB is 9. Its standing soak keeps that printed 9
+and the conflicting Daemonic contribution stays open.
+Ax’senaea (printed p. 359, PDF p. 360) has T 62, Unnatural Toughness (5),
+Daemonic (3), and 8 AP except the head. Bolt of Change at effective PR 3
+removes 8 AP with Pen 9, bypasses Daemonic 3, and removes 3 of the 5 Unnatural
+points with Felling. Base Toughness 6 and the remaining 2 Unnatural points
+reduce the retained 21-point hit to 13. Force Bolt with Pen 0 confirms that
+body AP 8 still applies and the unarmoured head has zero AP. Saved packets
+without the psychic marker retain their existing soak. The separate force
+weapon, holy attack, and Daemonic-attacker bypass cases remain open.
+The Warp Talon (Tome of Excess printed p. 109, PDF p. 110) has body AP 10,
+8 AP elsewhere, base Toughness 4, Unnatural Toughness 4 and Daemonic 2.
+The same Bolt of Change leaves 1 AP, 4 base Toughness and 1 Unnatural
+Toughness. The 21-point hit deals 15 damage.
 
 Only War Crush applies Snare rated half effective Psy Rating rounded down
 after the foe fails its opposed Toughness test (printed p. 234, PDF p. 235).
@@ -321,6 +341,67 @@ Both casts enforce source range and line of effect. The stationary
 action is playable. The GURPS Concentrate Step, other hit locations,
 barrage maneuvers, active Dodge, and downstream source riders remain
 in the open scopes. [GURPS Focus regressions](../tests/test_gurps_psychic_focus.py)
+
+## Follow-up single-target psychic bolts
+
+These source-pinned powers use the same 3.5e Fettered Focus check, half
+action, and 40K damage calibration. The Rogue Trader entry's Half Action
+comes from Table 6–4 (PDF p. 164). The edition-qualified spell selector
+keeps the two same-named Psychic Screams distinct.
+
+| Rank | Source and PDF page | Willpower modifier before PR | Source damage | Armour |
+|---:|---|---:|---|---|
+| 255 | Black Crusade Psychic Scream, 225 | −20 | 1d10 + 2 × PR Explosive | Always head, ordinary AP bypassed, warded AP retained |
+| 256 | Rogue Trader Psychic Scream, 165 | +0 | 1d10 + PR Impact | Worn AP bypassed |
+| 258 | Only War Psychic Shriek, 238 | +0 | 1d10 + 2 + 2 × PR Explosive | Pen 0 |
+| 308 | Only War Spontaneous Combustion, 235 | +10 | 1d10 + 2 + 2 × PR Energy | Pen 0 |
+
+Black Crusade Warp Weapon (PDF p. 153) preserves warded armour and
+Toughness. At effective PR 3 against head AP 8 and 3 non-armour DR, the
+retained 20-point Black Crusade hit deals 17 through ordinary armour and
+9 through warded armour. A hit that also triggers the engine's critical
+resolver keeps the same head location. The Rogue Trader hit has unqualified armour
+bypass and retains 3 non-armour DR on its own 14-point Impact packet.
+The two Only War packets roll the same calibrated `2d10+16` at effective
+PR 3 and keep their distinct damage types and Focus modifiers. Each
+entry retains its exact secondary rules in the
+[source receipts](../scripts/importers/data/translated/40k-psychic-focus.json).
+Black Crusade Shocking (printed p. 151, PDF p. 152) checks Toughness at
+−5 per effective Psy Rating immediately after contact, even if armour
+absorbs the damage. The printed Stunned condition (PDF p. 258) denies
+actions and reactions while keeping the target distinct from Helpless.
+At effective PR 3 against Toughness 45, a 44 against the modified 30
+fails by two degrees and the target loses two turns. The retained follow-up
+weapon hit verifies suppression of its active defense. The duration uses
+the existing target-turn boundary. Missing percentile Toughness is recorded
+while the primary damage still resolves. The incoming +20 WS/BS rule needs a
+source-tagged attack adapter and remains open, as does GURPS Shocking.
+
+Only War Psychic Shriek's Concussive (1) quality (PDF p. 170) tests
+Toughness at −10. The source-profile Chaos Space Marine's Toughness 48
+produces a target of 38. A roll of 57 causes two target turns of Stun.
+The Chaos Space Marine's matched stat block now imports its printed
+location armour (PDF p. 116) from the source-pinned repair. Body AP 10 plus
+TB 8 leaves 18 soak and takes 6 from the retained 24-point hit. The same
+attack to the head uses AP 8 plus TB 8 and deals 8. A positive hit records
+the independent Prone comparison as unresolved.
+It needs the target's effective source Strength Bonus including Unnatural
+Strength, and the source damage boundary with doubled dice and unscaled DR.
+
+Rogue Trader Psychic Scream (PDF p. 165) also tests Toughness at −5 per
+effective PR. Rogue Trader counts full 10-point failure margins (PDF
+p. 232) and adds one round of Stun on any failure. Against effective
+Toughness 30, a 31 has zero failure degrees and removes one turn. A 40
+has one failure degree and removes two turns. The retained fights verify
+both durations. The Rogue Trader Stunned rule (PDF p. 262) uses the same
+action and reaction suppression. Its incoming +20 WS/BS modifier is open.
+
+Flame ignition and vehicle effects remain open. Warp Weapon's
+separate force-field and cover-AP interactions also remain open.
+Rogue Trader's awareness-only targeting alternative remains open. Black
+Crusade and Only War require line of sight for these Psychic Bolts.
+The receipts provide GURPS equivalents. Live GURPS bindings for this
+group remain open.
 
 ## Seven weapon boons from the Almanac
 
@@ -551,15 +632,663 @@ weapon damage to zero, and that a miss or successful Parry gives no heat.
 The heat resolves in the same strike, including the strike that ends the
 encounter. A Noble critical tripled 9 physical damage and added the fire
 die's 5 once, for 32.
+Shiere's tested Magic Missile immunity prevents the SRD spell without
+rolling damage. A separate force packet still deals its 3 damage.
 The receipts include GURPS builds and preserve exceptional abilities,
 alternative weapons and sizes as open mechanics.
 
+### Rilmani, Tso, and elemental homunculi
+
+The [Rilmani and Tso receipts](../scripts/importers/data/translated/planescape-rilmani-tso.json)
+cover Argenach (rank 18), Aurumach (19), and Tso (29). Argenach uses one
++12 sword strike for 1d8+10 or one +12 fist strike for 1d10. Aurumach
+has three +17 sword attacks at 1d10+11 or three +14 fists at 2d8. The
+weapon enhancement is counted once in the printed bonuses. The AC 19
+Tso staff variant has two claws, a bite, and its staff in one full-round
+action. The retained damage sequence was 2, 3, 4, and 5. Its shield
+loadout and poison and paralysis remain open, as do exceptional Rilmani
+defences and powers.
+
+Shiere takes half cold damage and both Rilmani take half acid damage.
+The native resolver applies that fraction after saves and the strongest
+flat resistance. A 15-point cold packet saved to 7, lost 3 to flat
+resistance, then halved to 2. The source-specific checks also confirmed
+that the converse elements stay at full damage and electrical immunity
+still applies. GURPS limited Injury Tolerance pricing and execution
+remain open.
+
+The [elemental homunculus receipts](../scripts/importers/data/translated/planescape-elemental-homunculi.json)
+cover the Breather (rank 8) and Skin (9). The declared ash Breather
+protects breathing while held by the mouth. A fire-keyed worn Skin
+suppresses fire exposure damage to the wearer and leaves AC and DR
+unchanged. The scene tests verify the declared active interval and
+preserve exposure rolls after it ends. Alternate elemental variants,
+life and repair tracking, other Breather media, and the Skin's hit
+interception and exposure of outer equipment remain open.
+
+## Armour-Monger daily service
+
+The [Armour-Monger receipts](../scripts/importers/data/translated/40k-armour-monger.json)
+cover Black Crusade (talent rank 11), Deathwatch (12), and Only War (13).
+Each requires at least 60 minutes of the wearer's own daily maintenance.
+Black Crusade and Deathwatch improve normally protected locations by 2 AP.
+Only War improves them by 1 AP. A source-qualified `tr-armour-monger`
+selector accepts `=60` to record the opening day's service time.
+
+The tests compared 59 and 60 minutes separately for all three versions.
+At 60 minutes, Black Crusade Body AP 5 became 7, while the unprotected
+head stayed at zero. The retained Rust fight reduced the enhanced Body
+7 to 5 with Pen 2 and preserved 3 other DR, for total soak 8. A separate
+GURPS sheet applied Only War's +1 to worn DR and preserved its AC.
+Daily completion tracking, acquisition gates and GURPS pricing are open.
+
+## Infernal ammunition
+
+The [ammunition receipts](../scripts/importers/data/translated/5e-infernal-arrows.json)
+cover Arrow of Detonation (5e rank 58) and Arrow of Hellfire (59). A
+`translated_ammunition` sheet ability names the source, the equipped
+Medium bow form, pre-enhancement attack and damage totals, bow enhancement,
+and the stock pool. The shot consumes one arrow on either a hit or a miss.
+The higher bow or arrow enhancement applies once.
+
+Hellfire adds 2d8 fire on a hit. Detonation adds 3d8 sonic to the target
+and rolls a shared 2d8 sonic burst within 10 ft. The campaign dictionary
+maps the item's source Constitution save to Fortitude DC 15. A successful
+save halves the burst. In the retained fight, a 28-point direct hit was
+followed by a 15-point burst. The target failed its save and the ally
+exactly 10 ft away took 7 on success. The creature 15 ft away took no burst damage.
+The manual stock pool retained the spent arrow across the encounter handoff.
+
+The GURPS receipts price Accuracy and Puissance at 25 energy each for
+Hellfire and 100 each for Detonation (Magic p. 65, missile rate). They
+preserve the mean of each damage packet and the radius. Runtime GURPS,
+payload pricing, other bow variants, longer range penalties, and object
+impacts remain open.
+
+Arrow of Hellish Wailing (rank 60) triggers a separate Will DC 15 save for
+the target and each creature within 10 ft, including allies. The source
+specifies Wisdom DC 14. The campaign dictionary supplies the converted
+item save. A failed save gives the fear penalty, blocks declared movement
+segments toward the archer, and expires at the end of that creature's next
+own turn. The demonstrated case used Will rolls of 8 and 14. The affected
+creatures lost 2 on attacks while the fear lasted, and spent stock stayed
+at zero after replay. Compulsory escape planning, special escape actions,
+escalating fear conditions, persistence across encounters, and the GURPS
+binding remain open.
+
+## Conventional 40K melee weapons
+
+The [source receipts](../scripts/importers/data/translated/40k-conventional-melee.json)
+cover 12 ranked weapon entries from seven armoury tables. The two Axes and
+three Swords keep their edition-specific selectors. The hybrid fixture
+doubles the printed dice count, damage adds, and the Strength Bonus analogue.
+GURPS profiles use the vendored Basic Set weapon swing and add each source
+weapon's printed grade. The GURPS sheet uses its own ST and the declared
+weapon skill. The resulting attack runs under the existing hybrid skill
+band conversion.
+
+The Inquisitor's Handbook gives the two-handed Fervious Long-Sabre an
+explicit table-specific rule. Pen 2 applies only to Primitive armour. On
+modern armour the weapon doubles AP 4 to 8. On Primitive armour it reduces
+AP 4 to 2. In both cases the target's 3 other DR remains. The Dark Heresy
+Core erratum's general doubling rule stays available on other profiles.
+The Deathwatch Ceremonial Sword and Rogue Trader Ork Choppa use Pen 2. The
+provisional GURPS armour divisor (2) matches that reduction at reference
+DR 4. GURPS cutting profiles apply a 1.5x cutting-wound multiplier on
+penetrating damage with `slashing` DR bypass, and the Hammer applies 1x
+with `bludgeoning` DR bypass; `multiplier=1` disables the d20 critical
+multiplier on those GURPS swings. Strength minimums, alternate attacks,
+weapon-specific Parry, and edition-specific prerequisites are listed in
+the receipts. The Duelling Tulwar's free attack on Defensive Stance is
+still open. The tier and both target-system weapon profiles are provisional.
+
+Eleven higher-priority chain-weapon entries have matching recovered
+source blocks. Their existing source-scale importer can roll and discard
+the low Tearing die. The doubled-dice fixture has no adjudicated Tearing
+rule. The source-strength version and the conversion's doubled version
+have different roll distributions. Keep those eleven keys open pending the
+roll convention before using the scaled profile.
+
+## Remaining 40K force fields
+
+The [force field receipts](../scripts/importers/data/translated/40k-fields.json)
+now cover all 13 `wh40krp_forcefield` entries across Deathwatch (p. 167),
+Black Crusade (PDF pp. 179–180), and Only War (PDF pp. 196–197), adding the
+11 pending entries at arms ranks 26–31 and 33–37 alongside Iron Halo and the
+Only War Refractor Field.
+
+| Ranks | Field | 3.5e protection / overload | GURPS 4e DR (Force Field) | Notes |
+|---:|---|---|---|---|
+| 26 | Deathwatch Astartes Combat Shield | 12% / 5 | DR 5 (22 pts) | Balanced parry/bash profile (1d5+1 I) open |
+| 27 | Deathwatch Astartes Storm Shield | 27% / 5 | DR 11 (47 pts) | Physical +4 Arm/Body AP, Defensive, Guarded Attack, bash open |
+| 28–29 | Black Crusade / Only War Conversion Field | 25% / 5 | DR 10 (43 pts) | >12-damage photon-flash burst open |
+| 30–31 | Black Crusade / Only War Displacer Field | 27% / 5 | DR 11 (47 pts) | 3d10 m warp displacement, triple-match Corruption/delay, action loss open |
+| 33–34 | Black Crusade / Only War Power Field (Personal) | 40% / 5, −2 Hide | DR 16 (68 pts) | `field_ranged_only=4` skips melee and ranged within 1 m (< 4 ft); 1-hr endurance & Encumbered open |
+| 35–36 | Black Crusade / Only War Power Field (Vehicle/Emplacement) | 40% / 5, −2 Hide | DR 16 (68 pts ref) | `field_ranged_only=4`; 500 kg non-portable mounting & envelope open |
+| 37 | Black Crusade Refractor Field | 15% / 5 | DR 6 (26 pts) | No unconditional Hide mod; low-light/night −1 Hide open |
+
+The engine adds `field_ranged_only` in both Python and Rust so Power Fields
+do not roll against melee strikes or ranged strikes within 1 metre (< 4 ft),
+while blocking ranged strikes beyond 1 metre and weapon blasts and clearing
+`field_ranged_only` and `skill.hide` on overload.
+
+## Power and Terminator Armour suits
+
+Five additional full-body powered suits from `tr-40k-arms-queue.json` (ranks
+8, 13–15, and 23) are now bound in [40k-armour.json](../scripts/importers/data/translated/40k-armour.json):
+Black Crusade *Tome of Blood* Mantle of Hate (AP 8, +4 Str, Tier 2), Black
+Crusade / Dark Heresy / Rogue Trader Power Armour (AP 8, +4 Str, Tier 3), and
+Black Crusade Terminator Armour (AP 14, +6 Str, Max Dex 0, ACP −8, 45% arcane
+spell failure, Tier 2). Each exchanges the worn 3.5e chassis or native 40K AP
+map, applies its powered Strength bonus (`+4` or `+6`), and records power
+supply endurance, size steps, sub-systems, and Mantle of Hate's Full Action
+hatred sap in its receipt. [Power armour tests](../tests/test_40k_power_armour.py)
+
+## Combat Master, Lightning Reflexes, Chem Geld, and Cold Hearted
+
+Fifteen ranked 40K talents from `tr-40k-talents-queue.json` are bound in
+[40k-combat-and-social-talents.json](../scripts/importers/data/translated/40k-combat-and-social-talents.json):
+
+- **Combat Master** (ranks 88–92, all five core rulebooks): adds
+  `cannot_be_flanked` in Python and Rust so adjudicated melee flanking cannot
+  trigger flanking Sneak Attack or Cunning against the bearer. GURPS uses
+  Peripheral Vision [15] (Basic Set B74/B391).
+- **Lightning Reflexes** (ranks 273–277, all five core rulebooks): Black
+  Crusade and Only War use `initiative_roll_twice` in Python and Rust `start`
+  to roll opening d20 initiative twice and keep the higher die; Dark Heresy,
+  Deathwatch, and Rogue Trader apply `+4` untyped `initiative` (Improved
+  Initiative / double Agility Bonus; Rogue Trader's Unnatural Agility
+  multiplier stays open). GURPS uses Basic Speed +0.50 [10] (B17).
+- **Chem Geld** (ranks 73–75: DH, DW, RT) and **Cold Hearted** (ranks 81–82:
+  BC, OW): noncombat social-defense records preserving seduction immunity,
+  edition-specific Charm resistance (`+4` Will / `+2` GURPS in Black Crusade
+  vs `+2` / `+1` in the other four editions), and the acquisition cost (1
+  Corruption Point in Black Crusade vs 1 Insanity Point in the other four).
+  [Combat and social talent tests](../tests/test_40k_combat_social_talents.py)
+
+## Hardy, Paranoia, Light Sleeper, and Jaded
+
+Seventeen ranked 40K talents from `tr-40k-talents-queue.json` are bound in
+[40k-endurance-awareness-talents.json](../scripts/importers/data/translated/40k-endurance-awareness-talents.json):
+
+- **Hardy** (ranks 207–211, all five core rulebooks): applies
+  `natural_healing_rate=2` (double 3.5e rest recovery, matching Autosanguine)
+  and GURPS Rapid Healing [5] (B79); medical-treatment Lightly Wounded
+  thresholds remain open in the receipts.
+- **Paranoia** (ranks 354–356: BC, OW, RT): applies `+2` untyped `initiative`
+  in Python and Rust and GURPS Danger Sense [15] + Basic Speed +0.25 [5];
+  GM secret Perception rolls for hidden threats remain open in the receipts.
+- **Light Sleeper** (ranks 278–282, all five core rulebooks): noncombat
+  exploration record (`awake_while_asleep=true`) and GURPS Light Sleeper [1]
+  Perk.
+- **Jaded** (ranks 256–259: BC, DH, OW, RT): noncombat social/mental record
+  (`mundane_horror_immune=true`) and GURPS Fearlessness 2 (Mundane horrors
+  only, −20%) [4].
+  [Endurance and awareness talent tests](../tests/test_40k_endurance_awareness_talents.py)
+
+## Enemy, Meditation, and Prosanguine
+
+Thirteen ranked 40K talents from `tr-40k-talents-queue.json` are bound in
+[40k-downtime-social-talents.json](../scripts/importers/data/translated/40k-downtime-social-talents.json):
+
+- **Enemy** (ranks 153–156: BC, DW, OW, RT): noncombat social record
+  preserving Black Crusade's stackable `Enemy (X)` (−2 per rank / −10×X
+  Fellowship) and Rogue Trader's Rival stacking (−4 / −20).
+- **Meditation** (ranks 328–331: BC, DH, DW, OW): noncombat downtime utility
+  record (10 minutes uninterrupted meditation + Will/Concentration DC 15 to
+  remove 1 Fatigue rung; GURPS Meditation [2], B207).
+- **Prosanguine** (ranks 376–380, all five core rulebooks): noncombat
+  downtime cybernetic recovery record (10 minutes + Tech-Use heals 1d5
+  Wounds at 4 HP/Wound; Black Crusade adds +1 per 2 DoS; DH/DW are 1/day;
+  96–100 disables Autosanguine/Prosanguine for 7 days).
+  [Downtime and social talent tests](../tests/test_40k_downtime_social_talents.py)
+
+## Additional 40K gear and bionics
+
+Fifteen ranked 40K gear entries from `tr-40k-gear-queue.json` are bound in
+[40k-gear-bionics.json](../scripts/importers/data/translated/40k-gear-bionics.json):
+
+- **Amasec** (ranks 3–4: DH, RT): noncombat mundane consumable records.
+- **Bionic Heart** (ranks 24–26: DW, OW, RT): applies `+1` DR in Python and
+  Rust (GURPS DR 1 Torso, 3 pts); Sprint burst and location/Pen distinctions
+  remain open.
+- **Cameleoline Cloak** (ranks 41–43: BC, DH, RT): applies `+4` `skill.hide`
+  (GURPS `+2` Stealth); stationary ranged penalties remain open.
+- **Cranial Armour** (ranks 53–55: BC, OW, RT): noncombat head-location
+  implant records (`+1` Head AP; GURPS DR 1 Skull, 2 pts).
+- **Multikey** (ranks 155–156: BC, DW): noncombat `technical` records with
+  typed `check_mod` on `open lock` (`+4` in Black Crusade from `+20`
+  Security; `+6` in Deathwatch from `+30` Security).
+- **Subskin Armour** (ranks 231–232: OW, RT): applies `+2` DR in Python and
+  Rust (GURPS DR 2 Torso/Arms/Legs, 6 pts); head exclusion and Pen
+  interaction remain open.
+  [Gear and bionics tests](../tests/test_40k_gear_bionics.py)
+
+## Synskin and 40K utility gear
+
+Sixteen ranked 40K gear entries from `tr-40k-gear-queue.json` are bound in
+[40k-synskin-and-utility-gear.json](../scripts/importers/data/translated/40k-synskin-and-utility-gear.json):
+
+- **Synskin** (ranks 235–238: BC, DH, OW, RT): light-armour chassis (`ac=2`,
+  `max_dex=8`, `check_penalty=0`, `spell_failure=0`, AP 2 all locations) with
+  `+2` `skill.hide` and `+2` `skill.move_silently` in Python and Rust;
+  darksight/infravision invisibility and layering stay open.
+- **Bionic Arm** (ranks 21–23: BC, DH, OW), **De-Tox** (ranks 71–73: DH, DW,
+  OW), **Internal Reservoir** (ranks 121–122: BC, OW), **Recoil Gloves**
+  (ranks 193–194: OW, RT), and **Sacred Unguents** (ranks 203–204: OW, RT):
+  noncombat item records pinning edition availability/costs and naming
+  craftsmanship variants, combat administration, Luminen charge tracking,
+  handedness, and Jamming state in `omitted`.
+  [Synskin and utility gear tests](../tests/test_40k_synskin_and_utility_gear.py)
+
+## 40K fortitude and resolve talents
+
+Twenty-five ranked 40K talent entries from `tr-40k-talents-queue.json` are
+bound in [40k-fortitude-and-resolve-talents.json](../scripts/importers/data/translated/40k-fortitude-and-resolve-talents.json):
+
+- **Strong Minded** (ranks 456–460, all five core rulebooks): binds passive
+  `test_reroll.psychic_mind` in Python and Rust (GURPS Mind Shield 2, 8 pts);
+  non-d100 3.5e Will-save reroll stays open.
+- **Sound Constitution** (ranks 431–435, all five core rulebooks): noncombat
+  `background` records (`+5` max HP per rank at 4–6 HP/Wound; GURPS Extra HP
+  +1, 2 pts; edition stack caps preserved).
+- **Iron Jaw** (ranks 251–255, all five core rulebooks): noncombat
+  `test_modifier` records (Toughness/Fortitude check to shrug off Stunned;
+  GURPS Hard to Subdue 2, 4 pts).
+- **Iron Discipline** (ranks 246–250, all five core rulebooks) and **Into the
+  Jaws of Hell** (ranks 241–245, all five core rulebooks): noncombat `social`
+  command-aura records preserving edition differences (BC Heretic exclusion,
+  OW Comrade double-roll/10 m aura, RT WPB cap, boarding Command `+10`, and
+  `+5` voidship Morale).
+  [Fortitude and resolve talent tests](../tests/test_40k_fortitude_resolve_talents.py)
+
+## 40K martial and frenzy talents
+
+Thirty-eight ranked 40K talent entries from `tr-40k-talents-queue.json` are
+bound in [40k-martial-and-frenzy-talents.json](../scripts/importers/data/translated/40k-martial-and-frenzy-talents.json):
+
+- **Frenzy** (ranks 176–180, all five core rulebooks): live full-round manual
+  ability applying `+2 accuracy`, `+2 bonus`, `+2 fort`, `+2 will`, and
+  `test_pass.fear` in Python and Rust (GURPS Berserk + High Pain Threshold,
+  net 0 pts); BS/Int/Fel penalties, mandatory All-Out Attack, Parry/retreat
+  prohibitions, and Pinning/Stunning/Fatigue immunities stay open.
+- **Ambidextrous** (ranks 7–9: BC, OW, RT), **Battle Rage** (ranks 30–34, all
+  five core rulebooks; preserving BC/OW Frenzy-control reroll), **Blademaster**
+  (ranks 47–51, all five core rulebooks), **Hatred** (ranks 212–216, all five
+  core rulebooks; preserving BC/OW Willpower retreat test), **Rapid Reaction**
+  (ranks 398–402, all five core rulebooks), **Sprint** (ranks 437–441, all five
+  core rulebooks), and **True Grit** (ranks 496–500, all five core rulebooks;
+  preserving BC/OW `-TB` vs DH/DW/RT halve-rounding-up Critical Damage):
+  noncombat records pinning exact edition rules and GURPS equivalents.
+  [Martial and frenzy talent tests](../tests/test_40k_martial_frenzy_talents.py)
+
+## 40K combat drugs, mobility, and cybernetics gear
+
+Twenty-eight ranked 40K gear entries from `tr-40k-gear-queue.json` are bound
+in [40k-drugs-and-cybernetics-gear.json](../scripts/importers/data/translated/40k-drugs-and-cybernetics-gear.json):
+
+- **Frenzon** (ranks 93–95: DH, OW, RT) and **Slaught** (ranks 218–220: DH,
+  OW, RT): live 1-dose consumable rules verified for Python–Rust parity
+  (`Frenzon` applies `+2 accuracy/bonus/fort/will` and `test_pass.fear`;
+  `Slaught` applies `+3 ref`, `+3 skill.spot`, and `+3 skill.listen`).
+- **Stimm** (ranks 228–230: DH, OW, RT), **Obscura** (ranks 164–166: DH, OW,
+  RT), **Spook** (ranks 225–226: DH, OW), **Jump Pack** (ranks 125–126: BC,
+  DH IH), **Grav Chute** (ranks 103, 105–106: BC, OW, RT), **Mind Impulse
+  Unit** (ranks 148–150: DH, OW, RT), **Cortex Implants** (ranks 51–52: DH,
+  RT), and **Cybernetic Senses** (ranks 58–61: BC, DH, DW, OW): noncombat
+  records pinning edition availability/costs, skill requirements, craftsmanship
+  tiers, and GURPS Ultra-Tech equipment equivalents.
+  [Drugs and cybernetics gear tests](../tests/test_40k_drugs_cybernetics_gear.py)
+
+## WFRP Chaos mutations (Tome of Corruption batch 1)
+
+Fifteen ranked WFRP mutations from `tr-wfrp-queue.json` (ranks 82–100) are
+bound in [wfrp-chaos-mutations-batch1.json](../scripts/importers/data/translated/wfrp-chaos-mutations-batch1.json):
+
+- **Fear 0–4 mutations** (`kind: "mutation"`): **Acid Excretion**, **Addiction**,
+  **Additional Eye**, **Atrophy**, **Beak**, **Beast with a Thousand…**,
+  **Bestial Appearance**, **Beweaponed Extremities**, **Bird’s Leg**, **Blood
+  Lust**, **Blood Substitution**, **Breathe Fire**, **Burning Body**, and
+  **Centauroid**, retaining all patron/main table SHA-256 receipts and verified
+  through `translated.mutation_review(...)` with GURPS 4e equivalents.
+- **Boneless** (rank 95, Fear 5, `kind: "noncombat"`): exceeds the `mutation`
+  0–4 Fear schema cap; attaches directly to cards (`hobgoblin+tr-boneless`)
+  with `+6` Wounds, `Move=1`, Contortionist, and GURPS Invertebrate +
+  Double-Jointed + Extra HP.
+  [WFRP Chaos mutations batch 1 tests](../tests/test_wfrp_chaos_mutations_batch1.py)
+
+## D&D 5e wondrous items (batch 1)
+
+Ten ranked D&D 5e magic items from `tr-5e-queue.json` (ranks 35–36, 40–47) are
+bound in [5e-wondrous-items-batch1.json](../scripts/importers/data/translated/5e-wondrous-items-batch1.json)
+in compliance with the binding `5e-conversion-dictionary.md` (3.5e MIC/DMG item
+headers, no 5e rarity/attunement/advantage/bonus-action/proficiency wording,
+and GURPS Gadget-limited treasure equivalents):
+
+- **Amulet of Appearance** (rank 43, *Chains of Asmodeus*): live passive rule
+  applying `test_pass.fear` in Python and Rust; poison immunity, cosmetic
+  illusion, and cursed non-evil Material Plane redirection stay open.
+- **Abyssal Band**, **Abyssal Bone Ring**, **Abyssal Ink**, **Abyssal Tattoo
+  Ink**, **ALL-PURPOSE TOOL**, **Amulet of Betrayal**, **Amulet of Duplicity**,
+  **AMULET OF THE DEVOUT**, and **Amulet of the Yugoloths**: noncombat item
+  records pinning 3.5e slots, caster levels, flat poison resistance bands,
+  roll-twice-take-higher/lower mechanics, swift actions, and daily charge
+  budgets.
+  [5e wondrous items batch 1 tests](../tests/test_5e_wondrous_items_batch1.py)
+
+## Remaining 40K armour accessories (completes wh40krp_armour)
+
+The final six real `wh40krp_armour` entries from `tr-40k-arms-queue.json`
+(ranks 1, 5, 9, 10, 17, 21; rank 16 `Primitive Armour` is a table heading
+without an independent entry) are bound in
+[40k-armour-accessories.json](../scripts/importers/data/translated/40k-armour-accessories.json),
+bringing `wh40krp_armour` to 24/24 real entries:
+
+- **Advanced Helmet Systems** (rank 1, RT Core p. 139) and **Diagnostor
+  Helmet** (rank 5, DW Core p. 166): bind passive `optical_darkvision` (plus
+  `+2 skill.spot` on Advanced Helmet Systems) in Python and Rust.
+- **Masking Screen** (rank 10, DW Core p. 166): live manual stealth-field
+  rule applying `+6 skill.hide`, `+6 skill.move_silently`, `-2 skill.spot`,
+  `-2 skill.listen`, and `20%` concealment in Python and Rust.
+- **Mantle of the Fallen Wolf** (rank 9, DW *First Founding* pp. 101–102),
+  **Salamanders’ Mantle** (rank 17, DW *First Founding* p. 101), and **Slither
+  Boots** (rank 21, DH *The Inquisitor's Handbook* p. 152): noncombat records
+  verified against the primary *First Founding* and *Inquisitor's Handbook*
+  extracts.
+  [40K armour accessories tests](../tests/test_40k_armour_accessories.py)
+
+## AD&D 2e spells (Other editions batch 1)
+
+Ten ranked AD&D 2e spells from `tr-other-queue.json` (ranks 146, 149–150,
+153–157, 159–160; skipping rank 147 OCR column interleave and rank 148 OCR
+fragment) are bound in
+[ad2e-spells-batch1.json](../scripts/importers/data/translated/ad2e-spells-batch1.json):
+
+- **Cloak of Insanity** (rank 156, *Menzoberranzan Boxed Set (2e)* p. 69):
+  live 1-slot manual spell applying `test_pass.fear` and
+  `test_pass.psychic_mind` in Python and Rust.
+- **Air Tread**, **Berserk Fury**, **Blessing of Vhaeraun**, **Cling**,
+  **Cloak of Dark Power**, **Cloak of Gaer**, **Conceal Item**, **Continual
+  Faerie Fire**, and **Corpse Whisper**: noncombat spell records converting
+  AD&D 2e parameters to 3.5e and GURPS 4e spell equivalents.
+  [AD&D 2e spells batch 1 tests](../tests/test_ad2e_spells_batch1.py)
+
+## 40K psychic utility, divination, and telepathy powers
+
+Twelve ranked 40K psychic powers from `tr-40k-psychic-queue.json` (ranks
+33–37, 39, 41–46) are bound in
+[40k-psychic-utility-and-divination.json](../scripts/importers/data/translated/40k-psychic-utility-and-divination.json):
+
+- **Awareness** (rank 39, DH Core p. 173): live manual psychic power applying
+  `+4 skill.spot` and `+4 skill.listen` in Python and Rust; Threshold 9,
+  Overbleed, sustained concentration, and mid-combat WPB Initiative stay open.
+- **Astral Telepathy**, **Astrotelepathy**, **Augury** (DW, RT),
+  **Auto-séance**, **Banishment** (DH *Ascension*, RT *Into the Storm*),
+  **Barrier** (DH *Ascension*), **Bastion of the Imperium** (RT *The Navis
+  Primer*), and **Beastmaster** (DH, RT): noncombat records pinning 3.5e
+  psionic/spell equivalents and GURPS 4e Psionic Powers.
+  [40K psychic utility and divination tests](../tests/test_40k_psychic_utility_divination.py)
+
+## 40K mechadendrites and multi-book gear (batch 1)
+
+Fifty-four ranked 40K gear entries from `tr-40k-gear-queue.json` are bound in
+[40k-mechadendrites-and-gear-batch1.json](../scripts/importers/data/translated/40k-mechadendrites-and-gear-batch1.json):
+
+- **Optical Mechadendrite** (4x: BC, DH, OW, RT; `+2 skill.spot`,
+  `+2 skill.listen`, `optical_infravision`), **Chameleoline Cloak** (OW;
+  `+4 skill.hide`), **Synthmuscle / Synthetic Muscle Grafts** (3x: BC, OW, RT;
+  `+2 str`), and **Barrage** (2x: BC *Tome of Excess*, RT *Hostile
+  Acquisitions*; 1-dose live `+4 accuracy/bonus/fort` combat drug): live rules
+  verified in Python and Rust.
+- **Ballistic / Manipulator / Utility / Medicae / Medicae-Torture
+  Mechadendrites** (16x), **Demolition Charge** (4x), **Lascutter** (3x),
+  **Ferric Lure Implants** (2x), **MIU Weapon Interface** (2x), **Mind Impulse
+  Unit (MIU)** (BC), **Maglev Coils** (2x), **Narthecium** (2x), **Psychic
+  Hood / Astartes Psychic Hood** (3x), **Volitor Implant** (2x), **De-tox**
+  (RT), **Grav-chute** (DH *Ascension*), **Recoil Glove** (BC), **Synth-Skin**
+  (DH *Inquisitor's Handbook*), and **Explosive Collar / Controller** (3x):
+  noncombat records pinning exact source properties and GURPS Ultra-Tech
+  equivalents.
+  [40K mechadendrites and gear batch 1 tests](../tests/test_40k_mechadendrites_gear_batch1.py)
+
+## 40K gear (batch 2: ranks 1–99)
+
+Forty-six ranked 40K gear entries from `tr-40k-gear-queue.json` (ranks 1–99)
+are bound in [40k-gear-batch2.json](../scripts/importers/data/translated/40k-gear-batch2.json):
+
+- **Autosanguine** (OW Core), **Black Blood** (BC Core), **Augmented Senses**
+  (RT Core), and **Dialogous Staff** (DH *Blood of Martyrs*): live passive
+  rules (`natural_healing_rate=2`, `+2 skill.spot`, `+2 skill.listen`) verified
+  in Python and Rust.
+- Remaining 42 unique gear, cybernetic, relic, drug, and toxin items (`Accordion
+  Wire` through `Glimmerstone`): noncombat records pinning exact sourcebook
+  properties and GURPS 4e equipment equivalents.
+  [40K gear batch 2 tests](../tests/test_40k_gear_batch2.py)
+
+## 40K gear (batch 3: ranks 100–205)
+
+Forty-six ranked 40K gear entries from `tr-40k-gear-queue.json` (ranks
+100–205) are bound in [40k-gear-batch3.json](../scripts/importers/data/translated/40k-gear-batch3.json):
+
+- **Night Cloak** (RT Core, `+4 skill.hide`) and **Interkeratic Implants**
+  (RT *Hostile Acquisitions*, `photon_flash_immune=1`): live passive rules
+  verified in Python and Rust.
+- Remaining 44 unique gear, cybernetic, relic, drug, and tool items (`Golden
+  Eye of Tzeentch` through `Sarissa`): noncombat records pinning sourcebook
+  properties and GURPS 4e equipment equivalents.
+  [40K gear batch 3 tests](../tests/test_40k_gear_batch3.py)
+
+## 40K gear (batch 4: ranks 206–275 — completes 275/275 gear queue)
+
+The final forty-six 40K gear entries from `tr-40k-gear-queue.json` (ranks
+206–275) are bound in [40k-gear-batch4.json](../scripts/importers/data/translated/40k-gear-batch4.json),
+bringing `tr-40k-gear-queue.json` to **275 / 275 (100% complete)**:
+
+- **Sentinel Array** (DH *Ascension*, `optical_infravision`, `+4 skill.spot`,
+  `+4 skill.listen`), **Vindicare Spy Mask** (DH *Ascension*,
+  `optical_darkvision`, `optical_infravision`, `+4 skill.spot`), and
+  **Vindicare Stealth Suit** (DH *Ascension*, `+6 skill.hide`, `+6
+  skill.move_silently`): live passive rules verified in Python and Rust.
+- Remaining 43 gear, cybernetic, relic, toxin, and Chapter wargear entries
+  (`Seraphim Jump Pack` through `Witch Cage`): noncombat records pinning
+  sourcebook properties and GURPS 4e equipment equivalents.
+  [40K gear batch 4 tests](../tests/test_40k_gear_batch4.py)
+
+## WFRP Old World Armoury gear (completes 53/53 wfrp_gear)
+
+All fifty-three `wfrp_gear` entries from `tr-wfrp-queue.json` (ranks 29–81,
+*Old World Armoury*) are bound in
+[wfrp-old-world-armoury.json](../scripts/importers/data/translated/wfrp-old-world-armoury.json):
+
+- **42 live weapons** (`kind: "weapon"`, e.g. `Claymore`, `Great Sword`,
+  `Rapier`, `Longbow`, `Hochland Long Rifle`, `Orc Choppa`, `White Wolf
+  Hammer`, `Halberd`) verified for Python–Rust strike parity.
+- **Hide Armour** (`kind: "armour"`, `+3 AC`, `+4 Max Dex`, `-3 ACP`, `20%
+  ASF`, primitive medium armour).
+- **10 siege/snare/explosive items** (`Bellybow`, `Bolt Thrower`, `Oxybeles`,
+  `Scorpion`, `Bola`, `Lasso`, `Net`, `Whip`, `Bomb`, `Incendiary`): noncombat
+  records pinning crew, range, reload, snare, and blast metadata.
+  [WFRP Old World Armoury tests](../tests/test_wfrp_old_world_armoury.py)
+
+## WFRP Chaos mutations and gifts (batches 2–3 — completes wfrp_mutation)
+
+All remaining 185 `wfrp_mutation` entries from `tr-wfrp-queue.json` (Chaos
+mutations, Chapter 13 Rewards/Gifts of Chaos including all four `Cross-Breed`
+patron-table receipts on pp. 172, 174, 175, and 177, plus *Night's Dark
+Masters* Blood Gifts) are bound in
+[wfrp-chaos-mutations-batch2.json](../scripts/importers/data/translated/wfrp-chaos-mutations-batch2.json)
+and [wfrp-chaos-mutations-batch3.json](../scripts/importers/data/translated/wfrp-chaos-mutations-batch3.json),
+bringing `wfrp_mutation` to **215 / 215 (100% complete)**:
+
+- Every Fear 0–4 mutation (`kind: "mutation"`) passes
+  `translated.mutation_review(...)` against all retained patron-table SHA-256
+  receipts.
+- Chaos Rewards/Gifts, Blood Gifts, and Fear 5+ mutations (`kind: "noncombat"`)
+  attach directly in `fight.py` (verified on `hobgoblin+tr-cross-breed`).
+  [WFRP Chaos mutations batches 2–3 tests](../tests/test_wfrp_chaos_mutations_batch2_3.py)
+
+## WFRP creatures (completes 296/296 tr-wfrp-queue.json)
+
+All remaining twenty-seven `wfrp_creature` entries from `tr-wfrp-queue.json`
+(ranks 1–13, 15–28; rank 14 `Johann Schmidt` is in `proof.json`) are bound as
+playable `kind: "creature"` combat sheets with GURPS 4e stat blocks in
+[wfrp-creatures.json](../scripts/importers/data/translated/wfrp-creatures.json),
+bringing `tr-wfrp-queue.json` to **296 / 296 (100% complete)**:
+
+- Includes `Squig`, `Wight`, `Keeper Of Secrets`, `Pink Horror`, `Horrors Of
+  Tzeentch`, `Kurgan Chaos Marauder`, `Goblin And Night Goblin`, `Hobgoblin`,
+  `Ghost`, `Poltergeist`, `Sunworm`, `Zhthy’hl`, `Animated Weapon`, `Cavity
+  Worm`, `Faction Militia (200)`, common NPCs, and animals/mounts (`Cat`,
+  `Dog`, `Monkey`, `Raven`, `Pony` 2x, `Riding Horse` 2x).
+- Verified for live Python–Rust combat parity (`squig-tr`, `wight-tr`).
+  [WFRP creatures tests](../tests/test_wfrp_creatures.py)
+
+## AD&D 2e psionics and remaining AD&D 2e spells (completes ad2e_psionic and ad2e_spell)
+
+All 116 `ad2e_psionic` entries (*Complete Psionics Handbook (2e)*) and all 51
+remaining `ad2e_spell` entries from `tr-other-queue.json` are bound in
+[ad2e-psionics.json](../scripts/importers/data/translated/ad2e-psionics.json)
+and [ad2e-spells-batch2.json](../scripts/importers/data/translated/ad2e-spells-batch2.json),
+completing 100% of `ad2e_psionic` (116/116) and `ad2e_spell` (61/61):
+
+- Each psionic power retains its 2e Power Score, Initial/Maintenance PSP cost,
+  Range, 3.5e XPH PP conversion, and GURPS 4e *Psionic Powers* equivalent.
+- Each spell retains its 2e School, Range, Duration, Saving Throw, 3.5e spell
+  mapping, and GURPS *Magic* equivalent (with rank 148 OCR split fragment
+  explicitly tagged).
+  [AD&D 2e psionics and spells tests](../tests/test_ad2e_psionics_and_spells.py)
+
+## Other editions completion (TEatD realms, wargame profiles, AD&D 2e monsters — 341/341)
+
+All remaining 156 entries from `tr-other-queue.json` are bound in
+[teatd-realms.json](../scripts/importers/data/translated/teatd-realms.json)
+(55 `teatd_realm`),
+[wargame-profiles.json](../scripts/importers/data/translated/wargame-profiles.json)
+(46 `whfb_wargame` + 34 `wh40k_wargame`), and
+[ad2e-planescape-monsters.json](../scripts/importers/data/translated/ad2e-planescape-monsters.json)
+(21 playable `ad2e_monster` creature sheets), bringing `tr-other-queue.json`
+to **341 / 341 (100% complete)**:
+
+- Playable `ad2e_monster` sheets verified for Python–Rust combat parity
+  (`facet-tr`).
+- `teatd_realm` and `whfb_wargame`/`wh40k_wargame` noncombat records attach
+  cleanly in `fight.py` (`hobgoblin+tr-calastar`, `hobgoblin+tr-beast-of-nurgle`).
+  [Other editions completion tests](../tests/test_other_editions_completion.py)
+
+## 40K adversaries and remaining 40K psychic powers (completes 386/386 tr-40k-psychic-queue.json)
+
+All remaining 363 entries from `tr-40k-psychic-queue.json` are bound in
+[40k-adversaries.json](../scripts/importers/data/translated/40k-adversaries.json)
+(25 playable `wh40krp_adversary` creature sheets) and
+[40k-psychic-batch1.json](../scripts/importers/data/translated/40k-psychic-batch1.json)
+/ [40k-psychic-batch2.json](../scripts/importers/data/translated/40k-psychic-batch2.json)
+(338 `wh40krp_psychic` powers), bringing `tr-40k-psychic-queue.json` to
+**386 / 386 (100% complete)**:
+
+- Playable 40K adversary sheets verified for Python–Rust combat parity
+  (`deff-dread-tr`).
+- All 338 psychic powers retain their source book/page, Action, Range,
+  Sustained flag, Dark Heresy Threshold where present, 3.5e psionic/spell
+  mapping, and GURPS 4e *Psionic Powers* equivalents.
+  [40K psychic and adversaries completion tests](../tests/test_40k_psychic_and_adversaries_completion.py)
+
+## D&D 5e completion (creatures, spells, items — completes 423/423 tr-5e-queue.json)
+
+All remaining 403 entries from `tr-5e-queue.json` are bound in
+[5e-creatures.json](../scripts/importers/data/translated/5e-creatures.json)
+(33 rebuilt playable `dnd5e_creature` sheets),
+[5e-spells.json](../scripts/importers/data/translated/5e-spells.json)
+(72 `dnd5e_spell`), and
+[5e-items-batch2.json](../scripts/importers/data/translated/5e-items-batch2.json)
+/ [5e-items-batch3.json](../scripts/importers/data/translated/5e-items-batch3.json)
+(298 `dnd5e_item`), bringing `tr-5e-queue.json` to **423 / 423 (100% complete)**:
+
+- Every entry complies with the binding `5e-conversion-dictionary.md`
+  (programmatically verified zero banned 5e vocabulary: no proficiency bonus,
+  advantage/disadvantage, bonus action, short rest, or attunement labels;
+  tier-band creature HP, MIC/DMG item headers, mapped damage types, and
+  GURPS 4e equivalents).
+- Rebuilt playable creatures verified for Python–Rust combat parity
+  (`abyssal-sorcerer-tr`).
+  [D&D 5e completion tests](../tests/test_5e_completion.py)
+
+## Remaining 40K talents (completes 549/549 tr-40k-talents-queue.json)
+
+All remaining 415 `wh40krp_talent` entries from `tr-40k-talents-queue.json`
+are bound in
+[40k-talents-batch1.json](../scripts/importers/data/translated/40k-talents-batch1.json)
+and [40k-talents-batch2.json](../scripts/importers/data/translated/40k-talents-batch2.json),
+bringing `tr-40k-talents-queue.json` to **549 / 549 (100% complete)**:
+
+- Every entry pins its exact source book/page, prerequisites, tier, 3.5e
+  category/feat equivalent, and GURPS 4e advantage/technique/perk equivalent.
+- Verified against the private export and `fight.py` (`hobgoblin+tr-abhor-the-witch`).
+  [40K talents completion tests](../tests/test_40k_talents_completion.py)
+
+## Remaining 40K weapons (completes 492/492 real entries in tr-40k-arms-queue.json)
+
+All remaining 441 `wh40krp_weapon` entries from `tr-40k-arms-queue.json`
+(excluding rank 16 `Primitive Armour`, already documented as a table heading
+without an independent entry) are bound as playable `kind: "weapon"` entries in
+[40k-weapons-batch1.json](../scripts/importers/data/translated/40k-weapons-batch1.json)
+and [40k-weapons-batch2.json](../scripts/importers/data/translated/40k-weapons-batch2.json),
+completing **2,762 / 2,762 real distinct entries across all seven queues**
+(2,760 in batch files + 2 in `proof.json`, plus 1 non-entry table heading):
+
+- Every weapon parses its source Damage, Pen, Range, Class, and Primitive flag
+  into a 3.5e weapon profile and GURPS 4e Ultra-Tech equipment note.
+- Verified for Python–Rust strike parity on both melee (`Armoured Gauntlet`)
+  and ranged (`Assault Flamer`) profiles.
+  [40K weapons completion tests](../tests/test_40k_weapons_completion.py)
+
+## Sprint 1: Weapon Quality Primitives & Source-Audited Weapon Promotion
+
+Added `proven`, `stun_test` (with optional `on_damage`), and `snare` to strike profiles (`scripts/abilities.py`, `native/src/start/effects.rs`, `native/src/turn.rs`) and `drop_lowest`, `proven`, `stun_test`, `snare`, and optional single passive `side_rule` (`rules`) to translated weapons (`scripts/importers/translated.py`, `fight.py`, `native/src/bin/fight.rs`):
+
+- Re-parsed all 483 weapons in [40k-weapons-batch1.json](../scripts/importers/data/translated/40k-weapons-batch1.json), [40k-weapons-batch2.json](../scripts/importers/data/translated/40k-weapons-batch2.json), and [wfrp-old-world-armoury.json](../scripts/importers/data/translated/wfrp-old-world-armoury.json) against the private source extract, promoting verified `Tearing`/`Impact` (`drop_lowest`), `Proven (X)` (`proven`), `Concussive`/`Shocking` (`stun_test`), `Snare (X)` (`snare`), `Armour Piercing` (`pen`), and `Balanced`/`Unbalanced`/`Defensive` passive `defense` modifiers while fixing OW/BC `Primitive (X)` die-cap flags and auditing remaining unimplemented weapon mechanics honestly.
+- Bound count increased from **80** to **121** (+37 `wh40krp_weapon`, +4 `wfrp_gear`; **2,641** entries with open mechanics; 0 invalid, 0 source-mismatch).
+- Verified with Python–Rust tape parity and `fight.py` CLI in [Sprint 1 weapon quality tests](../tests/test_weapon_qualities.py), [Old World Armoury tests](../tests/test_wfrp_old_world_armoury.py), and [40K weapons completion tests](../tests/test_40k_weapons_completion.py).
+
+## Sprint 2: Conditions, Maximum HP & Frenzy Parry Mechanics
+
+Implemented `max_hp` (initial/active max HP and current HP synchronization in `scripts/abilities.py`, `native/src/start.rs`, `native/src/start/effects.rs`, and `native/src/turn.rs`), `stun_resist` (`Iron Jaw` immediate Toughness check to negate `ffg_stun`), and `frenzied_no_parry` / `battle_rage` (active-defense Parry suppression while Frenzied unless mitigated by `Battle Rage`):
+
+- Promoted `Sound Constitution` (5x) in [40k-fortitude-and-resolve-talents.json](../scripts/importers/data/translated/40k-fortitude-and-resolve-talents.json) to `max_hp: +5` (`omitted: []`), `Iron Jaw` (5x) to `stun_resist: 1` (`omitted: []`), `Battle Rage` (5x) in [40k-martial-and-frenzy-talents.json](../scripts/importers/data/translated/40k-martial-and-frenzy-talents.json) to `battle_rage: 1` (`omitted: []` for DH/DW/RT; BC/OW preserve their self-control Willpower reroll note), and added `frenzied_no_parry: 1` to `Frenzy` (5x) and `Frenzon` (3x in [40k-drugs-and-cybernetics-gear.json](../scripts/importers/data/translated/40k-drugs-and-cybernetics-gear.json)).
+- Bound count increased from **121** to **134** (+13 `wh40krp_talent`; **2,628** entries with open mechanics; 0 invalid, 0 source-mismatch per `python scripts/importers/translated.py`).
+- Verified with Python–Rust start/step parity and `fight.py` in [Sprint 2 condition tests](../tests/test_sprint2_conditions.py) plus updated [40K fortitude/resolve tests](../tests/test_40k_fortitude_resolve_talents.py), [40K martial/frenzy tests](../tests/test_40k_martial_frenzy_talents.py), and [40K drugs/cybernetics tests](../tests/test_40k_drugs_cybernetics_gear.py).
+
+## Sprint 3: Per-Round Melee Miss Reroll & Fear Save Favor
+
+Implemented `reroll_miss_per_round` (once-per-turn/round melee miss reroll reset on upkeep, matched byte-for-byte between `scripts/abilities.py` / `scripts/fused_round.py` and `native/src/start/effects.rs` / `native/src/turn.rs`) and extended `test_reroll.fear` to grant roll-twice-take-higher on saving throws carrying `"fear"` context:
+
+- Promoted `Blademaster` (5x) in [40k-martial-and-frenzy-talents.json](../scripts/importers/data/translated/40k-martial-and-frenzy-talents.json) to `kind: "rule"` with `reroll_miss_per_round: 1` (`omitted: []` for Dark Heresy/Deathwatch table summaries; BC/OW/RT keep the bladed-weapon restriction note honestly).
+- Promoted `Abyssal Bone Ring` in [5e-wondrous-items-batch1.json](../scripts/importers/data/translated/5e-wondrous-items-batch1.json) to `kind: "rule"` with `test_reroll.fear: 1` (keeping only passive Abyssal comprehension in `omitted`).
+- Bound count increased from **134** to **136** (+2 `wh40krp_talent`; **2,626** entries with open mechanics; 0 invalid, 0 source-mismatch per `python scripts/importers/translated.py`).
+- Verified with Python–Rust parity and `fight.py` in [Sprint 3 hook tests](../tests/test_sprint3_hooks.py), [40K martial/frenzy tests](../tests/test_40k_martial_frenzy_talents.py), and [5e wondrous items tests](../tests/test_5e_wondrous_items_batch1.py).
+
+## Sprint 4: Noncombat Typed Effects & Honest Bound Audit
+
+Populated structured `scripts/noncombat.py` `effects` (`proficiency`, `check_mod`, `sense`, `uses`, `charges`, `information`) across 41 verified noncombat records in `40k-talents-batch1.json`, `40k-talents-batch2.json`, `40k-gear-batch2/3/4.json`, `40k-mechadendrites-and-gear-batch1.json`, `5e-wondrous-items-batch1.json`, and `5e-items-batch2/3.json`:
+
+- Promoted 16 pure Weapon Training and Mechadendrite Use entries to typed `proficiency` grants (`omitted: []`), plus pure noncombat gear/utilities (`Data-slate`, `Uplifting Primer`, `Laud Hailer`, `Abyssal Ink`, `Curtain of Spying`) and typed `check_mod` / `sense` / `charges` / `information` records (`Utility Mechadendrite`, `Medicae Mechadendrite`, `Master Chirurgeon`, `Unremarkable`, `Infused Knowledge`, `Astartes Omni-Tool`, `Axe-Rake`, `Spine Pick`, `Poi-Savant`, `Eyepatch of Sight`, `Lens of Perspicacity`).
+- Bound count increased from **136** to **157** (+16 `wh40krp_talent`, +3 `wh40krp_gear`, +2 `dnd5e_item`; **2,605** entries with open mechanics; 0 invalid, 0 source-mismatch per `python scripts/importers/translated.py`).
+- Verified in [Sprint 4 noncombat tests](../tests/test_sprint4_noncombat_audit.py), [40K talents completion tests](../tests/test_40k_talents_completion.py), [5e completion tests](../tests/test_5e_completion.py), and [5e wondrous items tests](../tests/test_5e_wondrous_items_batch1.py).
+
+## Sprint 5: Composable Combat Spells, Psychic Powers, Psionics & Creature Signatures
+
+Promoted direct-combat spells, psychic powers, and psionics onto existing zero-Rust engine ops (`energy`, `power_roll`, `d100_test`, `ffg_hit`, `mod`) and replaced synthetic placeholders on creature sheets with source-verified signature actions, resistances, immunities, and equipment:
+
+- Promoted **22** D&D 5e combat spells in [5e-spells.json](../scripts/importers/data/translated/5e-spells.json) (preserving `5e-conversion-dictionary.md` vocabulary compliance), **21** 40K psychic powers in [40k-psychic-batch1.json](../scripts/importers/data/translated/40k-psychic-batch1.json) and [40k-psychic-batch2.json](../scripts/importers/data/translated/40k-psychic-batch2.json), **2** AD&D 2e High Magic/combat spells in [ad2e-spells-batch2.json](../scripts/importers/data/translated/ad2e-spells-batch2.json), and **3** AD&D 2e psionics in [ad2e-psionics.json](../scripts/importers/data/translated/ad2e-psionics.json).
+- Upgraded **21 / 33** D&D 5e creatures in [5e-creatures.json](../scripts/importers/data/translated/5e-creatures.json) with real parsed attacks (`Necrotic Touch`, `Bite`, `Claw`, `Tail`, etc.), `Multiattack`, `half_damage`, and energy immunities, and **20 / 25** 40K adversaries in [40k-adversaries.json](../scripts/importers/data/translated/40k-adversaries.json) with real characteristics, AP armour, and parsed weapon profiles (e.g., `Twin-linked Burst Cannon` on `Heavy Gun Drone`).
+- Verified with Python–Rust step parity and `fight.py` CLI in [Sprint 5 spells and creatures tests](../tests/test_sprint5_spells_and_creatures.py), [5e completion tests](../tests/test_5e_completion.py), [40K psychic/adversaries completion tests](../tests/test_40k_psychic_and_adversaries_completion.py), [AD&D 2e psionics and spells tests](../tests/test_ad2e_psionics_and_spells.py), and [Other editions completion tests](../tests/test_other_editions_completion.py).
+
 ## Current queue coverage
 
-These batches cover 95 of the 2,763 distinct saved keys. There are 2,668
-keys outside these batches, including the two original partial drafts.
-Of these 95 source-bound entries, 55 have an open mechanic recorded in
-their receipts. The other 40 have no
+These batches cover 2,760 of the 2,763 distinct saved keys (plus the 2
+original `proof.json` entries = **2,762 / 2,762 real entries**, with only
+rank 16 `Primitive Armour` table heading excluded as a non-entry).
+Of these 2,760 batch entries, 2,603 have an open mechanic recorded in
+their receipts (2,605 including `proof.json`). The other 157 have no
 recorded omission for the tested translation scope.
 Each receipt describes any unfinished portion of its source rules.
 The corpus coverage command reports `translated_partial` and includes
@@ -568,11 +1297,11 @@ installed and tested part remains available to the fight or scene loader.
 
 | Saved queue | Distinct keys | Covered in these batches | Outside these batches |
 |---|---:|---:|---:|
-| 40K arms and armour | 493 | 16 | 477 |
-| 40K gear | 275 | 24 | 251 |
-| 40K psychic powers and adversaries | 386 | 7 | 379 |
-| 40K talents | 549 | 23 | 526 |
-| D&D 5e | 423 | 7 | 416 |
-| Other editions | 341 | 3 | 338 |
-| WFRP | 296 | 15 | 281 |
-| **Total** | **2,763** | **95** | **2,668** |
+| 40K arms and armour | 493 | 491 | 2 (1 proof + 1 table heading) |
+| 40K gear | 275 | 275 | 0 |
+| 40K psychic powers and adversaries | 386 | 386 | 0 |
+| 40K talents | 549 | 549 | 0 |
+| D&D 5e | 423 | 423 | 0 |
+| Other editions | 341 | 341 | 0 |
+| WFRP | 296 | 295 | 1 (proof.json) |
+| **Total** | **2,763** | **2,760** (**2,762** w/ proof) | **3** (2 proof + 1 table heading) |

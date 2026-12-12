@@ -12,6 +12,8 @@ QUALITIES = {"common", "poor", "good", "best", "exceptional"}
 WINDOW_FIELDS = {"worn_from", "worn_until", "prior_use_seconds", "reload_starts", "spares"}
 CHECK_FIELDS = {"target", "base", "resolve_key", "use_reroll"}
 FIELDS = WINDOW_FIELDS | CHECK_FIELDS | {"card", "gear", "route", "system", "quality", "rated_depth"}
+HOMUNCULUS_FIELDS = {"card", "gear", "route", "medium", "active_from", "active_until"}
+HOMUNCULUS_ROUTES = {"breather": "breathing", "skin": "elemental_damage"}
 SYSTEM_ACTION_SECONDS = {"3.5e": 6, "GURPS": 1}
 
 
@@ -19,6 +21,45 @@ def _integer(value, label, minimum=0):
     if type(value) is not int or value < minimum:
         raise ValueError(f"{label} must be an integer of at least {minimum}")
     return value
+
+
+def _record(params):
+    card, label = params.get("card"), params.get("gear")
+    if not isinstance(card, dict) or not isinstance(label, str):
+        raise ValueError("Supply the actor's card and equipped gear label")
+    record = (card.get("noncombat") or {}).get(label)
+    noncombat.validate_record(record, label)
+    return record
+
+
+def _protect(facts, windows):
+    if not isinstance(facts.get("protected"), list):
+        raise ValueError("Supply the exposure's protected windows")
+    return {**facts, "protected": facts["protected"] + windows}
+
+
+def homunculus_schedule(facts, now):
+    """Use the observed interval during which the living gear is held or worn."""
+    params = facts["elemental_homunculus"]
+    if not isinstance(params, dict) or set(params) - HOMUNCULUS_FIELDS:
+        raise ValueError("Invalid elemental homunculus exposure fields")
+    route, medium = params.get("route"), params.get("medium")
+    if route not in HOMUNCULUS_ROUTES.values() or not isinstance(medium, str) or not medium.strip():
+        raise ValueError("Supply the elemental exposure route and medium")
+    medium = medium.strip().casefold()
+    record = _record(params)
+    profile = record["fields"]
+    kind, keyed = profile.get("elemental_homunculus"), profile.get("keyed_medium")
+    if kind not in HOMUNCULUS_ROUTES or not isinstance(keyed, str) or not keyed:
+        raise ValueError("Equipped item has no elemental homunculus profile")
+    start = _integer(params.get("active_from"), "active_from")
+    stop = _integer(params.get("active_until", now + 1), "active_until", start)
+    matching = route == HOMUNCULUS_ROUTES[kind] and medium == keyed
+    windows = [{"from": start, "until": stop}] if matching and start < stop else []
+    scheduler_facts = {key: value for key, value in facts.items() if key != "elemental_homunculus"}
+    if windows:
+        scheduler_facts = _protect(scheduler_facts, windows)
+    return scheduler_facts, {"record": record["text"], "route": route, "medium": medium, "windows": windows}
 
 
 def canister_profile(profile, quality):
@@ -76,11 +117,7 @@ def schedule(facts, now):
     use_reroll = params.get("use_reroll", True)
     if type(base) is not int or type(use_reroll) is not bool:
         raise ValueError("Supply an integer base bonus and a boolean reroll choice")
-    card, label = params.get("card"), params.get("gear")
-    if not isinstance(card, dict) or not isinstance(label, str):
-        raise ValueError("Supply the actor's card and equipped gear label")
-    record = (card.get("noncombat") or {}).get(label)
-    noncombat.validate_record(record, label)
+    record = _record(params)
     profile = record["fields"]
     mode = profile.get("respiratory_mode")
     if mode not in MODES:
@@ -111,11 +148,7 @@ def schedule(facts, now):
         bonus, reroll = 0, False
     scheduler_facts = {key: value for key, value in facts.items() if key != "respiratory"}
     if protects:
-        if not isinstance(facts.get("protected"), list):
-            raise ValueError("Supply the exposure's protected windows")
-        scheduler_facts["protected"] = facts["protected"] + [
-            {"from": start, "until": end} for start, end in windows
-        ]
+        scheduler_facts = _protect(scheduler_facts, [{"from": start, "until": end} for start, end in windows])
     equipment = {
         "record": record["text"],
         "route": route,

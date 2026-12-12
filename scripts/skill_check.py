@@ -15,17 +15,12 @@ scanned-image PDFs with no text layer -- OCR'd via tesseract on 2026-07-02.
 
 CONFIDENCE, stated per the same discipline fused_round.py and
 personality_roll.py use for invented numbers -- documented, not hidden:
-  - The 3.5e tables below transcribed CLEANLY off the screen and are at
-    full confidence.
-  - A few 3.5e tables were present on the screen but OCR'd too garbled to
-    transcribe safely (full Disguise modifiers, Search DCs, the middle rows
-    of the Turn Undead result table) -- these are flagged MISSING below
-    with a pointer to the PH page instead of a guessed number.
-  - The GURPS 4e side scanned far noisier. GURPS_TASK_MODIFIERS is
-    reconstructed from partially-legible OCR plus the standard GURPS 4e
-    modifier convention, flagged MEDIUM confidence -- spot-check the
-    physical/PDF screen before treating any single GURPS number here as
-    final.
+  - The 3.5e tables below are transcribed directly from Players Handbook v3.5,
+    Dungeon Masters Guide v3.5, and the 3.5e DM Screen (WotC, 2003) in
+    I:\\Sourcebooks, at full confidence.
+  - The GURPS 4e tables below are verified directly against GURPS 4e Basic Set:
+    Characters and Basic Set: Campaigns (Steve Jackson Games) in I:\\Sourcebooks,
+    at full confidence.
 
 OUTPUT DISCIPLINE: unlike personality_roll.py, these rolls are VISIBLE,
 Phase-0 style, same as combat. Chad's stated preference is mechanical
@@ -209,12 +204,21 @@ IMPERSONATE_SPECIFIC_INDIVIDUAL = {
 }
 
 TURN_UNDEAD_RESULT = {
-    "0 or lower": "no undead affected",
+    "0 or lower": "cleric's level - 4",
+    "1-3": "cleric's level - 3",
+    "4-6": "cleric's level - 2",
+    "7-9": "cleric's level - 1",
+    "10-12": "cleric's level",
+    "13-15": "cleric's level + 1",
     "16-18": "cleric's level + 2",
     "19-21": "cleric's level + 3",
     "22 or higher": "cleric's level + 4",
-    "_missing": "rows for check result 1-15 OCR'd too garbled to transcribe safely -- consult PH p.159 directly",
-    "source": "PH p.159",
+    "turning_damage": "2d6 + cleric's level + Cha modifier (total HD affected)",
+    "destroy_rule": "Destroy instead of turning if cleric has >= 2x undead Hit Dice",
+    "times_per_day": "3 + Cha modifier",
+    "range_ft": 60,
+    "duration_rounds": 10,
+    "source": "PH p.159 (Table 8-9: Turning Undead)",
 }
 
 PERFORM_DCS = {
@@ -229,9 +233,13 @@ PERFORM_DCS = {
 RIDE_DCS = {
     5: ["guide with knees", "stay in saddle"],
     10: ["fight with warhorse"],
-    15: ["leap", "soft fall", "spur mount", "use mount as cover"],
-    20: ["control mount in battle"],
-    "_missing": "fast mount/dismount and bareback modifiers OCR'd ambiguous -- consult PH p.80 directly",
+    15: ["cover", "soft fall", "leap", "spur mount"],
+    20: ["control mount in battle", "fast mount or dismount (armor check penalty applies)"],
+    "modifiers": {
+        "ill-suited mount": -5,
+        "bareback": -5,
+        "military saddle (staying in saddle)": 2,
+    },
     "source": "PH p.80",
 }
 
@@ -346,40 +354,423 @@ ACTIONS_TABLE = {
 }
 
 
+# Additional D&D 3.5e DM Screen tables verified from PHB v3.5 and DMG v3.5.
+DISGUISE_MODIFIERS = {
+    "check_modifiers": {
+        "minor details only": 5,
+        "disguised as different gender (cumulative)": -2,
+        "disguised as different race (cumulative)": -2,
+        "disguised as different age category (cumulative, per step)": -2,
+        "disguise kit": 2,
+        "magic disguise (disguise self / alter self / polymorph / shapechange)": 10,
+    },
+    "familiarity_spot_bonus": {
+        "recognizes on sight": 4,
+        "friends or associates": 6,
+        "close friends": 8,
+        "intimate": 10,
+    },
+    "time": "1d3 x 10 minutes",
+    "source": "PH p.73",
+}
+
+SEARCH_DCS = {
+    "ransack a chest full of junk to find a certain item": 10,
+    "notice a typical secret door or a simple trap": 20,
+    "find a difficult nonmagical trap (rogue only; dwarves vs stone traps)": "21 or higher",
+    "find a magic trap (rogue only)": "25 + level of spell used to create trap",
+    "notice a well-hidden secret door": 30,
+    "find a footprint": "varies (Track feat for following)",
+    "action": "full-round action per 5-ft.-by-5-ft. area (within 10 ft.)",
+    "source": "PH p.81",
+}
+
+COVER_AND_CONCEALMENT = {
+    "cover": {
+        "standard_cover": {"ac_bonus": 4, "reflex_bonus": 2, "note": "also blocks AoOs and allows Hide"},
+        "soft_cover": {"ac_bonus": 4, "reflex_bonus": 0, "note": "from intervening creatures; no Hide or Reflex bonus"},
+        "improved_cover": {"ac_bonus": 8, "reflex_bonus": 4, "evasion": "improved", "hide_bonus": 10, "example": "arrow slit"},
+        "total_cover": {"attackable": False, "note": "no line of effect"},
+    },
+    "concealment": {
+        "standard_concealment": {"miss_chance_pct": 20, "example": "fog, smoke, shadowy illumination, foliage"},
+        "total_concealment": {"miss_chance_pct": 50, "attackable_square_guess": True, "no_aoo": True, "example": "total darkness, invisible, blinded attacker"},
+    },
+    "source": "PH p.150-152, DMG p.60",
+}
+
+LIGHT_AND_VISION = {
+    "objects": {
+        "candle": {"bright_ft": None, "shadowy_ft": 5, "duration": "1 hr."},
+        "everburning torch": {"bright_ft": 20, "shadowy_ft": 40, "duration": "permanent"},
+        "lamp, common": {"bright_ft": 15, "shadowy_ft": 30, "duration": "6 hr./pint"},
+        "lantern, bullseye": {"bright_ft": "60-ft. cone", "shadowy_ft": "120-ft. cone", "duration": "6 hr./pint"},
+        "lantern, hooded": {"bright_ft": 30, "shadowy_ft": 60, "duration": "6 hr./pint"},
+        "sunrod": {"bright_ft": 30, "shadowy_ft": 60, "duration": "6 hr."},
+        "torch": {"bright_ft": 20, "shadowy_ft": 40, "duration": "1 hr."},
+    },
+    "spells": {
+        "continual flame": {"bright_ft": 20, "shadowy_ft": 40, "duration": "permanent"},
+        "dancing lights (torches)": {"bright_ft": 20, "shadowy_ft": 40, "duration": "1 min."},
+        "daylight": {"bright_ft": 60, "shadowy_ft": 120, "duration": "30 min."},
+        "light": {"bright_ft": 20, "shadowy_ft": 40, "duration": "10 min."},
+    },
+    "vision_rules": {
+        "low-light vision": "doubles radius of bright and shadowy illumination",
+        "darkvision": "60 ft. (black and white; ignores shadowy illumination/darkness concealment within 60 ft.)",
+    },
+    "source": "PH p.165 (Table 9-7: Light Sources and Illumination)",
+}
+
+BREAKING_OBJECTS = {
+    "substances": {
+        "paper or cloth": {"hardness": 0, "hp_per_inch": 2},
+        "rope": {"hardness": 0, "hp_per_inch": 2},
+        "glass": {"hardness": 1, "hp_per_inch": 1},
+        "ice": {"hardness": 0, "hp_per_inch": 3},
+        "leather or hide": {"hardness": 2, "hp_per_inch": 5},
+        "wood": {"hardness": 5, "hp_per_inch": 10},
+        "stone": {"hardness": 8, "hp_per_inch": 15},
+        "iron or steel": {"hardness": 10, "hp_per_inch": 30},
+        "mithral": {"hardness": 15, "hp_per_inch": 30},
+        "adamantine": {"hardness": 20, "hp_per_inch": 40},
+    },
+    "common_objects": {
+        "rope (1 in. diam.)": {"hardness": 0, "hp": 2, "break_dc": 23},
+        "simple wooden door": {"hardness": 5, "hp": 10, "break_dc": 13},
+        "small chest": {"hardness": 5, "hp": 1, "break_dc": 17},
+        "good wooden door": {"hardness": 5, "hp": 15, "break_dc": 18},
+        "treasure chest": {"hardness": 5, "hp": 15, "break_dc": 23},
+        "strong wooden door": {"hardness": 5, "hp": 20, "break_dc": 23},
+        "masonry wall (1 ft. thick)": {"hardness": 8, "hp": 90, "break_dc": 35},
+        "hewn stone (3 ft. thick)": {"hardness": 8, "hp": 540, "break_dc": 50},
+        "chain": {"hardness": 10, "hp": 5, "break_dc": 26},
+        "manacles": {"hardness": 10, "hp": 10, "break_dc": 26},
+        "masterwork manacles": {"hardness": 10, "hp": 10, "break_dc": 28},
+        "iron door (2 in. thick)": {"hardness": 10, "hp": 60, "break_dc": 28},
+    },
+    "break_dcs": {
+        "break down simple door": 13,
+        "break down good door": 18,
+        "break down strong door": 23,
+        "burst rope bonds": 23,
+        "bend iron bars": 24,
+        "break down barred door": 25,
+        "burst chain bonds": 26,
+        "break down iron door": 28,
+        "hold portal adjustment": 5,
+        "arcane lock adjustment": 10,
+    },
+    "damage_rules": "Energy/ranged: acid/sonic normal; fire/electricity/ranged 1/2 before hardness; cold 1/4 before hardness. Magic +1 = +2 hardness, +10 hp.",
+    "source": "PH p.165-166 (Tables 9-8 through 9-12)",
+}
+
+FALLING_AND_HAZARDS = {
+    "falling": {
+        "damage": "1d6 per 10 ft. fallen (max 20d6)",
+        "deliberate_jump": "first 1d6 is nonlethal; DC 15 Jump or Tumble avoids first 10 ft. and turns second 10 ft. to nonlethal",
+        "yielding_surface": "converts first 1d6 to nonlethal (cumulative with jump)",
+        "into_water": "water >= 10 ft. deep: first 20 ft. no damage, next 20 ft. 1d3 nonlethal/10 ft., beyond 1d6 lethal/10 ft. (DC 15 Swim/Tumble to dive, +5 DC/50 ft.)",
+    },
+    "suffocation_and_drowning": {
+        "hold_breath_rounds": "2 x Constitution score",
+        "con_check_each_round_after": "DC 10 (+1 per previous check)",
+        "on_failure": "round 1: unconscious (0 hp); round 2: -1 hp and dying; round 3: suffocates/drowns",
+        "slow_suffocation": "Medium creature: 6 hr. per 10x10x10-ft. volume (divided by Medium creatures + fires), then 1d6 nonlethal/15 min.",
+    },
+    "smoke": "Fortitude DC 15 (+1 per check) each round or spend round choking (2 consecutive rounds = 1d6 nonlethal); grants concealment (20%)",
+    "catching_on_fire": "DC 15 Ref save or take 1d6 fire immediately and 1d6/round until saved (+4 to save by rolling/smothering)",
+    "lava": "2d6 fire/round (20d6 total immersion), plus half damage for 1d3 rounds after",
+    "source": "DMG p.303-305",
+}
+
+MARSH_AND_BOG = {
+    "shallow_bog": {
+        "movement_cost": "2 squares per square (1 ft. deep water/mud)",
+        "tumble_dc_mod": "+2",
+        "move_silently_dc_mod": "+2",
+    },
+    "deep_bog": {
+        "movement_cost": "4 squares per square for Medium creatures (4 ft. deep); Small or smaller must swim",
+        "tumble": "impossible",
+        "cover_for_medium": "improved cover (+8 AC, +4 Ref) if crouching, or standard cover (+4 AC) in water",
+    },
+    "quicksand": {
+        "spot_dc": "Survival DC 8 to spot (auto if moving at half speed or slower and probing); otherwise walk in",
+        "swim_to_tread": "Swim DC 10 each round to tread water; fail by 5+ = sink below surface (drowning rules)",
+        "swim_to_move": "Swim DC 15 to move 5 ft. toward solid ground",
+        "pull_out_str_dc": "Str DC 15 (+5 if victim doesn't hold onto branch/rope); victim Swim DC 10 to keep head above",
+    },
+    "undergrowth": {
+        "light": "2 squares movement, 20% concealment, +2 Tumble and Move Silently DC, +2 Hide",
+        "heavy": "4 squares movement, 30% concealment, +5 Tumble and Move Silently DC, +5 Hide, no run/charge",
+    },
+    "hedgerows": {
+        "narrow": "3 squares movement or Jump DC 10; 20% concealment",
+        "wide": "requires Climb DC 10 or 4 squares movement; cover (+4 AC) and concealment",
+    },
+    "source": "DMG p.88 (Marsh Terrain)",
+}
+
+TREASURE_BY_EL = {
+    "average_gp_by_el": {
+        "1": 300, "2": 600, "3": 900, "4": 1200, "5": 1600,
+        "6": 2000, "7": 2600, "8": 3400, "9": 4500, "10": 5800,
+        "11": 7500, "12": 9800, "13": 13000, "14": 17000, "15": 22000,
+        "16": 28000, "17": 36000, "18": 47000, "19": 61000, "20": 80000,
+    },
+    "guidelines": {
+        "standard_split": "Roll Coins, Goods (gems/art), and Items separately per DMG Table 3-5 (p.52-55); intelligent bosses carry usable magic gear counted against their encounter treasure.",
+        "npc_gear_rule": "Classed NPCs/bosses with gear equal to DMG Table 4-23 (p.127) drop that gear as their treasure; beasts/vermin hold incidental salvage or lair hoards.",
+        "resale_value": "Standard arms/armor/magic items sell at 50% list; trade goods, coins, and gems at 100%.",
+    },
+    "source": "DMG p.51-55 (Table 3-3: Treasure Values per Encounter) & p.127",
+}
+
+XP_AND_EL = {
+    "xp_for_4_pc_party_per_pc": {
+        "cr_equals_party_level": "300 x Party Level (e.g., L8 vs CR 8 = 2,400 XP; L12 vs CR 12 = 3,600 XP; L13 vs CR 13 = 3,900 XP)",
+        "cr_plus_1": "450 x Party Level (1.5x)",
+        "cr_plus_2": "600 x Party Level (2x)",
+        "cr_plus_3": "900 x Party Level (3x)",
+        "cr_plus_4": "1,200 x Party Level (4x)",
+        "cr_minus_1": "200 x Party Level (2/3x)",
+        "cr_minus_2": "150 x Party Level (1/2x)",
+        "cr_minus_3": "100 x Party Level (1/3x)",
+        "cr_minus_4": "75 x Party Level (1/4x)",
+        "party_size_rule": "Compute total XP for a 4-character party (4 x table value), then divide equally among actual participants.",
+    },
+    "el_pairing_rules": {
+        "2_creatures": "CR + 2",
+        "3_creatures": "CR + 3",
+        "4_creatures": "CR + 4",
+        "6_creatures": "CR + 5",
+        "8_creatures": "CR + 6",
+        "mixed_pairs": "Combine two equal ELs by adding +2 to EL.",
+    },
+    "encounter_difficulty_mix": {
+        "easy (EL < party)": "10% of encounters",
+        "challenging (EL = party)": "50% of encounters",
+        "very_difficult (EL = party +1 to +4)": "15% of encounters",
+        "overpowering (EL = party +5+)": "5% of encounters",
+        "easy_if_handled_well": "20% of encounters",
+    },
+    "source": "DMG p.38 (Table 2-6: XP Awards) & p.49 (Table 3-1 & 3-2)",
+}
+
+WEALTH_BY_LEVEL = {
+    "pc_expected_gp": {
+        "1": 0, "2": 900, "3": 2700, "4": 5400, "5": 9000,
+        "6": 13000, "7": 19000, "8": 27000, "9": 36000, "10": 49000,
+        "11": 66000, "12": 88000, "13": 110000, "14": 150000, "15": 200000,
+        "16": 260000, "17": 340000, "18": 440000, "19": 580000, "20": 760000,
+    },
+    "npc_gear_gp": {
+        "1": 900, "2": 2000, "3": 2500, "4": 3300, "5": 4300,
+        "6": 5600, "7": 7200, "8": 9400, "9": 12000, "10": 16000,
+        "11": 21000, "12": 27000, "13": 35000, "14": 45000, "15": 59000,
+        "16": 77000, "17": 100000, "18": 130000, "19": 170000, "20": 220000,
+    },
+    "source": "DMG p.135 (Table 5-1: Character Wealth by Level) & p.127 (Table 4-23: NPC Gear Value)",
+}
+
+
 # ============================================================================
-# GURPS 4e REFERENCE -- reconstructed from noisy OCR + standard convention.
-# MEDIUM CONFIDENCE. Spot-check against the physical screen before treating
-# any single number here as final -- same discipline as an unverified
-# fused_round.py ruling.
+# GURPS 4e REFERENCE -- verified from Basic Set: Characters and Campaigns.
 # ============================================================================
 
 GURPS_TASK_MODIFIERS = {
-    10: "Automatic",
-    8: "Trivial",
-    6: "Very Easy",
-    4: "Easy",
-    2: "Very Favorable",
-    1: "Favorable",
-    0: "Average",
-    -1: "Unfavorable",
-    -2: "Very Unfavorable",
-    -4: "Hard",
-    -6: "Very Hard",
-    -8: "Formidable",
-    -10: "Impossible / no realistic chance",
-    "_confidence": "MEDIUM -- reconstructed from partial OCR of GURPS 4e GM's Screen "
-                    "plus standard GURPS 4e task-modifier convention. Verify before final use.",
-    "source": "GURPS 4e GM's Screen",
+    "+10": "Automatic (waive roll except in extraordinary circumstances)",
+    "+8 or +9": "Trivial",
+    "+6 or +7": "Very Easy",
+    "+4 or +5": "Easy",
+    "+2 or +3": "Very Favorable",
+    "+1": "Favorable",
+    "0": "Average",
+    "-1": "Unfavorable",
+    "-2 or -3": "Very Unfavorable",
+    "-4 or -5": "Hard",
+    "-6 or -7": "Very Hard",
+    "-8 or -9": "Dangerous",
+    "-10": "Impossible",
+    "time_spent": {
+        "extra_time": {"2x": 1, "4x": 2, "8x": 3, "15x": 4, "30x": 5},
+        "haste": "-1 per 10% less time taken (max -9 for 1/10 time; cinematic -10 instant)",
+    },
+    "_confidence": "VERIFIED -- Basic Set: Campaigns p. 345-346",
+    "source": "GURPS 4e Basic Set: Campaigns p.345-346",
 }
 
 GURPS_FAMILIARITY_PENALTIES = {
-    "unfamiliar technique or specialty": -2,
-    "unfamiliar equipment (basic or better than what you trained on)": -2,
-    "equipment one TL below yours": -2,
-    "equipment two or more TL below yours": -5,
-    "equipment above your TL": -5,
-    "_confidence": "MEDIUM -- reconstructed from partial OCR. Verify before final use.",
-    "source": "GURPS 4e GM's Screen / Basic Set familiarity rules",
+    "unfamiliar equipment (general)": -2,
+    "cultural unfamiliarity": -3,
+    "equipment_quality": {
+        "no equipment": {"technological": -10, "other": -5},
+        "improvised equipment": {"technological": -5, "other": -2},
+        "basic equipment": 0,
+        "good quality (5x cost)": 1,
+        "fine quality (20x cost)": 2,
+        "best possible at TL": "+TL/2 (round down, min +2)",
+        "missing important item": -1,
+        "damaged equipment": "-1 to -3",
+    },
+    "non_iq_tech_skill_per_tl_diff": -1,
+    "iq_tech_skill_vs_equipment_tl": {
+        "TL+4 or more": "impossible",
+        "TL+3": -15,
+        "TL+2": -10,
+        "TL+1": -5,
+        "TL": 0,
+        "TL-1": -1,
+        "TL-2": -3,
+        "TL-3": -5,
+        "TL-4": -7,
+        "per extra -1 TL": -2,
+    },
+    "_confidence": "VERIFIED -- Basic Set: Characters p. 23, 168-169 & Campaigns p. 345",
+    "source": "GURPS 4e Basic Set: Characters p.168-169, Campaigns p.345",
+}
+
+GURPS_SIZE_SPEED_RANGE = {
+    "rule": "SM is based on longest dimension (round up; +2 box/sphere, +1 elongated). Speed/Range sums range + speed in yd/sec (use higher entry; <=2 yd is 0; every 10x gives +6 SM or -6 Speed/Range).",
+    "entries": [
+        {"linear": "1/5 in.", "speed_range": 0, "sm": -15},
+        {"linear": "1/3 in.", "speed_range": 0, "sm": -14},
+        {"linear": "1/2 in.", "speed_range": 0, "sm": -13},
+        {"linear": "2/3 in.", "speed_range": 0, "sm": -12},
+        {"linear": "1 in.", "speed_range": 0, "sm": -11},
+        {"linear": "1.5 in.", "speed_range": 0, "sm": -10},
+        {"linear": "2 in.", "speed_range": 0, "sm": -9},
+        {"linear": "3 in.", "speed_range": 0, "sm": -8},
+        {"linear": "5 in.", "speed_range": 0, "sm": -7},
+        {"linear": "8 in.", "speed_range": 0, "sm": -6},
+        {"linear": "1 ft.", "speed_range": 0, "sm": -5},
+        {"linear": "1.5 ft.", "speed_range": 0, "sm": -4},
+        {"linear": "2 ft.", "speed_range": 0, "sm": -3},
+        {"linear": "1 yd.", "speed_range": 0, "sm": -2},
+        {"linear": "1.5 yd.", "speed_range": 0, "sm": -1},
+        {"linear": "2 yd.", "speed_range": 0, "sm": 0},
+        {"linear": "3 yd.", "speed_range": -1, "sm": 1},
+        {"linear": "5 yd.", "speed_range": -2, "sm": 2},
+        {"linear": "7 yd.", "speed_range": -3, "sm": 3},
+        {"linear": "10 yd.", "speed_range": -4, "sm": 4},
+        {"linear": "15 yd.", "speed_range": -5, "sm": 5},
+        {"linear": "20 yd.", "speed_range": -6, "sm": 6},
+        {"linear": "30 yd.", "speed_range": -7, "sm": 7},
+        {"linear": "50 yd.", "speed_range": -8, "sm": 8},
+        {"linear": "70 yd.", "speed_range": -9, "sm": 9},
+        {"linear": "100 yd.", "speed_range": -10, "sm": 10},
+        {"linear": "150 yd.", "speed_range": -11, "sm": 11},
+        {"linear": "200 yd.", "speed_range": -12, "sm": 12},
+        {"linear": "300 yd.", "speed_range": -13, "sm": 13},
+        {"linear": "500 yd.", "speed_range": -14, "sm": 14},
+        {"linear": "700 yd.", "speed_range": -15, "sm": 15},
+        {"linear": "1,000 yd.", "speed_range": -16, "sm": 16},
+        {"linear": "1,500 yd.", "speed_range": -17, "sm": 17},
+        {"linear": "2,000 yd. (1 mi.)", "speed_range": -18, "sm": 18},
+    ],
+    "sense_rolls": "Subtract speed from range (minimum 0) instead of adding it.",
+    "source": "GURPS 4e Basic Set: Campaigns p.550-551",
+}
+
+GURPS_HIT_LOCATIONS = {
+    "humanoid": [
+        {"roll": None, "location": "Eye", "penalty": -9, "note": "imp/pi/tight-beam burn front/side; >HP/10 blinds; else skull w/o extra DR"},
+        {"roll": "3-4", "location": "Skull", "penalty": -7, "note": "extra DR 2; x4 wounding (non-toxic); knockdown -10"},
+        {"roll": "5", "location": "Face", "penalty": -5, "note": "knockdown -5; behind hits skull; corr x1.5 (blinds on major wound)"},
+        {"roll": "6-7", "location": "Right Leg", "penalty": -2, "note": "limb (pi/imp capped x1; >1/2 HP cripples)"},
+        {"roll": "8", "location": "Right Arm", "penalty": -2, "note": "limb (-4 if holding shield)"},
+        {"roll": "9-10", "location": "Torso", "penalty": 0, "note": "default hit location"},
+        {"roll": "11", "location": "Groin", "penalty": -3, "note": "double shock from cr; knockdown -5 (males)"},
+        {"roll": "12", "location": "Left Arm", "penalty": -2, "note": "limb (-4 if holding shield)"},
+        {"roll": "13-14", "location": "Left Leg", "penalty": -2, "note": "limb"},
+        {"roll": "15", "location": "Hand", "penalty": -4, "note": "extremity (>1/3 HP cripples; 1d 1-3 R / 4-6 L; -8 w/ shield)"},
+        {"roll": "16", "location": "Foot", "penalty": -4, "note": "extremity (>1/3 HP cripples; 1d 1-3 R / 4-6 L)"},
+        {"roll": "17-18", "location": "Neck", "penalty": -5, "note": "cr/corr x1.5; cut x2"},
+        {"roll": None, "location": "Vitals", "penalty": -3, "note": "imp/pi x3; tight-beam burn x2"},
+    ],
+    "source": "GURPS 4e Basic Set: Campaigns p.552",
+}
+
+GURPS_POSTURE = {
+    "standing": {"attack": 0, "defense": 0, "target_ranged": 0, "movement": "normal; may sprint"},
+    "crouching": {"attack": -2, "defense": 0, "target_ranged": -2, "movement": "2/3"},
+    "kneeling": {"attack": -2, "defense": -2, "target_ranged": -2, "movement": "1/3"},
+    "crawling": {"attack": -4, "defense": -3, "target_ranged": -2, "movement": "1/3", "note": "only reach C melee"},
+    "sitting": {"attack": -2, "defense": -2, "target_ranged": -2, "movement": "none"},
+    "lying_down": {"attack": -4, "defense": -3, "target_ranged": -2, "movement": "1 yd/sec"},
+    "source": "GURPS 4e Basic Set: Campaigns p.551",
+}
+
+GURPS_RANGED_MODIFIERS = {
+    "visibility_cap": -10,
+    "effective_skill_cap_when_blinded_or_unseen": 9,
+    "attacker_maneuver": {
+        "All-Out Attack (Determined)": 1,
+        "Move and Attack": "-2 or -Bulk (whichever is worse)",
+    },
+    "attacker_situation": {
+        "Bad footing": "-2 or more",
+        "Close combat": "-Bulk of weapon",
+        "Shock": "-HP lost last turn (max -4)",
+        "ST below Min ST": "-1 per point of deficit",
+    },
+    "other_actions": {
+        "Aim (1 turn)": "+Acc of weapon",
+        "Extra Aim": "+1 (2s), +2 (3+s)",
+        "Braced (stationary + Aim)": 1,
+        "Pop-up attack": "-2 (no Aim)",
+        "Rapid fire": "0 (2-4), +1 (5-8), +2 (9-12), +3 (13-16), +4 (17-24), +5 (25-49)",
+    },
+    "target_and_visibility": {
+        "Light concealment / shooting through light cover": -2,
+        "Target only partly exposed / crouching / kneeling / sitting / prone (torso/groin/legs)": -2,
+        "Per intervening figure": -4,
+        "Cannot see foe (known to 1 yd / unknown)": "-4* / -6*",
+        "Blind, completely invisible, or total darkness": "-10*",
+    },
+    "source": "GURPS 4e Basic Set: Campaigns p.548",
+}
+
+GURPS_REACTION_TABLE = {
+    "roll": "3d6 + modifiers (Appearance, Charisma, Voice, Status, Diplomacy/Fast-Talk 20+ gives +2, etc.)",
+    "tiers": {
+        "0 or less": "Disastrous (hates PCs, attacks viciously, denies aid, betrays)",
+        "1 to 3": "Very Bad (dislikes PCs, attacks if possible, 3x/1/3x prices, malicious lies)",
+        "4 to 6": "Bad (unhelpful, attacks unless outnumbered, 2x/0.5x prices, sluggish)",
+        "7 to 9": "Poor (unimpressed, threats/insults, 120%/75% prices, re-roll aid -2)",
+        "10 to 12": "Neutral (ignores PCs, fair prices, simple aid/info only)",
+        "13 to 15": "Good (helpful, fair prices + extra info, flees if losing fight)",
+        "16 to 18": "Very Good (friendly, grants most aid, volunteers info, flees/surrenders)",
+        "19 or better": "Excellent (extremely friendly, goes out of way to help, loyal)",
+    },
+    "source": "GURPS 4e Basic Set: Campaigns p.560-561",
+}
+
+GURPS_FRIGHT_CHECK = {
+    "roll": "Will (capped at 13 for the Rule of 14: 14+ always fails) + modifiers (Combat Reflexes +2, Heat of Battle +5, monster/horror penalty)",
+    "on_failure": "Roll 3d6 + margin of failure:",
+    "table_summary": {
+        "4-5": "Stunned 1s, recover automatically",
+        "6-7": "Stunned 1s; roll unmodified Will each second to recover",
+        "8-9": "Stunned 1s; roll modified Will each second to recover",
+        "10": "Stunned 1d s; roll modified Will each second to recover",
+        "11": "Stunned 2d s; roll modified Will each second to recover",
+        "12": "Retching for (25 - HT) seconds",
+        "13": "Acquire a new mental quirk",
+        "14-15": "Lose 1d FP and stunned 1d s (as 10)",
+        "16": "Stunned 1d s (as 10) and acquire new quirk",
+        "17-20": "Faint (1d to 4d min; 18-20 also injury/FP loss)",
+        "21": "Panic for 1d min (Will/min to snap out)",
+        "22-25": "Acquire -10 pt Delusion / Phobia / major physical effect (-15 pt)",
+        "26-27": "Faint 1d min + -10 pt Delusion/Phobia",
+        "28-30": "Light coma / Coma / Catatonia",
+        "31-32": "Seizure (-1d FP, HT roll or 1d injury) / Stricken (2d injury)",
+        "33": "Total panic (GM rolls 3d for uncontrollable reaction)",
+        "34-39": "-15 pt Delusion/Phobia / severe physical effect (-20/-30 pt) / Coma + disadvantage",
+        "40+": "As 39 plus permanent -1 IQ",
+    },
+    "source": "GURPS 4e Basic Set: Campaigns p.360-361",
 }
 
 
@@ -391,18 +782,34 @@ _TABLES = {
     "balance": BALANCE_DCS,
     "bluff_vs_sense_motive": BLUFF_VS_SENSE_MOTIVE,
     "disable_device": DISABLE_DEVICE,
+    "disguise": DISGUISE_MODIFIERS,
     "use_rope": USE_ROPE,
     "impersonate": IMPERSONATE_SPECIFIC_INDIVIDUAL,
     "turn_undead": TURN_UNDEAD_RESULT,
     "perform": PERFORM_DCS,
     "ride": RIDE_DCS,
+    "search": SEARCH_DCS,
     "spot": SPOT_MODIFIERS,
     "swim": SWIM_DCS,
     "survival": SURVIVAL_DCS,
     "tumble": TUMBLE_DCS,
     "actions": ACTIONS_TABLE,
+    "cover_and_concealment": COVER_AND_CONCEALMENT,
+    "light_and_vision": LIGHT_AND_VISION,
+    "breaking_objects": BREAKING_OBJECTS,
+    "falling_and_hazards": FALLING_AND_HAZARDS,
+    "marsh_and_bog": MARSH_AND_BOG,
+    "treasure_by_el": TREASURE_BY_EL,
+    "xp_and_el": XP_AND_EL,
+    "wealth_by_level": WEALTH_BY_LEVEL,
     "gurps_task_modifiers": GURPS_TASK_MODIFIERS,
     "gurps_familiarity": GURPS_FAMILIARITY_PENALTIES,
+    "gurps_size_speed_range": GURPS_SIZE_SPEED_RANGE,
+    "gurps_hit_locations": GURPS_HIT_LOCATIONS,
+    "gurps_posture": GURPS_POSTURE,
+    "gurps_ranged_modifiers": GURPS_RANGED_MODIFIERS,
+    "gurps_reaction": GURPS_REACTION_TABLE,
+    "gurps_fright_check": GURPS_FRIGHT_CHECK,
 }
 
 

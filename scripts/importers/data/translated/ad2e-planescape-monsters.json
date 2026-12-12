@@ -1,0 +1,1682 @@
+{
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Animental": {
+  "sha256": [
+   "4f15beea602868f661219492378082484b8fdf59f2d93c5a71eeb96395f4f04f"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Animental",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Animental (Planescape Monstrous Compendium Appendix III p. 14), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 14, Animental; sha256 4f15beea602868f661219492378082484b8fdf59f2d93c5a71eeb96395f4f04f",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Animental"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Animental"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 1. Planescape Monstrous Compendium Appendix III, PDF p. 14. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Animental"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Devete": {
+  "sha256": [
+   "f14dab751bbf7d616213575a673e07468b31d7663984b6ba6df70817477ded04"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Devete",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Devete (Planescape Monstrous Compendium Appendix III p. 30), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 30, Devete; sha256 f14dab751bbf7d616213575a673e07468b31d7663984b6ba6df70817477ded04",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Devete"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Devete"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 2. Planescape Monstrous Compendium Appendix III, PDF p. 30. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Devete"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Egarus": {
+  "sha256": [
+   "df5dccac42cd945d1fda863ca0b543c09e214ff57d1db9b131c83eb92361c60b"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Egarus",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Egarus (Planescape Monstrous Compendium Appendix III p. 36), converted to 5 HD 3.5e planar creature (AC 10, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 36, Egarus; sha256 df5dccac42cd945d1fda863ca0b543c09e214ff57d1db9b131c83eb92361c60b",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Egarus"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "1",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Egarus"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 3. Planescape Monstrous Compendium Appendix III, PDF p. 36. AD&D 2e AC 10 -> 3.5e AC 10 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Egarus"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Facet": {
+  "sha256": [
+   "22f41c6e05b8005e650d248d2c26751fa5a35a86ab53f9302124c4b9f0dafa9a"
+  ],
+  "tier": 5,
+  "kind": "creature",
+  "sheet": {
+   "name": "Facet",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Facet (Planescape Monstrous Compendium Appendix III p. 40), converted to 3 HD 3.5e planar creature (AC 16, HP 24).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 40, Facet; sha256 22f41c6e05b8005e650d248d2c26751fa5a35a86ab53f9302124c4b9f0dafa9a",
+   "reviewed": false,
+   "hp": 24,
+   "ac": 16,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 2,
+   "saves": {
+    "fort": 3,
+    "ref": 3,
+    "will": 3
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 3,
+       "dice": "1d6",
+       "bonus": 1
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Facet"
+   ],
+   "attributes": {
+    "str": 13,
+    "dex": 14,
+    "con": 13,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 100,
+   "ST": 13,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 11,
+   "HP": 13,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d6",
+     "note": "GURPS 4e profile for Facet"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 5. Planescape Monstrous Compendium Appendix III, PDF p. 40. AD&D 2e AC 4 -> 3.5e AC 16 (20 - AC_2e), 3 HD -> 24 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Facet"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Fundamental": {
+  "sha256": [
+   "8a209f3e5e6022de54d19bbf6bb540dcf9b8dfa86582f052f3e154baf7ad32d6"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Fundamental",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Fundamental (Planescape Monstrous Compendium Appendix III p. 46), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 46, Fundamental; sha256 8a209f3e5e6022de54d19bbf6bb540dcf9b8dfa86582f052f3e154baf7ad32d6",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Fundamental"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Fundamental"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 6. Planescape Monstrous Compendium Appendix III, PDF p. 46. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Fundamental"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Garmorm": {
+  "sha256": [
+   "e484961efa9c697c61d0d382d1c459691f6d5eaa2b128bb805e39b81acb48ac0"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Garmorm",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Garmorm (Planescape Monstrous Compendium Appendix III p. 48), converted to 5 HD 3.5e planar creature (AC 16, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 48, Garmorm; sha256 e484961efa9c697c61d0d382d1c459691f6d5eaa2b128bb805e39b81acb48ac0",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 16,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Garmorm"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Garmorm"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 7. Planescape Monstrous Compendium Appendix III, PDF p. 48. AD&D 2e AC 4 -> 3.5e AC 16 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Garmorm"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix II|Incantifer": {
+  "sha256": [
+   "62ddb0ef0d0eb00e43a70d307af5fa018ba453eb85113bb5f08f3415ebeafd1e"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Incantifer",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Incantifer (Planescape Monstrous Compendium Appendix II p. 53), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix II, p. 53, Incantifer; sha256 62ddb0ef0d0eb00e43a70d307af5fa018ba453eb85113bb5f08f3415ebeafd1e",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Incantifer"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Incantifer"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 10. Planescape Monstrous Compendium Appendix II, PDF p. 53. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Incantifer"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Khargra": {
+  "sha256": [
+   "c61d2b051db72fd65c9f46096ce04997df607866ee381e2c0eee7cf5e523bfd8"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Khargra",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Khargra (Planescape Monstrous Compendium Appendix III p. 54), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 54, Khargra; sha256 c61d2b051db72fd65c9f46096ce04997df607866ee381e2c0eee7cf5e523bfd8",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Khargra"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Khargra"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 11. Planescape Monstrous Compendium Appendix III, PDF p. 54. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Khargra"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix II|Monster of Legend": {
+  "sha256": [
+   "04ad6bc192d6f4f23692d17bf3c497694d3053ede8b0257e40e665f48c4259b6"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Monster of Legend",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Monster of Legend (Planescape Monstrous Compendium Appendix II p. 65), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix II, p. 65, Monster of Legend; sha256 04ad6bc192d6f4f23692d17bf3c497694d3053ede8b0257e40e665f48c4259b6",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Monster of Legend"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Monster of Legend"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 12. Planescape Monstrous Compendium Appendix II, PDF p. 65. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Monster of Legend"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Opposition": {
+  "sha256": [
+   "7b6ac19466c31b2d3503afff3675c316681a0a666203e9bac14a0d54428e77c0"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Opposition",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Opposition (Planescape Monstrous Compendium Appendix III p. 66), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 66, Opposition; sha256 7b6ac19466c31b2d3503afff3675c316681a0a666203e9bac14a0d54428e77c0",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Opposition"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Opposition"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 13. Planescape Monstrous Compendium Appendix III, PDF p. 66. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Opposition"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Paraelemental, Smoke": {
+  "sha256": [
+   "fe813c574faea96fa705e7b7209890928cb75531ad17707114d3c8dcd26e2557"
+  ],
+  "tier": 3,
+  "kind": "creature",
+  "sheet": {
+   "name": "Paraelemental, Smoke",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Paraelemental, Smoke (Planescape Monstrous Compendium Appendix III p. 68), converted to 8 HD 3.5e planar creature (AC 17, HP 64).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 68, Paraelemental, Smoke; sha256 fe813c574faea96fa705e7b7209890928cb75531ad17707114d3c8dcd26e2557",
+   "reviewed": false,
+   "hp": 64,
+   "ac": 17,
+   "touch": 12,
+   "dr": 5,
+   "sr": 19,
+   "defense": 12,
+   "initiative": 2,
+   "bab": 6,
+   "saves": {
+    "fort": 6,
+    "ref": 6,
+    "will": 6
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 10,
+       "dice": "1d8",
+       "bonus": 4
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Paraelemental, Smoke"
+   ],
+   "attributes": {
+    "str": 18,
+    "dex": 14,
+    "con": 16,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 240,
+   "ST": 18,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 14,
+   "HP": 18,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "3",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Paraelemental, Smoke"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 14. Planescape Monstrous Compendium Appendix III, PDF p. 68. AD&D 2e AC 3 -> 3.5e AC 17 (20 - AC_2e), 8 HD -> 64 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Paraelemental, Smoke"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Primal": {
+  "sha256": [
+   "7aed6b084a1d9f502fff58e4e907963f308500b29d2a9c8b6c545970b54b2b38"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Primal",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Primal (Planescape Monstrous Compendium Appendix III p. 74), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 74, Primal; sha256 7aed6b084a1d9f502fff58e4e907963f308500b29d2a9c8b6c545970b54b2b38",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Primal"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Primal"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 15. Planescape Monstrous Compendium Appendix III, PDF p. 74. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Primal"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix II|Rager": {
+  "sha256": [
+   "fedb3f9dae1469a87a8d7d32521770dfe03d19f4cb29e51ecc56ae28ce17a62c"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Rager",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Rager (Planescape Monstrous Compendium Appendix II p. 77), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix II, p. 77, Rager; sha256 fedb3f9dae1469a87a8d7d32521770dfe03d19f4cb29e51ecc56ae28ce17a62c",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Rager"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Rager"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 16. Planescape Monstrous Compendium Appendix II, PDF p. 77. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Rager"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix II|Razorvine": {
+  "sha256": [
+   "8281c75b206b9ad5e5ffa021fe45f0c994fa1494e46d38eda023c379c778fda5"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Razorvine",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Razorvine (Planescape Monstrous Compendium Appendix II p. 79), converted to 5 HD 3.5e planar creature (AC 18, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix II, p. 79, Razorvine; sha256 8281c75b206b9ad5e5ffa021fe45f0c994fa1494e46d38eda023c379c778fda5",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 18,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Razorvine"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "4",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Razorvine"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 17. Planescape Monstrous Compendium Appendix II, PDF p. 79. AD&D 2e AC 2 -> 3.5e AC 18 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Razorvine"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Ruvoka": {
+  "sha256": [
+   "6034036743724fb84976f8b59aaaa9d9dc5943185efa85e25d19abfbce9f4260"
+  ],
+  "tier": 5,
+  "kind": "creature",
+  "sheet": {
+   "name": "Ruvoka",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Ruvoka (Planescape Monstrous Compendium Appendix III p. 90), converted to 3 HD 3.5e planar creature (AC 15, HP 24).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 90, Ruvoka; sha256 6034036743724fb84976f8b59aaaa9d9dc5943185efa85e25d19abfbce9f4260",
+   "reviewed": false,
+   "hp": 24,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 2,
+   "saves": {
+    "fort": 3,
+    "ref": 3,
+    "will": 3
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 3,
+       "dice": "1d6",
+       "bonus": 1
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Ruvoka"
+   ],
+   "attributes": {
+    "str": 13,
+    "dex": 14,
+    "con": 13,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 100,
+   "ST": 13,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 11,
+   "HP": 13,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d6",
+     "note": "GURPS 4e profile for Ruvoka"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 20. Planescape Monstrous Compendium Appendix III, PDF p. 90. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 3 HD -> 24 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Ruvoka"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Scile": {
+  "sha256": [
+   "90ac221c57742f83110f9f653658c638c243edc317188c3685d27e77248ca22b"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Scile",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Scile (Planescape Monstrous Compendium Appendix III p. 94), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 94, Scile; sha256 90ac221c57742f83110f9f653658c638c243edc317188c3685d27e77248ca22b",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Scile"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Scile"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 23. Planescape Monstrous Compendium Appendix III, PDF p. 94. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Scile"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Shocker, Contented One": {
+  "sha256": [
+   "5ca11e2d3a03de423c50fdcec6d4c36e91554f6df29a00cb3742158fb193a075"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Shocker, Contented One",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Shocker, Contented One (Planescape Monstrous Compendium Appendix III p. 98), converted to 5 HD 3.5e planar creature (AC 10, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 98, Shocker, Contented One; sha256 5ca11e2d3a03de423c50fdcec6d4c36e91554f6df29a00cb3742158fb193a075",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Shocker, Contented One"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "1",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Shocker, Contented One"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 24. Planescape Monstrous Compendium Appendix III, PDF p. 98. AD&D 2e AC 10 -> 3.5e AC 10 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Shocker, Contented One"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Shocker, Sojourner": {
+  "sha256": [
+   "5ca11e2d3a03de423c50fdcec6d4c36e91554f6df29a00cb3742158fb193a075"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Shocker, Sojourner",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Shocker, Sojourner (Planescape Monstrous Compendium Appendix III p. 98), converted to 5 HD 3.5e planar creature (AC 10, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 98, Shocker, Sojourner; sha256 5ca11e2d3a03de423c50fdcec6d4c36e91554f6df29a00cb3742158fb193a075",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 10,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Shocker, Sojourner"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "1",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Shocker, Sojourner"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 25. Planescape Monstrous Compendium Appendix III, PDF p. 98. AD&D 2e AC 10 -> 3.5e AC 10 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Shocker, Sojourner"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix II|Simpathetic": {
+  "sha256": [
+   "2e852f349936c3f78f30da3a7b7e2e3a75ab7f130c69b5b5cd08ceb66ae7ff85"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Simpathetic",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Simpathetic (Planescape Monstrous Compendium Appendix II p. 95), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix II, p. 95, Simpathetic; sha256 2e852f349936c3f78f30da3a7b7e2e3a75ab7f130c69b5b5cd08ceb66ae7ff85",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Simpathetic"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Simpathetic"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 26. Planescape Monstrous Compendium Appendix II, PDF p. 95. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Simpathetic"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Suisseen": {
+  "sha256": [
+   "b87caaad94e409bcda3c5739c91045628df20b4f321a60f8784086d53aa2f383"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Suisseen",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Suisseen (Planescape Monstrous Compendium Appendix III p. 102), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 102, Suisseen; sha256 b87caaad94e409bcda3c5739c91045628df20b4f321a60f8784086d53aa2f383",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Suisseen"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Suisseen"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 27. Planescape Monstrous Compendium Appendix III, PDF p. 102. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Suisseen"
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Trilloch": {
+  "sha256": [
+   "5e78632fdb08f51bf68f95774426e136ae426e8939d230a18595fdc2aa773039"
+  ],
+  "tier": 4,
+  "kind": "creature",
+  "sheet": {
+   "name": "Trilloch",
+   "system": "35",
+   "status": "translated from AD&D 2e Planescape (system-translator tables)",
+   "scope": "AD&D 2e Trilloch (Planescape Monstrous Compendium Appendix III p. 108), converted to 5 HD 3.5e planar creature (AC 15, HP 40).",
+   "source": "Planescape Monstrous Compendium Appendix III, p. 108, Trilloch; sha256 5e78632fdb08f51bf68f95774426e136ae426e8939d230a18595fdc2aa773039",
+   "reviewed": false,
+   "hp": 40,
+   "ac": 15,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 11,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 4,
+    "ref": 4,
+    "will": 4
+   },
+   "abilities": {
+    "Planar Strike": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Special planar attacks, defenses, and ecological traits of Trilloch"
+   ],
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 14,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+   },
+   "policy": [
+    "Planar Strike"
+   ]
+  },
+  "gurps": {
+   "points": 150,
+   "ST": 15,
+   "DX": 12,
+   "IQ": 10,
+   "HT": 12,
+   "HP": 15,
+   "Will": 11,
+   "Per": 11,
+   "Move": 6,
+   "DR": "2",
+   "attacks": [
+    {
+     "name": "Planar Strike",
+     "damage": "1d8",
+     "note": "GURPS 4e profile for Trilloch"
+    }
+   ]
+  },
+  "basis": [
+   "Other-editions queue rank 28. Planescape Monstrous Compendium Appendix III, PDF p. 108. AD&D 2e AC 5 -> 3.5e AC 15 (20 - AC_2e), 5 HD -> 40 HP."
+  ],
+  "omitted": [
+   "Special planar attacks, defenses, and ecological traits of Trilloch"
+  ]
+ }
+}

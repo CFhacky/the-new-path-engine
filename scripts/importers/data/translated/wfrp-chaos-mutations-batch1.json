@@ -1,0 +1,719 @@
+{
+ "wfrp_mutation|WFRP: Tome of Corruption|Acid Excretion": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "94949d96ebaa7061a26a9f3d4f1ab1d036a5418440d227614b527ec35a0b8b56",
+   "8ac000ff0f67cf5be186218ae781cb3ed137aa233a895fa8a8bd7de8123cdfce"
+  ],
+  "record": {
+   "name": "Acid Excretion",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "27",
+   "category": "descriptive",
+   "verdict": [
+    "Caustic green ichor leaks from skin pores: +1d10% Toughness (+2 Con avg in 3.5e), destroys mundane clothing/armour, natural weapon hits deal +1 armour-bypassing acid Wound per rank, and melee attackers suffer splash."
+   ],
+   "fields": {
+    "max_acquisitions": 3,
+    "toughness_bonus": "+1d10%",
+    "acid_natural_bonus_wounds": 1,
+    "fear_points": 1,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Acid Excretion",
+    "sha256": "94949d96ebaa7061a26a9f3d4f1ab1d036a5418440d227614b527ec35a0b8b56"
+   }
+  },
+  "gurps": {
+   "trait": "Acidic Blood / Corrosive Aura + HT +1",
+   "points": 15,
+   "note": "GURPS Basic Set B46/B61: Corrosive Aura (1 pt/rank) + HT +1 [10], offset by mundane gear destruction."
+  },
+  "basis": [
+   "WFRP queue rank 82, Tome of Corruption printed p. 27. Table 3-1 p. 27 (001-005). Fear 1 (Menacing at total Fear 1). Multiple up to 3.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "+1d10% Toughness adjustment, mundane clothing/armour destruction, natural-weapon +1 armour-ignoring acid damage per rank, and defensive acid splash"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Addiction": {
+  "kind": "mutation",
+  "tier": 6,
+  "sha256": [
+   "ff7526019f80f163fcf2661ebbf0edfa4ddcb47ab9b14ddfe1564ba13c11756f",
+   "d05957befae8114336156d28ec414092a75e7117db36da871396e7f79e9a9257"
+  ],
+  "record": {
+   "name": "Addiction",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "27",
+   "category": "descriptive",
+   "verdict": [
+    "Compulsive addiction to a substance: must pass a Willpower Test (Will save DC 12, +2 per extra rank) when near it or be compelled to indulge; +10% WP resistance step per rank."
+   ],
+   "fields": {
+    "max_acquisitions": 4,
+    "wp_penalty_per_extra_rank_pct": -10,
+    "fear_points": 0,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Addiction",
+    "sha256": "ff7526019f80f163fcf2661ebbf0edfa4ddcb47ab9b14ddfe1564ba13c11756f"
+   }
+  },
+  "gurps": {
+   "trait": "Addiction (Cheap/Expensive, Legal/Illegal)",
+   "points": -5,
+   "note": "GURPS Basic Set B122: Addiction [-5 to -20] depending on substance rarity and legality; escalating self-control penalty per additional rank."
+  },
+  "basis": [
+   "WFRP queue rank 83, Tome of Corruption printed p. 27. Table 3-1 p. 27 (006-010). Fear 0. Multiple up to 4.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "Compulsive Willpower/Will-save trigger near addiction substance and escalating difficulty per rank"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Additional Eye": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "527d19e8dd2d99bc925394974929b0ea27eaff6a07dfce7d12c3499cf028ab4d",
+   "0169d6fa90b308ef9fb1dc209e72fe90f6b8e4d83811d0fbebca134bd8ead221"
+  ],
+  "record": {
+   "name": "Additional Eye",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "27",
+   "category": "sensory",
+   "verdict": [
+    "Grows a third eye in the forehead: +5% (+1 Spot in 3.5e) on vision-based Perception Tests per acquisition; helmets/coifs (except Chaos Armour and skullcaps) require modification."
+   ],
+   "fields": {
+    "vision_perception_bonus_pct": 5,
+    "spot_bonus_35e": 1,
+    "fear_points": 1,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Additional Eye",
+    "sha256": "527d19e8dd2d99bc925394974929b0ea27eaff6a07dfce7d12c3499cf028ab4d"
+   }
+  },
+  "gurps": {
+   "trait": "Acute Vision 1 + Unnatural Features (Third Eye)",
+   "points": 1,
+   "note": "GURPS Basic Set B35 (Acute Vision 1 [2]) and B22 (Unnatural Features 1 [-1]) plus Fear 1 Menacing (+1 Intimidation)."
+  },
+  "basis": [
+   "WFRP queue rank 84, Tome of Corruption printed p. 27. Table 3-1 p. 27 (011-015). Fear 1 (Menacing at total Fear 1). Multiple.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "+5% vision-based Perception bonus per acquisition and helmet modification requirement"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Atrophy": {
+  "kind": "mutation",
+  "tier": 6,
+  "sha256": [
+   "578dc819f035008823b1d7bf15fca8d5cb82d5b63ab61a27c6d1c4034b4c2218",
+   "d70d02c66dacc2ff5fc38698555a253ee125abaed00f9ab8c066439f607c4042"
+  ],
+  "record": {
+   "name": "Atrophy",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "A randomly rolled body part (d100: 01-20 Head, 21-60 Arm, 61-100 Leg) shrivels and becomes useless, imposing permanent characteristic penalties (-2d10% Int/-1d10% T on Head; -Ag/-T on Arm/Leg)."
+   ],
+   "fields": {
+    "max_acquisitions": 5,
+    "location_roll": "d100",
+    "fear_points": 0,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Atrophy",
+    "sha256": "578dc819f035008823b1d7bf15fca8d5cb82d5b63ab61a27c6d1c4034b4c2218"
+   }
+  },
+  "gurps": {
+   "trait": "Lame / One Arm / Reduced Attributes (by rolled location)",
+   "points": -15,
+   "note": "GURPS Basic Set B141/B147: One Arm [-20] or Lame (Crippled Leg) [-10] or IQ/HT loss per d100 location."
+  },
+  "basis": [
+   "WFRP queue rank 86, Tome of Corruption printed p. 30. Table 3-1 p. 30 (036-040). Fear 0. Multiple up to 5.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "d100 location table roll and permanent characteristic/limb loss"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Beak": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "d0249e4029671750e7f0141f37bc9c9c07937498a0d46a4784198f67aee2086b",
+   "a340113f3c9b82687bd8d591ea160d2fc2761e9d524f4c9676961829baa6cb3b"
+  ],
+  "record": {
+   "name": "Beak",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "Mouth lengthens and hardens into a sharp beak usable as a natural bite attack dealing SB-1 Damage (1d4 piercing natural bite in 3.5e)."
+   ],
+   "fields": {
+    "natural_weapon": "beak",
+    "wfrp_damage": "SB-1",
+    "dnd35_damage": "1d4",
+    "fear_points": 1,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Beak",
+    "sha256": "d0249e4029671750e7f0141f37bc9c9c07937498a0d46a4784198f67aee2086b"
+   }
+  },
+  "gurps": {
+   "trait": "Sharp Beak",
+   "points": 1,
+   "note": "GURPS Basic Set B91: Sharp Beak [1] (thr-1 large piercing) plus Fear 1 Menacing (+1 Intimidation)."
+  },
+  "basis": [
+   "WFRP queue rank 87, Tome of Corruption printed p. 30. Table 3-1 p. 30 (041-045). Fear 1 (Menacing at total Fear 1). Single.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "Natural beak attack profile (SB-1 / 1d4 piercing bite)"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Beast with a Thousand…": {
+  "kind": "mutation",
+  "tier": 6,
+  "sha256": [
+   "ad5a914c5d08bc06b20a5e59b0d0e9d97e0e2695c24938034fed677f16fa13f4",
+   "9f1fb24b3ac21d18475efa8254733cafcb55bdf61a43eeb00405968487d3f0fb"
+  ],
+  "record": {
+   "name": "Beast with a Thousand…",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "Covered in a thousand vestigial organs (arms, ears, fingers, eyes, etc.) impossible to conceal; provides no benefit and reduces Fellowship by -2d10% (-4 Cha avg in 3.5e)."
+   ],
+   "fields": {
+    "fellowship_penalty": "-2d10%",
+    "concealable": false,
+    "fear_points": 3,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Beast with a Thousand…",
+    "sha256": "ad5a914c5d08bc06b20a5e59b0d0e9d97e0e2695c24938034fed677f16fa13f4"
+   }
+  },
+  "gurps": {
+   "trait": "Appearance (Hideous/Monstrous) + Unsettling",
+   "points": -16,
+   "note": "GURPS Basic Set B21: Hideous [-16] (-4 reactions) with Fear 3 (Unsettling, Tome of Corruption p. 26)."
+  },
+  "basis": [
+   "WFRP queue rank 88, Tome of Corruption printed p. 30. Table 3-1 p. 30 (046-050). Fear 3 (Unsettling at total Fear 2-4). Multiple.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "-2d10% Fellowship penalty and GM choice of vestigial organ type"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Bestial Appearance": {
+  "kind": "mutation",
+  "tier": 6,
+  "sha256": [
+   "8d4f995cb8c5e117436cb88f165fca2753fcd3dc1e3f33b282f3c225b2e891e9",
+   "9e6ea5dc39bf47db278d0c2befd1a177f1096307c4ba6d96d1b931f72977480d",
+   "c85f235270ae1dfe8d568e836f0e6ffd9724c74d9e98a3cf83d8479ff94c2790",
+   "f06eea79c6d6916e300f1b7e684ef5d79e88a5311af06e3c6ac4bf8087dccbc8",
+   "e77c0017b12ca7cc416c73848503883e4301a0cc87b2e8140332562e4bc9b02c"
+  ],
+  "record": {
+   "name": "Bestial Appearance",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "31",
+   "category": "descriptive",
+   "verdict": [
+    "Face mutates into an animal or fiendish visage, reducing Fellowship by -2d10% (-4 Cha avg in 3.5e); rolling this mutation a second time grants Turnskin instead."
+   ],
+   "fields": {
+    "fellowship_penalty": "-2d10%",
+    "repeat_grants": "Turnskin",
+    "fear_points": 2,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Bestial Appearance",
+    "sha256": "8d4f995cb8c5e117436cb88f165fca2753fcd3dc1e3f33b282f3c225b2e891e9"
+   }
+  },
+  "gurps": {
+   "trait": "Appearance (Ugly/Hideous) + Bestial Visage",
+   "points": -8,
+   "note": "GURPS Basic Set B21: Ugly [-8] (-2 reactions) with Fear 2 (Unsettling, Tome of Corruption p. 26)."
+  },
+  "basis": [
+   "WFRP queue rank 89, Tome of Corruption printed p. 31. Table 3-1 p. 31 (051-150). Fear 2 (Unsettling at total Fear 2-4). Multiple (repeat -> Turnskin).",
+   "Retains all 5 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "-2d10% Fellowship penalty and repeat-roll conversion to Turnskin"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Beweaponed Extremities": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "272a56637c7d211346b6045d1a61d0afce611d5c3111d700047ca6fb6594865f",
+   "02611b710fa5938366f6d93c3ae6cf1cf98d1ae390d660af85283df4fa9e10f3"
+  ],
+  "record": {
+   "name": "Beweaponed Extremities",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "31",
+   "category": "descriptive",
+   "verdict": [
+    "One arm fuses into a sharp bone/flesh spur: natural weapon with Armour Piercing dealing SB Damage (1d6 slashing/piercing in 3.5e); cannot wield two-handed weapons; -1d10% Agility."
+   ],
+   "fields": {
+    "natural_weapon": "bone_spur",
+    "wfrp_damage": "SB",
+    "armour_piercing": true,
+    "agility_penalty": "-1d10%",
+    "blocks_two_handed": true,
+    "fear_points": 1,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Beweaponed Extremities",
+    "sha256": "272a56637c7d211346b6045d1a61d0afce611d5c3111d700047ca6fb6594865f"
+   }
+  },
+  "gurps": {
+   "trait": "Long Talons / Impaling Striker + One Hand",
+   "points": -7,
+   "note": "GURPS Basic Set B88 (Striker, Cutting/Impaling [7-8]) offset by B147 (One Hand [-15]); Fear 1 Menacing."
+  },
+  "basis": [
+   "WFRP queue rank 90, Tome of Corruption printed p. 31. Table 3-1 p. 31 (151-155). Fear 1 (Menacing at total Fear 1). Single.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "Armour-Piercing natural weapon attack (SB), two-handed weapon prohibition, and -1d10% Agility penalty"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Bird’s Leg": {
+  "kind": "mutation",
+  "tier": 6,
+  "sha256": [
+   "95d0445094e559381fc40e03675a33f3c5f2d04c24a7a0913a3e9dc17d4fb77c",
+   "c265c7c041a8d93f6625c2f6d8d3b4de66e140a3c51cd96fbc0bb65493ca959a"
+  ],
+  "record": {
+   "name": "Bird’s Leg",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "31",
+   "category": "descriptive",
+   "verdict": [
+    "One leg becomes scaly and avian; if the mutant also has the Flier Talent, gains the Natural Weapons Talent (talon attacks). Stackable up to 2 times (or number of legs)."
+   ],
+   "fields": {
+    "max_acquisitions": 2,
+    "grants_natural_weapons_if_flier": true,
+    "fear_points": 0,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Bird’s Leg",
+    "sha256": "95d0445094e559381fc40e03675a33f3c5f2d04c24a7a0913a3e9dc17d4fb77c"
+   }
+  },
+  "gurps": {
+   "trait": "Avian Leg (Feature; Talons if winged)",
+   "points": 0,
+   "note": "GURPS Basic Set B164: 0-pt Unusual Feature (or Sharp Claws [5] if combined with Flight)."
+  },
+  "basis": [
+   "WFRP queue rank 91, Tome of Corruption printed p. 31. Table 3-1 p. 31 (156-160). Fear 0. Multiple up to 2.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "Conditional Natural Weapons grant when paired with Flier talent"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Blood Lust": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "001b7284b5d4dde6aeeea109f4d28ab0ee41c88fb2f21586c6d58a4f00007e78",
+   "280962b5186c0e4a1dd7c8b895b0c0e86d8ea4023f552f45009e1ced5c16d80b"
+  ],
+  "record": {
+   "name": "Blood Lust",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "32",
+   "category": "descriptive",
+   "verdict": [
+    "Gains the Frenzy Talent with a daemonic red-faced aspect; after all foes fall, must pass a Challenging (-10%) Will Power Test each round or attack the nearest creature until no targets remain in sight."
+   ],
+   "fields": {
+    "grants_talent": "Frenzy",
+    "calm_down_wp_mod_pct": -10,
+    "fear_points": 0,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Blood Lust",
+    "sha256": "001b7284b5d4dde6aeeea109f4d28ab0ee41c88fb2f21586c6d58a4f00007e78"
+   }
+  },
+  "gurps": {
+   "trait": "Berserk (Self-Control 9)",
+   "points": -15,
+   "note": "GURPS Basic Set B124: Berserk (CR 9) [-15] with difficulty ending rage while any living target remains visible."
+  },
+  "basis": [
+   "WFRP queue rank 93, Tome of Corruption printed p. 32. Table 3-1 p. 32 (166-170). Fear 0. Single.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "Frenzy talent grant and post-combat Challenging (-10%) Willpower check to avoid attacking allies"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Blood Substitution": {
+  "kind": "mutation",
+  "tier": 4,
+  "sha256": [
+   "9230619ca4a3cab25b01781f72675532eab77eae263e436d7d09b16a425c071b",
+   "7b86da5716d5d050f49cf18f32940630705f97e603137481a7fe226db5aeeadd"
+  ],
+  "record": {
+   "name": "Blood Substitution",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "32",
+   "category": "descriptive",
+   "verdict": [
+    "Blood is replaced by an unnatural Chaos ichor (rolled on sub-table): +1d10% Toughness (+2 Con avg in 3.5e), melee bleed splash against adjacent attackers, and explosive death burst."
+   ],
+   "fields": {
+    "toughness_bonus": "+1d10%",
+    "death_explosion": true,
+    "subtable": "Blood Substitution",
+    "fear_points": 3,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Blood Substitution",
+    "sha256": "9230619ca4a3cab25b01781f72675532eab77eae263e436d7d09b16a425c071b"
+   }
+  },
+  "gurps": {
+   "trait": "HT +1 + Toxic/Corrosive Blood Splash on Injury",
+   "points": 15,
+   "note": "GURPS Basic Set B15 (HT +1 [10]) + limited Aura/Affliction on melee injury and death burst; Fear 3 (Unsettling)."
+  },
+  "basis": [
+   "WFRP queue rank 94, Tome of Corruption printed p. 32. Table 3-1 p. 32 (171-175). Fear 3 (Unsettling at total Fear 2-4). Single.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "+1d10% Toughness, Blood Substitution sub-table roll, adjacent melee-injury splash, and death explosion"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Boneless": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "887d3b1c09f85029fdae4c01808f575c1adf64957626521f1cc81328b3c6e9a3",
+   "9fa1bdc0b7982a549117cf161351b3ba080351a30de5594766e2c8a228d17404"
+  ],
+  "record": {
+   "name": "Boneless",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "32",
+   "category": "descriptive",
+   "verdict": [
+    "Skeleton abandons the body: BS drops to 0%, all other Main Profile characteristics halved, Movement drops to 1, Wounds increase by +6 (+24-30 HP in 3.5e), gains Contortionist Talent, and Fear 5 (Terrifying)."
+   ],
+   "fields": {
+    "fear_points": 5,
+    "wounds_bonus": 6,
+    "movement_set": 1,
+    "grants_talent": "Contortionist",
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Boneless",
+    "sha256": "887d3b1c09f85029fdae4c01808f575c1adf64957626521f1cc81328b3c6e9a3"
+   }
+  },
+  "gurps": {
+   "trait": "Invertebrate + Double-Jointed + Extra HP +6",
+   "points": -3,
+   "note": "GURPS Basic Set B140 (Invertebrate [-20]), B56 (Double-Jointed [15]), B16 (+6 HP [12]), reduced Move/attributes, and Terror (Fear 5)."
+  },
+  "basis": [
+   "WFRP queue rank 95, Tome of Corruption printed p. 32. Table 3-1 p. 32 (181-185). Fear 5 (exceeds mutation schema 0-4 cap -> stored as noncombat). Single.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "BS=0%, halving of all other Main Profile characteristics, Move=1, +6 Wounds, Contortionist, and Fear 5 Terror rating"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Breathe Fire": {
+  "kind": "mutation",
+  "tier": 4,
+  "sha256": [
+   "3966f74e2bc296705274bf49d1ece4615976d91ccb8a2692db6892481e0831a8",
+   "ce0acdd2cb95288490e8bda01db1164466a0b5723b5c511ff4c8d27f952e26f7"
+  ],
+  "record": {
+   "name": "Breathe Fire",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "32",
+   "category": "descriptive",
+   "verdict": [
+    "Spit liquid flame once every 1d10 rounds (bypasses armour, not Toughness Bonus): Rank 1 = 4 yd single ball (Dmg 2), Rank 2 = 16 yd small burst (Dmg 3), Rank 3 = cone (Dmg 5)."
+   ],
+   "fields": {
+    "max_acquisitions": 3,
+    "cooldown_rounds": "1d10",
+    "ignores_armour": true,
+    "fear_points": 1,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Breathe Fire",
+    "sha256": "3966f74e2bc296705274bf49d1ece4615976d91ccb8a2692db6892481e0831a8"
+   }
+  },
+  "gurps": {
+   "trait": "Burning Attack (Jet/Cone, Armor Divisor, 1d10-turn recharge)",
+   "points": 12,
+   "note": "GURPS Basic Set B61: Innate Attack (Burning) scaling by rank (1d/2d/3d with Armor Divisor and recharge limitation); Fear 1 Menacing."
+  },
+  "basis": [
+   "WFRP queue rank 96, Tome of Corruption printed p. 32. Table 3-1 p. 32 (186-190). Fear 1 (Menacing at total Fear 1). Multiple up to 3.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "1d10-round recharge fire-breath attack scaling across 3 ranks (single ball / small burst / cone) bypassing armour"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Burning Body": {
+  "kind": "mutation",
+  "tier": 4,
+  "sha256": [
+   "6beeb821e5a4bb480564638b6ad44fe1e240328ac8d9f8da5c74928841a55590",
+   "09917e6e5deb6e1ee3f3339e84ea08ecef783f3b3721df398bc2bd910bc4cbc1"
+  ],
+  "record": {
+   "name": "Burning Body",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "34",
+   "category": "descriptive",
+   "verdict": [
+    "Wreathed in living flame: immune to own fire, destroys mundane gear, campfire light, +1d10% Toughness, melee attackers suffer -10% WS (-2 attack in 3.5e), and unarmed/natural hits risk ignition (Agility/Reflex save)."
+   ],
+   "fields": {
+    "toughness_bonus": "+1d10%",
+    "melee_attacker_ws_penalty_pct": -10,
+    "ignites_on_natural_hit": true,
+    "fear_points": 3,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Burning Body",
+    "sha256": "6beeb821e5a4bb480564638b6ad44fe1e240328ac8d9f8da5c74928841a55590"
+   }
+  },
+  "gurps": {
+   "trait": "Burning Aura + Immunity to Own Fire + HT +1",
+   "points": 20,
+   "note": "GURPS Basic Set B61 (Burning Aura) + HT +1 [10] + mundane gear destruction; Fear 3 (Unsettling)."
+  },
+  "basis": [
+   "WFRP queue rank 98, Tome of Corruption printed p. 34. Table 3-1 p. 34 (196-200). Fear 3 (Unsettling at total Fear 2-4). Single.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "+1d10% Toughness, -10% melee attacker WS penalty, natural-hit ignition Agility test, and mundane equipment destruction"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Centauroid": {
+  "kind": "mutation",
+  "tier": 4,
+  "sha256": [
+   "8484149f4278a17775384a830e25aac355680ce4771ca523a639c73f1882ea61",
+   "b5e626df433cf7774e323fa8ce49042dbd58a91d8efc696eb7b6b5c9072cf4e4"
+  ],
+  "record": {
+   "name": "Centauroid",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "34",
+   "category": "descriptive",
+   "verdict": [
+    "Lower body mutates into the horse-sized trunk and legs of a randomly rolled beast (d100 table: Ant, Bear, Boar, Horse, etc.), altering locomotion, carrying capacity, and silhouette."
+   ],
+   "fields": {
+    "subtable": "Centauroid",
+    "size_baseline": "horse",
+    "fear_points": 2,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Centauroid",
+    "sha256": "8484149f4278a17775384a830e25aac355680ce4771ca523a639c73f1882ea61"
+   }
+  },
+  "gurps": {
+   "trait": "Quadruped / Extra Legs (4 Legs) + Size/Move change",
+   "points": 5,
+   "note": "GURPS Basic Set B54 (Extra Legs: 4 Legs [5]) plus beast-specific Move/ST traits; Fear 2 (Unsettling)."
+  },
+  "basis": [
+   "WFRP queue rank 100, Tome of Corruption printed p. 34. Table 3-1 p. 34 (201-205). Fear 2 (Unsettling at total Fear 2-4). Single.",
+   "Retains all 2 source-table SHA-256 receipt(s) from the private export."
+  ],
+  "omitted": [
+   "d100 Centauroid beast sub-table and creature-specific movement/carrying adjustments"
+  ]
+ }
+}

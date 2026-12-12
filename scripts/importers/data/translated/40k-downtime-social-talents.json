@@ -1,0 +1,561 @@
+{
+ "wh40krp_talent|Black Crusade Core Rulebook|Enemy": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "186f60516b5986d55f1bdaad5490aeb1181ae465ecb78ed427c707e656b571c0"
+  ],
+  "record": {
+   "name": "Enemy",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade Core Rulebook",
+   "page": "124",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Stackable Enemy (X): -2 per rank (-10 x X Fellowship) on social checks with the named hostile organisation."
+   ],
+   "fields": {
+    "social_penalty_per_rank_35": -2,
+    "reaction_penalty_per_rank_gurps": -1,
+    "stackable": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade Core Rulebook",
+    "name": "Enemy",
+    "sha256": "186f60516b5986d55f1bdaad5490aeb1181ae465ecb78ed427c707e656b571c0"
+   }
+  },
+  "gurps": {
+   "trait": "Reputation -1 per rank (named hostile faction; or Enemy disadvantage)",
+   "points": -5,
+   "note": "GURPS Basic Set B26/B135: -1 reaction per rank with the named organisation (or full Enemy disadvantage priced by group power and frequency)."
+  },
+  "basis": [
+   "Queue rank 153. Black Crusade Core Rulebook, PDF p. 124. Tier 1 talent; no prerequisite. Stackable Enemy (X): -10 x X to Fellowship tests with the named hostile group.",
+   "Tier 5 (baseline): social/reputation disadvantage."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Enemy": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "202be249e66d4f4938f4b26390f5f619ee1edeef0366277c2124f5bf326d9ff6"
+  ],
+  "record": {
+   "name": "Enemy",
+   "family": "wh40krp_talent",
+   "book": "Deathwatch Core Rulebook",
+   "page": "110",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "A named organisation or group despises the character (-2 Diplomacy/social checks; -10 Fellowship in source)."
+   ],
+   "fields": {
+    "social_penalty_35": -2,
+    "reaction_penalty_gurps": -1,
+    "stackable": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Deathwatch Core Rulebook",
+    "name": "Enemy",
+    "sha256": "202be249e66d4f4938f4b26390f5f619ee1edeef0366277c2124f5bf326d9ff6"
+   }
+  },
+  "gurps": {
+   "trait": "Reputation -1 (named hostile faction; or Enemy disadvantage)",
+   "points": -5,
+   "note": "GURPS Basic Set B26/B135: -1 reaction with the named organisation (or full Enemy disadvantage priced by group power and frequency)."
+  },
+  "basis": [
+   "Queue rank 154. Deathwatch Core Rulebook, Codex PDF p. 110. No prerequisite. A named organisation or group despises the character (-10 Fellowship).",
+   "Tier 5 (baseline): social/reputation disadvantage."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Enemy": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "cbc9400a3fe53ee647800df50a689334f6a0623e1cf04a4b0012712032b96fd0"
+  ],
+  "record": {
+   "name": "Enemy",
+   "family": "wh40krp_talent",
+   "book": "Only War Core Rulebook",
+   "page": "144",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "A named organisation or group despises the character (-2 Diplomacy/social checks; -10 Fellowship in source)."
+   ],
+   "fields": {
+    "social_penalty_35": -2,
+    "reaction_penalty_gurps": -1,
+    "stackable": false
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Only War Core Rulebook",
+    "name": "Enemy",
+    "sha256": "cbc9400a3fe53ee647800df50a689334f6a0623e1cf04a4b0012712032b96fd0"
+   }
+  },
+  "gurps": {
+   "trait": "Reputation -1 (named hostile faction; or Enemy disadvantage)",
+   "points": -5,
+   "note": "GURPS Basic Set B26/B135: -1 reaction with the named organisation (or full Enemy disadvantage priced by group power and frequency)."
+  },
+  "basis": [
+   "Queue rank 155. Only War Core Rulebook, PDF p. 144. Tier 1 talent; no prerequisite. A named organisation despises the character (-10 Fellowship).",
+   "Tier 5 (baseline): social/reputation disadvantage."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Enemy": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "e9d2094b2cb73dc3620fd37db68a7fab03e9aaba41f587fa8aadcb933ee507a9"
+  ],
+  "record": {
+   "name": "Enemy",
+   "family": "wh40krp_talent",
+   "book": "Rogue Trader Core Rulebook",
+   "page": "98",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "A named organisation despises the Explorer (-2 Diplomacy/social checks; -10 Fellowship in source, cumulative with Rival for -4 / -20)."
+   ],
+   "fields": {
+    "social_penalty_35": -2,
+    "reaction_penalty_gurps": -1,
+    "cumulative_with_rival": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Rogue Trader Core Rulebook",
+    "name": "Enemy",
+    "sha256": "e9d2094b2cb73dc3620fd37db68a7fab03e9aaba41f587fa8aadcb933ee507a9"
+   }
+  },
+  "gurps": {
+   "trait": "Reputation -1 (named hostile faction; cumulative with Rival for -2)",
+   "points": -5,
+   "note": "GURPS Basic Set B26/B135: -1 reaction with the named organisation (cumulative with Rival)."
+  },
+  "basis": [
+   "Queue rank 156. Rogue Trader Core Rulebook, PDF p. 98. No prerequisite. Opposite of Good Reputation: -10 Fellowship with the named group, cumulative with Rival for -20.",
+   "Tier 5 (baseline): social/reputation disadvantage."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Meditation": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "0582b0d97a6ab62b41690f80ee3f8c7acf30952d74182cac57b77952b9b57e82"
+  ],
+  "record": {
+   "name": "Meditation",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade Core Rulebook",
+   "page": "129",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "10 minutes uninterrupted meditation and a successful Will/Concentration DC 15 check removes 1 Fatigue rung (GURPS: Meditation/Will roll restores 1-3 FP)."
+   ],
+   "fields": {
+    "duration_minutes": 10,
+    "fatigue_removed": 1,
+    "check_dc_35": 15
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade Core Rulebook",
+    "name": "Meditation",
+    "sha256": "0582b0d97a6ab62b41690f80ee3f8c7acf30952d74182cac57b77952b9b57e82"
+   }
+  },
+  "gurps": {
+   "trait": "Meditation (Will/Hard skill, B207)",
+   "points": 2,
+   "note": "GURPS Basic Set B207: 10 minutes uninterrupted meditation and a Meditation/Will roll restores 1-3 FP (1 Fatigue rung)."
+  },
+  "basis": [
+   "Queue rank 328. Black Crusade Core Rulebook, PDF p. 129. Tier 1 talent; no prerequisite. Success on a Willpower Test and 10 minutes uninterrupted removes 1 level of Fatigue.",
+   "Tier 5 (baseline): entry-level Tier 1 downtime recovery talent."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Meditation": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "d97576e8ec667a4b97cf84b2505080a70daf870626e8167006ab9c13f8402346"
+  ],
+  "record": {
+   "name": "Meditation",
+   "family": "wh40krp_talent",
+   "book": "Dark Heresy Core Rulebook",
+   "page": "113",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "10 minutes uninterrupted meditation trance and a successful Will/Concentration DC 15 check removes 1 Fatigue rung (GURPS: Meditation/Will roll restores 1-3 FP)."
+   ],
+   "fields": {
+    "duration_minutes": 10,
+    "fatigue_removed": 1,
+    "check_dc_35": 15
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Dark Heresy Core Rulebook",
+    "name": "Meditation",
+    "sha256": "d97576e8ec667a4b97cf84b2505080a70daf870626e8167006ab9c13f8402346"
+   }
+  },
+  "gurps": {
+   "trait": "Meditation (Will/Hard skill, B207)",
+   "points": 2,
+   "note": "GURPS Basic Set B207: 10 minutes uninterrupted meditation and a Meditation/Will roll restores 1-3 FP (1 Fatigue rung)."
+  },
+  "basis": [
+   "Queue rank 329. Dark Heresy Core Rulebook, Codex PDF p. 113. No prerequisite. Enter a 10-minute trance with a Willpower Test to remove 1 level of Fatigue.",
+   "Tier 5 (baseline): entry-level downtime recovery talent."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Meditation": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "52c92d9d2a535794141701ab14519ffc4d0f7285e637d490f9620765d2cb6ae5"
+  ],
+  "record": {
+   "name": "Meditation",
+   "family": "wh40krp_talent",
+   "book": "Deathwatch Core Rulebook",
+   "page": "112",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "10 minutes uninterrupted meditation trance and a successful Will/Concentration DC 15 check removes 1 Fatigue rung (GURPS: Meditation/Will roll restores 1-3 FP)."
+   ],
+   "fields": {
+    "duration_minutes": 10,
+    "fatigue_removed": 1,
+    "check_dc_35": 15
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Deathwatch Core Rulebook",
+    "name": "Meditation",
+    "sha256": "52c92d9d2a535794141701ab14519ffc4d0f7285e637d490f9620765d2cb6ae5"
+   }
+  },
+  "gurps": {
+   "trait": "Meditation (Will/Hard skill, B207)",
+   "points": 2,
+   "note": "GURPS Basic Set B207: 10 minutes uninterrupted meditation and a Meditation/Will roll restores 1-3 FP (1 Fatigue rung)."
+  },
+  "basis": [
+   "Queue rank 330. Deathwatch Core Rulebook, Codex PDF p. 112. No prerequisite. Enter a 10-minute trance with a Willpower Test to remove 1 level of Fatigue.",
+   "Tier 5 (baseline): entry-level downtime recovery talent."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Meditation": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "1e1ecae49897c61beffb2cb4dc8bed6d664eb757ad3d46eaa7324d2034855f79"
+  ],
+  "record": {
+   "name": "Meditation",
+   "family": "wh40krp_talent",
+   "book": "Only War Core Rulebook",
+   "page": "149",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "10 minutes uninterrupted meditation and a successful Will/Concentration DC 15 check removes 1 Fatigue rung (GURPS: Meditation/Will roll restores 1-3 FP)."
+   ],
+   "fields": {
+    "duration_minutes": 10,
+    "fatigue_removed": 1,
+    "check_dc_35": 15
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Only War Core Rulebook",
+    "name": "Meditation",
+    "sha256": "1e1ecae49897c61beffb2cb4dc8bed6d664eb757ad3d46eaa7324d2034855f79"
+   }
+  },
+  "gurps": {
+   "trait": "Meditation (Will/Hard skill, B207)",
+   "points": 2,
+   "note": "GURPS Basic Set B207: 10 minutes uninterrupted meditation and a Meditation/Will roll restores 1-3 FP (1 Fatigue rung)."
+  },
+  "basis": [
+   "Queue rank 331. Only War Core Rulebook, PDF p. 149. Tier 1 talent; no prerequisite. Success on a Willpower Test and 10 minutes uninterrupted removes 1 level of Fatigue.",
+   "Tier 5 (baseline): entry-level Tier 1 downtime recovery talent."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Prosanguine": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "6b39a3928ae1b057b2a9e9d4f054a8d8af46fd26bfb6ae129fb111093a9b86f6"
+  ],
+  "record": {
+   "name": "Prosanguine",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade Core Rulebook",
+   "page": "130",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "10 minutes meditation and Tech-Use (3.5e Heal/Craft DC 15) heals 1d5 Wounds plus 1 per 2 DoS (4 HP per Wound); roll 96-100 disables Autosanguine/Black Blood and Prosanguine for 1 week."
+   ],
+   "fields": {
+    "duration_minutes": 10,
+    "heal_wounds": "1d5",
+    "bonus_wound_per_two_dos": true,
+    "hp_per_wound_35": 4,
+    "overstrain_threshold": 96,
+    "overstrain_days": 7
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade Core Rulebook",
+    "name": "Prosanguine",
+    "sha256": "6b39a3928ae1b057b2a9e9d4f054a8d8af46fd26bfb6ae129fb111093a9b86f6"
+   }
+  },
+  "gurps": {
+   "trait": "Prosanguine Boost (Healing, Self Only, Requires 10-min meditation + IQ/Electronics Operation roll)",
+   "points": 5,
+   "note": "Adjudicated 5-point cybernetic recovery power-up: 10 minutes meditation and IQ roll heals 1d5 HP (+1 per 2 margin); critical failure disables Autosanguine/Prosanguine for 7 days."
+  },
+  "basis": [
+   "Queue rank 376. Black Crusade Core Rulebook, PDF p. 130. Tier 2 talent; prerequisites Black Blood (Autosanguine) and Mechanicus Implants. 10 minutes meditation + Tech-Use Test heals 1d5 + 1 per 2 DoS Damage; 96+ disables implants for 1 week.",
+   "Tier 4 (competent): Tier 2 implant-dependent recovery talent; 4 HP per Wound matches the Abiding Resilience recovery scale."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Prosanguine": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "ac16572db497408c7c14babe1e37f99feecdd05a61c82b4a4e051d69e8825ef9"
+  ],
+  "record": {
+   "name": "Prosanguine",
+   "family": "wh40krp_talent",
+   "book": "Dark Heresy Core Rulebook",
+   "page": "113",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "Once per day, 10 minutes meditation and Tech-Use (3.5e Heal/Craft DC 15) heals 1d5 Wounds (4 HP per Wound); roll 96-100 disables Autosanguine and Prosanguine for 1 week."
+   ],
+   "fields": {
+    "duration_minutes": 10,
+    "uses_per_day": 1,
+    "heal_wounds": "1d5",
+    "hp_per_wound_35": 4,
+    "overstrain_threshold": 96,
+    "overstrain_days": 7
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Dark Heresy Core Rulebook",
+    "name": "Prosanguine",
+    "sha256": "ac16572db497408c7c14babe1e37f99feecdd05a61c82b4a4e051d69e8825ef9"
+   }
+  },
+  "gurps": {
+   "trait": "Prosanguine Boost (1/day cybernetic recovery)",
+   "points": 5,
+   "note": "Adjudicated 5-point cybernetic recovery power-up: once per day, 10 minutes meditation and IQ roll heals 1d5 HP; critical failure disables Autosanguine/Prosanguine for 7 days."
+  },
+  "basis": [
+   "Queue rank 377. Dark Heresy Core Rulebook, Codex PDF p. 113. Heal 1d5 Damage once per day via Autosanguine overboost.",
+   "Tier 4 (competent): implant-dependent downtime recovery talent; 4 HP per Wound matches the Abiding Resilience recovery scale."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Prosanguine": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "479a4a70e3006eb2452b0dfb4340d8cded6ee9b2f5ff4555b1847f0cd15a06d5"
+  ],
+  "record": {
+   "name": "Prosanguine",
+   "family": "wh40krp_talent",
+   "book": "Deathwatch Core Rulebook",
+   "page": "112",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "Once per day, 10 minutes meditation and Tech-Use (3.5e Heal/Craft DC 15) heals 1d5 Wounds (4 HP per Wound); roll 96-100 disables Autosanguine and Prosanguine for 1 week."
+   ],
+   "fields": {
+    "duration_minutes": 10,
+    "uses_per_day": 1,
+    "heal_wounds": "1d5",
+    "hp_per_wound_35": 4,
+    "overstrain_threshold": 96,
+    "overstrain_days": 7
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Deathwatch Core Rulebook",
+    "name": "Prosanguine",
+    "sha256": "479a4a70e3006eb2452b0dfb4340d8cded6ee9b2f5ff4555b1847f0cd15a06d5"
+   }
+  },
+  "gurps": {
+   "trait": "Prosanguine Boost (1/day cybernetic recovery)",
+   "points": 5,
+   "note": "Adjudicated 5-point cybernetic recovery power-up: once per day, 10 minutes meditation and IQ roll heals 1d5 HP; critical failure disables Autosanguine/Prosanguine for 7 days."
+  },
+  "basis": [
+   "Queue rank 378. Deathwatch Core Rulebook, Codex PDF p. 112. Heal 1d5 Damage once per day via Autosanguine overboost.",
+   "Tier 4 (competent): implant-dependent downtime recovery talent; 4 HP per Wound matches the Abiding Resilience recovery scale."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Prosanguine": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "1ca675e89d073675c6689673100995964a2be2a0dfba0816db70225f5f651a0f"
+  ],
+  "record": {
+   "name": "Prosanguine",
+   "family": "wh40krp_talent",
+   "book": "Only War Core Rulebook",
+   "page": "151",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "10 minutes meditation and Tech-Use (3.5e Heal/Craft DC 15) heals 1d5 Wounds (4 HP per Wound); roll 96-100 disables Autosanguinator for 1 week."
+   ],
+   "fields": {
+    "duration_minutes": 10,
+    "heal_wounds": "1d5",
+    "hp_per_wound_35": 4,
+    "overstrain_threshold": 96,
+    "overstrain_days": 7
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Only War Core Rulebook",
+    "name": "Prosanguine",
+    "sha256": "1ca675e89d073675c6689673100995964a2be2a0dfba0816db70225f5f651a0f"
+   }
+  },
+  "gurps": {
+   "trait": "Prosanguine Boost (cybernetic recovery)",
+   "points": 5,
+   "note": "Adjudicated 5-point cybernetic recovery power-up: 10 minutes meditation and IQ roll heals 1d5 HP; critical failure disables Autosanguinator for 7 days."
+  },
+  "basis": [
+   "Queue rank 379. Only War Core Rulebook, PDF p. 151. Tier 2 talent; prerequisites Autosanguine Implants, Mechanicus Implants. 10 minutes meditation + Tech-Use Test heals 1d5 Damage; 96+ disables Autosanguinator for 1 week.",
+   "Tier 4 (competent): Tier 2 implant-dependent recovery talent; 4 HP per Wound matches the Abiding Resilience recovery scale."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Prosanguine": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "f32f00ee365889a6140058ef09ca52e2acd14f54884eb38ae3040403d08e6a6e"
+  ],
+  "record": {
+   "name": "Prosanguine",
+   "family": "wh40krp_talent",
+   "book": "Rogue Trader Core Rulebook",
+   "page": "105",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "10 minutes meditation and Tech-Use (3.5e Heal/Craft DC 15) heals 1d5 Wounds (4 HP per Wound); roll 96-100 disables Autosanguine and Prosanguine for 1 week."
+   ],
+   "fields": {
+    "duration_minutes": 10,
+    "heal_wounds": "1d5",
+    "hp_per_wound_35": 4,
+    "overstrain_threshold": 96,
+    "overstrain_days": 7
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Rogue Trader Core Rulebook",
+    "name": "Prosanguine",
+    "sha256": "f32f00ee365889a6140058ef09ca52e2acd14f54884eb38ae3040403d08e6a6e"
+   }
+  },
+  "gurps": {
+   "trait": "Prosanguine Boost (cybernetic recovery)",
+   "points": 5,
+   "note": "Adjudicated 5-point cybernetic recovery power-up: 10 minutes meditation and IQ roll heals 1d5 HP; critical failure disables Autosanguine/Prosanguine for 7 days."
+  },
+  "basis": [
+   "Queue rank 380. Rogue Trader Core Rulebook, PDF p. 105. Prerequisite Autosanguine. 10 minutes meditation + Tech-Use Test heals 1d5 Damage; 96-100 disables Autosanguine and Prosanguine for 1 week.",
+   "Tier 4 (competent): implant-dependent recovery talent; 4 HP per Wound matches the Abiding Resilience recovery scale."
+  ],
+  "omitted": []
+ }
+}

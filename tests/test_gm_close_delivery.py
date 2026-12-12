@@ -82,6 +82,34 @@ class CloseDeliveryTests(unittest.TestCase):
             a=Adapter(bad)
             self.assertEqual(self.run_close(a,1)["status"],"needs_reconciliation")
             self.assertEqual(len(a.edits),0)
+    def test_shared_close_requires_the_matching_session_and_played_scope(self):
+        cases = [
+            ("Arik Session S076 — Recovered close", "", "S081", "S076"),
+            ("Session 76", "Tags: [[SESSION:U2-076:1495-Hammer]]", "S081", "S076"),
+            ("S076 — Synthetic rehearsal", "", "S076", "rehearsal material"),
+            ("S076 — Recovered close", "**Mode:** synthetic", "S076", "synthetic scope"),
+            ("S076 — Recovered close", "Universe / lane / branch: Universe 2 / Quay / `synthetic`", "S076", "synthetic scope"),
+            ("S076 — Recovered close", "Universe / lane / branch: Universe 1 / Quay / live", "S076", "Universe 1 scope"),
+            ("S076 — Recovered close", "Tags: [[SESSION:U1-076:1495]]", "S076", "Universe 1 session tag"),
+        ]
+        for heading, preamble, session, reason in cases:
+            with self.subTest(heading=heading, preamble=preamble):
+                close = req(1) | {"session": session, "heading": heading, "master_markdown":
+                    f"# {heading}\n{preamble}\n## Character development\n- The clerk inspected the parcel."}
+                adapter = Adapter()
+                result = deliver_close(close, register_url=URL, adapter=adapter, apply=True)
+                self.assertEqual((result["status"], result["write_attempts"], adapter.edits), ("needs_review", 0, []))
+                self.assertIn(reason, result["engine"]["findings"][0])
+
+    def test_matching_session_accepts_an_earlier_session_reference_in_prose(self):
+        heading = "S076 — Recovered close"
+        close = req(1) | {"session": "S076", "heading": heading, "master_markdown":
+            f"# {heading}\nTags: [[SESSION:U2-076:1495-Hammer]]\n## Character development\n"
+            "- The clerk inspected the parcel referenced in [[SESSION:U2-075:1495-Hammer]]."}
+        adapter = Adapter()
+        result = deliver_close(close, register_url=URL, adapter=adapter, apply=True)
+        self.assertEqual((result["status"], result["session"], result["write_attempts"]), ("already_closed", "S076", 1))
+
     def test_invalid_or_unsaved_post_returns_no_false_success(self):
         for bad in ("bad_receipt","no_save"):
             a=Adapter(bad)

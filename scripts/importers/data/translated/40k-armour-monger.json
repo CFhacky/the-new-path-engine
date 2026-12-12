@@ -1,0 +1,143 @@
+{
+ "wh40krp_talent|Black Crusade Core Rulebook|Armour-Monger": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "2bc7ea3397255914357a445dce4b0b8028d627ea4aae8a80815d2264362e390c"
+  ],
+  "record": {
+   "name": "Armour-Monger",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade Core Rulebook",
+   "page": "119",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "After a declared hour of today's service, add 2 Armour Points to each normally protected location on the owner's worn suit."
+   ],
+   "fields": {
+    "armour_service_bonus": 2,
+    "daily_service_required": 60,
+    "prerequisite": "Intelligence 35, Tech-Use, Trade (Armourer)."
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade Core Rulebook",
+    "name": "Armour-Monger",
+    "sha256": "2bc7ea3397255914357a445dce4b0b8028d627ea4aae8a80815d2264362e390c"
+   }
+  },
+  "gurps": {
+   "trait": "[ADJUDICATED] Worn armour DR +2 in existing coverage",
+   "daily_service_minutes": 60,
+   "points": "Equipment benefit. Final talent and point pricing open.",
+   "condition": "The qualified wearer must complete the daily armour preparation."
+  },
+  "basis": [
+   "40K talents rank 11, Black Crusade Core Rulebook printed p. 118; private export indexed PDF p. 119.",
+   "The source requires a daily hour to clean, repair, or modify the armour. Its 2-point improvement belongs to the wearer and preserves location coverage.",
+   "The worn armour layer retains the source point scale. Change the standing body contribution by the body improvement only, preserving the separate DR layers."
+  ],
+  "omitted": [
+   "Automatically track completion and day rollover for armour service. The fight accepts the declared minutes on its opening day.",
+   "Enforce source training prerequisites through character advancement and calculate final GURPS point pricing."
+  ]
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Armour-Monger": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "63bca8aa25f3282d44ea557ba5696fdfc88a891470a345e44a0a7084529c9d35"
+  ],
+  "record": {
+   "name": "Armour-Monger",
+   "family": "wh40krp_talent",
+   "book": "Deathwatch Core Rulebook",
+   "page": "110",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "After a declared hour of today's service, add 2 Armour Points to each normally protected location on the owner's worn suit."
+   ],
+   "fields": {
+    "armour_service_bonus": 2,
+    "daily_service_required": 60,
+    "prerequisite": "Techmarine."
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Deathwatch Core Rulebook",
+    "name": "Armour-Monger",
+    "sha256": "63bca8aa25f3282d44ea557ba5696fdfc88a891470a345e44a0a7084529c9d35"
+   }
+  },
+  "gurps": {
+   "trait": "[ADJUDICATED] Worn armour DR +2 in existing coverage",
+   "daily_service_minutes": 60,
+   "points": "Equipment benefit. Final talent and point pricing open.",
+   "condition": "The qualified wearer must complete the daily armour preparation."
+  },
+  "basis": [
+   "40K talents rank 12, Deathwatch Core Rulebook printed p. 113; private export indexed PDF p. 110.",
+   "The source requires a daily hour to bless and prepare the armour. Its 2-point improvement belongs to the wearer and preserves location coverage.",
+   "The worn armour layer retains the source point scale. Change the standing body contribution by the body improvement only, preserving the separate DR layers."
+  ],
+  "omitted": [
+   "Automatically track completion and day rollover for armour service. The fight accepts the declared minutes on its opening day.",
+   "Enforce source training prerequisites through character advancement and calculate final GURPS point pricing."
+  ]
+ },
+ "wh40krp_talent|Only War Core Rulebook|Armour-Monger": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "d523e78337654be98e67a2386ee6349fd254cf9099758c6872d97131f4526de2"
+  ],
+  "record": {
+   "name": "Armour-Monger",
+   "family": "wh40krp_talent",
+   "book": "Only War Core Rulebook",
+   "page": "141",
+   "edition": "35",
+   "category": "descriptive",
+   "verdict": [
+    "After a declared hour of today's service, add 1 Armour Point to each normally protected location on the owner's worn suit."
+   ],
+   "fields": {
+    "armour_service_bonus": 1,
+    "daily_service_required": 60,
+    "prerequisite": "Intelligence 35, Tech-Use, Trade (Armourer)."
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Only War Core Rulebook",
+    "name": "Armour-Monger",
+    "sha256": "d523e78337654be98e67a2386ee6349fd254cf9099758c6872d97131f4526de2"
+   }
+  },
+  "gurps": {
+   "trait": "[ADJUDICATED] Worn armour DR +1 in existing coverage",
+   "daily_service_minutes": 60,
+   "points": "Equipment benefit. Final talent and point pricing open.",
+   "condition": "The qualified wearer must complete the daily armour preparation."
+  },
+  "basis": [
+   "40K talents rank 13, Only War Core Rulebook printed p. 140; private export indexed PDF p. 141.",
+   "The source requires a daily hour to clean, repair, or modify the armour. Its 1-point improvement belongs to the wearer and preserves location coverage.",
+   "The worn armour layer retains the source point scale. Change the standing body contribution by the body improvement only, preserving the separate DR layers."
+  ],
+  "omitted": [
+   "Automatically track completion and day rollover for armour service. The fight accepts the declared minutes on its opening day.",
+   "Enforce source training prerequisites through character advancement and calculate final GURPS point pricing."
+  ]
+ }
+}

@@ -1,0 +1,1679 @@
+{
+  "wh40krp_talent|Black Crusade Core Rulebook|Ambidextrous": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "09995072fe6270cdebc5d9a3c67267e7dd330d1845a14a1c05ead5d3f95c9ee9"
+    ],
+    "record": {
+      "name": "Ambidextrous",
+      "family": "wh40krp_talent",
+      "book": "Black Crusade Core Rulebook",
+      "page": "119",
+      "edition": "35",
+      "category": "proficiency",
+      "verdict": [
+        "No off-hand penalty (-4 in 3.5e / -20% in 40K); combined with Two-Weapon Wielder / Two-Weapon Fighting, halves the dual-wield penalty to -2 (-10%)."
+      ],
+      "fields": {
+        "negates_offhand_penalty": true,
+        "two_weapon_penalty_pct": -10
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Black Crusade Core Rulebook",
+        "name": "Ambidextrous",
+        "sha256": "09995072fe6270cdebc5d9a3c67267e7dd330d1845a14a1c05ead5d3f95c9ee9"
+      }
+    },
+    "gurps": {
+      "trait": "Ambidexterity",
+      "points": 5,
+      "note": "GURPS Basic Set B39: Ambidexterity [5] removes the -4 off-hand penalty for all tasks and melee/ranged attacks."
+    },
+    "basis": [
+      "Queue rank 7. Black Crusade Core Rulebook, PDF p. 119. Tier 1 talent; prerequisite Agility 30. No -20 off-hand penalty; with Two-Weapon Wielder reduces dual-wield penalty to -10.",
+      "Tier 5 (baseline): Tier 1 talent requiring Agility 30.",
+      "3.5e PHB p. 102: matches the off-hand penalty removal component of Two-Weapon Fighting."
+    ],
+    "omitted": [
+      "Off-hand and two-weapon attack penalty reduction (fight engine uses declared weapon profiles rather than handedness penalties)"
+    ]
+  },
+  "wh40krp_talent|Only War Core Rulebook|Ambidextrous": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "7e00f04f845903454c1844ae318b77ba807c9005f6c77a305f541d1af2164ca3"
+    ],
+    "record": {
+      "name": "Ambidextrous",
+      "family": "wh40krp_talent",
+      "book": "Only War Core Rulebook",
+      "page": "141",
+      "edition": "35",
+      "category": "proficiency",
+      "verdict": [
+        "No off-hand penalty (-4 in 3.5e / -20% in 40K); combined with Two-Weapon Wielder / Two-Weapon Fighting, halves the dual-wield penalty to -2 (-10%)."
+      ],
+      "fields": {
+        "negates_offhand_penalty": true,
+        "two_weapon_penalty_pct": -10
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Only War Core Rulebook",
+        "name": "Ambidextrous",
+        "sha256": "7e00f04f845903454c1844ae318b77ba807c9005f6c77a305f541d1af2164ca3"
+      }
+    },
+    "gurps": {
+      "trait": "Ambidexterity",
+      "points": 5,
+      "note": "GURPS Basic Set B39: Ambidexterity [5] removes the -4 off-hand penalty for all tasks and melee/ranged attacks."
+    },
+    "basis": [
+      "Queue rank 8. Only War Core Rulebook, PDF p. 141. Tier 1 talent; prerequisite Agility 30; aptitudes Weapon Skill, Ballistic Skill. No -20 off-hand penalty; with Two-Weapon Wielder reduces dual-wield penalty to -10.",
+      "Tier 5 (baseline): Tier 1 talent requiring Agility 30.",
+      "3.5e PHB p. 102: matches the off-hand penalty removal component of Two-Weapon Fighting."
+    ],
+    "omitted": [
+      "Off-hand and two-weapon attack penalty reduction (fight engine uses declared weapon profiles rather than handedness penalties)"
+    ]
+  },
+  "wh40krp_talent|Rogue Trader Core Rulebook|Ambidextrous": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "a176b82495603c60adf05c6a8027b78977f077ffc1e543415233efad380ac62e"
+    ],
+    "record": {
+      "name": "Ambidextrous",
+      "family": "wh40krp_talent",
+      "book": "Rogue Trader Core Rulebook",
+      "page": "95",
+      "edition": "35",
+      "category": "proficiency",
+      "verdict": [
+        "No off-hand penalty (-4 in 3.5e / -20% in 40K); combined with Two-Weapon Wielder / Two-Weapon Fighting, halves the dual-wield penalty to -2 (-10%)."
+      ],
+      "fields": {
+        "negates_offhand_penalty": true,
+        "two_weapon_penalty_pct": -10
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Rogue Trader Core Rulebook",
+        "name": "Ambidextrous",
+        "sha256": "a176b82495603c60adf05c6a8027b78977f077ffc1e543415233efad380ac62e"
+      }
+    },
+    "gurps": {
+      "trait": "Ambidexterity",
+      "points": 5,
+      "note": "GURPS Basic Set B39: Ambidexterity [5] removes the -4 off-hand penalty for all tasks and melee/ranged attacks."
+    },
+    "basis": [
+      "Queue rank 9. Rogue Trader Core Rulebook, PDF p. 95. Prerequisite Agility 30. No -20 off-hand penalty; with Two-Weapon Wielder reduces dual-wield penalty to -10.",
+      "Tier 5 (baseline): Tier 1 talent requiring Agility 30.",
+      "3.5e PHB p. 102: matches the off-hand penalty removal component of Two-Weapon Fighting."
+    ],
+    "omitted": [
+      "Off-hand and two-weapon attack penalty reduction (fight engine uses declared weapon profiles rather than handedness penalties)"
+    ]
+  },
+  "wh40krp_talent|Black Crusade Core Rulebook|Frenzy": {
+    "sha256": [
+      "28c0e798b1a99dc4db652ef67679c534202aea4d2da125eebfc534d76b751de4"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "rules": {
+      "Frenzy": {
+        "time": "main",
+        "manual": true,
+        "full_round": true,
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "accuracy",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.accuracy"
+          },
+          {
+            "op": "mod",
+            "stat": "bonus",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.damage"
+          },
+          {
+            "op": "mod",
+            "stat": "fort",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.fort"
+          },
+          {
+            "op": "mod",
+            "stat": "will",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.will"
+          },
+          {
+            "op": "mod",
+            "stat": "test_pass.fear",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzy.fear_immune"
+          },
+          {
+            "op": "mod",
+            "stat": "frenzied_no_parry",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzy.no_parry"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Berserk (Self-Control 12, Triggerable) + High Pain Threshold",
+      "points": 0,
+      "note": "GURPS Basic Set B124 (Berserk [-10]) paired with B59 (High Pain Threshold [10]) for net [0]: enters battle rage granting immunity to stun/shock/Fear/Fright Checks and mandatory All-Out Attack, unable to retreat or use calm skills."
+    },
+    "basis": [
+      "Queue rank 176. Black Crusade Core Rulebook, PDF p. 125. Tier 1 talent; no prerequisite. Spend 1 full round to enter Frenzy (+10 WS/S/T/WP, -20 BS/Int/Fel; must melee All-Out Attack; immune to Fear/Pinning/Stunning/Fatigue; no Parry/retreat/psychic).",
+      "Tier 5 (baseline): Tier 1 talent with no prerequisite.",
+      "3.5e exchange rate: +10 WS/S/T/WP maps to +2 attack (accuracy), +2 melee damage (bonus), +2 Fortitude, +2 Will, plus Fear immunity (test_pass.fear) activated as a full-round action."
+    ],
+    "omitted": [
+      "-20 Ballistic Skill, Intelligence and Fellowship penalties, mandatory All-Out Attack targeting nearest enemy, retreat/psychic prohibition, and Pinning/Stunning/Fatigue immunities while Frenzied"
+    ]
+  },
+  "wh40krp_talent|Dark Heresy Core Rulebook|Frenzy": {
+    "sha256": [
+      "de5096ea853f063197d3bfde28d66af68ce1034aff810a72f13805b680e057a8"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "rules": {
+      "Frenzy": {
+        "time": "main",
+        "manual": true,
+        "full_round": true,
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "accuracy",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.accuracy"
+          },
+          {
+            "op": "mod",
+            "stat": "bonus",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.damage"
+          },
+          {
+            "op": "mod",
+            "stat": "fort",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.fort"
+          },
+          {
+            "op": "mod",
+            "stat": "will",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.will"
+          },
+          {
+            "op": "mod",
+            "stat": "test_pass.fear",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzy.fear_immune"
+          },
+          {
+            "op": "mod",
+            "stat": "frenzied_no_parry",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzy.no_parry"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Berserk (Self-Control 12, Triggerable) + High Pain Threshold",
+      "points": 0,
+      "note": "GURPS Basic Set B124 (Berserk [-10]) paired with B59 (High Pain Threshold [10]) for net [0]: enters battle rage granting immunity to stun/shock/Fear/Fright Checks and mandatory All-Out Attack, unable to retreat or use calm skills."
+    },
+    "basis": [
+      "Queue rank 177. Dark Heresy Core Rulebook, PDF p. 112. No prerequisite. Enter psychotic rage to gain combat bonuses (+10 WS/S/T/WP, -20 BS/Int; immune to Fear/Pinning/Stunning/Fatigue; no Parry/retreat).",
+      "Tier 5 (baseline): Tier 1 talent with no prerequisite.",
+      "3.5e exchange rate: +10 WS/S/T/WP maps to +2 attack (accuracy), +2 melee damage (bonus), +2 Fortitude, +2 Will, plus Fear immunity (test_pass.fear) activated as a full-round action."
+    ],
+    "omitted": [
+      "-20 Ballistic Skill, Intelligence penalties, mandatory All-Out Attack targeting nearest enemy, retreat/psychic prohibition, and Pinning/Stunning/Fatigue immunities while Frenzied"
+    ]
+  },
+  "wh40krp_talent|Deathwatch Core Rulebook|Frenzy": {
+    "sha256": [
+      "3b994c8b6e5e50401b40b9b4574be490421fc4a6d1d54108500242290f86c91b"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "rules": {
+      "Frenzy": {
+        "time": "main",
+        "manual": true,
+        "full_round": true,
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "accuracy",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.accuracy"
+          },
+          {
+            "op": "mod",
+            "stat": "bonus",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.damage"
+          },
+          {
+            "op": "mod",
+            "stat": "fort",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.fort"
+          },
+          {
+            "op": "mod",
+            "stat": "will",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.will"
+          },
+          {
+            "op": "mod",
+            "stat": "test_pass.fear",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzy.fear_immune"
+          },
+          {
+            "op": "mod",
+            "stat": "frenzied_no_parry",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzy.no_parry"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Berserk (Self-Control 12, Triggerable) + High Pain Threshold",
+      "points": 0,
+      "note": "GURPS Basic Set B124 (Berserk [-10]) paired with B59 (High Pain Threshold [10]) for net [0]: enters battle rage granting immunity to stun/shock/Fear/Fright Checks and mandatory All-Out Attack, unable to retreat or use calm skills."
+    },
+    "basis": [
+      "Queue rank 178. Deathwatch Core Rulebook, PDF p. 111. No prerequisite. Enter psychotic rage to gain combat bonuses (+10 WS/S/T/WP, -20 BS/Int; immune to Fear/Pinning/Stunning/Fatigue; no Parry/retreat).",
+      "Tier 5 (baseline): Tier 1 talent with no prerequisite.",
+      "3.5e exchange rate: +10 WS/S/T/WP maps to +2 attack (accuracy), +2 melee damage (bonus), +2 Fortitude, +2 Will, plus Fear immunity (test_pass.fear) activated as a full-round action."
+    ],
+    "omitted": [
+      "-20 Ballistic Skill, Intelligence penalties, mandatory All-Out Attack targeting nearest enemy, retreat/psychic prohibition, and Pinning/Stunning/Fatigue immunities while Frenzied"
+    ]
+  },
+  "wh40krp_talent|Only War Core Rulebook|Frenzy": {
+    "sha256": [
+      "48ca5afd49a497ad9a3e949705b63ba2f1b32f7a19d4a91535833a90cad3694c"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "rules": {
+      "Frenzy": {
+        "time": "main",
+        "manual": true,
+        "full_round": true,
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "accuracy",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.accuracy"
+          },
+          {
+            "op": "mod",
+            "stat": "bonus",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.damage"
+          },
+          {
+            "op": "mod",
+            "stat": "fort",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.fort"
+          },
+          {
+            "op": "mod",
+            "stat": "will",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.will"
+          },
+          {
+            "op": "mod",
+            "stat": "test_pass.fear",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzy.fear_immune"
+          },
+          {
+            "op": "mod",
+            "stat": "frenzied_no_parry",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzy.no_parry"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Berserk (Self-Control 12, Triggerable) + High Pain Threshold",
+      "points": 0,
+      "note": "GURPS Basic Set B124 (Berserk [-10]) paired with B59 (High Pain Threshold [10]) for net [0]: enters battle rage granting immunity to stun/shock/Fear/Fright Checks and mandatory All-Out Attack, unable to retreat or use calm skills."
+    },
+    "basis": [
+      "Queue rank 179. Only War Core Rulebook, PDF p. 145. Tier 1 talent; no prerequisite; aptitudes Strength, Offence. Spend 1 full round to enter Frenzy (+10 WS/S/T/WP, -20 BS/Int/Fel; must melee All-Out Attack; immune to Fear/Pinning/Stunning/Fatigue; no Parry/retreat/psychic).",
+      "Tier 5 (baseline): Tier 1 talent with no prerequisite.",
+      "3.5e exchange rate: +10 WS/S/T/WP maps to +2 attack (accuracy), +2 melee damage (bonus), +2 Fortitude, +2 Will, plus Fear immunity (test_pass.fear) activated as a full-round action."
+    ],
+    "omitted": [
+      "-20 Ballistic Skill, Intelligence and Fellowship penalties, mandatory All-Out Attack targeting nearest enemy, retreat/psychic prohibition, and Pinning/Stunning/Fatigue immunities while Frenzied"
+    ]
+  },
+  "wh40krp_talent|Rogue Trader Core Rulebook|Frenzy": {
+    "sha256": [
+      "402d862c50ce81d94cf591ac4d53a4889a5e2c303236fdf51592ec982a1a658b"
+    ],
+    "tier": 5,
+    "kind": "rule",
+    "rules": {
+      "Frenzy": {
+        "time": "main",
+        "manual": true,
+        "full_round": true,
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "accuracy",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.accuracy"
+          },
+          {
+            "op": "mod",
+            "stat": "bonus",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.damage"
+          },
+          {
+            "op": "mod",
+            "stat": "fort",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.fort"
+          },
+          {
+            "op": "mod",
+            "stat": "will",
+            "value": 2,
+            "until": "encounter",
+            "group": "tr.frenzy.will"
+          },
+          {
+            "op": "mod",
+            "stat": "test_pass.fear",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzy.fear_immune"
+          },
+          {
+            "op": "mod",
+            "stat": "frenzied_no_parry",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.frenzy.no_parry"
+          }
+        ]
+      }
+    },
+    "gurps": {
+      "trait": "Berserk (Self-Control 12, Triggerable) + High Pain Threshold",
+      "points": 0,
+      "note": "GURPS Basic Set B124 (Berserk [-10]) paired with B59 (High Pain Threshold [10]) for net [0]: enters battle rage granting immunity to stun/shock/Fear/Fright Checks and mandatory All-Out Attack, unable to retreat or use calm skills."
+    },
+    "basis": [
+      "Queue rank 180. Rogue Trader Core Rulebook, PDF p. 99. No prerequisite. Spend 1 full round to enter Frenzy (+10 WS/S/T/WP, -20 BS/Int; must melee All-Out Attack; immune to Fear/Pinning/Stunning/Fatigue; no Parry/retreat/psychic).",
+      "Tier 5 (baseline): Tier 1 talent with no prerequisite.",
+      "3.5e exchange rate: +10 WS/S/T/WP maps to +2 attack (accuracy), +2 melee damage (bonus), +2 Fortitude, +2 Will, plus Fear immunity (test_pass.fear) activated as a full-round action."
+    ],
+    "omitted": [
+      "-20 Ballistic Skill, Intelligence penalties, mandatory All-Out Attack targeting nearest enemy, retreat/psychic prohibition, and Pinning/Stunning/Fatigue immunities while Frenzied"
+    ]
+  },
+  "wh40krp_talent|Black Crusade Core Rulebook|Battle Rage": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "f9b795f2326b1236a406105d815f765f031955df3f9cb34918dce13b4eb6dd56"
+    ],
+    "gurps": {
+      "trait": "Berserk Mitigator / Battle Rage Control (Parry allowed while Berserk)",
+      "points": 5,
+      "note": "GURPS Basic Set B124: upgrades Berserk self-control (CR 12 -> 15, +5 pts) and permits defensive Parry while raging."
+    },
+    "basis": [
+      "Queue rank 30. Black Crusade Core Rulebook, PDF p. 120. Tier 2 talent; prerequisite Frenzy. May Parry while Frenzied and reroll a failed roll to snap out of or resist entering Frenzy.",
+      "Tier 4 (competent): Tier 2 talent requiring Frenzy."
+    ],
+    "omitted": [
+      "Willpower self-control reroll to resist or end Frenzy"
+    ],
+    "rules": {
+      "Battle Rage": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "battle_rage",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.battle_rage.black_crusade_core_rulebook"
+          }
+        ]
+      }
+    }
+  },
+  "wh40krp_talent|Dark Heresy Core Rulebook|Battle Rage": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "897eb3951b9f4cc20e6a2ead8cda153d8be8b98984c0dbdfef0a06702c43ae47"
+    ],
+    "gurps": {
+      "trait": "Berserk Mitigator / Battle Rage Control (Parry allowed while Berserk)",
+      "points": 5,
+      "note": "GURPS Basic Set B124: upgrades Berserk self-control (CR 12 -> 15, +5 pts) and permits defensive Parry while raging."
+    },
+    "basis": [
+      "Queue rank 31. Dark Heresy Core Rulebook, PDF p. 111. Prerequisite Frenzy. Parry while Frenzied.",
+      "Tier 4 (competent): Tier 2 talent requiring Frenzy."
+    ],
+    "omitted": [],
+    "rules": {
+      "Battle Rage": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "battle_rage",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.battle_rage.dark_heresy_core_rulebook"
+          }
+        ]
+      }
+    }
+  },
+  "wh40krp_talent|Deathwatch Core Rulebook|Battle Rage": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "b5941d4f614f3ed3e56f564152300b3087c412796e9369288301c2d2c1199929"
+    ],
+    "gurps": {
+      "trait": "Berserk Mitigator / Battle Rage Control (Parry allowed while Berserk)",
+      "points": 5,
+      "note": "GURPS Basic Set B124: upgrades Berserk self-control (CR 12 -> 15, +5 pts) and permits defensive Parry while raging."
+    },
+    "basis": [
+      "Queue rank 32. Deathwatch Core Rulebook, PDF p. 110. Prerequisite Frenzy. Parry while Frenzied.",
+      "Tier 4 (competent): Tier 2 talent requiring Frenzy."
+    ],
+    "omitted": [],
+    "rules": {
+      "Battle Rage": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "battle_rage",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.battle_rage.deathwatch_core_rulebook"
+          }
+        ]
+      }
+    }
+  },
+  "wh40krp_talent|Only War Core Rulebook|Battle Rage": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "ed71808898a5c7bf3cad3dd82f6198e1efb4d48df3a2d7fd825c5a438ed47689"
+    ],
+    "gurps": {
+      "trait": "Berserk Mitigator / Battle Rage Control (Parry allowed while Berserk)",
+      "points": 5,
+      "note": "GURPS Basic Set B124: upgrades Berserk self-control (CR 12 -> 15, +5 pts) and permits defensive Parry while raging."
+    },
+    "basis": [
+      "Queue rank 33. Only War Core Rulebook, PDF p. 142. Tier 2 talent; prerequisite Frenzy; aptitudes Strength, Defence. May Parry while Frenzied and re-roll a failed roll to snap out of or resist entering Frenzy.",
+      "Tier 4 (competent): Tier 2 talent requiring Frenzy."
+    ],
+    "omitted": [
+      "Willpower self-control reroll to resist or end Frenzy"
+    ],
+    "rules": {
+      "Battle Rage": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "battle_rage",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.battle_rage.only_war_core_rulebook"
+          }
+        ]
+      }
+    }
+  },
+  "wh40krp_talent|Rogue Trader Core Rulebook|Battle Rage": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "6c7b51216446bbc26535315b81257a910fded9d3eb0e993cb47e01c5fb00338f"
+    ],
+    "gurps": {
+      "trait": "Berserk Mitigator / Battle Rage Control (Parry allowed while Berserk)",
+      "points": 5,
+      "note": "GURPS Basic Set B124: upgrades Berserk self-control (CR 12 -> 15, +5 pts) and permits defensive Parry while raging."
+    },
+    "basis": [
+      "Queue rank 34. Rogue Trader Core Rulebook, PDF p. 95. Prerequisite Frenzy. May Parry while Frenzied.",
+      "Tier 4 (competent): Tier 2 talent requiring Frenzy."
+    ],
+    "omitted": [],
+    "rules": {
+      "Battle Rage": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "battle_rage",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.battle_rage.rogue_trader_core_rulebook"
+          }
+        ]
+      }
+    }
+  },
+  "wh40krp_talent|Black Crusade Core Rulebook|Blademaster": {
+    "kind": "rule",
+    "tier": 3,
+    "sha256": [
+      "f63a8ce6e3748e66b94f021fe6f16161086d2cd67f92f5a306b032f600dc5a12"
+    ],
+    "gurps": {
+      "trait": "Weapon Master (Bladed Weapons) / Attack Reroll",
+      "points": 20,
+      "note": "GURPS Basic Set B99: Weapon Master (One Class: Bladed Weapons [20]) or Luck (Bladed Attack Rerolls Only, -60%) [6] for elite blade consistency."
+    },
+    "basis": [
+      "Queue rank 47. Black Crusade Core Rulebook, PDF p. 120. Tier 3 talent; prerequisite WS 30, Weapon Training (any melee). Re-roll one missed attack per round with any bladed weapon (chainswords, axes, power swords).",
+      "Tier 3 (heroic): Tier 3 melee mastery talent."
+    ],
+    "omitted": [
+      "Restriction of once-per-round miss reroll to bladed melee weapons (applies to any melee miss)"
+    ],
+    "rules": {
+      "Blademaster": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "reroll_miss_per_round",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.blademaster.black_crusade_core_rulebook"
+          }
+        ]
+      }
+    }
+  },
+  "wh40krp_talent|Dark Heresy Core Rulebook|Blademaster": {
+    "kind": "rule",
+    "tier": 3,
+    "sha256": [
+      "75a33ad7149802a51e83c0831292d6a087cce31cb951b336ab8dc70ab1121294"
+    ],
+    "gurps": {
+      "trait": "Weapon Master (Bladed Weapons) / Attack Reroll",
+      "points": 20,
+      "note": "GURPS Basic Set B99: Weapon Master (One Class: Bladed Weapons [20]) or Luck (Bladed Attack Rerolls Only, -60%) [6] for elite blade consistency."
+    },
+    "basis": [
+      "Queue rank 48. Dark Heresy Core Rulebook, PDF p. 111. Prerequisite WS 30, Melee Weapon Training (any). Re-roll a missed attack once per Round.",
+      "Tier 3 (heroic): Tier 3 melee mastery talent."
+    ],
+    "omitted": [],
+    "rules": {
+      "Blademaster": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "reroll_miss_per_round",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.blademaster.dark_heresy_core_rulebook"
+          }
+        ]
+      }
+    }
+  },
+  "wh40krp_talent|Deathwatch Core Rulebook|Blademaster": {
+    "kind": "rule",
+    "tier": 3,
+    "sha256": [
+      "405beebac57b37c18ece1c86f30073a25d952c31df58bcc2d783a94cf1c5a738"
+    ],
+    "gurps": {
+      "trait": "Weapon Master (Bladed Weapons) / Attack Reroll",
+      "points": 20,
+      "note": "GURPS Basic Set B99: Weapon Master (One Class: Bladed Weapons [20]) or Luck (Bladed Attack Rerolls Only, -60%) [6] for elite blade consistency."
+    },
+    "basis": [
+      "Queue rank 49. Deathwatch Core Rulebook, PDF p. 110. Prerequisite WS 30, Melee Weapon Training (any). Re-roll a missed attack once per Round.",
+      "Tier 3 (heroic): Tier 3 melee mastery talent."
+    ],
+    "omitted": [],
+    "rules": {
+      "Blademaster": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "reroll_miss_per_round",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.blademaster.deathwatch_core_rulebook"
+          }
+        ]
+      }
+    }
+  },
+  "wh40krp_talent|Only War Core Rulebook|Blademaster": {
+    "kind": "rule",
+    "tier": 3,
+    "sha256": [
+      "f33c606163c79a86790e7aec5aaf9a09ab8c9fe288d7d2bd4476826d337ad997"
+    ],
+    "gurps": {
+      "trait": "Weapon Master (Bladed Weapons) / Attack Reroll",
+      "points": 20,
+      "note": "GURPS Basic Set B99: Weapon Master (One Class: Bladed Weapons [20]) or Luck (Bladed Attack Rerolls Only, -60%) [6] for elite blade consistency."
+    },
+    "basis": [
+      "Queue rank 50. Only War Core Rulebook, PDF p. 142. Tier 3 talent; prerequisite WS 30, Weapon Training (any melee); aptitudes Weapon Skill, Finesse. Re-roll one missed attack per Round with any bladed weapon.",
+      "Tier 3 (heroic): Tier 3 melee mastery talent."
+    ],
+    "omitted": [
+      "Restriction of once-per-round miss reroll to bladed melee weapons (applies to any melee miss)"
+    ],
+    "rules": {
+      "Blademaster": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "reroll_miss_per_round",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.blademaster.only_war_core_rulebook"
+          }
+        ]
+      }
+    }
+  },
+  "wh40krp_talent|Rogue Trader Core Rulebook|Blademaster": {
+    "kind": "rule",
+    "tier": 3,
+    "sha256": [
+      "146d19e4c71f0fbd6eb6c8965cd13c52a89cfbf31a0f2a5fbd67e2474971a067"
+    ],
+    "gurps": {
+      "trait": "Weapon Master (Bladed Weapons) / Attack Reroll",
+      "points": 20,
+      "note": "GURPS Basic Set B99: Weapon Master (One Class: Bladed Weapons [20]) or Luck (Bladed Attack Rerolls Only, -60%) [6] for elite blade consistency."
+    },
+    "basis": [
+      "Queue rank 51. Rogue Trader Core Rulebook, PDF p. 95. Prerequisite WS 30, Melee Weapon Training. Re-roll one missed attack per Round with any bladed weapon (chain weapons, power axes, power swords).",
+      "Tier 3 (heroic): Tier 3 melee mastery talent."
+    ],
+    "omitted": [
+      "Restriction of once-per-round miss reroll to bladed melee weapons (applies to any melee miss)"
+    ],
+    "rules": {
+      "Blademaster": {
+        "time": "initial",
+        "effects": [
+          {
+            "op": "mod",
+            "stat": "reroll_miss_per_round",
+            "value": 1,
+            "until": "encounter",
+            "group": "tr.blademaster.rogue_trader_core_rulebook"
+          }
+        ]
+      }
+    }
+  },
+  "wh40krp_talent|Black Crusade Core Rulebook|Hatred": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "28be458726acb3237c7e3bb4b00d42a4e98204be394931d972c54310ee18c848"
+    ],
+    "record": {
+      "name": "Hatred",
+      "family": "wh40krp_talent",
+      "book": "Black Crusade Core Rulebook",
+      "page": "126",
+      "edition": "35",
+      "category": "test_modifier",
+      "verdict": [
+        "+2 attack bonus (+10% WS) in melee against the chosen hated group; must pass a Will save to retreat or surrender against them unless massively outmatched."
+      ],
+      "fields": {
+        "melee_attack_bonus_35e": 2,
+        "melee_ws_bonus_pct": 10,
+        "requires_wp_to_retreat": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Black Crusade Core Rulebook",
+        "name": "Hatred",
+        "sha256": "28be458726acb3237c7e3bb4b00d42a4e98204be394931d972c54310ee18c848"
+      }
+    },
+    "gurps": {
+      "trait": "Higher Purpose (Slay Hated Group) + Intolerance (Hated Group)",
+      "points": 0,
+      "note": "GURPS Basic Set B59 (Higher Purpose [5] for +1 to melee attacks vs hated foe) balanced by B140 (Intolerance [-5]) or Fanaticism/Bloodlust for BC/OW retreat refusal."
+    },
+    "basis": [
+      "Queue rank 212. Black Crusade Core Rulebook, PDF p. 126. Tier 2 talent; no prerequisite; specialised by foe group. +10 WS in close combat against hated group; must pass Willpower Test to retreat or surrender unless massively outnumbered/outclassed.",
+      "Tier 4 (competent): Tier 2 specialised combat animosity talent.",
+      "3.5e exchange rate: +10% WS = +2 melee attack bonus against the hated creature type/faction (parallel to Favored Enemy / racial hatred)."
+    ],
+    "omitted": [
+      "Target-faction/creature-type conditional +2 melee attack bonus (fight engine does not tag combatants by 40K Hatred specialisation); Willpower test to retreat or surrender"
+    ]
+  },
+  "wh40krp_talent|Dark Heresy Core Rulebook|Hatred": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "39e33e869a765235eb71d7e13a136e7d65bc5c1bb2cb2d06e2ae0cfaf85699ae"
+    ],
+    "record": {
+      "name": "Hatred",
+      "family": "wh40krp_talent",
+      "book": "Dark Heresy Core Rulebook",
+      "page": "112",
+      "edition": "35",
+      "category": "test_modifier",
+      "verdict": [
+        "+2 attack bonus (+10% WS) in melee against the chosen hated group."
+      ],
+      "fields": {
+        "melee_attack_bonus_35e": 2,
+        "melee_ws_bonus_pct": 10,
+        "requires_wp_to_retreat": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Dark Heresy Core Rulebook",
+        "name": "Hatred",
+        "sha256": "39e33e869a765235eb71d7e13a136e7d65bc5c1bb2cb2d06e2ae0cfaf85699ae"
+      }
+    },
+    "gurps": {
+      "trait": "Higher Purpose (Slay Hated Group) + Intolerance (Hated Group)",
+      "points": 0,
+      "note": "GURPS Basic Set B59 (Higher Purpose [5] for +1 to melee attacks vs hated foe) balanced by B140 (Intolerance [-5]) or Fanaticism/Bloodlust for BC/OW retreat refusal."
+    },
+    "basis": [
+      "Queue rank 213. Dark Heresy Core Rulebook, PDF p. 112. No prerequisite; specialised by foe group. +10 bonus to attack hated creatures in close combat.",
+      "Tier 4 (competent): Tier 2 specialised combat animosity talent.",
+      "3.5e exchange rate: +10% WS = +2 melee attack bonus against the hated creature type/faction (parallel to Favored Enemy / racial hatred)."
+    ],
+    "omitted": [
+      "Target-faction/creature-type conditional +2 melee attack bonus (fight engine does not tag combatants by 40K Hatred specialisation)"
+    ]
+  },
+  "wh40krp_talent|Deathwatch Core Rulebook|Hatred": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "3bf81bd98835a938584bb8653b5670fe7a9fdc0db1065f604f1128621e922dca"
+    ],
+    "record": {
+      "name": "Hatred",
+      "family": "wh40krp_talent",
+      "book": "Deathwatch Core Rulebook",
+      "page": "111",
+      "edition": "35",
+      "category": "test_modifier",
+      "verdict": [
+        "+2 attack bonus (+10% WS) in melee against the chosen hated group."
+      ],
+      "fields": {
+        "melee_attack_bonus_35e": 2,
+        "melee_ws_bonus_pct": 10,
+        "requires_wp_to_retreat": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Deathwatch Core Rulebook",
+        "name": "Hatred",
+        "sha256": "3bf81bd98835a938584bb8653b5670fe7a9fdc0db1065f604f1128621e922dca"
+      }
+    },
+    "gurps": {
+      "trait": "Higher Purpose (Slay Hated Group) + Intolerance (Hated Group)",
+      "points": 0,
+      "note": "GURPS Basic Set B59 (Higher Purpose [5] for +1 to melee attacks vs hated foe) balanced by B140 (Intolerance [-5]) or Fanaticism/Bloodlust for BC/OW retreat refusal."
+    },
+    "basis": [
+      "Queue rank 214. Deathwatch Core Rulebook, PDF p. 111. No prerequisite; specialised by foe group. +10 bonus to attack hated creatures in close combat.",
+      "Tier 4 (competent): Tier 2 specialised combat animosity talent.",
+      "3.5e exchange rate: +10% WS = +2 melee attack bonus against the hated creature type/faction (parallel to Favored Enemy / racial hatred)."
+    ],
+    "omitted": [
+      "Target-faction/creature-type conditional +2 melee attack bonus (fight engine does not tag combatants by 40K Hatred specialisation)"
+    ]
+  },
+  "wh40krp_talent|Only War Core Rulebook|Hatred": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "98b2bfcc7eeff8df0740bbf2910522aaffc25f28fd20e2edbaf520a0d2ba387c"
+    ],
+    "record": {
+      "name": "Hatred",
+      "family": "wh40krp_talent",
+      "book": "Only War Core Rulebook",
+      "page": "146",
+      "edition": "35",
+      "category": "test_modifier",
+      "verdict": [
+        "+2 attack bonus (+10% WS) in melee against the chosen hated group; must pass a Will save to retreat or surrender against them unless massively outmatched."
+      ],
+      "fields": {
+        "melee_attack_bonus_35e": 2,
+        "melee_ws_bonus_pct": 10,
+        "requires_wp_to_retreat": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Only War Core Rulebook",
+        "name": "Hatred",
+        "sha256": "98b2bfcc7eeff8df0740bbf2910522aaffc25f28fd20e2edbaf520a0d2ba387c"
+      }
+    },
+    "gurps": {
+      "trait": "Higher Purpose (Slay Hated Group) + Intolerance (Hated Group)",
+      "points": 0,
+      "note": "GURPS Basic Set B59 (Higher Purpose [5] for +1 to melee attacks vs hated foe) balanced by B140 (Intolerance [-5]) or Fanaticism/Bloodlust for BC/OW retreat refusal."
+    },
+    "basis": [
+      "Queue rank 215. Only War Core Rulebook, PDF p. 146. Tier 2 talent; no prerequisite; aptitudes Weapon Skill, Social; specialised by foe group. +10 WS in close combat against hated group; must pass Willpower Test to retreat or surrender unless massively outnumbered/outclassed.",
+      "Tier 4 (competent): Tier 2 specialised combat animosity talent.",
+      "3.5e exchange rate: +10% WS = +2 melee attack bonus against the hated creature type/faction (parallel to Favored Enemy / racial hatred)."
+    ],
+    "omitted": [
+      "Target-faction/creature-type conditional +2 melee attack bonus (fight engine does not tag combatants by 40K Hatred specialisation); Willpower test to retreat or surrender"
+    ]
+  },
+  "wh40krp_talent|Rogue Trader Core Rulebook|Hatred": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "89ef5e71cc0357c93d9131c19f6073c88891f6c03a54ea42d83fc57511522d46"
+    ],
+    "record": {
+      "name": "Hatred",
+      "family": "wh40krp_talent",
+      "book": "Rogue Trader Core Rulebook",
+      "page": "100",
+      "edition": "35",
+      "category": "test_modifier",
+      "verdict": [
+        "+2 attack bonus (+10% WS) in melee against the chosen hated group."
+      ],
+      "fields": {
+        "melee_attack_bonus_35e": 2,
+        "melee_ws_bonus_pct": 10,
+        "requires_wp_to_retreat": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Rogue Trader Core Rulebook",
+        "name": "Hatred",
+        "sha256": "89ef5e71cc0357c93d9131c19f6073c88891f6c03a54ea42d83fc57511522d46"
+      }
+    },
+    "gurps": {
+      "trait": "Higher Purpose (Slay Hated Group) + Intolerance (Hated Group)",
+      "points": 0,
+      "note": "GURPS Basic Set B59 (Higher Purpose [5] for +1 to melee attacks vs hated foe) balanced by B140 (Intolerance [-5]) or Fanaticism/Bloodlust for BC/OW retreat refusal."
+    },
+    "basis": [
+      "Queue rank 216. Rogue Trader Core Rulebook, PDF p. 100. No prerequisite; specialised by foe group. +10 WS in close combat against hated group.",
+      "Tier 4 (competent): Tier 2 specialised combat animosity talent.",
+      "3.5e exchange rate: +10% WS = +2 melee attack bonus against the hated creature type/faction (parallel to Favored Enemy / racial hatred)."
+    ],
+    "omitted": [
+      "Target-faction/creature-type conditional +2 melee attack bonus (fight engine does not tag combatants by 40K Hatred specialisation)"
+    ]
+  },
+  "wh40krp_talent|Black Crusade Core Rulebook|Rapid Reaction": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "fe0746a6e8da8db14b3a5960b7a66a0840ec1491e2f3df45cfd39cfd4a2d3eef"
+    ],
+    "record": {
+      "name": "Rapid Reaction",
+      "family": "wh40krp_talent",
+      "book": "Black Crusade Core Rulebook",
+      "page": "131",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "When surprised or ambushed, make a Reflex save / Agility Test (DC 15 in 3.5e) to negate Surprise and act normally in the surprise round."
+      ],
+      "fields": {
+        "negates_surprise_on_check": true,
+        "check": "agility_or_reflex"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Black Crusade Core Rulebook",
+        "name": "Rapid Reaction",
+        "sha256": "fe0746a6e8da8db14b3a5960b7a66a0840ec1491e2f3df45cfd39cfd4a2d3eef"
+      }
+    },
+    "gurps": {
+      "trait": "Combat Reflexes (Surprise Recovery Only, -60%)",
+      "points": 6,
+      "note": "GURPS Basic Set B43: Combat Reflexes [15] grants never freezing in surprise and +6 IQ to recover from mental stun; limited to surprise negation only (-60%) = [6]."
+    },
+    "basis": [
+      "Queue rank 398. Black Crusade Core Rulebook, PDF p. 131. Tier 2 talent; prerequisite Agility 40. When surprised or ambushed, a successful Agility Test allows the character to act normally.",
+      "Tier 4 (competent): Tier 2 talent requiring Agility 40."
+    ],
+    "omitted": [
+      "Surprise-round ambush negation test (fight engine starts directly in Round 1 initiative without a surprise round)"
+    ]
+  },
+  "wh40krp_talent|Dark Heresy Core Rulebook|Rapid Reaction": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "4a4de215d74f8c7d426f335dfbbfe18209bae7723a3c0448d944d072aa6e8552"
+    ],
+    "record": {
+      "name": "Rapid Reaction",
+      "family": "wh40krp_talent",
+      "book": "Dark Heresy Core Rulebook",
+      "page": "113",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "When surprised or ambushed, make a Reflex save / Agility Test (DC 15 in 3.5e) to negate Surprise and act normally in the surprise round."
+      ],
+      "fields": {
+        "negates_surprise_on_check": true,
+        "check": "agility_or_reflex"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Dark Heresy Core Rulebook",
+        "name": "Rapid Reaction",
+        "sha256": "4a4de215d74f8c7d426f335dfbbfe18209bae7723a3c0448d944d072aa6e8552"
+      }
+    },
+    "gurps": {
+      "trait": "Combat Reflexes (Surprise Recovery Only, -60%)",
+      "points": 6,
+      "note": "GURPS Basic Set B43: Combat Reflexes [15] grants never freezing in surprise and +6 IQ to recover from mental stun; limited to surprise negation only (-60%) = [6]."
+    },
+    "basis": [
+      "Queue rank 399. Dark Heresy Core Rulebook, PDF p. 113. Prerequisite Ag 40. Test Agility to negate Surprise.",
+      "Tier 4 (competent): Tier 2 talent requiring Agility 40."
+    ],
+    "omitted": [
+      "Surprise-round ambush negation test (fight engine starts directly in Round 1 initiative without a surprise round)"
+    ]
+  },
+  "wh40krp_talent|Deathwatch Core Rulebook|Rapid Reaction": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "62d3afd19de5e751de1dffc64c23100e8522fdb58238443540a4cb0dbe542dc3"
+    ],
+    "record": {
+      "name": "Rapid Reaction",
+      "family": "wh40krp_talent",
+      "book": "Deathwatch Core Rulebook",
+      "page": "112",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "When surprised or ambushed, make a Reflex save / Agility Test (DC 15 in 3.5e) to negate Surprise and act normally in the surprise round."
+      ],
+      "fields": {
+        "negates_surprise_on_check": true,
+        "check": "agility_or_reflex"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Deathwatch Core Rulebook",
+        "name": "Rapid Reaction",
+        "sha256": "62d3afd19de5e751de1dffc64c23100e8522fdb58238443540a4cb0dbe542dc3"
+      }
+    },
+    "gurps": {
+      "trait": "Combat Reflexes (Surprise Recovery Only, -60%)",
+      "points": 6,
+      "note": "GURPS Basic Set B43: Combat Reflexes [15] grants never freezing in surprise and +6 IQ to recover from mental stun; limited to surprise negation only (-60%) = [6]."
+    },
+    "basis": [
+      "Queue rank 400. Deathwatch Core Rulebook, PDF p. 112. Prerequisite Ag 40. Test Agility to negate surprise.",
+      "Tier 4 (competent): Tier 2 talent requiring Agility 40."
+    ],
+    "omitted": [
+      "Surprise-round ambush negation test (fight engine starts directly in Round 1 initiative without a surprise round)"
+    ]
+  },
+  "wh40krp_talent|Only War Core Rulebook|Rapid Reaction": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "db0eac1d9406d6bc2891e843b094126b5b045ad8ebaf48024521b4ffcaef8784"
+    ],
+    "record": {
+      "name": "Rapid Reaction",
+      "family": "wh40krp_talent",
+      "book": "Only War Core Rulebook",
+      "page": "151",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "When surprised or ambushed, make a Reflex save / Agility Test (DC 15 in 3.5e) to negate Surprise and act normally in the surprise round."
+      ],
+      "fields": {
+        "negates_surprise_on_check": true,
+        "check": "agility_or_reflex"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Only War Core Rulebook",
+        "name": "Rapid Reaction",
+        "sha256": "db0eac1d9406d6bc2891e843b094126b5b045ad8ebaf48024521b4ffcaef8784"
+      }
+    },
+    "gurps": {
+      "trait": "Combat Reflexes (Surprise Recovery Only, -60%)",
+      "points": 6,
+      "note": "GURPS Basic Set B43: Combat Reflexes [15] grants never freezing in surprise and +6 IQ to recover from mental stun; limited to surprise negation only (-60%) = [6]."
+    },
+    "basis": [
+      "Queue rank 401. Only War Core Rulebook, PDF p. 151. Tier 2 talent; prerequisite Agility 40; aptitudes Agility, Fieldcraft. When surprised or ambushed, a successful Agility Test allows the character to act normally.",
+      "Tier 4 (competent): Tier 2 talent requiring Agility 40."
+    ],
+    "omitted": [
+      "Surprise-round ambush negation test (fight engine starts directly in Round 1 initiative without a surprise round)"
+    ]
+  },
+  "wh40krp_talent|Rogue Trader Core Rulebook|Rapid Reaction": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "5eb764bd0a3a161960f1d781d89aa326e48ea7056818e74cabd54c65777e30b7"
+    ],
+    "record": {
+      "name": "Rapid Reaction",
+      "family": "wh40krp_talent",
+      "book": "Rogue Trader Core Rulebook",
+      "page": "106",
+      "edition": "35",
+      "category": "sensory",
+      "verdict": [
+        "When surprised or ambushed, make a Reflex save / Agility Test (DC 15 in 3.5e) to negate Surprise and act normally in the surprise round."
+      ],
+      "fields": {
+        "negates_surprise_on_check": true,
+        "check": "agility_or_reflex"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Rogue Trader Core Rulebook",
+        "name": "Rapid Reaction",
+        "sha256": "5eb764bd0a3a161960f1d781d89aa326e48ea7056818e74cabd54c65777e30b7"
+      }
+    },
+    "gurps": {
+      "trait": "Combat Reflexes (Surprise Recovery Only, -60%)",
+      "points": 6,
+      "note": "GURPS Basic Set B43: Combat Reflexes [15] grants never freezing in surprise and +6 IQ to recover from mental stun; limited to surprise negation only (-60%) = [6]."
+    },
+    "basis": [
+      "Queue rank 402. Rogue Trader Core Rulebook, PDF p. 106. Prerequisite Agility 40. When surprised or ambushed, a successful Agility Test allows the Explorer to act normally.",
+      "Tier 4 (competent): Tier 2 talent requiring Agility 40."
+    ],
+    "omitted": [
+      "Surprise-round ambush negation test (fight engine starts directly in Round 1 initiative without a surprise round)"
+    ]
+  },
+  "wh40krp_talent|Black Crusade Core Rulebook|Sprint": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "8c5b239e3657d7a3f2b1f045ac8d34b9ab4fce8de6d2eeaab2655d5ae507edc8"
+    ],
+    "record": {
+      "name": "Sprint",
+      "family": "wh40krp_talent",
+      "book": "Black Crusade Core Rulebook",
+      "page": "132",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "On a Full Move / double move, gain +5 ft per Agility Bonus (~3-4 m); on a Run action, double speed for 1 round (8x base in 3.5e vs 4x normal), suffering 1 level of Fatigue if used two consecutive rounds."
+      ],
+      "fields": {
+        "full_move_bonus_metres": "agility_bonus",
+        "run_multiplier": 2,
+        "consecutive_turn_fatigue": 1
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Black Crusade Core Rulebook",
+        "name": "Sprint",
+        "sha256": "8c5b239e3657d7a3f2b1f045ac8d34b9ab4fce8de6d2eeaab2655d5ae507edc8"
+      }
+    },
+    "gurps": {
+      "trait": "Enhanced Move 0.5 (Ground; Costs Fatigue 1 on consecutive turns, -5%)",
+      "points": 10,
+      "note": "GURPS Basic Set B52: Enhanced Move 0.5 (Ground) [10] multiplies top sprinting speed by x1.5-x2 with fatigue cost on sustained bursts."
+    },
+    "basis": [
+      "Queue rank 437. Black Crusade Core Rulebook, PDF p. 132. Tier 3 talent; no prerequisite. Full Move gains +AB metres; Run doubles movement for 1 round; 1 level of Fatigue if used two consecutive turns.",
+      "Tier 3 (heroic): Tier 3 mobility burst talent (Run feat / burst sprint in 3.5e)."
+    ],
+    "omitted": [
+      "Full Move +AB metres and 1-round Run doubling with consecutive-turn Fatigue (fight engine uses fixed unit speed without Full Move/Run action fatigue states)"
+    ]
+  },
+  "wh40krp_talent|Dark Heresy Core Rulebook|Sprint": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "27f8664a70843d1a1aae3624220d1b0ffe70632276241b96092f9cfc819921ea"
+    ],
+    "record": {
+      "name": "Sprint",
+      "family": "wh40krp_talent",
+      "book": "Dark Heresy Core Rulebook",
+      "page": "113",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "On a Full Move / double move, gain +5 ft per Agility Bonus (~3-4 m); on a Run action, double speed for 1 round (8x base in 3.5e vs 4x normal), suffering 1 level of Fatigue if used two consecutive rounds."
+      ],
+      "fields": {
+        "full_move_bonus_metres": "agility_bonus",
+        "run_multiplier": 2,
+        "consecutive_turn_fatigue": 1
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Dark Heresy Core Rulebook",
+        "name": "Sprint",
+        "sha256": "27f8664a70843d1a1aae3624220d1b0ffe70632276241b96092f9cfc819921ea"
+      }
+    },
+    "gurps": {
+      "trait": "Enhanced Move 0.5 (Ground; Costs Fatigue 1 on consecutive turns, -5%)",
+      "points": 10,
+      "note": "GURPS Basic Set B52: Enhanced Move 0.5 (Ground) [10] multiplies top sprinting speed by x1.5-x2 with fatigue cost on sustained bursts."
+    },
+    "basis": [
+      "Queue rank 438. Dark Heresy Core Rulebook, PDF p. 113. No prerequisite. Move more quickly in combat (Full Move +AB m; Run x2 for 1 round; Fatigue on consecutive turns).",
+      "Tier 3 (heroic): Tier 3 mobility burst talent (Run feat / burst sprint in 3.5e)."
+    ],
+    "omitted": [
+      "Full Move +AB metres and 1-round Run doubling with consecutive-turn Fatigue (fight engine uses fixed unit speed without Full Move/Run action fatigue states)"
+    ]
+  },
+  "wh40krp_talent|Deathwatch Core Rulebook|Sprint": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "6e709ded6bea73a294a8988d9b204fbc089dfdbbd6720359eb9fecd1a85de911"
+    ],
+    "record": {
+      "name": "Sprint",
+      "family": "wh40krp_talent",
+      "book": "Deathwatch Core Rulebook",
+      "page": "113",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "On a Full Move / double move, gain +5 ft per Agility Bonus (~3-4 m); on a Run action, double speed for 1 round (8x base in 3.5e vs 4x normal), suffering 1 level of Fatigue if used two consecutive rounds."
+      ],
+      "fields": {
+        "full_move_bonus_metres": "agility_bonus",
+        "run_multiplier": 2,
+        "consecutive_turn_fatigue": 1
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Deathwatch Core Rulebook",
+        "name": "Sprint",
+        "sha256": "6e709ded6bea73a294a8988d9b204fbc089dfdbbd6720359eb9fecd1a85de911"
+      }
+    },
+    "gurps": {
+      "trait": "Enhanced Move 0.5 (Ground; Costs Fatigue 1 on consecutive turns, -5%)",
+      "points": 10,
+      "note": "GURPS Basic Set B52: Enhanced Move 0.5 (Ground) [10] multiplies top sprinting speed by x1.5-x2 with fatigue cost on sustained bursts."
+    },
+    "basis": [
+      "Queue rank 439. Deathwatch Core Rulebook, PDF p. 113. No prerequisite. Move more quickly in combat (Full Move +AB m; Run x2 for 1 round; Fatigue on consecutive turns).",
+      "Tier 3 (heroic): Tier 3 mobility burst talent (Run feat / burst sprint in 3.5e)."
+    ],
+    "omitted": [
+      "Full Move +AB metres and 1-round Run doubling with consecutive-turn Fatigue (fight engine uses fixed unit speed without Full Move/Run action fatigue states)"
+    ]
+  },
+  "wh40krp_talent|Only War Core Rulebook|Sprint": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "9160d771c0736c05b10779d819aa8bebb6f5d8e57a6480e487d7cf626033991a"
+    ],
+    "record": {
+      "name": "Sprint",
+      "family": "wh40krp_talent",
+      "book": "Only War Core Rulebook",
+      "page": "152",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "On a Full Move / double move, gain +5 ft per Agility Bonus (~3-4 m); on a Run action, double speed for 1 round (8x base in 3.5e vs 4x normal), suffering 1 level of Fatigue if used two consecutive rounds."
+      ],
+      "fields": {
+        "full_move_bonus_metres": "agility_bonus",
+        "run_multiplier": 2,
+        "consecutive_turn_fatigue": 1
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Only War Core Rulebook",
+        "name": "Sprint",
+        "sha256": "9160d771c0736c05b10779d819aa8bebb6f5d8e57a6480e487d7cf626033991a"
+      }
+    },
+    "gurps": {
+      "trait": "Enhanced Move 0.5 (Ground; Costs Fatigue 1 on consecutive turns, -5%)",
+      "points": 10,
+      "note": "GURPS Basic Set B52: Enhanced Move 0.5 (Ground) [10] multiplies top sprinting speed by x1.5-x2 with fatigue cost on sustained bursts."
+    },
+    "basis": [
+      "Queue rank 440. Only War Core Rulebook, PDF p. 152. Tier 3 talent; no prerequisite; aptitudes Agility, Fieldcraft. Full Move gains +AB metres; Run doubles movement for 1 round; 1 level of Fatigue if used two consecutive turns.",
+      "Tier 3 (heroic): Tier 3 mobility burst talent (Run feat / burst sprint in 3.5e)."
+    ],
+    "omitted": [
+      "Full Move +AB metres and 1-round Run doubling with consecutive-turn Fatigue (fight engine uses fixed unit speed without Full Move/Run action fatigue states)"
+    ]
+  },
+  "wh40krp_talent|Rogue Trader Core Rulebook|Sprint": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "bf5e52bddef759a8cfe0393c6a469bf72b3f798de623bc7cbca8acd21127c843"
+    ],
+    "record": {
+      "name": "Sprint",
+      "family": "wh40krp_talent",
+      "book": "Rogue Trader Core Rulebook",
+      "page": "107",
+      "edition": "35",
+      "category": "movement",
+      "verdict": [
+        "On a Full Move / double move, gain +5 ft per Agility Bonus (~3-4 m); on a Run action, double speed for 1 round (8x base in 3.5e vs 4x normal), suffering 1 level of Fatigue if used two consecutive rounds."
+      ],
+      "fields": {
+        "full_move_bonus_metres": "agility_bonus",
+        "run_multiplier": 2,
+        "consecutive_turn_fatigue": 1
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Rogue Trader Core Rulebook",
+        "name": "Sprint",
+        "sha256": "bf5e52bddef759a8cfe0393c6a469bf72b3f798de623bc7cbca8acd21127c843"
+      }
+    },
+    "gurps": {
+      "trait": "Enhanced Move 0.5 (Ground; Costs Fatigue 1 on consecutive turns, -5%)",
+      "points": 10,
+      "note": "GURPS Basic Set B52: Enhanced Move 0.5 (Ground) [10] multiplies top sprinting speed by x1.5-x2 with fatigue cost on sustained bursts."
+    },
+    "basis": [
+      "Queue rank 441. Rogue Trader Core Rulebook, PDF p. 107. No prerequisite. Full Move gains +AB metres; Run doubles movement for 1 round; 1 level of Fatigue if used two consecutive turns.",
+      "Tier 3 (heroic): Tier 3 mobility burst talent (Run feat / burst sprint in 3.5e)."
+    ],
+    "omitted": [
+      "Full Move +AB metres and 1-round Run doubling with consecutive-turn Fatigue (fight engine uses fixed unit speed without Full Move/Run action fatigue states)"
+    ]
+  },
+  "wh40krp_talent|Black Crusade Core Rulebook|True Grit": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "995276cd4a7b2a7422e727178ff7455e8aafc41f01937d50c60b2d6ed0fbb544"
+    ],
+    "record": {
+      "name": "True Grit",
+      "family": "wh40krp_talent",
+      "book": "Black Crusade Core Rulebook",
+      "page": "133",
+      "edition": "35",
+      "category": "test_modifier",
+      "verdict": [
+        "Reduce Critical Damage suffered (after Armour and Toughness) by Toughness Bonus, to a minimum of 1 (in 3.5e, reduce extra critical hit damage by Con modifier, min 1)."
+      ],
+      "fields": {
+        "critical_damage_reduction": "subtract_tb_min_1"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Black Crusade Core Rulebook",
+        "name": "True Grit",
+        "sha256": "995276cd4a7b2a7422e727178ff7455e8aafc41f01937d50c60b2d6ed0fbb544"
+      }
+    },
+    "gurps": {
+      "trait": "Hard to Kill 2 + High Pain Threshold",
+      "points": 14,
+      "note": "GURPS Basic Set B58 (Hard to Kill 2 [4]) and B59 (High Pain Threshold [10]): resists lethal critical injury severity and shock/knockdown from major wounds."
+    },
+    "basis": [
+      "Queue rank 496. Black Crusade Core Rulebook, PDF p. 133. Tier 3 talent; prerequisite Toughness 40. Reduce Critical Damage suffered (after Armour and Toughness) by Toughness Bonus (minimum 1).",
+      "Tier 3 (heroic): Tier 3 survivability talent requiring Toughness 40."
+    ],
+    "omitted": [
+      "Critical Damage severity reduction (subtract_tb_min_1) on the 40K critical injury table / 3.5e critical-hit damage"
+    ]
+  },
+  "wh40krp_talent|Dark Heresy Core Rulebook|True Grit": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "5fcd6b43e72baccc429d53f528447bd99b98e90053c8602d8c8d1b4f9a6bac08"
+    ],
+    "record": {
+      "name": "True Grit",
+      "family": "wh40krp_talent",
+      "book": "Dark Heresy Core Rulebook",
+      "page": "113",
+      "edition": "35",
+      "category": "test_modifier",
+      "verdict": [
+        "Halve Critical Damage suffered, rounding up (in 3.5e, halve extra critical hit damage or treat as Light/Moderate Fortification mitigation)."
+      ],
+      "fields": {
+        "critical_damage_reduction": "halve_round_up"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Dark Heresy Core Rulebook",
+        "name": "True Grit",
+        "sha256": "5fcd6b43e72baccc429d53f528447bd99b98e90053c8602d8c8d1b4f9a6bac08"
+      }
+    },
+    "gurps": {
+      "trait": "Hard to Kill 2 + High Pain Threshold",
+      "points": 14,
+      "note": "GURPS Basic Set B58 (Hard to Kill 2 [4]) and B59 (High Pain Threshold [10]): resists lethal critical injury severity and shock/knockdown from major wounds."
+    },
+    "basis": [
+      "Queue rank 497. Dark Heresy Core Rulebook, PDF p. 113. Prerequisite T 40. Halve Critical Damage suffered (rounding up).",
+      "Tier 3 (heroic): Tier 3 survivability talent requiring Toughness 40."
+    ],
+    "omitted": [
+      "Critical Damage severity reduction (halve_round_up) on the 40K critical injury table / 3.5e critical-hit damage"
+    ]
+  },
+  "wh40krp_talent|Deathwatch Core Rulebook|True Grit": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "18a1a0b95fa3fe85a875fea99b2b4d56c36c87d7fac6b86a86ff6b70b01fbce7"
+    ],
+    "record": {
+      "name": "True Grit",
+      "family": "wh40krp_talent",
+      "book": "Deathwatch Core Rulebook",
+      "page": "113",
+      "edition": "35",
+      "category": "test_modifier",
+      "verdict": [
+        "Halve Critical Damage suffered, rounding up (in 3.5e, halve extra critical hit damage or treat as Light/Moderate Fortification mitigation)."
+      ],
+      "fields": {
+        "critical_damage_reduction": "halve_round_up"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Deathwatch Core Rulebook",
+        "name": "True Grit",
+        "sha256": "18a1a0b95fa3fe85a875fea99b2b4d56c36c87d7fac6b86a86ff6b70b01fbce7"
+      }
+    },
+    "gurps": {
+      "trait": "Hard to Kill 2 + High Pain Threshold",
+      "points": 14,
+      "note": "GURPS Basic Set B58 (Hard to Kill 2 [4]) and B59 (High Pain Threshold [10]): resists lethal critical injury severity and shock/knockdown from major wounds."
+    },
+    "basis": [
+      "Queue rank 498. Deathwatch Core Rulebook, PDF p. 113. Prerequisite T 40. Halve Critical Damage suffered (rounding up).",
+      "Tier 3 (heroic): Tier 3 survivability talent requiring Toughness 40."
+    ],
+    "omitted": [
+      "Critical Damage severity reduction (halve_round_up) on the 40K critical injury table / 3.5e critical-hit damage"
+    ]
+  },
+  "wh40krp_talent|Only War Core Rulebook|True Grit": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "7475d3f1840c5c07552a67da6f9252b0e91ad86c646f0f412f935b742b7a815c"
+    ],
+    "record": {
+      "name": "True Grit",
+      "family": "wh40krp_talent",
+      "book": "Only War Core Rulebook",
+      "page": "153",
+      "edition": "35",
+      "category": "test_modifier",
+      "verdict": [
+        "Reduce Critical Damage suffered (after Armour and Toughness) by Toughness Bonus, to a minimum of 1 (in 3.5e, reduce extra critical hit damage by Con modifier, min 1)."
+      ],
+      "fields": {
+        "critical_damage_reduction": "subtract_tb_min_1"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Only War Core Rulebook",
+        "name": "True Grit",
+        "sha256": "7475d3f1840c5c07552a67da6f9252b0e91ad86c646f0f412f935b742b7a815c"
+      }
+    },
+    "gurps": {
+      "trait": "Hard to Kill 2 + High Pain Threshold",
+      "points": 14,
+      "note": "GURPS Basic Set B58 (Hard to Kill 2 [4]) and B59 (High Pain Threshold [10]): resists lethal critical injury severity and shock/knockdown from major wounds."
+    },
+    "basis": [
+      "Queue rank 499. Only War Core Rulebook, PDF p. 153. Tier 3 talent; prerequisite Toughness 40; aptitudes Toughness, Defence. Reduce Critical Damage suffered (after Armour and Toughness) by Toughness Bonus (minimum 1).",
+      "Tier 3 (heroic): Tier 3 survivability talent requiring Toughness 40."
+    ],
+    "omitted": [
+      "Critical Damage severity reduction (subtract_tb_min_1) on the 40K critical injury table / 3.5e critical-hit damage"
+    ]
+  },
+  "wh40krp_talent|Rogue Trader Core Rulebook|True Grit": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "681859319d27ef183a2b27ebc63be1344d0a01f63ddc7bf292c928eab8d0f8f2"
+    ],
+    "record": {
+      "name": "True Grit",
+      "family": "wh40krp_talent",
+      "book": "Rogue Trader Core Rulebook",
+      "page": "108",
+      "edition": "35",
+      "category": "test_modifier",
+      "verdict": [
+        "Halve Critical Damage suffered, rounding up (in 3.5e, halve extra critical hit damage or treat as Light/Moderate Fortification mitigation)."
+      ],
+      "fields": {
+        "critical_damage_reduction": "halve_round_up"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "wh40krp_talent",
+        "book": "Rogue Trader Core Rulebook",
+        "name": "True Grit",
+        "sha256": "681859319d27ef183a2b27ebc63be1344d0a01f63ddc7bf292c928eab8d0f8f2"
+      }
+    },
+    "gurps": {
+      "trait": "Hard to Kill 2 + High Pain Threshold",
+      "points": 14,
+      "note": "GURPS Basic Set B58 (Hard to Kill 2 [4]) and B59 (High Pain Threshold [10]): resists lethal critical injury severity and shock/knockdown from major wounds."
+    },
+    "basis": [
+      "Queue rank 500. Rogue Trader Core Rulebook, PDF p. 108. Prerequisite Toughness 40. Halve Critical Damage suffered (rounding up).",
+      "Tier 3 (heroic): Tier 3 survivability talent requiring Toughness 40."
+    ],
+    "omitted": [
+      "Critical Damage severity reduction (halve_round_up) on the 40K critical injury table / 3.5e critical-hit damage"
+    ]
+  }
+}

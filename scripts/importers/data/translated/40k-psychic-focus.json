@@ -1,5 +1,5 @@
 {
- "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Assail": {
+ "wh40krp_psychic|Only War \u2014 Core Rulebook (WH40K Roleplay)|Assail": {
   "sha256": [
    "0b34e846d1255b8d68672fd4cbfd71a00810a8900c0aa0a2aeebf11d3bc4b2ae"
   ],
@@ -28,17 +28,18 @@
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
    "maneuver": "One Concentrate maneuver",
-   "roll": "Will with modifier floor((source difficulty + 5 × effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
+   "roll": "Will with modifier floor((source difficulty + 5 \u00d7 effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
    "damage": "1d+2 + Psy Rating Impact",
-   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source’s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
+   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source\u2019s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
    "cost_status": "Power advantage and ER costing remain open.",
-   "knockback": "At the mapped 3-degree threshold, roll an equal-probability 1–5 metres (d6 with 6 rerolled). A successful displacement leaves target prone. Use the source large-target exception where listed."
+   "knockback": "At the mapped 3-degree threshold, roll an equal-probability 1\u20135 metres (d6 with 6 rerolled). A successful displacement leaves target prone. Use the source large-target exception where listed.",
+   "fight_binding": "single-hit"
   },
   "basis": [
-   "Rank 32, source Only War — Core Rulebook (WH40K Roleplay) p. 234 (PDF p. 235) and matching private Codex digest.",
-   "Only War Core, printed pp. 224–226 (PDF pp. 225–227)",
+   "Rank 32, source Only War \u2014 Core Rulebook (WH40K Roleplay) p. 234 (PDF p. 235) and matching private Codex digest.",
+   "Only War Core, printed pp. 224\u2013226 (PDF pp. 225\u2013227)",
    "No listed prerequisite.",
-   "Source damage is 1d10 + Psy Rating Impact, Pen 2. Range is 20 metres × effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
+   "Source damage is 1d10 + Psy Rating Impact, Pen 2. Range is 20 metres \u00d7 effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
    "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point.",
    "At 3 or more Degrees of Success the effective hit rolls 1d5 metres of clear-ground displacement away from the attacker and makes the target prone. Apply the existing 3.28 feet per metre scale.",
    "The large-target discretionary exception uses the existing effect_immunities declaration for telekinetic knockback. The engine applies the damage even when the declaration stops the displacement."
@@ -50,7 +51,7 @@
    "Telekinetic knockback is live for clear ground. Blocked paths, partial or vertical movement, restraints, and their accompanying prone outcome remain open."
   ]
  },
- "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Bolt of Change": {
+ "wh40krp_psychic|Black Crusade \u2014 Core Rulebook (WH40K Roleplay)|Bolt of Change": {
   "sha256": [
    "3bd4723eca2b9caec52dd7b2e2d14763ccf0eec288c6ee65ab47cb6eb096a391"
   ],
@@ -76,28 +77,30 @@
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
    "maneuver": "One Concentrate maneuver",
-   "roll": "Will with modifier floor((source difficulty + 5 × effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
-   "damage": "Psy Rating d6 + 2 × Psy Rating Energy",
-   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source’s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
-   "cost_status": "Power advantage and ER costing remain open."
+   "roll": "Will with modifier floor((source difficulty + 5 \u00d7 effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
+   "damage": "Psy Rating d6 + 2 \u00d7 Psy Rating Energy",
+   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source\u2019s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
+   "cost_status": "Power advantage and ER costing remain open.",
+   "fight_binding": "single-hit"
   },
   "basis": [
-   "Rank 60, source Black Crusade — Core Rulebook (WH40K Roleplay) p. 218 (PDF p. 219) and matching private Codex digest.",
-   "Black Crusade Core, printed pp. 207–209 (PDF pp. 208–210)",
+   "Rank 60, source Black Crusade \u2014 Core Rulebook (WH40K Roleplay) p. 218 (PDF p. 219) and matching private Codex digest.",
+   "Black Crusade Core, printed pp. 207\u2013209 (PDF pp. 208\u2013210)",
    "Mark of Tzeentch, WP 50+, and base Psy Rating 5. The book class and training facts determine legal ownership.",
-   "Source damage is Psy Rating d10 Energy, Pen 9. Range is 10 metres × effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
+   "Source damage is Psy Rating d10 Energy, Pen 9. Range is 10 metres \u00d7 effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
    "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point.",
-   "Black Crusade Core printed p.149 (PDF p.150): Felling removes up to the effective Psy Rating from the target’s sourced Unnatural Toughness contribution for this hit. Base Toughness and other protection are preserved."
+   "Black Crusade Core printed p.149 (PDF p.150): Felling removes up to the effective Psy Rating from the target's sourced Unnatural Toughness contribution for this hit.",
+   "Black Crusade Core printed p.140 (PDF p.141): psychic damage bypasses the target's separately sourced Daemonic Toughness before Felling. Base Toughness and unrelated protection remain in the hit soak."
   ],
   "omitted": [
    "Unfettered and Push are still open, including their phenomena, Perils, sustained-power interactions and actor-specific strength modifiers.",
    "The hit uses declared armour points and separate remaining DR. The standing hit-location table is used when a rolled location is needed; an original Focus-face reversal and the exact per-shot location sequence are open.",
    "Defender optional Dodge and its reaction cost remain open. The currently bound damage is the successful Focus result when the defender does not attempt the optional evasion.",
-   "Only the initial power declaration carries ownership; the named source prerequisite or patron is verified in the ability’s acquisition outside this encounter path.",
-   "For live targets whose cards lack a sourced Unnatural Toughness breakdown, Felling records the missing contribution and preserves existing soak. The separate psychic bypass of Daemonic Toughness (Black Crusade Core printed p.140, PDF p.141) and temporary Unnatural Toughness contributions are open. A living target normally tests Toughness, suffers 1d5 Corruption per failure degree, and has the printed catastrophic transformation at five or more degrees. That corruption sequence remains open."
+   "Only the initial power declaration carries ownership; the named source prerequisite or patron is verified in the ability\u2019s acquisition outside this encounter path.",
+   "Felling records unavailable Unnatural Toughness when a live card lacks the breakdown. Psychic damage bypasses only the Daemonic rank verified in the target's card. Temporary Toughness trait contributions remain open. A living target normally tests Toughness, suffers 1d5 Corruption per failure degree, and has the printed catastrophic transformation at five or more degrees. That corruption sequence remains open."
   ]
  },
- "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Breathstealing Barrage": {
+ "wh40krp_psychic|Rogue Trader \u2014 The Navis Primer (WH40K Roleplay)|Breathstealing Barrage": {
   "sha256": [
    "857e2bdab36c36aeba19b462827d14e8178251baa840930d026cb6e687960777"
   ],
@@ -122,27 +125,27 @@
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
    "maneuver": "Two consecutive Concentrate maneuvers",
-   "roll": "Will with modifier floor((source difficulty + 5 × effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
+   "roll": "Will with modifier floor((source difficulty + 5 \u00d7 effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
    "damage": "1d+2 + Psy Rating Energy per bolt",
-   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source’s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
+   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source\u2019s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
    "cost_status": "Power advantage and ER costing remain open."
   },
   "basis": [
-   "Rank 63, source Rogue Trader — The Navis Primer (WH40K Roleplay) pp. 94–95 (PDF pp. 95–96) and matching private Codex digest.",
-   "Rogue Trader Core incl. 1.4 errata, printed pp. 157–158 (PDF pp. 158–159)",
-   "The Void’s Touch is the listed prerequisite.",
-   "Source damage is 1d10 + Psy Rating Energy per bolt, Pen 4. Range is 10 metres × effective Psy Rating. The source triggers this with a full action and a Willpower Focus test.",
+   "Rank 63, source Rogue Trader \u2014 The Navis Primer (WH40K Roleplay) pp. 94\u201395 (PDF pp. 95\u201396) and matching private Codex digest.",
+   "Rogue Trader Core incl. 1.4 errata, printed pp. 157\u2013158 (PDF pp. 158\u2013159)",
+   "The Void\u2019s Touch is the listed prerequisite.",
+   "Source damage is 1d10 + Psy Rating Energy per bolt, Pen 4. Range is 10 metres \u00d7 effective Psy Rating. The source triggers this with a full action and a Willpower Focus test.",
    "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point."
   ],
   "omitted": [
    "Unfettered and Push are still open, including their phenomena, Perils, sustained-power interactions and actor-specific strength modifiers.",
    "The hit uses declared armour points and separate remaining DR. The standing hit-location table is used when a rolled location is needed; an original Focus-face reversal and the exact per-shot location sequence are open.",
    "Defender optional Dodge and its reaction cost remain open. The currently bound damage is the successful Focus result when the defender does not attempt the optional evasion.",
-   "Only the initial power declaration carries ownership; the named source prerequisite or patron is verified in the ability’s acquisition outside this encounter path.",
+   "Only the initial power declaration carries ownership; the named source prerequisite or patron is verified in the ability\u2019s acquisition outside this encounter path.",
    "Separate targets may receive allocated bolts within effective Psy Rating metres of the primary. A target suffering penetrated damage also tests Toughness and gains one Fatigue on failure."
   ]
  },
- "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Crush": {
+ "wh40krp_psychic|Only War \u2014 Core Rulebook (WH40K Roleplay)|Crush": {
   "sha256": [
    "44ed6a2abd622e7c0f6e88ba9ebccb42276d1e6c7867d73d6ce90c576f1b2b41"
   ],
@@ -169,27 +172,28 @@
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
    "maneuver": "One Concentrate maneuver",
-   "roll": "Will with modifier floor((source difficulty + 5 × effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
+   "roll": "Will with modifier floor((source difficulty + 5 \u00d7 effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
    "damage": "1d+2 + Psy Rating Impact to Body",
-   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source’s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
-   "cost_status": "Power advantage and ER costing remain open."
+   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source\u2019s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
+   "cost_status": "Power advantage and ER costing remain open.",
+   "fight_binding": "single-hit"
   },
   "basis": [
-   "Rank 85, source Only War — Core Rulebook (WH40K Roleplay) p. 234 (PDF p. 235) and matching private Codex digest.",
-   "Only War Core, printed pp. 224–226 (PDF pp. 225–227)",
+   "Rank 85, source Only War \u2014 Core Rulebook (WH40K Roleplay) p. 234 (PDF p. 235) and matching private Codex digest.",
+   "Only War Core, printed pp. 224\u2013226 (PDF pp. 225\u2013227)",
    "Assail is the listed prerequisite.",
    "Failed opposed resistance triggers Snare floor(effective Psy Rating / 2) with the Body hit. Only War Core printed p. 173 (PDF p. 174) calls for Agility at -10 per Snare rank. Failure makes the target helpless and immobilised. On its turn it may only attempt to escape with Strength or Agility at the same penalty.",
-   "Source damage is 1d10 + Psy Rating Impact to Body, Pen 2. Range is 10 metres × effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
+   "Source damage is 1d10 + Psy Rating Impact to Body, Pen 2. Range is 10 metres \u00d7 effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
    "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point."
   ],
   "omitted": [
    "Unfettered and Push are still open, including their phenomena, Perils, sustained-power interactions and actor-specific strength modifiers.",
    "The hit uses declared armour points and separate remaining DR. The standing hit-location table is used when a rolled location is needed; an original Focus-face reversal and the exact per-shot location sequence are open.",
-   "Only the initial power declaration carries ownership; the named source prerequisite or patron is verified in the ability’s acquisition outside this encounter path.",
+   "Only the initial power declaration carries ownership; the named source prerequisite or patron is verified in the ability\u2019s acquisition outside this encounter path.",
    "The Snare test is pending for targets lacking an explicit percentile Agility value. The source rule for melee against helpless targets (Only War Core printed p. 253, PDF p. 254), independently overlapping snares, and GURPS Snare remain open."
   ]
  },
- "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Doombolt": {
+ "wh40krp_psychic|Black Crusade \u2014 Core Rulebook (WH40K Roleplay)|Doombolt": {
   "sha256": [
    "e5cb85e4014278bd6d24302f5ffcb49a70916223a7f79466b1b9eb0f5d3a978d"
   ],
@@ -214,16 +218,16 @@
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
    "maneuver": "One Concentrate maneuver",
-   "roll": "Will with modifier floor((source difficulty + 5 × effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
+   "roll": "Will with modifier floor((source difficulty + 5 \u00d7 effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
    "damage": "1d+2 + Psy Rating Energy per bolt",
-   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source’s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
+   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source\u2019s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
    "cost_status": "Power advantage and ER costing remain open."
   },
   "basis": [
-   "Rank 105, source Black Crusade — Core Rulebook (WH40K Roleplay) p. 213 (PDF p. 214) and matching private Codex digest.",
-   "Black Crusade Core, printed pp. 207–209 (PDF pp. 208–210)",
+   "Rank 105, source Black Crusade \u2014 Core Rulebook (WH40K Roleplay) p. 213 (PDF p. 214) and matching private Codex digest.",
+   "Black Crusade Core, printed pp. 207\u2013209 (PDF pp. 208\u2013210)",
    "No listed prerequisite.",
-   "Source damage is 1d10 + Psy Rating Energy per bolt, Pen 8. Range is 20 metres × effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
+   "Source damage is 1d10 + Psy Rating Energy per bolt, Pen 8. Range is 20 metres \u00d7 effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
    "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point."
   ],
   "omitted": [
@@ -233,7 +237,7 @@
    "Further bolts may instead target other creatures in the source spread. Defender reactions and partial avoidance of repeated hits remain open."
   ]
  },
- "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Force Bolt": {
+ "wh40krp_psychic|Black Crusade \u2014 Core Rulebook (WH40K Roleplay)|Force Bolt": {
   "sha256": [
    "9595b681d35c38857c4e7d8e27c5e8f64073ae1b795ec12adaa7e8dfa9c3ecb2"
   ],
@@ -262,17 +266,18 @@
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
    "maneuver": "One Concentrate maneuver",
-   "roll": "Will with modifier floor((source difficulty + 5 × effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
-   "damage": "1d+2 + 2 + 2 × Psy Rating Impact",
-   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source’s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
+   "roll": "Will with modifier floor((source difficulty + 5 \u00d7 effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
+   "damage": "1d+2 + 2 + 2 \u00d7 Psy Rating Impact",
+   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source\u2019s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
    "cost_status": "Power advantage and ER costing remain open.",
-   "knockback": "At the mapped 4-degree threshold, roll an equal-probability 1–5 metres (d6 with 6 rerolled). A successful displacement leaves target prone. Use the source large-target exception where listed."
+   "knockback": "At the mapped 4-degree threshold, roll an equal-probability 1\u20135 metres (d6 with 6 rerolled). A successful displacement leaves target prone. Use the source large-target exception where listed.",
+   "fight_binding": "single-hit"
   },
   "basis": [
-   "Rank 135, source Black Crusade — Core Rulebook (WH40K Roleplay) p. 225 (PDF p. 226) and matching private Codex digest.",
-   "Black Crusade Core, printed pp. 207–209 (PDF pp. 208–210)",
+   "Rank 135, source Black Crusade \u2014 Core Rulebook (WH40K Roleplay) p. 225 (PDF p. 226) and matching private Codex digest.",
+   "Black Crusade Core, printed pp. 207\u2013209 (PDF pp. 208\u2013210)",
    "Mind over Matter is the listed prerequisite.",
-   "Source damage is 1d10 + 2 + 2 × Psy Rating Impact, Pen 0. Range is 10 metres × effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
+   "Source damage is 1d10 + 2 + 2 \u00d7 Psy Rating Impact, Pen 0. Range is 10 metres \u00d7 effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
    "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point.",
    "At 4 or more Degrees of Success the effective hit rolls 1d5 metres of clear-ground displacement away from the attacker and makes the target prone. Apply the existing 3.28 feet per metre scale.",
    "The large-target discretionary exception uses the existing effect_immunities declaration for telekinetic knockback. The engine applies the damage even when the declaration stops the displacement."
@@ -281,11 +286,11 @@
    "Unfettered and Push are still open, including their phenomena, Perils, sustained-power interactions and actor-specific strength modifiers.",
    "The hit uses declared armour points and separate remaining DR. The standing hit-location table is used when a rolled location is needed; an original Focus-face reversal and the exact per-shot location sequence are open.",
    "Defender optional Dodge and its reaction cost remain open. The currently bound damage is the successful Focus result when the defender does not attempt the optional evasion.",
-   "Only the initial power declaration carries ownership; the named source prerequisite or patron is verified in the ability’s acquisition outside this encounter path.",
+   "Only the initial power declaration carries ownership; the named source prerequisite or patron is verified in the ability\u2019s acquisition outside this encounter path.",
    "Telekinetic knockback is live for clear ground. Blocked paths, partial or vertical movement, restraints, and their accompanying prone outcome remain open."
   ]
  },
- "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Force Bolt": {
+ "wh40krp_psychic|Rogue Trader \u2014 Core Rulebook (WH40K Roleplay)|Force Bolt": {
   "sha256": [
    "64d0b87f0aca9637542a7518e5c84da4782fe884be4d4d89f09343bdb26d91ee"
   ],
@@ -314,17 +319,18 @@
   "gurps": {
    "ability": "Psychic Focus [ADJUDICATED]",
    "maneuver": "One Concentrate maneuver",
-   "roll": "Will with modifier floor((source difficulty + 5 × effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
-   "damage": "1d+2 + 2 + 2 × Psy Rating Impact",
-   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source’s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
+   "roll": "Will with modifier floor((source difficulty + 5 \u00d7 effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
+   "damage": "1d+2 + 2 + 2 \u00d7 Psy Rating Impact",
+   "defense": "Apply the source Pen as a flat reduction to worn DR only. Resolve the source\u2019s available active Dodge before damage, or a Quick Contest of Will against HT for Crush.",
    "cost_status": "Power advantage and ER costing remain open.",
-   "knockback": "At the mapped 3-degree threshold, roll an equal-probability 1–5 metres (d6 with 6 rerolled). A successful displacement leaves target prone. Use the source large-target exception where listed."
+   "knockback": "At the mapped 3-degree threshold, roll an equal-probability 1\u20135 metres (d6 with 6 rerolled). A successful displacement leaves target prone. Use the source large-target exception where listed.",
+   "fight_binding": "single-hit"
   },
   "basis": [
-   "Rank 136, source Rogue Trader — Core Rulebook (WH40K Roleplay) p. 171 (PDF p. 172) and matching private Codex digest.",
-   "Rogue Trader Core incl. 1.4 errata, printed pp. 157–158 (PDF pp. 158–159)",
-   "No listed prerequisite. The telekinesis discipline’s default activation is Half Action.",
-   "Source damage is 1d10 + 2 + 2 × Psy Rating Impact, Pen 0. Range is 10 metres × effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
+   "Rank 136, source Rogue Trader \u2014 Core Rulebook (WH40K Roleplay) p. 171 (PDF p. 172) and matching private Codex digest.",
+   "Rogue Trader Core incl. 1.4 errata, printed pp. 157\u2013158 (PDF pp. 158\u2013159)",
+   "No listed prerequisite. The telekinesis discipline\u2019s default activation is Half Action.",
+   "Source damage is 1d10 + 2 + 2 \u00d7 Psy Rating Impact, Pen 0. Range is 10 metres \u00d7 effective Psy Rating. The source triggers this with a half action and a Willpower Focus test.",
    "The existing 40K RPG weapon calibration doubles damage dice and flat additions and keeps armour and Toughness soak in source points. Apply Pen to worn Armour Points only, preserving non-armour DR. Fettered halves base Psy Rating rounded up and adds +5 to Focus per effective point.",
    "At 3 or more Degrees of Success the effective hit rolls 1d5 metres of clear-ground displacement away from the attacker and makes the target prone. Apply the existing 3.28 feet per metre scale."
   ],
@@ -333,6 +339,187 @@
    "The hit uses declared armour points and separate remaining DR. The standing hit-location table is used when a rolled location is needed; an original Focus-face reversal and the exact per-shot location sequence are open.",
    "Defender optional Dodge and its reaction cost remain open. The currently bound damage is the successful Focus result when the defender does not attempt the optional evasion.",
    "Telekinetic knockback is live for clear ground. Blocked paths, partial or vertical movement, restraints, and their accompanying prone outcome remain open."
+  ]
+ },
+ "wh40krp_psychic|Black Crusade \u2014 Core Rulebook (WH40K Roleplay)|Psychic Scream": {
+  "sha256": [
+   "5f33849b0f5f01703f65ff4bc4cb6f3bef19e080714efe9afca373dfa39f1db5"
+  ],
+  "tier": 4,
+  "kind": "psychic_focus",
+  "focus": {
+   "dice_per_pr": 0,
+   "dice": 1,
+   "bonus_per_pr": 2,
+   "bonus": 0,
+   "minimum_rating": 1,
+   "reach_per_pr": 5,
+   "focus_modifier": -20,
+   "action": "half",
+   "dos": "plus_one",
+   "shape": "single",
+   "damage_type": "explosive",
+   "pen": 0,
+   "fatigue_pen": false,
+   "location": "head",
+   "ignore_armour": "mundane",
+   "shocking_at_pr": true
+  },
+  "gurps": {
+   "ability": "Psychic Focus [ADJUDICATED]",
+   "maneuver": "One Concentrate maneuver",
+   "roll": "Will with modifier floor((source difficulty + 5 x effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
+   "damage": "1d+2 + 2 x Psy Rating Explosive to the single struck target",
+   "defense": "Apply only warded head Armour Points and the retained source Toughness soak. Active Dodge and Shocking remain to be bound.",
+   "cost_status": "Source-equivalent advantage and ER pricing remain open."
+  },
+  "basis": [
+   "Rank 255. Black Crusade Core Rulebook printed p. 224 (PDF p. 225), source-pinned private Codex text.",
+   "Black Crusade Core Shocking printed p. 151 (PDF p. 152), Warp Weapon printed p. 152 (PDF p. 153).",
+   "Thought Sending is the printed prerequisite.",
+   "Half Action, Hard (-20) Willpower, 5 metres per effective Psy Rating. One psychic bolt deals 1d10 + 2 x effective Psy Rating Explosive and is always to the head. Mundane Armour Points are bypassed. Declared warp-warded Armour Points and non-armour DR remain in soak.",
+   "The existing 40K RPG calibration doubles damage dice and flat additions for 3.5e and preserves Armour and Toughness points. Fettered uses half base Psy Rating rounded up, with +5 to Focus per effective point."
+  ],
+  "omitted": [
+   "Unfettered and Push, their phenomena, Perils and actor-specific strength adjustments remain open.",
+   "Optional defender evasion and its reaction cost remain open. Eligibility to acquire this power is validated outside the encounter route.",
+   "The bound Shocking test is Toughness at -5 x effective Psy Rating. Each Degree of Failure removes one target turn and suppresses reactions until expiration. The incoming +20 WS/BS rule and GURPS Stun are open.",
+   "The source keeps force fields active and ignores cover AP. The independent force-field and cover-AP interactions remain open. Interactions with headless targets and native Black Crusade critical tables remain open."
+  ]
+ },
+ "wh40krp_psychic|Rogue Trader \u2014 Core Rulebook (WH40K Roleplay)|Psychic Scream": {
+  "sha256": [
+   "2996a41b561fdfaf7fe5b16a2711f1445e643ee75b2c01e18cffccad38e4c25b"
+  ],
+  "tier": 4,
+  "kind": "psychic_focus",
+  "focus": {
+   "dice_per_pr": 0,
+   "dice": 1,
+   "bonus_per_pr": 1,
+   "bonus": 0,
+   "minimum_rating": 1,
+   "reach_per_pr": 5,
+   "focus_modifier": 0,
+   "action": "half",
+   "dos": "tens",
+   "shape": "single",
+   "damage_type": "impact",
+   "pen": 0,
+   "fatigue_pen": false,
+   "location": "rolled",
+   "ignore_armour": "all",
+   "scream_stun_at_pr": true
+  },
+  "gurps": {
+   "ability": "Psychic Focus [ADJUDICATED]",
+   "maneuver": "One Concentrate maneuver",
+   "roll": "Will with modifier floor((source difficulty + 5 x effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
+   "damage": "1d+2 + Psy Rating Impact to the single struck target",
+   "defense": "Ignore worn Armour Points and retain Toughness soak. The separate Stun check remains to be bound.",
+   "cost_status": "Source-equivalent advantage and ER pricing remain open."
+  },
+  "basis": [
+   "Rank 256. Rogue Trader Core Rulebook printed p. 164 (PDF p. 165), source-pinned private Codex text.",
+   "Rogue Trader Core Table 6-4 (PDF p. 164) specifies Half Action and no sustain. The named Psychic Scream block is PDF p. 165.",
+   "Mind Probe is the printed prerequisite.",
+   "Willpower Focus, range 5 metres x effective Psy Rating, 1d10 + effective Psy Rating Impact. The packet ignores worn Armour Points and preserves Toughness soak.",
+   "The existing 40K RPG calibration doubles damage dice and flat additions for 3.5e and preserves Armour and Toughness points. Fettered uses half base Psy Rating rounded up, with +5 to Focus per effective point."
+  ],
+  "omitted": [
+   "Unfettered and Push, their phenomena, Perils and actor-specific strength adjustments remain open.",
+   "The technique and its focus table give no Dodge window. Eligibility to acquire this power is validated outside the encounter route.",
+   "Rogue Trader Core PDF p. 159 permits targeting by awareness without line of sight. The current route checks sight and range. The awareness-only path remains open.",
+   "The bound Toughness test takes -5 x effective Psy Rating. On a failure the target loses 1 turn plus one per full 10-point failure margin. The printed incoming WS/BS +20 and GURPS Stun remain open."
+  ]
+ },
+ "wh40krp_psychic|Only War \u2014 Core Rulebook (WH40K Roleplay)|Psychic Shriek": {
+  "sha256": [
+   "be771e44d117b93e5f5f8d6cb8062d1e6e00717758d313240eca7c7fd94d81bd"
+  ],
+  "tier": 5,
+  "kind": "psychic_focus",
+  "focus": {
+   "dice_per_pr": 0,
+   "dice": 1,
+   "bonus_per_pr": 2,
+   "bonus": 2,
+   "minimum_rating": 3,
+   "reach_per_pr": 10,
+   "focus_modifier": 0,
+   "action": "half",
+   "dos": "plus_one",
+   "shape": "single",
+   "damage_type": "explosive",
+   "pen": 0,
+   "fatigue_pen": false,
+   "location": "rolled",
+   "concussive": 1
+  },
+  "gurps": {
+   "ability": "Psychic Focus [ADJUDICATED]",
+   "maneuver": "One Concentrate maneuver",
+   "roll": "Will with modifier floor((source difficulty + 5 x effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
+   "damage": "1d+2 + 2 + 2 x Psy Rating Explosive to the single struck target",
+   "defense": "Apply worn Armour Points and Toughness soak. Dodge and Concussive remain to be bound.",
+   "cost_status": "Source-equivalent advantage and ER pricing remain open."
+  },
+  "basis": [
+   "Rank 258. Only War Core Rulebook printed p. 237 (PDF p. 238), source-pinned private Codex text.",
+   "Only War Core Focus pp. 224-226 (PDF pp. 225-227), Concussive printed p. 169 (PDF p. 170).",
+   "Minimum base Psy Rating 3.",
+   "Half Action, Challenging (+0) Willpower and range 10 metres x effective Psy Rating. A psychic bolt deals 1d10 + 2 + 2 x effective Psy Rating Explosive, Pen 0.",
+   "The existing 40K RPG calibration doubles damage dice and flat additions for 3.5e and preserves Armour and Toughness points. Fettered uses half base Psy Rating rounded up, with +5 to Focus per effective point."
+  ],
+  "omitted": [
+   "Unfettered and Push, their phenomena, Perils and actor-specific strength adjustments remain open.",
+   "Optional defender evasion and its reaction cost remain open. Eligibility to acquire this power is validated outside the encounter route.",
+   "Concussive (1) tests Toughness at -10 and causes one round of Stun per Degree of Failure. The independent Prone rule requires source-scale applied damage greater than effective Strength Bonus. Positive damage records this as unresolved while the mixed damage scale and Unnatural Strength inputs remain open. The source Stunned WS/BS modifier and GURPS Concussive remain open.",
+   "The standing location chart is used for varying armour. Original Focus-face reversal remains open."
+  ]
+ },
+ "wh40krp_psychic|Only War \u2014 Core Rulebook (WH40K Roleplay)|Spontaneous Combustion": {
+  "sha256": [
+   "68a136032c0a0ba9ca7dc4493be136f272dd5bab182e3c35a6157195129d7e8a"
+  ],
+  "tier": 5,
+  "kind": "psychic_focus",
+  "focus": {
+   "dice_per_pr": 0,
+   "dice": 1,
+   "bonus_per_pr": 2,
+   "bonus": 2,
+   "minimum_rating": 1,
+   "reach_per_pr": 20,
+   "focus_modifier": 10,
+   "action": "half",
+   "dos": "plus_one",
+   "shape": "single",
+   "damage_type": "energy",
+   "pen": 0,
+   "fatigue_pen": false,
+   "location": "rolled"
+  },
+  "gurps": {
+   "ability": "Psychic Focus [ADJUDICATED]",
+   "maneuver": "One Concentrate maneuver",
+   "roll": "Will with modifier floor((source difficulty + 5 x effective Psy Rating)/10). Use half base Psy Rating rounded up at Fettered strength.",
+   "damage": "1d+2 + 2 + 2 x Psy Rating Energy to the single struck target",
+   "defense": "Apply worn Armour Points and Toughness soak. Dodge and Flame ignition remain to be bound.",
+   "cost_status": "Source-equivalent advantage and ER pricing remain open."
+  },
+  "basis": [
+   "Rank 308. Only War Core Rulebook printed p. 234 (PDF p. 235), source-pinned private Codex text.",
+   "Only War Core Focus pp. 224-226 (PDF pp. 225-227), Flame printed p. 169 (PDF p. 170) and fire printed p. 266.",
+   "No listed prerequisite.",
+   "Half Action, Ordinary (+10) Willpower and range 20 metres x effective Psy Rating. One psychic bolt deals 1d10 + 2 + 2 x effective Psy Rating Energy, Pen 0.",
+   "The existing 40K RPG calibration doubles damage dice and flat additions for 3.5e and preserves Armour and Toughness points. Fettered uses half base Psy Rating rounded up, with +5 to Focus per effective point."
+  ],
+  "omitted": [
+   "Unfettered and Push, their phenomena, Perils and actor-specific strength adjustments remain open.",
+   "Optional defender evasion and its reaction cost remain open. Eligibility to acquire this power is validated outside the encounter route.",
+   "Flame requires Agility even when soak stops all damage. Ignition, ongoing fire, and the separate vehicle test remain open.",
+   "The standing location chart is used for varying armour. Original Focus-face reversal remains open."
   ]
  }
 }

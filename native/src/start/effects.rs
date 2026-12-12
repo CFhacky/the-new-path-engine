@@ -8,11 +8,11 @@
 
 use super::*;
 
-const OPS: [&str; 38] = [
+const OPS: [&str; 39] = [
     "reflect", "inspect_resistance", "substitute", "save_bonus", "purge", "hold", "release", "trip", "disarm",
     "dream_call", "guard", "adapt", "energy", "native_check", "quick_contest", "opposed", "heal", "mod",
     "restore", "recover", "profile", "pass", "reroll", "replace_ac", "dodge_ac", "concede", "check", "cancel",
-    "remove", "relocate", "summon", "dismiss", "area", "dot", "entangle", "test", "power_roll", "weapon_boon",
+    "remove", "relocate", "summon", "dismiss", "area", "dot", "entangle", "test", "power_roll", "weapon_boon", "frighten",
 ];
 const COMMON: [&str; 14] = [
     "reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl", "only", "except",
@@ -34,6 +34,7 @@ const DR_PROPERTIES: [&str; 12] = [
 /// abilities.EXTRA: the fields an op takes besides COMMON.
 fn extra(op: &str) -> &'static [&'static str] {
     match op {
+        "frighten" => &["radius"],
         "summon" => &["duration", "count", "concentration"],
         "weapon_boon" => &["kind", "value", "rounds", "level", "concentration", "hit_effect", "mind_affecting"],
         "area" => &["radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift", "seek"],
@@ -60,9 +61,9 @@ fn extra(op: &str) -> &'static [&'static str] {
             "ability_terms", "sb_damage", "contact", "flurry_slots", "power_category", "best_pair", "precision",
             "precision_when", "bypass_electric", "accuracy", "dice", "bonus", "critical", "multiplier", "offsets",
             "declare", "primary", "fatigue_exempt", "max_range", "close_range", "riders", "crit_riders", "ray_cl",
-            "damage_kind", "nonlethal_packets", "point_blank", "shoot_into_melee", "precise_shot", "deflectable",
+            "damage_kind", "cutting_wound", "nonlethal_packets", "point_blank", "shoot_into_melee", "precise_shot", "deflectable",
             "ranged", "paid_slot", "extra_slots", "deceptive", "check_bonus", "nightmare", "scale", "fury",
-            "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "drop_lowest", "overcomes",
+            "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "primitive_pen_only", "drop_lowest", "proven", "stun_test", "snare", "overcomes",
             "enhancement", "armor_divisor", "aligned_dice", "extra_dice",
         ],
         "check" => &["modifier", "effects"],
@@ -757,6 +758,28 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
         integer(v, 1, 10)?;
         require(!e.has("check_bonus") && !truthy(e, "best_pair"), "dropped dice need an ordinary damage roll")?;
     }
+    if let Some(v) = e.get("proven") {
+        integer(v, 1, 10)?;
+        require(!e.has("check_bonus") && !truthy(e, "best_pair"), "proven dice need an ordinary damage roll")?;
+    }
+    if let Some(stun) = e.get("stun_test") {
+        let named = py_set(stun, "stun_test")?;
+        require(
+            named.iter().any(|k| k.is_str("kind"))
+                && named.iter().any(|k| k.is_str("modifier"))
+                && named.iter().all(|k| k.is_str("kind") || k.is_str("modifier") || k.is_str("on_damage")),
+            "invalid stun_test",
+        )?;
+        require(
+            matches!(stun.get("kind").and_then(J::as_str), Some("shocking" | "concussive" | "psychic_scream_stun"))
+                && bool_or_absent(stun, "on_damage"),
+            "invalid stun_test",
+        )?;
+        integer(idx(stun, "modifier")?, -200, 0)?;
+    }
+    if let Some(v) = e.get("snare") {
+        integer(v, 0, 10000)?;
+    }
     if let Some(list) = e.get("overcomes") {
         // DR_BYPASS: the strike's declared DR properties.
         let ok = matches!(list, J::Arr(v) if !v.is_empty()
@@ -785,9 +808,14 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
         require(ok, "invalid armor divisor")?;
         require(!e.has("ray_cl") && !e.has("damage_kind"), "an armor divisor acts on DR; this profile skips it")?;
     }
-    if e.has("pen") || e.has("primitive") {
+    if e.has("pen") || e.has("primitive") || e.has("primitive_pen_only") {
         integer(e.get("pen").unwrap_or(&J::int(0)), 0, BIG)?;
         require(bool_or_absent(e, "primitive"), "primitive must be boolean")?;
+        if e.has("primitive_pen_only") {
+            require(matches!(e.get("primitive_pen_only"), Some(J::Bool(true)))
+                && truthy(e, "primitive") && e.get("pen").and_then(J::py_int).unwrap_or(0) > 0,
+                "Primitive-only Pen needs a Primitive weapon with positive Pen")?;
+        }
         require(
             !e.has("ray_cl") && !e.has("damage_kind"),
             "penetration and Primitive act on armour; this profile skips it",
@@ -795,6 +823,10 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
     }
     if let Some(kind) = e.get("damage_kind") {
         require(hashed(kind, &DAMAGE_KINDS, "damage_kind")?, "unsupported attack damage type")?;
+    }
+    if let Some(cutting) = e.get("cutting_wound") {
+        require(matches!(cutting, J::Bool(true)) && !e.has("damage_kind") && !e.has("ray_cl"),
+            "cutting wounds require a physical weapon packet")?;
     }
     if let Some(v) = e.get("ray_cl") {
         integer(v, 1, BIG)?;
@@ -967,6 +999,11 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
             "half requires a numeric saved effect",
         )?;
     }
+    if op == "frighten" {
+        require(keys(e).len() == 5 && is(e, "target", "other") && is(e, "save", "will") && e.has("dc"),
+                "invalid frightened burst")?;
+        integer(idx(e, "radius")?, 1, BIG)?;
+    }
     if op == "guard" {
         let ok = depth == 0
             && is_or_absent(e, "target", "self")
@@ -1121,6 +1158,14 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
         }
         if stat == "concealment" {
             integer(idx(e, "value")?, 1, 100)?;
+        }
+        if matches!(
+            stat,
+            "field_ranged_only" | "cannot_be_flanked" | "initiative_roll_twice"
+                | "max_hp" | "stun_resist" | "frenzied_no_parry" | "battle_rage"
+                | "reroll_miss_per_round"
+        ) {
+            integer(idx(e, "value")?, 1, BIG)?;
         }
         if let Some(label) = e.get("dr_bypass") {
             require(stat == "dr" && label.as_str().is_some_and(|s| !blank(s)), "invalid DR bypass label")?;
