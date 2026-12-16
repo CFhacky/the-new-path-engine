@@ -217,7 +217,10 @@ class KernelParity(unittest.TestCase):
             for key in converted():
                 card = cx.table_cache()[key]["rule"]
                 report = cx.compile_card(card, reviewed=True)
-                labels = list(card["abilities"])[:2]
+                # The attacks: the routine and the single attack (Fear, Terror
+                # and Ethereal are swift).
+                labels = [k for k in card.get("policy", card["abilities"])
+                          if card["abilities"][k].get("time") == "main"][:2]
                 for label in labels:
                     e = card["abilities"][label]["effects"][0]
                     with self.subTest(key=key, attack=label):
