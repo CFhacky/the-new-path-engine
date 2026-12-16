@@ -25,8 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python scripts/reference_audit.py --selftest
-      - run: python scripts/reference_audit.py
+      - run: python scripts/harvest/reference_audit.py --selftest
+      - run: python scripts/harvest/reference_audit.py
       - run: python codex/build_codex.py --selftest
       # The suite is split by file across four runners so it finishes in a
       # quarter of the time; together the shards run every test file once.
