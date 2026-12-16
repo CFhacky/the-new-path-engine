@@ -568,6 +568,8 @@ def wfrp_card(row, index, extra=None):
         "hd": hd,
         "saves": {"fort": poor + con, "ref": poor + dex, "will": poor + wis},
         "abilities": abilities,
+        # The attack routine (A) before the single attack.
+        "policy": list(abilities),
         "omitted": omitted + [f"Toughness Bonus {stats['t'] // 10} soak: folded into HP and Fort"],
         "notes": [f"body AP {ap} ({ap_basis})"],
     }
@@ -724,6 +726,18 @@ def wfb_tier(ws, s, t, wounds):
     return by_ws
 
 
+# Special rules the translator's "Special Rules -> Abilities" table ports.
+WFB_PORTED = {
+    "fear": "fear", "terror": "terror", "undead": "undead", "ethereal": "ethereal",
+    "regeneration": "regeneration", "killing blow": "killing blow",
+    "heroic killing blow": "killing blow", "frenzy": "frenzy",
+    "poisoned attacks": "poison", "magic resistance": "magic resistance",
+    "daemonic": "daemonic", "vampiric": "vampiric", "the hunger": "vampiric",
+    "the red thirst": "vampiric", "fly": "fly", "flying cavalry": "fly", "hover": "fly",
+    "immune to psychology": "immune", "unbreakable": "immune",
+}
+
+
 def tabletop_card(row, system):
     """(card, gaps, actor) for a Warhammer Fantasy Battle unit profile row,
     by the translator's "WFB PROFILE -> D&D 3.5e" tables. A 40K tabletop
@@ -770,9 +784,14 @@ def tabletop_card(row, system):
     nat = re.search(r"natural armour save of (\d)\s*\+", row.get("full") or "", re.I)
     if nat:
         natural_save = min(natural_save or 7, int(nat[1]))
+    # "Special Rules -> Abilities" (wargame-profile-conversion.md): the rules
+    # that table translates are carded below, not listed as omitted.
+    ported = set()
     for name, n in zip(names, low):
         base = re.sub(r"\s*[(:].*$", "", n)
-        if n.startswith("flaming attacks"):
+        if base in WFB_PORTED:
+            ported.add(WFB_PORTED[base])
+        elif n.startswith("flaming attacks"):
             kind = "fire"
         elif base in NAMED:
             omitted.append("special rule " + NAMED[base])
@@ -781,10 +800,6 @@ def tabletop_card(row, system):
                 n.startswith("frenzy") and system == "whfb")):
             # Listed in the source but not carded: say so rather than drop it.
             omitted.append(f"special rule {name}: not modelled")
-    if re.search(r"ward save", row.get("full") or "", re.I):
-        tag = "needs primitive: ward save (unmodifiable d6 save)"
-        omitted.append(tag)
-        gaps[tag] = gaps.get(tag, 0) + 1
     sv = re.match(r"^(\d)\+$", p.get("Sv", "") or "")
     armour = 2 * (7 - int(sv[1])) if sv else 0
     if p.get("Sv") and not sv:
@@ -801,7 +816,7 @@ def tabletop_card(row, system):
         if extra[k]:
             profile[k.lower()] = extra[k]
     scores = t.from_wfb(profile)
-    undead = any(n.startswith(("undead", "ethereal")) for n in low)
+    undead = bool(ported & {"undead", "ethereal"})
     if undead:
         # "Undead use the campaign convention: no CON, HP from d12 HD".
         scores.pop("con", None)
@@ -817,24 +832,52 @@ def tabletop_card(row, system):
     else:
         hp = max(1, int(hd * (die + con)))
     attack = wfb_attack(vals["WS"])
-    effect = dict(op="profile", accuracy=attack, dice=dice_for(0), bonus=smod,
+    cha = t.modifier(scores["cha"]) if "cha" in scores else 0
+    frenzy = "frenzy" in ported and system == "whfb"
+    # "Frenzy -> Rage-equivalent: +attacks/+STR, -AC": the barbarian's rage
+    # (+4 Strength, -2 AC) on top of the extra Attack, always on.
+    rage = 2 if frenzy else 0
+    effect = dict(op="profile", accuracy=attack + rage, dice=dice_for(0), bonus=smod + rage,
                   power_category="one_hand",
                   ability_terms=dict(attack="str", damage="str", halves=2))
     if kind:
         effect["damage_kind"] = kind
+    notes = []
+    if "killing blow" in ported:
+        # "Critical threat range increase + decapitation rider on nat 20":
+        # the threat range doubled (19-20) and x3 on the confirmed critical.
+        effect.update(critical=19, multiplier=3)
+        notes.append("Killing Blow interpreted as threat 19-20, x3 (no decapitation effect in the engine)")
+    if "poison" in ported:
+        # "Poison, Fort DC by tier, STR or CON damage": DC 10 + half HD + CON.
+        effect["on_hit"] = [dict(op="energy", kind="poison", target="other", save="fort",
+                                 dc=10 + hd // 2 + con, value="1d6")]
+        notes.append("Poisoned Attacks interpreted as 1d6 poison damage, Fort negates "
+                     "(the engine has no ability damage on a hit)")
+    if "vampiric" in ported and not kind:
+        # "HP drain on hit heals attacker".
+        effect["extra_dice"] = [dict(value="1d6", living=True, drain=True)]
     abilities = {"Hand Weapon": dict(time="main", effects=[effect])}
     if attacks > 1:
         abilities = {f"Hand Weapon ({attacks} attacks)": dict(
             time="main", full_round=True, effects=[dict(effect, offsets=[0] * attacks)]),
             **abilities}
     natural, dr = WFB_TOUGHNESS.get(min(vals["T"], 8), (0, 0))
-    if vals["T"] == 5 and not undead:
+    if vals["T"] == 5 and not (undead or "daemonic" in ported):
         dr = 0  # "consider DR 5/magic on undead/daemons"
+    if "daemonic" in ported:
+        dr = max(dr, 5)  # Daemonic is a 5+ ward save: "Ward Save 6+/5+/4+ -> DR x/-"
+    if ported & {"fear", "terror"}:
+        # "Fear aura, Will DC 10 + 1/2 HD + CHA (Terror: shaken -> frightened)".
+        abilities["Terror" if "terror" in ported else "Fear"] = dict(time="swift", effects=[dict(
+            op="frighten", target="other", radius=30, save="will", dc=10 + hd // 2 + cha)])
+        if "terror" not in ported:
+            notes.append("Fear interpreted as frightened on a failed save (the engine has no shaken)")
     ward = re.search(r"ward save\D{0,12}(\d)\s*\+", row.get("full") or "", re.I)
     if ward:
         # "Ward Save 6+/5+/4+ -> DR x/-; 4+ ward = DR 10/-": 5 a step.
         dr = max(dr, {6: 2, 5: 5, 4: 10}.get(int(ward[1]), 10 if int(ward[1]) < 4 else 0))
-    resist = any(n.startswith("magic resistance") for n in low)
+    resist = "magic resistance" in ported
     good_will = (extra["Ld"] or 7) >= 8
     card = {
         "system": "35",
@@ -846,19 +889,44 @@ def tabletop_card(row, system):
         "hp": hp,
         "hd": hd,
         "attributes": scores,
-        "ac": 10 + dex + natural + armour,
+        "ac": 10 + dex + natural + armour - rage,
         "touch": 10 + dex,
         "dr": dr,
         # "Magic Resistance -> SR = 10 + HD".
         "sr": 10 + hd if resist else 0,
-        "defense": 3 + (10 + attack) // 2,
+        # The hybrid parry is the GURPS one, 3 + skill / 2, and the table
+        # gives "GURPS weapon skill = (WS x 2) + 2": WS + 4.
+        "defense": vals["WS"] + 4,
         "initiative": dex,
         "bab": attack - smod,
         "saves": {"fort": hd // 3 + con, "ref": hd // 3 + dex,
                   "will": (2 + hd // 2 if good_will else hd // 3) + wis},
         "abilities": abilities,
+        # The attack routine (A) before the single attack.
+        "policy": list(abilities),
         "omitted": omitted,
-        "notes": [f"tier {tier} by the WFB calibration anchors"],
+        "notes": [f"tier {tier} by the WFB calibration anchors", *notes],
         "wfb_profile": dict(profile, ws=vals["WS"], w=vals["W"], a=vals["A"]),
     }
-    return card, gaps, dict(speed=WFB_MOVE[max(1, min(10, extra["M"] or 4))])
+    actor = dict(speed=WFB_MOVE[max(1, min(10, extra["M"] or 4))])
+    if undead:
+        # "Undead -> Immune mind-affecting/fear; destroyed at 0".
+        card["type"] = dict(type="undead", subtypes=["incorporeal"] if "ethereal" in ported else [])
+        card["effect_immunities"] = ["mind_affecting", "fear"]
+    elif ported & {"immune", "frenzy", "fear", "terror"}:
+        # Immune to Psychology (Frenzy grants it); a model that causes Fear
+        # or Terror is itself immune to it (WFB 8th rulebook, Fear).
+        card["effect_immunities"] = ["fear"]
+    if "regeneration" in ported:
+        # "Fast healing 5-15 by tier; bypassed by fire".
+        actor["regeneration"] = 15 if tier <= 2 else 10 if tier == 3 else 5
+        card["notes"].append("Regeneration is not bypassed by fire here (the engine's regeneration has no bypass)")
+    if "fly" in ported:
+        actor["fly"] = 60  # a flyer moves 10 on the tabletop: the M 8+ row's top
+    if "ethereal" in ported:
+        # "Incorporeal subtype; magic to hit": the incorporeal 50% miss chance.
+        card["abilities"]["Ethereal"] = dict(time="swift", effects=[dict(
+            op="mod", stat="concealment", value=50, until="encounter", group="wfb.ethereal")])
+        card["notes"].append("Ethereal interpreted as the incorporeal 50% miss chance against every attack")
+        card["policy"] = list(card["abilities"])
+    return card, gaps, actor
