@@ -7842,488 +7842,126 @@
   "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Dreadnought": {
    "edition": "wh40k",
    "fields_sha256": "bdbd9b28cfaace842cbf2f6b8478e15770eb7d2b7d3c375826800bed527c406d",
-   "gap": "needs primitive: vehicle armour facings (no T or W)",
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
    "rule": null,
    "sha256": "aa8d33a3dee323ad5c12f2d8e93feea1896077a36ab411288c14adee7630e3c6"
   },
   "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Land Speeder": {
    "edition": "wh40k",
    "fields_sha256": "108802d5cfdd8dd5d6faac5d71310f31069b379465fa99faf52cf145964207ce",
-   "gap": "needs primitive: vehicle armour facings (no T or W)",
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
    "rule": null,
    "sha256": "16e3ae450eedf9a33fab793b3533906100bb30a3252ac6e5117ec6e0b5c0691f"
   },
   "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Razorback": {
    "edition": "wh40k",
    "fields_sha256": "64b03f226d37ae2433cecd1258058a5038bf4bb4a609c3df2d5a4ba05722cc6c",
-   "gap": "needs primitive: vehicle armour facings (no T or W)",
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
    "rule": null,
    "sha256": "09ad6aeced74477c756b6318109ac951fd62dcc9d510124521963b5651c09fed"
   },
   "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Space Marine": {
-   "actor": {
-    "speed": 30
-   },
    "edition": "wh40k",
    "fields_sha256": "f09a04d01ef0b516e2540e37aa13f89b180e107624bc1ae7d780d3e8df6ef592",
-   "fighter": "space-marine-wh40k",
-   "kind": "creature",
-   "rule": {
-    "abilities": {
-     "Hand Weapon": {
-      "effects": [
-       {
-        "accuracy": 4,
-        "bonus": 1,
-        "dice": "1d8",
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "time": "main"
-     }
-    },
-    "ac": 19,
-    "bab": 3,
-    "defense": 9,
-    "dr": 0,
-    "hp": 65,
-    "initiative": 1,
-    "name": "Space Marine",
-    "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
-    ],
-    "omitted": [
-     "40K profile has no M: fixture speed 30 ft",
-     "wargear: 40K profiles list no weapons; ranged attacks not carded",
-     "special rules and troop type are not carded"
-    ],
-    "reviewed": true,
-    "saves": {
-     "fort": 2,
-     "ref": 2,
-     "will": 6
-    },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
-    "sr": 0,
-    "status": "WH40K profile conversion",
-    "system": "35",
-    "touch": 11
-   },
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
+   "rule": null,
    "sha256": "598db6782d01ee9a7194a1c7be747e38b2172c3ba094b4f7b2272d63f93576ad"
   },
   "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Vindicator": {
    "edition": "wh40k",
    "fields_sha256": "40edcb46081c4cf49ab3e2a3220e1f151684b94d03bd185f0e1100ba9c5175f4",
-   "gap": "needs primitive: vehicle armour facings (no T or W)",
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
    "rule": null,
    "sha256": "f6cb312f3e13e37b26d5b1ee9c33ab1ae4a99dccd9de44fcabbdf8b00da2aa5a"
   },
   "wh40k_wargame|Blood Angels - 2007 - 5th Edition|Whirlwind": {
    "edition": "wh40k",
    "fields_sha256": "64b03f226d37ae2433cecd1258058a5038bf4bb4a609c3df2d5a4ba05722cc6c",
-   "gap": "needs primitive: vehicle armour facings (no T or W)",
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
    "rule": null,
    "sha256": "b4613576416ee6fc0c6f1323d534611beba0481e9bf776e5877d24adf4d5d4ca"
   },
   "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|Beastman": {
    "edition": "wh40k",
    "fields_sha256": "b44793f44e76c9fac503c4872418fff07225bed3b3d496fbbf4bf5195acbe8d0",
-   "gap": "source: unlabelled profile columns (not the nine of M to Ld)",
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
    "rule": null,
    "sha256": "d7d250f1881fffb2c1eb5c10c4915fe2be16bc47f0972fc5214b6230910190a1"
   },
   "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|Dark Reaper": {
-   "actor": {
-    "speed": 30
-   },
    "edition": "wh40k",
    "fields_sha256": "b0771a8c90f447c271549c6553ff232b19f24bbee493b7d4ff3e2d6174bc1bcd",
-   "fighter": "dark-reaper-wh40k",
-   "kind": "creature",
-   "rule": {
-    "abilities": {
-     "Hand Weapon": {
-      "effects": [
-       {
-        "accuracy": 3,
-        "bonus": 0,
-        "dice": "1d8",
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "time": "main"
-     }
-    },
-    "ac": 11,
-    "bab": 3,
-    "defense": 9,
-    "dr": 0,
-    "hp": 55,
-    "initiative": 1,
-    "name": "Dark Reaper",
-    "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
-    ],
-    "omitted": [
-     "wargear: 40K profiles list no weapons; ranged attacks not carded",
-     "special rules and troop type are not carded"
-    ],
-    "reviewed": true,
-    "saves": {
-     "fort": 1,
-     "ref": 2,
-     "will": 7
-    },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
-    "sr": 0,
-    "status": "WH40K profile conversion",
-    "system": "35",
-    "touch": 11
-   },
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
+   "rule": null,
    "sha256": "3a963d3846afdbba106bcf9b7b141dd34d9e01b73301ce2fbdda4a2bac3ce3cd"
   },
   "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|Harlequ~n": {
-   "actor": {
-    "speed": 45
-   },
    "edition": "wh40k",
    "fields_sha256": "ced5ea29dda549fca5738292f97e83aba4a19fa585d2ba52473a42abfd3548d3",
-   "fighter": "harlequ-n-wh40k",
-   "kind": "creature",
-   "rule": {
-    "abilities": {
-     "Hand Weapon": {
-      "effects": [
-       {
-        "accuracy": 5,
-        "bonus": 0,
-        "dice": "1d8",
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "time": "main"
-     }
-    },
-    "ac": 14,
-    "bab": 5,
-    "defense": 10,
-    "dr": 0,
-    "hp": 55,
-    "initiative": 4,
-    "name": "Harlequ~n",
-    "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
-    ],
-    "omitted": [
-     "wargear: 40K profiles list no weapons; ranged attacks not carded",
-     "special rules and troop type are not carded"
-    ],
-    "reviewed": true,
-    "saves": {
-     "fort": 1,
-     "ref": 5,
-     "will": 8
-    },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
-    "sr": 0,
-    "status": "WH40K profile conversion",
-    "system": "35",
-    "touch": 14
-   },
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
+   "rule": null,
    "sha256": "f976ac2ac0e05d1a1d874da20a2ff982f4d07c73fec673cda29aabe8c317b5ce"
   },
   "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|Hound": {
-   "actor": {
-    "speed": 45
-   },
    "edition": "wh40k",
    "fields_sha256": "73f7207c06a52d087dea32b8fb1853d7c8e251c6c32cedb3b1decfdc3a32feae",
-   "fighter": "hound-wh40k",
-   "kind": "creature",
-   "rule": {
-    "abilities": {
-     "Hand Weapon": {
-      "effects": [
-       {
-        "accuracy": 4,
-        "bonus": 1,
-        "dice": "1d8",
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "time": "main"
-     },
-     "Hand Weapon (2 attacks)": {
-      "effects": [
-       {
-        "accuracy": 4,
-        "bonus": 1,
-        "dice": "1d8",
-        "offsets": [
-         0,
-         0
-        ],
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "full_round": true,
-      "time": "main"
-     }
-    },
-    "ac": 11,
-    "bab": 3,
-    "defense": 9,
-    "dr": 0,
-    "hp": 65,
-    "initiative": 1,
-    "name": "Hound",
-    "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
-    ],
-    "omitted": [
-     "wargear: 40K profiles list no weapons; ranged attacks not carded",
-     "special rules and troop type are not carded"
-    ],
-    "reviewed": true,
-    "saves": {
-     "fort": 2,
-     "ref": 2,
-     "will": 4
-    },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
-    "sr": 0,
-    "status": "WH40K profile conversion",
-    "system": "35",
-    "touch": 11
-   },
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
+   "rule": null,
    "sha256": "bfd9b73474500d521958be4480c8746dbc49552c08ff67a5c49ecebadf16159d"
   },
   "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|N0b": {
-   "actor": {
-    "speed": 30
-   },
    "edition": "wh40k",
    "fields_sha256": "69b0dc1bbf04d6379709ccbb145dfede2def05e6e129d5713a38a0ca7f283982",
-   "fighter": "n0b-wh40k",
-   "kind": "creature",
-   "rule": {
-    "abilities": {
-     "Hand Weapon": {
-      "effects": [
-       {
-        "accuracy": 3,
-        "bonus": 0,
-        "dice": "1d8",
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "time": "main"
-     }
-    },
-    "ac": 10,
-    "bab": 3,
-    "defense": 9,
-    "dr": 0,
-    "hp": 65,
-    "initiative": 0,
-    "name": "N0b",
-    "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
-    ],
-    "omitted": [
-     "wargear: 40K profiles list no weapons; ranged attacks not carded",
-     "special rules and troop type are not carded"
-    ],
-    "reviewed": true,
-    "saves": {
-     "fort": 2,
-     "ref": 1,
-     "will": 6
-    },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
-    "sr": 0,
-    "status": "WH40K profile conversion",
-    "system": "35",
-    "touch": 10
-   },
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
+   "rule": null,
    "sha256": "a603abeac246cb422edd27761be9574e8e55dd9d2e75d409e4a70260953dd884"
   },
   "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|Ork": {
    "edition": "wh40k",
    "fields_sha256": "7fa4c603a9ca659930f53475f8b0039a1073578ef418e3f1afc56d45a58ae326",
-   "gap": "source: unlabelled profile columns (not the nine of M to Ld)",
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
    "rule": null,
    "sha256": "5dcb2d3a3d14c211f76f256609cc68fc091360127d826ffe5eb07cc42ae3041d"
   },
   "wh40k_wargame|Codex Imperialis - 1993 - 2nd Edition|Warboss": {
-   "actor": {
-    "speed": 30
-   },
    "edition": "wh40k",
    "fields_sha256": "8b1e0e3f9b0fbdf2bbc5cc143c47be9e0eae44d3ea5f7a57524e7ed8b8e47c3d",
-   "fighter": "warboss-wh40k",
-   "kind": "creature",
-   "rule": {
-    "abilities": {
-     "Hand Weapon": {
-      "effects": [
-       {
-        "accuracy": 8,
-        "bonus": 1,
-        "dice": "1d8",
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "time": "main"
-     },
-     "Hand Weapon (3 attacks)": {
-      "effects": [
-       {
-        "accuracy": 8,
-        "bonus": 1,
-        "dice": "1d8",
-        "offsets": [
-         0,
-         0,
-         0
-        ],
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "full_round": true,
-      "time": "main"
-     }
-    },
-    "ac": 12,
-    "bab": 7,
-    "defense": 11,
-    "dr": 0,
-    "hp": 225,
-    "initiative": 2,
-    "name": "Warboss",
-    "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
-    ],
-    "omitted": [
-     "wargear: 40K profiles list no weapons; ranged attacks not carded",
-     "special rules and troop type are not carded"
-    ],
-    "reviewed": true,
-    "saves": {
-     "fort": 4,
-     "ref": 4,
-     "will": 8
-    },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
-    "sr": 0,
-    "status": "WH40K profile conversion",
-    "system": "35",
-    "touch": 12
-   },
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
+   "rule": null,
    "sha256": "0866accdbfb9c217bc0c6c00ea3d8e8b820d11fecc2c915804f89eabc6cac28d"
   },
   "wh40k_wargame|Space Marines - 2008 - 5th Edition|Predator": {
    "edition": "wh40k",
    "fields_sha256": "40edcb46081c4cf49ab3e2a3220e1f151684b94d03bd185f0e1100ba9c5175f4",
-   "gap": "needs primitive: vehicle armour facings (no T or W)",
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
    "rule": null,
    "sha256": "4c820f8c4408c6deeb389ad26a2f04b163d724559d829324755745860315f928"
   },
   "wh40k_wargame|Space Marines - 2008 - 5th Edition|Razorback": {
    "edition": "wh40k",
    "fields_sha256": "64b03f226d37ae2433cecd1258058a5038bf4bb4a609c3df2d5a4ba05722cc6c",
-   "gap": "needs primitive: vehicle armour facings (no T or W)",
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
    "rule": null,
    "sha256": "5a335a6fc251cc6ddebc65b6b03f7ae68fabb0c2f651f59735862bf17644b0a5"
   },
   "wh40k_wargame|Space Marines - 2008 - 5th Edition|Space Marine Sgt": {
-   "actor": {
-    "speed": 30
-   },
    "edition": "wh40k",
    "fields_sha256": "e2ac015fd28bc2c041fc236e153f117ead723f613ceeb8d69157ed62549d86ce",
-   "fighter": "space-marine-sgt-wh40k",
-   "kind": "creature",
-   "rule": {
-    "abilities": {
-     "Hand Weapon": {
-      "effects": [
-       {
-        "accuracy": 4,
-        "bonus": 1,
-        "dice": "1d8",
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "time": "main"
-     },
-     "Hand Weapon (2 attacks)": {
-      "effects": [
-       {
-        "accuracy": 4,
-        "bonus": 1,
-        "dice": "1d8",
-        "offsets": [
-         0,
-         0
-        ],
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "full_round": true,
-      "time": "main"
-     }
-    },
-    "ac": 19,
-    "bab": 3,
-    "defense": 9,
-    "dr": 0,
-    "hp": 65,
-    "initiative": 1,
-    "name": "Space Marine Sgt",
-    "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
-    ],
-    "omitted": [
-     "40K profile has no M: fixture speed 30 ft",
-     "wargear: 40K profiles list no weapons; ranged attacks not carded",
-     "special rules and troop type are not carded"
-    ],
-    "reviewed": true,
-    "saves": {
-     "fort": 2,
-     "ref": 2,
-     "will": 7
-    },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
-    "sr": 0,
-    "status": "WH40K profile conversion",
-    "system": "35",
-    "touch": 11
-   },
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
+   "rule": null,
    "sha256": "11ef8baac284d4f8981889d6b438c35520e9d2c48542501e07354c16b0b2d795"
   },
   "wh40k_wargame|Space Marines - 2008 - 5th Edition|Vindicator": {
    "edition": "wh40k",
    "fields_sha256": "40edcb46081c4cf49ab3e2a3220e1f151684b94d03bd185f0e1100ba9c5175f4",
-   "gap": "needs primitive: vehicle armour facings (no T or W)",
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
    "rule": null,
    "sha256": "127e4026374936dca2f5191d76fa4a5d91b5166be9a7879b2663d0194fe84af3"
   },
   "wh40k_wargame|Space Marines - 2008 - 5th Edition|Whirlwind": {
    "edition": "wh40k",
    "fields_sha256": "64b03f226d37ae2433cecd1258058a5038bf4bb4a609c3df2d5a4ba05722cc6c",
-   "gap": "needs primitive: vehicle armour facings (no T or W)",
+   "gap": "source: 40K tabletop profile is not a conversion source; convert the unit's FFG roleplay stat block",
    "rule": null,
    "sha256": "c861ed46da5b86295745525dc5486924287cb6a4156d99acd23b182a84a8080b"
   },
@@ -8336,7 +7974,7 @@
   },
   "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Bloodhunter": {
    "actor": {
-    "speed": 40
+    "speed": 35
    },
    "edition": "whfb",
    "fields_sha256": "92e554b89805bacd0d0eba6f2aebd2aeaca90db8c9f1e8faf9d439c1e277a628",
@@ -8347,8 +7985,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 6,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -8359,8 +8002,13 @@
      "Hand Weapon (2 attacks)": {
       "effects": [
        {
-        "accuracy": 6,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -8375,36 +8023,53 @@
      }
     },
     "ac": 11,
-    "bab": 5,
-    "defense": 10,
+    "attributes": {
+     "cha": 12,
+     "con": 11,
+     "dex": 13,
+     "str": 17,
+     "wis": 12
+    },
+    "bab": 7,
+    "defense": 13,
     "dr": 0,
-    "hp": 55,
+    "hd": 7,
+    "hp": 31,
     "initiative": 1,
     "name": "Bloodhunter",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 1,
-     "ref": 2,
-     "will": 5
+     "fort": 2,
+     "ref": 3,
+     "will": 3
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 2,
+     "i": 4,
+     "ld": 7,
+     "s": 4,
+     "t": 3,
+     "w": 1,
+     "ws": 5
+    }
    },
    "sha256": "04dbd274a3298b36b079b498f60d615ff73713398ea4f2c38eeb19e2fee841a1"
   },
   "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Bloodreaper": {
    "actor": {
-    "speed": 40
+    "speed": 35
    },
    "edition": "whfb",
    "fields_sha256": "68bce335842f0221ad84e6a7de5ca17ed915cfa97004cc2c099fb36ab1614492",
@@ -8415,8 +8080,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 6,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -8427,8 +8097,13 @@
      "Hand Weapon (2 attacks)": {
       "effects": [
        {
-        "accuracy": 6,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -8443,30 +8118,47 @@
      }
     },
     "ac": 11,
-    "bab": 5,
-    "defense": 10,
+    "attributes": {
+     "cha": 12,
+     "con": 11,
+     "dex": 13,
+     "str": 17,
+     "wis": 12
+    },
+    "bab": 7,
+    "defense": 13,
     "dr": 0,
-    "hp": 55,
+    "hd": 7,
+    "hp": 31,
     "initiative": 1,
     "name": "Bloodreaper",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 1,
-     "ref": 2,
-     "will": 5
+     "fort": 2,
+     "ref": 3,
+     "will": 3
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 2,
+     "i": 4,
+     "ld": 7,
+     "s": 4,
+     "t": 3,
+     "w": 1,
+     "ws": 5
+    }
    },
    "sha256": "81fc825ea9df9eacc506a1e56b49b0bb54620ea1d4e99f1a35bfce243dc3a3c0"
   },
@@ -8483,8 +8175,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 2,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -8494,36 +8191,53 @@
      }
     },
     "ac": 11,
+    "attributes": {
+     "cha": 1,
+     "con": 11,
+     "dex": 13,
+     "str": 17,
+     "wis": 1
+    },
     "bab": 1,
-    "defense": 8,
+    "defense": 10,
     "dr": 0,
-    "hp": 55,
+    "hd": 2,
+    "hp": 9,
     "initiative": 1,
     "name": "Chaos Fury",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
      "fort": 0,
      "ref": 1,
-     "will": -1
+     "will": -5
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 1,
+     "i": 4,
+     "ld": 2,
+     "s": 4,
+     "t": 3,
+     "w": 1,
+     "ws": 3
+    }
    },
    "sha256": "8c4b471599b061ff06dabe6598685dbdc33bd2224ebdea6734351562d6c9dfd9"
   },
   "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Daemon Prince": {
    "actor": {
-    "speed": 60
+    "speed": 50
    },
    "edition": "whfb",
    "fields_sha256": "fcc4be5210beeb6dbd28ca8ad2572c39457b553ea205a03c88cb18e4320f9b1c",
@@ -8534,8 +8248,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 16,
-        "bonus": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 28,
+        "bonus": 7,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -8546,12 +8265,120 @@
      "Hand Weapon (5 attacks)": {
       "effects": [
        {
-        "accuracy": 16,
-        "bonus": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 28,
+        "bonus": 7,
         "dice": "1d8",
         "offsets": [
          0,
          0,
+         0,
+         0,
+         0
+        ],
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     }
+    },
+    "ac": 20,
+    "attributes": {
+     "cha": 17,
+     "con": 19,
+     "dex": 22,
+     "str": 25,
+     "wis": 17
+    },
+    "bab": 21,
+    "defense": 22,
+    "dr": 0,
+    "hd": 22,
+    "hp": 366,
+    "initiative": 6,
+    "name": "Daemon Prince",
+    "notes": [
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 1 by the WFB calibration anchors"
+    ],
+    "omitted": [
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 11,
+     "ref": 13,
+     "will": 16
+    },
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "sr": 0,
+    "status": "WHFB 8th profile conversion",
+    "system": "35",
+    "touch": 16,
+    "wfb_profile": {
+     "a": 5,
+     "i": 8,
+     "ld": 9,
+     "s": 6,
+     "t": 5,
+     "w": 4,
+     "ws": 9
+    }
+   },
+   "sha256": "b4af91594901e47b9c694d235ae7ee71ee18028e2be4f8a7b1cfd344b9a3af55"
+  },
+  "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Daemonette Crew": {
+   "edition": "whfb",
+   "fields_sha256": "1158f97adb3f0bdec952e31c01418b9d79f180a4e22c00643c2f9d0f5a4ab6cb",
+   "gap": "needs primitive: random or variable T: -",
+   "rule": null,
+   "sha256": "73049839093f8dee08e3122da8cf1d93ec9bd9f22180c5629826634acd562bba"
+  },
+  "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Fiend of Slaanesh": {
+   "actor": {
+    "speed": 60
+   },
+   "edition": "whfb",
+   "fields_sha256": "edcae4decfaa3b2f93c0fe99b0abad5a2e93cb107d83d257dc3bc7fb06da1e5f",
+   "fighter": "fiend-of-slaanesh-whfb",
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Hand Weapon": {
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 3,
+        "dice": "1d8",
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "time": "main"
+     },
+     "Hand Weapon (3 attacks)": {
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 3,
+        "dice": "1d8",
+        "offsets": [
          0,
          0,
          0
@@ -8565,112 +8392,53 @@
      }
     },
     "ac": 15,
-    "bab": 13,
-    "defense": 14,
-    "dr": 0,
-    "hp": 300,
-    "initiative": 5,
-    "name": "Daemon Prince",
-    "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
-    ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
-    ],
-    "reviewed": true,
-    "saves": {
-     "fort": 6,
-     "ref": 9,
-     "will": 10
+    "attributes": {
+     "cha": 12,
+     "con": 15,
+     "dex": 17,
+     "str": 17,
+     "wis": 12
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
-    "sr": 0,
-    "status": "WHFB 8th profile conversion",
-    "system": "35",
-    "touch": 15
-   },
-   "sha256": "b4af91594901e47b9c694d235ae7ee71ee18028e2be4f8a7b1cfd344b9a3af55"
-  },
-  "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Daemonette Crew": {
-   "edition": "whfb",
-   "fields_sha256": "1158f97adb3f0bdec952e31c01418b9d79f180a4e22c00643c2f9d0f5a4ab6cb",
-   "gap": "needs primitive: combined crew/chariot/mount profile ('-' for T: the value comes from another part of the model)",
-   "rule": null,
-   "sha256": "73049839093f8dee08e3122da8cf1d93ec9bd9f22180c5629826634acd562bba"
-  },
-  "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Fiend of Slaanesh": {
-   "actor": {
-    "speed": 75
-   },
-   "edition": "whfb",
-   "fields_sha256": "edcae4decfaa3b2f93c0fe99b0abad5a2e93cb107d83d257dc3bc7fb06da1e5f",
-   "fighter": "fiend-of-slaanesh-whfb",
-   "kind": "creature",
-   "rule": {
-    "abilities": {
-     "Hand Weapon": {
-      "effects": [
-       {
-        "accuracy": 4,
-        "bonus": 1,
-        "dice": "1d8",
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "time": "main"
-     },
-     "Hand Weapon (3 attacks)": {
-      "effects": [
-       {
-        "accuracy": 4,
-        "bonus": 1,
-        "dice": "1d8",
-        "offsets": [
-         0,
-         0,
-         0
-        ],
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "full_round": true,
-      "time": "main"
-     }
-    },
-    "ac": 13,
-    "bab": 3,
-    "defense": 9,
+    "bab": 4,
+    "defense": 11,
     "dr": 0,
-    "hp": 195,
+    "hd": 7,
+    "hp": 45,
     "initiative": 3,
     "name": "Fiend of Slaanesh",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
-     "ref": 4,
-     "will": 5
+     "fort": 4,
+     "ref": 5,
+     "will": 3
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 13
+    "touch": 13,
+    "wfb_profile": {
+     "a": 3,
+     "i": 6,
+     "ld": 7,
+     "s": 4,
+     "t": 4,
+     "w": 3,
+     "ws": 4
+    }
    },
    "sha256": "9c32f05344a0cd93f40fe21c979028fc2f1236578d0bb0b8b4e6c1a28a7dfbd6"
   },
   "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Flamer": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "292978dd76bc1dd0515b7e940b1a1d4d6a9018988bf3481e7b8f30e1bc460b7e",
@@ -8681,8 +8449,13 @@
      "Hand Weapon": {
       "effects": [
        {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
         "accuracy": 1,
-        "bonus": 1,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -8693,79 +8466,15 @@
      "Hand Weapon (2 attacks)": {
       "effects": [
        {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
         "accuracy": 1,
-        "bonus": 1,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
-         0,
-         0
-        ],
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "full_round": true,
-      "time": "main"
-     }
-    },
-    "ac": 11,
-    "bab": 0,
-    "defense": 7,
-    "dr": 0,
-    "hp": 130,
-    "initiative": 1,
-    "name": "Flamer",
-    "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
-    ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
-    ],
-    "reviewed": true,
-    "saves": {
-     "fort": 1,
-     "ref": 1,
-     "will": 4
-    },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
-    "sr": 0,
-    "status": "WHFB 8th profile conversion",
-    "system": "35",
-    "touch": 11
-   },
-   "sha256": "270f56d54af6fdd538b1bb282c9980aa78ad7b6fe46ef4acaf2665ba9318b850"
-  },
-  "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Herald of Khorne": {
-   "actor": {
-    "speed": 40
-   },
-   "edition": "whfb",
-   "fields_sha256": "65878006d40b300146f9a38503d573c2f6c1269e086eb8bb284e7dca913cc336",
-   "fighter": "herald-of-khorne-whfb",
-   "kind": "creature",
-   "rule": {
-    "abilities": {
-     "Hand Weapon": {
-      "effects": [
-       {
-        "accuracy": 11,
-        "bonus": 2,
-        "dice": "1d8",
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "time": "main"
-     },
-     "Hand Weapon (3 attacks)": {
-      "effects": [
-       {
-        "accuracy": 11,
-        "bonus": 2,
-        "dice": "1d8",
-        "offsets": [
-         0,
          0,
          0
         ],
@@ -8778,36 +8487,149 @@
      }
     },
     "ac": 13,
-    "bab": 9,
-    "defense": 12,
+    "attributes": {
+     "cha": 12,
+     "con": 15,
+     "dex": 13,
+     "str": 17,
+     "wis": 12
+    },
+    "bab": -2,
+    "defense": 8,
     "dr": 0,
-    "hp": 130,
-    "initiative": 3,
-    "name": "Herald of Khorne",
+    "hd": 2,
+    "hp": 13,
+    "initiative": 1,
+    "name": "Flamer",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 4,
-     "ref": 6,
-     "will": 8
+     "fort": 2,
+     "ref": 1,
+     "will": 1
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 13
+    "touch": 11,
+    "wfb_profile": {
+     "a": 2,
+     "i": 4,
+     "ld": 7,
+     "s": 4,
+     "t": 4,
+     "w": 2,
+     "ws": 2
+    }
+   },
+   "sha256": "270f56d54af6fdd538b1bb282c9980aa78ad7b6fe46ef4acaf2665ba9318b850"
+  },
+  "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Herald of Khorne": {
+   "actor": {
+    "speed": 35
+   },
+   "edition": "whfb",
+   "fields_sha256": "65878006d40b300146f9a38503d573c2f6c1269e086eb8bb284e7dca913cc336",
+   "fighter": "herald-of-khorne-whfb",
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Hand Weapon": {
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 5,
+        "dice": "1d8",
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "time": "main"
+     },
+     "Hand Weapon (3 attacks)": {
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 5,
+        "dice": "1d8",
+        "offsets": [
+         0,
+         0,
+         0
+        ],
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     }
+    },
+    "ac": 15,
+    "attributes": {
+     "cha": 14,
+     "con": 15,
+     "dex": 17,
+     "str": 21,
+     "wis": 14
+    },
+    "bab": 13,
+    "defense": 17,
+    "dr": 0,
+    "hd": 14,
+    "hp": 213,
+    "initiative": 3,
+    "name": "Herald of Khorne",
+    "notes": [
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 2 by the WFB calibration anchors"
+    ],
+    "omitted": [
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 6,
+     "ref": 7,
+     "will": 11
+    },
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "sr": 0,
+    "status": "WHFB 8th profile conversion",
+    "system": "35",
+    "touch": 13,
+    "wfb_profile": {
+     "a": 3,
+     "i": 6,
+     "ld": 8,
+     "s": 5,
+     "t": 4,
+     "w": 2,
+     "ws": 7
+    }
    },
    "sha256": "d6d7c438de97bc58297738a4baf9fea169dfb39391053d60691a5f6c46437b26"
   },
   "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Herald of Slaanesh": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "03a5f1d2d09116ee3f80ef100b43b04b31a2d013bba28452eed4fa35ba4fe716",
@@ -8818,8 +8640,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 10,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -8830,8 +8657,13 @@
      "Hand Weapon (4 attacks)": {
       "effects": [
        {
-        "accuracy": 10,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -8848,30 +8680,47 @@
      }
     },
     "ac": 14,
-    "bab": 9,
-    "defense": 12,
+    "attributes": {
+     "cha": 14,
+     "con": 11,
+     "dex": 19,
+     "str": 17,
+     "wis": 14
+    },
+    "bab": 15,
+    "defense": 17,
     "dr": 0,
-    "hp": 110,
+    "hd": 14,
+    "hp": 213,
     "initiative": 4,
     "name": "Herald of Slaanesh",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 2 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 3,
-     "ref": 7,
-     "will": 8
+     "fort": 4,
+     "ref": 8,
+     "will": 11
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 14
+    "touch": 14,
+    "wfb_profile": {
+     "a": 4,
+     "i": 7,
+     "ld": 8,
+     "s": 4,
+     "t": 3,
+     "w": 2,
+     "ws": 7
+    }
    },
    "sha256": "bba7fbb5563f636e43157c8aaed11240dd2968327445e2defe35c68654d814e5"
   },
@@ -8888,7 +8737,12 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
@@ -8900,7 +8754,12 @@
      "Hand Weapon (2 attacks)": {
       "effects": [
        {
-        "accuracy": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
         "bonus": 0,
         "dice": "1d8",
         "offsets": [
@@ -8916,36 +8775,53 @@
      }
     },
     "ac": 10,
-    "bab": 1,
-    "defense": 8,
+    "attributes": {
+     "cha": 14,
+     "con": 11,
+     "dex": 11,
+     "str": 10,
+     "wis": 14
+    },
+    "bab": 4,
+    "defense": 10,
     "dr": 0,
-    "hp": 110,
+    "hd": 3,
+    "hp": 13,
     "initiative": 0,
     "name": "Herald of Tzeentch",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 0,
-     "ref": 0,
+     "fort": 1,
+     "ref": 1,
      "will": 5
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 10
+    "touch": 10,
+    "wfb_profile": {
+     "a": 2,
+     "i": 3,
+     "ld": 8,
+     "s": 3,
+     "t": 3,
+     "w": 2,
+     "ws": 3
+    }
    },
    "sha256": "636b7a5b113937968b1d07490df89b0971872b55923ae3730cbb6ceb9399b5d6"
   },
   "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Juggernaut": {
    "actor": {
-    "speed": 55
+    "speed": 45
    },
    "edition": "whfb",
    "fields_sha256": "e3055262678c0bcb81317435a1ad34d4272ad94828e8ad52e6d14c8a920c3282",
@@ -8956,8 +8832,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 7,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 5,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -8968,8 +8849,13 @@
      "Hand Weapon (3 attacks)": {
       "effects": [
        {
-        "accuracy": 7,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 5,
         "dice": "1d8",
         "offsets": [
          0,
@@ -8984,31 +8870,48 @@
       "time": "main"
      }
     },
-    "ac": 9,
+    "ac": 11,
+    "attributes": {
+     "cha": 12,
+     "con": 15,
+     "dex": 9,
+     "str": 21,
+     "wis": 12
+    },
     "bab": 5,
-    "defense": 10,
+    "defense": 13,
     "dr": 0,
-    "hp": 195,
+    "hd": 9,
+    "hp": 58,
     "initiative": -1,
     "name": "Juggernaut",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
-     "ref": 0,
-     "will": 5
+     "fort": 5,
+     "ref": 2,
+     "will": 4
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 9
+    "touch": 9,
+    "wfb_profile": {
+     "a": 3,
+     "i": 2,
+     "ld": 7,
+     "s": 5,
+     "t": 4,
+     "w": 3,
+     "ws": 5
+    }
    },
    "sha256": "8a2499cd956f4432a64ca919c7ed9d46356d6c519ac432d7edc83e2cbf41fad4"
   },
@@ -9025,7 +8928,12 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
@@ -9037,7 +8945,12 @@
      "Hand Weapon (4 attacks)": {
       "effects": [
        {
-        "accuracy": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
         "bonus": 0,
         "dice": "1d8",
         "offsets": [
@@ -9055,36 +8968,53 @@
      }
     },
     "ac": 10,
-    "bab": 1,
-    "defense": 8,
+    "attributes": {
+     "cha": 12,
+     "con": 11,
+     "dex": 11,
+     "str": 10,
+     "wis": 12
+    },
+    "bab": 4,
+    "defense": 10,
     "dr": 0,
-    "hp": 220,
+    "hd": 4,
+    "hp": 18,
     "initiative": 0,
     "name": "Nurglings",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 0,
-     "ref": 0,
-     "will": 4
+     "fort": 1,
+     "ref": 1,
+     "will": 2
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 10
+    "touch": 10,
+    "wfb_profile": {
+     "a": 4,
+     "i": 3,
+     "ld": 7,
+     "s": 3,
+     "t": 3,
+     "w": 4,
+     "ws": 3
+    }
    },
    "sha256": "a5442dfdc433aace158e44ba1268b3a6ff0917c614d37a0c3312b248c98ec8e8"
   },
   "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Pyrocaster": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "f701dcce66bb46f9f8ae34ad4103c4d90869872959f8af0b6675eb79ddab8635",
@@ -9095,8 +9025,13 @@
      "Hand Weapon": {
       "effects": [
        {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
         "accuracy": 1,
-        "bonus": 1,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -9107,8 +9042,13 @@
      "Hand Weapon (2 attacks)": {
       "effects": [
        {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
         "accuracy": 1,
-        "bonus": 1,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -9122,44 +9062,152 @@
       "time": "main"
      }
     },
-    "ac": 11,
-    "bab": 0,
-    "defense": 7,
+    "ac": 13,
+    "attributes": {
+     "cha": 12,
+     "con": 15,
+     "dex": 13,
+     "str": 17,
+     "wis": 12
+    },
+    "bab": -2,
+    "defense": 8,
     "dr": 0,
-    "hp": 130,
+    "hd": 2,
+    "hp": 13,
     "initiative": 1,
     "name": "Pyrocaster",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 1,
+     "fort": 2,
      "ref": 1,
-     "will": 4
+     "will": 1
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 2,
+     "i": 4,
+     "ld": 7,
+     "s": 4,
+     "t": 4,
+     "w": 2,
+     "ws": 2
+    }
    },
    "sha256": "5f1856302a52880f79dfed2ad598ca155bf21bac075064da6c6baa1aae429ab9"
   },
   "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Soul Grinder": {
+   "actor": {
+    "speed": 30
+   },
    "edition": "whfb",
    "fields_sha256": "ea95fc51be0fe8295c28766b4d142312584ae17161f2d33ff464d532c7a50629",
-   "gap": "source: profile without M",
-   "rule": null,
+   "fighter": "soul-grinder-whfb",
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Hand Weapon": {
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 7,
+        "dice": "1d8",
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "time": "main"
+     },
+     "Hand Weapon (4 attacks)": {
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 7,
+        "dice": "1d8",
+        "offsets": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     }
+    },
+    "ac": 19,
+    "attributes": {
+     "cha": 12,
+     "con": 27,
+     "dex": 11,
+     "str": 25,
+     "wis": 12
+    },
+    "bab": -3,
+    "defense": 10,
+    "dr": 10,
+    "hd": 4,
+    "hp": 180,
+    "initiative": 0,
+    "name": "Soul Grinder",
+    "notes": [
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
+    ],
+    "omitted": [
+     "profile M unreadable: neutral value used",
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 9,
+     "ref": 1,
+     "will": 2
+    },
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "sr": 0,
+    "status": "WHFB 8th profile conversion",
+    "system": "35",
+    "touch": 10,
+    "wfb_profile": {
+     "a": 4,
+     "i": 3,
+     "ld": 7,
+     "s": 6,
+     "t": 7,
+     "w": 6,
+     "ws": 3
+    }
+   },
    "sha256": "8d687f51db072546b13f4828546b3014758aec62cde0bcbca75aab9b1e017e37"
   },
   "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|The Masque": {
    "actor": {
-    "speed": 75
+    "speed": 60
    },
    "edition": "whfb",
    "fields_sha256": "00d1435efa2e8405ca6cd0b5fbbd17a3165583120d4fb540200f208313ed368c",
@@ -9170,8 +9218,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 10,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -9182,8 +9235,13 @@
      "Hand Weapon (5 attacks)": {
       "effects": [
        {
-        "accuracy": 10,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -9201,43 +9259,60 @@
      }
     },
     "ac": 14,
-    "bab": 9,
-    "defense": 12,
+    "attributes": {
+     "cha": 14,
+     "con": 11,
+     "dex": 19,
+     "str": 17,
+     "wis": 14
+    },
+    "bab": 15,
+    "defense": 17,
     "dr": 0,
-    "hp": 110,
+    "hd": 14,
+    "hp": 213,
     "initiative": 4,
     "name": "The Masque",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 2 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 3,
-     "ref": 7,
-     "will": 8
+     "fort": 4,
+     "ref": 8,
+     "will": 11
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 14
+    "touch": 14,
+    "wfb_profile": {
+     "a": 5,
+     "i": 7,
+     "ld": 8,
+     "s": 4,
+     "t": 3,
+     "w": 2,
+     "ws": 7
+    }
    },
    "sha256": "0a1bc7eede62c57c27fb6fd62ceb58fbb5871096d90969a5c69cb788d565d9c4"
   },
   "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Anvil Guards": {
    "edition": "whfb",
    "fields_sha256": "2d2d97f1132253f2bd55c3f6263323f19a266fa4a298aea1fc529c169ab92ae3",
-   "gap": "needs primitive: random or variable S",
+   "gap": "needs primitive: random or variable T: -",
    "rule": null,
    "sha256": "aafd54b516cf1c69aef857ced89feb3d92b82ee4022f35d2bb47be6c54251119"
   },
   "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Daemon Slayer": {
    "actor": {
-    "speed": 25
+    "speed": 20
    },
    "edition": "whfb",
    "fields_sha256": "defaa1b75b445dda269740fec7edc0df8d70695c34dc05fc5c3adcbe147febd2",
@@ -9248,8 +9323,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 10,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -9260,8 +9340,13 @@
      "Hand Weapon (4 attacks)": {
       "effects": [
        {
-        "accuracy": 10,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -9277,37 +9362,54 @@
       "time": "main"
      }
     },
-    "ac": 12,
-    "bab": 9,
-    "defense": 12,
+    "ac": 16,
+    "attributes": {
+     "cha": 22,
+     "con": 19,
+     "dex": 15,
+     "str": 17,
+     "wis": 22
+    },
+    "bab": 15,
+    "defense": 17,
     "dr": 0,
-    "hp": 225,
+    "hd": 15,
+    "hp": 230,
     "initiative": 2,
     "name": "Daemon Slayer",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 2 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 5,
-     "ref": 5,
-     "will": 10
+     "fort": 9,
+     "ref": 7,
+     "will": 15
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 12
+    "touch": 12,
+    "wfb_profile": {
+     "a": 4,
+     "i": 5,
+     "ld": 10,
+     "s": 4,
+     "t": 5,
+     "w": 3,
+     "ws": 7
+    }
    },
    "sha256": "1b3936f73c58cba4d79ae9548872be27a1cd8b438ded0e63fec440a5260d56e1"
   },
   "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Dragon Slayer": {
    "actor": {
-    "speed": 25
+    "speed": 20
    },
    "edition": "whfb",
    "fields_sha256": "b6ff14dd339919c22b14f6a386bd76de0a78f5a346b1b882802d380bbbd4a884",
@@ -9318,8 +9420,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 8,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 14,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -9330,8 +9437,13 @@
      "Hand Weapon (3 attacks)": {
       "effects": [
        {
-        "accuracy": 8,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 14,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -9346,37 +9458,54 @@
       "time": "main"
      }
     },
-    "ac": 11,
-    "bab": 7,
-    "defense": 11,
+    "ac": 15,
+    "attributes": {
+     "cha": 22,
+     "con": 19,
+     "dex": 13,
+     "str": 17,
+     "wis": 22
+    },
+    "bab": 11,
+    "defense": 15,
     "dr": 0,
-    "hp": 150,
+    "hd": 11,
+    "hp": 140,
     "initiative": 1,
     "name": "Dragon Slayer",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 4,
-     "ref": 3,
-     "will": 9
+     "fort": 7,
+     "ref": 4,
+     "will": 13
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 3,
+     "i": 4,
+     "ld": 10,
+     "s": 4,
+     "t": 5,
+     "w": 2,
+     "ws": 6
+    }
    },
    "sha256": "7e8b7bcfa8ce3e7fa71c1d27f4e11dc30d310ba9c61db73b8c7efe6c26723cae"
   },
   "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Dwarf Warrior": {
    "actor": {
-    "speed": 25
+    "speed": 20
    },
    "edition": "whfb",
    "fields_sha256": "187e8cc0efabe2f93e09e61a319e6e8307010610fa88366aaf7ca3e9e7f5d6d4",
@@ -9387,7 +9516,12 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
@@ -9397,44 +9531,61 @@
       "time": "main"
      }
     },
-    "ac": 9,
-    "bab": 3,
-    "defense": 9,
+    "ac": 11,
+    "attributes": {
+     "cha": 17,
+     "con": 15,
+     "dex": 9,
+     "str": 10,
+     "wis": 17
+    },
+    "bab": 7,
+    "defense": 11,
     "dr": 0,
-    "hp": 65,
+    "hd": 5,
+    "hp": 32,
     "initiative": -1,
     "name": "Dwarf Warrior",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
+     "fort": 3,
      "ref": 0,
      "will": 7
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 9
+    "touch": 9,
+    "wfb_profile": {
+     "a": 1,
+     "i": 2,
+     "ld": 9,
+     "s": 3,
+     "t": 4,
+     "w": 1,
+     "ws": 4
+    }
    },
    "sha256": "dec93e6473a70aa93655322b1eb6f2539b93d443642b909e8202c284a85e108b"
   },
   "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Shieldbearers": {
    "edition": "whfb",
    "fields_sha256": "0818b617f059c4c2c7ec1dee508982d3ecb98a14d7d15c8564264aecba08bfb7",
-   "gap": "needs primitive: combined crew/chariot/mount profile ('-' for T: the value comes from another part of the model)",
+   "gap": "needs primitive: random or variable T: -",
    "rule": null,
    "sha256": "f1a60bfea774938987be949039af22650583f6c43947bc15f003483121450a71"
   },
   "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Thorgrim": {
    "actor": {
-    "speed": 25
+    "speed": 20
    },
    "edition": "whfb",
    "fields_sha256": "35bfca403806c6e7b2e23ef77ede8fc89adf55419809bef4ec2a8c177781c496",
@@ -9445,8 +9596,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 10,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -9457,8 +9613,13 @@
      "Hand Weapon (4 attacks)": {
       "effects": [
        {
-        "accuracy": 10,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -9474,31 +9635,48 @@
       "time": "main"
      }
     },
-    "ac": 11,
-    "bab": 9,
-    "defense": 12,
+    "ac": 15,
+    "attributes": {
+     "cha": 22,
+     "con": 19,
+     "dex": 13,
+     "str": 17,
+     "wis": 22
+    },
+    "bab": 15,
+    "defense": 17,
     "dr": 0,
-    "hp": 525,
+    "hd": 16,
+    "hp": 280,
     "initiative": 1,
     "name": "Thorgrim",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 2 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 5,
-     "ref": 4,
-     "will": 10
+     "fort": 9,
+     "ref": 6,
+     "will": 16
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 4,
+     "i": 4,
+     "ld": 10,
+     "s": 4,
+     "t": 5,
+     "w": 7,
+     "ws": 7
+    }
    },
    "sha256": "036a118fbe9e6cfae182c346accdbe48552194b48f65b4ebfaea61e9d159a989"
   },
@@ -9515,8 +9693,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 2,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -9527,8 +9710,13 @@
      "Hand Weapon (3 attacks)": {
       "effects": [
        {
-        "accuracy": 2,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -9543,31 +9731,48 @@
       "time": "main"
      }
     },
-    "ac": 8,
+    "ac": 12,
+    "attributes": {
+     "cha": 10,
+     "con": 19,
+     "dex": 6,
+     "str": 17,
+     "wis": 10
+    },
     "bab": 1,
-    "defense": 8,
+    "defense": 10,
     "dr": 0,
-    "hp": 300,
+    "hd": 4,
+    "hp": 160,
     "initiative": -2,
     "name": "Bastiladon",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
-     "ref": -2,
-     "will": 3
+     "fort": 5,
+     "ref": -1,
+     "will": 1
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 8
+    "touch": 8,
+    "wfb_profile": {
+     "a": 3,
+     "i": 1,
+     "ld": 6,
+     "s": 4,
+     "t": 5,
+     "w": 4,
+     "ws": 3
+    }
    },
    "sha256": "4d9a91d92e04f8930666910ef7409d9b62b6edf45d8b7a64b4cf8115acde2141"
   },
@@ -9584,8 +9789,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 7,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 5,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -9596,8 +9806,13 @@
      "Hand Weapon (4 attacks)": {
       "effects": [
        {
-        "accuracy": 7,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 5,
         "dice": "1d8",
         "offsets": [
          0,
@@ -9613,37 +9828,54 @@
       "time": "main"
      }
     },
-    "ac": 10,
+    "ac": 14,
+    "attributes": {
+     "cha": 14,
+     "con": 19,
+     "dex": 11,
+     "str": 21,
+     "wis": 14
+    },
     "bab": 5,
-    "defense": 10,
+    "defense": 13,
     "dr": 0,
-    "hp": 150,
+    "hd": 8,
+    "hp": 68,
     "initiative": 0,
     "name": "Chakax",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 3,
-     "ref": 1,
-     "will": 6
+     "fort": 6,
+     "ref": 2,
+     "will": 8
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 10
+    "touch": 10,
+    "wfb_profile": {
+     "a": 4,
+     "i": 3,
+     "ld": 8,
+     "s": 5,
+     "t": 5,
+     "w": 2,
+     "ws": 5
+    }
    },
    "sha256": "62fc93730c1ff65c895699835a5fafa24003a30bdad1b349ac32e6d69527279a"
   },
   "whfb_wargame|Armybook_8ed - Lizardmen|Chameleon Skink": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "65a11f4624ce0aee7b29ede0061ffbb5d5ef6deacca9a2b34a5713ff0b64ddb6",
@@ -9654,7 +9886,12 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 0,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 1,
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
@@ -9665,30 +9902,47 @@
      }
     },
     "ac": 11,
-    "bab": 0,
-    "defense": 7,
+    "attributes": {
+     "cha": 9,
+     "con": 9,
+     "dex": 13,
+     "str": 10,
+     "wis": 9
+    },
+    "bab": 1,
+    "defense": 8,
     "dr": 0,
-    "hp": 45,
+    "hd": 1,
+    "hp": 3,
     "initiative": 1,
     "name": "Chameleon Skink",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
      "fort": -1,
      "ref": 1,
-     "will": 2
+     "will": -1
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 1,
+     "i": 4,
+     "ld": 5,
+     "s": 3,
+     "t": 2,
+     "w": 1,
+     "ws": 2
+    }
    },
    "sha256": "7a98ce19962bb7a0bf26ce37f35c521e39dd1b443ec34917e5416835c8cb3559"
   },
@@ -9705,8 +9959,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 7,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 5,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -9717,8 +9976,13 @@
      "Hand Weapon (4 attacks)": {
       "effects": [
        {
-        "accuracy": 7,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 5,
         "dice": "1d8",
         "offsets": [
          0,
@@ -9734,37 +9998,54 @@
       "time": "main"
      }
     },
-    "ac": 10,
+    "ac": 16,
+    "attributes": {
+     "cha": 14,
+     "con": 23,
+     "dex": 11,
+     "str": 21,
+     "wis": 14
+    },
     "bab": 5,
-    "defense": 10,
-    "dr": 0,
-    "hp": 170,
+    "defense": 13,
+    "dr": 5,
+    "hd": 8,
+    "hp": 84,
     "initiative": 0,
     "name": "Gor-Rok",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 4,
-     "ref": 1,
-     "will": 6
+     "fort": 8,
+     "ref": 2,
+     "will": 8
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 10
+    "touch": 10,
+    "wfb_profile": {
+     "a": 4,
+     "i": 3,
+     "ld": 8,
+     "s": 5,
+     "t": 6,
+     "w": 2,
+     "ws": 5
+    }
    },
    "sha256": "cefc947ffbceabffbd02a5c4a88d43aecc1d5d7f872ffa97003ff41ce7f31d65"
   },
   "whfb_wargame|Armybook_8ed - Lizardmen|Grymloq": {
    "actor": {
-    "speed": 55
+    "speed": 45
    },
    "edition": "whfb",
    "fields_sha256": "b5587adf018904fef3f137fd4e4280ffaff7c0335ea894b5b22f9ebacc536776",
@@ -9775,8 +10056,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 5,
-        "bonus": 4,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 9,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -9787,8 +10073,13 @@
      "Hand Weapon (5 attacks)": {
       "effects": [
        {
-        "accuracy": 5,
-        "bonus": 4,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 9,
         "dice": "1d8",
         "offsets": [
          0,
@@ -9805,37 +10096,54 @@
       "time": "main"
      }
     },
-    "ac": 9,
-    "bab": 1,
-    "defense": 8,
+    "ac": 13,
+    "attributes": {
+     "cha": 9,
+     "con": 19,
+     "dex": 9,
+     "str": 29,
+     "wis": 9
+    },
+    "bab": -5,
+    "defense": 10,
     "dr": 0,
-    "hp": 375,
+    "hd": 4,
+    "hp": 170,
     "initiative": -1,
     "name": "Grymloq",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
-     "ref": -1,
-     "will": 2
+     "fort": 5,
+     "ref": 0,
+     "will": 0
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 9
+    "touch": 9,
+    "wfb_profile": {
+     "a": 5,
+     "i": 2,
+     "ld": 5,
+     "s": 7,
+     "t": 5,
+     "w": 5,
+     "ws": 3
+    }
    },
    "sha256": "9db40fdb76396ba9f70d322c8f2a84a307f32948d93b0a35c20d4f9c8cc8136d"
   },
   "whfb_wargame|Armybook_8ed - Lizardmen|Jungle Swarm": {
    "actor": {
-    "speed": 40
+    "speed": 35
    },
    "edition": "whfb",
    "fields_sha256": "3de04b610c387eaaa79d2904b99e41d004cd06169c85c7b66b5214d965554e0b",
@@ -9846,8 +10154,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 0,
-        "bonus": -1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": -2,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -9858,8 +10171,13 @@
      "Hand Weapon (5 attacks)": {
       "effects": [
        {
-        "accuracy": 0,
-        "bonus": -1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": -2,
         "dice": "1d8",
         "offsets": [
          0,
@@ -9877,30 +10195,47 @@
      }
     },
     "ac": 8,
-    "bab": 1,
-    "defense": 8,
+    "attributes": {
+     "cha": 22,
+     "con": 9,
+     "dex": 6,
+     "str": 7,
+     "wis": 22
+    },
+    "bab": 6,
+    "defense": 10,
     "dr": 0,
-    "hp": 225,
+    "hd": 4,
+    "hp": 14,
     "initiative": -2,
     "name": "Jungle Swarm",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": -1,
-     "ref": -2,
-     "will": 7
+     "fort": 0,
+     "ref": -1,
+     "will": 10
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 8
+    "touch": 8,
+    "wfb_profile": {
+     "a": 5,
+     "i": 1,
+     "ld": 10,
+     "s": 2,
+     "t": 2,
+     "w": 5,
+     "ws": 3
+    }
    },
    "sha256": "03e43282e4090ac24722eee63e632be554c2a4a6b5000d489a8a45b833e78486"
   },
@@ -9917,7 +10252,12 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 0,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 1,
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
@@ -9927,37 +10267,54 @@
       "time": "main"
      }
     },
-    "ac": 8,
-    "bab": 0,
-    "defense": 6,
+    "ac": 12,
+    "attributes": {
+     "cha": 17,
+     "con": 19,
+     "dex": 6,
+     "str": 10,
+     "wis": 17
+    },
+    "bab": 1,
+    "defense": 8,
     "dr": 0,
-    "hp": 450,
+    "hd": 2,
+    "hp": 180,
     "initiative": -2,
     "name": "Lord Kroak",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
+     "fort": 4,
      "ref": -2,
      "will": 6
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 8
+    "touch": 8,
+    "wfb_profile": {
+     "a": 1,
+     "i": 1,
+     "ld": 9,
+     "s": 3,
+     "t": 5,
+     "w": 6,
+     "ws": 1
+    }
    },
    "sha256": "1974badcefdffcb1ad0169df61f9f954d4143fc2bb989f01719978e82d99ff21"
   },
   "whfb_wargame|Armybook_8ed - Lizardmen|Oxyotl": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "ccd4cae75c4e0d68cc6c06f46ced41cddbcde94d700efe6560d4f16fa7cc0871",
@@ -9968,8 +10325,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 4,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -9980,8 +10342,13 @@
      "Hand Weapon (3 attacks)": {
       "effects": [
        {
-        "accuracy": 4,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -9997,36 +10364,53 @@
      }
     },
     "ac": 13,
-    "bab": 3,
-    "defense": 9,
+    "attributes": {
+     "cha": 12,
+     "con": 11,
+     "dex": 17,
+     "str": 17,
+     "wis": 12
+    },
+    "bab": 4,
+    "defense": 11,
     "dr": 0,
-    "hp": 110,
+    "hd": 6,
+    "hp": 27,
     "initiative": 3,
     "name": "Oxyotl",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 1,
-     "ref": 4,
-     "will": 5
+     "fort": 2,
+     "ref": 5,
+     "will": 3
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 13
+    "touch": 13,
+    "wfb_profile": {
+     "a": 3,
+     "i": 6,
+     "ld": 7,
+     "s": 4,
+     "t": 3,
+     "w": 2,
+     "ws": 4
+    }
    },
    "sha256": "6d06f53596c06829a690b06a6bc3c1f7f7793b9bf4f823f37f07ffcb965503ee"
   },
   "whfb_wargame|Armybook_8ed - Lizardmen|Patrol Leader": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "65a11f4624ce0aee7b29ede0061ffbb5d5ef6deacca9a2b34a5713ff0b64ddb6",
@@ -10037,7 +10421,12 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 0,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 1,
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
@@ -10048,36 +10437,53 @@
      }
     },
     "ac": 11,
-    "bab": 0,
-    "defense": 7,
+    "attributes": {
+     "cha": 9,
+     "con": 9,
+     "dex": 13,
+     "str": 10,
+     "wis": 9
+    },
+    "bab": 1,
+    "defense": 8,
     "dr": 0,
-    "hp": 45,
+    "hd": 1,
+    "hp": 3,
     "initiative": 1,
     "name": "Patrol Leader",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
      "fort": -1,
      "ref": 1,
-     "will": 2
+     "will": -1
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 1,
+     "i": 4,
+     "ld": 5,
+     "s": 3,
+     "t": 2,
+     "w": 1,
+     "ws": 2
+    }
    },
    "sha256": "b5a9bfbb18ae9c745a371f899c48999d0117dbc2e89213006a341b3c04847680"
   },
   "whfb_wargame|Armybook_8ed - Lizardmen|Razordon": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "7e5ec5763ba362a7f2a42905e1359a742aab2d40e730f6a18e592805a4552dec",
@@ -10088,8 +10494,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 3,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 5,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -10100,8 +10511,13 @@
      "Hand Weapon (2 attacks)": {
       "effects": [
        {
-        "accuracy": 3,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 5,
         "dice": "1d8",
         "offsets": [
          0,
@@ -10115,31 +10531,48 @@
       "time": "main"
      }
     },
-    "ac": 11,
-    "bab": 1,
-    "defense": 8,
+    "ac": 13,
+    "attributes": {
+     "cha": 6,
+     "con": 15,
+     "dex": 13,
+     "str": 21,
+     "wis": 6
+    },
+    "bab": -1,
+    "defense": 10,
     "dr": 0,
-    "hp": 195,
+    "hd": 4,
+    "hp": 26,
     "initiative": 1,
     "name": "Razordon",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 1,
-     "ref": 1,
-     "will": 1
+     "fort": 3,
+     "ref": 2,
+     "will": -1
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 2,
+     "i": 4,
+     "ld": 4,
+     "s": 5,
+     "t": 4,
+     "w": 3,
+     "ws": 3
+    }
    },
    "sha256": "fe96b9c5554f5917df4b3fbef4f35812bd87586bb48084f5551cf8e7068f9684"
   },
@@ -10156,8 +10589,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 4,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -10168,8 +10606,13 @@
      "Hand Weapon (3 attacks)": {
       "effects": [
        {
-        "accuracy": 4,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -10184,37 +10627,54 @@
       "time": "main"
      }
     },
-    "ac": 9,
-    "bab": 3,
-    "defense": 9,
+    "ac": 11,
+    "attributes": {
+     "cha": 14,
+     "con": 15,
+     "dex": 9,
+     "str": 17,
+     "wis": 14
+    },
+    "bab": 4,
+    "defense": 11,
     "dr": 0,
-    "hp": 65,
+    "hd": 5,
+    "hp": 32,
     "initiative": -1,
     "name": "Revered Guardian",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
+     "fort": 3,
      "ref": 0,
      "will": 6
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 9
+    "touch": 9,
+    "wfb_profile": {
+     "a": 3,
+     "i": 2,
+     "ld": 8,
+     "s": 4,
+     "t": 4,
+     "w": 1,
+     "ws": 4
+    }
    },
    "sha256": "5eae66e3f7f164e9e1586d2cdeaaf0bf90a9ae63b253b9485106cefc7b2eab34"
   },
   "whfb_wargame|Armybook_8ed - Lizardmen|Ripperdacyd Brave": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "17551e98312db4dc1c6d23f5c8b680f584316ca5513bc61c62f139053c7eb963",
@@ -10225,7 +10685,12 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 0,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 1,
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
@@ -10237,7 +10702,12 @@
      "Hand Weapon (2 attacks)": {
       "effects": [
        {
-        "accuracy": 0,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 1,
         "bonus": 0,
         "dice": "1d8",
         "offsets": [
@@ -10253,30 +10723,47 @@
      }
     },
     "ac": 11,
-    "bab": 0,
-    "defense": 7,
+    "attributes": {
+     "cha": 9,
+     "con": 9,
+     "dex": 13,
+     "str": 10,
+     "wis": 9
+    },
+    "bab": 1,
+    "defense": 8,
     "dr": 0,
-    "hp": 45,
+    "hd": 1,
+    "hp": 3,
     "initiative": 1,
     "name": "Ripperdacyd Brave",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
      "fort": -1,
      "ref": 1,
-     "will": 2
+     "will": -1
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 2,
+     "i": 4,
+     "ld": 5,
+     "s": 3,
+     "t": 2,
+     "w": 1,
+     "ws": 2
+    }
    },
    "sha256": "da06d69edcb1010f9a8cbfab95f937ba70e8228a33babf3c1ed8ee0fb2cad416"
   },
@@ -10293,8 +10780,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 9,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 14,
+        "bonus": 5,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -10305,8 +10797,13 @@
      "Hand Weapon (5 attacks)": {
       "effects": [
        {
-        "accuracy": 9,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 14,
+        "bonus": 5,
         "dice": "1d8",
         "offsets": [
          0,
@@ -10323,31 +10820,48 @@
       "time": "main"
      }
     },
-    "ac": 10,
-    "bab": 7,
-    "defense": 11,
+    "ac": 14,
+    "attributes": {
+     "cha": 14,
+     "con": 19,
+     "dex": 11,
+     "str": 21,
+     "wis": 14
+    },
+    "bab": 9,
+    "defense": 15,
     "dr": 0,
-    "hp": 225,
+    "hd": 12,
+    "hp": 150,
     "initiative": 0,
     "name": "Saurus Oldblood",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 4,
-     "ref": 2,
-     "will": 7
+     "fort": 8,
+     "ref": 4,
+     "will": 10
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 10
+    "touch": 10,
+    "wfb_profile": {
+     "a": 5,
+     "i": 3,
+     "ld": 8,
+     "s": 5,
+     "t": 5,
+     "w": 3,
+     "ws": 6
+    }
    },
    "sha256": "1a1a726dff63637eb4ffe78e446aa4667c6074def822dde9b6331ce611b7350b"
   },
@@ -10364,8 +10878,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 7,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 5,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -10376,8 +10895,13 @@
      "Hand Weapon (4 attacks)": {
       "effects": [
        {
-        "accuracy": 7,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 5,
         "dice": "1d8",
         "offsets": [
          0,
@@ -10393,38 +10917,55 @@
       "time": "main"
      }
     },
-    "ac": 10,
+    "ac": 14,
+    "attributes": {
+     "cha": 14,
+     "con": 19,
+     "dex": 11,
+     "str": 21,
+     "wis": 14
+    },
     "bab": 5,
-    "defense": 10,
+    "defense": 13,
     "dr": 0,
-    "hp": 150,
+    "hd": 8,
+    "hp": 68,
     "initiative": 0,
     "name": "Saurus Scar-Veteran",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 3,
-     "ref": 1,
-     "will": 6
+     "fort": 6,
+     "ref": 2,
+     "will": 8
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 10
+    "touch": 10,
+    "wfb_profile": {
+     "a": 4,
+     "i": 3,
+     "ld": 8,
+     "s": 5,
+     "t": 5,
+     "w": 2,
+     "ws": 5
+    }
    },
    "sha256": "e9809faca457bfbff376014a33038a17b1722e70d02ea1c424088f4807d1b0f1"
   },
   "whfb_wargame|Armybook_8ed - Lizardmen|Skink Oracle Rider": {
    "edition": "whfb",
    "fields_sha256": "f2ef0440a26e1e44afa8d96bb9a08f62b86f7266fe6a1f82d8495fe1cd01c22d",
-   "gap": "needs primitive: combined crew/chariot/mount profile ('-' for T: the value comes from another part of the model)",
+   "gap": "needs primitive: random or variable T: -",
    "rule": null,
    "sha256": "85d6506ad73b1b8a92834f224b2f843c18d973f0cb89d387cc9bece8e14e6d99"
   },
@@ -10441,58 +10982,12 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 0,
-        "bonus": 0,
-        "dice": "1d8",
-        "op": "profile",
-        "power_category": "one_hand"
-       }
-      ],
-      "time": "main"
-     }
-    },
-    "ac": 9,
-    "bab": 0,
-    "defense": 7,
-    "dr": 0,
-    "hp": 325,
-    "initiative": -1,
-    "name": "Slann Mage-Priest",
-    "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
-    ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
-    ],
-    "reviewed": true,
-    "saves": {
-     "fort": 1,
-     "ref": -1,
-     "will": 6
-    },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
-    "sr": 0,
-    "status": "WHFB 8th profile conversion",
-    "system": "35",
-    "touch": 9
-   },
-   "sha256": "18003923d34a51a207d04fea630886f33a3fbe33a6b832666d5c2b2bf164bf1e"
-  },
-  "whfb_wargame|Armybook_8ed - Lizardmen|Stalker": {
-   "actor": {
-    "speed": 45
-   },
-   "edition": "whfb",
-   "fields_sha256": "721330e03836ed65481dde3ba7844f2c2efbd129b18f6ae860cb3186ca32f577",
-   "fighter": "stalker-whfb",
-   "kind": "creature",
-   "rule": {
-    "abilities": {
-     "Hand Weapon": {
-      "effects": [
-       {
-        "accuracy": 0,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 1,
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
@@ -10503,36 +10998,126 @@
      }
     },
     "ac": 11,
-    "bab": 0,
-    "defense": 7,
+    "attributes": {
+     "cha": 17,
+     "con": 15,
+     "dex": 9,
+     "str": 10,
+     "wis": 17
+    },
+    "bab": 1,
+    "defense": 8,
     "dr": 0,
-    "hp": 45,
+    "hd": 2,
+    "hp": 13,
+    "initiative": -1,
+    "name": "Slann Mage-Priest",
+    "notes": [
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
+    ],
+    "omitted": [
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 2,
+     "ref": -1,
+     "will": 6
+    },
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "sr": 0,
+    "status": "WHFB 8th profile conversion",
+    "system": "35",
+    "touch": 9,
+    "wfb_profile": {
+     "a": 1,
+     "i": 2,
+     "ld": 9,
+     "s": 3,
+     "t": 4,
+     "w": 5,
+     "ws": 2
+    }
+   },
+   "sha256": "18003923d34a51a207d04fea630886f33a3fbe33a6b832666d5c2b2bf164bf1e"
+  },
+  "whfb_wargame|Armybook_8ed - Lizardmen|Stalker": {
+   "actor": {
+    "speed": 40
+   },
+   "edition": "whfb",
+   "fields_sha256": "721330e03836ed65481dde3ba7844f2c2efbd129b18f6ae860cb3186ca32f577",
+   "fighter": "stalker-whfb",
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Hand Weapon": {
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 1,
+        "bonus": 0,
+        "dice": "1d8",
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 11,
+    "attributes": {
+     "cha": 9,
+     "con": 9,
+     "dex": 13,
+     "str": 10,
+     "wis": 9
+    },
+    "bab": 1,
+    "defense": 8,
+    "dr": 0,
+    "hd": 1,
+    "hp": 3,
     "initiative": 1,
     "name": "Stalker",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
      "fort": -1,
      "ref": 1,
-     "will": 2
+     "will": -1
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 1,
+     "i": 4,
+     "ld": 5,
+     "s": 3,
+     "t": 2,
+     "w": 1,
+     "ws": 2
+    }
    },
    "sha256": "4b41c1cc26a1d614c49132c8f3fb4edbee3f783cd724942c49b2d6f608b86928"
   },
   "whfb_wargame|Armybook_8ed - Lizardmen|Tehenhauin": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "863b41ec267b0ecac758017c5848f88690e880b641cb7e0561cc5bf7f5dba396",
@@ -10543,8 +11128,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 8,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 14,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -10555,8 +11145,13 @@
      "Hand Weapon (3 attacks)": {
       "effects": [
        {
-        "accuracy": 8,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 14,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -10572,30 +11167,47 @@
      }
     },
     "ac": 13,
-    "bab": 7,
-    "defense": 11,
+    "attributes": {
+     "cha": 14,
+     "con": 11,
+     "dex": 17,
+     "str": 17,
+     "wis": 14
+    },
+    "bab": 11,
+    "defense": 15,
     "dr": 0,
-    "hp": 165,
+    "hd": 12,
+    "hp": 150,
     "initiative": 3,
     "name": "Tehenhauin",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
-     "ref": 5,
-     "will": 7
+     "fort": 4,
+     "ref": 7,
+     "will": 10
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 13
+    "touch": 13,
+    "wfb_profile": {
+     "a": 3,
+     "i": 6,
+     "ld": 8,
+     "s": 4,
+     "t": 3,
+     "w": 3,
+     "ws": 6
+    }
    },
    "sha256": "8cd3d053c2978762b8e506fbcf482be22ec7448ba9ccb89fed4d16262416d932"
   },
@@ -10612,8 +11224,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 4,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -10624,8 +11241,13 @@
      "Hand Weapon (2 attacks)": {
       "effects": [
        {
-        "accuracy": 4,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -10639,37 +11261,54 @@
       "time": "main"
      }
     },
-    "ac": 9,
-    "bab": 3,
-    "defense": 9,
+    "ac": 11,
+    "attributes": {
+     "cha": 14,
+     "con": 15,
+     "dex": 9,
+     "str": 17,
+     "wis": 14
+    },
+    "bab": 4,
+    "defense": 11,
     "dr": 0,
-    "hp": 65,
+    "hd": 5,
+    "hp": 32,
     "initiative": -1,
     "name": "Temple Guard",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
+     "fort": 3,
      "ref": 0,
      "will": 6
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 9
+    "touch": 9,
+    "wfb_profile": {
+     "a": 2,
+     "i": 2,
+     "ld": 8,
+     "s": 4,
+     "t": 4,
+     "w": 1,
+     "ws": 4
+    }
    },
    "sha256": "8f53eac077fbf31aa725a7e03ee1ce48540e5d0572feeb14004af634acafd240"
   },
   "whfb_wargame|Armybook_8ed - Lizardmen|Tetto'eko": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "4ec4890cf42e5cbcb5f10ff50869471248c9dec93f276647cfd172c6a2a32f49",
@@ -10680,8 +11319,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": -1,
-        "bonus": -1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 1,
+        "bonus": -2,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -10691,36 +11335,53 @@
      }
     },
     "ac": 11,
-    "bab": 0,
-    "defense": 7,
+    "attributes": {
+     "cha": 10,
+     "con": 9,
+     "dex": 13,
+     "str": 7,
+     "wis": 10
+    },
+    "bab": 3,
+    "defense": 8,
     "dr": 0,
-    "hp": 90,
+    "hd": 2,
+    "hp": 7,
     "initiative": 1,
     "name": "Tetto'eko",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
      "fort": -1,
      "ref": 1,
-     "will": 3
+     "will": 0
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 1,
+     "i": 4,
+     "ld": 6,
+     "s": 2,
+     "t": 2,
+     "w": 2,
+     "ws": 2
+    }
    },
    "sha256": "a6b51e10794337ade37130e2a776f013283f0ab53dc385df7472b443ae27eecc"
   },
   "whfb_wargame|Armybook_8ed - Lizardmen|Tiktaq'to": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "130db8146a313e3370b4f973e66da05d81a84bda51421dcbe27a1a132655443b",
@@ -10731,8 +11392,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 4,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -10743,8 +11409,13 @@
      "Hand Weapon (3 attacks)": {
       "effects": [
        {
-        "accuracy": 4,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -10760,30 +11431,47 @@
      }
     },
     "ac": 13,
-    "bab": 3,
-    "defense": 9,
+    "attributes": {
+     "cha": 12,
+     "con": 11,
+     "dex": 17,
+     "str": 17,
+     "wis": 12
+    },
+    "bab": 4,
+    "defense": 11,
     "dr": 0,
-    "hp": 110,
+    "hd": 6,
+    "hp": 27,
     "initiative": 3,
     "name": "Tiktaq'to",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 1,
-     "ref": 4,
-     "will": 5
+     "fort": 2,
+     "ref": 5,
+     "will": 3
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 13
+    "touch": 13,
+    "wfb_profile": {
+     "a": 3,
+     "i": 6,
+     "ld": 7,
+     "s": 4,
+     "t": 3,
+     "w": 2,
+     "ws": 4
+    }
    },
    "sha256": "4f71722279bbd6ea8ee46a93725ed886b3544f72668140e8a0f2b98a40cb0861"
   },
@@ -10796,7 +11484,7 @@
   },
   "whfb_wargame|Armybook_8ed - Vampire Counts|Isabella von Carstein": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "cc5af52e2ae5232d904daf4d7669d3f8eb5e3e136ff6f4844d813cbf4a713ccb",
@@ -10807,8 +11495,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 9,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 14,
+        "bonus": 5,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -10819,8 +11512,13 @@
      "Hand Weapon (4 attacks)": {
       "effects": [
        {
-        "accuracy": 9,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 14,
+        "bonus": 5,
         "dice": "1d8",
         "offsets": [
          0,
@@ -10836,39 +11534,144 @@
       "time": "main"
      }
     },
-    "ac": 13,
-    "bab": 7,
-    "defense": 11,
+    "ac": 15,
+    "attributes": {
+     "cha": 12,
+     "con": 15,
+     "dex": 17,
+     "str": 21,
+     "wis": 12
+    },
+    "bab": 9,
+    "defense": 15,
     "dr": 0,
-    "hp": 130,
+    "hd": 11,
+    "hp": 140,
     "initiative": 3,
     "name": "Isabella von Carstein",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 3,
-     "ref": 5,
-     "will": 6
+     "fort": 5,
+     "ref": 6,
+     "will": 4
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 13
+    "touch": 13,
+    "wfb_profile": {
+     "a": 4,
+     "i": 6,
+     "ld": 7,
+     "s": 5,
+     "t": 4,
+     "w": 2,
+     "ws": 6
+    }
    },
    "sha256": "2f97fe5022414f52b072a4d62b8fd3460fdf9f874dbacfb78eef4bc4f1ce3e65"
   },
   "whfb_wargame|Armybook_8ed - Vampire Counts|Krell": {
+   "actor": {
+    "speed": 30
+   },
    "edition": "whfb",
    "fields_sha256": "16d33610cd676e3c9ac529501a3ea1b7182914026e81c1c60b4a8e9e225bc7f1",
-   "gap": "source: profile without I",
-   "rule": null,
+   "fighter": "krell-whfb",
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Hand Weapon": {
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
+        "dice": "1d8",
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "time": "main"
+     },
+     "Hand Weapon (3 attacks)": {
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
+        "dice": "1d8",
+        "offsets": [
+         0,
+         0,
+         0
+        ],
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     }
+    },
+    "ac": 14,
+    "attributes": {
+     "cha": 17,
+     "con": 19,
+     "str": 17,
+     "wis": 17
+    },
+    "bab": 7,
+    "defense": 13,
+    "dr": 0,
+    "hd": 9,
+    "hp": 160,
+    "initiative": 0,
+    "name": "Krell",
+    "notes": [
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
+    ],
+    "omitted": [
+     "profile I unreadable: neutral value used",
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 7,
+     "ref": 3,
+     "will": 9
+    },
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "sr": 0,
+    "status": "WHFB 8th profile conversion",
+    "system": "35",
+    "touch": 10,
+    "wfb_profile": {
+     "a": 3,
+     "ld": 9,
+     "s": 4,
+     "t": 5,
+     "w": 4,
+     "ws": 5
+    }
+   },
    "sha256": "181f499970b40c88aff3ba7961f7507e5b75fc4b7c752e8b168df5ddbeaf68a3"
   },
   "whfb_wargame|Armybook_8ed - Vampire Counts|Mannfred the Acolyte": {
@@ -10902,14 +11705,14 @@
   "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Chariot": {
    "edition": "whfb",
    "fields_sha256": "45462bc52d33c17153fa11e41e0ec9723eb9cd78c42df6197d63c8c086c95852",
-   "gap": "needs primitive: combined crew/chariot/mount profile ('-' for WS: the value comes from another part of the model)",
+   "gap": "needs primitive: random or variable WS: -",
    "rule": null,
    "sha256": "a631f83340b496e612556825d40b485df39304159ac63e6b428d77c2474537da"
   },
   "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Charioteer": {
    "edition": "whfb",
    "fields_sha256": "1252c844c56b88b54ddf1fb546415cb2b6639e9fdbf7b79de5dd88ecad9c4f65",
-   "gap": "needs primitive: combined crew/chariot/mount profile ('-' for T: the value comes from another part of the model)",
+   "gap": "needs primitive: random or variable T: -",
    "rule": null,
    "sha256": "2e81473280d6a1f0c5e3e42545bad34dda7af1cdb7d707e3151eac867fcd621c"
   },
@@ -10933,7 +11736,12 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
@@ -10944,30 +11752,47 @@
      }
     },
     "ac": 11,
-    "bab": 3,
-    "defense": 9,
+    "attributes": {
+     "cha": 12,
+     "con": 11,
+     "dex": 13,
+     "str": 10,
+     "wis": 12
+    },
+    "bab": 7,
+    "defense": 11,
     "dr": 0,
-    "hp": 55,
+    "hd": 5,
+    "hp": 22,
     "initiative": 1,
     "name": "Chaos Marauder",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
      "fort": 1,
      "ref": 2,
-     "will": 5
+     "will": 2
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 1,
+     "i": 4,
+     "ld": 7,
+     "s": 3,
+     "t": 3,
+     "w": 1,
+     "ws": 4
+    }
    },
    "sha256": "b55cb21cbb6ab22313beff17eb35300f7f314871d7b6c6ad8e1587a690c19a34"
   },
@@ -10984,8 +11809,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 6,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -10996,8 +11826,13 @@
      "Hand Weapon (2 attacks)": {
       "effects": [
        {
-        "accuracy": 6,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11011,37 +11846,54 @@
       "time": "main"
      }
     },
-    "ac": 12,
-    "bab": 5,
-    "defense": 10,
+    "ac": 14,
+    "attributes": {
+     "cha": 14,
+     "con": 15,
+     "dex": 15,
+     "str": 17,
+     "wis": 14
+    },
+    "bab": 7,
+    "defense": 13,
     "dr": 0,
-    "hp": 130,
+    "hd": 8,
+    "hp": 52,
     "initiative": 2,
     "name": "Chaos Sorcerer",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
-     "ref": 3,
-     "will": 6
+     "fort": 4,
+     "ref": 4,
+     "will": 8
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 12
+    "touch": 12,
+    "wfb_profile": {
+     "a": 2,
+     "i": 5,
+     "ld": 8,
+     "s": 4,
+     "t": 4,
+     "w": 2,
+     "ws": 5
+    }
    },
    "sha256": "b75dbf8663309b602f311d8fd2fdb41649c89aa81bd52d823908c9cc4be1b1aa"
   },
   "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Troll": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "221f51d87da850db647bd1d1d33b042ff7d74c6a4ecba94d30ce484c0b420e13",
@@ -11052,8 +11904,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 3,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 5,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -11064,8 +11921,13 @@
      "Hand Weapon (3 attacks)": {
       "effects": [
        {
-        "accuracy": 3,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 5,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11080,37 +11942,54 @@
       "time": "main"
      }
     },
-    "ac": 8,
-    "bab": 1,
-    "defense": 8,
+    "ac": 10,
+    "attributes": {
+     "cha": 6,
+     "con": 15,
+     "dex": 6,
+     "str": 21,
+     "wis": 6
+    },
+    "bab": -1,
+    "defense": 10,
     "dr": 0,
-    "hp": 195,
+    "hd": 4,
+    "hp": 26,
     "initiative": -2,
     "name": "Chaos Troll",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 1,
-     "ref": -2,
-     "will": 1
+     "fort": 3,
+     "ref": -1,
+     "will": -1
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 8
+    "touch": 8,
+    "wfb_profile": {
+     "a": 3,
+     "i": 1,
+     "ld": 4,
+     "s": 5,
+     "t": 4,
+     "w": 3,
+     "ws": 3
+    }
    },
    "sha256": "0d5a588c40d4e4c67992d4a897a92bbcf189ab6fb54585b466537dac3989d9e6"
   },
   "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chimera": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "abc722a3426ed8414bcb3254cdb3de31f5467748037694ed38a0da41f8b5fe92",
@@ -11121,8 +12000,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 6,
-        "bonus": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 7,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -11133,8 +12017,13 @@
      "Hand Weapon (6 attacks)": {
       "effects": [
        {
-        "accuracy": 6,
-        "bonus": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 7,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11152,31 +12041,48 @@
       "time": "main"
      }
     },
-    "ac": 9,
-    "bab": 3,
-    "defense": 9,
+    "ac": 13,
+    "attributes": {
+     "cha": 9,
+     "con": 19,
+     "dex": 9,
+     "str": 25,
+     "wis": 9
+    },
+    "bab": 0,
+    "defense": 11,
     "dr": 0,
-    "hp": 300,
+    "hd": 7,
+    "hp": 160,
     "initiative": -1,
     "name": "Chimera",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 3,
-     "ref": 0,
-     "will": 3
+     "fort": 6,
+     "ref": 1,
+     "will": 1
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 9
+    "touch": 9,
+    "wfb_profile": {
+     "a": 6,
+     "i": 2,
+     "ld": 5,
+     "s": 6,
+     "t": 5,
+     "w": 4,
+     "ws": 4
+    }
    },
    "sha256": "e9358adf6aa30b0280bb1f4e0719b5d233de4f2d6f6d03bb0d86a6e2220711f8"
   },
@@ -11193,8 +12099,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 4,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -11205,8 +12116,13 @@
      "Hand Weapon (2 attacks)": {
       "effects": [
        {
-        "accuracy": 4,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11220,31 +12136,48 @@
       "time": "main"
      }
     },
-    "ac": 9,
-    "bab": 3,
-    "defense": 9,
+    "ac": 11,
+    "attributes": {
+     "cha": 14,
+     "con": 15,
+     "dex": 9,
+     "str": 17,
+     "wis": 14
+    },
+    "bab": 4,
+    "defense": 11,
     "dr": 0,
-    "hp": 130,
+    "hd": 6,
+    "hp": 39,
     "initiative": -1,
     "name": "Festus the Leechlord",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
-     "ref": 0,
-     "will": 6
+     "fort": 4,
+     "ref": 1,
+     "will": 7
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 9
+    "touch": 9,
+    "wfb_profile": {
+     "a": 2,
+     "i": 2,
+     "ld": 8,
+     "s": 4,
+     "t": 4,
+     "w": 2,
+     "ws": 4
+    }
    },
    "sha256": "d625b0ea8d3c8906efe621fb6951d4beded4ee63252e2b73b56311d7910ddf0f"
   },
@@ -11261,7 +12194,12 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
@@ -11273,7 +12211,12 @@
      "Hand Weapon (2 attacks)": {
       "effects": [
        {
-        "accuracy": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
         "bonus": 0,
         "dice": "1d8",
         "offsets": [
@@ -11289,37 +12232,54 @@
      }
     },
     "ac": 11,
-    "bab": 3,
-    "defense": 9,
+    "attributes": {
+     "cha": 12,
+     "con": 11,
+     "dex": 13,
+     "str": 10,
+     "wis": 12
+    },
+    "bab": 7,
+    "defense": 11,
     "dr": 0,
-    "hp": 55,
+    "hd": 5,
+    "hp": 22,
     "initiative": 1,
     "name": "Marauder Chieftain",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
      "fort": 1,
      "ref": 2,
-     "will": 5
+     "will": 2
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 11
+    "touch": 11,
+    "wfb_profile": {
+     "a": 2,
+     "i": 4,
+     "ld": 7,
+     "s": 3,
+     "t": 3,
+     "w": 1,
+     "ws": 4
+    }
    },
    "sha256": "e3ada72f278944cdb4728174af3ad49ba5514163333c0f9e842f5ee83de7019f"
   },
   "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Mutalith Vortex Beast": {
    "edition": "whfb",
    "fields_sha256": "b29ad4b293afa4a32825f269172bb43aef2759aa01752d09ad5dc3d86a0186aa",
-   "gap": "needs primitive: random or variable A",
+   "gap": "needs primitive: random or variable A: 6+2",
    "rule": null,
    "sha256": "c6ea8b2d9c4f46c00aaebf7c4213c71f333ae780d67fe7d6b394631890cf4197"
   },
@@ -11331,10 +12291,97 @@
    "sha256": "4c51171e7e62d126e99ca8e179dcb4c28ff6774fa3f2b1584111a0a67702bcc8"
   },
   "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Scyla Anfingrimm#2": {
+   "actor": {
+    "speed": 40
+   },
    "edition": "whfb",
    "fields_sha256": "ee7d76dfbf0f46ecbaffad538145d99d01d863a440b86e02709dc8940dcb2c46",
-   "gap": "needs primitive: random or variable I",
-   "rule": null,
+   "fighter": "scyla-anfingrimm-whfb",
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Hand Weapon": {
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 5,
+        "dice": "1d8",
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "time": "main"
+     },
+     "Hand Weapon (2 attacks)": {
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
+        "bonus": 5,
+        "dice": "1d8",
+        "offsets": [
+         0,
+         0
+        ],
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     }
+    },
+    "ac": 14,
+    "attributes": {
+     "cha": 22,
+     "con": 19,
+     "str": 21,
+     "wis": 22
+    },
+    "bab": 2,
+    "defense": 11,
+    "dr": 0,
+    "hd": 7,
+    "hp": 160,
+    "initiative": 0,
+    "name": "Scyla Anfingrimm",
+    "notes": [
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
+    ],
+    "omitted": [
+     "profile I unreadable: neutral value used",
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 6,
+     "ref": 2,
+     "will": 11
+    },
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "sr": 0,
+    "status": "WHFB 8th profile conversion",
+    "system": "35",
+    "touch": 10,
+    "wfb_profile": {
+     "a": 2,
+     "ld": 10,
+     "s": 5,
+     "t": 5,
+     "w": 4,
+     "ws": 4
+    }
+   },
    "sha256": "4eff10ad308a9f95f0ae3888b4148fd3babd6aa9af95faa17108dd39e0b4b19e"
   },
   "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Skullcrusher": {
@@ -11350,8 +12397,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 6,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -11362,8 +12414,13 @@
      "Hand Weapon (2 attacks)": {
       "effects": [
        {
-        "accuracy": 6,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11377,31 +12434,48 @@
       "time": "main"
      }
     },
-    "ac": 12,
-    "bab": 5,
-    "defense": 10,
+    "ac": 14,
+    "attributes": {
+     "cha": 14,
+     "con": 15,
+     "dex": 15,
+     "str": 17,
+     "wis": 14
+    },
+    "bab": 7,
+    "defense": 13,
     "dr": 0,
-    "hp": 65,
+    "hd": 7,
+    "hp": 45,
     "initiative": 2,
     "name": "Skullcrusher",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
-     "ref": 3,
-     "will": 6
+     "fort": 4,
+     "ref": 4,
+     "will": 7
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 12
+    "touch": 12,
+    "wfb_profile": {
+     "a": 2,
+     "i": 5,
+     "ld": 8,
+     "s": 4,
+     "t": 4,
+     "w": 1,
+     "ws": 5
+    }
    },
    "sha256": "9a990f4b7fa89bf0a31b26f0ef0dc8787057609b760c0141d39a1f55d1dfb84e"
   },
@@ -11418,8 +12492,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 6,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -11430,8 +12509,13 @@
      "Hand Weapon (3 attacks)": {
       "effects": [
        {
-        "accuracy": 6,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11446,37 +12530,54 @@
       "time": "main"
      }
     },
-    "ac": 12,
-    "bab": 5,
-    "defense": 10,
+    "ac": 14,
+    "attributes": {
+     "cha": 14,
+     "con": 15,
+     "dex": 15,
+     "str": 17,
+     "wis": 14
+    },
+    "bab": 7,
+    "defense": 13,
     "dr": 0,
-    "hp": 65,
+    "hd": 7,
+    "hp": 45,
     "initiative": 2,
     "name": "Skullhunter",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
-     "ref": 3,
-     "will": 6
+     "fort": 4,
+     "ref": 4,
+     "will": 7
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 12
+    "touch": 12,
+    "wfb_profile": {
+     "a": 3,
+     "i": 5,
+     "ld": 8,
+     "s": 4,
+     "t": 4,
+     "w": 1,
+     "ws": 5
+    }
    },
    "sha256": "8209795cfb3dddbee6984efc2575f817ff9988e232d136618c719a682fc06f0a"
   },
   "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Slaughterbrute": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "9ca2beb92541887fcd56c2220c7e8f42d2bbae8b4bf11720b77089e7fa7be156",
@@ -11487,8 +12588,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 5,
-        "bonus": 4,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 9,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -11499,8 +12605,13 @@
      "Hand Weapon (4 attacks)": {
       "effects": [
        {
-        "accuracy": 5,
-        "bonus": 4,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 4,
+        "bonus": 9,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11516,37 +12627,54 @@
       "time": "main"
      }
     },
-    "ac": 10,
-    "bab": 1,
-    "defense": 8,
+    "ac": 14,
+    "attributes": {
+     "cha": 9,
+     "con": 19,
+     "dex": 11,
+     "str": 29,
+     "wis": 9
+    },
+    "bab": -5,
+    "defense": 10,
     "dr": 0,
-    "hp": 375,
+    "hd": 4,
+    "hp": 170,
     "initiative": 0,
     "name": "Slaughterbrute",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
-     "ref": 0,
-     "will": 2
+     "fort": 5,
+     "ref": 1,
+     "will": 0
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 10
+    "touch": 10,
+    "wfb_profile": {
+     "a": 4,
+     "i": 3,
+     "ld": 5,
+     "s": 7,
+     "t": 5,
+     "w": 5,
+     "ws": 3
+    }
    },
    "sha256": "8001630ecb4daf72a89f0af13d89ad2857b48da4be7a244378900191091c6b9e"
   },
   "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Throgg": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "9fe2b13acfd554d1cb10bb82e36ece9bcb21d6f531b5d12beea11f3ec3bedb18",
@@ -11557,8 +12685,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 8,
-        "bonus": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 7,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -11569,8 +12702,13 @@
      "Hand Weapon (5 attacks)": {
       "effects": [
        {
-        "accuracy": 8,
-        "bonus": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 7,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11587,31 +12725,48 @@
       "time": "main"
      }
     },
-    "ac": 9,
-    "bab": 5,
-    "defense": 10,
+    "ac": 13,
+    "attributes": {
+     "cha": 14,
+     "con": 19,
+     "dex": 9,
+     "str": 25,
+     "wis": 14
+    },
+    "bab": 3,
+    "defense": 13,
     "dr": 0,
-    "hp": 300,
+    "hd": 9,
+    "hp": 160,
     "initiative": -1,
     "name": "Throgg",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 3,
-     "ref": 0,
-     "will": 6
+     "fort": 7,
+     "ref": 2,
+     "will": 8
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 9
+    "touch": 9,
+    "wfb_profile": {
+     "a": 5,
+     "i": 2,
+     "ld": 8,
+     "s": 6,
+     "t": 5,
+     "w": 4,
+     "ws": 5
+    }
    },
    "sha256": "051687ad5fd4cd9ddbe98c78501619b180d18ccca541c1b461cf94c07852cc3e"
   },
@@ -11628,8 +12783,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 13,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 23,
+        "bonus": 5,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -11640,8 +12800,13 @@
      "Hand Weapon (4 attacks)": {
       "effects": [
        {
-        "accuracy": 13,
-        "bonus": 2,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 23,
+        "bonus": 5,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11657,37 +12822,54 @@
       "time": "main"
      }
     },
-    "ac": 14,
-    "bab": 11,
-    "defense": 13,
+    "ac": 16,
+    "attributes": {
+     "cha": 14,
+     "con": 15,
+     "dex": 19,
+     "str": 21,
+     "wis": 14
+    },
+    "bab": 18,
+    "defense": 19,
     "dr": 0,
-    "hp": 130,
+    "hd": 17,
+    "hp": 213,
     "initiative": 4,
     "name": "Wulfrik the Wanderer",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 2 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 4,
-     "ref": 7,
-     "will": 8
+     "fort": 7,
+     "ref": 9,
+     "will": 12
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 14
+    "touch": 14,
+    "wfb_profile": {
+     "a": 4,
+     "i": 7,
+     "ld": 8,
+     "s": 5,
+     "t": 4,
+     "w": 2,
+     "ws": 8
+    }
    },
    "sha256": "0333a008b16ee5c1f42ed1a06b399daa10a1d2b7e7a741db7c22dda04edb77a5"
   },
   "whfb_wargame|Armybook_8ed - Wood Elves|Arahan": {
    "actor": {
-    "speed": 40
+    "speed": 35
    },
    "edition": "whfb",
    "fields_sha256": "a488574276e10c08be2b232dc075f7301a5cb810ef5db75fc408938934571f7c",
@@ -11698,8 +12880,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 8,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 14,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -11710,8 +12897,13 @@
      "Hand Weapon (3 attacks)": {
       "effects": [
        {
-        "accuracy": 8,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 14,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11727,36 +12919,53 @@
      }
     },
     "ac": 14,
-    "bab": 7,
-    "defense": 11,
+    "attributes": {
+     "cha": 17,
+     "con": 11,
+     "dex": 19,
+     "str": 17,
+     "wis": 17
+    },
+    "bab": 11,
+    "defense": 15,
     "dr": 0,
-    "hp": 110,
+    "hd": 11,
+    "hp": 140,
     "initiative": 4,
     "name": "Arahan",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 2,
-     "ref": 6,
-     "will": 8
+     "fort": 3,
+     "ref": 7,
+     "will": 10
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 14
+    "touch": 14,
+    "wfb_profile": {
+     "a": 3,
+     "i": 7,
+     "ld": 9,
+     "s": 4,
+     "t": 3,
+     "w": 2,
+     "ws": 6
+    }
    },
    "sha256": "f31bc86ea547b57a759b4fc3292112d3aafe98137556012565d669318f93e37e"
   },
   "whfb_wargame|Armybook_8ed - Wood Elves|Drycha": {
    "actor": {
-    "speed": 40
+    "speed": 35
    },
    "edition": "whfb",
    "fields_sha256": "7afc76c092bae8e74c3d0eb8ba01c91cf97475b6b0f5d549b34ec36a69a1b16e",
@@ -11767,8 +12976,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 10,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 3,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -11779,8 +12993,13 @@
      "Hand Weapon (4 attacks)": {
       "effects": [
        {
-        "accuracy": 10,
-        "bonus": 1,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 3,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11796,37 +13015,54 @@
       "time": "main"
      }
     },
-    "ac": 14,
-    "bab": 9,
-    "defense": 12,
+    "ac": 16,
+    "attributes": {
+     "cha": 17,
+     "con": 15,
+     "dex": 19,
+     "str": 17,
+     "wis": 17
+    },
+    "bab": 15,
+    "defense": 17,
     "dr": 0,
-    "hp": 195,
+    "hd": 15,
+    "hp": 230,
     "initiative": 4,
     "name": "Drycha",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 2 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 4,
-     "ref": 7,
-     "will": 9
+     "fort": 7,
+     "ref": 9,
+     "will": 12
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 14
+    "touch": 14,
+    "wfb_profile": {
+     "a": 4,
+     "i": 7,
+     "ld": 9,
+     "s": 4,
+     "t": 4,
+     "w": 3,
+     "ws": 7
+    }
    },
    "sha256": "f01686b589596f7839c9609ae104dce47e2fc4b449a6c8d78227225649b5404f"
   },
   "whfb_wargame|Armybook_8ed - Wood Elves|Durthu": {
    "actor": {
-    "speed": 40
+    "speed": 35
    },
    "edition": "whfb",
    "fields_sha256": "7448193025b7f9af40938be0717a4c93a11c3adb9d537066693ec08d6ab56b27",
@@ -11837,8 +13073,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 12,
-        "bonus": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 7,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -11849,8 +13090,13 @@
      "Hand Weapon (6 attacks)": {
       "effects": [
        {
-        "accuracy": 12,
-        "bonus": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 18,
+        "bonus": 7,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11868,37 +13114,54 @@
       "time": "main"
      }
     },
-    "ac": 9,
-    "bab": 9,
-    "defense": 12,
-    "dr": 0,
-    "hp": 510,
+    "ac": 15,
+    "attributes": {
+     "cha": 22,
+     "con": 23,
+     "dex": 9,
+     "str": 25,
+     "wis": 22
+    },
+    "bab": 11,
+    "defense": 17,
+    "dr": 5,
+    "hd": 16,
+    "hp": 280,
     "initiative": -1,
     "name": "Durthu",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 2 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 6,
-     "ref": 2,
-     "will": 10
+     "fort": 11,
+     "ref": 4,
+     "will": 16
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 9
+    "touch": 9,
+    "wfb_profile": {
+     "a": 6,
+     "i": 2,
+     "ld": 10,
+     "s": 6,
+     "t": 6,
+     "w": 6,
+     "ws": 7
+    }
    },
    "sha256": "babb3b4bba0af5737b2b556ff83b0cf6e0e59c578b68c68587b18a7476de34ce"
   },
   "whfb_wargame|Armybook_8ed - Wood Elves|Forest Dragon": {
    "actor": {
-    "speed": 45
+    "speed": 40
    },
    "edition": "whfb",
    "fields_sha256": "0a64af51ede681e9bfb515039cc331e6b30d63f484018ca89c48f24baac92096",
@@ -11909,8 +13172,13 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 10,
-        "bonus": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 14,
+        "bonus": 7,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -11921,8 +13189,13 @@
      "Hand Weapon (5 attacks)": {
       "effects": [
        {
-        "accuracy": 10,
-        "bonus": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 14,
+        "bonus": 7,
         "dice": "1d8",
         "offsets": [
          0,
@@ -11939,37 +13212,54 @@
       "time": "main"
      }
     },
-    "ac": 10,
+    "ac": 16,
+    "attributes": {
+     "cha": 14,
+     "con": 23,
+     "dex": 11,
+     "str": 25,
+     "wis": 14
+    },
     "bab": 7,
-    "defense": 11,
-    "dr": 0,
-    "hp": 510,
+    "defense": 15,
+    "dr": 5,
+    "hd": 13,
+    "hp": 180,
     "initiative": 0,
     "name": "Forest Dragon",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 5,
-     "ref": 2,
-     "will": 7
+     "fort": 10,
+     "ref": 4,
+     "will": 10
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 10
+    "touch": 10,
+    "wfb_profile": {
+     "a": 5,
+     "i": 3,
+     "ld": 8,
+     "s": 6,
+     "t": 6,
+     "w": 6,
+     "ws": 6
+    }
    },
    "sha256": "6676e164b0cad56d3af55949ff47777ec1e936b47ed0c40a1421d61951aa6fce"
   },
   "whfb_wargame|Armybook_8ed - Wood Elves|Handmaiden of the Thorn": {
    "actor": {
-    "speed": 40
+    "speed": 35
    },
    "edition": "whfb",
    "fields_sha256": "ce0220701df24fbfe9d7507214999c6da6fc621e712336cfc31a651ce440ee25",
@@ -11980,7 +13270,12 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
@@ -11991,18 +13286,26 @@
      }
     },
     "ac": 12,
-    "bab": 3,
-    "defense": 9,
+    "attributes": {
+     "cha": 17,
+     "con": 11,
+     "dex": 15,
+     "str": 10,
+     "wis": 17
+    },
+    "bab": 7,
+    "defense": 11,
     "dr": 0,
-    "hp": 55,
+    "hd": 5,
+    "hp": 22,
     "initiative": 2,
     "name": "Handmaiden of the Thorn",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
@@ -12010,17 +13313,26 @@
      "ref": 3,
      "will": 7
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 12
+    "touch": 12,
+    "wfb_profile": {
+     "a": 1,
+     "i": 5,
+     "ld": 9,
+     "s": 3,
+     "t": 3,
+     "w": 1,
+     "ws": 4
+    }
    },
    "sha256": "7e689f7ffcc3d5f0fa6da69e9e0c6efaf7dea9509e6bf7df8aaeeaff2faeafe5"
   },
   "whfb_wargame|Armybook_8ed - Wood Elves|Spellweaver": {
    "actor": {
-    "speed": 40
+    "speed": 35
    },
    "edition": "whfb",
    "fields_sha256": "b3d8d1fe208dde14278f41fd07035a15c40591f50891611cee60b6deb95651e4",
@@ -12031,7 +13343,12 @@
      "Hand Weapon": {
       "effects": [
        {
-        "accuracy": 3,
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 7,
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
@@ -12042,30 +13359,47 @@
      }
     },
     "ac": 12,
-    "bab": 3,
-    "defense": 9,
+    "attributes": {
+     "cha": 17,
+     "con": 11,
+     "dex": 15,
+     "str": 10,
+     "wis": 17
+    },
+    "bab": 7,
+    "defense": 11,
     "dr": 0,
-    "hp": 165,
+    "hd": 7,
+    "hp": 31,
     "initiative": 2,
     "name": "Spellweaver",
     "notes": [
-     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
+     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
+     "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only",
-     "special rules and troop type are not carded"
+     "armour: WHFB equipment is not in the profile; AC from Dex only"
     ],
     "reviewed": true,
     "saves": {
-     "fort": 1,
-     "ref": 3,
-     "will": 7
+     "fort": 2,
+     "ref": 4,
+     "will": 8
     },
-    "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 12
+    "touch": 12,
+    "wfb_profile": {
+     "a": 1,
+     "i": 5,
+     "ld": 9,
+     "s": 3,
+     "t": 3,
+     "w": 3,
+     "ws": 4
+    }
    },
    "sha256": "ad2551c109ddb01a7c78832a1724445c4a22bcf46b68cedef64e3dfdb00a8422"
   }

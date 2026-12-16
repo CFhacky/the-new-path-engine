@@ -26,7 +26,9 @@ from scripts.importers.codex_warhammer_other_lib import statblock as sb  # noqa:
 
 CONTROLS = ROOT / "examples" / "characters" / "controls"
 # Rows converted when this table was built (2026-12-08 export).
-FLOOR = {"wfrp_creature": 230, "whfb_wargame": 240, "wh40k_wargame": 95}
+# A 40K tabletop profile is not a conversion source (system-translator
+# source-protocols.md): those rows are refused, never carded.
+FLOOR = {"wfrp_creature": 230, "whfb_wargame": 240}
 
 
 def dumps(x):
@@ -68,7 +70,7 @@ class Table(unittest.TestCase):
                 for rule in card["abilities"].values():
                     for e in rule["effects"]:
                         abilities.validate_effect(e, set())
-                self.assertIn("fixture:", card["notes"][0])
+                self.assertIn("translator", card["notes"][0])
 
     def test_contract(self):
         key = converted()[0]
@@ -89,25 +91,27 @@ class Table(unittest.TestCase):
         names = cx.creature_names()
         self.assertEqual(len(names), len(converted()))
         suffixes = Counter(n.rsplit("-", 1)[1] for n in names)
-        self.assertEqual(set(suffixes), {"wfrp", "whfb", "wh40k"})
+        self.assertEqual(set(suffixes), {"wfrp", "whfb"})
         report, actor, notes = cx.fight_sheet(sorted(names)[0])
         self.assertTrue(report["ready"])
         self.assertIn("speed", actor)
-        self.assertIn("fixture:", notes[0])
+        self.assertIn("translator", notes[0])
 
     def test_fight_runs(self):
         import fight
         wfrp = sorted(n for n in cx.creature_names() if n.endswith("-wfrp"))[0]
-        wh40k = sorted(n for n in cx.creature_names() if n.endswith("-wh40k"))[0]
-        trace, final, skipped, engine = fight.run([wfrp], [wh40k], 0, python=True)
+        whfb = sorted(n for n in cx.creature_names() if n.endswith("-whfb"))[0]
+        trace, final, skipped, engine = fight.run([wfrp], [whfb], 0, python=True)
         self.assertTrue(trace["attempts"])
 
 
 class Fixture(unittest.TestCase):
     def test_characteristic_mapping_follows_the_translator_table(self):
         self.assertEqual([sb.score(c) for c in (25, 30, 40, 50, 60, 70, 80)],
-                         [9, 10, 12, 14, 16, 18, 20])
-        self.assertEqual(sb.bab(31), 1)
+                         [9, 10, 12, 14, 16, 18, 22])
+        # WS to attack total: a State Trooper (about 31) +3 to +6, a Chaos
+        # Warrior (about 45) +9 to +12, by the file's own anchors.
+        self.assertTrue(3 <= sb.attack(31) <= 6 and 9 <= sb.attack(45) <= 12)
         self.assertEqual(sb.ap_to_ac(5), 8)
         self.assertEqual(sb.speed_ft(4), 30)
         self.assertEqual([sb.dice_for(m) for m in (-3, -1, 0, 1, 2)],
@@ -126,14 +130,29 @@ class Fixture(unittest.TestCase):
             sb.parse_profile("c1 4 c2 4 c3 1")
 
     def test_tabletop_card(self):
-        row = dict(f=dict(profile="WS 4 BS 4 S 4 T 4 W 1 I 4 A 2 Ld 9 Sv 3+"), full=None)
-        card, gaps, actor = sb.tabletop_card(row, "wh40k")
-        self.assertEqual(card["hp"], 65)  # W1 T4: 13 WFRP Wounds x5
-        self.assertEqual(card["ac"], 10 + 1 + 8)
-        first = next(iter(card["abilities"].values()))
-        self.assertEqual(first["effects"][0]["offsets"], [0, 0])
+        row = dict(f=dict(profile="M 4 WS 5 BS 3 S 4 T 4 W 1 I 5 A 2 Ld 8 Sv 3+"), full=None)
         with self.assertRaises(sb.Unsupported):
-            sb.tabletop_card(dict(f=dict(profile="BS 4 Front 14 Side 14 Rear 14")), "wh40k")
+            sb.tabletop_card(row, "wh40k")  # tabletop 40K is not a source
+        # The Chaos Warrior anchor of wargame-profile-conversion.md: Tier 4,
+        # attack +9 to +12 from 7-9 HD, STR 16-18, CON 14-16, DEX 14-16,
+        # WIS 13-15 with a good Will save, natural armour +2 to +4.
+        card, gaps, actor = sb.tabletop_card(row, "whfb")
+        first = next(iter(card["abilities"].values()))["effects"][0]
+        self.assertEqual(first["offsets"], [0, 0])
+        self.assertTrue(9 <= first["accuracy"] <= 12 and 7 <= card["hd"] <= 9)
+        a = card["attributes"]
+        self.assertTrue(16 <= a["str"] <= 18 and 14 <= a["con"] <= 16 and 14 <= a["dex"] <= 16)
+        self.assertTrue(13 <= a["wis"] <= 15)
+        self.assertEqual(card["notes"][0][:6], "tier 4")
+        self.assertEqual(card["ac"], 10 + (a["dex"] - 10) // 2 + 2 + 8)
+        self.assertEqual(actor["speed"], 30)
+        with self.assertRaises(sb.Unsupported):
+            sb.tabletop_card(dict(f=dict(profile="BS 4 Front 14 Side 14 Rear 14")), "whfb")
+        ward = dict(f=dict(profile="M 6 WS 6 BS 5 S 5 T 4 W 2 I 6 A 3 Ld 9"),
+                    full="SPECIAL RULES: Magic Resistance (1). Ward save 4+.")
+        card, gaps, _ = sb.tabletop_card(ward, "whfb")
+        self.assertEqual((card["dr"], card["sr"]), (10, 10 + card["hd"]))
+        self.assertTrue(120 <= card["hp"] <= 180)  # Tier 3
         frenzy = dict(f=dict(profile="M 4 WS 3 BS 3 S 3 T 3 W 1 I 3 A 1 Ld 7"),
                       full="SPECIAL RULES: Frenzy, Flaming Attacks.")
         card, gaps, _ = sb.tabletop_card(frenzy, "whfb")
@@ -158,7 +177,7 @@ class Fixture(unittest.TestCase):
         self.assertEqual(great["bonus"], 1 + 1)  # Str mod 1 (no half on +1), Mighty Blow
         bow = card["abilities"]["Bow"]["effects"][0]
         self.assertEqual((bow["dice"], bow["max_range"], bow["ranged"]), ("1d8", 144, True))
-        self.assertEqual(card["hp"], 70)
+        self.assertEqual(card["hp"], 49)  # the table's own example: W 14 is 45-55 HP
 
 
 @unittest.skipUnless(cx.EXPORT.exists(), "private Codex export not present")
@@ -191,6 +210,8 @@ class KernelParity(unittest.TestCase):
     def test_converted_cards_match_on_the_kernel(self):
         exe = kernel()
         hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+        # As fight.no_dodge: AC alone against a ranged attack that hits.
+        hob["card"]["dodge"] = 0
         turns, kinds = 0, Counter()
         with bridge.native(exe, "replay"):
             for key in converted():

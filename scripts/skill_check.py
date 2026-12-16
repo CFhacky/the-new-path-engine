@@ -116,7 +116,9 @@ def skill_of(label):
 
 
 
-if sys.platform == "win32":          # cp1252 consoles choke on box glyphs
+# cp1252 consoles choke on box glyphs. A captured stdout (io.StringIO under
+# contextlib.redirect_stdout) has no reconfigure and needs none.
+if sys.platform == "win32" and hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 

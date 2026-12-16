@@ -28,6 +28,8 @@ class FateRecovery(unittest.TestCase):
         foe, foe_actor = fight.sheet("dire-rat", {})
         if constitution is not None:
             scout["card"]["attributes"] = {"con": constitution}
+        else:
+            scout["card"].pop("attributes", None)
         scout["card"].update(hp=60, max_hp=60, fate=fate)
         scout_actor.update(id="Scout", team="a", position=[0, 0, 0])
         foe_actor.update(id="Rat", team="b", position=[5, 0, 0])

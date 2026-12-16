@@ -28,7 +28,7 @@ class Unsupported(ValueError):
 # --------------------------------------------------------------------------
 
 FIXTURE_WFRP = dict(
-    hp_per_wound=5,
+    hp_per_wound="Wounds x 3.5, rounded up (the table's x 3-4)",
     score="10 + (characteristic - 30) / 5, floored",
     bab="(WS - 25) // 5, minimum 0 (ranged: BS)",
     hd="max(1, melee BAB); saves +HD//3 plus Con (T), Dex (Ag), Wis (WP) modifiers",
@@ -39,24 +39,45 @@ FIXTURE_WFRP = dict(
     speed="Movement x 7.5 ft, to the nearest 5",
 )
 FIXTURE_WFRP_LABEL = (
-    "fixture: WFRP 2e to d20 by the system-translator rates (HP = Wounds x5, "
-    "characteristic -> 3.5 score), BAB (WS-25)//5, AC 10 + Dex + 1.6 x body AP, hybrid "
-    "parry 3 + WS skill/2; not an owner ruling")
+    "WFRP 2e by the translator tables (percentile characteristic -> 3.5 score, HP = "
+    "Wounds x 3.5, WS and BS -> attack total); not in the tables: AC 10 + Dex + 1.6 x "
+    "body AP, hybrid parry 3 + WS skill/2")
 FIXTURE_TABLETOP = dict(
-    characteristic="tabletop value x10 read as a WFRP percentile characteristic "
-    "(I as Ag, Ld as WP), then FIXTURE_WFRP",
-    wounds="WFRP Wounds = W x (2T + 5) (W1 T3 human = 11, the WFRP 2e human average)",
-    save="armour save n+ -> AC +2 x (7 - n) (Sv 3+ power armour = full plate +8)",
-    weapon="hand weapon (WFRP 2e hand weapon, SB): every WHFB model carries one; 40K "
-    "profiles list no wargear",
+    characteristic="WFB PROFILE -> D&D 3.5e (wargame-profile-conversion.md): S to STR, "
+    "T to CON with natural armour and DR, I to DEX, Ld to WIS and CHA, WS to the attack "
+    "total and Hit Dice, M to speed",
+    wounds="hit points from Hit Dice and CON; Tier 3 and above from the tier's range, "
+    "placed by W",
+    save="armour save n+ -> AC +2 x (7 - n) (Sv 3+ = full plate +8)",
+    weapon="hand weapon at the model's S: every WHFB model carries one",
+    source="Warhammer Fantasy Battle only: a 40K tabletop profile is not a source",
 )
 FIXTURE_TABLETOP_LABEL = (
-    "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), "
-    "armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling")
+    "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour "
+    "save n+ as AC +2(7-n), a hand weapon at the model's S")
+
+
+def _tables():
+    """scripts/translator_scores.py: the translator skill's tables."""
+    import importlib
+    import sys
+    from pathlib import Path
+    root = str(Path(__file__).resolve().parents[2])
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    return importlib.import_module("translator_scores")
 
 
 def score(characteristic):
-    return 10 + (characteristic - 30) // 5
+    """A WFRP percentile characteristic as a 3.5e score (the translator's
+    "WFRP PERCENTILE -> BOTH SYSTEMS" table)."""
+    t = _tables()
+    return t.band(t.PERCENTILE, characteristic)
+
+
+def wfrp_hp(wounds):
+    """WFRP Wounds x 3-4 (the same file's wounds rule): x 3.5, rounded up."""
+    return (wounds * 7 + 1) // 2
 
 
 def mod(characteristic):
@@ -65,6 +86,11 @@ def mod(characteristic):
 
 def bab(skill):
     return max(0, (skill - 25) // 5)
+
+
+def attack(skill):
+    """The 3.5e attack total for a WS or BS (translator_scores.percentile_attack)."""
+    return _tables().percentile_attack(skill)
 
 
 def ap_to_ac(ap):
@@ -252,13 +278,13 @@ def weapon_effect(name, detail, stats, index, natural_ok, omitted):
         long_yd = int(rng[2]) if rng else int(str(data["range"].get("long") or 0) or 0)
         if not long_yd:
             raise Unsupported("ranged weapon without a range", name)
-        effect.update(accuracy=bab(stats["bs"]) + mod(stats["ag"]),
+        effect.update(accuracy=attack(stats["bs"]),
                       bonus=smod if uses_sb else 0, ranged=True, max_range=long_yd * 3)
     else:
         two = bool(data["twohanded"]["value"])
         bonus = smod + (smod // 2 if two and smod > 0 else 0) if uses_sb else 0
         own = re.search(r"WS\s+(\d+)", detail)  # a weapon's own WS (Superior, Poor)
-        effect.update(accuracy=bab(int(own[1]) if own else stats["ws"]) + smod,
+        effect.update(accuracy=attack(int(own[1]) if own else stats["ws"]),
                       bonus=bonus + stats["melee_bonus"])
         effect["power_category"] = ("natural" if natural else "two_hand" if two else
                                     "light" if wmod <= -3 else "one_hand")
@@ -407,10 +433,10 @@ def fixed_attack(label, spec, stats):
         bonus += stats["melee_bonus"]
     if spec.get("range"):
         # A stated missile weapon: BS, Agility, range in yards.
-        effect = dict(op="profile", accuracy=bab(stats["bs"]) + mod(stats["ag"]), dice=dice,
+        effect = dict(op="profile", accuracy=attack(stats["bs"]), dice=dice,
                       bonus=0, ranged=True, max_range=spec["range"] * 3)
     else:
-        effect = dict(op="profile", accuracy=bab(stats["ws"]) + mod(stats["s"]), dice=dice,
+        effect = dict(op="profile", accuracy=attack(stats["ws"]), dice=dice,
                       bonus=bonus, power_category="natural")
     if spec.get("ignores_armour"):
         effect["touch"] = True  # 'ignores all Armour Points': a touch attack
@@ -422,7 +448,7 @@ def fixed_attack(label, spec, stats):
 def poison_rider(spec):
     """'Toughness Test (difficulty) or suffer N additional Wounds': a Fort save
     against the FIXTURE_WFRP test DC, for N x hp_per_wound damage."""
-    value = spec["wounds"] * 5 if "wounds" in spec else dice_for(spec["damage"] - 3)
+    value = wfrp_hp(spec["wounds"]) if "wounds" in spec else dice_for(spec["damage"] - 3)
     return dict(op="energy", kind="poison", target="other", save="fort",
                 dc=test_dc(spec.get("test", 0)), value=value)
 
@@ -517,7 +543,7 @@ def wfrp_card(row, index, extra=None):
     if stats["wp"] is None:
         omitted.append("Will Power '-' (Mindless): no Will modifier")
     dex, con, wis = mod(stats["ag"]), mod(stats["t"]), mod(stats["wp"] or 30)
-    hd = max(1, bab(stats["ws"]))
+    hd = _tables().hit_dice(attack(stats["ws"]))
     poor = hd // 3
     skill = 10 + (stats["ws"] - 30) // 5
     for t in sorted(talent_names):
@@ -531,14 +557,15 @@ def wfrp_card(row, index, extra=None):
         "scope": "WFRP characteristics, Wounds, Attacks, weapons and body Armour Points under "
         "the labelled fixture; everything else is listed under omitted.",
         "reviewed": False,
-        "hp": stats["w"] * FIXTURE_WFRP["hp_per_wound"],
+        "hp": wfrp_hp(stats["w"]),
         "ac": 10 + dex + ap_to_ac(ap),
         "touch": 10 + dex,
         "dr": 0,
         "sr": 0,
         "defense": 3 + skill // 2,
         "initiative": dex,
-        "bab": bab(stats["ws"]),
+        "bab": attack(stats["ws"]) - mod(stats["s"]),
+        "hd": hd,
         "saves": {"fort": poor + con, "ref": poor + dex, "will": poor + wis},
         "abilities": abilities,
         "omitted": omitted + [f"Toughness Bonus {stats['t'] // 10} soak: folded into HP and Fort"],
@@ -660,8 +687,51 @@ def leading_rules(full):
     return names
 
 
+# wargame-profile-conversion.md, "WFB PROFILE -> D&D 3.5e".
+# WS: (target total melee attack low, high), (Hit Dice low, high).
+WFB_WS = {1: ((0, 3), (1, 2)), 2: ((0, 3), (1, 2)), 3: ((3, 6), (2, 4)), 4: ((6, 9), (5, 7)),
+          5: ((9, 12), (7, 9)), 6: ((12, 16), (10, 13)), 7: ((16, 20), (13, 16)),
+          8: ((20, 26), (16, 20)), 9: ((26, 30), (20, 22)), 10: ((30, 34), (22, 24))}
+# T: (natural armour, DR), the low end of each row.
+WFB_TOUGHNESS = {4: (2, 0), 5: (4, 5), 6: (6, 5), 7: (9, 10), 8: (12, 10)}
+# M: speed in feet.
+WFB_MOVE = {1: 10, 2: 15, 3: 20, 4: 30, 5: 35, 6: 40, 7: 45, 8: 50, 9: 55, 10: 60}
+
+
+def wfb_attack(ws):
+    """The middle of the WS row's target attack total."""
+    low, high = WFB_WS[max(1, min(10, ws))][0]
+    return (low + high) // 2
+
+
+def wfb_hd(ws, wounds):
+    """Hit Dice from the WS row's "BAB source", placed in its range by Wounds."""
+    low, high = WFB_WS[max(1, min(10, ws))][1]
+    return min(high, low + max(0, wounds - 1))
+
+
+def wfb_tier(ws, s, t, wounds):
+    """The tier, by the calibration anchors: the profile ceiling sets the
+    tier ceiling and Wounds place it ("a WS 7 model with W 1 is a Tier 3
+    duelist", "a W 5 monster with WS 3 is a Tier 3 wall")."""
+    by_ws = 6 if ws <= 3 else 5 if ws == 4 else 4 if ws == 5 else 3 if ws == 6 else 2 if ws <= 8 else 1
+    if ws >= 8 and max(s, t) >= 6 and wounds >= 4:
+        return 1
+    if ws >= 7 and wounds == 1:
+        return 3
+    if wounds >= 4 and max(s, t) >= 5:
+        return min(by_ws, 3)
+    return by_ws
+
+
 def tabletop_card(row, system):
-    """(card, gaps, actor) for a WHFB or 40K unit profile row."""
+    """(card, gaps, actor) for a Warhammer Fantasy Battle unit profile row,
+    by the translator's "WFB PROFILE -> D&D 3.5e" tables. A 40K tabletop
+    profile is not a conversion source (system-translator
+    source-protocols.md: FFG sourcebooks only)."""
+    if system == "wh40k":
+        raise Unsupported("source: 40K tabletop profile is not a conversion source; "
+                          "convert the unit's FFG roleplay stat block")
     f = row.get("f") or {}
     p = parse_profile(f.get("profile", ""))
     if "Front" in p:
@@ -684,8 +754,6 @@ def tabletop_card(row, system):
         extra[k] = int(m[1]) if m else None
         if extra[k] is None:
             omitted.append(f"profile {k} unreadable: neutral value used")
-    ws, s, t, i = 10 * vals["WS"], 10 * vals["S"], 10 * vals["T"], 10 * (extra["I"] or 3)
-    ld = 10 * (extra["Ld"] or 7)
     attacks = vals["A"]
     names = special_rules(row.get("full"))
     if not names and system == "wh40k":
@@ -727,10 +795,31 @@ def tabletop_card(row, system):
         omitted.append("armour: WHFB equipment is not in the profile; AC from Dex only")
     if system == "wh40k":
         omitted.append("wargear: 40K profiles list no weapons; ranged attacks not carded")
-    wounds = vals["W"] * (2 * vals["T"] + 5)
-    smod = mod(s)
-    effect = dict(op="profile", accuracy=bab(ws) + smod, dice=dice_for(0), bonus=smod,
-                  power_category="one_hand")
+    t = _tables()
+    profile = {"s": vals["S"], "t": vals["T"]}
+    for k in ("I", "Ld"):
+        if extra[k]:
+            profile[k.lower()] = extra[k]
+    scores = t.from_wfb(profile)
+    undead = any(n.startswith(("undead", "ethereal")) for n in low)
+    if undead:
+        # "Undead use the campaign convention: no CON, HP from d12 HD".
+        scores.pop("con", None)
+    smod = t.modifier(scores["str"])
+    dex, con, wis = (t.modifier(scores[k]) if k in scores else 0 for k in ("dex", "con", "wis"))
+    tier = wfb_tier(vals["WS"], vals["S"], vals["T"], vals["W"])
+    hd = wfb_hd(vals["WS"], vals["W"])
+    die = 6.5 if undead else 4.5
+    if tier <= 3:
+        # Tier 3 120-180, Tier 2 180-280, Tier 1 300-500, placed by Wounds.
+        low_hp, high_hp, usual = {3: (120, 180, 3), 2: (180, 280, 3), 1: (300, 500, 6)}[tier]
+        hp = low_hp + (high_hp - low_hp) * min(vals["W"], 2 * usual) // (2 * usual)
+    else:
+        hp = max(1, int(hd * (die + con)))
+    attack = wfb_attack(vals["WS"])
+    effect = dict(op="profile", accuracy=attack, dice=dice_for(0), bonus=smod,
+                  power_category="one_hand",
+                  ability_terms=dict(attack="str", damage="str", halves=2))
     if kind:
         effect["damage_kind"] = kind
     abilities = {"Hand Weapon": dict(time="main", effects=[effect])}
@@ -738,27 +827,38 @@ def tabletop_card(row, system):
         abilities = {f"Hand Weapon ({attacks} attacks)": dict(
             time="main", full_round=True, effects=[dict(effect, offsets=[0] * attacks)]),
             **abilities}
-    dex, con, wis = mod(i), mod(t), mod(ld)
-    hd = max(1, bab(ws))
-    poor = hd // 3
-    skill = 10 + (ws - 30) // 5
+    natural, dr = WFB_TOUGHNESS.get(min(vals["T"], 8), (0, 0))
+    if vals["T"] == 5 and not undead:
+        dr = 0  # "consider DR 5/magic on undead/daemons"
+    ward = re.search(r"ward save\D{0,12}(\d)\s*\+", row.get("full") or "", re.I)
+    if ward:
+        # "Ward Save 6+/5+/4+ -> DR x/-; 4+ ward = DR 10/-": 5 a step.
+        dr = max(dr, {6: 2, 5: 5, 4: 10}.get(int(ward[1]), 10 if int(ward[1]) < 4 else 0))
+    resist = any(n.startswith("magic resistance") for n in low)
+    good_will = (extra["Ld"] or 7) >= 8
     card = {
         "system": "35",
-        "status": f"{'WHFB 8th' if system == 'whfb' else 'WH40K'} profile conversion",
-        "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; "
-        "special rules and wargear are listed under omitted.",
+        "status": "WHFB 8th profile conversion",
+        "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour "
+        "save, ward save and Magic Resistance carded; other special rules and wargear are "
+        "listed under omitted.",
         "reviewed": False,
-        "hp": wounds * FIXTURE_WFRP["hp_per_wound"],
-        "ac": 10 + dex + armour,
+        "hp": hp,
+        "hd": hd,
+        "attributes": scores,
+        "ac": 10 + dex + natural + armour,
         "touch": 10 + dex,
-        "dr": 0,
-        "sr": 0,
-        "defense": 3 + skill // 2,
+        "dr": dr,
+        # "Magic Resistance -> SR = 10 + HD".
+        "sr": 10 + hd if resist else 0,
+        "defense": 3 + (10 + attack) // 2,
         "initiative": dex,
-        "bab": bab(ws),
-        "saves": {"fort": poor + con, "ref": poor + dex, "will": poor + wis},
+        "bab": attack - smod,
+        "saves": {"fort": hd // 3 + con, "ref": hd // 3 + dex,
+                  "will": (2 + hd // 2 if good_will else hd // 3) + wis},
         "abilities": abilities,
         "omitted": omitted,
-        "notes": [],
+        "notes": [f"tier {tier} by the WFB calibration anchors"],
+        "wfb_profile": dict(profile, ws=vals["WS"], w=vals["W"], a=vals["A"]),
     }
-    return card, gaps, dict(speed=speed_ft(extra["M"] or 4))
+    return card, gaps, dict(speed=WFB_MOVE[max(1, min(10, extra["M"] or 4))])

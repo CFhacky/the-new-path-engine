@@ -72,6 +72,7 @@ import resource_state  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
+import translator_scores  # noqa: E402
 import roster as r  # noqa: E402
 
 EX = ROOT / "examples" / "characters"
@@ -271,25 +272,9 @@ def _add_rule(report, label, rule, receipt):
         for e in other.get("effects", [])
     ):
         raise SystemExit(f"{card['name']} already has a force field. Equip one field per fight.")
-    scores = card.get("attributes") or {}
-    # A Strength change needs every attack to say which score feeds its
-    # damage (the engine refuses to guess); the sheet's own attacks may not.
-    unstated = any(e.get("op") == "profile" and "ability_terms" not in e
-                   for r in report.get("rules", {}).values() for e in r.get("effects", []))
-
-    def usable(e):
-        if e.get("op") != "mod" or e.get("stat") not in SCORES:
-            return True
-        return type(scores.get(e["stat"])) is int and not (e["stat"] == "str" and unstated)
-    kept = [e for e in rule.get("effects", []) if usable(e)]
-    if len(kept) < len(rule.get("effects", [])):
-        dropped = sorted({e["stat"] for e in rule["effects"] if e not in kept})
-        if not kept:
-            raise SystemExit(f"{label} only changes {', '.join(dropped)}, which {card['name']} "
-                             "has no score for, or whose attacks do not say which score adds to their damage")
-        LEFT_OUT.append(f"{label}: {', '.join(dropped)} change, since {card['name']} has no such score "
-                        "or its attacks do not say which score adds to their damage")
-        rule["effects"] = kept
+    # Every score change is applied: a sheet with its six scores gets each
+    # attack's score written (3.5e rules) so a Strength change reaches it.
+    translator_scores.sheet_terms(report)
     if rule.get("manual"):
         # Converters mark spells manual (cast only when chosen); like the
         # Codex spell converter, let the fighter's own tactics choose it.
@@ -634,15 +619,18 @@ def sheet(name, pit_cards):
         translated.apply_armour_service(report["card"])
         return report, actor
     if name in CAMPAIGN:
-        report, actor = pit_cards[name]
-        return copy.deepcopy(report), copy.deepcopy(actor)
+        report, actor = copy.deepcopy(pit_cards[name])
+        translator_scores.sheet_terms(report)
+        return report, actor
     if name in FILES:
         files, settings = FILES[name]
         actor = copy.deepcopy(settings)
         if name == "retsu":
             # Her ruled spiritual sense for fresh runs (7 December 2026).
             actor["senses"] = retsu_fresh.spiritual_sense()
-        return characters.compile_files(files), actor
+        report = characters.compile_files(files)
+        translator_scores.apply(report)
+        return report, actor
     if name in EDITIONS:
         source, overlay, layout = (EX / p for p in EDITIONS[name])
         return characters.compile_files([source], overlay, layout), {}
@@ -686,6 +674,8 @@ def sheet(name, pit_cards):
         if not found:
             continue
         SERVED[name] = lookup
+        # The score behind each attack, and the control sheets' scores.
+        translator_scores.apply(found[0])
         if len(found) == 2:
             return found
         report, actor, notes = found
@@ -748,7 +738,11 @@ def no_dodge(name, report):
     sheets, controls and edition samples keep what their files say."""
     base = name.split("+")[0]
     card = report["card"]
-    if base in CAMPAIGN or base in FILES or base in EDITIONS or base.endswith(".json") or "dodge" in card:
+    # The three control sheets are Monster Manual creatures and a constructed
+    # wizard with no Dodge on file: they defend as the imported creatures do.
+    control = any(str(card.get("source") or "").startswith(c[0]) for c in translator_scores.CONTROLS)
+    if "dodge" in card or (not control and (
+            base in CAMPAIGN or base in FILES or base in EDITIONS or base.endswith(".json"))):
         return
     card["dodge"] = D35E_DEFENSE
     NO_DODGE.add(card["name"])
@@ -997,8 +991,9 @@ def fighter_record(name, pit_cards):
     record = dict(format=FIGHTER_FORMAT, name=name, report=copy.deepcopy(report),
                   actor=copy.deepcopy(actor), notes=dict(D35E_NOTES), printed=said.getvalue())
     card = report["card"]
-    record["no_dodge"] = not (name in CAMPAIGN or name in FILES or name in EDITIONS
-                              or name.endswith(".json") or "dodge" in card)
+    control = any(str(card.get("source") or "").startswith(c[0]) for c in translator_scores.CONTROLS)
+    record["no_dodge"] = "dodge" not in card and (control or not (
+        name in CAMPAIGN or name in FILES or name in EDITIONS or name.endswith(".json")))
     record["lethal_bindings"] = {trigger: RATIFIED[trigger](report)
                                  for trigger in card.get("lethal_triggers", {}) if trigger in RATIFIED}
     if SERVED.get(name) in (_codex_fighters.fight_sheet, codex_dnd35_subsystems.fight_sheet):

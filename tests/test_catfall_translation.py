@@ -28,6 +28,8 @@ class CatfallTranslation(unittest.TestCase):
         foe, foe_actor = fight.sheet("dire-rat", {})
         if attributes:
             scout["card"]["attributes"] = {"dex": 12}
+        else:
+            scout["card"].pop("attributes", None)
         if trained:
             scout["card"]["skills"] = {"Tumble": 3}
         if edition and not supported_selector:

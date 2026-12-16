@@ -3,6 +3,7 @@ import hashlib
 import json
 import unittest
 import zlib
+from importlib.util import find_spec
 from unittest.mock import patch
 
 from scripts.gm_campaign_inspections import InspectionSessions, LIVE_SCOPE, _find, _native_source_probe, _original_page, add_campaign_inspection_tool, individual_inspection_tools
@@ -252,6 +253,7 @@ class InspectionRouteTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             _original_page(url, row | {"archived": True})
 
+    @unittest.skipUnless(find_spec("mcp"), "MCP SDK required")
     def test_installed_manifest_uses_actual_registry_and_has_no_fixture_scope(self):
         from mcp.server.fastmcp import FastMCP
 

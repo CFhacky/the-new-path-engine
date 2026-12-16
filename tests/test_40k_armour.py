@@ -23,6 +23,8 @@ SAVED_SPELL_FAILURE = {
     "Holo-Armour": 10, "Hospitaller Carapace": 30, "Mecronid Armour": 0, "Obsidian Armour": 25,
     "Sanctif ed Chain Coat": 20, "Scale Armour": 20, "Shock Carapace": 35, "Talax Hide Armour": 15,
     "Volcanis Shroud": 20, "Wind Armour": 20,
+    # Suits bound after the first thirteen (Power/Terminator, Synskin, WFRP hide).
+    "Mantle of Hate": 35, "Power Armour": 35, "Terminator Armour": 45, "Synskin": 0, "Hide Armour": 20,
 }
 
 
@@ -33,12 +35,18 @@ class TranslatedArmour(unittest.TestCase):
 
     def test_thirteen_source_armour_chassis_replace_their_own_component(self):
         fitted = 0
+        # A name printed in several books is chosen by its book-qualified selector.
+        selectors = {row["receipt"]["source"]: selector for selector, row in fight.addable("tr-").items()
+                     if row.get("armour")}
         for key, (identity, entry) in translated.table().items():
             if entry["kind"] != "armour":
                 continue
             with self.subTest(source=identity):
                 self.assertTrue(translated.source_matches(key))
-                slug = "tr-" + translated.slug(identity.split("|")[2])
+                slug = selectors[identity]
+                bare = "tr-" + translated.slug(identity.split("|")[2])
+                self.assertIn(slug, (bare, f"{bare}-from-" + translated.slug(
+                    "{1} {0}".format(*identity.split("|")))))
                 report, _actor = fight.sheet(f"{WEARER}+{slug}", {})
                 original_bonus = 4
                 cap = entry["armour"]["max_dex"]
@@ -46,8 +54,8 @@ class TranslatedArmour(unittest.TestCase):
                 expected_ac = 19 + entry["armour"]["ac"] - original_bonus + d
                 self.assertEqual(report["card"]["ac"], expected_ac)
                 self.assertEqual(report["card"]["touch"], 13 + d)
-                self.assertEqual(report["card"].get("armor_spell_failure"),
-                                 SAVED_SPELL_FAILURE.get(identity.split("|")[2]))
+                self.assertEqual(report["card"]["armor_spell_failure"],
+                                 SAVED_SPELL_FAILURE[identity.split("|")[2]])
                 self.assertEqual(report["card"]["dr"], 0)
                 delta = entry["armour"]["check_penalty"] + 2
                 self.assertEqual(report["card"]["skills"]["Move Silently"], 1 + delta)

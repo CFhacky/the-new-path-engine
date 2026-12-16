@@ -57,9 +57,9 @@ ADVERSARIES = DATA / "adversaries.json"
 RULES = DATA / "rules.json"
 WEAPON_INDEX = ROOT / "reference" / "wh40krp_weapon_index.json"
 FAMILIES = ("wh40krp_adversary", "wh40krp_weapon", "wh40krp_talent", "wh40krp_psychic")
-FIXTURE_LABEL = ("fixture: 40K Roleplay idiom table awaiting owner ruling "
-                 "(HP 5 x Wounds, damage x2, DR = body AP + TB, AC 15, "
-                 "attack (WS|BS)//5 - 4, saves T/Ag/WP //5 - 6)")
+FIXTURE_LABEL = ("40K Roleplay by the translator tables (characteristics -> 3.5 scores, "
+                 "HP 5 x Wounds, WS and BS -> attack total, AC 10 + Dex, saves HD // 3 + "
+                 "Con/Dex/Wis); not in the tables: damage x2, DR = body AP + TB")
 
 
 class Unsupported(ValueError):
@@ -497,12 +497,16 @@ def creature_card(entry):
         # (abilities.D100_TEST) rolls against: no idiom touches them.
         "characteristics": {k: v for k, v in ch.items() if v is not None},
         "abilities": abilities,
+        "attributes": idioms._tables().from_percentile(ch),
         "omitted": omitted + ["talents, traits, psychic powers and special rules not listed "
                               "above are not applied"],
         "notes": [FIXTURE_LABEL, "40K " + ", ".join(
             f"{k.upper()} {v if v is not None else '-'}" for k, v in ch.items())
             + f", Wounds {s['wounds']}, AP {ap}, TB {tb}"],
     }
+    # AC, initiative, Hit Dice and saves from the converted scores (the
+    # armour stays as DR); a characteristic the block lacks gives no score.
+    idioms._tables().d20(card, card["attributes"])
     unnatural = derived_tb - ch["t"] // 10
     if trait and unnatural > 0 and tb >= derived_tb:
         card["unnatural_toughness"] = {

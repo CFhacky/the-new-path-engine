@@ -33,7 +33,7 @@ import re
 import sys
 from typing import Dict, List, Optional, Tuple
 
-if sys.platform == "win32":
+if sys.platform == "win32" and hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 DEFAULT_DIR = r"I:\Sourcebooks\_md\_feats"
