@@ -81,6 +81,9 @@ class Sprint2ConditionTests(unittest.TestCase):
         fr_only = f"hobgoblin{sc}+tr-frenzy-from-black-crusade-core-rulebook-wh40krp-talent"
         # Hobgoblin has no Dodge and loses Parry while Frenzied -> auto-hit without 3d6 defense roll!
         s1, _ = fight.build([fr_only], ["troll"], 1)
+        # fight.build gives a Monster Manual sheet AC alone against a shot
+        # (Dodge 0); this case is the sheet with no Dodge at all.
+        s1["sheets"][0]["card"].pop("dodge", None)
         s1["units"][0]["mods"].append(
             {"stat": "frenzied_no_parry", "value": 1, "group": "tr.frenzy.no_parry", "until": "encounter", "expiry": 1}
         )
