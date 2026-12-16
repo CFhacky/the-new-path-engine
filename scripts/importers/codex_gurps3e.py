@@ -395,7 +395,7 @@ def creature_card(name, *, fused, book=None):
                   "no parry (3e animal): hybrid defense is Dodge + PD",
                   "ranges printed in the block (ST 18-24) use the low end"],
     }
-    return card
+    return gcs_gurps.d20(card)
 
 
 def creature_report(name, *, fused, reviewed=False, book=None):

@@ -52,7 +52,9 @@ class Table(unittest.TestCase):
         done = {f: counts[f]["converted"] for f in counts}
         self.assertGreaterEqual(done["ad2e_monster"], 67)
         self.assertGreaterEqual(done["whfb_wargame"], 55)
-        self.assertGreaterEqual(done["wh40k_wargame"], 7)
+        # A 40K tabletop profile is not a conversion source (system-translator
+        # source-protocols.md: FFG sourcebooks only): none is carded.
+        self.assertEqual(done.get("wh40k_wargame", 0), 0)
         self.assertGreaterEqual(done["terms_and_affixes"], 7)
         self.assertGreaterEqual(done["prestige_class"], 40)
         self.assertEqual(done.get("teatd_realm", 0), 0)
@@ -211,18 +213,23 @@ class Parsers(unittest.TestCase):
         self.assertIsNone(c.table_value("+9", 3))
 
     def test_wargame_profiles(self):
-        card, actor = c.tabletop_card({"profile": "M 4 WS 4 BS 4 S 4 T 4 W 1 I 4 A 1 Ld 8 Sv 3+"},
-                                      "wh40k")
-        self.assertEqual((card["hp"], card["ac"], card["bab"]), (65, 19, 3))
+        profile = {"profile": "M 4 WS 5 BS 3 S 4 T 4 W 1 I 5 A 2 Ld 8 Sv 3+"}
+        with self.assertRaisesRegex(c.Unsupported, "not a conversion source"):
+            c.tabletop_card(profile, "wh40k")
+        # The Chaos Warrior anchor: attack +9 to +12 from 7-9 HD, STR 16-18.
+        card, actor = c.tabletop_card(profile, "whfb")
+        attack = card["abilities"]["Hand Weapon"]["effects"][0]["accuracy"]
+        self.assertTrue(9 <= attack <= 12 and 7 <= card["hd"] <= 9)
+        self.assertTrue(16 <= card["attributes"]["str"] <= 18)
         self.assertEqual(actor, dict(speed=30))
         self.assertEqual(c.parse_profile("c1 4 c2 3 c3 3 c4 3 c5 3 c6 1 c7 3 c8 1 c9 7")["Ld"], "7")
         self.assertEqual(c.parse_profile(
             "c1 6 c2 5 c3 5 c4 3 c5 3 c6 1 c7 7 c8 1 c9 1 c10 0")["Ld"], "10")
         with self.assertRaisesRegex(c.Unsupported, "vehicle"):
-            c.tabletop_card({"profile": "BS 4 Front 11 Side 11 Rear 10"}, "wh40k")
+            c.tabletop_card({"profile": "BS 4 Front 11 Side 11 Rear 10"}, "whfb")
         with self.assertRaisesRegex(c.Unsupported, "random or variable T"):
             c.tabletop_card({"profile": "M 6 WS 3 S 4 T D3 W 2 A 1"}, "whfb")
-        with self.assertRaisesRegex(c.Unsupported, "'-' for T"):
+        with self.assertRaisesRegex(c.Unsupported, "random or variable T"):
             c.tabletop_card({"profile": "M - WS 4 S 3 T - W - I 4 A 1 Ld 7"}, "whfb")
 
     def test_affixes_read_their_number_or_name_their_gap(self):
@@ -275,7 +282,7 @@ class Rules(unittest.TestCase):
                 for effect in rule["effects"]:
                     abilities.validate_effect(effect, set())
             families[key.split("|")[0]] += 1
-        self.assertEqual(set(families), {"ad2e_monster", "whfb_wargame", "wh40k_wargame"})
+        self.assertEqual(set(families), {"ad2e_monster", "whfb_wargame"})
 
     def test_every_affix_validates_on_a_weapon_or_a_card(self):
         kinds = Counter()
@@ -392,7 +399,7 @@ class KernelParity(unittest.TestCase):
                         log = same_turn(self, self.exe, state, {"main": label})
                         self.assertTrue(any(e.get("ability") == label for e in log["events"]))
                 turns[key.split("|")[0]] += 1
-        self.assertEqual(set(turns), {"ad2e_monster", "whfb_wargame", "wh40k_wargame"})
+        self.assertEqual(set(turns), {"ad2e_monster", "whfb_wargame"})
 
     def test_affixes_match_on_the_kernel(self):
         """The Shock rider and the Keen threat range on the hobgoblin's
