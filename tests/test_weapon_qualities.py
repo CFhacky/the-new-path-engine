@@ -41,7 +41,8 @@ class WeaponQualityRuntimeTests(unittest.TestCase):
         ref_state, ref_log = fight.r.step(copy.deepcopy(state), plan)
         nat_state, nat_log = fight.kernel_bridge.default_step(copy.deepcopy(state), plan)
         self.assertEqual((nat_state, nat_log), (ref_state, ref_log))
-        self.assertEqual(ref_state["units"][1]["native"]["hp"], 61)
+        # One more than the die: the hobgoblin's Strength 13 (Monster Manual p.153).
+        self.assertEqual(ref_state["units"][1]["native"]["hp"], 60)
 
     def test_lash_of_torment_drop_lowest_snare_and_concussive(self):
         sel = "hobgoblin+tr-lash-of-torment"
@@ -59,7 +60,7 @@ class WeaponQualityRuntimeTests(unittest.TestCase):
         ref_state, ref_log = fight.r.step(copy.deepcopy(state), plan)
         nat_state, nat_log = fight.kernel_bridge.default_step(copy.deepcopy(state), plan)
         self.assertEqual((nat_state, nat_log), (ref_state, ref_log))
-        self.assertEqual(ref_state["units"][1]["native"]["hp"], 51)
+        self.assertEqual(ref_state["units"][1]["native"]["hp"], 50)  # with Strength 13's +1
         self.assertEqual(ref_state["units"][1].get("snare"), 2)
         self.assertTrue(any(m["stat"] == "ffg_stunned" for m in ref_state["units"][1]["mods"]))
 

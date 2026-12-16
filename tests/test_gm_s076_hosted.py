@@ -2,6 +2,7 @@
 
 import json
 import tempfile
+from importlib.util import find_spec
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -30,6 +31,7 @@ class RecoveryBoundaryTests(unittest.TestCase):
                 read(path, body, method=method)
         self.assertEqual(["GET", "POST"], [method for _, _, method in calls])
 
+    @unittest.skipUnless(find_spec("mcp"), "MCP SDK required")
     def test_only_enabled_live_scope_exposes_router(self):
         from mcp.server.fastmcp import FastMCP
         from scripts.gm_hosted_private import scoped_config

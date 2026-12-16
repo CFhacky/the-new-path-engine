@@ -46,6 +46,7 @@ EXAMPLES = [
     {"op": "relocate", "destination": [9, 0, 0.5], "destination_plane": "astral", "boundary": "planar", "voluntary": True, "bypass_protection": "x"},
     {"op": "dismiss", "rule": "Summon", "range": 30},
     {"op": "disarm", "target": "other"},
+    {"op": "frighten", "target": "other", "radius": 30, "save": "will", "dc": 19},
     {"op": "test", "stat": "wp", "modifier": 10, "kind": "fear", "dos": "plus_one", "fail_on": 96, "effects": [H], "fail": [M],
      "degrees": [{"min": 1, "effects": [H]}, {"min": 3, "effects": [M]}], "fail_degrees": [{"min": 0, "effects": [M]}],
      "opposed": {"stat": "wp", "modifier": -10, "kind": "fear"}},

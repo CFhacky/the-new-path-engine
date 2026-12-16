@@ -337,13 +337,29 @@ class Rules(unittest.TestCase):
         self.assertEqual(c.affix(*dmg[1:], "Fire Resistance"),
                          ("armor", {"resistance": {"fire": 10}}))
         rager = ("ad&d 2e", "ad2e_monster", "Planescape Monstrous Compendium Appendix II", "Rager")
+        # This converter still cannot read the Rager's armor class, but the row
+        # now has a pinned translation with open mechanics (translated/
+        # ad2e-planescape-monsters.json), and importers.status reports that
+        # first; table_resolved leaves a translated row alone.
+        self.assertFalse(c.codex_converted(*rager))
+        self.assertEqual(c.codex_gap(*rager), "source: armor class not a fixed value")
         status, gap = importers.status(*rager)
-        reason = "codex_recovered_other: source: armor class not a fixed value"
+        self.assertEqual(status, "translated_partial")
+        self.assertIn("Rager", gap)
+        self.assertEqual(table_resolved.verdict(*rager),
+                         (None, None, "translated converts the row"))
+        # A row this converter names a gap for and nothing translates is
+        # table-resolved, homed here.
+        lightbearer = ("35", "prestige_class",
+                       "Dragon Magazine Prestige Class Compendium (Issues 274-353)", "Lightbearer")
+        status, gap = importers.status(*lightbearer)
+        reason = ("codex_recovered_other: source: recovered text has no heading "
+                  "for this class (text of another entry)")
         if status is None:  # no private export: table_resolved cannot read the row
             self.assertIn(reason, gap)
         else:
             self.assertEqual(status, "codex_recovered_other_table")
-            reasons, home, _ = table_resolved.verdict(*rager)
+            reasons, home, _ = table_resolved.verdict(*lightbearer)
             self.assertEqual(home, "codex_recovered_other")
             self.assertIn(reason, reasons)
 

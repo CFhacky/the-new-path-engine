@@ -581,6 +581,19 @@ abilities.validate_extra_dice checks a profile's extra_dice (EXTRA_DICE, owner r
 | `check_effects` | `extra dice on {name}` | 1 | no |
 | `swing` | `extra dice` | 2 | no |
 
+### weapon-quality-shapes
+
+Scope: **input guard**.
+
+Shapes abilities.py validation rejects before a fight: a profile's proven (1 to 10, only on an ordinary damage roll), a hit's stun_test record and snare (0 to 10000) (abilities.py validate_effect, tests/test_weapon_qualities.py), and the unit's miss_reroll_used flag the reference writes only as true; the kernel refuses a profile or state the reference never produces.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `proven dice on {name}` | 1 | no |
+| `check_effects` | `stun_test on {name}` | 1 | no |
+| `check_effects` | `snare on {name}` | 1 | no |
+| `check_unit` | `miss reroll flag` | 1 | no |
+
 ### retest
 
 Scope: **input guard**.
@@ -873,9 +886,9 @@ The translated weapon blast validator requires a target-centered positive radius
 
 ## Totals
 
-Sites: 329.
+Sites: 333.
 
 - M2 explicit refusal: 16
-- input guard: 297
+- input guard: 301
 - per value: 5
 - reference failure: 11
