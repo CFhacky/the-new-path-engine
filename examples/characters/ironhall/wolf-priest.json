@@ -1,0 +1,86 @@
+{
+  "name": "Wolf Priest of the watch",
+  "system": "35",
+  "status": "campaign conversion for the Ironhall waking module; values marked in the module as unsourced are the GM's adjudication",
+  "scope": "The Wolf Priest who cuts: crozius routine and narthecium healing.",
+  "source": "Base: the released Generic Legionary Astartes (CR 12, 138 hp, AC 28 touch 14, Fort +14 Ref +10 Will +10, DR 10/adamantine, chainsword +19/+14 2d6+10 19-20, bolter +17/+12 4d8) of the Siege of Terra GM package v1.4, reference/Cast_Unit_Threat_Compendium.md section 16, in the same vault. GURPS Parry and Dodge from the module's 438-point line row (Broadsword-17, Basic Speed 7.75, Combat Reflexes). Module: CFhacky/campaign-development-vault, branch claude/odin-two-beings, projects/in-progress/odin-two-beings/IRONHALL_01_STAT_BLOCKS.md section 3.2.",
+  "reviewed": true,
+  "attributes": {
+    "str": 24,
+    "dex": 18,
+    "con": 22,
+    "int": 12,
+    "wis": 18,
+    "cha": 12
+  },
+  "hp": 138,
+  "ac": 28,
+  "touch": 14,
+  "dr": 10,
+  "sr": 0,
+  "defense": 12,
+  "dodge": 11,
+  "initiative": 4,
+  "bab": 12,
+  "saves": {
+    "fort": 14,
+    "ref": 10,
+    "will": 12
+  },
+  "abilities": {
+    "Crozius": {
+      "time": "main",
+      "effects": [
+        {
+          "op": "profile",
+          "accuracy": 19,
+          "dice": "1d10",
+          "bonus": 10,
+          "critical": 20,
+          "power_category": "one_hand",
+          "overcomes": [
+            "adamantine"
+          ]
+        },
+        {
+          "op": "profile",
+          "accuracy": 14,
+          "dice": "1d10",
+          "bonus": 10,
+          "critical": 20,
+          "power_category": "one_hand",
+          "overcomes": [
+            "adamantine"
+          ]
+        }
+      ]
+    },
+    "Narthecium": {
+      "time": "main",
+      "cost": {
+        "narthecium": 1
+      },
+      "effects": [
+        {
+          "op": "heal",
+          "value": 21
+        }
+      ]
+    }
+  },
+  "omitted": [
+    "Bolter Penetrator (ignores 5 points of DR or hardness) and the target link",
+    "Curse of the Wulfen: Will DC 15 on taking melee damage or seeing a packmate fall, then +2 melee attack and damage, -2 AC",
+    "Wolf Senses: scent, +4 Listen and Spot, one reroll an encounter",
+    "Wolf helm: Will DC 18 or shaken 1 round",
+    "Reductor: takes gene-seed from the dead",
+    "Narthecium heal is the average of 2d8+12"
+  ],
+  "dr_bypass": "adamantine",
+  "pools": {
+    "narthecium": {
+      "max": 3,
+      "reset": "day"
+    }
+  }
+}
