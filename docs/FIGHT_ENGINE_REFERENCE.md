@@ -164,6 +164,7 @@ Note on Sprint 2–3 conditions & talents:
 - **DR bypass (`overcome.<prop>`)** — `DR_PROPERTIES`: `adamantine`, `bludgeoning`, `chaotic`, `cold_iron`, `epic`, `evil`, `good`, `lawful`, `magic`, `piercing`, `silver`, `slashing`.
 - **FFG & save reroll/pass hooks (`TEST_STATS`: `test`, `test_reroll`, `test_pass`)**: `test.<name>`, `test_reroll.<name>`, `test_pass.<name>`. Notably, `test_reroll.fear` grants roll-twice-take-better favor on saves carrying `"contexts": ["fear"]` as well as Fear test rerolls.
 - **Spellcasting (`SPELL_STATS`)**: `spell_dc`, `spell_penetration`, plus tagged `spell_dc.<tag>` and `spell_penetration.<tag>` matching `"spell": [tags]`.
+- **Movement**: `speed` (land speed in feet; typed bonuses consolidate, and haste counts as a +30 ft. enhancement bonus) and `speed.fly` (raises a fly speed the creature already has).
 - **Skills, ability checks, characteristics, aligned dice**: `skill.<name>` / `skill.*`, `check.<ability>` / `check.*`, `char.<stat>`, `aligned_d6.<alignment>`.
 
 ---
