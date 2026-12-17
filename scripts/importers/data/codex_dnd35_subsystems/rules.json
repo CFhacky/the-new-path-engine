@@ -1013,7 +1013,7 @@
  },
  "maneuver|Tome of Battle|Hamstring Attack": {
   "omits": [
-   "-10 ft. speed for 1 minute, halved on the save (needs primitive: speed modifier)"
+   "-10 ft. speed for 1 minute, halved on the same save (needs primitive: one save for several effects)"
   ],
   "params": [
    "attack",
@@ -2452,6 +2452,7 @@
     {
      "ability": "wis",
      "cl": "{level}",
+     "condition": "mind_affecting",
      "dc": "{13+key}",
      "except": {
       "types": [
@@ -2758,6 +2759,39 @@
   },
   "sha256": "73dd7cb0b597dffdd7083a4bbf7beb270fe63b43ead2077cf54c08719e628348",
   "spell_level": 3
+ },
+ "power|Complete Psionic|Adrenaline Boost": {
+  "omits": [
+   "augment: +1 to the bonus per 3 additional power points"
+  ],
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "bonus": "insight",
+     "group": "adrenaline_boost.str",
+     "op": "mod",
+     "stat": "str",
+     "until": "start",
+     "value": 2
+    },
+    {
+     "bonus": "insight",
+     "group": "adrenaline_boost.dex",
+     "op": "mod",
+     "stat": "dex",
+     "until": "start",
+     "value": 2
+    }
+   ],
+   "manual": true,
+   "time": "swift"
+  },
+  "sha256": "96872285ec84fc26a53a2d77a9964361e8aabdf4fae490114d154d4cddf70cb7",
+  "spell_level": 1
  },
  "power|Complete Psionic|Burrowing Bonds": {
   "omits": [
@@ -3492,6 +3526,37 @@
   "sha256": "9ebd3d47e58925ba5b417cbedbbc63a435c1b0500f0224420af94796f7d43dcb",
   "spell_level": 1
  },
+ "power|Expanded Psionics Handbook|Animal Affinity": {
+  "omits": [
+   "augment: another ability score per 5 additional power points",
+   "bonus power points and the animal's look (no combat effect)"
+  ],
+  "params": [
+   "ability",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "bonus": "enhancement",
+     "group": "animal_affinity.{ability}",
+     "op": "mod",
+     "stat": "{ability}",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 4
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "35bc2f21ceb4905f35a109d26ce178423c12016a27ffc777d9e092e86f84a53d",
+  "spell_level": 2
+ },
  "power|Expanded Psionics Handbook|Assimilate": {
   "omits": [
    "the melee touch attack before the save",
@@ -3582,6 +3647,33 @@
   "sha256": "230e3ffd39ef0135faff242056c87ffb9ce8091b15a429c48373bab300248b50",
   "spell_level": 2
  },
+ "power|Expanded Psionics Handbook|Body Purification": {
+  "omits": [
+   "the psychic warrior cost (3 power points)",
+   "augment: 1 more point healed per additional power point"
+  ],
+  "params": [
+   "ability"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 5
+   },
+   "effects": [
+    {
+     "ability": "{ability}",
+     "op": "ability_heal",
+     "value": 2
+    }
+   ],
+   "full_round": true,
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "9a5bac5801c9e93b0dffee08a6ae63ec4135a3699396399dbf5fe5bc3579b209",
+  "spell_level": 3
+ },
  "power|Expanded Psionics Handbook|Brain Lock": {
   "omits": [
    "concentration upkeep: dazed for 2 rounds",
@@ -3637,10 +3729,7 @@
    "time": "swift"
   },
   "sha256": "073aee2570bddb7e729d1c8e61ccb06861c3e2b07f2c75ace7cfffaf45e73e3d",
-  "spell_level": 1,
-  "tags": [
-   "psychoportation"
-  ]
+  "spell_level": 1
  },
  "power|Expanded Psionics Handbook|Control Sound": {
   "omits": [
@@ -4719,10 +4808,7 @@
    "time": "main"
   },
   "sha256": "5be545a8d06264ebefc5b99a4fe4a1610818fd651fd147cd9e4c1b0f11243c06",
-  "spell_level": 1,
-  "tags": [
-   "psychoportation"
-  ]
+  "spell_level": 1
  },
  "power|Expanded Psionics Handbook|Steadfast Perception": {
   "omits": [

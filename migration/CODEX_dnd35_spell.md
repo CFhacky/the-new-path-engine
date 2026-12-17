@@ -86,12 +86,12 @@ the other subjects are listed under `omitted`.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1753 | 160 | 1593 |
+| spell | 1753 | 175 | 1578 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
-| buff | 139 |
+| buff | 173 |
 | summon | 32 |
 | area | 10 |
 | ray | 7 |
@@ -101,25 +101,25 @@ the other subjects are listed under `omitted`.
 | energy burst | 6 |
 | energy line | 5 |
 | debuff | 4 |
+| ability_damage | 4 |
 | cancel | 1 |
+| ability_heal | 1 |
 | dot | 1 |
 
 | Gap | Rows |
 |---|---:|
-| no combat effect: utility | 106 |
+| no combat effect: utility | 104 |
 | no combat effect: divination | 59 |
 | needs primitive: compulsion | 49 |
 | needs primitive: wall (persistent area of effect) | 49 |
 | needs primitive: damage form outside the energy vocabulary | 43 |
 | needs primitive: teleport | 37 |
 | needs primitive: dispel magic | 34 |
-| needs primitive: ability damage | 32 |
 | needs primitive: spell resistance grant | 28 |
 | needs primitive: death effect | 26 |
 | needs primitive: blinded condition | 25 |
 | needs primitive: polymorph | 24 |
 | needs primitive: illusion | 21 |
-| needs primitive: ability score modifier | 21 |
 | needs primitive: creature-type restriction | 19 |
 | needs primitive: triggered magic trap (glyph, symbol, sigil or snare) | 18 |
 | needs primitive: one save or SR roll for several effects | 17 |
@@ -131,4 +131,6 @@ the other subjects are listed under `omitted`.
 | needs primitive: negative energy damage (heals undead) | 13 |
 | needs primitive: conjured force effect attacking separately | 12 |
 | needs primitive: poison and disease | 12 |
+| needs primitive: paralyzed condition | 12 |
+| source: casting time missing | 12 |
 <!-- end generated -->

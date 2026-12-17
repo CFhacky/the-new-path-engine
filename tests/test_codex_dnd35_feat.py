@@ -18,6 +18,7 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
 import characters  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 import roster as r  # noqa: E402
+import translator_scores  # noqa: E402
 from importers import codex_dnd35_feat as c  # noqa: E402
 from importers.codex_dnd35_feat_lib import build, translations  # noqa: E402
 from native_gate import NATIVE, kernel  # noqa: E402
@@ -80,7 +81,11 @@ def compile_card(card, tag):
     path = ROOT / "tests" / f"_codex_feat_{tag}.json"
     try:
         path.write_text(json.dumps(card), encoding="utf8")
-        return characters.compile_files([path])
+        report = characters.compile_files([path])
+        # As fight.py does for a sheet with its six scores: each attack
+        # records the score that feeds it, so a Strength change reaches it.
+        translator_scores.sheet_terms(report)
+        return report
     finally:
         path.unlink(missing_ok=True)
 

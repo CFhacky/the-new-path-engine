@@ -956,7 +956,7 @@ G.update({
     "feat|Complete_Mage|ALACRITOUS COGITATION": "needs primitive: spontaneous casting from an open prepared slot",
     "feat|Expanded_Psionics_Handbook|ALIGNED ATTACK": "needs primitive: psionic focus (expended for +1d6 and an aligned attack)",
     "feat|Complete_Warrior|AMSTRING": "needs primitive: sneak attack dice traded for a speed reduction",
-    "feat|Complete_Champion|ANIMAL DEVOTION": "needs primitive: the animal chosen per activation; flight as overland flight (hawk); a natural bite that deals no hit point damage (serpent)",
+    "feat|Complete_Champion|ANIMAL DEVOTION": "needs primitive: flight as overland flight (hawk); a natural bite that deals no hit point damage (serpent)",
     "feat|Complete_Psionic|ANTAGONIST": "needs primitive: feat-granted psi-like ability (energy ray or crystal shard 1/day)",
     "feat|Expanded_Psionics_Handbook|ANTIPSIONIC MAGIC": "needs primitive: caster level bonus against power resistance of psionic creatures only",
     "feat|Complete_Warrior|ANVIL OF THUNDER": "needs primitive: two-weapon fighting (daze save when both weapons hit one foe)",

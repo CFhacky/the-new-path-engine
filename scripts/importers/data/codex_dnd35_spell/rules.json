@@ -8739,8 +8739,8 @@
   ],
   "omitted": [
    "touch, creature touched: the rule heals the caster",
-   "instead of the cure, dispelling a magical effect that reduces one ability score",
-   "fatigue removed and exhaustion improved to fatigue (the engine has no 3.5 fatigued condition to remove)"
+   "or instead: dispels one magical effect that lowers an ability score",
+   "fatigue removed, exhaustion eased (the engine has no 3.5 fatigue to remove)"
   ]
  },
  "spell|SRD 3.5|Resurrection": {
@@ -9649,7 +9649,7 @@
  "spell|SRD 3.5|Touch of Idiocy": {
   "sha256": "3a63e4496441a8a5193c2e171b677f6cc01b605e238dea08d226347cc1038b44",
   "spell_level": 2,
-  "gap": "needs primitive: touch or ray attack that deals no hit point damage (Intelligence, Wisdom and Charisma penalty, not below 1)",
+  "gap": "needs primitive: touch or ray attack that deals no hit point damage (mental score penalties, not below 1)",
   "tags": [
    "enchantment",
    "compulsion",
