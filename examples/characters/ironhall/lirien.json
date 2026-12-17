@@ -1,9 +1,9 @@
 {
   "name": "Lirien",
   "system": "35",
-  "status": "PC sheet as read from Notion for the Ironhall module (level 18 chassis); conflicts on her pages noted there",
-  "scope": "Lirien, Rogue 10 / Shadowdancer 5 / Assassin 3: Nightwind routine with sneak attack, AC, DR, SR, saves, GURPS defenses.",
-  "source": "Notion: Lirien's page 2fbe821484b08141bf48df1d18e5b712 and chassis 38fe821484b081b09b2be3ac1cfbd6fd, read 2026-12-16; as transcribed in CFhacky/campaign-development-vault, branch claude/odin-two-beings, projects/in-progress/odin-two-beings/IRONHALL_00_SCOPE_AND_SHEETS.md section 2.",
+  "status": "PC sheet as read from Notion for the Ironhall module (level 18 chassis, Nightwind from its artifact page)",
+  "scope": "Lirien, Rogue 10 / Shadowdancer 5 / Assassin 3, with Nightwind, the +3 shadow bastard sword: routine with Shadow Rend and sneak attack, AC, DR, SR, saves, GURPS defenses.",
+  "source": "Notion: Lirien's chassis 38fe821484b081b09b2be3ac1cfbd6fd (level 18: BAB +13, Str 14, AC 22, hp 126, saves, SR 29, sneak +8d6) and the Nightwind artifact page 2fbe821484b08123a435e16a45b35472 (+3 shadow bastard sword, 1d10+3, 18-20/x2, Shadow Rend +2d6 negative energy, overcomes DR/magic, cold iron, silver), read 2026-12-17. The chassis's 'artifact dagger' line is superseded by the artifact page (LOG-259). Attack +18/+13/+8 = BAB 13 + Str 2 + enhancement 3; damage 1d10+3 + Str 2, one hand. Module: CFhacky/campaign-development-vault, branch claude/odin-two-beings, projects/in-progress/odin-two-beings/IRONHALL_00_SCOPE_AND_SHEETS.md section 2.",
   "reviewed": true,
   "attributes": {
     "str": 14,
@@ -18,7 +18,7 @@
   "touch": 17,
   "dr": 7,
   "sr": 29,
-  "defense": 12,
+  "defense": 15,
   "dodge": 15,
   "initiative": 8,
   "bab": 13,
@@ -33,33 +33,66 @@
       "effects": [
         {
           "op": "profile",
-          "accuracy": 16,
-          "dice": "1d4",
-          "bonus": 8,
-          "critical": 19,
-          "power_category": "light",
+          "accuracy": 18,
+          "dice": "1d10",
+          "bonus": 5,
+          "critical": 18,
+          "power_category": "one_hand",
           "precision": "8d6",
-          "precision_when": "denied_or_flanked"
+          "precision_when": "denied_or_flanked",
+          "overcomes": [
+            "magic",
+            "cold_iron",
+            "silver"
+          ],
+          "riders": [
+            {
+              "kind": "negative",
+              "value": "2d6"
+            }
+          ]
         },
         {
           "op": "profile",
-          "accuracy": 11,
-          "dice": "1d4",
-          "bonus": 8,
-          "critical": 19,
-          "power_category": "light",
+          "accuracy": 13,
+          "dice": "1d10",
+          "bonus": 5,
+          "critical": 18,
+          "power_category": "one_hand",
           "precision": "8d6",
-          "precision_when": "denied_or_flanked"
+          "precision_when": "denied_or_flanked",
+          "overcomes": [
+            "magic",
+            "cold_iron",
+            "silver"
+          ],
+          "riders": [
+            {
+              "kind": "negative",
+              "value": "2d6"
+            }
+          ]
         },
         {
           "op": "profile",
-          "accuracy": 6,
-          "dice": "1d4",
-          "bonus": 8,
-          "critical": 19,
-          "power_category": "light",
+          "accuracy": 8,
+          "dice": "1d10",
+          "bonus": 5,
+          "critical": 18,
+          "power_category": "one_hand",
           "precision": "8d6",
-          "precision_when": "denied_or_flanked"
+          "precision_when": "denied_or_flanked",
+          "overcomes": [
+            "magic",
+            "cold_iron",
+            "silver"
+          ],
+          "riders": [
+            {
+              "kind": "negative",
+              "value": "2d6"
+            }
+          ]
         }
       ]
     },
@@ -76,10 +109,14 @@
     }
   },
   "omitted": [
-    "Nightwind's daze (Will DC 18)",
+    "Shadow Weight (HD-differential field, 20 ft., 30 in dim light; Tier 2 on a Wolf, Tier 3 on a Fenrisian wolf)",
+    "Shadow Veil (+10 Hide and Move Silently in the dark, 20% concealment in shadow, no scent in shadow)",
+    "The Shadow Stones, Shadow Grasping, Deeper Darkness, Shadow Manipulation, Entity Tracking",
+    "Soul Hunger",
     "Death Attack (Fort DC 22 after 3 rounds' study)",
     "Hide in Plain Sight and Shadow Step 120 ft",
     "Improved Uncanny Dodge and Defensive Roll",
+    "Óttalauss (Valkyrie and Trickster registers)",
     "Memory-witch craft (sleepers only, TB-61)"
   ]
 }
