@@ -1819,7 +1819,7 @@ class Turn(a.Turn):
                 face = self.die(20)
                 if self.mod(i, "sovereignty"):
                     face = max(face, self.die(20))
-                sr = self.c[j].get("sr", 0)
+                sr = self.sr(j)
                 self.events.append(dict(actor=i, spell=name, roll=face, cl=spec["cl"], sr=sr))
                 if not a.f.d20_success(face, face + spec["cl"], sr, False):
                     return False

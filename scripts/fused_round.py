@@ -622,6 +622,9 @@ class StrikeHooks:
     extra_weapon_damage: Any = None
     nonlethal_base: bool = False
     nonlethal_fury: bool = False
+    # Lethal damage less what the defender's temporary hit points take
+    # (abilities TEMP_HP).
+    absorb: Any = None
     # Set by resolve_strike before the riders hook (abilities CRIT_RIDERS).
     confirmed_crit: bool = False
 
@@ -813,7 +816,9 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         hooks.confirmed_crit = bool(confirmed_crit)
         entry["riders"] = hooks.riders()
         final_damage += sum(x["applied"] for x in entry["riders"])
-    defender.take_mixed_packet(final_damage - base_nonlethal, base_nonlethal)
+    absorb = getattr(hooks, "absorb", None)
+    lethal = final_damage - base_nonlethal
+    defender.take_mixed_packet(absorb(lethal) if absorb and lethal else lethal, base_nonlethal)
     if getattr(hooks, "nonlethal_base", False):
         entry["nonlethal_damage"] = base_nonlethal
 
@@ -867,7 +872,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
             defender.take_mixed_packet(0, fury_total)
             entry["nonlethal_damage"] = entry.get("nonlethal_damage", 0) + fury_total
         else:
-            defender.take_packet(fury_total)
+            defender.take_packet(absorb(fury_total) if absorb else fury_total)
         entry["fury"] = {
             "trigger_rule": "any single die maxed (Blood-Rite Fury)" if widened
                              else "all base dice maxed",

@@ -487,6 +487,16 @@ def compile_row(row, spec):
         if "worn" not in kinds:
             kinds.append("worn")
 
+    # Continuous spell resistance (abilities SR_MOD): "sr": N while worn or
+    # carried; the highest of the wearer's SR applies.
+    if spec.get("sr"):
+        worn = name + " (worn)" if rules and name + " (worn)" in rules or (rules and name in rules
+                                                                         and rules[name]["time"] != "initial") else name
+        effect = dict(op="mod", stat="sr", value=spec["sr"], until="encounter", group=f"{group}.sr")
+        rules.setdefault(worn, dict(time="initial", effects=[]))["effects"].append(effect)
+        if "worn" not in kinds:
+            kinds.append("worn")
+
     # Activated powers.
     shared = spec.get("pool")
     if spec.get("powers"):

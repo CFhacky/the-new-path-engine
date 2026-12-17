@@ -383,19 +383,19 @@
   "sha256": "c3e1740a1906f680dfe3f7db13fb9768fb03ed3d94f926465e040b1bd17b77a3"
  },
  "epic_item|Epic Level Handbook|Great spell resistance (SR 21)": {
-  "gap": "needs primitive: spell resistance modifier",
+  "gap": "source: the Codex scan and the alternate ELH scans garble the row",
   "sha256": "ad816294f073228274e168010069424dc481ba916720462e1d0fb6b9e9e1fa02"
  },
  "epic_item|Epic Level Handbook|Great spell resistance (SR 23)": {
-  "gap": "needs primitive: spell resistance modifier",
+  "gap": "source: the Codex scan and the alternate ELH scans garble the row",
   "sha256": "ad816294f073228274e168010069424dc481ba916720462e1d0fb6b9e9e1fa02"
  },
  "epic_item|Epic Level Handbook|Great spell resistance (SR 25)": {
-  "gap": "needs primitive: spell resistance modifier",
+  "gap": "source: the Codex scan and the alternate ELH scans garble the row",
   "sha256": "ad816294f073228274e168010069424dc481ba916720462e1d0fb6b9e9e1fa02"
  },
  "epic_item|Epic Level Handbook|Great spell resistance (SR 27)": {
-  "gap": "needs primitive: spell resistance modifier",
+  "gap": "source: the Codex scan and the alternate ELH scans garble the row",
   "sha256": "ad816294f073228274e168010069424dc481ba916720462e1d0fb6b9e9e1fa02"
  },
  "epic_item|Epic Level Handbook|Grimsoul": {
@@ -525,7 +525,25 @@
   "sha256": "aae7983832439eb8e50d9c02b802af4a76a95768e3cf343460de123de79f241a"
  },
  "epic_item|Epic Level Handbook|Mantle of epic spell resistance": {
-  "gap": "needs primitive: spell resistance modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Mantle of epic spell resistance": {
+    "effects": [
+     {
+      "group": "cx.mantle_of_epic_spell_resistance.sr",
+      "op": "mod",
+      "stat": "sr",
+      "until": "encounter",
+      "value": 40
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "7d956eb8116086b6d1caeba5d39fbd737e73a452a23400923af104d65bd72d8b"
  },
  "epic_item|Epic Level Handbook|Mantle of great stealth": {
@@ -5841,7 +5859,7 @@
   "sha256": "cd4d868384875ad2151e77621d1292fee3171825ffa685ed88ddd84a3992d2dd"
  },
  "magic_item|Arms and Equipment Guide|Necklace of the Vampire": {
-  "gap": "spell Vampiric Touch: needs primitive: spell resistance on a melee touch attack",
+  "gap": "spell Vampiric Touch: needs primitive: temporary hit points equal to the damage dealt",
   "sha256": "f69db8abfe8967eef1ae46d538f88a507264519ed5ac39d37e18eb98866b6d81"
  },
  "magic_item|Arms and Equipment Guide|Necklace of the Wild Beast": {
@@ -7990,7 +8008,7 @@
   "sha256": "23c652e8c0b32a310444342e74a2cbc7bef1625adef2346380458c2e750a01d5"
  },
  "magic_item|Arms and Equipment Guide|Thurible of Warding": {
-  "gap": "needs primitive: spell resistance modifier",
+  "gap": "needs converter: spell effects of an item not in a converted spell record (prayer, entropic shield, spell resistance, blade barrier)",
   "sha256": "d55201bf212d779f15332ebac90a4fe7d5a26db5caaac4ed18aa94c99c54032f"
  },
  "magic_item|Arms and Equipment Guide|Tourney Lance": {
@@ -10381,7 +10399,25 @@
   "sha256": "bf9927018d9246f792d51c5f3540496726c06bb58fd079d72f85c48cc21cd968"
  },
  "magic_item|Dungeon Master's Guide v3.5|Mantle of Spell Resistance": {
-  "gap": "needs primitive: spell resistance modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Mantle of Spell Resistance": {
+    "effects": [
+     {
+      "group": "cx.mantle_of_spell_resistance.sr",
+      "op": "mod",
+      "stat": "sr",
+      "until": "encounter",
+      "value": 21
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "2ebf13734e6ef99abe1e6ce7c965064c2575428a63c7fc1ca52e8a1035d1c6dd"
  },
  "magic_item|Dungeon Master's Guide v3.5|Mattock of the Titans": {
@@ -12117,7 +12153,72 @@
   "sha256": "7fe3446568f69687edf59c743f89bd3d597b93b93780cc203ea4b0390e7501a8"
  },
  "magic_item|Magic Item Compendium|Amulet Of Tears": {
-  "gap": "needs primitive: temporary hit points",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [],
+  "params": {},
+  "pools": {
+   "cx_amulet_of_tears": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Tears 1": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_amulet_of_tears": 1
+    },
+    "effects": [
+     {
+      "group": "cx.amulet_of_tears.temp_hp",
+      "op": "mod",
+      "stat": "temp_hp",
+      "turns": 100,
+      "until": "end",
+      "value": 12
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   },
+   "Tears 2": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_amulet_of_tears": 2
+    },
+    "effects": [
+     {
+      "group": "cx.amulet_of_tears.temp_hp",
+      "op": "mod",
+      "stat": "temp_hp",
+      "turns": 100,
+      "until": "end",
+      "value": 18
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   },
+   "Tears 3": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_amulet_of_tears": 3
+    },
+    "effects": [
+     {
+      "group": "cx.amulet_of_tears.temp_hp",
+      "op": "mod",
+      "stat": "temp_hp",
+      "turns": 100,
+      "until": "end",
+      "value": 24
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "64b97d0aea41f107ab6e53d5f6711c009475e8959e5427b6f931f6a2b6670b86"
  },
  "magic_item|Magic Item Compendium|Amulet Of Toxin Delay": {
@@ -13008,7 +13109,7 @@
   "sha256": "b1c9036a7568fb6dfa109aefcdff76d407b6c3a42a35fbee1b760533f8eeec00"
  },
  "magic_item|Magic Item Compendium|Bloodstone": {
-  "gap": "spell Vampiric Touch: needs primitive: spell resistance on a melee touch attack",
+  "gap": "spell Vampiric Touch: needs primitive: temporary hit points equal to the damage dealt",
   "sha256": "2c7ca8542299275be296da74f8bd37fc4b95abd5a7f48fe2633335522cd6ee8e"
  },
  "magic_item|Magic Item Compendium|Blueshine": {
@@ -14066,7 +14167,7 @@
   "sha256": "6e5c54c29ff3a1921a13f98d46ca99e5d47b07b8eb01679ec76a6fc75830ab9c"
  },
  "magic_item|Magic Item Compendium|Cornucopia Of The Needful": {
-  "gap": "needs primitive: spell resistance modifier",
+  "gap": "needs primitive: a daily d% roll choosing one fruit's effect (heal, spell resistance 25, death ward, divine power and others)",
   "sha256": "804e6cc3fcf6a0fd8b94c1ded16e0fc148d142b3b409f230cb3590dbb8fbabcd"
  },
  "magic_item|Magic Item Compendium|Corrosive": {
@@ -14647,7 +14748,7 @@
   "sha256": "90452dd0b0a20c7c7af8db48a707a0ab5e05c8b3ec7dd7a50c3a798f47e84ebc"
  },
  "magic_item|Magic Item Compendium|Dragondoom Scepter": {
-  "gap": "needs primitive: spell resistance modifier",
+  "gap": "needs primitive: caster level bonus against the spell resistance of one creature type (dragons); +50% spell damage to dragons",
   "sha256": "2a05ea53836684f4f824c4c3d7592e6cbde5b6e470cd1516ede4b43340a26b0e"
  },
  "magic_item|Magic Item Compendium|Dragonfang Gauntlets": {
@@ -14848,7 +14949,38 @@
   "sha256": "31eca7494fe271636f93a854ff67060a18fb77f4b4169358759c2ea0ab45caab"
  },
  "magic_item|Magic Item Compendium|Elixir Of Adamantine Blood": {
-  "gap": "needs primitive: temporary hit points",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "20 temporary hit points instead while wearing adamantine armor (the sheet's armor is not read)"
+  ],
+  "params": {},
+  "pools": {
+   "cx_elixir_of_adamantine_blood": {
+    "max": 1,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Adamantine Blood": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_elixir_of_adamantine_blood": 1
+    },
+    "effects": [
+     {
+      "group": "cx.elixir_of_adamantine_blood.temp_hp",
+      "op": "mod",
+      "stat": "temp_hp",
+      "turns": 600,
+      "until": "end",
+      "value": 10
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "012b66f7c0239c203ee915ffb24cdbb0ef118ddb4110d483b6e145e16a4d7512"
  },
  "magic_item|Magic Item Compendium|Elixir Of Flaming Fists": {
@@ -16513,7 +16645,38 @@
   "sha256": "eb9e57eeb9a750923d904220c490c0346d1ccb84a42e871435b607cc209d0bb2"
  },
  "magic_item|Magic Item Compendium|Heartening": {
-  "gap": "needs primitive: temporary hit points",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "an immediate action: taken on your own turn as the swift action"
+  ],
+  "params": {},
+  "pools": {
+   "cx_heartening": {
+    "max": 2,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Heartening": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_heartening": 1
+    },
+    "effects": [
+     {
+      "group": "cx.heartening.temp_hp",
+      "op": "mod",
+      "stat": "temp_hp",
+      "turns": 50,
+      "until": "end",
+      "value": 5
+     }
+    ],
+    "manual": true,
+    "time": "swift"
+   }
+  },
   "sha256": "9c356e64afd5b0eb8bee1133f7daee58ee6182afc930134c8c081775a850761c"
  },
  "magic_item|Magic Item Compendium|Heartseeking Amulet": {
@@ -16525,7 +16688,7 @@
   "sha256": "1d6066687c14276616483690eecdf6e87cb9ee5929de2dc73dd581da9aa4321c"
  },
  "magic_item|Magic Item Compendium|Hellcat Gauntlets": {
-  "gap": "needs primitive: spell resistance modifier",
+  "gap": "needs primitive: slashing damage added to the next single-target spell (1d6 per spell level)",
   "sha256": "cd2232c2bcfc7acd22707e5d5126bbb223023bb1d51d517d529a3f9c0419cf27"
  },
  "magic_item|Magic Item Compendium|Helm Of Battle": {
@@ -20554,7 +20717,38 @@
   "sha256": "89c6881b1a0d9e853022d0ed750ebcd594782d2c73b0c6863e372c6e92d2c8d3"
  },
  "magic_item|Magic Item Compendium|Salve Of Minor Spell Resistance": {
-  "gap": "needs primitive: spell resistance modifier",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "a full-round activation: spent as the standard action"
+  ],
+  "params": {},
+  "pools": {
+   "cx_salve_of_minor_spell_resistance": {
+    "max": 1,
+    "reset": "manual"
+   }
+  },
+  "rules": {
+   "Spread Salve": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_salve_of_minor_spell_resistance": 1
+    },
+    "effects": [
+     {
+      "group": "cx.salve_of_minor_spell_resistance.sr",
+      "op": "mod",
+      "stat": "sr",
+      "turns": 50,
+      "until": "end",
+      "value": 17
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "32b05a74d536d3dc127e88c4c757a38dc1afcd7c8ae64abdada1914766eb1b06"
  },
  "magic_item|Magic Item Compendium|Sandals Of Springing": {
@@ -20783,7 +20977,7 @@
   "sha256": "19a6aab9de7038e964bcda56de6c4eff60e7aa7f9cfc23a638ed8ba5efad8416"
  },
  "magic_item|Magic Item Compendium|Shattermantle": {
-  "gap": "needs primitive: spell resistance modifier",
+  "gap": "needs primitive: spell resistance penalty on a hit (-2 for 1 round, stacking)",
   "sha256": "8106eeb02b03ffa5838fdf6d9bff210651b4d491eaec662940009ddabe369bd4"
  },
  "magic_item|Magic Item Compendium|Shield Of Mercy": {
@@ -22090,7 +22284,7 @@
   "sha256": "371ee361d48c825eac81ab5c12b7113761b5a3e1bf3b4666335be87e5ad9d34b"
  },
  "magic_item|Magic Item Compendium|Tomebound Eye Of Boccob": {
-  "gap": "needs primitive: spell resistance modifier",
+  "gap": "needs primitive: caster level bonus against spell resistance bound to prepared spells (+4 to +8)",
   "sha256": "17afec6c4eb883d20fe3d5ad55e57514d4da4b302cfa6707dc2d601bcd401762"
  },
  "magic_item|Magic Item Compendium|Torc Of Displacement": {

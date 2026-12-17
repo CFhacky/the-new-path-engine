@@ -364,6 +364,9 @@ MODS = {
     # encounter rolls initiative (initiative()); initial effects only.
     "initiative",
     "dr",
+    # SR_MOD and TEMP_HP (notes below).
+    "sr",
+    "temp_hp",
     # DR_BYPASS: the wielder's enhancement for overcoming DR ("overcome.<p>"
     # modifiers are read through modifier_stat).
     "enhancement",
@@ -396,6 +399,29 @@ MODS = {
 # features into one DR per location (gcs_gurps). An optional
 # "dr_bypass" label names what overcomes it (DR_BYPASS below); the label is
 # kept on the unit's modifier record.
+# SR_MOD: {op: "mod", stat: "sr", value: N} gives its holder spell resistance
+# N (an integer, 0 or more) for the modifier's duration (Spell Resistance,
+# a mantle of spell resistance, Power Resistance). Spell resistance does not
+# stack: the holder's SR is the highest of its card's "sr" and its active
+# "sr" modifiers, whatever their bonus types (SRD 3.5 Special Abilities,
+# Spell Resistance: "spell resistance does not stack... the higher value
+# applies"; OpenTemple's SpellResistance condition answers the highest of
+# the critter's SR queries, vendor/opentemple/Core/Systems/D20/Conditions/
+# SpellEffectCallbacks.cs SpellResistanceQuery). Every caster level check
+# against SR (an effect's "sr", a touch attack's "ray_cl", a sustained spell)
+# reads it (Turn.sr).
+# TEMP_HP: {op: "mod", stat: "temp_hp", value: N or dice} gives its holder N
+# temporary hit points for the modifier's duration (False Life, Aid, Vigor).
+# Lethal damage comes off them before hit points: OpenTemple's
+# Temporary_Hit_Points condition (vendor/opentemple/Core/Systems/D20/
+# Conditions/StatusEffects.cs:240-249, ApplyTemporaryHitpoints :3219-3259)
+# takes each packet's final damage off its pool, lowers the pool by it and
+# passes on only what the pool could not hold; a spent pool is removed
+# (SIG_Temporary_Hit_Points_Removed). Temporary hit points do not stack
+# (the Magic Item Compendium rows: "they don't stack with any other
+# temporary hit points"): the holder has the highest of its pools, a packet
+# takes up to that much, and every pool loses what was taken. Nonlethal
+# damage reaches the holder's nonlethal total untouched. Turn.absorb.
 # DR_BYPASS (owner ruling 2026-12-09, "each system's own rule"). D&D 3.5: a
 # DR's label is "—" (nothing overcomes it) or alternatives joined by "or",
 # each a property or several joined by "and" (SRD 3.5 Damage Reduction:
@@ -2059,8 +2085,11 @@ def validate_effect(e, pools, depth=0):
             integer(e["value"], 0)
         if e["stat"] == "concealment":
             integer(e["value"], 1, 100)
-        if e["stat"].startswith("resist."):
+        if e["stat"].startswith("resist.") or e["stat"] == "sr":
             integer(e["value"], 0)
+        if e["stat"] == "temp_hp":
+            require(not str(e["value"]).startswith("-") and e["value"] != 0
+                    and not e.get("stack"), "temporary hit points are a positive pool")
         if "dr_bypass" in e:
             require(e["stat"] == "dr" and isinstance(e["dr_bypass"], str)
                     and bool(e["dr_bypass"].strip()), "invalid DR bypass label")
@@ -2192,11 +2221,10 @@ def validate_effect(e, pools, depth=0):
                                          "positive", "negative"},
                     "unsupported attack damage type")
         if "ray_cl" in e:
+            # A touch spell's caster level against the target's SR: a ray
+            # (ranged touch) or a melee touch spell (Shocking Grasp).
             integer(e["ray_cl"], 1)
-            require(
-                e.get("ranged") and e.get("touch") and not e.get("deflectable"),
-                "ray needs ranged touch",
-            )
+            require(e.get("touch") and not e.get("deflectable"), "a spell's SR check needs a touch attack")
         if "point_blank" in e:
             require(e.get("ranged") and type(e["point_blank"]) is bool, "ranged bonus only")
         if "shoot_into_melee" in e:
@@ -3269,6 +3297,24 @@ class Turn:
     def mod(self, i, k):
         return mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
 
+    def sr(self, j):
+        """j's spell resistance: its card's, raised to its highest "sr"
+        modifier (SR_MOD)."""
+        return max([self.c[j].get("sr", 0)] + [m["value"] for m in self.u[j]["mods"] if m["stat"] == "sr"])
+
+    def absorb(self, j, amount):
+        """Lethal damage to j less what its temporary hit points take
+        (TEMP_HP): up to its highest "temp_hp" pool, taken off every pool, a
+        spent pool removed. Records the points absorbed as an event."""
+        pools = [m for m in self.u[j]["mods"] if m["stat"] == "temp_hp"]
+        absorbed = min([amount, max(m["value"] for m in pools)]) if pools else 0
+        for m in pools:
+            m["value"] = max(0, m["value"] - absorbed)
+        if absorbed:
+            self.u[j]["mods"] = [m for m in self.u[j]["mods"] if m["stat"] != "temp_hp" or m["value"] > 0]
+            self.events.append(dict(actor=j, temp_hp_absorbed=absorbed))
+        return amount - absorbed
+
     def resistance(self, j, kind):
         """j's resistance to damage of one kind: its card's entry, raised to
         its highest "resist.<kind>" modifier (ENERGY_RESIST_MOD)."""
@@ -4115,7 +4161,7 @@ class Turn:
             x = f.roll_d20()
             if self.mod(i, "sovereignty"):
                 x = max(x, f.roll_d20())
-            sr = self.c[j].get("sr", 0)
+            sr = self.sr(j)
             penetration = self.spell_mod(i, e, "spell_penetration")
             event = dict(sr=sr, roll=x, cl=e["cl"])
             self.events.append(dict(event, penetration=penetration) if penetration else event)
@@ -4165,7 +4211,7 @@ class Turn:
             if self.mod(j, "sovereignty") and e["kind"] not in ("radiant", "force", "divine"):
                 resistance = "immune"
             value = f.typed_damage(value, resistance)
-            d.take_packet(value)
+            d.take_packet(self.absorb(j, value))
             self.survive(j)
             if value and j != i:
                 self.s["score"][i] += 1
@@ -5104,11 +5150,12 @@ class Turn:
                 nonlethal_fury="fury" in e.get("nonlethal_packets", []),
                 strike_multiplier=focus_multiplier,
                 extra_weapon_damage=extra_hook,
+                absorb=lambda amount: self.absorb(j, amount),
             )
             if "ray_cl" in e:
 
                 def resisted():
-                    sr = c.get("sr", 0)
+                    sr = self.sr(j)
                     if not sr:
                         return False
                     face = f.roll_d20()
@@ -5116,7 +5163,7 @@ class Turn:
                         face = max(face, f.roll_d20())
                     penetration = self.spell_mod(i, e, "spell_penetration")
                     failed = not f.d20_success(face, face + e["ray_cl"] + penetration, sr, False)
-                    event = dict(actor=i, target=j, ray=True, sr=sr, roll=face, cl=e["ray_cl"],
+                    event = dict(actor=i, target=j, ray=bool(e.get("ranged")), sr=sr, roll=face, cl=e["ray_cl"],
                                  resisted=failed)
                     self.events.append(dict(event, penetration=penetration) if penetration else event)
                     return failed

@@ -797,7 +797,7 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
     }
     if let Some(v) = e.get("ray_cl") {
         integer(v, 1, BIG)?;
-        require(truthy(e, "ranged") && truthy(e, "touch") && !truthy(e, "deflectable"), "ray needs ranged touch")?;
+        require(truthy(e, "touch") && !truthy(e, "deflectable"), "a spell's SR check needs a touch attack")?;
     }
     if let Some(v) = e.get("point_blank") {
         require(truthy(e, "ranged") && matches!(v, J::Bool(_)), "ranged bonus only")?;
@@ -1114,8 +1114,16 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
             integer(idx(e, "value")?, 0, BIG)?;
             require(!truthy(e, "half"), "a score replacement cannot be halved")?;
         }
-        if stat == "dr" {
+        if stat == "dr" || stat == "sr" {
             integer(idx(e, "value")?, 0, BIG)?;
+        }
+        if stat == "temp_hp" {
+            let v = idx(e, "value")?;
+            let ok = match v.as_str() {
+                Some(t) => !t.starts_with('-'),
+                None => v.py_int().is_some_and(|n| n > 0),
+            };
+            require(ok && !truthy(e, "stack"), "temporary hit points are a positive pool")?;
         }
         if stat == "concealment" {
             integer(idx(e, "value")?, 1, 100)?;

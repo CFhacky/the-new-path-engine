@@ -431,6 +431,8 @@ const MOD_STATS: &[&str] = &[
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment",
+    // abilities.MODS SR_MOD and TEMP_HP: spell resistance and temporary hit points.
+    "sr", "temp_hp",
     // abilities.MODS DR_BYPASS: the wielder's enhancement against DR.
     "enhancement",
     // abilities.MODS: d100 Fate, Insanity and Corruption points.
@@ -4145,6 +4147,42 @@ impl Turn {
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
         mod_total(self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat))
     }
+    /// abilities.Turn.sr (SR_MOD): k's spell resistance, its card's raised
+    /// to its highest "sr" modifier.
+    fn sr(&self, k: usize) -> Value {
+        let card = self.sheets[k]["card"].get("sr").cloned().unwrap_or(json!(0));
+        let best = self.s["units"][k]["mods"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|m| m["stat"] == "sr")
+            .filter_map(|m| m["value"].as_i64())
+            .max();
+        match (card.as_i64(), best) {
+            (Some(c), Some(b)) => json!(c.max(b)),
+            _ => card,
+        }
+    }
+    /// abilities.Turn.absorb (TEMP_HP): lethal damage to j less what its
+    /// temporary hit points take: up to its highest "temp_hp" pool, taken off
+    /// every pool; a spent pool is removed and the points absorbed are an
+    /// event.
+    fn absorb(&mut self, j: usize, amount: i64) -> i64 {
+        let Some(mods) = self.s["units"][j]["mods"].as_array_mut() else {
+            return amount;
+        };
+        let best = mods.iter().filter(|m| m["stat"] == "temp_hp").filter_map(|m| m["value"].as_i64()).max();
+        let absorbed = best.map_or(0, |b| b.min(amount));
+        for m in mods.iter_mut().filter(|m| m["stat"] == "temp_hp") {
+            let value = m["value"].as_i64().unwrap_or(0);
+            m["value"] = json!(0.max(value - absorbed));
+        }
+        if absorbed != 0 {
+            mods.retain(|m| m["stat"] != "temp_hp" || m["value"].as_i64().unwrap_or(0) > 0);
+            self.event(json!({"actor": j, "temp_hp_absorbed": absorbed}));
+        }
+        amount - absorbed
+    }
     /// abilities.Turn.resistance (ENERGY_RESIST_MOD): k's resistance to one
     /// damage kind, its card's entry raised to its highest "resist.<kind>"
     /// modifier; "immune" stays immune.
@@ -7803,7 +7841,7 @@ impl Turn {
                 if self.mod_sum(k, "sovereignty") != 0 {
                     face = face.max(self.die(20)?);
                 }
-                let sr = self.sheets[j]["card"].get("sr").cloned().unwrap_or(json!(0));
+                let sr = self.sr(j);
                 let Some(target) = sr.as_i64() else {
                     return unsupported("spell resistance");
                 };
@@ -8790,7 +8828,7 @@ impl Turn {
             if self.mod_sum(i, "sovereignty") != 0 {
                 x = x.max(self.die(20)?);
             }
-            let sr = self.sheets[j]["card"].get("sr").cloned().unwrap_or(json!(0));
+            let sr = self.sr(j);
             let Some(target) = sr.as_i64() else {
                 return unsupported("spell resistance");
             };
@@ -8914,7 +8952,8 @@ impl Turn {
                     resistance = json!("immune");
                 }
                 value = self.typed(value, &resistance)?;
-                let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": value}))?;
+                let taken = self.absorb(j, value);
+                let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": taken}))?;
                 self.set_nat(j, "hp", hp);
                 self.survive(j)?;
                 if value != 0 && j != i {
@@ -10334,7 +10373,7 @@ impl Turn {
             }
             // A ray checks spell resistance after the defense.
             if let Some(cl) = e.get("ray_cl").and_then(Value::as_i64) {
-                let sr = card["sr"].as_i64().unwrap_or(0);
+                let sr = self.sr(j).as_i64().unwrap_or(0);
                 if sr != 0 {
                     let mut face = self.die(20)?;
                     if favored {
@@ -10343,7 +10382,8 @@ impl Turn {
                     let penetration = self.spell_mod(i, e, "spell_penetration");
                     let beat = self.op("d20_check", json!({"raw": face, "total": face + cl + penetration, "target": sr, "natural": false}))?;
                     let failed = beat != json!(true);
-                    let mut event = json!({"actor": i, "target": j, "ray": true, "sr": sr, "roll": face, "cl": cl, "resisted": failed});
+                    let ray = truthy(e.get("ranged"));
+                    let mut event = json!({"actor": i, "target": j, "ray": ray, "sr": sr, "roll": face, "cl": cl, "resisted": failed});
                     if penetration != 0 {
                         event["penetration"] = json!(penetration);
                     }
@@ -10590,10 +10630,14 @@ impl Turn {
                 }
                 x.insert("riders".into(), json!(list));
             }
+            let mut lethal = packet - base_nonlethal;
+            if lethal != 0 {
+                lethal = self.absorb(j, lethal);
+            }
             let after = self.op(
                 "injury_packet",
                 json!({"hp": self.ni(j, "hp"), "nonlethal": self.nat(j, "nonlethal"),
-                       "lethal_damage": packet - base_nonlethal, "nonlethal_damage": base_nonlethal}),
+                       "lethal_damage": lethal, "nonlethal_damage": base_nonlethal}),
             )?;
             self.set_nat(j, "hp", after[0].clone());
             self.set_nat(j, "nonlethal", after[1].clone());
@@ -10658,7 +10702,8 @@ impl Turn {
                     x.insert("nonlethal_damage".into(), json!(before + bonus_roll));
                     after[0].clone()
                 } else {
-                    self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": bonus_roll}))?
+                    let taken = self.absorb(j, bonus_roll);
+                    self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": taken}))?
                 };
                 self.set_nat(j, "hp", left.clone());
                 fury_damage = bonus_roll;
