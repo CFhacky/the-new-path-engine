@@ -86,6 +86,19 @@ FILES = {
     "retsu": ([EX / "retsu.json"], dict(living=True, speed=40, regeneration=20, regen_start=2)),
     "force-dragon": ([EX / "force-dragon.json"], dict(living=True, speed=60, reach=15)),
     "arauthator": ([EX / "arauthator.json"], dict(living=True, speed=60, reach=10)),
+    # The Ironhall waking module (CFhacky/campaign-development-vault, odin-two-beings,
+    # IRONHALL_01_STAT_BLOCKS.md): the watch, the kennel, Ruin, and Lirien.
+    "winter-wolf": ([EX / "ironhall" / "winter-wolf.json"], dict(living=True, speed=40)),
+    "winter-wolf-blood-claw": ([EX / "ironhall" / "winter-wolf-blood-claw.json"], dict(living=True, speed=40)),
+    "dark-angel-watch": ([EX / "ironhall" / "dark-angel-watch.json"], dict(living=True, speed=40)),
+    "rune-priest-gunnlaug": ([EX / "ironhall" / "rune-priest-gunnlaug.json"], dict(living=True, speed=20)),
+    "wolf-priest": ([EX / "ironhall" / "wolf-priest.json"], dict(living=True, speed=40)),
+    "long-fang-haldor": ([EX / "ironhall" / "long-fang-haldor.json"], dict(living=True, speed=40)),
+    "iron-priest": ([EX / "ironhall" / "iron-priest.json"], dict(living=True, speed=40)),
+    "ruin-dreadnought": ([EX / "ironhall" / "ruin-dreadnought.json"], dict(living=True, speed=30, reach=15)),
+    "lirien": ([EX / "ironhall" / "lirien.json"], dict(living=True, speed=30)),
+    "fenrisian-wolf": ([EX / "ironhall" / "fenrisian-wolf.json"], dict(living=True, speed=60)),
+    "thunderwolf": ([EX / "ironhall" / "thunderwolf.json"], dict(living=True, speed=60, reach=10)),
 }
 EDITIONS = {
     "pf1-hobgoblin": ("editions/pf1-hobgoblin.json", "editions/pf1-hobgoblin.overlay.json", "editions/pf1-statblock.layout.json"),

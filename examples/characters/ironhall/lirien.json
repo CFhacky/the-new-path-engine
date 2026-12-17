@@ -1,0 +1,85 @@
+{
+  "name": "Lirien",
+  "system": "35",
+  "status": "PC sheet as read from Notion for the Ironhall module (level 18 chassis); conflicts on her pages noted there",
+  "scope": "Lirien, Rogue 10 / Shadowdancer 5 / Assassin 3: Nightwind routine with sneak attack, AC, DR, SR, saves, GURPS defenses.",
+  "source": "Notion: Lirien's page 2fbe821484b08141bf48df1d18e5b712 and chassis 38fe821484b081b09b2be3ac1cfbd6fd, read 2026-12-16; as transcribed in CFhacky/campaign-development-vault, branch claude/odin-two-beings, projects/in-progress/odin-two-beings/IRONHALL_00_SCOPE_AND_SHEETS.md section 2.",
+  "reviewed": true,
+  "attributes": {
+    "str": 14,
+    "dex": 22,
+    "con": 16,
+    "int": 16,
+    "wis": 14,
+    "cha": 14
+  },
+  "hp": 126,
+  "ac": 22,
+  "touch": 17,
+  "dr": 7,
+  "sr": 29,
+  "defense": 12,
+  "dodge": 15,
+  "initiative": 8,
+  "bab": 13,
+  "saves": {
+    "fort": 8,
+    "ref": 19,
+    "will": 9
+  },
+  "abilities": {
+    "Nightwind": {
+      "time": "main",
+      "effects": [
+        {
+          "op": "profile",
+          "accuracy": 16,
+          "dice": "1d4",
+          "bonus": 8,
+          "critical": 19,
+          "power_category": "light",
+          "precision": "8d6",
+          "precision_when": "denied_or_flanked"
+        },
+        {
+          "op": "profile",
+          "accuracy": 11,
+          "dice": "1d4",
+          "bonus": 8,
+          "critical": 19,
+          "power_category": "light",
+          "precision": "8d6",
+          "precision_when": "denied_or_flanked"
+        },
+        {
+          "op": "profile",
+          "accuracy": 6,
+          "dice": "1d4",
+          "bonus": 8,
+          "critical": 19,
+          "power_category": "light",
+          "precision": "8d6",
+          "precision_when": "denied_or_flanked"
+        }
+      ]
+    },
+    "Improved Evasion": {
+      "time": "initial",
+      "effects": [
+        {
+          "op": "mod",
+          "stat": "improved_evasion",
+          "value": 1,
+          "until": "encounter"
+        }
+      ]
+    }
+  },
+  "omitted": [
+    "Nightwind's daze (Will DC 18)",
+    "Death Attack (Fort DC 22 after 3 rounds' study)",
+    "Hide in Plain Sight and Shadow Step 120 ft",
+    "Improved Uncanny Dodge and Defensive Roll",
+    "Memory-witch craft (sleepers only, TB-61)"
+  ]
+}
