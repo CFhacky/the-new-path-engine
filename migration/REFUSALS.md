@@ -537,6 +537,17 @@ abilities.unit/sync_con_hp write con_hp as an integer and abilities.validate_eff
 | `new` | `Constitution HP offset` | 1 | no |
 | `check_effects` | `ability terms on {name}` | 1 | no |
 
+### ability-damage-records
+
+Scope: **input guard**.
+
+An ability_damage or ability_heal effect whose ability is not one of the six scores ("all" for healing): abilities.validate_ability_loss refuses it before a turn runs (ABILITY_DAMAGE).
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `ability_loss` | `ability damage record` | 1 | no |
+| `ability_loss` | `ability healing record` | 1 | no |
+
 ### wfrp-characteristics
 
 Scope: **input guard**.
@@ -896,9 +907,9 @@ The translated weapon blast validator requires a target-centered positive radius
 
 ## Totals
 
-Sites: 334.
+Sites: 336.
 
 - M2 explicit refusal: 16
-- input guard: 302
+- input guard: 304
 - per value: 5
 - reference failure: 11

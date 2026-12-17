@@ -345,6 +345,26 @@ WINDOWS = {
 }
 
 
+SCORE_NAMES = dict(str="Strength", dex="Dexterity", con="Constitution", int="Intelligence",
+                   wis="Wisdom", cha="Charisma")
+ABILITY_LOSS = ("ability_damage", "ability_heal")
+
+
+def ability_loss_text(trace, e):
+    """Ability damage, drain and healing (abilities ABILITY_DAMAGE)."""
+    target = name(trace, e["target"])
+    if e["effect"] == "ability_heal":
+        what = "every score" if e["stat"] == "all" else SCORE_NAMES[e["stat"]]
+        return f"{target} heals {e['value']} ability damage ({what})"
+    score = SCORE_NAMES[e["stat"]]
+    kind = "drain" if e.get("drain") else "damage"
+    if "immune" in e:
+        why = {"immune": "immune", "nonability": f"no {score} score"}.get(e["immune"], e["immune"])
+        return f"{target} takes no {score} {kind} ({why})"
+    hp = f"; {e['hp']} HP" if "hp" in e else ""
+    return f"{target} takes {e['value']} {score} {kind} ({score} now {e['score']}{hp})"
+
+
 def line(trace, entry, bound=None):
     """The short line for one event, or None for bookkeeping events.
 
@@ -416,6 +436,11 @@ def line(trace, entry, bound=None):
         return f"{name(trace, e['actor'])} uses {e['ability']} ({when}" + (
             f"; spends {cost})" if cost else ")"
         )
+    if e.get("effect") in ABILITY_LOSS and "target" in e:
+        return ability_loss_text(trace, e)
+    if "ability_zero" in e:
+        fate = "dead" if e.get("dead") else "helpless"
+        return f"{name(trace, e['actor'])}'s {SCORE_NAMES[e['ability_zero']]} is 0: {fate}"
     if "effect" in e and "target" in e:
         return f"{name(trace, e['actor'])} → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
     if "retest_ended" in e and e.get("reason") == "lost sight":
@@ -526,6 +551,7 @@ def actions(trace, attempt):
             continue
         # (A record without a target, such as a passed evasion, keeps its own line.)
         if (e is not None and "effect" in e and "target" in e and last and last["ability"] is not None
+                and e["effect"] not in ABILITY_LOSS
                 and last["ability"].get("actor") == e.get("actor")):
             last["text"] += f" → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
             last["records"].append(e)

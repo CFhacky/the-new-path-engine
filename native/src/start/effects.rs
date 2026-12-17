@@ -8,11 +8,12 @@
 
 use super::*;
 
-const OPS: [&str; 39] = [
+const OPS: [&str; 41] = [
     "reflect", "inspect_resistance", "substitute", "save_bonus", "purge", "hold", "release", "trip", "disarm",
     "dream_call", "guard", "adapt", "energy", "native_check", "quick_contest", "opposed", "heal", "mod",
     "restore", "recover", "profile", "pass", "reroll", "replace_ac", "dodge_ac", "concede", "check", "cancel",
     "remove", "relocate", "summon", "dismiss", "area", "dot", "entangle", "test", "power_roll", "weapon_boon", "frighten",
+    "ability_damage", "ability_heal",
 ];
 const COMMON: [&str; 14] = [
     "reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl", "only", "except",
@@ -35,6 +36,8 @@ const DR_PROPERTIES: [&str; 12] = [
 fn extra(op: &str) -> &'static [&'static str] {
     match op {
         "frighten" => &["radius"],
+        "ability_damage" => &["ability", "value", "drain", "empower", "maximize"],
+        "ability_heal" => &["ability", "value", "drain"],
         "summon" => &["duration", "count", "concentration"],
         "weapon_boon" => &["kind", "value", "rounds", "level", "concentration", "hit_effect", "mind_affecting"],
         "area" => &["radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift", "seek"],
@@ -929,6 +932,29 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
     Ok(())
 }
 
+/// abilities.validate_ability_loss.
+fn validate_ability_loss(e: &J) -> R<()> {
+    let known = e.get("ability").and_then(J::as_str).is_some_and(|k| ABILITIES.contains(&k));
+    if is(e, "op", "ability_heal") {
+        let all = is(e, "ability", "all");
+        require(known || all, "unknown ability")?;
+        require(!all || !e.has("value"), "healing every score heals every point")?;
+        if let Some(value) = e.get("value") {
+            amount(value, false)?;
+        }
+    } else {
+        require(known, "unknown ability")?;
+        amount(idx(e, "value")?, false)?;
+    }
+    require(e.get("drain").map_or(true, |d| matches!(d, J::Bool(_))), "drain is true or false")?;
+    if let Some(value) = e.get("value") {
+        if value.py_int().is_some() {
+            integer(value, 0, BIG)?;
+        }
+    }
+    Ok(())
+}
+
 /// abilities.validate_effect.
 pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
     require(depth < 5, "effects nested too deeply")?;
@@ -1010,7 +1036,7 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
     }
     if truthy(e, "half") {
         require(
-            e.has("save") && ["heal", "mod", "restore", "energy"].contains(&op),
+            e.has("save") && ["heal", "mod", "restore", "energy", "ability_damage"].contains(&op),
             "half requires a numeric saved effect",
         )?;
     }
@@ -1073,6 +1099,9 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
     }
     if op == "dodge_ac" {
         integer(idx(e, "value")?, 1, BIG)?;
+    }
+    if op == "ability_damage" || op == "ability_heal" {
+        validate_ability_loss(e)?;
     }
     if op == "heal" {
         if let Some(pool) = e.get("from_pool") {

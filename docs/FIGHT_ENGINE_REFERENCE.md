@@ -114,7 +114,7 @@ Notes on recent weapon-quality primitives:
 
 `stat`, `value`, `until`, `turns`, `stack`, `group`, `bonus`, `empower`, `maximize`, `dr_bypass`
 
-### Other Combat Effect Ops (26 ops)
+### Other Combat Effect Ops (28 ops)
 
 | `op` | Purpose & Allowed Keys |
 |---|---|
@@ -123,6 +123,8 @@ Notes on recent weapon-quality primitives:
 | `frighten` | Fear / frighten aura or save: `radius` |
 | `heal` | Hit point recovery: `value`, `from_pool`, `empower`, `maximize`, `fate_recovery` |
 | `restore` | Refill a resource pool: `pool`, `value` |
+| `ability_damage` | D&D 3.5 ability damage (or drain) to one score of the target: `ability`, `value`, `drain`, `empower`, `maximize` |
+| `ability_heal` | Heal ability damage (with `drain`, drained points too): `ability` (a score or `all`), `value` (every point when left out), `drain` |
 | `test` | FFG / 40K characteristic test with DoS/DoF branches: `stat`, `modifier`, `kind`, `dos`, `effects`, `fail`, `degrees`, `fail_degrees`, `retest`, `opposed`, `fail_on`, `max_range` |
 | `power_roll` | Power / threshold roll with step & degrees: `dice`, `bonus`, `threshold`, `step`, `effects`, `fail`, `degrees` |
 | `check` | Combat skill/ability check gate: `modifier`, `effects`, `context` |
@@ -144,6 +146,14 @@ Notes on recent weapon-quality primitives:
 | `dodge_ac` | Dodge AC modifier: `value` |
 | `remove` | Remove an effect group: `group` |
 | `relocate` | Teleport/planar relocation: `destination`, `destination_plane`, `boundary`, `voluntary`, `bypass_protection` |
+
+Note on `ability_damage` / `ability_heal` (D&D 3.5 "Ability Score Loss"):
+- `ability` is one of `str`, `dex`, `con`, `int`, `wis`, `cha`; `value` is an integer or dice. The loss lasts the encounter, adds up hit after hit, and never takes a score below 0. Attack, damage, AC, saves and hit points follow the score exactly as they follow an ability-score modifier.
+- With `save` and `half`, a successful save halves the points (rounded down); without `half` it negates them. `sr` and `cl` roll spell resistance first.
+- A score at 0 from damage or drain leaves the creature helpless; Constitution 0 kills it (`ability_zero` in the log). A plain penalty (`mod` with a negative value) never does this.
+- A lowered Constitution takes 1 hit point per Hit Die for each point the modifier drops, but never takes the hit point total below 1 per Hit Die (`hd`); only Constitution 0 kills outright.
+- No loss, and no dice rolled, against a construct, an undead (drain to any score, damage to `str`, `dex`, `con`), a score the card lists as a nonability (`"no Con score (nonability)"` under `omitted`), or a card listing `ability_damage` / `ability_drain` under `effect_immunities`. The log shows `immune` with the reason. `only` / `except` / `by_type` are read first, so a `by_type` branch written for such a creature (an undead that is held instead) still runs, and a branch that is itself `ability_damage` is tested on its own score.
+- The target card needs the base score under `attributes` (and `hd` for Constitution), as for any ability-score modifier.
 
 ---
 

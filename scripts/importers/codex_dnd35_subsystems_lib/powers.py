@@ -12,7 +12,7 @@ rounds follow the text ("1 round/level" is {level} turns, "1 min./level" is
 
 from .dsl import (trip, dazed, energy, gap, heal, hit, mod, ray, stunned, melee_touch, sickened,
                   shaken, dazzled)
-from .maneuvers import (G_ABILITY, G_ALLY, G_DR, G_MOVE, G_NEGLEVEL, G_REACH, G_SENSES,
+from .maneuvers import (G_ALLY, G_DR, G_MOVE, G_NEGLEVEL, G_REACH, G_SENSES,
                         G_SAVE_MULTI, G_TRIGGER, G_INCORPOREAL, G_TRAMPLE, G_REROLL,
                         G_COMBAT_MANEUVER, G_MISS, G_ACTION_LOSS)
 
@@ -29,7 +29,6 @@ G_FEAR = "needs primitive: fear (frightened, panicked, fleeing)"
 G_CONTINUING = "needs primitive: damage over time on every creature in an area"
 G_ENERGY_RES = "needs primitive: energy resistance or immunity as an effect"
 G_INCOMPLETE = "source: the row's text is incomplete for the mechanic"
-G_STAT = "needs primitive: ability score change"
 G_HD = "needs primitive: Hit Dice limit on the target"
 G_CONFUSION = "needs primitive: confusion"
 
@@ -98,7 +97,10 @@ P = {
     "Bite of the Wolf": gap("needs primitive: a natural bite attack granted for 1 min./level (1d8 for a Medium creature, extra 1d8 per 5 psychic warrior levels)"),
     "Blackstone Hammer": gap("needs primitive: petrification on a weapon hit (Fortitude negates, flesh creatures only)"),
     "Body Equilibrium": gap("needs primitive: walking on liquid and unfirm surfaces, and halved falling damage"),
-    "Body Purification": gap("needs primitive: healing ability damage (2 points to one ability score)"),
+    # Ability damage only, never drain; the sheet names the score ("ability").
+    "Body Purification": (pw(5, dict(op="ability_heal", ability="{ability}", value=2), full_round=True),
+                          ["the psychic warrior cost (3 power points)",
+                           "augment: 1 more point healed per additional power point"]),
     "Bolt": gap("needs primitive: created ammunition (2d4 bolts, arrows or bullets with +1 enhancement on attack and damage rolls with them)"),
     "Brain Lock": (pw(3, dazed(turns=2, save="will", dc=dc(3), sr=SR)),
                    ["concentration upkeep: dazed for 2 rounds", "humanoids only"]),
@@ -313,7 +315,7 @@ P = {
     "Mind Switch": gap("needs primitive: exchanging minds with a creature (the manifester takes its body's physical scores, natural attacks and movement, Will negates)"),
     "Mind Switch, True": gap("needs primitive: permanently exchanging bodies with a creature (1-minute manifesting time, Will negates)"),
     "Mind Trap": gap("needs primitive: power points lost by a creature that attacks the manifester with a telepathy power (1d6, immediate action)"),
-    "Mindfire": gap("needs primitive: ability damage and disease (1d4 Intelligence damage at once and each day, Fortitude negates)"),
+    "Mindfire": gap("needs primitive: touch or ray attack that deals no hit point damage; disease (1d4 Intelligence damage at once and each day, Fortitude negates)"),
     "Mindlink, Thieving": gap("needs primitive: borrowing a power known by the target for the duration (Will negates)"),
     "Oak Body": (pw(13, mod("ac", 5, turns=ML, group="oak_body.ac")),
                  ["DR 10/slashing", "immunities", "other oak body traits"]),
@@ -329,7 +331,7 @@ P = {
     "Power Weapon": gap("needs primitive: the next hit with a weapon deals force damage (no miss chance against incorporeal creatures, damage reduction does not apply as to a spell; discharged charges)"),
     "Precognition": gap(G_INCOMPLETE),
     "Prescience, Offensive": pw(1, mod("bonus", 2, turns=ML, group="prescience.bonus")),
-    "Prevenom": gap("needs primitive: ability damage (2 Constitution damage on the next claw hit, Fortitude negates)"),
+    "Prevenom": gap("needs primitive: poison coating discharged on the next hit (Constitution damage, Fortitude negates)"),
     "Primal Fear": gap("needs primitive: one saving throw gating several modifiers (shaken for 1 round: -2 attack rolls, saves and checks, Will negates)"),
     "Protection From Psionics": gap("needs primitive: save bonus against one kind of effect (+3 insight on saves against powers and psi-like abilities)"),
     "Prowess": gap("needs primitive: an extra attack of opportunity in the round (immediate action)"),
@@ -380,7 +382,7 @@ P = {
     "Stomp, Greater": (pw(9, energy("7d6", "physical", save="ref", dc=dc(9), max_range=120)),
                        ["prone on a failed save"]),
     "Stone Mind": gap(G_SENSES),
-    "Strength of My Enemy": gap("needs primitive: ability damage on each weapon hit (1 Strength) gained as a Strength enhancement bonus (up to +8)"),
+    "Strength of My Enemy": gap("needs primitive: Strength damage on each hit gained by the wielder as an enhancement bonus (up to +8)"),
     "Stygian Bane": gap("needs primitive: weapon modifier against one creature type (undead bane: +2 enhancement and 2d6 extra damage against undead); its good alignment against DR is automatable"),
     "Stygian Bolt": gap("needs primitive: negative levels (1d4 in a 120-ft. line, Reflex negates)"),
     "Stygian Conflagration": gap("needs primitive: negative levels (1d4 in a 15-ft. cylinder, no save)"),
@@ -419,7 +421,7 @@ P = {
                       ["relocation 1d4 x 10 ft."]),
     "Touch Of Health": (pw(1, heal(2)), ["damage to undead"]),
     "True Metabolism": gap("needs primitive: fast healing as an effect"),
-    "Truevenom": gap(G_ABILITY),
+    "Truevenom": gap("needs primitive: poison coating discharged on the next hit (Constitution damage, Fortitude negates)"),
     "Ubiquitous Vision": gap(G_SENSES),
     "Urban Strider": gap(G_SENSES),
     "Urge Extermination": gap(G_DEATH),
@@ -427,10 +429,18 @@ P = {
     "Vigor": pw(1, mod("temp_hp", 5, turns=ML, until="end", group="vigor.temp_hp")),
     "Wall of Ectoplasm": gap(G_TRAMPLE),
     "Zone Of Alertness": gap(G_ALLY),
-    "Adrenaline Boost": gap(G_STAT),
+    # Until the beginning of the manifester's next turn (a modifier's default end).
+    "Adrenaline Boost": (pw(1, dict(mod("str", 2, group="adrenaline_boost.str"), bonus="insight"),
+                            dict(mod("dex", 2, group="adrenaline_boost.dex"), bonus="insight"),
+                            time="swift"),
+                         ["augment: +1 to the bonus per 3 additional power points"]),
     "Analyze Dweomer, Psionic": gap(G_INFO),
     "Anchored Navigation": gap(G_UTILITY),
-    "Animal Affinity": gap("needs primitive: ability score change (+4 enhancement bonus to one chosen ability score for 1 min./level)"),
+    # The sheet names the score it boosts ("ability").
+    "Animal Affinity": (pw(3, dict(mod("{ability}", 4, turns=ML, group="animal_affinity.{ability}"),
+                                   bonus="enhancement")),
+                        ["augment: another ability score per 5 additional power points",
+                         "bonus power points and the animal's look (no combat effect)"]),
     "Animate Plants, Psionic": gap("needs primitive: animated plants as created creatures (as animate plants)"),
     "Anticipatory Strike": gap("needs primitive: acting out of initiative order (the manifester takes its round's actions at once, as an immediate action)"),
     "Apopsi": gap("needs primitive: deleting 1d4 powers from a psionic creature's repertoire (Fortitude negates)"),
@@ -505,7 +515,7 @@ P = {
     "Power Leech": gap("needs primitive: draining 1d6 power points each round under full-round concentration (Will negates)"),
     "Power Thief": gap("needs primitive: stealing a power known by the target, and its power points (manifester level - 2, Will negates)"),
     "Precognition, Greates": gap(G_INCOMPLETE),
-    "Prevenom Weapon": gap("needs primitive: ability damage (2 Constitution damage on the next weapon hit, Fortitude negates)"),
+    "Prevenom Weapon": gap("needs primitive: poison coating discharged on the next hit (Constitution damage, Fortitude negates)"),
     "Protection From Evil, Psionic": gap("needs primitive: bonuses against evil creatures only (as protection from evil: +2 deflection to AC and +2 resistance on saves) and blocking mental control and contact"),
     "Protection From Good, Psionic": gap("needs primitive: bonuses against good creatures only (as protection from evil reversed: +2 deflection to AC and +2 resistance on saves) and blocking mental control and contact"),
     "Protection From Spells, Psionic": gap("needs primitive: save bonus against one kind of effect (as protection from spells: +8 resistance on saves against spells and spell-like abilities)"),
@@ -546,7 +556,7 @@ P = {
     "Trace Teleport": gap(G_INFO),
     "True Creation": gap("needs primitive: creating a permanent nonmagical item"),
     "True Seeing, Psionic": gap(G_SENSES),
-    "Truevenom Weapon": gap(G_ABILITY),
+    "Truevenom Weapon": gap("needs primitive: poison coating discharged on the next hit (Constitution damage, Fortitude negates)"),
     "Vampiric Blade": gap(G_NATURAL),
     "Vismissal, rsioni": gap(G_DEATH),
     "Wall Walker": gap("needs primitive: walking on walls and ceilings at half speed (no Climb checks, Dexterity bonus to AC kept, no jumping or running)"),

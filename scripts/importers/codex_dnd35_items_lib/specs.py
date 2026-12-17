@@ -1893,8 +1893,8 @@ BATCH5 = {
                                 "(adamantine, alchemical silver, cold iron or steel) replacing "
                                 "the weapon's own"),
     MIC + "Mighty Smiting": dict(gap="needs feature: smite"),
-    MIC + "Mindcrusher": dict(gap=PSIONIC + "; needs primitive: ability damage (Wisdom, Will DC "
-                                            "17)"),
+    MIC + "Mindcrusher": dict(gap=PSIONIC + " (power point loss on a psionic creature; a creature "
+                                            "with none takes 1 Wisdom damage, Will DC 17)"),
     MIC + "Mindfeeder": dict(gap=PSIONIC + " (temporary power points on a critical hit)"),
     MIC + "Mobility": dict(gap="needs primitive: AC modifier against attacks of opportunity "
                                "provoked by movement (Mobility)"),
@@ -2347,6 +2347,94 @@ SPECS.update({
     MIC + "Runestaff Of Abjuration": runestaff(3, "Dismissal", "Dispel Magic",
                                                "Lesser Globe of Invulnerability", "Repulsion",
                                                "Resist Energy", "Shield"),
+})
+
+
+# ABILITY_DAMAGE (abilities.py): ability damage, drain and healing. Rows the
+# keyword triage sent to "ability damage or drain" or "ability score
+# modifier", read and translated by hand.
+NEG_LEVEL = "needs primitive: negative levels"
+NO_DAMAGE = "needs primitive: touch or ray attack that deals no hit point damage"
+
+
+def restoration(abilities):
+    """Heal ability damage from 3 daily charges (Magic Item Compendium orb of
+    mental renewal, rod of bodily restoration): 1, 2 or 3 charges heal 4, 6
+    or 8 points of one score, or 2, 3 or 4 points of each of the three."""
+    powers = {}
+    for n, one, each in ((1, 4, 2), (2, 6, 3), (3, 8, 4)):
+        tag = f"{n} charge{'s' if n > 1 else ''}"
+        for k in abilities:
+            powers[f"Heal {k.upper()} ({tag})"] = dict(time="main", cost=n, effects=[
+                dict(op="ability_heal", ability=k, value=one)])
+        powers[f"Heal {'/'.join(k.upper() for k in abilities)} ({tag})"] = dict(
+            time="main", cost=n, effects=[dict(op="ability_heal", ability=k, value=each)
+                                          for k in abilities])
+    return dict(pool=dict(uses=3), powers=powers,
+                omit=["a touched creature instead of you: the rule heals the user"])
+
+
+SPECS.update({
+    AEG + "Rampaging Boar Necklace": dict(
+        worn=[("con", 1, "enhancement")],
+        omit=["the Sunder feat, or Great Sunder (needs primitive: sunder)",
+              "each rage lasts 1 round longer (the sheet's rage)"]),
+    DMG + "Belt of Dwarvenkind": dict(
+        worn=[("con", 2, "enhancement")],
+        omit=["a dwarf wearer gains neither the Constitution bonus nor the save bonus",
+              "+2 resistance bonus on saves against poison, spells and spell-like effects "
+              "(needs primitive: save bonus against a descriptor)",
+              "Charisma checks with dwarves, gnomes and halflings, Dwarven, darkvision and "
+              "stonecunning (no combat effect)"]),
+    MIC + "Gem Of The Glitterdepth": dict(
+        worn=[("wis", 2, "enhancement")],
+        omit=["only for a neutral good, lawful good, chaotic good or neutral wearer (the "
+              "sheet's alignment)",
+              "relic power: blindsense 30 ft. and cavern sense (needs a divine connection)"]),
+    MIC + "Helm Of The Purple Plume": dict(
+        worn=[("cha", 2, "enhancement")],
+        omit=["only for a lawful good, neutral good or lawful neutral wearer (the sheet's "
+              "alignment)",
+              "relic power: +5 morale on saves against fear and heroism after a save (needs "
+              "a divine connection; needs primitive: save bonus against a descriptor)"]),
+    MIC + "Orb Of Mental Renewal": restoration(("int", "wis", "cha")),
+    MIC + "Rod Of Bodily Restoration": restoration(("str", "dex", "con")),
+    AEG + "Construct": dict(gap="needs primitive: immunities granted by an item (construct traits: "
+                                "ability damage, critical hits, Fortitude effects)"),
+    AEG + "Stirge Bolt": dict(gap="needs primitive: ability damage each round from an embedded "
+                                  "missile"),
+    DMG + "Chaos Diamond": dict(gap=NEG_LEVEL + " (nonchaotic possessor); spell effects 1d4 "
+                                                "times per day"),
+    DMG + "Potion of Poison": dict(gap="needs primitive: ingested poison with a second dose 1 "
+                                       "minute later"),
+    DMG + "Sword of Life Stealing": dict(gap=NEG_LEVEL + " on a critical hit"),
+    DMG + "Withering": dict(weapon=False, gap=NO_DAMAGE + " (Strength and Constitution damage, "
+                                                          "drain on a critical hit)"),
+    MIC + "Anstruth Harp": dict(gap=NEG_LEVEL + " (an unskilled holder); spell effects once per day"),
+    MIC + "Cli Lyre": dict(gap=NEG_LEVEL + " (an unskilled holder); spell effects once per day"),
+    MIC + "Doss Lute": dict(gap=NEG_LEVEL + " (an unskilled holder); spell effects once per day"),
+    MIC + "Ollamh Harp": dict(gap=NEG_LEVEL + " (an unskilled holder); spell effects once per day"),
+    MIC + "Aroma Of Curdled Death": dict(gap="needs primitive: death effect by Hit Dice in an area "
+                                             "that moves with the wearer"),
+    MIC + "Bone Ring": dict(gap="needs primitive: charges that absorb ability drain and negative "
+                                "levels"),
+    MIC + "Boots Of Agile Leaping": dict(gap="needs primitive: standing from prone as a swift "
+                                             "action without provoking"),
+    MIC + "Chime Of Harmonic Agony": dict(gap="needs feature: bardic music uses (3d6 + Charisma "
+                                              "sonic, Fort half)"),
+    MIC + "Enemy Spirit Pouch": dict(gap="needs primitive: modifier limited by target type"),
+    MIC + "Enervating": dict(gap=NEG_LEVEL + " on a critical hit"),
+    MIC + "Ipas Ring Of Negative Protection": dict(gap=NEG_LEVEL + " (immunity to them)"),
+    MIC + "Necrotic Focus": dict(gap="needs primitive: the wielder's ability drain or energy drain "
+                                     "delivered through a weapon"),
+    MIC + "Ring Of Mystic Defiance": dict(gap="needs primitive: ignoring up to 10 damage of one "
+                                              "spell (immediate)"),
+    MIC + "Scarab Of Invulnerability": dict(gap="needs primitive: immunity to all damage for 1 round"),
+    MIC + "Soulstone": dict(gap="needs feature: incarnum soulmelds and essentia"),
+    MIC + "Stygian": dict(gap=NEG_LEVEL + " on the next hit"),
+    MIC + "Talisman Of The Disk": dict(gap="source: no combat effect (floating disk)"),
+    MIC + "Talisman Of Undying Fortitude": dict(gap="needs primitive: immunities granted by an item "
+                                                    "(undead traits for 3 rounds)"),
 })
 
 

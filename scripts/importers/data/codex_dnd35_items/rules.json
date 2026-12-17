@@ -2595,7 +2595,7 @@
   "sha256": "f49dfbe3c78b7892cdee9c7c98546768d3cb004f318944ed81c594703d5ce780"
  },
  "magic_item|Arms and Equipment Guide|Construct": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: immunities granted by an item (construct traits: ability damage, critical hits, Fortitude effects)",
   "sha256": "25bd41c894545919b05fe470e5cc9e689e9b38301e2731a69307d0b2a99baa5a"
  },
  "magic_item|Arms and Equipment Guide|Construct Control": {
@@ -6188,7 +6188,29 @@
   "sha256": "9f54830aebacd72e437b79316bd02edc5733c137b044b8864ba6b9c9c0d96cb1"
  },
  "magic_item|Arms and Equipment Guide|Rampaging Boar Necklace": {
-  "gap": "needs primitive: ability score modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "the Sunder feat, or Great Sunder (needs primitive: sunder)",
+   "each rage lasts 1 round longer (the sheet's rage)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Rampaging Boar Necklace": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.rampaging_boar_necklace.con",
+      "op": "mod",
+      "stat": "con",
+      "until": "encounter",
+      "value": 1
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "5b52c9d7f4e31fc4dbee3e5f33806b7ea63d6e8c0f5210877b662cdae1c3554d"
  },
  "magic_item|Arms and Equipment Guide|Rankbreaker Glaive": {
@@ -7422,7 +7444,7 @@
   "sha256": "8720bd44fcff1276e190f5bcff1175c2ff101bb02fd78997e9fb54007c7ae5d2"
  },
  "magic_item|Arms and Equipment Guide|Stirge Bolt": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: ability damage each round from an embedded missile",
   "sha256": "268bda68fd4ffcda9b71478b099052271618199ea6f1af0745769f29a46ccaf3"
  },
  "magic_item|Arms and Equipment Guide|Stone Spear": {
@@ -8789,7 +8811,30 @@
   "sha256": "c5126416874680c42561674ef7ee9f0393a163c94caa31961c7073eda5e3ac91"
  },
  "magic_item|Dungeon Master's Guide v3.5|Belt of Dwarvenkind": {
-  "gap": "needs primitive: ability score modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "a dwarf wearer gains neither the Constitution bonus nor the save bonus",
+   "+2 resistance bonus on saves against poison, spells and spell-like effects (needs primitive: save bonus against a descriptor)",
+   "Charisma checks with dwarves, gnomes and halflings, Dwarven, darkvision and stonecunning (no combat effect)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Belt of Dwarvenkind": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.belt_of_dwarvenkind.con",
+      "op": "mod",
+      "stat": "con",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "d7e78b6687c70c898b0806cf1e17e9d6d4214dd756164158f59be8976d1f4686"
  },
  "magic_item|Dungeon Master's Guide v3.5|Belt of Giant Strength": {
@@ -9064,7 +9109,7 @@
   "sha256": "a0b4972cc97476f5e4c9f4692837fad13993647e60207a3a336bae05677293d5"
  },
  "magic_item|Dungeon Master's Guide v3.5|Chaos Diamond": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: negative levels (nonchaotic possessor); spell effects 1d4 times per day",
   "sha256": "9114f1cc818d0f0a2f15e61e7fe2e499af20498f839c47a90a91ed6c516d4ece"
  },
  "magic_item|Dungeon Master's Guide v3.5|Charming": {
@@ -11133,7 +11178,7 @@
   "sha256": "1a2701adc9a04dc1800556ab963a754c3a5233bca744e08a3e8d94973f45d2fb"
  },
  "magic_item|Dungeon Master's Guide v3.5|Potion of Poison": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: ingested poison with a second dose 1 minute later",
   "sha256": "964a91edc513cd4486ea9a018678ec38fdbb6a51aeb8e336a086bf7c69e70494"
  },
  "magic_item|Dungeon Master's Guide v3.5|Power": {
@@ -11639,7 +11684,7 @@
   "sha256": "ea59b1ebe30a26546dfedf451fbbb3afdc4fa6cad48128e9a7006a363e625e2c"
  },
  "magic_item|Dungeon Master's Guide v3.5|Sword of Life Stealing": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: negative levels on a critical hit",
   "sha256": "482ed7b11e282253052bbd6cc2de161521fabf14be09a895aad0ba2b16889c30"
  },
  "magic_item|Dungeon Master's Guide v3.5|Sword of Subtlety": {
@@ -12120,7 +12165,7 @@
   "sha256": "cdbb44959b689c331f286404c914a3ef310b7421636bf9cec042814bd734154f"
  },
  "magic_item|Dungeon Master's Guide v3.5|Withering": {
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: touch or ray attack that deals no hit point damage (Strength and Constitution damage, drain on a critical hit)",
   "sha256": "40e787c1b154c98e424390a4012ccaf92217fedac8e2a8eba5864bd8d647019d"
  },
  "magic_item|Dungeon Master's Guide v3.5|Wonder": {
@@ -12534,7 +12579,7 @@
   "sha256": "6575d7d55b5cc6db96a849d5e32b85deb60fefa423f95bcef268381b76f87a4c"
  },
  "magic_item|Magic Item Compendium|Anstruth Harp": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: negative levels (an unskilled holder); spell effects once per day",
   "sha256": "3070da584cfaf22a88de0ec512ede6e6cae5345e9274ad8ac2e2dfc3c9150eb2"
  },
  "magic_item|Magic Item Compendium|Aporter": {
@@ -12623,7 +12668,7 @@
   "sha256": "adcfccdd0e03f77658982354700da307d209f4257a88ae040167a564866f85be"
  },
  "magic_item|Magic Item Compendium|Aroma Of Curdled Death": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: death effect by Hit Dice in an area that moves with the wearer",
   "sha256": "bee9ed6bfa46a89f6f3e0e70198b5a02fcbfa242ed1cd5ab3f5fc34346a149ec"
  },
  "magic_item|Magic Item Compendium|Aroma Of Dreams": {
@@ -13354,11 +13399,11 @@
   "sha256": "5664358771b286b2935153da61140ce54d9db04938eecad8875fbcb4c827ab40"
  },
  "magic_item|Magic Item Compendium|Bone Ring": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: charges that absorb ability drain and negative levels",
   "sha256": "c7800fe05d415857b312381b780cdf17ddb294b80c92c485ff144efc7bfaffb3"
  },
  "magic_item|Magic Item Compendium|Boots Of Agile Leaping": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: standing from prone as a swift action without provoking",
   "sha256": "9e11d8779c9f83df6bf7a2429eccab2a2a5181db775c68cdd2e353c35ca717b1"
  },
  "magic_item|Magic Item Compendium|Boots Of Desperation": {
@@ -14059,7 +14104,7 @@
   "sha256": "94031b7fc9d32f57940772dcf15bbd1a524af0f93c01a03ac920679eef21b0dd"
  },
  "magic_item|Magic Item Compendium|Chime Of Harmonic Agony": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs feature: bardic music uses (3d6 + Charisma sonic, Fort half)",
   "sha256": "83e8095aeea481f404df2941b4e78be768d0d52bef82b62267f998b8835b207c"
  },
  "magic_item|Magic Item Compendium|Choker Of Life Protection": {
@@ -14161,7 +14206,7 @@
   "sha256": "83eea3380a183d6968963db7dbb69e3473dcb9a6965c2e9f45f3ffc345e50ba1"
  },
  "magic_item|Magic Item Compendium|Cli Lyre": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: negative levels (an unskilled holder); spell effects once per day",
   "sha256": "b5fdc02dce7d6f103c60e99555a7ace8aecc4018a5f3c2fcd1bd570178b05172"
  },
  "magic_item|Magic Item Compendium|Cloak Of Battle": {
@@ -14994,7 +15039,7 @@
   "sha256": "3240e4cdfdf4026f5d1a592fbc36dd247f6be29f5b88734c71050457e9b245b2"
  },
  "magic_item|Magic Item Compendium|Doss Lute": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: negative levels (an unskilled holder); spell effects once per day",
   "sha256": "db42b082b810faf98a17b07cf8c32f8031a5fb573bea8c6914e94b9fc91cf9f7"
  },
  "magic_item|Magic Item Compendium|Dove’S Harp": {
@@ -15384,7 +15429,7 @@
   "sha256": "3787240d132796d3c34b2dd58b814838e9caeb5ff5343f969f4c912a6f47e9b9"
  },
  "magic_item|Magic Item Compendium|Enemy Spirit Pouch": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: modifier limited by target type",
   "sha256": "3cbf4f8b2cecc37341b8fe8192960d46fb92a09da941ab44f5ba00461335be03"
  },
  "magic_item|Magic Item Compendium|Energy Aura": {
@@ -15440,7 +15485,7 @@
   "sha256": "c46344d5b017971297e1824af28c9486eb24f7cab5737f4af2edc02d28a1cacf"
  },
  "magic_item|Magic Item Compendium|Enervating": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: negative levels on a critical hit",
   "sha256": "e25a78cb67c254e3b648c580d2e2ef92522a978cb95e9272b95b223fc65b6b2d"
  },
  "magic_item|Magic Item Compendium|Enveloping Pit": {
@@ -16019,7 +16064,29 @@
   "sha256": "9e5e4e57ae883de28daa8a15f354b6f918db0a9cf7406fc49c9131edf27f09e4"
  },
  "magic_item|Magic Item Compendium|Gem Of The Glitterdepth": {
-  "gap": "needs primitive: ability score modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "only for a neutral good, lawful good, chaotic good or neutral wearer (the sheet's alignment)",
+   "relic power: blindsense 30 ft. and cavern sense (needs a divine connection)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Gem Of The Glitterdepth": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.gem_of_the_glitterdepth.wis",
+      "op": "mod",
+      "stat": "wis",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "7c117425d5459012bcd4773bbe3cb991ab401552a9e6f5926e83358c2cd0b4b8"
  },
  "magic_item|Magic Item Compendium|Ghost Net": {
@@ -17016,7 +17083,29 @@
   "sha256": "f03993add8a6e447cf4a0d7df9efb7ac46488d159939e88ffca4a6cd44a80a02"
  },
  "magic_item|Magic Item Compendium|Helm Of The Purple Plume": {
-  "gap": "needs primitive: ability score modifier",
+  "derive": {},
+  "kind": "worn",
+  "omitted": [
+   "only for a lawful good, neutral good or lawful neutral wearer (the sheet's alignment)",
+   "relic power: +5 morale on saves against fear and heroism after a save (needs a divine connection; needs primitive: save bonus against a descriptor)"
+  ],
+  "params": {},
+  "pools": {},
+  "rules": {
+   "Helm Of The Purple Plume": {
+    "effects": [
+     {
+      "bonus": "enhancement",
+      "group": "cx.helm_of_the_purple_plume.cha",
+      "op": "mod",
+      "stat": "cha",
+      "until": "encounter",
+      "value": 2
+     }
+    ],
+    "time": "initial"
+   }
+  },
   "sha256": "241c240ad8eb2c4f95be6137caceb051d9e5cc27cebdffd0eeb69b62666ca67e"
  },
  "magic_item|Magic Item Compendium|Helm Of Wounding Sight": {
@@ -17290,7 +17379,7 @@
   "sha256": "79c468f928c81ab896770159a5db1f335f55142dc1e7a7ea7f0b6b4a105532e1"
  },
  "magic_item|Magic Item Compendium|Ipas Ring Of Negative Protection": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: negative levels (immunity to them)",
   "sha256": "52d81859a00428e4eec90eee7ae9c825ae5a68f8dfd2e321aed3c800c60a0c35"
  },
  "magic_item|Magic Item Compendium|Jumping Caltrops": {
@@ -17808,7 +17897,7 @@
   "sha256": "5ca812af2e35ef7a3f62f47cc79626f8b74bfee0e1aa41db4e21b65493cdb7ec"
  },
  "magic_item|Magic Item Compendium|Mindcrusher": {
-  "gap": "needs feature: psionic power points; needs primitive: ability damage (Wisdom, Will DC 17)",
+  "gap": "needs feature: psionic power points (power point loss on a psionic creature; a creature with none takes 1 Wisdom damage, Will DC 17)",
   "sha256": "2221be8b15a758fb3ceeb4afeb2e11164b644ad5a5a471f1f77527604348af96"
  },
  "magic_item|Magic Item Compendium|Mindfeeder": {
@@ -17957,7 +18046,7 @@
   "sha256": "d5e34a7bf7c6afec9a101911f692d55d99bc8ad8b6b3b12c9e47b159eb9ac370"
  },
  "magic_item|Magic Item Compendium|Necrotic Focus": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: the wielder's ability drain or energy drain delivered through a weapon",
   "sha256": "9cc3fd6058d30f15edf8fe5d251221880ab8b85e2c4a29c76f42e243a0ac317f"
  },
  "magic_item|Magic Item Compendium|Nimbleness": {
@@ -18099,7 +18188,7 @@
   "sha256": "942323609139a4db69208f995ea4593eba0b9034c78fee4b2d7c451f5c3f8a89"
  },
  "magic_item|Magic Item Compendium|Ollamh Harp": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: negative levels (an unskilled holder); spell effects once per day",
   "sha256": "b178db9de0d446e47e2990d52bbbe8889a2e49b927f466c27eca7dfb829456db"
  },
  "magic_item|Magic Item Compendium|Orb Of Blinding": {
@@ -18111,7 +18200,230 @@
   "sha256": "227324b63fbcf5e0e7404386687ca7130209daf924c3e8bae7cbc2f1434295af"
  },
  "magic_item|Magic Item Compendium|Orb Of Mental Renewal": {
-  "gap": "needs primitive: ability damage or drain",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "a touched creature instead of you: the rule heals the user"
+  ],
+  "params": {},
+  "pools": {
+   "cx_orb_of_mental_renewal": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Heal CHA (1 charge)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_orb_of_mental_renewal": 1
+    },
+    "effects": [
+     {
+      "ability": "cha",
+      "op": "ability_heal",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal CHA (2 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_orb_of_mental_renewal": 2
+    },
+    "effects": [
+     {
+      "ability": "cha",
+      "op": "ability_heal",
+      "value": 6
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal CHA (3 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_orb_of_mental_renewal": 3
+    },
+    "effects": [
+     {
+      "ability": "cha",
+      "op": "ability_heal",
+      "value": 8
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal INT (1 charge)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_orb_of_mental_renewal": 1
+    },
+    "effects": [
+     {
+      "ability": "int",
+      "op": "ability_heal",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal INT (2 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_orb_of_mental_renewal": 2
+    },
+    "effects": [
+     {
+      "ability": "int",
+      "op": "ability_heal",
+      "value": 6
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal INT (3 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_orb_of_mental_renewal": 3
+    },
+    "effects": [
+     {
+      "ability": "int",
+      "op": "ability_heal",
+      "value": 8
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal INT/WIS/CHA (1 charge)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_orb_of_mental_renewal": 1
+    },
+    "effects": [
+     {
+      "ability": "int",
+      "op": "ability_heal",
+      "value": 2
+     },
+     {
+      "ability": "wis",
+      "op": "ability_heal",
+      "value": 2
+     },
+     {
+      "ability": "cha",
+      "op": "ability_heal",
+      "value": 2
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal INT/WIS/CHA (2 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_orb_of_mental_renewal": 2
+    },
+    "effects": [
+     {
+      "ability": "int",
+      "op": "ability_heal",
+      "value": 3
+     },
+     {
+      "ability": "wis",
+      "op": "ability_heal",
+      "value": 3
+     },
+     {
+      "ability": "cha",
+      "op": "ability_heal",
+      "value": 3
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal INT/WIS/CHA (3 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_orb_of_mental_renewal": 3
+    },
+    "effects": [
+     {
+      "ability": "int",
+      "op": "ability_heal",
+      "value": 4
+     },
+     {
+      "ability": "wis",
+      "op": "ability_heal",
+      "value": 4
+     },
+     {
+      "ability": "cha",
+      "op": "ability_heal",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal WIS (1 charge)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_orb_of_mental_renewal": 1
+    },
+    "effects": [
+     {
+      "ability": "wis",
+      "op": "ability_heal",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal WIS (2 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_orb_of_mental_renewal": 2
+    },
+    "effects": [
+     {
+      "ability": "wis",
+      "op": "ability_heal",
+      "value": 6
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal WIS (3 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_orb_of_mental_renewal": 3
+    },
+    "effects": [
+     {
+      "ability": "wis",
+      "op": "ability_heal",
+      "value": 8
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "9e87c124c30c8f31acdff9f31f17c964c5ca1d831c690d2ece22951e8a9ca123"
  },
  "magic_item|Magic Item Compendium|Overhead Shield": {
@@ -19082,7 +19394,7 @@
   "sha256": "d5864a413ffd24bdf483ddea7d1cdee8531fc01d206f34582cf037158121b1b4"
  },
  "magic_item|Magic Item Compendium|Ring Of Mystic Defiance": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: ignoring up to 10 damage of one spell (immediate)",
   "sha256": "95664fc8db0e62cb0866cfd1be733c0eca6d4b825058283b53a597a178b6ce0b"
  },
  "magic_item|Magic Item Compendium|Ring Of Mystic Healing": {
@@ -19437,7 +19749,230 @@
   "sha256": "1bb08b07690ee8c179809ff8b250e36b9bca7c44a5b1815def8a193c023b428c"
  },
  "magic_item|Magic Item Compendium|Rod Of Bodily Restoration": {
-  "gap": "needs primitive: ability damage or drain",
+  "derive": {},
+  "kind": "activated",
+  "omitted": [
+   "a touched creature instead of you: the rule heals the user"
+  ],
+  "params": {},
+  "pools": {
+   "cx_rod_of_bodily_restoration": {
+    "max": 3,
+    "reset": "day"
+   }
+  },
+  "rules": {
+   "Heal CON (1 charge)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_rod_of_bodily_restoration": 1
+    },
+    "effects": [
+     {
+      "ability": "con",
+      "op": "ability_heal",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal CON (2 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_rod_of_bodily_restoration": 2
+    },
+    "effects": [
+     {
+      "ability": "con",
+      "op": "ability_heal",
+      "value": 6
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal CON (3 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_rod_of_bodily_restoration": 3
+    },
+    "effects": [
+     {
+      "ability": "con",
+      "op": "ability_heal",
+      "value": 8
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal DEX (1 charge)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_rod_of_bodily_restoration": 1
+    },
+    "effects": [
+     {
+      "ability": "dex",
+      "op": "ability_heal",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal DEX (2 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_rod_of_bodily_restoration": 2
+    },
+    "effects": [
+     {
+      "ability": "dex",
+      "op": "ability_heal",
+      "value": 6
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal DEX (3 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_rod_of_bodily_restoration": 3
+    },
+    "effects": [
+     {
+      "ability": "dex",
+      "op": "ability_heal",
+      "value": 8
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal STR (1 charge)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_rod_of_bodily_restoration": 1
+    },
+    "effects": [
+     {
+      "ability": "str",
+      "op": "ability_heal",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal STR (2 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_rod_of_bodily_restoration": 2
+    },
+    "effects": [
+     {
+      "ability": "str",
+      "op": "ability_heal",
+      "value": 6
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal STR (3 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_rod_of_bodily_restoration": 3
+    },
+    "effects": [
+     {
+      "ability": "str",
+      "op": "ability_heal",
+      "value": 8
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal STR/DEX/CON (1 charge)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_rod_of_bodily_restoration": 1
+    },
+    "effects": [
+     {
+      "ability": "str",
+      "op": "ability_heal",
+      "value": 2
+     },
+     {
+      "ability": "dex",
+      "op": "ability_heal",
+      "value": 2
+     },
+     {
+      "ability": "con",
+      "op": "ability_heal",
+      "value": 2
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal STR/DEX/CON (2 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_rod_of_bodily_restoration": 2
+    },
+    "effects": [
+     {
+      "ability": "str",
+      "op": "ability_heal",
+      "value": 3
+     },
+     {
+      "ability": "dex",
+      "op": "ability_heal",
+      "value": 3
+     },
+     {
+      "ability": "con",
+      "op": "ability_heal",
+      "value": 3
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   },
+   "Heal STR/DEX/CON (3 charges)": {
+    "adaptive_use": true,
+    "cost": {
+     "cx_rod_of_bodily_restoration": 3
+    },
+    "effects": [
+     {
+      "ability": "str",
+      "op": "ability_heal",
+      "value": 4
+     },
+     {
+      "ability": "dex",
+      "op": "ability_heal",
+      "value": 4
+     },
+     {
+      "ability": "con",
+      "op": "ability_heal",
+      "value": 4
+     }
+    ],
+    "manual": true,
+    "time": "main"
+   }
+  },
   "sha256": "be58a27e1fd7150f3612405246add83752f7ced220a73435383e92d08cba28b6"
  },
  "magic_item|Magic Item Compendium|Rod Of Cats": {
@@ -21102,7 +21637,7 @@
   "sha256": "5aadb8fe160d9ea8a0107b93516fda9b8d9bb33b0ca73ac6b3efba86d0b5f8ed"
  },
  "magic_item|Magic Item Compendium|Scarab Of Invulnerability": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: immunity to all damage for 1 round",
   "sha256": "d64fe746c2c116d0a9871096d4791516cf61943cd35b72f4976c606b674c02da"
  },
  "magic_item|Magic Item Compendium|Scarab Of Stabilization": {
@@ -21535,7 +22070,7 @@
   "sha256": "7a8eed01cd50d184cd84daab9bd52ccdc7ec4456d258c4c98d7a809be5d3f39b"
  },
  "magic_item|Magic Item Compendium|Soulstone": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs feature: incarnum soulmelds and essentia",
   "sha256": "1a4c2c6430af802727ec949e02cd49066fcbe9cf4ff554e7949b0b27c946fa19"
  },
  "magic_item|Magic Item Compendium|Soulvoid Orb": {
@@ -22144,7 +22679,7 @@
   "sha256": "17613727d07052985490bea307d340ab7f9baef5e87ca2f1973e5a3189a8ab44"
  },
  "magic_item|Magic Item Compendium|Stygian": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: negative levels on the next hit",
   "sha256": "a0a47a8dfdbdcf195e93ac8b8529ff7b6c5564d74296ef5b347eafbc0be9a3d2"
  },
  "magic_item|Magic Item Compendium|Styptic": {
@@ -22351,7 +22886,7 @@
   "sha256": "00c259f5a9c3caea7ca354cb15e7047ffa1f5b5f1d89aa1dcfe9f9fc18dc4be7"
  },
  "magic_item|Magic Item Compendium|Talisman Of The Disk": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "source: no combat effect (floating disk)",
   "sha256": "3a229b94d001142db530b036ca1e5d7485b257c12f1820a6434ffd234137ec29"
  },
  "magic_item|Magic Item Compendium|Talisman Of Undead Mastery": {
@@ -22359,7 +22894,7 @@
   "sha256": "f4630b609b5a4d6698a0f56aa79d3b9c7b877f2e2eeedc5554d34d93226fbd50"
  },
  "magic_item|Magic Item Compendium|Talisman Of Undying Fortitude": {
-  "gap": "needs primitive: ability damage or drain",
+  "gap": "needs primitive: immunities granted by an item (undead traits for 3 rounds)",
   "sha256": "402477a1b1d30a5bf56837b2cee5b352102a322891665af1e724b251239df6ae"
  },
  "magic_item|Magic Item Compendium|Talon Scepter": {

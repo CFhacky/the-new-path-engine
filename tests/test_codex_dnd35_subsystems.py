@@ -20,6 +20,7 @@ import abilities  # noqa: E402
 import characters  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 import roster as r  # noqa: E402
+import translator_scores  # noqa: E402
 from importers import codex_dnd35_subsystems as c  # noqa: E402
 from native_gate import NATIVE, kernel  # noqa: E402
 
@@ -100,6 +101,18 @@ class Compile(unittest.TestCase):
         self.assertEqual(casting, dict(level=entry["spell_level"], concentration=9))
         self.assertEqual(list(rule["cost"]), ["psi"])
 
+    def test_powers_keep_their_discipline_and_descriptor_tags(self):
+        # Spellcasting modifiers read them from the compiled effects; a
+        # rebuild of the table once dropped every one.
+        powers = {k: v for k, v in c.table().items() if c.family_of(k) == "power"}
+        untagged = sorted(k for k, v in powers.items() if not v.get("tags"))
+        self.assertEqual(untagged, [])
+        entry = c.find("power", "Concussive Detonation")[1]
+        self.assertEqual(entry["tags"], ["force", "psychokinesis"])
+        rule, _, _ = c.compile_entry("power", "Concussive Detonation", concentration=9,
+                                     pool="psi", **{k: 5 for k in entry["params"]})
+        self.assertEqual(rule["effects"][0]["spell"], ["psionic", "force", "psychokinesis"])
+
     def test_vestige_compiles_to_several_abilities(self):
         rule, _, _ = c.compile_entry("vestige", "Balam", level=8, key=3)
         self.assertEqual(rule["Prescience"]["effects"][0]["value"], 2)
@@ -176,6 +189,15 @@ class KernelParity(unittest.TestCase):
                         {"swift": label, "main": "Longsword"} if time == "swift" else {})
                 low = rule.get("when") == "critical_hp"
                 target = copy.deepcopy(evoker)
+                text = json.dumps(rule)
+                if '"ability_damage"' in text:
+                    # Ability damage needs the target's base score (and Hit
+                    # Dice for Constitution): the evoker control's own.
+                    translator_scores.control(target)
+                if any(e.get("stat") in abilities.ABILITIES for e in rule["effects"]):
+                    # A change to the manifester's own score: the hobgoblin
+                    # control's scores, and the score in its longsword.
+                    translator_scores.control(report)
                 if any(e["op"] == "entangle" for e in rule["effects"]):
                     # Fixture scores: an entanglement's Dexterity penalty needs a
                     # base score (abilities.check_ability_mod); the control has none.

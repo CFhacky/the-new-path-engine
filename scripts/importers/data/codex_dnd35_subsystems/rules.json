@@ -223,6 +223,42 @@
   },
   "sha256": "a899108c682f819572fb85b84df2840ef1942b0128c6509fca6ce06cac77500c"
  },
+ "maneuver|Tome of Battle|Bloodletting Strike": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier",
+   "wis"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "ability": "con",
+       "dc": "{15+wis}",
+       "half": true,
+       "op": "ability_damage",
+       "save": "fort",
+       "target": "other",
+       "value": 4
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "9c29f1c422749c28b9a5894de5da788962cb18891ea96c4b794a1316828cef78"
+ },
  "maneuver|Tome of Battle|Bonecrusher": {
   "omits": [
    "+10 to confirm criticals on a failed save"
@@ -255,6 +291,38 @@
    "time": "main"
   },
   "sha256": "2856d763ec3c37f53ef90a29aa5c42d5f430f57595ac96f11b21eb5ffefc7e62"
+ },
+ "maneuver|Tome of Battle|Bonesplitting Strike": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "ability": "con",
+       "op": "ability_damage",
+       "target": "other",
+       "value": 2
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "4edc815590a834de42599b22999a080eb75199bb3d34fd95479b5b2848023381"
  },
  "maneuver|Tome of Battle|Bounding Assault": {
   "omits": [
@@ -741,6 +809,41 @@
   },
   "sha256": "f9b0da6971381b65d4186fbf480350b96adf5cd28523e16e8972f4261809ed3c"
  },
+ "maneuver|Tome of Battle|Drain Vitality": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier",
+   "wis"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "ability": "con",
+       "dc": "{12+wis}",
+       "op": "ability_damage",
+       "save": "fort",
+       "target": "other",
+       "value": 2
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "54a400642a53c8d3eddee0b0c872a3dab8c9277202831836b6e9bcc103b1fd20"
+ },
  "maneuver|Tome of Battle|Elder Mountain Hammer": {
   "omits": [
    "overcomes DR and hardness"
@@ -907,6 +1010,45 @@
    "time": "main"
   },
   "sha256": "4d96abfeb9e8dc2b088eee2e37407f0d32ea8c977b53e9df55df239ba19c82a3"
+ },
+ "maneuver|Tome of Battle|Hamstring Attack": {
+  "omits": [
+   "-10 ft. speed for 1 minute, halved on the same save (needs primitive: one save for several effects)"
+  ],
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier",
+   "str"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "ability": "dex",
+       "dc": "{17+str}",
+       "half": true,
+       "op": "ability_damage",
+       "save": "fort",
+       "target": "other",
+       "value": "1d8"
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "cafd7f135e5cb72bdc8480ff53c6eab5eee621af656539c4522d00771cbea973"
  },
  "maneuver|Tome of Battle|Hand of Death": {
   "omits": [
@@ -1167,6 +1309,41 @@
   },
   "sha256": "27a297af719d0060d6bae4acfb8849b49c46cf898163209df1f805ac1910dc09"
  },
+ "maneuver|Tome of Battle|Mind Strike": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier",
+   "str"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "ability": "wis",
+       "dc": "{14+str}",
+       "op": "ability_damage",
+       "save": "will",
+       "target": "other",
+       "value": "1d4"
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "e8f280a3089b392b9cc92717faf99fed399b636a72fda666d6029e4b213478f7"
+ },
  "maneuver|Tome of Battle|Mithral Tornado": {
   "omits": [
    "every adjacent foe: one foe in a duel"
@@ -1226,6 +1403,38 @@
    "time": "main"
   },
   "sha256": "6eb123be983fb47d305bd21e0095853b49bac2e196c803671bd8534373d8cd05"
+ },
+ "maneuver|Tome of Battle|Mountain Tombstone Strike": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "ability": "con",
+       "op": "ability_damage",
+       "target": "other",
+       "value": "2d6"
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "1aa2e50ece775c9cba9f6f0ed66e4303b496f6fcc4dd5a1724e8d35d0596f17d"
  },
  "maneuver|Tome of Battle|Obscuring Shadow Veil": {
   "omits": [
@@ -1812,6 +2021,42 @@
   },
   "sha256": "4f81f3abacfa56753392131567e906f8029ecc40af6638a9c22ebb3bd3ecbc90"
  },
+ "maneuver|Tome of Battle|Strength Draining Strike": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier",
+   "wis"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "ability": "str",
+       "dc": "{13+wis}",
+       "half": true,
+       "op": "ability_damage",
+       "save": "fort",
+       "target": "other",
+       "value": 4
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "bd6cb45eb1189ce5d7d8e698a688174cb0f064cddf237b294cb187e502682c44"
+ },
  "maneuver|Tome of Battle|Strike of the Broken Shield": {
   "omits": [
    "flat-footed on a failed save"
@@ -2194,6 +2439,42 @@
   },
   "sha256": "c0df5e008ae06dc032904018bb98e275faeb2beb2a802b56679325221c601384"
  },
+ "mystery|Tome of Magic (Shadow Magic)|Afraid of the Dark": {
+  "params": [
+   "key",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "ability": "wis",
+     "cl": "{level}",
+     "condition": "mind_affecting",
+     "dc": "{13+key}",
+     "except": {
+      "types": [
+       "undead",
+       "construct"
+      ]
+     },
+     "half": true,
+     "op": "ability_damage",
+     "save": "will",
+     "sr": true,
+     "target": "other",
+     "value": "1d6+{min(level//4,5)}"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "c2097fd3fdca28f017c20846ab86a3fb32cc65a4b3202d4c0eebb5b193904187",
+  "spell_level": 3
+ },
  "mystery|Tome of Magic (Shadow Magic)|Bolster": {
   "omits": [
    "creature touched: the rule bolsters the caster"
@@ -2507,6 +2788,42 @@
   },
   "sha256": "73dd7cb0b597dffdd7083a4bbf7beb270fe63b43ead2077cf54c08719e628348",
   "spell_level": 3
+ },
+ "power|Complete Psionic|Adrenaline Boost": {
+  "omits": [
+   "augment: +1 to the bonus per 3 additional power points"
+  ],
+  "params": [],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "bonus": "insight",
+     "group": "adrenaline_boost.str",
+     "op": "mod",
+     "stat": "str",
+     "until": "start",
+     "value": 2
+    },
+    {
+     "bonus": "insight",
+     "group": "adrenaline_boost.dex",
+     "op": "mod",
+     "stat": "dex",
+     "until": "start",
+     "value": 2
+    }
+   ],
+   "manual": true,
+   "time": "swift"
+  },
+  "sha256": "96872285ec84fc26a53a2d77a9964361e8aabdf4fae490114d154d4cddf70cb7",
+  "spell_level": 1,
+  "tags": [
+   "psychometabolism"
+  ]
  },
  "power|Complete Psionic|Burrowing Bonds": {
   "omits": [
@@ -3317,6 +3634,40 @@
    "psychometabolism"
   ]
  },
+ "power|Expanded Psionics Handbook|Animal Affinity": {
+  "omits": [
+   "augment: another ability score per 5 additional power points",
+   "bonus power points and the animal's look (no combat effect)"
+  ],
+  "params": [
+   "ability",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 3
+   },
+   "effects": [
+    {
+     "bonus": "enhancement",
+     "group": "animal_affinity.{ability}",
+     "op": "mod",
+     "stat": "{ability}",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 4
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "35bc2f21ceb4905f35a109d26ce178423c12016a27ffc777d9e092e86f84a53d",
+  "spell_level": 2,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
  "power|Expanded Psionics Handbook|Assimilate": {
   "omits": [
    "the melee touch attack before the save",
@@ -3414,6 +3765,37 @@
   "sha256": "230e3ffd39ef0135faff242056c87ffb9ce8091b15a429c48373bab300248b50",
   "spell_level": 2,
   "tags": [
+   "psychometabolism"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Body Purification": {
+  "omits": [
+   "the psychic warrior cost (3 power points)",
+   "augment: 1 more point healed per additional power point"
+  ],
+  "params": [
+   "ability"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 5
+   },
+   "effects": [
+    {
+     "ability": "{ability}",
+     "op": "ability_heal",
+     "value": 2
+    }
+   ],
+   "full_round": true,
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "9a5bac5801c9e93b0dffee08a6ae63ec4135a3699396399dbf5fe5bc3579b209",
+  "spell_level": 3,
+  "tags": [
+   "healing",
    "psychometabolism"
   ]
  },

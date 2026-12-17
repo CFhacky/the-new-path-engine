@@ -108,14 +108,14 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 466 | 74 | 909 |
+| magic_item | 1449 | 472 | 74 | 903 |
 | epic_item | 130 | 10 | 12 | 108 |
 
 | Rule kind | Rows |
 |---|---:|
 | weapon | 219 |
-| worn | 98 |
-| activated | 82 |
+| worn | 102 |
+| activated | 84 |
 | property | 32 |
 | spell | 27 |
 | metamagic | 18 |
@@ -128,12 +128,10 @@ be identical on the Python reference and the Rust kernel. With
 | needs primitive: damage reduction modifier | 33 |
 | needs primitive: summoned creature | 30 |
 | needs primitive: condition on the target | 23 |
-| needs primitive: ability damage or drain | 20 |
 | needs primitive: damage to a creature that strikes the wearer | 18 |
 | source: full text unreadable (OCR) | 17 |
 | needs review: line wording (keyword triage) | 14 |
 | no combat effect: utility | 10 |
-| needs primitive: ability score modifier | 9 |
 | needs primitive: modifier limited by target type or alignment | 8 |
 | needs primitive: energy immunity modifier | 7 |
 | needs primitive: extra spell slots granted by an item | 5 |
@@ -146,6 +144,8 @@ be identical on the Python reference and the Rust kernel. With
 | no combat effect: a vehicle's movement | 4 |
 | source: staff caster level unreadable | 4 |
 | spell Dimension Door: needs primitive: teleportation | 4 |
+| needs primitive: negative levels (an unskilled holder); spell effects once per day | 4 |
 | needs primitive: suppressing a magic item's functions | 3 |
 | spell Spell Turning: needs primitive: spell turning | 3 |
+| needs primitive: uncontrolled summoned creatures | 3 |
 <!-- end generated -->

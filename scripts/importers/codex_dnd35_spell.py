@@ -36,6 +36,9 @@ Rule templates are ordinary rules with cast-time placeholders:
                                        (align weapon: the weapon overcomes
                                        DR of that alignment, abilities
                                        DR_BYPASS)
+    "$ability"                         an ability score the caster picks from
+                                       the entry's "choices" (lesser
+                                       restoration: the score it heals)
     {"$per": {"per": 1, "every": 2, "max": 5, "min": 1, "base": 0, "shift": 0}}
         -> clamp(base + per * ((level - shift) // every), min, max)
     {"$dice": {"n": <int or $per>, "d": 6, "plus": <int or $per>}}
@@ -91,7 +94,8 @@ EDITION = "35"
 DATA = Path(__file__).resolve().parent / "data" / "codex_dnd35_spell"
 RULES = DATA / "rules.json"
 EPIC_LEVEL = 21
-PARAMS = ("level", "spell_level", "concentration", "cost", "attack", "dc", "energy", "alignment")
+PARAMS = ("level", "spell_level", "concentration", "cost", "attack", "dc", "energy", "alignment",
+          "ability")
 
 
 class Unsupported(ValueError):
@@ -300,7 +304,8 @@ def lasting(e):
 
 
 def compile_entry(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
-                  energy=None, book=None, family=None, tradition=None, alignment=None):
+                  energy=None, book=None, family=None, tradition=None, alignment=None,
+                  ability=None):
     """Compile one translated row at a caster level. Returns (rule, receipt).
     ``tradition`` (arcane or divine: the casting class) joins the row's
     school and descriptor tags on the effects spellcasting modifiers read."""
@@ -339,7 +344,14 @@ def compile_entry(name, level, *, spell_level, concentration, cost, attack=None,
             raise ValueError("choose an alignment: " + ", ".join(aligned))
     elif alignment is not None:
         raise ValueError("this spell has no alignment choice")
-    env = dict(level=level, attack=attack, dc=dc, energy=energy, alignment=alignment)
+    scores = entry.get("choices", {}).get("ability")
+    if scores:
+        if ability not in scores:
+            raise ValueError("choose an ability score: " + ", ".join(scores))
+    elif ability is not None:
+        raise ValueError("this spell has no ability score choice")
+    env = dict(level=level, attack=attack, dc=dc, energy=energy, alignment=alignment,
+               ability=ability)
     rule = resolve(copy.deepcopy(template), env)
     rule["manual"] = True
     rule["cost"] = dict(cost)
@@ -409,6 +421,8 @@ def sample_params(k):
         params["energy"] = entry["choices"]["energy"][0]
     if entry.get("choices", {}).get("alignment"):
         params["alignment"] = entry["choices"]["alignment"][0]
+    if entry.get("choices", {}).get("ability"):
+        params["ability"] = entry["choices"]["ability"][0]
     return params
 
 

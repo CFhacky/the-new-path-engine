@@ -151,6 +151,20 @@ class Table(unittest.TestCase):
         self.assertEqual(c.result(c.by_name()[c.key("Curse Of Ill Fortune, Mass")][0])[1],
                          "needs primitive: one save or SR roll for several effects")
 
+    def test_ability_buff_durations_follow_each_row(self):
+        # Nixie's Grace lasts 10 minutes a level (100 rounds), Draconic Might
+        # 1 minute a level, Divine Agility 1 round a level.
+        name = next(k.split("|", 2)[2] for k in c.table() if k.endswith("S Grace")
+                    and "Nixie" in k)
+        for spell, level, rounds, stats in (
+                (name, 16, 1600, {"dex": 6, "wis": 2, "cha": 8, "dr": 5}),
+                ("Draconic Might", 9, 90, {"str": 4, "con": 4, "cha": 4, "ac": 4}),
+                ("Divine Agility", 9, 9, {"dex": 10})):
+            rule, _ = c.compile_entry(spell, level, spell_level=6, concentration=12,
+                                      cost={"slot6": 1})
+            self.assertEqual({e["stat"]: e["value"] for e in rule["effects"]}, stats, spell)
+            self.assertEqual({e["turns"] for e in rule["effects"]}, {rounds}, spell)
+
     def test_mass_ability_buffs_and_created_skeletons(self):
         for name, stat in (("Bull's Strength, Mass", "str"), ("Cat's Grace, Mass", "dex"),
                            ("Eagle's Splendor, Mass", "cha"), ("Fox's Cunning, Mass", "int"),
@@ -315,6 +329,9 @@ def duel(sheet, seed, label, receipt, scores=False):
     # The SRD hobgoblin's scores: an entanglement's Dexterity penalty needs a
     # base score (abilities.check_ability_mod), which the control card omits.
     hob["card"]["attributes"] = dict(str=13, dex=11, con=12, int=10, wis=9, cha=8)
+    # Constitution damage (Blood to Water) also needs the target's Hit Dice
+    # (abilities.con_hp): the SRD hobgoblin warrior has one.
+    hob["card"].setdefault("hd", 1)
     # The SRD hobgoblin is a humanoid (goblinoid): a creature type filter
     # (Junglerazer's "only") reads it.
     hob["card"].setdefault("type", dict(type="humanoid", subtypes=["goblinoid"]))
