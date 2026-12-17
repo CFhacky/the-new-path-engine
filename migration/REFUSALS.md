@@ -123,6 +123,78 @@ Effect ops in abilities.OPS (abilities.py:447) that the kernel's base_effect doe
 | --- | --- | --- | --- |
 | `base_effect` | `{op} effect` | 1 | no |
 
+### fate-recovery-effect
+
+Scope: **input guard**.
+
+Both engines accept the source-bound heal effect carrying the true fate_recovery flag and the 1d5 source roll. The reference validator rejects other shapes.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `base_effect` | `invalid Fate recovery` | 1 | no |
+
+### vision-equipment-modifier
+
+Scope: **input guard**.
+
+The source-bound optical range, night visual bonus and photon flash protection require positive integers. Both engines validate those fields before play.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `{stat} modifier on {name}` | 1 | no |
+
+### gurps-regeneration-progress
+
+Scope: **input guard**.
+
+A source-qualified GURPS recovery clock must carry a valid trait group, interval, and remainder. The handoff writes only validated clock records.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_unit` | `GURPS regeneration progress` | 1 | no |
+
+### targeted-weapon-boon
+
+Scope: **input guard**.
+
+Active Almanac weapon boons carry typed damage, bounded duration, the source action, and a resolved physical weapon identity. Both engines constrain the effect and validate the saved state. The source action must cast the boon directly.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `a weapon boon must be cast directly` | 1 | no |
+| `check_effects` | `weapon boon effect` | 1 | no |
+| `check_unit` | `weapon boon record` | 1 | no |
+
+### permanent-hit-point-loss
+
+Scope: **input guard**.
+
+A permanent HP loss counter must be a nonnegative integer. The source injury and handoff transfer change it using measured loss, separately from temporary Constitution.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_unit` | `invalid permanent HP loss` | 1 | no |
+
+### ffg-focus-hit
+
+Scope: **input guard**.
+
+A source-bound Focus hit names its damage type, Penetration, armour location policy and optional source modifiers, including Fatigue, Felling, knockback, and Snare. The reference validates the same record before resolution.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `invalid 40K focus hit` | 1 | no |
+
+### ffg-snare-state
+
+Scope: **input guard**.
+
+Only War Snare stores its nonnegative rank until the subject escapes. A malformed rank is refused before a turn can use its Agility or Strength penalty.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_unit` | `Snare state` | 1 | no |
+
 ### defender-flags
 
 Scope: **input guard**.
@@ -509,6 +581,19 @@ abilities.validate_extra_dice checks a profile's extra_dice (EXTRA_DICE, owner r
 | `check_effects` | `extra dice on {name}` | 1 | no |
 | `swing` | `extra dice` | 2 | no |
 
+### weapon-quality-shapes
+
+Scope: **input guard**.
+
+Shapes abilities.py validation rejects before a fight: a profile's proven (1 to 10, only on an ordinary damage roll), a hit's stun_test record and snare (0 to 10000) (abilities.py validate_effect, tests/test_weapon_qualities.py), and the unit's miss_reroll_used flag the reference writes only as true; the kernel refuses a profile or state the reference never produces.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `proven dice on {name}` | 1 | no |
+| `check_effects` | `stun_test on {name}` | 1 | no |
+| `check_effects` | `snare on {name}` | 1 | no |
+| `check_unit` | `miss reroll flag` | 1 | no |
+
 ### retest
 
 Scope: **input guard**.
@@ -609,7 +694,7 @@ The compiled sheet's shape: card keys, pools, forms, rules and effect records as
 | `check_sheet` | `rule timing on {name}` | 1 | no |
 | `check_sheet` | `rule numbers on {name}` | 1 | no |
 | `check_sheet` | `rule {name} without effects` | 1 | no |
-| `check_effects` | `effect on {name}` | 1 | no |
+| `check_effects` | `effect on {name}` | 2 | no |
 | `check_effects` | `effects nested too deeply on {name}` | 1 | no |
 | `check_effects` | `nested {op} on {name}` | 1 | no |
 | `check_effects` | `{op} record on {name}` | 1 | no |
@@ -788,11 +873,22 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 | `check_sheet` | `multi-second casting on {name}` | 3 | no |
 | `check_unit` | `casting record` | 1 | no |
 
+### weapon-blast-shapes
+
+Scope: **input guard**.
+
+The translated weapon blast validator requires a target-centered positive radius, individual or shared damage, no conflicting filters or secondary packets, and an integer or dice damage expression. Valid blasts resolve in both engines.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `burst` | `weapon blast` | 1 | no |
+| `burst` | `weapon blast damage` | 1 | no |
+
 ## Totals
 
-Sites: 317.
+Sites: 333.
 
 - M2 explicit refusal: 16
-- input guard: 285
+- input guard: 301
 - per value: 5
 - reference failure: 11

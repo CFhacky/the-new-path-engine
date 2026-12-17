@@ -323,8 +323,8 @@ def adnd2_compile(name, f, overlay):
 # --------------------------------------------------------------------------
 
 FIXTURE_TABLETOP_LABEL = (
-    "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), "
-    "armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling")
+    "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour "
+    "save n+ as AC +2(7-n), a hand weapon at the model's S")
 STEPS = ["1d4", "1d4", "1d6", "1d8", "1d10", "1d12", "2d8", "2d10", "2d12"]
 
 
@@ -359,70 +359,21 @@ def parse_profile(text):
 
 
 def tabletop_card(f, system):
-    p = parse_profile(f.get("profile"))
-    if "Front" in p:
-        raise Unsupported("needs primitive: vehicle armour facings (no T or W)")
-    vals = {}
-    for k in ("WS", "S", "T", "W", "A"):
-        v = p.get(k)
-        if v is None:
-            raise Unsupported("source: profile without " + k)
-        if v == "-":
-            raise Unsupported("needs primitive: combined crew/chariot/mount profile ('-' for "
-                              + k + ": the value comes from another part of the model)")
-        if not re.fullmatch(r"\d+", v):
-            raise Unsupported("needs primitive: random or variable " + k)
-        vals[k] = int(v)
-    if vals["W"] < 1 or vals["A"] < 1:
-        raise Unsupported("source: profile without attacks or wounds")
-    omitted, extra = [], {}
-    if system == "wh40k" and "M" not in p:
-        # 40K 3rd-5th edition profiles carry no M column.
-        p = dict(p, M="4")
-        omitted.append("40K profile has no M: fixture speed 30 ft")
-    for k in ("M", "I", "Ld"):
-        v = p.get(k)
-        if v is None:
-            raise Unsupported("source: profile without " + k)
-        if not re.fullmatch(r"\d+", v):
-            raise Unsupported("needs primitive: random or variable " + k)
-        extra[k] = int(v)
-    ws, s, t, i = 10 * vals["WS"], 10 * vals["S"], 10 * vals["T"], 10 * extra["I"]
-    ld = 10 * extra["Ld"]
-    sv = re.fullmatch(r"(\d)\+", p.get("Sv", "") or "")
-    armour = 2 * (7 - int(sv[1])) if sv else 0
-    if p.get("Sv") and not sv:
-        omitted.append(f"save {p['Sv']}: no armour save carded")
-    if system == "whfb":
-        omitted.append("armour: WHFB equipment is not in the profile; AC from Dex only")
-    else:
-        omitted.append("wargear: 40K profiles list no weapons; ranged attacks not carded")
-    omitted.append("special rules and troop type are not carded")
-    smod = _mod(s)
-    effect = dict(op="profile", accuracy=_bab(ws) + smod, dice=STEPS[3], bonus=smod,
-                  power_category="one_hand")
-    abilities = {"Hand Weapon": dict(time="main", effects=[effect])}
-    if vals["A"] > 1:
-        abilities = {f"Hand Weapon ({vals['A']} attacks)": dict(
-            time="main", full_round=True, effects=[dict(effect, offsets=[0] * vals["A"])]),
-            **abilities}
-    dex, con, wis = _mod(i), _mod(t), _mod(ld)
-    poor = max(1, _bab(ws)) // 3
-    skill = 10 + (ws - 30) // 5
-    card = {
-        "system": "35",
-        "status": f"{'WHFB 8th' if system == 'whfb' else 'WH40K'} profile conversion",
-        "scope": "Profile WS, S, T, W, I, A, Ld and armour save under the labelled fixture; "
-        "special rules and wargear are listed under omitted.",
-        "reviewed": True,
-        "hp": vals["W"] * (2 * vals["T"] + 5) * 5,
-        "ac": 10 + dex + armour, "touch": 10 + dex, "dr": 0, "sr": 0,
-        "defense": 3 + skill // 2, "initiative": dex, "bab": _bab(ws),
-        "saves": {"fort": poor + con, "ref": poor + dex, "will": poor + wis},
-        "abilities": abilities, "omitted": omitted, "notes": [FIXTURE_TABLETOP_LABEL],
-    }
-    speed = max(5, int(extra["M"] * 7.5 / 5 + 0.5) * 5)
-    return card, dict(speed=speed)
+    """(card, actor) for a recovered Warhammer Fantasy Battle profile row, by
+    the one converter that applies the translator's WFB tables
+    (codex_warhammer_other_lib.statblock.tabletop_card). A 40K tabletop
+    profile is not a conversion source there."""
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    shared = importlib.import_module("codex_warhammer_other_lib.statblock")
+    try:
+        card, _gaps, actor = shared.tabletop_card(dict(f=f, full=f.get("full")), system)
+    except shared.Unsupported as exc:
+        raise Unsupported(str(exc)) from None
+    card["reviewed"] = True
+    card["notes"] = [FIXTURE_TABLETOP_LABEL, *card["notes"]]
+    return card, actor
 
 
 # --------------------------------------------------------------------------

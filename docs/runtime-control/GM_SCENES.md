@@ -58,7 +58,7 @@ The [wharf fixture](../../examples/gm_tools/wharf_area.json) includes an ordinar
 | --- | --- |
 | first_contact | Supply physical cues for each observer and any outstanding checks. Keep pinpointing separate from identity. Set opening_rule to dmg35_surprise only when the core surprise procedure governs. Update the encounter roster with the resolved observations. |
 | divination | Supply the declared effect, answering source, reach and ward rulings, and only the answer the effect permits. Missing evidence stays unknown. |
-| exposure | Use local ticks, the first exposure boundary, interval, and half-open protection windows. This schedule tests protection at each due check. Use the source's schedule for interrupted or cumulative exposure. Roll separately and remember a successful resolution as an effect keyed by the returned key. Leaving the area stops future checks. |
+| exposure | Use local ticks, the first exposure boundary, interval, and half-open protection windows. Use the source's schedule for interrupted or cumulative exposure. Roll separately or supply the translated respiratory profile below. Remember a resolved check as an effect keyed by the returned key. Leaving the area stops future checks. |
 | pursuit | Supply a current lead, elapsed ticks, and movement in consistent units during uninterrupted pursuit. Loss of contact opens a search with the last known position. Do not infer which branch the quarry took. |
 | planar_arrival | For a forced crossing, use the existing roster displacement ruling. Entry and destination traits are evaluated separately. Only supplied traits and known return routes can be used. |
 | unusual_action | Establish feasibility, intent, cause of uncertainty, rule, difficulty, failure stakes and retries before calling the roller. |
@@ -68,5 +68,48 @@ The [wharf fixture](../../examples/gm_tools/wharf_area.json) includes an ordinar
 | local_market | Supply current stock, commitments, dated supply leads and buyer funds. A solvent buyer and an available lot are independent conditions. |
 | item_work | Reveal only clues and this holder's identifications. Review maker, funding, prerequisites, work and completion separately when commissioning. |
 | social_advancement | Forward the concrete ask, risk and loyalties to the NPC decision or brief. Training checks apply only when adopted. Eligibility does not grant advancement. |
+
+For respiratory hazards, use second ticks and supply `facts.respiratory` with
+the compiled actor `card`, the `gear` label in that card, the exposure
+`route`, `system` (`3.5e` or `GURPS`), and `target` (Fortitude DC or
+effective HT before gear). In 3.5e supply the actor's Fortitude bonus as `base`.
+Set `worn_from` and, if removed, `worn_until`. Use `prior_use_seconds` for
+the same gear's accumulated use before this interval. The default quality is
+`common`. `poor`, `good` and `best` apply only the changes in that source profile.
+
+Give a rebreather's available `spares` before any replacements in this interval
+and each played reload's start tick in `reload_starts`. The result gives the
+protection windows, completion ticks, and remaining supply. Underwater, supply
+`rated_depth` when the source specifies a depth limit.
+
+For a played fight, call `fight.configure_rebreather` with the compiled report,
+its worn gear label, system, quality, available spares, and air remaining in
+seconds before building the roster. Declare the returned `Replace Canister`
+action on the wearer's turn. A completed reload consumes one spare and
+restores the source capacity. For exposure checks, use the actual start tick
+from the encounter and the scene's worn interval.
+
+The preview gives due check keys, bonuses, and reroll eligibility. For a played
+check supply its `resolve_key`. Set `use_reroll: false` to decline a mask's retry.
+Rolls are shown in `resolved_check.attempts`. Apply downstream hazard effects
+using the source rule, then record the checked key to prevent replay.
+
+Bionic respiratory systems use the same procedure. Use `respiratory_failure`
+for failure of the wearer's breathing and `armour_air_failure` for failure
+of the sealed suit's air. Deathwatch's source grade is `exceptional`. For
+poor lungs on a skill check, call `noncombat.check` with
+`bionic_lungs_quality="poor"` and declare `strenuous=True` where applicable.
+
+For a Planescape elemental homunculus, add `facts.elemental_homunculus` to
+the exposure procedure. Give the compiled `card` and its full `gear` label,
+the hazard's `route` and `medium`, and `active_from` on the exposure clock.
+Set `active_until` to the first tick when the item is no longer alive or in
+use. Omit it when the observed use continues through the preview tick.
+The Ash Breather selector `tr-homunculus-elemental-breather` protects
+`route="breathing", medium="ash"` while held near the mouth. The fire Skin
+selector `tr-homunculus-elemental-skin` protects
+`route="elemental_damage", medium="fire"` while worn. These are wearer
+exposure windows in either target system. Track damage to the Skin and any
+outer armour with the encounter rules.
 
 Played memory lives in the local journal. It has no authority to rewrite sources, read secrets into a civilian's head, post to Notion, spend resources or change XP. Promote campaign-level consequences through the existing change recorder. Run `python -m unittest discover -s tests -p "test_gm*.py" -v` for the integration suite, including a real MCP client restart when the SDK is installed.

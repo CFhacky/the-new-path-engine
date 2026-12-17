@@ -1,0 +1,58 @@
+{
+ "wh40krp_weapon|Black Crusade - Tome of Excess|Accursed Crozius": {
+  "sha256": [
+   "7f1807e660f3cbfdfedc86d590ee64a5426508e034920608987cdc7129aea438"
+  ],
+  "tier": 3,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "2d8",
+   "bonus": 4,
+   "attack": 0,
+   "critical": 20,
+   "multiplier": 2,
+   "power_category": "two_hand",
+   "enhancement": 4,
+   "strength": 1.5,
+   "contact": [
+    {
+     "op": "mod",
+     "target": "other",
+     "stat": "skip",
+     "value": 1,
+     "until": "end",
+     "turns": 1,
+     "group": "stun.skip",
+     "condition": "stun",
+     "save": "fort",
+     "dc": 15,
+     "contexts": [
+      "concussive"
+     ]
+    }
+   ]
+  },
+  "gurps": {
+   "name": "Accursed Crozius",
+   "skill": "Two-Handed Axe/Mace in the tested configuration",
+   "damage": "sw+4 cr, armor divisor (5)",
+   "reach": "1",
+   "parry": "+1 from Balanced when the weapon can parry",
+   "concussive": "On contact when used with two hands, resist stunning with HT. Talax Hide Armour adds +1 to this specific test.",
+   "equipment_rule": "Hatred in melee, denial of Defensive Stance, the Power Field and Felling are separate qualities."
+  },
+  "basis": [
+   "Black Crusade Tome of Excess printed p. 38, PDF p. 39, Table 2-2 and the † footnote. Source weapon 2d10+6 Energy, Pen 7, Concussive (0) only when used two-handed.",
+   "System Translator saved weapon frame changes 2d10+6 to 2d8+4 and maps Pen 7 to enhancement 4 for DR. The hybrid graft uses the wearer's attack value and a two-handed Strength term.",
+   "Black Crusade core printed p. 148, PDF p. 149. The resisted part is Concussive stun on a hit, distinct from damage-triggered prone. A blocked or negated weapon contact draws no Fortitude save.",
+   "Saved 3.5e conversion uses Fortitude DC 15, the low end of the exchange-rates standard combat-effect band, for Concussive (0). This binding resolves one failed degree as one stunned turn. Talax grants +1 on this save only. Standard GURPS HT resistance gains the same +1 when wearing Talax."
+  ],
+  "omitted": [
+   "Multi-degree stun duration and automatic prone if the damage exceeds the target's Strength Bonus",
+   "One-handed weapon configuration without Concussive",
+   "Hatred in melee, Balanced Parry, Felling, Power Field weapon destruction",
+   "Defensive Stance denial and optional Daemon Weapon purchase",
+   "Full GURPS Gadget build and PC costs"
+  ]
+ }
+}

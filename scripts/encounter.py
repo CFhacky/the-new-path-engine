@@ -213,7 +213,8 @@ def _resolve(data, step):
                 events=events)
 
 
-def _turn(turn, records, step, seed):
+def check_turn_declaration(turn, records):
+    """Run the ordered encounter's pre-roll declaration and state checks."""
     actor = turn["attacker"]["name"]
     profile, struck, weapon, bab = declaration(turn)
     for name in turn["targets"]:
@@ -233,6 +234,12 @@ def _turn(turn, records, step, seed):
         # owner's call (GM_RULINGS_REQUIRED.md, 8 December 2026).
         refuse(f"{actor} is staggered: the roster turn allows one standard action and the "
                "scene declares a full routine")
+    return profile, struck, weapon, bab
+
+
+def _turn(turn, records, step, seed):
+    actor = turn["attacker"]["name"]
+    profile, struck, weapon, bab = check_turn_declaration(turn, records)
     state = scene(records[actor], records[struck], profile, bab, seed)
     after, log = step(state, dict(target=struck, main="strike"))
     records[actor] = after["units"][0]["native"]

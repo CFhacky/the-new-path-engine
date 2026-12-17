@@ -41,9 +41,21 @@ _3D6 = {3: 0.5, 4: 1.9, 5: 4.6, 6: 9.3, 7: 16.2, 8: 25.9, 9: 37.5, 10: 50.0,
         11: 62.5, 12: 74.1, 13: 83.8, 14: 90.7, 15: 95.4, 16: 98.1, 17: 99.5}
 
 
+def _tables():
+    """scripts/translator_scores.py: the translator skill's tables."""
+    import importlib
+    import sys
+    from pathlib import Path
+    root = str(Path(__file__).resolve().parents[2])
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    return importlib.import_module("translator_scores")
+
+
 def attack(characteristic):
-    """d20 attack bonus for a Standard Attack at a WS or BS value."""
-    return (characteristic + STANDARD_ATTACK) // 5 - (21 - REFERENCE_DC)
+    """The 3.5e attack total for a WS or BS value, by the translator's
+    tables (translator_scores.percentile_attack)."""
+    return _tables().percentile_attack(characteristic)
 
 
 def save(characteristic):

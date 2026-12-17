@@ -1,0 +1,541 @@
+{
+ "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Awareness": {
+  "sha256": [
+   "276f357eb01d760517a84aaa8ab61057d46d8503c41c8fb8decb276589cfc7a4"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Awareness": {
+    "time": "main",
+    "manual": true,
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "skill.spot",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.psychic_awareness.spot"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.listen",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.psychic_awareness.listen"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "360-Degree Vision + Acute Senses +4 (ESP Psychic Power)",
+   "points": 33,
+   "note": "GURPS Psionic Powers / Basic Set B34/B35: ESP power granting +4 Perception/Alertness and omnidirectional awareness while sustained."
+  },
+  "basis": [
+   "Psychic queue rank 39. Dark Heresy — Core Rulebook (WH40K Roleplay), PDF p. 173. Threshold 9, Half Action, Sustained, Range You. Grants +20 Awareness (+4 Spot/Listen in 3.5e) and adds Willpower Bonus to Initiative.",
+   "Tier 4 (competent): Dark Heresy Divination minor/core psychic power.",
+   "Engine binding: manual activation applying +4 skill.spot and +4 skill.listen in Python and Rust."
+  ],
+  "omitted": [
+   "Threshold 9 psychic manifestation roll, Overbleed scaling, sustained concentration tracking, and mid-combat Willpower Bonus addition to Initiative"
+  ]
+ },
+ "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Astral Telepathy": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "ac4cd0620366447e56b887e4e8238cf0b7a339ef99f5df221c12c8f1bcff797b"
+  ],
+  "record": {
+   "name": "Astral Telepathy",
+   "family": "wh40krp_psychic",
+   "book": "Rogue Trader — Core Rulebook (WH40K Roleplay)",
+   "page": "163",
+   "edition": "35",
+   "category": "information",
+   "verdict": [
+    "Transmit and receive astro-telepathic messages across interstellar Warp distances (1d5 hours concentration; unusable in combat; parallel to 3.5e sending / telepathic bond across planes)."
+   ],
+   "fields": {
+    "action": "extended_1d5_hours",
+    "test": "Willpower",
+    "astropath_only": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_psychic",
+    "book": "Rogue Trader — Core Rulebook (WH40K Roleplay)",
+    "name": "Astral Telepathy",
+    "sha256": "ac4cd0620366447e56b887e4e8238cf0b7a339ef99f5df221c12c8f1bcff797b"
+   }
+  },
+  "gurps": {
+   "trait": "Telesend (Interstellar/Warp Range, Preparation Required 1+ hr)",
+   "points": 25,
+   "note": "GURPS Psionic Powers / Basic Set B91: interstellar Warp-medium Telesend requiring hours of quiet concentration."
+  },
+  "basis": [
+   "Psychic queue rank 33. Rogue Trader — Core Rulebook (WH40K Roleplay), PDF p. 163. Rogue Trader Astropath Soul-Bound interstellar telepathy (Willpower Focus Power, 1d5 hours, out of combat).",
+   "Converted to D&D 3.5e psionic/spell equivalent and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Interstellar Warp astro-telepathic transmission, distortion/delay rolls, and 1d5-hour ritual concentration"
+  ]
+ },
+ "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Astrotelepathy": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "7d9ffa166cbac4b54b45c66b55767cd2f0293cc576a693bbb928951f286cf00a"
+  ],
+  "record": {
+   "name": "Astrotelepathy",
+   "family": "wh40krp_psychic",
+   "book": "Deathwatch — Core Rulebook (WH40K Roleplay)",
+   "page": "191",
+   "edition": "35",
+   "category": "information",
+   "verdict": [
+    "Send psychic messages across interstellar void distances in the manner of an Astropath (ritual concentration, not a combat action)."
+   ],
+   "fields": {
+    "action": "extended_ritual",
+    "opposed": false,
+    "librarian_power": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_psychic",
+    "book": "Deathwatch — Core Rulebook (WH40K Roleplay)",
+    "name": "Astrotelepathy",
+    "sha256": "7d9ffa166cbac4b54b45c66b55767cd2f0293cc576a693bbb928951f286cf00a"
+   }
+  },
+  "gurps": {
+   "trait": "Telesend (Interstellar/Warp Range, Preparation Required)",
+   "points": 25,
+   "note": "GURPS Psionic Powers / Basic Set B91: Librarian void-range Warp Telesend."
+  },
+  "basis": [
+   "Psychic queue rank 34. Deathwatch — Core Rulebook (WH40K Roleplay), PDF p. 191. Deathwatch Librarian interstellar telepathic transmission (Full/Extended ritual, Opposed: No).",
+   "Converted to D&D 3.5e psionic/spell equivalent and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Interstellar Warp astrotelepathic transmission, range/relay table, and ritual duration"
+  ]
+ },
+ "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Augury": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "3ad63cff5f6be7a5501b1447b5c88387686d5d22dfa8e6cc6bcd020845652df7"
+  ],
+  "record": {
+   "name": "Augury",
+   "family": "wh40krp_psychic",
+   "book": "Deathwatch — Core Rulebook (WH40K Roleplay)",
+   "page": "193",
+   "edition": "35",
+   "category": "divination",
+   "verdict": [
+    "Read the Emperor Tarot in contact with a subject to divine coming dangers or obstacles for a specific question (parallel to 3.5e divination / augury)."
+   ],
+   "fields": {
+    "action": "extended_10",
+    "opposed": false,
+    "requires_contact": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_psychic",
+    "book": "Deathwatch — Core Rulebook (WH40K Roleplay)",
+    "name": "Augury",
+    "sha256": "3ad63cff5f6be7a5501b1447b5c88387686d5d22dfa8e6cc6bcd020845652df7"
+   }
+  },
+  "gurps": {
+   "trait": "Precognition (Tarot Ritual, Active Only)",
+   "points": 15,
+   "note": "GURPS Basic Set B77: Precognition with Emperor Tarot ritual focus."
+  },
+  "basis": [
+   "Psychic queue rank 35. Deathwatch — Core Rulebook (WH40K Roleplay), PDF p. 193. Deathwatch Librarian Emperor Tarot divination (Extended 10, contact required, specific question).",
+   "Converted to D&D 3.5e psionic/spell equivalent and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Extended Emperor Tarot divination reading and GM omen interpretation"
+  ]
+ },
+ "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Augury": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "336d04d8cdc6f23e06d7ad0b0e0eb447227884243886f98ed9aa2469b9ca306b"
+  ],
+  "record": {
+   "name": "Augury",
+   "family": "wh40krp_psychic",
+   "book": "Rogue Trader — Core Rulebook (WH40K Roleplay)",
+   "page": "169",
+   "edition": "35",
+   "category": "divination",
+   "verdict": [
+    "Read the Emperor Tarot for a subject within 1 m over ~30 minutes (Psyniscience check) to gain prophetic insight on a specific question (parallel to 3.5e divination)."
+   ],
+   "fields": {
+    "xp_cost": 200,
+    "test": "Psyniscience",
+    "range_m": 1,
+    "duration_minutes": 30
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_psychic",
+    "book": "Rogue Trader — Core Rulebook (WH40K Roleplay)",
+    "name": "Augury",
+    "sha256": "336d04d8cdc6f23e06d7ad0b0e0eb447227884243886f98ed9aa2469b9ca306b"
+   }
+  },
+  "gurps": {
+   "trait": "Precognition (Tarot Ritual, 30-min Preparation)",
+   "points": 15,
+   "note": "GURPS Basic Set B77: Precognition via Psyniscience and Emperor Tarot."
+  },
+  "basis": [
+   "Psychic queue rank 36. Rogue Trader — Core Rulebook (WH40K Roleplay), PDF p. 169. Rogue Trader Divination power (200 xp, Prereq Foreshadow, Psyniscience, Range 1 m, ~30 min).",
+   "Converted to D&D 3.5e psionic/spell equivalent and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "30-minute Psyniscience Tarot reading and GM omen interpretation"
+  ]
+ },
+ "wh40krp_psychic|Rogue Trader — Into the Storm (WH40K Roleplay)|Auto-séance": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "39be002fb086ff2c9fbbd9bdefe4288d0bc9b4153f736821778b856a78bd65fc"
+  ],
+  "record": {
+   "name": "Auto-séance",
+   "family": "wh40krp_psychic",
+   "book": "Rogue Trader — Into the Storm (WH40K Roleplay)",
+   "page": "195",
+   "edition": "35",
+   "category": "divination",
+   "verdict": [
+    "Open the mind to surrounding psychic resonances and auras across past, present, and future to augment psychometry/divination insight."
+   ],
+   "fields": {
+    "xp_cost": 200,
+    "test": "Psyniscience",
+    "action": "two_full_actions",
+    "sustained": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_psychic",
+    "book": "Rogue Trader — Into the Storm (WH40K Roleplay)",
+    "name": "Auto-séance",
+    "sha256": "39be002fb086ff2c9fbbd9bdefe4288d0bc9b4153f736821778b856a78bd65fc"
+   }
+  },
+  "gurps": {
+   "trait": "Psychometry + Aura Reading (ESP, Sustained)",
+   "points": 20,
+   "note": "GURPS Basic Set B78: Psychometry [20] analyzing temporal and psychic resonances."
+  },
+  "basis": [
+   "Psychic queue rank 37. Rogue Trader — Into the Storm (WH40K Roleplay), PDF p. 195. Rogue Trader Into the Storm Astropath power (200 xp, Prereq Psychometry, Psyniscience, 2 Full Actions, Sustained).",
+   "Converted to D&D 3.5e psionic/spell equivalent and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Two-full-action sustained psychometry/aura resonance enhancement"
+  ]
+ },
+ "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|Banishment": {
+  "kind": "noncombat",
+  "tier": 2,
+  "sha256": [
+   "b6947747a325e2c6e43e01b87db9c769f789f177bbea6b7e7d82e1e9885c77dd"
+  ],
+  "record": {
+   "name": "Banishment",
+   "family": "wh40krp_psychic",
+   "book": "Dark Heresy — Ascension (WH40K Roleplay)",
+   "page": "132",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "Opposed Willpower Test against a Daemon/Warp-entity within 5 m (~15 ft): deals 1d10 damage ignoring armour and Toughness per Degree of Success; 5+ DoS banishes the Daemon back to the Warp (destroyed; parallel to 3.5e banishment)."
+   ],
+   "fields": {
+    "threshold": 18,
+    "action": "full",
+    "range_m": 5,
+    "target_trait": "Daemonic_or_Warp_Instability",
+    "banish_at_dos": 5
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_psychic",
+    "book": "Dark Heresy — Ascension (WH40K Roleplay)",
+    "name": "Banishment",
+    "sha256": "b6947747a325e2c6e43e01b87db9c769f789f177bbea6b7e7d82e1e9885c77dd"
+   }
+  },
+  "gurps": {
+   "trait": "Banishment / Exorcism Malediction (Daemons Only, Will-contested)",
+   "points": 20,
+   "note": "GURPS Powers: Will-contested Malediction dealing unresisted damage per margin of victory and instant planar dismissal at margin 5+."
+  },
+  "basis": [
+   "Psychic queue rank 41. Dark Heresy — Ascension (WH40K Roleplay), PDF p. 132. Dark Heresy Ascension Rank 1 Banishment (Threshold 18, Full Action, Range 5 m, Opposed Willpower vs Daemonic/Warp Instability).",
+   "Converted to D&D 3.5e psionic/spell equivalent and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Threshold 18 manifestation, Opposed Willpower vs Daemonic trait, armour/TB-ignoring DoS damage, and 5+ DoS instant banishment"
+  ]
+ },
+ "wh40krp_psychic|Rogue Trader — Into the Storm (WH40K Roleplay)|Banishment": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "2aa7da657b3bb30d2686c53d7fb7fc61db3424f710ad31b5616255ac58cdbba7"
+  ],
+  "record": {
+   "name": "Banishment",
+   "family": "wh40krp_psychic",
+   "book": "Rogue Trader — Into the Storm (WH40K Roleplay)",
+   "page": "199",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "Disrupts a Daemonic/warp-entity tether within 5 m x Psy Rating via Opposed Willpower Test (parallel to 3.5e dismissal / banishment)."
+   ],
+   "fields": {
+    "xp_cost": 500,
+    "action": "full",
+    "test": "Opposed Willpower",
+    "range_m_per_pr": 5,
+    "target_trait": "Daemonic"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_psychic",
+    "book": "Rogue Trader — Into the Storm (WH40K Roleplay)",
+    "name": "Banishment",
+    "sha256": "2aa7da657b3bb30d2686c53d7fb7fc61db3424f710ad31b5616255ac58cdbba7"
+   }
+  },
+  "gurps": {
+   "trait": "Banishment / Exorcism Malediction (Daemons Only, Will-contested)",
+   "points": 20,
+   "note": "GURPS Powers: Will-contested planar dismissal against Warp entities."
+  },
+  "basis": [
+   "Psychic queue rank 42. Rogue Trader — Into the Storm (WH40K Roleplay), PDF p. 199. Rogue Trader Into the Storm Banishment (500 xp, Prereq Seal the Breach, Full Action, Opposed Willpower, Range 5 m x PR).",
+   "Converted to D&D 3.5e psionic/spell equivalent and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Opposed Willpower banishment against Daemonic trait targets and Psy Rating range scaling"
+  ]
+ },
+ "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|Barrier": {
+  "kind": "noncombat",
+  "tier": 2,
+  "sha256": [
+   "2ecce15c175eed105423f14bc558d03b06180c1cbb94f3a63be0dc7c3118a677"
+  ],
+  "record": {
+   "name": "Barrier",
+   "family": "wh40krp_psychic",
+   "book": "Dark Heresy — Ascension (WH40K Roleplay)",
+   "page": "134",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "Psychic telekinetic projectile barrier: immune to Primitive and Solid Projectile (SP) weapons; halves rolled damage from Bolt, Launcher, Las, Plasma, and Melta weapons while sustained."
+   ],
+   "fields": {
+    "threshold": 22,
+    "action": "full",
+    "sustained": true,
+    "immune_solid_projectiles": true,
+    "halves_energy_and_bolt": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_psychic",
+    "book": "Dark Heresy — Ascension (WH40K Roleplay)",
+    "name": "Barrier",
+    "sha256": "2ecce15c175eed105423f14bc558d03b06180c1cbb94f3a63be0dc7c3118a677"
+   }
+  },
+  "gurps": {
+   "trait": "Telekinetic Projectile Barrier (DR/Deflection vs Ranged, Sustained)",
+   "points": 30,
+   "note": "GURPS Powers (Force Field / Deflection vs ranged projectiles): stops solid projectiles outright and halves high-energy/bolt attacks."
+  },
+  "basis": [
+   "Psychic queue rank 43. Dark Heresy — Ascension (WH40K Roleplay), PDF p. 134. Dark Heresy Ascension Rank 2 Barrier (500 xp, Threshold 22, Full Action, Sustained, Self).",
+   "Converted to D&D 3.5e psionic/spell equivalent and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Threshold 22 manifestation, sustained concentration, weapon-class immunity (Primitive/SP), and half-damage reduction vs Bolt/Las/Plasma/Melta"
+  ]
+ },
+ "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Bastion of the Imperium": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "82fa0e8bb98d785cab5ec479feefe6172c1a09a238cd83ffcd30e9f1f4790f47"
+  ],
+  "record": {
+   "name": "Bastion of the Imperium",
+   "family": "wh40krp_psychic",
+   "book": "Rogue Trader — The Navis Primer (WH40K Roleplay)",
+   "page": "98",
+   "edition": "35",
+   "category": "utility",
+   "verdict": [
+    "Channels Soul Binding protection into a touched ally as a sustained sacred ward (parallel to 3.5e protection from evil / magic circle)."
+   ],
+   "fields": {
+    "xp_cost": 200,
+    "action": "half",
+    "test": "Willpower",
+    "range": "touch",
+    "sustained": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_psychic",
+    "book": "Rogue Trader — The Navis Primer (WH40K Roleplay)",
+    "name": "Bastion of the Imperium",
+    "sha256": "82fa0e8bb98d785cab5ec479feefe6172c1a09a238cd83ffcd30e9f1f4790f47"
+   }
+  },
+  "gurps": {
+   "trait": "Soul Ward (Affects Others, Touch, Sustained)",
+   "points": 15,
+   "note": "GURPS Powers: confers protective ward against Warp/psychic harm to a touched ally while sustained."
+  },
+  "basis": [
+   "Psychic queue rank 44. Rogue Trader — The Navis Primer (WH40K Roleplay), PDF p. 98. Rogue Trader Navis Primer Soul Warding power (200 xp, Prereq Heresy Price, Half Action, Willpower, Touch, Sustained).",
+   "Converted to D&D 3.5e psionic/spell equivalent and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Touch-range sustained Soul Warding protection transfer to an ally"
+  ]
+ },
+ "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Beastmaster": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "570f731c297ea6255019d7baba27f415da457442947c5dffbc90cebc2a0ba634"
+  ],
+  "record": {
+   "name": "Beastmaster",
+   "family": "wh40krp_psychic",
+   "book": "Dark Heresy — Core Rulebook (WH40K Roleplay)",
+   "page": "179",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Psychically dominate 1 animal within 8 m (~25 ft), issuing simple commands (come, guard, flee, heel, attack) as a Reaction each round while sustained (parallel to 3.5e dominate animal)."
+   ],
+   "fields": {
+    "threshold": 13,
+    "action": "half",
+    "sustained": true,
+    "range_m": 8,
+    "max_animals": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_psychic",
+    "book": "Dark Heresy — Core Rulebook (WH40K Roleplay)",
+    "name": "Beastmaster",
+    "sha256": "570f731c297ea6255019d7baba27f415da457442947c5dffbc90cebc2a0ba634"
+   }
+  },
+  "gurps": {
+   "trait": "Mind Control (Animals Only, -25%; Psychic, -10%)",
+   "points": 33,
+   "note": "GURPS Basic Set B68: Mind Control limited to animal minds within 8 yards."
+  },
+  "basis": [
+   "Psychic queue rank 45. Dark Heresy — Core Rulebook (WH40K Roleplay), PDF p. 179. Dark Heresy Core Telepathy Beastmaster (Threshold 13, Half Action, Sustained, Range 8 m).",
+   "Converted to D&D 3.5e psionic/spell equivalent and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Threshold 13 manifestation, sustained animal domination, and Reaction command issuance"
+  ]
+ },
+ "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Beastmaster": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "dcff7b9a26995272bb56cd8d287e136c589f8db06bd37a32f48865de04a138ab"
+  ],
+  "record": {
+   "name": "Beastmaster",
+   "family": "wh40krp_psychic",
+   "book": "Rogue Trader — Core Rulebook (WH40K Roleplay)",
+   "page": "166",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Dominate up to Psy Rating Bestial animals within 5 m x PR via Opposed Willpower Test, issuing a simple command to one animal per round as a Reaction (parallel to 3.5e dominate animal)."
+   ],
+   "fields": {
+    "xp_cost": 200,
+    "test": "Opposed Willpower",
+    "range_m_per_pr": 5,
+    "max_animals": "psy_rating"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_psychic",
+    "book": "Rogue Trader — Core Rulebook (WH40K Roleplay)",
+    "name": "Beastmaster",
+    "sha256": "dcff7b9a26995272bb56cd8d287e136c589f8db06bd37a32f48865de04a138ab"
+   }
+  },
+  "gurps": {
+   "trait": "Mind Control (Animals Only, -25%; Multiple Targets; Psychic, -10%)",
+   "points": 38,
+   "note": "GURPS Basic Set B68: Mind Control limited to Bestial creatures scaling with Psy Rating."
+  },
+  "basis": [
+   "Psychic queue rank 46. Rogue Trader — Core Rulebook (WH40K Roleplay), PDF p. 166. Rogue Trader Core Telepathy Beastmaster (200 xp, Opposed Willpower, Range 5 m x PR).",
+   "Converted to D&D 3.5e psionic/spell equivalent and GURPS 4e Psionic Powers."
+  ],
+  "omitted": [
+   "Opposed Willpower multi-animal domination and Reaction command issuance"
+  ]
+ }
+}

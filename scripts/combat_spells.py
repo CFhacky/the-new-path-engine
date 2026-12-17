@@ -67,7 +67,7 @@ def base_text(name):
 
 
 def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
-                  count=None):
+                  count=None, caster_class=None):
     """Require explicit cast parameters and payment. Never infer spell ownership.
 
     ``count`` picks a summoning spell's lower-level option by its dice
@@ -204,6 +204,13 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         concentration=concentration,
         scope=scope,
     )
+    if caster_class is not None:
+        text = field_spells.records()[name.casefold()]["text"]
+        components_from = base_text(name)
+        if name == "Cure Minor Wounds":
+            components_from = field_spells.records()["cure light wounds"]["text"]
+        receipt["armor_casting"] = field_spells.armour_casting(
+            name, text, digest, caster_class, components_from)
     return rule, receipt
 
 

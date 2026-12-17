@@ -35,9 +35,9 @@ def dumps(x):
 
 class Idioms(unittest.TestCase):
     def test_hit_and_test_chances_match_the_d100_source(self):
-        # Standard Attack (+10) at WS 30 hits 40% of the time: d20 + 3 >= 15.
-        self.assertEqual(idioms.attack(30), 2)
-        self.assertEqual((21 - (idioms.AC - idioms.attack(30))) * 5, 40)
+        # WS and BS to the attack total by the translator's WS rows: a
+        # Guardsman-grade 30 is +3 to +6, a 45 is +9 to +12.
+        self.assertTrue(3 <= idioms.attack(30) <= 6 and 9 <= idioms.attack(45) <= 12)
         # A Challenging test at 50 succeeds 50%: d20 + 4 >= 15.
         self.assertEqual(idioms.save(50), 4)
         self.assertEqual((21 - (idioms.REFERENCE_DC - idioms.save(50))) * 5, 50)
@@ -155,6 +155,13 @@ class HandRead(unittest.TestCase):
                                   "Adult Cuyavale Drakon")[0])
         self.assertEqual(c._result("wh40krp_adversary", "Deathwatch: The Jericho Reach", "Adept Bhrawk"),
                          (False, hand.BLOCKED["wh40krp_adversary|deathwatch the jericho reach|adept bhrawk"]))
+
+    def test_source_pinned_chaos_space_marine_repair_needs_matching_bytes(self):
+        key = "wh40krp_adversary|only war enemies of the imperium|chaos space marine"
+        row = dict(fam="wh40krp_adversary", book="Only War: Enemies of the Imperium",
+                   name="Chaos Space Marine", full="A different export row.\nWounds: 20\n")
+        self.assertNotIn("hand", c.build_adversaries([row], repairs={})[key])
+        self.assertEqual(c.adversaries()[key]["sha256"], hand.HAND[key]["row_sha256"])
 
     def test_thrown_range_and_single_shot_weapons(self):
         rule, _ = c.compile_weapon("Krak", characteristic=40, book="Rogue Trader — Core Rulebook",
@@ -377,7 +384,7 @@ class HandRead(unittest.TestCase):
 class Weapons(unittest.TestCase):
     def test_lasgun(self):
         rule, receipt = c.compile_weapon("Lasgun", characteristic=40, book="Dark Heresy — Core Rulebook")
-        self.assertEqual(rule["effects"][0], dict(op="profile", accuracy=4, dice="2d10", bonus=6,
+        self.assertEqual(rule["effects"][0], dict(op="profile", accuracy=8, dice="2d10", bonus=6,
                                                   ranged=True, max_range=328))
         self.assertEqual(receipt["no_engine_effect"], ["reliable"])
 

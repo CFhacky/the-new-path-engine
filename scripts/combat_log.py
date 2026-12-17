@@ -404,6 +404,12 @@ def line(trace, entry, bound=None):
             bits.append(f"{e['damage_dealt'] + bonus} damage ({subdued}{target} "
                         f"{e['target_hp_after']} HP)")
         return f"{who} — " + "; ".join(bits)
+    if "force_field" in e:
+        outcome = "stops the strike" if e["stopped"] else "lets the strike through"
+        if e["overloaded"]:
+            outcome += " and overloads"
+        return (f"{name(trace, e['target'])}'s force field rolls {e['roll']} vs "
+                f"{e['protection']}: {outcome}")
     if "ability" in e:
         cost = ", ".join(f"{k} {v}" for k, v in (e.get("cost") or {}).items())
         when = WINDOWS.get(e.get("time"), e.get("time"))
@@ -412,6 +418,8 @@ def line(trace, entry, bound=None):
         )
     if "effect" in e and "target" in e:
         return f"{name(trace, e['actor'])} → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
+    if "retest_ended" in e and e.get("reason") == "lost sight":
+        return f"{name(trace, e['actor'])} loses sight of the mutant and clears Unsettling"
     if "tester" in e and "target_number" in e:
         # A d100 test (abilities D100_TEST) or its retest (RETEST).
         what = e["test"].upper() + (f" ({e['kind']})" if e.get("kind") else "")
@@ -431,6 +439,12 @@ def line(trace, entry, bound=None):
         return None
     if "target_id" in e:
         return None
+    if "charge" in e:
+        return f"{name(trace, e.get('actor'))} charges {e['charge']} ({e['attack_bonus']:+d} attack)"
+    if "fate_recovery" in e:
+        return (f"{name(trace, e.get('actor'))} spends 1 Fate point ({e['fate_left']} left), "
+                f"rolls {e['wounds_roll']}+{e['toughness_bonus']} Wounds to recover, "
+                f"and removes {e['fatigue_removed']} fatigue")
     if "origin" in e and "move" in e:
         return (f"{name(trace, e.get('actor'))} moves {e['origin']} → {e['move']} "
                 f"({e.get('feet', 0):.1f} ft)")
@@ -450,6 +464,10 @@ def line(trace, entry, bound=None):
         verdict = "keeps" if e["concentration"] >= e["dc"] else "loses"
         return (f"{name(trace, e.get('actor'))} Concentration {e['concentration']} vs DC {e['dc']}: "
                 f"{verdict} {e.get('interrupted') or 'the casting'}")
+    if "spell_failure" in e:
+        outcome = "spell lost" if e["failed"] else "casting continues"
+        return (f"{name(trace, e['actor'])} casts {e['spell_failure']} in armour. "
+                f"Arcane spell failure roll {e['roll']} against {e['chance']}% ({outcome})")
     if "cancelled" in e:
         why = f" ({e['reason']})" if e.get("reason") else ""
         return f"{name(trace, e.get('actor'))}'s {e['cancelled']} is lost{why}"

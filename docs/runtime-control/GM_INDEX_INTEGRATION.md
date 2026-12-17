@@ -24,6 +24,8 @@ The same request runs load_gm_skill for the selected packages. Read its returned
 
 ## On a played close
 
+If a filing may already have started, use the [read-only partial-close inspection](GM_CAMPAIGN_INSPECTIONS.md) to reopen the original review and its exact destinations. Its receipt shows the accepted evidence and any missing readbacks before a GM considers the existing filing procedure below.
+
 Read the actual master Markdown, stable session ID, section heading and any change/dice receipts. Exclude historical sessions already in the backfill. Use reconcile_session_close for preview and resolve its findings. Send the same reviewed played request with save enabled, the designated register URL and its complete current Markdown. For shared_edit_ready the host applies the returned content_update with Notion update_content. Fetch the same page again and replay the request. Report success only on already_closed. Process one shared edit at a time. If the cursor changed or the response was lost, re-read and retry the original session ID. Never fall back to a new journal on an error. An incomplete register requires reconciliation.
 
 Use the original session wording. Treat the source title, session clock, Obsidian tags and handoff footer as context. A compact header with the session ID, Universe 2 and an explicit local clock supplies chronology and a source line. A calendar date can stay unknown. Leave a possible return under future plans until play establishes it.

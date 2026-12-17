@@ -24,7 +24,7 @@ The receipts list what a converted profile leaves to the engine: the d100 test, 
 | Family | Recovered rows | Converted | Gap |
 |---|---:|---:|---:|
 | wfrp_gear | 104 | 55 | 49 |
-| wfrp_mutation | 505 | 106 | 399 |
+| wfrp_mutation | 505 | 108 | 397 |
 | wh40krp_armour | 140 | 119 | 21 |
 | wh40krp_forcefield | 13 | 0 | 13 |
 | wh40krp_gear | 587 | 32 | 555 |
@@ -57,13 +57,13 @@ The receipts list what a converted profile leaves to the engine: the d100 test, 
 | 23 | needs primitive: critical value modifier (Precise) | 10 | Fangs; Fangs; Piercing Tongue |
 | 24 | needs primitive: damage that ignores Armour Points | 10 | Acid Excretion; Acid Excretion; Breathe Fire |
 | 25 | needs primitive: WFRP talent grant | 8 | Bird’s Leg; Bird’s Leg; Blood Lust |
-| 26 | needs primitive: hit locations | 8 | Enormous Head; Enormous Head; Limb Transference |
-| 27 | needs primitive: ignore Unnatural Toughness (Felling) | 8 | Long Las; Long-Las; Reaver Long Rifl e |
-| 28 | needs primitive: psychic channelling (Force) | 8 | Sacris Claymore; Force Sword; Force Staff |
-| 29 | needs primitive: skill, utility or out-of-combat benefit (Acute Hearing Talent: hearing Perception Tests) | 7 | Extra Ear; Extra Ear; Extra Ear |
-| 30 | source: Fear points cell not a single number | 7 | Extra Nose; Extra Nose; Extra Nose |
-| 31 | source: weapon rule given only in its text (Special) | 7 | Halberd; Shield; Repeater Crossbow |
-| 32 | needs primitive: defender's Parry and Dodge modifier against this weapon (Slow) | 6 | Military Pick; Khopesh; Great Axe |
+| 26 | needs primitive: ignore Unnatural Toughness (Felling) | 8 | Long Las; Long-Las; Reaver Long Rifl e |
+| 27 | needs primitive: psychic channelling (Force) | 8 | Sacris Claymore; Force Sword; Force Staff |
+| 28 | needs primitive: skill, utility or out-of-combat benefit (Acute Hearing Talent: hearing Perception Tests) | 7 | Extra Ear; Extra Ear; Extra Ear |
+| 29 | source: Fear points cell not a single number | 7 | Extra Nose; Extra Nose; Extra Nose |
+| 30 | source: weapon rule given only in its text (Special) | 7 | Halberd; Shield; Repeater Crossbow |
+| 31 | needs primitive: defender's Parry and Dodge modifier against this weapon (Slow) | 6 | Military Pick; Khopesh; Great Axe |
+| 32 | needs primitive: hit locations | 6 | Enormous Head; Enormous Head; Manikin |
 | 33 | needs primitive: post-hit wound damage (Crippling) | 6 | Harpoon Gun; Axon Razor; Thresher Support Gun |
 | 34 | needs primitive: random mutation table roll (grants another mutation) | 6 | Chaos Mutation; Chaos Mutation; Chaos Mutation |
 | 35 | needs primitive: stun on hit (Pummelling) | 6 | Mace/Hammer; Great Mace/Warhammer; Gauntlet/Knuckle-duster |

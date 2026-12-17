@@ -1,0 +1,120 @@
+{
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Homunculus, Elemental (Breather)": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "835c5e5123a5b237ac19cbf79f0a8e49247122be173c8d11d9200e694304eb68"
+  ],
+  "record": {
+   "name": "Homunculus, Elemental (Breather)",
+   "family": "ad2e_monster",
+   "book": "Planescape Monstrous Compendium Appendix III",
+   "page": "50",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "A living Ash Breather held close to the mouth supplies breathable air in ash during the recorded active interval."
+   ],
+   "fields": {
+    "elemental_homunculus": "breather",
+    "keyed_medium": "ash",
+    "breath_output": "air",
+    "source_housing_ac": 8,
+    "source_hit_points": "1d3",
+    "source_min_gp": 100,
+    "source_max_gp": 500
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_monster",
+    "book": "Planescape Monstrous Compendium Appendix III",
+    "name": "Homunculus, Elemental (Breather)",
+    "sha256": "835c5e5123a5b237ac19cbf79f0a8e49247122be173c8d11d9200e694304eb68"
+   }
+  },
+  "gurps": {
+   "trait": "Purchased equipment supplies breathable air from keyed ash while held near the mouth. B49 is the breathing anchor.",
+   "points": 0,
+   "fields": {
+    "elemental_homunculus": "breather",
+    "keyed_medium": "ash",
+    "breath_output": "air",
+    "source_housing_ac": 8,
+    "source_hit_points": "1d3",
+    "source_min_gp": 100,
+    "source_max_gp": 500
+   }
+  },
+  "basis": [
+   "Other Editions queue rank 8. Tier 5, single-hazard accessory without combat actions. Appendix III printed pp. 50-51 (PDF pp. 51-52).",
+   "The Tacharim example on printed p. 50 specifically uses ash as input and clean air as output. Bind that configuration to inhalation hazard checks. Its activation window ends if it is removed or dies.",
+   "The source gives 1d3 creature HP and descending AC 8 with a protective cage, harness or helmet mounting. Printed p. 51 gives the original 100-500 gp sale range. These are receipts for the creature and original market.",
+   "The 3.5e and GURPS procedures both skip only the keyed breathing exposure. GURPS Basic Set B49 distinguishes supply of breathing air from pressure or contact protection, and B96 distinguishes vacuum support."
+  ],
+  "omitted": [
+   "Breather options for other keyed inputs, outputs and airless environments. This carried configuration covers ash breathing.",
+   "Targeting and damaging the held creature, its own immunity, protective housing AC, and automatic HP-linked expiration.",
+   "Magical HP repair, potion restriction, creation requirements and target-edition price."
+  ]
+ },
+ "ad2e_monster|Planescape Monstrous Compendium Appendix III|Homunculus, Elemental (Skin)": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "835c5e5123a5b237ac19cbf79f0a8e49247122be173c8d11d9200e694304eb68"
+  ],
+  "record": {
+   "name": "Homunculus, Elemental (Skin)",
+   "family": "ad2e_monster",
+   "book": "Planescape Monstrous Compendium Appendix III",
+   "page": "50",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "A living fire-keyed Skin worn around the body protects its wearer from scheduled fire exposure. The wearer\u2019s armour bonus and DR stay as on the base card."
+   ],
+   "fields": {
+    "elemental_homunculus": "skin",
+    "keyed_medium": "fire",
+    "source_ac": 10,
+    "source_hit_dice": "2d8",
+    "source_min_gp": 300,
+    "source_max_gp": 1000
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "ad2e_monster",
+    "book": "Planescape Monstrous Compendium Appendix III",
+    "name": "Homunculus, Elemental (Skin)",
+    "sha256": "835c5e5123a5b237ac19cbf79f0a8e49247122be173c8d11d9200e694304eb68"
+   }
+  },
+  "gurps": {
+   "trait": "Purchased equipment gives immunity to fire exposure during active coverage. This source-specific immunity is separate from limb DR, armour and general heat tolerance.",
+   "points": 0,
+   "fields": {
+    "elemental_homunculus": "skin",
+    "keyed_medium": "fire",
+    "source_ac": 10,
+    "source_hit_dice": "2d8",
+    "source_min_gp": 300,
+    "source_max_gp": 1000
+   }
+  },
+  "basis": [
+   "Other Editions queue rank 9. Tier 5, single-element exposure protection. Appendix III printed pp. 50-51 (PDF pp. 51-52).",
+   "The Skin shares immunity to one creator-designated element while it covers the entire body. Printed p. 51 gives a Plane of Fire example. This selected variant covers fire exposure to the wearer until it is removed or dies.",
+   "The base source Skin has descending AC 10, 2 HD and no armour protection for the wearer. Printed p. 51 gives the original 300-1,000 gp sale range.",
+   "The 3.5e and GURPS procedures both skip only the keyed wearer exposure. GURPS Basic Set B46 distinguishes damage resistance from immunity. Equipment grants this specific benefit without adding general character DR."
+  ],
+  "omitted": [
+   "Creator configurations other than fire, and fire damage to exposed outer armour.",
+   "Combat coverage, including damage interception if worn outermost and half damage to wearer and Skin under armour. Attacks and item health state do not update the declared interval.",
+   "The living Skin\u2019s own immunity and damage targeting, magical HP repair, potion restriction, creation requirements and target-edition price."
+  ]
+ }
+}

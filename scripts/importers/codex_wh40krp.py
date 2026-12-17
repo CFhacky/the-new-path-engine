@@ -57,9 +57,9 @@ ADVERSARIES = DATA / "adversaries.json"
 RULES = DATA / "rules.json"
 WEAPON_INDEX = ROOT / "reference" / "wh40krp_weapon_index.json"
 FAMILIES = ("wh40krp_adversary", "wh40krp_weapon", "wh40krp_talent", "wh40krp_psychic")
-FIXTURE_LABEL = ("fixture: 40K Roleplay idiom table awaiting owner ruling "
-                 "(HP 5 x Wounds, damage x2, DR = body AP + TB, AC 15, "
-                 "attack (WS|BS)//5 - 4, saves T/Ag/WP //5 - 6)")
+FIXTURE_LABEL = ("40K Roleplay by the translator tables (characteristics -> 3.5 scores, "
+                 "HP 5 x Wounds, WS and BS -> attack total, AC 10 + Dex, saves HD // 3 + "
+                 "Con/Dex/Wis); not in the tables: damage x2, DR = body AP + TB")
 
 
 class Unsupported(ValueError):
@@ -347,9 +347,11 @@ def creature_card(entry):
     if ch.get("t") is None:
         raise Unsupported("source: no Toughness in the stat block")
     omitted = []
+    trait = s["unnatural"].get("t")
+    derived_tb = statblock.bonus(ch["t"], tuple(trait) if trait else None)
     tb = s.get("total_tb")
     if tb is None:
-        tb = statblock.bonus(ch["t"], tuple(s["unnatural"]["t"]) if s["unnatural"].get("t") else None)
+        tb = derived_tb
     agb = statblock.bonus(ch.get("ag") or 0,
                           tuple(s["unnatural"]["ag"]) if s["unnatural"].get("ag") else None)
     ap = s.get("armour")
@@ -495,12 +497,28 @@ def creature_card(entry):
         # (abilities.D100_TEST) rolls against: no idiom touches them.
         "characteristics": {k: v for k, v in ch.items() if v is not None},
         "abilities": abilities,
+        "attributes": idioms._tables().from_percentile(ch),
         "omitted": omitted + ["talents, traits, psychic powers and special rules not listed "
                               "above are not applied"],
         "notes": [FIXTURE_LABEL, "40K " + ", ".join(
             f"{k.upper()} {v if v is not None else '-'}" for k, v in ch.items())
             + f", Wounds {s['wounds']}, AP {ap}, TB {tb}"],
     }
+    # AC, initiative, Hit Dice and saves from the converted scores (the
+    # armour stays as DR); a characteristic the block lacks gives no score.
+    idioms._tables().d20(card, card["attributes"])
+    unnatural = derived_tb - ch["t"] // 10
+    if trait and unnatural > 0 and tb >= derived_tb:
+        card["unnatural_toughness"] = {
+            "bonus": unnatural,
+            "source": card["source"],
+        }
+    daemonic = s.get("daemonic_rank", 0)
+    if daemonic > 0:
+        if daemonic <= tb - derived_tb:
+            card["daemonic_toughness"] = {"bonus": daemonic, "source": card["source"]}
+        else:
+            card["omitted"].append("Daemonic Toughness rank conflicts with printed Total TB")
     return card, dict(speed=move)
 
 
@@ -556,20 +574,22 @@ def build_adversaries(rows, repairs=None):
         if r["fam"] != "wh40krp_adversary" or not r.get("full"):
             continue
         k = row_key(r["fam"], r["book"], r["name"])
-        stats = statblock.parse(r.get("f") or {}, r["full"])
+        black_crusade = fold(r["book"]).startswith("black crusade ")
+        stats = statblock.parse(r.get("f") or {}, r["full"], black_crusade=black_crusade)
         entry = dict(name=r["name"], book=r["book"], page=r.get("page"), sha256=digest(r["full"]),
                      stats=stats)
         item = repairs.get(k)
         if stats.get("wounds") is None and _source_repair.applies(item, r["full"]):
-            fixed = statblock.parse(r.get("f") or {}, item["text"])
+            fixed = statblock.parse(r.get("f") or {}, item["text"], black_crusade=black_crusade)
             if fixed.get("wounds") is not None:
                 entry["stats"] = fixed
                 entry["repair"] = _source_repair.receipt(item)
-        if k in hand.HAND:
+        correction = hand.HAND.get(k)
+        if correction and correction.get("row_sha256", entry["sha256"]) == entry["sha256"]:
             # Values read by hand from the row text or the book PDF
             # (codex_wh40krp_lib/hand.py), over the reader's.
-            entry["stats"] = dict(entry["stats"], **copy.deepcopy(hand.HAND[k]["stats"]))
-            entry["hand"] = dict(source=hand.HAND[k]["source"], omitted=list(hand.HAND[k]["omitted"]))
+            entry["stats"] = dict(entry["stats"], **copy.deepcopy(correction["stats"]))
+            entry["hand"] = dict(source=correction["source"], omitted=list(correction["omitted"]))
         out[k] = entry
     return dict(sorted(out.items()))
 

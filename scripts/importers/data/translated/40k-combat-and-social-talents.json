@@ -1,0 +1,539 @@
+{
+ "wh40krp_talent|Black Crusade Core Rulebook|Combat Master": {
+  "sha256": [
+   "8a1876f8a3e1ce12a5dc7a7a3f6146a484d32369e9debc2e78d8ad12f1ba1c3a"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Combat Master": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "cannot_be_flanked",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.combat_master"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Peripheral Vision (negates flank defense penalty)",
+   "points": 15,
+   "note": "GURPS Basic Set B74 and B391: removes the -2 defense penalty against flank attacks and allows full defense against multiple side attackers. Back-hex attacks remain separate."
+  },
+  "basis": [
+   "Queue rank 88. Black Crusade Core Rulebook, PDF p. 122. Tier 2 talent; prerequisite Weapon Skill 30. Opponents fighting the character in hand-to-hand combat gain no bonuses for Ganging Up (p. 245).",
+   "Tier 4 (competent): requires Weapon Skill 30 and Tier 2 advancement.",
+   "D&D 3.5e SRD Flanking / Improved Uncanny Dodge: cannot_be_flanked prevents adjudicated melee flanking bonuses and flanking sneak-attack triggers."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Combat Master": {
+  "sha256": [
+   "25ad175f89ce755d49dca1fea18e34d8e7a3ba96628e70dcfd4f80c74e161c72"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Combat Master": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "cannot_be_flanked",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.combat_master"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Peripheral Vision (negates flank defense penalty)",
+   "points": 15,
+   "note": "GURPS Basic Set B74 and B391: removes the -2 defense penalty against flank attacks and allows full defense against multiple side attackers. Back-hex attacks remain separate."
+  },
+  "basis": [
+   "Queue rank 89. Dark Heresy Core Rulebook, Codex PDF p. 112. Prerequisite WS 30. Opponents get no bonus for outnumbering you in melee.",
+   "Tier 4 (competent): requires Weapon Skill 30.",
+   "D&D 3.5e SRD Flanking / Improved Uncanny Dodge: cannot_be_flanked prevents adjudicated melee flanking bonuses and flanking sneak-attack triggers."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Combat Master": {
+  "sha256": [
+   "efb86c9af02afb2e268e9fa0e74bef30f19eb55b3d14ebe5e5e79ec0d662e1e7"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Combat Master": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "cannot_be_flanked",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.combat_master"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Peripheral Vision (negates flank defense penalty)",
+   "points": 15,
+   "note": "GURPS Basic Set B74 and B391: removes the -2 defense penalty against flank attacks and allows full defense against multiple side attackers. Back-hex attacks remain separate."
+  },
+  "basis": [
+   "Queue rank 90. Deathwatch Core Rulebook, Codex PDF p. 110. Prerequisite WS 30. Opponents get no bonus for outnumbering the character in melee.",
+   "Tier 4 (competent): requires Weapon Skill 30.",
+   "D&D 3.5e SRD Flanking / Improved Uncanny Dodge: cannot_be_flanked prevents adjudicated melee flanking bonuses and flanking sneak-attack triggers."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Combat Master": {
+  "sha256": [
+   "b275ed7fa80e92dbb78dc3d122a985d051518578eb2f9ac30d88486979f8fad6"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Combat Master": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "cannot_be_flanked",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.combat_master"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Peripheral Vision (negates flank defense penalty)",
+   "points": 15,
+   "note": "GURPS Basic Set B74 and B391: removes the -2 defense penalty against flank attacks and allows full defense against multiple side attackers. Back-hex attacks remain separate."
+  },
+  "basis": [
+   "Queue rank 91. Only War Core Rulebook, PDF p. 142. Tier 2 talent; prerequisite Weapon Skill 30. Opponents fighting the character in hand-to-hand combat gain no bonuses for Ganging Up (p. 253).",
+   "Tier 4 (competent): requires Weapon Skill 30 and Tier 2 advancement.",
+   "D&D 3.5e SRD Flanking / Improved Uncanny Dodge: cannot_be_flanked prevents adjudicated melee flanking bonuses and flanking sneak-attack triggers."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Combat Master": {
+  "sha256": [
+   "b1528bc97e09c1e79d5daea9b9c69db5e2f41cbf71528280491e97aeb36bf476"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Combat Master": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "cannot_be_flanked",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.combat_master"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Peripheral Vision (negates flank defense penalty)",
+   "points": 15,
+   "note": "GURPS Basic Set B74 and B391: removes the -2 defense penalty against flank attacks and allows full defense against multiple side attackers. Back-hex attacks remain separate."
+  },
+  "basis": [
+   "Queue rank 92. Rogue Trader Core Rulebook, PDF p. 97. Prerequisite Weapon Skill 30. Opponents gain no bonuses for outnumbering the character in hand-to-hand combat.",
+   "Tier 4 (competent): requires Weapon Skill 30.",
+   "D&D 3.5e SRD Flanking / Improved Uncanny Dodge: cannot_be_flanked prevents adjudicated melee flanking bonuses and flanking sneak-attack triggers."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Lightning Reflexes": {
+  "sha256": [
+   "814b93a0fa4c4b19ab26bad628afeb9295a81bbc951da69f3d229e380b57d7e0"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Lightning Reflexes": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "initiative_roll_twice",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.lightning_reflexes"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Basic Speed +0.50",
+   "points": 10,
+   "note": "GURPS Basic Set B17: raises fixed turn-order Basic Speed without granting Combat Reflexes' active defense bonuses."
+  },
+  "basis": [
+   "Queue rank 273. Black Crusade Core Rulebook, PDF p. 128. Tier 1 talent; no prerequisite. Roll twice on Initiative and add the higher die to Agility Bonus.",
+   "Tier 5 (baseline): entry-level Tier 1 talent with no prerequisite.",
+   "3.5e native procedure (PHB II p. 115): roll d20 twice for opening initiative and take the higher die."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Lightning Reflexes": {
+  "sha256": [
+   "4e4fee685e2d47072157b3195a34682892245cdaa62db5e9c0d1db565f0c82cc"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Lightning Reflexes": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "initiative",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.lightning_reflexes"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Basic Speed +0.50",
+   "points": 10,
+   "note": "GURPS Basic Set B17: raises fixed turn-order Basic Speed without granting Combat Reflexes' active defense bonuses."
+  },
+  "basis": [
+   "Queue rank 274. Dark Heresy Core Rulebook, Codex PDF p. 112. No prerequisite. Add twice Agility Bonus to Initiative rolls.",
+   "Tier 5 (baseline): entry-level talent with no prerequisite.",
+   "D&D 3.5e SRD Improved Initiative (+4 untyped bonus to Initiative): matches adding a typical 3-4 Agility Bonus a second time."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Lightning Reflexes": {
+  "sha256": [
+   "615f84128b1165a7dac2a3877c6f43a855e488bb84f6feded6f12dca3165ea37"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Lightning Reflexes": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "initiative",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.lightning_reflexes"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Basic Speed +0.50",
+   "points": 10,
+   "note": "GURPS Basic Set B17: raises fixed turn-order Basic Speed without granting Combat Reflexes' active defense bonuses."
+  },
+  "basis": [
+   "Queue rank 275. Deathwatch Core Rulebook, Codex PDF p. 111. No prerequisite. Add twice Agility Bonus to Initiative rolls.",
+   "Tier 5 (baseline): entry-level talent with no prerequisite.",
+   "D&D 3.5e SRD Improved Initiative (+4 untyped bonus to Initiative): matches adding a typical Agility Bonus a second time."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Lightning Reflexes": {
+  "sha256": [
+   "8c426a8e877f4b666121bdec6f172297fb3bffdd9f5c65fae37334923ae00d0c"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Lightning Reflexes": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "initiative_roll_twice",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.lightning_reflexes"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Basic Speed +0.50",
+   "points": 10,
+   "note": "GURPS Basic Set B17: raises fixed turn-order Basic Speed without granting Combat Reflexes' active defense bonuses."
+  },
+  "basis": [
+   "Queue rank 276. Only War Core Rulebook, PDF p. 148. Tier 1 talent; no prerequisite. Roll twice on Initiative and add the higher die to Agility Bonus.",
+   "Tier 5 (baseline): entry-level Tier 1 talent with no prerequisite.",
+   "3.5e native procedure (PHB II p. 115): roll d20 twice for opening initiative and take the higher die."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Lightning Reflexes": {
+  "sha256": [
+   "01fd6cd662b64b48945a2e9c592fc850abb6cac7c29752fa0571edcb876e58d4"
+  ],
+  "tier": 5,
+  "kind": "rule",
+  "rules": {
+   "Lightning Reflexes": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "initiative",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.lightning_reflexes"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Basic Speed +0.50",
+   "points": 10,
+   "note": "GURPS Basic Set B17: raises fixed turn-order Basic Speed without granting Combat Reflexes' active defense bonuses."
+  },
+  "basis": [
+   "Queue rank 277. Rogue Trader Core Rulebook, PDF p. 102. No prerequisite. Add twice Agility Bonus to Initiative rolls (plus +1 multiplier step with Unnatural Agility).",
+   "Tier 5 (baseline): entry-level talent with no prerequisite.",
+   "D&D 3.5e SRD Improved Initiative (+4 untyped bonus to Initiative): matches adding a typical Agility Bonus a second time."
+  ],
+  "omitted": [
+   "Extra Unnatural Agility multiplier scaling on Initiative"
+  ]
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Chem Geld": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "8e9fa13866f4290ea75ede732f1f4ce03efcdad0e6d5ce79284abc5e126b7b57"
+  ],
+  "record": {
+   "name": "Chem Geld",
+   "family": "wh40krp_talent",
+   "book": "Dark Heresy Core Rulebook",
+   "page": "111",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Immune to mundane seduction; Charm/Diplomacy persuasion attempts against the bearer take +2 DC (+2 Will/Sense Motive resistance); acquisition grants 1 Insanity Point."
+   ],
+   "fields": {
+    "seduction_immune": true,
+    "charm_resistance_35": 2,
+    "charm_resistance_gurps": 1,
+    "insanity_on_acquisition": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Dark Heresy Core Rulebook",
+    "name": "Chem Geld",
+    "sha256": "8e9fa13866f4290ea75ede732f1f4ce03efcdad0e6d5ce79284abc5e126b7b57"
+   }
+  },
+  "gurps": {
+   "trait": "No Lust / Unfazeable (Seduction only) + Will +1 vs Sex Appeal and Diplomacy/Charm",
+   "points": 3,
+   "note": "GURPS Basic Set B164 (Insensible/Quirk-level immunity to seduction) plus +1 Will vs social charm. Acquisition inflicts 1 Insanity Point."
+  },
+  "basis": [
+   "Queue rank 73. Dark Heresy Core Rulebook, Codex PDF p. 111. No prerequisite. Immune to seduction, Charm tests increase difficulty by one step (+2 in 3.5e, +1 in GURPS), and acquisition grants 1 Insanity Point.",
+   "Tier 5 (baseline): entry-level social/mental conditioning talent with no prerequisite."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Chem Geld": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "6ba1cfdfe6f40a43152291b9ff16f0a0c74c2abfd90f395838bd03d44c58f0ce"
+  ],
+  "record": {
+   "name": "Chem Geld",
+   "family": "wh40krp_talent",
+   "book": "Deathwatch Core Rulebook",
+   "page": "110",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Immune to mundane seduction; Charm/Diplomacy persuasion attempts against the bearer take +2 DC (+2 Will/Sense Motive resistance); acquisition grants 1 Insanity Point."
+   ],
+   "fields": {
+    "seduction_immune": true,
+    "charm_resistance_35": 2,
+    "charm_resistance_gurps": 1,
+    "insanity_on_acquisition": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Deathwatch Core Rulebook",
+    "name": "Chem Geld",
+    "sha256": "6ba1cfdfe6f40a43152291b9ff16f0a0c74c2abfd90f395838bd03d44c58f0ce"
+   }
+  },
+  "gurps": {
+   "trait": "No Lust / Unfazeable (Seduction only) + Will +1 vs Sex Appeal and Diplomacy/Charm",
+   "points": 3,
+   "note": "GURPS Basic Set B164 (Quirk-level immunity to seduction) plus +1 Will vs social charm. Acquisition inflicts 1 Insanity Point."
+  },
+  "basis": [
+   "Queue rank 74. Deathwatch Core Rulebook, Codex PDF p. 110. No prerequisite. Immune to seduction, resistant to Charm (+2 in 3.5e, +1 in GURPS), and acquisition grants 1 Insanity Point.",
+   "Tier 5 (baseline): entry-level social/mental conditioning talent with no prerequisite."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Chem Geld": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "65896102dc18dddc242479775c9c8d8ba200d10a45f2d8494269af0c1ed9f9d7"
+  ],
+  "record": {
+   "name": "Chem Geld",
+   "family": "wh40krp_talent",
+   "book": "Rogue Trader Core Rulebook",
+   "page": "96",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Immune to mundane seduction; Charm/Diplomacy persuasion attempts against the bearer increase difficulty by one step (+2 DC / +2 Will or Sense Motive resistance); acquisition grants 1 Insanity Point."
+   ],
+   "fields": {
+    "seduction_immune": true,
+    "charm_resistance_35": 2,
+    "charm_resistance_gurps": 1,
+    "insanity_on_acquisition": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Rogue Trader Core Rulebook",
+    "name": "Chem Geld",
+    "sha256": "65896102dc18dddc242479775c9c8d8ba200d10a45f2d8494269af0c1ed9f9d7"
+   }
+  },
+  "gurps": {
+   "trait": "No Lust / Unfazeable (Seduction only) + Will +1 vs Sex Appeal and Diplomacy/Charm",
+   "points": 3,
+   "note": "GURPS Basic Set B164 (Quirk-level immunity to seduction) plus +1 Will vs social charm. Acquisition inflicts 1 Insanity Point."
+  },
+  "basis": [
+   "Queue rank 75. Rogue Trader Core Rulebook, PDF p. 96. No prerequisite. Seduction attempts automatically fail, Charm tests increase difficulty by one level (+2 in 3.5e, +1 in GURPS), and acquisition grants 1 Insanity Point.",
+   "Tier 5 (baseline): entry-level social/mental conditioning talent with no prerequisite."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Cold Hearted": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "ce0337cd707f026bf07a0cb10aca00ca87b1a1d1f9a8807d0d8ee9ba10aeb1fb"
+  ],
+  "record": {
+   "name": "Cold Hearted",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade Core Rulebook",
+   "page": "121",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Immune to seduction; +4 Willpower/Sense Motive on opposed checks against Charm/Diplomacy (+20 WP in source); acquisition grants 1 Corruption Point."
+   ],
+   "fields": {
+    "seduction_immune": true,
+    "charm_resistance_35": 4,
+    "charm_resistance_gurps": 2,
+    "corruption_on_acquisition": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade Core Rulebook",
+    "name": "Cold Hearted",
+    "sha256": "ce0337cd707f026bf07a0cb10aca00ca87b1a1d1f9a8807d0d8ee9ba10aeb1fb"
+   }
+  },
+  "gurps": {
+   "trait": "No Lust / Unfazeable (Seduction only) + Will +2 vs Sex Appeal and Diplomacy/Charm",
+   "points": 5,
+   "note": "Source +20 Willpower on Opposed Tests against Charm maps to +2 Will in GURPS. Acquisition inflicts 1 Corruption Point."
+  },
+  "basis": [
+   "Queue rank 81. Black Crusade Core Rulebook, PDF p. 121. Tier 1 talent; no prerequisite. Seduction automatically fails, +20 Willpower on Opposed Tests against Charm (+4 in 3.5e, +2 in GURPS), and acquisition grants 1 Corruption Point.",
+   "Tier 5 (baseline): entry-level Tier 1 talent with no prerequisite."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Cold Hearted": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "a870bf32299abbee9dd978e23a814d26bb62f1473036e2eca67f9a9e886e5f0e"
+  ],
+  "record": {
+   "name": "Cold Hearted",
+   "family": "wh40krp_talent",
+   "book": "Only War Core Rulebook",
+   "page": "142",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Immune to mundane seduction; Charm/Diplomacy persuasion attempts against the bearer increase difficulty by one step (+2 DC / +2 Will or Sense Motive resistance); acquisition grants 1 Insanity Point."
+   ],
+   "fields": {
+    "seduction_immune": true,
+    "charm_resistance_35": 2,
+    "charm_resistance_gurps": 1,
+    "insanity_on_acquisition": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Only War Core Rulebook",
+    "name": "Cold Hearted",
+    "sha256": "a870bf32299abbee9dd978e23a814d26bb62f1473036e2eca67f9a9e886e5f0e"
+   }
+  },
+  "gurps": {
+   "trait": "No Lust / Unfazeable (Seduction only) + Will +1 vs Sex Appeal and Diplomacy/Charm",
+   "points": 3,
+   "note": "GURPS Basic Set B164 (Quirk-level immunity to seduction) plus +1 Will vs social charm. Acquisition inflicts 1 Insanity Point."
+  },
+  "basis": [
+   "Queue rank 82. Only War Core Rulebook, PDF p. 142. Tier 1 talent; no prerequisite. Seduction automatically fails, Charm tests increase difficulty by one level (+2 in 3.5e, +1 in GURPS), and acquisition grants 1 Insanity Point.",
+   "Tier 5 (baseline): entry-level Tier 1 talent with no prerequisite."
+  ],
+  "omitted": []
+ }
+}

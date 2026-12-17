@@ -1,0 +1,634 @@
+{
+ "wh40krp_talent|Black Crusade Core Rulebook|Hardy": {
+  "sha256": [
+   "dc997c6615320b1cbf81fbeef0d9b6aae24024f97371aa67ba993a8248028f38"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Hardy": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "natural_healing_rate",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.hardy.healing"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Rapid Healing",
+   "points": 5,
+   "note": "GURPS Basic Set B79: +5 to HT rolls to recover HP naturally or under medical care."
+  },
+  "basis": [
+   "Queue rank 207. Black Crusade Core Rulebook, PDF p. 126. Tier 2 talent; prerequisite Toughness 40. Always recovers Damage as if Lightly Wounded during medical treatment or natural healing.",
+   "Tier 4 (competent): requires Toughness 40 and Tier 2 advancement.",
+   "3.5e PHB p. 146: doubles natural rest recovery rate (natural_healing_rate=2), matching the Autosanguine Lightly Wounded recovery convention."
+  ],
+  "omitted": [
+   "Medicae/Heal medical-treatment Lightly Wounded threshold distinction"
+  ]
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Hardy": {
+  "sha256": [
+   "e92f35e90b2ba9b4c42815cd9810faa7ebcfa0f48fe3a4df137df01a2d18eb38"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Hardy": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "natural_healing_rate",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.hardy.healing"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Rapid Healing",
+   "points": 5,
+   "note": "GURPS Basic Set B79: +5 to HT rolls to recover HP naturally or under medical care."
+  },
+  "basis": [
+   "Queue rank 208. Dark Heresy Core Rulebook, Codex PDF p. 112. Prerequisite T 40. Always heal as if Lightly Wounded.",
+   "Tier 4 (competent): requires Toughness 40.",
+   "3.5e PHB p. 146: doubles natural rest recovery rate (natural_healing_rate=2)."
+  ],
+  "omitted": [
+   "Medicae/Heal medical-treatment Lightly Wounded threshold distinction"
+  ]
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Hardy": {
+  "sha256": [
+   "21a04be0fb0c6c94c77be6dc723aa2da3dc87cce48296e9d6ef0b9d3fa488d19"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Hardy": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "natural_healing_rate",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.hardy.healing"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Rapid Healing",
+   "points": 5,
+   "note": "GURPS Basic Set B79: +5 to HT rolls to recover HP naturally or under medical care."
+  },
+  "basis": [
+   "Queue rank 209. Deathwatch Core Rulebook, Codex PDF p. 111. Prerequisite T 40. Always heal as if Lightly Damaged.",
+   "Tier 4 (competent): requires Toughness 40.",
+   "3.5e PHB p. 146: doubles natural rest recovery rate (natural_healing_rate=2)."
+  ],
+  "omitted": [
+   "Medicae/Heal medical-treatment Lightly Damaged threshold distinction"
+  ]
+ },
+ "wh40krp_talent|Only War Core Rulebook|Hardy": {
+  "sha256": [
+   "307686cd855971928a6b000604199048a9c6a2984e9e2ea62ec9b893568007d0"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Hardy": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "natural_healing_rate",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.hardy.healing"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Rapid Healing",
+   "points": 5,
+   "note": "GURPS Basic Set B79: +5 to HT rolls to recover HP naturally or under medical care."
+  },
+  "basis": [
+   "Queue rank 210. Only War Core Rulebook, PDF p. 146. Tier 2 talent; prerequisite Toughness 40. Always recovers Damage as if lightly wounded during medical treatment or natural healing.",
+   "Tier 4 (competent): requires Toughness 40 and Tier 2 advancement.",
+   "3.5e PHB p. 146: doubles natural rest recovery rate (natural_healing_rate=2)."
+  ],
+  "omitted": [
+   "Medicae/Heal medical-treatment Lightly Wounded threshold distinction"
+  ]
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Hardy": {
+  "sha256": [
+   "4ef5339c80133e3797f056aac7712200ed56b9a03ad7ec2b123501055a7ad069"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Hardy": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "natural_healing_rate",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.hardy.healing"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Rapid Healing",
+   "points": 5,
+   "note": "GURPS Basic Set B79: +5 to HT rolls to recover HP naturally or under medical care."
+  },
+  "basis": [
+   "Queue rank 211. Rogue Trader Core Rulebook, PDF p. 100. Prerequisite Toughness 40. Always recovers Damage as if Lightly Wounded during medical treatment or natural healing.",
+   "Tier 4 (competent): requires Toughness 40.",
+   "3.5e PHB p. 146: doubles natural rest recovery rate (natural_healing_rate=2)."
+  ],
+  "omitted": [
+   "Medicae/Heal medical-treatment Lightly Wounded threshold distinction"
+  ]
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Paranoia": {
+  "sha256": [
+   "4613050c6ceb20597c91771d4203fdeeed497a8e68c16d6143532ac44987e71d"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Paranoia": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "initiative",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.paranoia.initiative"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Danger Sense + Basic Speed +0.25",
+   "points": 20,
+   "note": "GURPS Basic Set B47 (Danger Sense [15] for GM secret threat roll) and B17 (Basic Speed +0.25 [5] for initiative edge)."
+  },
+  "basis": [
+   "Queue rank 354. Black Crusade Core Rulebook, PDF p. 130. Tier 2 talent; no prerequisite. +2 bonus on Initiative rolls, plus GM secret Perception test to notice hidden threats.",
+   "Tier 4 (competent): Tier 2 advancement talent.",
+   "3.5e: +2 untyped bonus on opening Initiative rolls."
+  ],
+  "omitted": [
+   "GM secret Perception/Spot/Listen roll to notice hidden threats"
+  ]
+ },
+ "wh40krp_talent|Only War Core Rulebook|Paranoia": {
+  "sha256": [
+   "323abf5210e684962100aa8eb3153bc1bcba339486dd86f6b5d9f92d46466429"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Paranoia": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "initiative",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.paranoia.initiative"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Danger Sense + Basic Speed +0.25",
+   "points": 20,
+   "note": "GURPS Basic Set B47 (Danger Sense [15] for GM secret threat roll) and B17 (Basic Speed +0.25 [5] for initiative edge)."
+  },
+  "basis": [
+   "Queue rank 355. Only War Core Rulebook, PDF p. 150. Tier 2 talent; no prerequisite. +2 bonus on Initiative rolls, plus GM secret Perception test to notice hidden threats.",
+   "Tier 4 (competent): Tier 2 advancement talent.",
+   "3.5e: +2 untyped bonus on opening Initiative rolls."
+  ],
+  "omitted": [
+   "GM secret Perception/Spot/Listen roll to notice hidden threats"
+  ]
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Paranoia": {
+  "sha256": [
+   "512cfc9fadfcdad01dccd708d86952b2aed323e87b5abf49ddab76e369c808a9"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Paranoia": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "initiative",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.paranoia.initiative"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Danger Sense + Basic Speed +0.25",
+   "points": 20,
+   "note": "GURPS Basic Set B47 (Danger Sense [15] for GM secret threat roll) and B17 (Basic Speed +0.25 [5] for initiative edge)."
+  },
+  "basis": [
+   "Queue rank 356. Rogue Trader Core Rulebook, PDF p. 104. No prerequisite. +2 bonus on Initiative rolls, plus GM secret Perception test to notice hidden threats.",
+   "Tier 4 (competent): matches Black Crusade and Only War Paranoia.",
+   "3.5e: +2 untyped bonus on opening Initiative rolls."
+  ],
+  "omitted": [
+   "GM secret Perception/Spot/Listen roll to notice hidden threats"
+  ]
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Light Sleeper": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "a489ea2ea5c8ce09d0e87361102c60a261863db7b1bfcd9a06476f9a9175d418"
+  ],
+  "record": {
+   "name": "Light Sleeper",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade Core Rulebook",
+   "page": "128",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "Always counts as awake, even while asleep, for Listen/Spot awareness checks and surprise."
+   ],
+   "fields": {
+    "awake_while_asleep": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade Core Rulebook",
+    "name": "Light Sleeper",
+    "sha256": "a489ea2ea5c8ce09d0e87361102c60a261863db7b1bfcd9a06476f9a9175d418"
+   }
+  },
+  "gurps": {
+   "trait": "Light Sleeper (Perk)",
+   "points": 1,
+   "note": "GURPS Power-Ups 2: Perks p. 17: no sleep penalty on Perception rolls to notice disturbances and wake instantly."
+  },
+  "basis": [
+   "Queue rank 278. Black Crusade Core Rulebook, PDF p. 128. Tier 1 talent; prerequisite Perception 30. Always assumed to be awake even when asleep for Awareness and surprise.",
+   "Tier 5 (baseline): entry-level Tier 1 talent."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Light Sleeper": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "1179945e56a63ca51401d746cb13712120a29e2bdbdb6f19afd4e690aee6f890"
+  ],
+  "record": {
+   "name": "Light Sleeper",
+   "family": "wh40krp_talent",
+   "book": "Dark Heresy Core Rulebook",
+   "page": "112",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "Always counts as awake, even while asleep, for Listen/Spot awareness checks and surprise."
+   ],
+   "fields": {
+    "awake_while_asleep": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Dark Heresy Core Rulebook",
+    "name": "Light Sleeper",
+    "sha256": "1179945e56a63ca51401d746cb13712120a29e2bdbdb6f19afd4e690aee6f890"
+   }
+  },
+  "gurps": {
+   "trait": "Light Sleeper (Perk)",
+   "points": 1,
+   "note": "GURPS Power-Ups 2: Perks p. 17: no sleep penalty on Perception rolls to notice disturbances and wake instantly."
+  },
+  "basis": [
+   "Queue rank 279. Dark Heresy Core Rulebook, Codex PDF p. 112. Prerequisite Per 30. Count as awake even when asleep.",
+   "Tier 5 (baseline): entry-level awareness talent."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Deathwatch Core Rulebook|Light Sleeper": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "05f39e6d258f8a8557fa5e0862dbb7f012b2a4bf0e98f8dc7e95dc52f7ca24ad"
+  ],
+  "record": {
+   "name": "Light Sleeper",
+   "family": "wh40krp_talent",
+   "book": "Deathwatch Core Rulebook",
+   "page": "111",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "Always counts as awake, even while asleep, for Listen/Spot awareness checks and surprise."
+   ],
+   "fields": {
+    "awake_while_asleep": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Deathwatch Core Rulebook",
+    "name": "Light Sleeper",
+    "sha256": "05f39e6d258f8a8557fa5e0862dbb7f012b2a4bf0e98f8dc7e95dc52f7ca24ad"
+   }
+  },
+  "gurps": {
+   "trait": "Light Sleeper (Perk)",
+   "points": 1,
+   "note": "GURPS Power-Ups 2: Perks p. 17: no sleep penalty on Perception rolls to notice disturbances and wake instantly."
+  },
+  "basis": [
+   "Queue rank 280. Deathwatch Core Rulebook, Codex PDF p. 111. Prerequisite Per 30. Count as awake even when asleep.",
+   "Tier 5 (baseline): entry-level awareness talent."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Light Sleeper": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "fc1f3fc29d6557896687af7f36491735c3d7f1ae6ff3af12cba0404622c52fef"
+  ],
+  "record": {
+   "name": "Light Sleeper",
+   "family": "wh40krp_talent",
+   "book": "Only War Core Rulebook",
+   "page": "148",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "Always counts as awake, even while asleep, for Listen/Spot awareness checks and surprise."
+   ],
+   "fields": {
+    "awake_while_asleep": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Only War Core Rulebook",
+    "name": "Light Sleeper",
+    "sha256": "fc1f3fc29d6557896687af7f36491735c3d7f1ae6ff3af12cba0404622c52fef"
+   }
+  },
+  "gurps": {
+   "trait": "Light Sleeper (Perk)",
+   "points": 1,
+   "note": "GURPS Power-Ups 2: Perks p. 17: no sleep penalty on Perception rolls to notice disturbances and wake instantly."
+  },
+  "basis": [
+   "Queue rank 281. Only War Core Rulebook, PDF p. 148. Tier 1 talent; prerequisite Perception 30. Always assumed to be awake even when asleep for Awareness and surprise.",
+   "Tier 5 (baseline): entry-level Tier 1 talent."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Light Sleeper": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "4e1d4058b6605bfb499a9ed0d041f3b5e1b944d8ada26e58adec1ceae2998749"
+  ],
+  "record": {
+   "name": "Light Sleeper",
+   "family": "wh40krp_talent",
+   "book": "Rogue Trader Core Rulebook",
+   "page": "102",
+   "edition": "35",
+   "category": "sensory",
+   "verdict": [
+    "Always counts as awake, even while asleep, for Listen/Spot awareness checks and surprise."
+   ],
+   "fields": {
+    "awake_while_asleep": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Rogue Trader Core Rulebook",
+    "name": "Light Sleeper",
+    "sha256": "4e1d4058b6605bfb499a9ed0d041f3b5e1b944d8ada26e58adec1ceae2998749"
+   }
+  },
+  "gurps": {
+   "trait": "Light Sleeper (Perk)",
+   "points": 1,
+   "note": "GURPS Power-Ups 2: Perks p. 17: no sleep penalty on Perception rolls to notice disturbances and wake instantly."
+  },
+  "basis": [
+   "Queue rank 282. Rogue Trader Core Rulebook, PDF p. 102. Prerequisite Perception 30. Always assumed to be awake even when asleep for Awareness and surprise.",
+   "Tier 5 (baseline): entry-level awareness talent."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Black Crusade Core Rulebook|Jaded": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "f06c0fc2b4b408eddef23ea214aee19a4e20aff0ba6ab3e1293b849917b9aec4"
+  ],
+  "record": {
+   "name": "Jaded",
+   "family": "wh40krp_talent",
+   "book": "Black Crusade Core Rulebook",
+   "page": "127",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Mundane horrors (dead bodies, ordinary gore, non-warp xenos) never trigger Fear tests or Insanity Points; daemonic and warp horrors affect the character normally."
+   ],
+   "fields": {
+    "mundane_horror_immune": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Black Crusade Core Rulebook",
+    "name": "Jaded",
+    "sha256": "f06c0fc2b4b408eddef23ea214aee19a4e20aff0ba6ab3e1293b849917b9aec4"
+   }
+  },
+  "gurps": {
+   "trait": "Fearlessness 2 (Mundane horrors only, -20%)",
+   "points": 4,
+   "note": "GURPS Basic Set B55: +2 to Fright Checks against mundane gore, corpses, and non-supernatural shocks; no effect against Warp/supernatural Terror."
+  },
+  "basis": [
+   "Queue rank 256. Black Crusade Core Rulebook, PDF p. 127. Tier 1 talent; prerequisite Willpower 30. Mundane horrors never trigger Fear or Insanity.",
+   "Tier 5 (baseline): entry-level Tier 1 talent."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Dark Heresy Core Rulebook|Jaded": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "74cea3426b5ce716658251d24c6aa393e0b6ebb79eafe7b44afc41b087dd9d9c"
+  ],
+  "record": {
+   "name": "Jaded",
+   "family": "wh40krp_talent",
+   "book": "Dark Heresy Core Rulebook",
+   "page": "112",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Never gain Insanity Points or suffer Fear from ordinary/mundane horrors; warp and daemonic horrors affect the character normally."
+   ],
+   "fields": {
+    "mundane_horror_immune": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Dark Heresy Core Rulebook",
+    "name": "Jaded",
+    "sha256": "74cea3426b5ce716658251d24c6aa393e0b6ebb79eafe7b44afc41b087dd9d9c"
+   }
+  },
+  "gurps": {
+   "trait": "Fearlessness 2 (Mundane horrors only, -20%)",
+   "points": 4,
+   "note": "GURPS Basic Set B55: +2 to Fright Checks against mundane gore, corpses, and non-supernatural shocks; no effect against Warp/supernatural Terror."
+  },
+  "basis": [
+   "Queue rank 257. Dark Heresy Core Rulebook, Codex PDF p. 112. Prerequisite WP 30. Never gain Insanity Points from ordinary horrors.",
+   "Tier 5 (baseline): entry-level talent."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Only War Core Rulebook|Jaded": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "48633d129b5a8c82d90a2420d80b6c4069c7f72d19125366d39cae219402e6b2"
+  ],
+  "record": {
+   "name": "Jaded",
+   "family": "wh40krp_talent",
+   "book": "Only War Core Rulebook",
+   "page": "147",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Mundane horrors never trigger Fear tests or Insanity Points; warp and daemonic horrors affect the character normally."
+   ],
+   "fields": {
+    "mundane_horror_immune": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Only War Core Rulebook",
+    "name": "Jaded",
+    "sha256": "48633d129b5a8c82d90a2420d80b6c4069c7f72d19125366d39cae219402e6b2"
+   }
+  },
+  "gurps": {
+   "trait": "Fearlessness 2 (Mundane horrors only, -20%)",
+   "points": 4,
+   "note": "GURPS Basic Set B55: +2 to Fright Checks against mundane gore, corpses, and non-supernatural shocks; no effect against Warp/supernatural Terror."
+  },
+  "basis": [
+   "Queue rank 258. Only War Core Rulebook, PDF p. 147. Tier 1 talent; prerequisite Willpower 40. Mundane horrors never trigger Fear or Insanity.",
+   "Tier 5 (baseline): entry-level Tier 1 talent."
+  ],
+  "omitted": []
+ },
+ "wh40krp_talent|Rogue Trader Core Rulebook|Jaded": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "727594f2de09e07ebd9f9da5eb5837dbb804035301c6b67fdb7b98edfac8ea27"
+  ],
+  "record": {
+   "name": "Jaded",
+   "family": "wh40krp_talent",
+   "book": "Rogue Trader Core Rulebook",
+   "page": "101",
+   "edition": "35",
+   "category": "social",
+   "verdict": [
+    "Outrageous mundane horrors (dead bodies, non-warp xenos) never trigger Fear tests or Insanity Points; warp and daemonic horrors affect the character normally."
+   ],
+   "fields": {
+    "mundane_horror_immune": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_talent",
+    "book": "Rogue Trader Core Rulebook",
+    "name": "Jaded",
+    "sha256": "727594f2de09e07ebd9f9da5eb5837dbb804035301c6b67fdb7b98edfac8ea27"
+   }
+  },
+  "gurps": {
+   "trait": "Fearlessness 2 (Mundane horrors only, -20%)",
+   "points": 4,
+   "note": "GURPS Basic Set B55: +2 to Fright Checks against mundane gore, corpses, and non-supernatural shocks; no effect against Warp/supernatural Terror."
+  },
+  "basis": [
+   "Queue rank 259. Rogue Trader Core Rulebook, PDF p. 101. Prerequisite Willpower 30. Outrageous mundane horrors never trigger Fear or Insanity.",
+   "Tier 5 (baseline): entry-level talent."
+  ],
+  "omitted": []
+ }
+}

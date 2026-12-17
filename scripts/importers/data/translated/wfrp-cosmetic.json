@@ -1,0 +1,437 @@
+{
+ "wfrp_mutation|WFRP: Tome of Corruption|Bizarre Coloration": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "d910286b492532c9e029019cafced2ea51664b306fab162dc34639852d1b41b9",
+   "133967ff891212abe1ef6db71f26878c86fea65f104970b7bed95111b4dde2df",
+   "ffbd18e70215461e33d966d050c66dedbaf2d7e73c7f17477019de13f712c631",
+   "e9d35ba8cc3e61056a1ad09fb1c51fef6644659f0b3832fc55dc1227143bc659",
+   "4930abf902e62a115018fe97681e2d7777bc36eb3ceade4e70a12745a1d035d8"
+  ],
+  "record": {
+   "name": "Bizarre Coloration",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "31",
+   "category": "descriptive",
+   "verdict": [
+    "The affected skin becomes an unusual colour. Roll again for every acquisition."
+   ],
+   "fields": {
+    "roll": "1d100 separately for affected area and colour",
+    "area": "01–10 face or head; 11–20 torso; 21–30 left arm; 31–40 right arm; 41–50 left leg; 51–60 right leg; 61–70 whole body; 71–80 GM chooses an extremity; 81–90 roll twice; 91–100 roll three times.",
+    "colour": "Percentile bands of ten, in order: white, brown, red, yellow, blue, green, orange, purple, grey, black.",
+    "fear_points": 0,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Bizarre Coloration",
+    "sha256": "d910286b492532c9e029019cafced2ea51664b306fab162dc34639852d1b41b9"
+   }
+  },
+  "omitted": [],
+  "gurps": {
+   "points": 0,
+   "type": "feature",
+   "appearance": "The affected skin becomes an unusual colour. Roll again for every acquisition.",
+   "particulars": {
+    "roll": "1d100 separately for affected area and colour",
+    "area": "01–10 face or head; 11–20 torso; 21–30 left arm; 31–40 right arm; 41–50 left leg; 51–60 right leg; 61–70 whole body; 71–80 GM chooses an extremity; 81–90 roll twice; 91–100 roll three times.",
+    "colour": "Percentile bands of ten, in order: white, brown, red, yellow, blue, green, orange, purple, grey, black."
+   }
+  },
+  "basis": [
+   "Tome of Corruption p. 31: Tier 6 cosmetic mutation, repeatable, Fear 0.",
+   "Tome of Corruption p. 32: percentile appearance table. Retain its distribution in both target systems.",
+   "3.5e: permanent description. GURPS 4e: 0-point feature. Handle situational disguise in context without a fixed modifier.",
+   "Table 3-1: Mutations, export p. 30, roll 161–165, SHA-256 d910286b492532c9e029019cafced2ea51664b306fab162dc34639852d1b41b9.",
+   "Table 3-2: Mutations of Khorne, export p. 39, roll 08–09, SHA-256 133967ff891212abe1ef6db71f26878c86fea65f104970b7bed95111b4dde2df.",
+   "Table 3-3: Mutations of Nurgle, export p. 41, roll 07, SHA-256 ffbd18e70215461e33d966d050c66dedbaf2d7e73c7f17477019de13f712c631.",
+   "Table 3-4: Mutations of Slaanesh, export p. 47, roll 15–16, SHA-256 e9d35ba8cc3e61056a1ad09fb1c51fef6644659f0b3832fc55dc1227143bc659.",
+   "Table 3-5: Mutations of Tzeentch, export p. 57, roll 10, SHA-256 4930abf902e62a115018fe97681e2d7777bc36eb3ceade4e70a12745a1d035d8."
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Brightly Patterned Skin": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "452cf92589b872e142e2d472543048df44adc0a5ec6288b5f5c98f33b9bc4fc2",
+   "80327a4df1fc08d2b5056f6a32b9ee50e66992d4688bfd0df0e585823044461b"
+  ],
+  "record": {
+   "name": "Brightly Patterned Skin",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "32",
+   "category": "descriptive",
+   "verdict": [
+    "Glowing marks form patterns on the skin. Camouflage-like markings give no concealment benefit."
+   ],
+   "fields": {
+    "roll": "1d100 for pattern",
+    "pattern": "01–10 one-colour spots; 11–20 multicoloured dots; 21–30 squares; 31–40 dark zebra stripes; 41–50 coloured diamonds; 51–60 zigzags; 61–70 tiger stripes; 71–80 camouflage-like; 81–90 left and right halves clash; 91–93 front or underside contrasts with back.",
+    "multiple_patterns": "94–96 take two; 97–99 take three; 100 take four. In all three cases ignore further rolls of 94 or higher.",
+    "palette": "Khorne: black, red, brass. Slaanesh: pastels. Nurgle: sickly hues. Tzeentch: Bizarre Coloration colour table. Unaligned: GM choice.",
+    "fear_points": 0,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Brightly Patterned Skin",
+    "sha256": "452cf92589b872e142e2d472543048df44adc0a5ec6288b5f5c98f33b9bc4fc2"
+   }
+  },
+  "omitted": [],
+  "gurps": {
+   "points": 0,
+   "type": "feature",
+   "appearance": "Glowing marks form patterns on the skin. Camouflage-like markings give no concealment benefit.",
+   "particulars": {
+    "roll": "1d100 for pattern",
+    "pattern": "01–10 one-colour spots; 11–20 multicoloured dots; 21–30 squares; 31–40 dark zebra stripes; 41–50 coloured diamonds; 51–60 zigzags; 61–70 tiger stripes; 71–80 camouflage-like; 81–90 left and right halves clash; 91–93 front or underside contrasts with back.",
+    "multiple_patterns": "94–96 take two; 97–99 take three; 100 take four. In all three cases ignore further rolls of 94 or higher.",
+    "palette": "Khorne: black, red, brass. Slaanesh: pastels. Nurgle: sickly hues. Tzeentch: Bizarre Coloration colour table. Unaligned: GM choice."
+   }
+  },
+  "basis": [
+   "Tome of Corruption p. 32: Tier 6 cosmetic mutation, repeatable, Fear 0.",
+   "Tome of Corruption p. 34: percentile appearance table. Retain its distribution in both target systems.",
+   "3.5e: permanent description. GURPS 4e: 0-point feature. Handle situational disguise in context without a fixed modifier.",
+   "Table 3-1: Mutations, export p. 30, roll 191–195, SHA-256 452cf92589b872e142e2d472543048df44adc0a5ec6288b5f5c98f33b9bc4fc2.",
+   "Table 3-4: Mutations of Slaanesh, export p. 47, roll 17–18, SHA-256 80327a4df1fc08d2b5056f6a32b9ee50e66992d4688bfd0df0e585823044461b."
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Fingers or Toes": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "92db52771cfd8f20afb11caad851b594e5461cadf9816399066f1ca873f37a09",
+   "c48540b055e1182739cdb03c27f5eb23932827cecc288a8b4799e185d9bf9514",
+   "92006c8d8f87da52d5a31c7f7818397128278bc819e27a1f6afa0a27f57d5b59",
+   "cdbb258985db095802244931807bc208d8f9d49be4a12af62a16b47196b715cc",
+   "d5f31f7b38147f3212de02939d67ba688b30cedcb9e5bc9db0e9fb039fe6806a"
+  ],
+  "record": {
+   "name": "Extra Fingers or Toes",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "37",
+   "category": "descriptive",
+   "verdict": [
+    "Additional digits on the affected extremities; refit gloves or footwear."
+   ],
+   "fields": {
+    "digits_per_extremity": "1d10",
+    "location_die": "1d100",
+    "locations": "01–20 left hand; 21–40 right hand; 41–45 both hands; 46–65 left foot; 66–85 right foot; 86–90 both feet; 91–95 one hand and one foot; 96–100 all four.",
+    "fear_points": 0,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Extra Fingers or Toes",
+    "sha256": "92db52771cfd8f20afb11caad851b594e5461cadf9816399066f1ca873f37a09"
+   }
+  },
+  "basis": [
+   "Tome of Corruption, p. 37: Tier 6 cosmetic mutation, single, Fear 0.",
+   "3.5e: permanent descriptive trait; carries no combat bonus, penalty, action, save or resource cost.",
+   "GURPS 4e: 0-point feature; no advantage or disadvantage is granted by this record.",
+   "Table 3-1: Mutations, export p. 30, roll 331–335, SHA-256 92db52771cfd8f20afb11caad851b594e5461cadf9816399066f1ca873f37a09.",
+   "Table 3-2: Mutations of Khorne, export p. 39, roll 17, SHA-256 c48540b055e1182739cdb03c27f5eb23932827cecc288a8b4799e185d9bf9514.",
+   "Table 3-3: Mutations of Nurgle, export p. 41, roll 22, SHA-256 92006c8d8f87da52d5a31c7f7818397128278bc819e27a1f6afa0a27f57d5b59.",
+   "Table 3-4: Mutations of Slaanesh, export p. 47, roll 28, SHA-256 cdbb258985db095802244931807bc208d8f9d49be4a12af62a16b47196b715cc.",
+   "Table 3-5: Mutations of Tzeentch, export p. 57, roll 23, SHA-256 d5f31f7b38147f3212de02939d67ba688b30cedcb9e5bc9db0e9fb039fe6806a.",
+   "The affected-extremity table is printed immediately after the description on pp. 37–38; roll for the digit count separately on each affected extremity."
+  ],
+  "omitted": [],
+  "gurps": {
+   "points": 0,
+   "type": "feature",
+   "appearance": "Additional digits on the affected extremities; refit gloves or footwear.",
+   "particulars": {
+    "digits_per_extremity": "1d10",
+    "location_die": "1d100",
+    "locations": "01–20 left hand; 21–40 right hand; 41–45 both hands; 46–65 left foot; 66–85 right foot; 86–90 both feet; 91–95 one hand and one foot; 96–100 all four."
+   }
+  }
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Feathered Hide": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "8a9c70179dbcf8648a09c20bb7c036aa6b55e91ea10db28e82441500fca6cbb4",
+   "e9bec378436fb11aab9f85bcdf29f52d5a952028751fae6de42273bb56c9c817"
+  ],
+  "record": {
+   "name": "Feathered Hide",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "38",
+   "category": "descriptive",
+   "verdict": [
+    "Feathers and loose skin from the arms to the sides."
+   ],
+   "fields": {
+    "flight": false,
+    "natural_armour": 0,
+    "fear_points": 0,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Feathered Hide",
+    "sha256": "8a9c70179dbcf8648a09c20bb7c036aa6b55e91ea10db28e82441500fca6cbb4"
+   }
+  },
+  "basis": [
+   "Tome of Corruption, p. 38: Tier 6 cosmetic mutation, single, Fear 0.",
+   "3.5e: permanent descriptive trait; carries no combat bonus, penalty, action, save or resource cost.",
+   "GURPS 4e: 0-point feature; no advantage or disadvantage is granted by this record.",
+   "Table 3-1: Mutations, export p. 30, roll 371–375, SHA-256 8a9c70179dbcf8648a09c20bb7c036aa6b55e91ea10db28e82441500fca6cbb4.",
+   "Table 3-5: Mutations of Tzeentch, export p. 57, roll 30–31, SHA-256 e9bec378436fb11aab9f85bcdf29f52d5a952028751fae6de42273bb56c9c817."
+  ],
+  "omitted": [],
+  "gurps": {
+   "points": 0,
+   "type": "feature",
+   "appearance": "Feathers and loose skin from the arms to the sides.",
+   "particulars": {
+    "flight": false,
+    "natural_armour": 0
+   }
+  }
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Fur": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "c36e3a938b4190e356db875cc55c863bb951107c59ec65d93300329e4b00aa49",
+   "8843e9754afa03a778ff14498300115ca77f2514c80bc10e7f68b280766c7b31"
+  ],
+  "record": {
+   "name": "Fur",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "40",
+   "category": "descriptive",
+   "verdict": [
+    "Short fur, discomfort in clothes and an occasional purr."
+   ],
+   "fields": {
+    "natural_armour": 0,
+    "fear_points": 0,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Fur",
+    "sha256": "c36e3a938b4190e356db875cc55c863bb951107c59ec65d93300329e4b00aa49"
+   }
+  },
+  "basis": [
+   "Tome of Corruption, p. 40: Tier 6 cosmetic mutation, single, Fear 0.",
+   "3.5e: permanent descriptive trait; carries no combat bonus, penalty, action, save or resource cost.",
+   "GURPS 4e: 0-point feature; no advantage or disadvantage is granted by this record.",
+   "Table 3-1: Mutations, export p. 30, roll 406–410, SHA-256 c36e3a938b4190e356db875cc55c863bb951107c59ec65d93300329e4b00aa49.",
+   "Table 3-5: Mutations of Tzeentch, export p. 57, roll 32, SHA-256 8843e9754afa03a778ff14498300115ca77f2514c80bc10e7f68b280766c7b31."
+  ],
+  "omitted": [],
+  "gurps": {
+   "points": 0,
+   "type": "feature",
+   "appearance": "Short fur, discomfort in clothes and an occasional purr.",
+   "particulars": {
+    "natural_armour": 0
+   }
+  }
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Head Crest": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "539a04de45f1d74aaa0c37cf4322b38726379b41a2f2f2130469d816a289caf9",
+   "5be3fbe00200ac5e86dbb4debf168004d1bedd3d4d107413982b9b3dba828dfb"
+  ],
+  "record": {
+   "name": "Head Crest",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "40",
+   "category": "descriptive",
+   "verdict": [
+    "Bony crest on the head."
+   ],
+   "fields": {
+    "natural_armour": 0,
+    "fear_points": 0,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Head Crest",
+    "sha256": "539a04de45f1d74aaa0c37cf4322b38726379b41a2f2f2130469d816a289caf9"
+   }
+  },
+  "basis": [
+   "Tome of Corruption, p. 40: Tier 6 cosmetic mutation, single, Fear 0.",
+   "3.5e: permanent descriptive trait; carries no combat bonus, penalty, action, save or resource cost.",
+   "GURPS 4e: 0-point feature; no advantage or disadvantage is granted by this record.",
+   "Table 3-1: Mutations, export p. 30, roll 421–425, SHA-256 539a04de45f1d74aaa0c37cf4322b38726379b41a2f2f2130469d816a289caf9.",
+   "Table 3-4: Mutations of Slaanesh, export p. 47, roll 34, SHA-256 5be3fbe00200ac5e86dbb4debf168004d1bedd3d4d107413982b9b3dba828dfb."
+  ],
+  "omitted": [],
+  "gurps": {
+   "points": 0,
+   "type": "feature",
+   "appearance": "Bony crest on the head.",
+   "particulars": {
+    "natural_armour": 0
+   }
+  }
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Minor Cosmetic Change": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "27cec313a93f338d1cfac71c1efe1aae145846e666fb7bb23c0de2ded9e7d8df",
+   "8e70f4d165ef496e1bd0b2a83eb8c670b5945d7cb9fbc2442c86e3ef36ac2f12",
+   "34a8a01b9969d7dc0adc9854ec959bbd8e69ed79af80d7a6c492f6496bfdfce3",
+   "34a8a01b9969d7dc0adc9854ec959bbd8e69ed79af80d7a6c492f6496bfdfce3",
+   "34a8a01b9969d7dc0adc9854ec959bbd8e69ed79af80d7a6c492f6496bfdfce3"
+  ],
+  "record": {
+   "name": "Minor Cosmetic Change",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "56",
+   "category": "descriptive",
+   "verdict": [
+    "Minor physical alterations chosen at each acquisition."
+   ],
+   "fields": {
+    "appearance_penalty": 0,
+    "fear_points": 0,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Minor Cosmetic Change",
+    "sha256": "27cec313a93f338d1cfac71c1efe1aae145846e666fb7bb23c0de2ded9e7d8df"
+   }
+  },
+  "basis": [
+   "Tome of Corruption, p. 56: Tier 6 cosmetic mutation, multiple, Fear 0.",
+   "3.5e: permanent descriptive trait; carries no combat bonus, penalty, action, save or resource cost.",
+   "GURPS 4e: 0-point feature; no advantage or disadvantage is granted by this record.",
+   "Table 3-1: Mutations, export p. 31, roll 981–985, SHA-256 27cec313a93f338d1cfac71c1efe1aae145846e666fb7bb23c0de2ded9e7d8df.",
+   "Table 3-2: Mutations of Khorne, export p. 39, roll 90–92, SHA-256 8e70f4d165ef496e1bd0b2a83eb8c670b5945d7cb9fbc2442c86e3ef36ac2f12.",
+   "Table 3-3: Mutations of Nurgle, export p. 41, roll 91–92, SHA-256 34a8a01b9969d7dc0adc9854ec959bbd8e69ed79af80d7a6c492f6496bfdfce3.",
+   "Table 3-4: Mutations of Slaanesh, export p. 47, roll 91–92, SHA-256 34a8a01b9969d7dc0adc9854ec959bbd8e69ed79af80d7a6c492f6496bfdfce3.",
+   "Table 3-5: Mutations of Tzeentch, export p. 57, roll 91–92, SHA-256 34a8a01b9969d7dc0adc9854ec959bbd8e69ed79af80d7a6c492f6496bfdfce3."
+  ],
+  "omitted": [],
+  "gurps": {
+   "points": 0,
+   "type": "feature",
+   "appearance": "Minor physical alterations chosen at each acquisition.",
+   "particulars": {
+    "appearance_penalty": 0
+   }
+  }
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Uncanny Resemblance": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "adf455ecd58df55f1186f8d3d1407a29ee8b32783a75237a16fe87b877628346",
+   "31a9855a3ca29c73322b8b1315627f849405d2d1f12b73e4755ec0216844b0fb"
+  ],
+  "record": {
+   "name": "Uncanny Resemblance",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "53",
+   "category": "descriptive",
+   "verdict": [
+    "The face resembles a prominent person selected by the GM."
+   ],
+   "fields": {
+    "subject": "GM selection",
+    "fear_points": 0,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Uncanny Resemblance",
+    "sha256": "adf455ecd58df55f1186f8d3d1407a29ee8b32783a75237a16fe87b877628346"
+   }
+  },
+  "basis": [
+   "Tome of Corruption, p. 53: Tier 6 cosmetic mutation, single, Fear 0.",
+   "3.5e: permanent descriptive trait; carries no combat bonus, penalty, action, save or resource cost.",
+   "GURPS 4e: 0-point feature; no advantage or disadvantage is granted by this record.",
+   "Table 3-1: Mutations, export p. 31, roll 901–905, SHA-256 adf455ecd58df55f1186f8d3d1407a29ee8b32783a75237a16fe87b877628346.",
+   "Table 3-4: Mutations of Slaanesh, export p. 47, roll 86, SHA-256 31a9855a3ca29c73322b8b1315627f849405d2d1f12b73e4755ec0216844b0fb."
+  ],
+  "omitted": [],
+  "gurps": {
+   "points": 0,
+   "type": "feature",
+   "appearance": "The face resembles a prominent person selected by the GM.",
+   "particulars": {
+    "subject": "GM selection"
+   }
+  }
+ }
+}

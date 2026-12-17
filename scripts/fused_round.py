@@ -100,7 +100,7 @@ import re
 from dataclasses import dataclass, field, asdict
 from typing import Optional, List, Dict, Any
 
-if sys.platform == "win32":          # cp1252 consoles choke on box glyphs
+if sys.platform == "win32" and hasattr(sys.stdout, "reconfigure"):          # cp1252 consoles choke on box glyphs
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # ============================================================================
@@ -308,12 +308,16 @@ def attack_roll(raw, modifier, ac, threat_range, critical_immune, natural):
 
 
 def typed_damage(raw, resistance):
-    """Damage of one kind after resistance; ``"immune"`` blocks it."""
+    """Apply flat resistance before a sourced half-damage rule. Immunity blocks the packet."""
     backend = _transition_backend.get()
     immune = resistance == "immune"
+    half = isinstance(resistance, dict) and resistance["half"]
+    flat = resistance["flat"] if half else (0 if immune else resistance)
     if backend:
-        return backend("typed_damage", raw=raw, resistance=0 if immune else resistance, immune=immune)
-    return 0 if immune else max(0, raw - resistance)
+        applied = backend("typed_damage", raw=raw, resistance=flat, immune=immune)
+    else:
+        applied = 0 if immune else max(0, raw - flat)
+    return applied // 2 if half else applied
 
 
 def armor_damage(raw, dr, ignores_armor, multiplier):
@@ -622,6 +626,7 @@ class StrikeHooks:
     extra_weapon_damage: Any = None
     nonlethal_base: bool = False
     nonlethal_fury: bool = False
+    ambush: bool = False
     # Set by resolve_strike before the riders hook (abilities CRIT_RIDERS).
     confirmed_crit: bool = False
 
@@ -755,6 +760,11 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         dmg_total, dmg_rolls = hooks.damage(dmg_total, dmg_rolls)
         if dmg_total is None:
             return dict(entry,result="resisted",damage_dealt=0)
+        if hooks.ambush:
+            bonus = min(4, max(0, (d20_total - ac - 2) // 4))
+            if bonus:
+                entry["ambush_damage"] = bonus
+                dmg_total += bonus
 
     mighty_blow = TALENT_STRIKE_MIGHTY_BLOW in attacker.talents
     if mighty_blow:

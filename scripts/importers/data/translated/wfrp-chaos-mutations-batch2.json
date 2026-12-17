@@ -1,0 +1,4277 @@
+{
+ "wfrp_mutation|WFRP: Night's Dark Masters -- Lost Bloodlines|Call Sandstorm": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "fa83f6ea808f9617d7d3a191177248316abc423f5afa075499f7096ed8def42c"
+  ],
+  "record": {
+   "name": "Call Sandstorm",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Night's Dark Masters -- Lost Bloodlines",
+   "page": "8",
+   "category": "utility",
+   "verdict": [
+    "WFRP Call Sandstorm (WFRP: Night's Dark Masters -- Lost Bloodlines, pp. 8): Chaos Reward/Gift or Blood Gift; applies characteristic modifier, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Night's Dark Masters -- Lost Bloodlines",
+    "name": "Call Sandstorm",
+    "sha256": "fa83f6ea808f9617d7d3a191177248316abc423f5afa075499f7096ed8def42c"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Call Sandstorm",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Call Sandstorm): characteristic modifier, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 99. WFRP: Night's Dark Masters -- Lost Bloodlines, PDF p. 8. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Changing of the Ways": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "31d6f49ffac5d6ee8bee2068efa5994abf66db10fb9aa080a82a6f32ee5da982"
+  ],
+  "record": {
+   "name": "Changing of the Ways",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "177",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Changing of the Ways (WFRP: Tome of Corruption, pp. 177): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Changing of the Ways",
+    "sha256": "31d6f49ffac5d6ee8bee2068efa5994abf66db10fb9aa080a82a6f32ee5da982"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Changing of the Ways",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Changing of the Ways): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 101. WFRP: Tome of Corruption, PDF p. 177. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Armour": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "00e00e85e20fa214c9d6666ea41df248684a9e7391641e69f7842fde6c142824"
+  ],
+  "record": {
+   "name": "Chaos Armour",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "169",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Chaos Armour (WFRP: Tome of Corruption, pp. 169): Chaos Reward/Gift or Blood Gift; applies armour/toughness adjustment, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Chaos Armour",
+    "sha256": "00e00e85e20fa214c9d6666ea41df248684a9e7391641e69f7842fde6c142824"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Chaos Armour",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Chaos Armour): armour/toughness adjustment, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 102. WFRP: Tome of Corruption, PDF p. 169. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific armour/toughness adjustment, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Hounds": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "a1234d5202cce578865fc92df90dc042cfec29789917f9fd92535983155978ce"
+  ],
+  "record": {
+   "name": "Chaos Hounds",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "169",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Chaos Hounds (WFRP: Tome of Corruption, pp. 169): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Chaos Hounds",
+    "sha256": "a1234d5202cce578865fc92df90dc042cfec29789917f9fd92535983155978ce"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Chaos Hounds",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Chaos Hounds): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 103. WFRP: Tome of Corruption, PDF p. 169. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Mutation": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "096446f67dab21cb01f2cd6e108c0e684440c1d72de5be810905b9a74a37e6f6",
+   "bff0d82d95643304815e9c748c82034fa0c64ad3358190132c0adeaaf5850ddd",
+   "40b3e03254b287e7fd9c9de33c4f25d77787c7216f498773377f7212f6363fb4",
+   "cfb1cf4812aa9b372a6541be0c8f098887ede8353911d2277edc123271708b3c",
+   "b971c2dfee919da956fb1b8235215b61628926af9d9dc938a359c8e1bca08ef1"
+  ],
+  "record": {
+   "name": "Chaos Mutation",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "169",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Chaos Mutation (WFRP: Tome of Corruption, pp. 169, 172, 174, 175, 177): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 5,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Chaos Mutation",
+    "sha256": "096446f67dab21cb01f2cd6e108c0e684440c1d72de5be810905b9a74a37e6f6"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Chaos Mutation",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Chaos Mutation): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 104. WFRP: Tome of Corruption, PDF p. 169, 172, 174, 175, 177. Retains all 5 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Organ": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "1321d75045e71b7112c0e27b100e9dea3a8c3c89be73bd9ad89c3f6a4c2af39d",
+   "1d1efbb3533aab206f0c322bb95ee6d2ecc381352840502de9ba132d4b260814"
+  ],
+  "record": {
+   "name": "Chaos Organ",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Chaos Organ (WFRP: Tome of Corruption, pp. 30, 41): Fear 0 (no Fear), multiple acquisition; applies characteristic modifier, talent grant/interaction, armour/toughness adjustment, natural weapon or combat attack in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Chaos Organ",
+    "sha256": "1321d75045e71b7112c0e27b100e9dea3a8c3c89be73bd9ad89c3f6a4c2af39d"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Chaos Organ",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Chaos Organ): characteristic modifier, talent grant/interaction, armour/toughness adjustment, natural weapon or combat attack; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 105. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, talent grant/interaction, armour/toughness adjustment, natural weapon or combat attack mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Spawn": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "44903a5024b8c40fc6efac8457c3baed606a1bacc8708ae8f2e226e43575dc71",
+   "bbd2bab487a3f4c512dba1d1575f43bb60df84812988333b5ff50d5068e9ed57"
+  ],
+  "record": {
+   "name": "Chaos Spawn",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Chaos Spawn (WFRP: Tome of Corruption, pp. 30, 169): Chaos Reward/Gift or Blood Gift; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Chaos Spawn",
+    "sha256": "44903a5024b8c40fc6efac8457c3baed606a1bacc8708ae8f2e226e43575dc71"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Chaos Spawn",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Chaos Spawn): physical/supernatural mutation feature; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 106. WFRP: Tome of Corruption, PDF p. 30, 169. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Steed": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "447a82afe208fe2524c1c8eff459ffa854438df36c29ab68b849613cedf0f87f"
+  ],
+  "record": {
+   "name": "Chaos Steed",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "169",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Chaos Steed (WFRP: Tome of Corruption, pp. 169): Chaos Reward/Gift or Blood Gift; applies natural weapon or combat attack, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Chaos Steed",
+    "sha256": "447a82afe208fe2524c1c8eff459ffa854438df36c29ab68b849613cedf0f87f"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Chaos Steed",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Chaos Steed): natural weapon or combat attack, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 107. WFRP: Tome of Corruption, PDF p. 169. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific natural weapon or combat attack, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Weapon": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "7340595abe27c1806e183ccd5626e78b813bbc681d59e214fa419e2a61d3a364"
+  ],
+  "record": {
+   "name": "Chaos Weapon",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "169",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Chaos Weapon (WFRP: Tome of Corruption, pp. 169): Chaos Reward/Gift or Blood Gift; applies armour/toughness adjustment, natural weapon or combat attack, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Chaos Weapon",
+    "sha256": "7340595abe27c1806e183ccd5626e78b813bbc681d59e214fa419e2a61d3a364"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Chaos Weapon",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Chaos Weapon): armour/toughness adjustment, natural weapon or combat attack, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 108. WFRP: Tome of Corruption, PDF p. 169. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific armour/toughness adjustment, natural weapon or combat attack, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Chaos Were": {
+  "kind": "mutation",
+  "tier": 4,
+  "sha256": [
+   "300475aeedc30f9a01b3289ab87503d3d38c7efa49757b38a7f9e160b977e84d",
+   "a109a1bf702ff196dadc6ca887fc1cee4bc4818ba8cd19b533cc388f83fbffaa"
+  ],
+  "record": {
+   "name": "Chaos Were",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Chaos Were (WFRP: Tome of Corruption, pp. 30, 47): Fear 2 (Unsettling at Fear 2-4), single acquisition; applies characteristic test trigger in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Chaos Were",
+    "sha256": "300475aeedc30f9a01b3289ab87503d3d38c7efa49757b38a7f9e160b977e84d"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Chaos Were",
+   "points": -4,
+   "note": "GURPS 4e Chaos Mutation/Gift (Chaos Were): characteristic test trigger; Fear 2 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 109. WFRP: Tome of Corruption, PDF p. 30, 47. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic test trigger mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Cloud of Flies": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "d60860e182d75fd9aaa9b0a0ae6c6a7a24df0f4c3b31fbb4742273cb08244f86",
+   "15a4c7d934a39118c2fb172770622a736415ae358dbf1c73e3962c08d61f78a6"
+  ],
+  "record": {
+   "name": "Cloud of Flies",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Cloud of Flies (WFRP: Tome of Corruption, pp. 30, 41): Fear 0 (no Fear), single acquisition; applies characteristic modifier, natural weapon or combat attack in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Cloud of Flies",
+    "sha256": "d60860e182d75fd9aaa9b0a0ae6c6a7a24df0f4c3b31fbb4742273cb08244f86"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Cloud of Flies",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Cloud of Flies): characteristic modifier, natural weapon or combat attack; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 110. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, natural weapon or combat attack mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Cloven Hooves": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "443710344e236a8ac638fb6fec113a218629782f915caebc4766bdac5d9a5e5b",
+   "ae84055de856c55c402e701e58ea32d312182080383e9f931d7293ebbfd9948c"
+  ],
+  "record": {
+   "name": "Cloven Hooves",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Cloven Hooves (WFRP: Tome of Corruption, pp. 30, 57): Fear 0 (no Fear), single acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Cloven Hooves",
+    "sha256": "443710344e236a8ac638fb6fec113a218629782f915caebc4766bdac5d9a5e5b"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Cloven Hooves",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Cloven Hooves): physical/supernatural mutation feature; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 111. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Collar of Khorne": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "0f210c292f3f1c1d3a1ecbf6f671ee337789676b79fda0fde60e363de23fc17a"
+  ],
+  "record": {
+   "name": "Collar of Khorne",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "172",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Collar of Khorne (WFRP: Tome of Corruption, pp. 172): Chaos Reward/Gift or Blood Gift; applies armour/toughness adjustment, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Collar of Khorne",
+    "sha256": "0f210c292f3f1c1d3a1ecbf6f671ee337789676b79fda0fde60e363de23fc17a"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Collar of Khorne",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Collar of Khorne): armour/toughness adjustment, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 112. WFRP: Tome of Corruption, PDF p. 172. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific armour/toughness adjustment, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Corrosive Vomit": {
+  "kind": "mutation",
+  "tier": 4,
+  "sha256": [
+   "c3dc67464d4dda2909dbaf541dcca3198c194562a608549c10e7cbe34256575d",
+   "88d95e243609a45e089f483ce4f58dc889d7e514f04ae264fb6ac447b4c1280e"
+  ],
+  "record": {
+   "name": "Corrosive Vomit",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Corrosive Vomit (WFRP: Tome of Corruption, pp. 30, 41): Fear 2 (Unsettling at Fear 2-4), multiple acquisition; applies characteristic modifier, armour/toughness adjustment, natural weapon or combat attack in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Corrosive Vomit",
+    "sha256": "c3dc67464d4dda2909dbaf541dcca3198c194562a608549c10e7cbe34256575d"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Corrosive Vomit",
+   "points": -4,
+   "note": "GURPS 4e Chaos Mutation/Gift (Corrosive Vomit): characteristic modifier, armour/toughness adjustment, natural weapon or combat attack; Fear 2 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 113. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, armour/toughness adjustment, natural weapon or combat attack mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Cowardice": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "c093e455e18f561ffd6790a0c0e032515e99e4050eceadeeb38ec934250cfc24",
+   "161e31c3ad402f7de0c5602de549cd808c2d3b08f35b29411c8fca55c7b2d4b9"
+  ],
+  "record": {
+   "name": "Cowardice",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Cowardice (WFRP: Tome of Corruption, pp. 30, 41): Fear 0 (no Fear), single acquisition; applies characteristic modifier, characteristic test trigger in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Cowardice",
+    "sha256": "c093e455e18f561ffd6790a0c0e032515e99e4050eceadeeb38ec934250cfc24"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Cowardice",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Cowardice): characteristic modifier, characteristic test trigger; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 114. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, characteristic test trigger mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Crossbreed": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "61e59b1c3e41d35ec77eee9bf8fb43eba3d2c01aa7e078400d7016b7b5864ec8",
+   "f3965fa6f56eaa50167cd7ba9f3f84f53174c205d0e8a108309af3ce5d8e30a6"
+  ],
+  "record": {
+   "name": "Crossbreed",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Crossbreed (WFRP: Tome of Corruption, pp. 30, 57): Fear 1 (Menacing at Fear 1), multiple acquisition; applies talent grant/interaction, natural weapon or combat attack in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Crossbreed",
+    "sha256": "61e59b1c3e41d35ec77eee9bf8fb43eba3d2c01aa7e078400d7016b7b5864ec8"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Crossbreed",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Crossbreed): talent grant/interaction, natural weapon or combat attack; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 115. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, natural weapon or combat attack mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Cross-Breed": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "40fc5623f58911b227ddf05a676876364cf03c5d475ffebbb8ae639d1179a205",
+   "4dadfd614f6080491c893f1b1d8c4beaf38839e90470ea37c9b9a4b1d7258865",
+   "ba1dd4fbc8151764fdc7f1ec6df09936f9b709ff25d303054656a316594bf42e",
+   "d85248a34ca4b51e988534c61ea6dbd6d2a4503b95bfe4ccbde4d11c14768646"
+  ],
+  "record": {
+   "name": "Cross-Breed",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "172",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Cross-Breed (WFRP: Tome of Corruption, pp. 172, 174, 175, 177): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 4,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Cross-Breed",
+    "sha256": "40fc5623f58911b227ddf05a676876364cf03c5d475ffebbb8ae639d1179a205"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Cross-Breed",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Cross-Breed): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 116. WFRP: Tome of Corruption, PDF p. 172, 174, 175, 177. Retains all 4 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Crystalline Body": {
+  "kind": "mutation",
+  "tier": 4,
+  "sha256": [
+   "bc7d404b2e4b244caf44d2249fbcb43f3eed5c4a88e83d3fbf26775545f31b29",
+   "93610cd08cca2a5d4665722501db8d053f3f0a07e715339653df853a1dfeb799"
+  ],
+  "record": {
+   "name": "Crystalline Body",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Crystalline Body (WFRP: Tome of Corruption, pp. 30, 47): Fear 2 (Unsettling at Fear 2-4), single acquisition; applies characteristic modifier, armour/toughness adjustment in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Crystalline Body",
+    "sha256": "bc7d404b2e4b244caf44d2249fbcb43f3eed5c4a88e83d3fbf26775545f31b29"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Crystalline Body",
+   "points": -4,
+   "note": "GURPS 4e Chaos Mutation/Gift (Crystalline Body): characteristic modifier, armour/toughness adjustment; Fear 2 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 119. WFRP: Tome of Corruption, PDF p. 30, 47. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, armour/toughness adjustment mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Curious Eruptions": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "b30eb97ef05feb6ac84981c743ccd53c5548e28a6e71b39be310a65a1f152876"
+  ],
+  "record": {
+   "name": "Curious Eruptions",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "175",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Curious Eruptions (WFRP: Tome of Corruption, pp. 175): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Curious Eruptions",
+    "sha256": "b30eb97ef05feb6ac84981c743ccd53c5548e28a6e71b39be310a65a1f152876"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Curious Eruptions",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Curious Eruptions): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 120. WFRP: Tome of Corruption, PDF p. 175. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Cyclops": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "d3e884e3700184a82416189a58c56c3889f091e153cb1ff7fb75ad669c0e6670",
+   "bedde0773b5b7b62ecef608e1502c94c16519a6148db9c3a7f1de61df98369c5"
+  ],
+  "record": {
+   "name": "Cyclops",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Cyclops (WFRP: Tome of Corruption, pp. 30, 57): Fear 1 (Menacing at Fear 1), single acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Cyclops",
+    "sha256": "d3e884e3700184a82416189a58c56c3889f091e153cb1ff7fb75ad669c0e6670"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Cyclops",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Cyclops): physical/supernatural mutation feature; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 121. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Daemonic Name": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "f5066ad72b5ba76d07c9cf66b783551b26a897c7df1d882292f0d469fa6ae67a",
+   "68ceb9bf6d9f4c7f397b5042ffb074a796f0daa5cae12debfa379f8efa114681",
+   "466de42494234c70fd1ff4b1c51351342a35068d9def7ef106ed8d2a2cd6160f",
+   "5b3c41b5a85da3d817131e3645dc05592fc224bb2c0fae19a052bb35fd593290"
+  ],
+  "record": {
+   "name": "Daemonic Name",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "172",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Daemonic Name (WFRP: Tome of Corruption, pp. 172, 174, 175, 177): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 4,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Daemonic Name",
+    "sha256": "f5066ad72b5ba76d07c9cf66b783551b26a897c7df1d882292f0d469fa6ae67a"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Daemonic Name",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Daemonic Name): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 122. WFRP: Tome of Corruption, PDF p. 172, 174, 175, 177. Retains all 4 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Daemon Steed": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "6a4bd42226f5c14d7e85ba17e908328d4b60aee5c5cf15476dfdcb2dc9a8f881"
+  ],
+  "record": {
+   "name": "Daemon Steed",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "169",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Daemon Steed (WFRP: Tome of Corruption, pp. 169): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Daemon Steed",
+    "sha256": "6a4bd42226f5c14d7e85ba17e908328d4b60aee5c5cf15476dfdcb2dc9a8f881"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Daemon Steed",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Daemon Steed): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 123. WFRP: Tome of Corruption, PDF p. 169. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Daemon Weapon": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "81dad4bbc1daa70a2a070524676bc7c67733231f4264456ae6a403da03b86cc4"
+  ],
+  "record": {
+   "name": "Daemon Weapon",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "169",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Daemon Weapon (WFRP: Tome of Corruption, pp. 169): Chaos Reward/Gift or Blood Gift; applies armour/toughness adjustment, natural weapon or combat attack, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Daemon Weapon",
+    "sha256": "81dad4bbc1daa70a2a070524676bc7c67733231f4264456ae6a403da03b86cc4"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Daemon Weapon",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Daemon Weapon): armour/toughness adjustment, natural weapon or combat attack, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 124. WFRP: Tome of Corruption, PDF p. 169. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific armour/toughness adjustment, natural weapon or combat attack, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Detachable Limbs": {
+  "kind": "mutation",
+  "tier": 4,
+  "sha256": [
+   "814943822a53880b038f5f6b5ead8fd953aa3e05d4341fe17323d905c2668733",
+   "f21b683562085ab006cf6aba32ae8458a9b0dca22323de812fee483441a11e17"
+  ],
+  "record": {
+   "name": "Detachable Limbs",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Detachable Limbs (WFRP: Tome of Corruption, pp. 30, 57): Fear 2 (Unsettling at Fear 2-4), single acquisition; applies natural weapon or combat attack in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Detachable Limbs",
+    "sha256": "814943822a53880b038f5f6b5ead8fd953aa3e05d4341fe17323d905c2668733"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Detachable Limbs",
+   "points": -4,
+   "note": "GURPS 4e Chaos Mutation/Gift (Detachable Limbs): natural weapon or combat attack; Fear 2 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 125. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific natural weapon or combat attack mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Dimensional Instability": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "63ef6bc6839dd8efa078bc838f8722c164854f44d1d62f15effe51419dd5505c",
+   "e3e80a23e39c3d849eb89201c9f133f5921a751b2f132afe80d25075382c3b4a"
+  ],
+  "record": {
+   "name": "Dimensional Instability",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Dimensional Instability (WFRP: Tome of Corruption, pp. 30, 57): Fear 0 (no Fear), single acquisition; applies characteristic test trigger, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Dimensional Instability",
+    "sha256": "63ef6bc6839dd8efa078bc838f8722c164854f44d1d62f15effe51419dd5505c"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Dimensional Instability",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Dimensional Instability): characteristic test trigger, Chaos patron gift/reward; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 126. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic test trigger, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Dripping": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "6ae1c6ee348dd8a643f7dbdba4795a7c67d821f65ecd086743da48086bec7acf",
+   "f61fd8eef24486ab854c08fdfaca1c226ec1e9a54936ef5fa14e2bdfb1ed565f"
+  ],
+  "record": {
+   "name": "Dripping",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Dripping (WFRP: Tome of Corruption, pp. 30, 41): Fear 1 (Menacing at Fear 1), single acquisition; applies characteristic modifier in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Dripping",
+    "sha256": "6ae1c6ee348dd8a643f7dbdba4795a7c67d821f65ecd086743da48086bec7acf"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Dripping",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Dripping): characteristic modifier; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 127. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Duplication": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "c80fcbeada5d95387870ea20123a75e5e59324ce0a661267cc30b38715e6266e",
+   "614bd1b43e6fb7fbb72b5eb3827544b3051e6644b32d7b13457bcba38d6b28e6"
+  ],
+  "record": {
+   "name": "Duplication",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Duplication (WFRP: Tome of Corruption, pp. 30, 47): Chaos Reward/Gift or Blood Gift; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Duplication",
+    "sha256": "c80fcbeada5d95387870ea20123a75e5e59324ce0a661267cc30b38715e6266e"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Duplication",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Duplication): physical/supernatural mutation feature; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 128. WFRP: Tome of Corruption, PDF p. 30, 47. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Night's Dark Masters -- Lost Bloodlines|Dust to Dust": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "6b7e0df3b28db7fbffd5ed78e07fe3f3b538fa4fec0fd0614ac39c9dfd78b6bf"
+  ],
+  "record": {
+   "name": "Dust to Dust",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Night's Dark Masters -- Lost Bloodlines",
+   "page": "8",
+   "category": "utility",
+   "verdict": [
+    "WFRP Dust to Dust (WFRP: Night's Dark Masters -- Lost Bloodlines, pp. 8): Chaos Reward/Gift or Blood Gift; applies movement modification, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Night's Dark Masters -- Lost Bloodlines",
+    "name": "Dust to Dust",
+    "sha256": "6b7e0df3b28db7fbffd5ed78e07fe3f3b538fa4fec0fd0614ac39c9dfd78b6bf"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Dust to Dust",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Dust to Dust): movement modification, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 129. WFRP: Night's Dark Masters -- Lost Bloodlines, PDF p. 8. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific movement modification, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Ecstatic Duplication": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "850b318794f4b07828992776a13c95df9027201bb7298573179216ba1ad6b731"
+  ],
+  "record": {
+   "name": "Ecstatic Duplication",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "177",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Ecstatic Duplication (WFRP: Tome of Corruption, pp. 177): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Ecstatic Duplication",
+    "sha256": "850b318794f4b07828992776a13c95df9027201bb7298573179216ba1ad6b731"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Ecstatic Duplication",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Ecstatic Duplication): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 130. WFRP: Tome of Corruption, PDF p. 177. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Elastic Limbs": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "30649eda912a666f488581622f710732e8f8c784f460d71ed195d9c0e516363f",
+   "df5b64aa1640b110339f9f7e81d503e403a499494633dd9fbd7177c1001e2699"
+  ],
+  "record": {
+   "name": "Elastic Limbs",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Elastic Limbs (WFRP: Tome of Corruption, pp. 30, 47): Fear 0 (no Fear), single acquisition; applies armour/toughness adjustment in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Elastic Limbs",
+    "sha256": "30649eda912a666f488581622f710732e8f8c784f460d71ed195d9c0e516363f"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Elastic Limbs",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Elastic Limbs): armour/toughness adjustment; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 131. WFRP: Tome of Corruption, PDF p. 30, 47. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific armour/toughness adjustment mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Electrical Touch": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "cef81ca645814c466cf2302ce2be85ed780edbdd74f8c5d7f48af71ad5427bc0",
+   "f82d6e14d4607afbb845af2ba114de87adaf82d79d11aebc272a224f9463f579"
+  ],
+  "record": {
+   "name": "Electrical Touch",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Electrical Touch (WFRP: Tome of Corruption, pp. 30, 57): Fear 0 (no Fear), single acquisition; applies characteristic modifier, armour/toughness adjustment, natural weapon or combat attack, characteristic test trigger in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Electrical Touch",
+    "sha256": "cef81ca645814c466cf2302ce2be85ed780edbdd74f8c5d7f48af71ad5427bc0"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Electrical Touch",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Electrical Touch): characteristic modifier, armour/toughness adjustment, natural weapon or combat attack, characteristic test trigger; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 132. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, armour/toughness adjustment, natural weapon or combat attack, characteristic test trigger mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Enormous Head": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "37c5f01a828a5f864072ce2f6900abefa303829d1a0e78cafd4f7e84b9cea89e",
+   "79cbb2a662af26e27040904f49c0d934733ba09cff5b1b4c389ed1d112e4b7a6"
+  ],
+  "record": {
+   "name": "Enormous Head",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Enormous Head (WFRP: Tome of Corruption, pp. 30, 57): Fear 1 (Menacing at Fear 1), single acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Enormous Head",
+    "sha256": "37c5f01a828a5f864072ce2f6900abefa303829d1a0e78cafd4f7e84b9cea89e"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Enormous Head",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Enormous Head): physical/supernatural mutation feature; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 133. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Ensnaring Tongue": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "96d436798aa334dc5d33b975930c6c2e9f37e3b4c6c69aa5ac540da4f694f36e"
+  ],
+  "record": {
+   "name": "Ensnaring Tongue",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "175",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Ensnaring Tongue (WFRP: Tome of Corruption, pp. 175): Chaos Reward/Gift or Blood Gift; applies characteristic modifier, characteristic test trigger, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Ensnaring Tongue",
+    "sha256": "96d436798aa334dc5d33b975930c6c2e9f37e3b4c6c69aa5ac540da4f694f36e"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Ensnaring Tongue",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Ensnaring Tongue): characteristic modifier, characteristic test trigger, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 134. WFRP: Tome of Corruption, PDF p. 175. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, characteristic test trigger, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Evil Eye": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "5dadb9b50e258aed444062f1a095be7f2be4adb76e710563ebcffa5b4196dc06",
+   "48f4121ccadd372b11f3fc5ac47d8aa4c75ceddb9900736de5ff0746114c9d21"
+  ],
+  "record": {
+   "name": "Evil Eye",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Evil Eye (WFRP: Tome of Corruption, pp. 30, 47): Fear 1 (Menacing at Fear 1), single acquisition; applies characteristic modifier, characteristic test trigger in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Evil Eye",
+    "sha256": "5dadb9b50e258aed444062f1a095be7f2be4adb76e710563ebcffa5b4196dc06"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Evil Eye",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Evil Eye): characteristic modifier, characteristic test trigger; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 135. WFRP: Tome of Corruption, PDF p. 30, 47. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, characteristic test trigger mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Ear": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "e1b557dfbcf6ceb2cb3737c89583f13308ecec03bbbbba2d4e8500cac58aab10",
+   "e8545d653fc4382dba38fd0e0e695cb5aaf21135f611ef9aef73f17e96a88353",
+   "fc51dd05e5ac0ea8683395dd713f75581163669596e2f6f6e14e6657780c329e",
+   "8d63582deb493c4aaf923cab903c60b0b34f7bc6ea98bf6d8d36d4a8fcc3a06e",
+   "7edc53871d407a1169a67e38bfa7553054801dfb5610c12de04ca2b45a345b11"
+  ],
+  "record": {
+   "name": "Extra Ear",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Extra Ear (WFRP: Tome of Corruption, pp. 30, 39, 41, 47, 57): Fear 0 (no Fear), multiple acquisition; applies talent grant/interaction in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 5,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Extra Ear",
+    "sha256": "e1b557dfbcf6ceb2cb3737c89583f13308ecec03bbbbba2d4e8500cac58aab10"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Extra Ear",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Extra Ear): talent grant/interaction; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 136. WFRP: Tome of Corruption, PDF p. 30, 39, 41, 47, 57. Retains all 5 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Joints": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "eb336c4ea0cc9187d2614afbd459cb9483789b3ddf1cb3aa8e83bd0bdc405eb0",
+   "ff1b2cb4b399e1b86a78a9c5c834acd8e43a3a5bf72733294900e35de354c6d0",
+   "1dd43b22f76611e068ae87fa477218ca730fc954b31e9f544c9fa879e7422ec1",
+   "77747b74fdf781b9020024249de176cb34816b13f348ea0e93fb9af44a351bdc",
+   "8a9a265b78ac1cc51bed0d138f52c074d2fb5b4a52664da6af7e412a0cfbcf87"
+  ],
+  "record": {
+   "name": "Extra Joints",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Extra Joints (WFRP: Tome of Corruption, pp. 30, 39, 41, 47, 57): Fear 0 (no Fear), single acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 5,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Extra Joints",
+    "sha256": "eb336c4ea0cc9187d2614afbd459cb9483789b3ddf1cb3aa8e83bd0bdc405eb0"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Extra Joints",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Extra Joints): physical/supernatural mutation feature; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 138. WFRP: Tome of Corruption, PDF p. 30, 39, 41, 47, 57. Retains all 5 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Limb": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "9424bbdad536cb91a92d6ffde347a55d9d3268f3cd9e4005ad7e04637ee65f75",
+   "2285ba0b8d0b919c30e98c687aff2240f336293d814d5d61cd9457cb0cc46260",
+   "f8d658c8393d5b9600cc7112bee03e44df904c2e3ec2cbf1f96a656e920c4134",
+   "ad87c334212e298b56be79e33f19c757cad9601e9e0e247d7bef684001d25fce",
+   "2702504f35e76f11d100db89070924d8989f147d39004a202fa102cb227f30dc"
+  ],
+  "record": {
+   "name": "Extra Limb",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Extra Limb (WFRP: Tome of Corruption, pp. 30, 39, 41, 47, 57): Fear 1 (Menacing at Fear 1), multiple acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 5,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Extra Limb",
+    "sha256": "9424bbdad536cb91a92d6ffde347a55d9d3268f3cd9e4005ad7e04637ee65f75"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Extra Limb",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Extra Limb): physical/supernatural mutation feature; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 139. WFRP: Tome of Corruption, PDF p. 30, 39, 41, 47, 57. Retains all 5 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Mouth": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "1ae3ef38729d49b5ae6b956d2523d7c98c75c345cebfef2bb48afae75351ae7e",
+   "d8e50e074991ff19c03664f2d949b7239ea2ea14ae5a7ad10347e061a2e76ac4",
+   "de1e5fc9104b913fda78be88f94712b0d838d68cbb3a4c887769248e04550cdf",
+   "1447d3f3ebac2e5eda9438e00b78c33d109500b21505c5041ef5abc3a98e0b6e",
+   "97d565c939965233cb7a2e7d038d2b3acc2620be2871cc75dae78c255c4a4644"
+  ],
+  "record": {
+   "name": "Extra Mouth",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Extra Mouth (WFRP: Tome of Corruption, pp. 30, 39, 41, 47, 57): Fear 1 (Menacing at Fear 1), multiple acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 5,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Extra Mouth",
+    "sha256": "1ae3ef38729d49b5ae6b956d2523d7c98c75c345cebfef2bb48afae75351ae7e"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Extra Mouth",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Extra Mouth): physical/supernatural mutation feature; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 140. WFRP: Tome of Corruption, PDF p. 30, 39, 41, 47, 57. Retains all 5 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Extra Nose": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "067c3f0305cb0218b9a37bd3ca6c44c04ed0e92870458370136adb8ee2c3d5a5",
+   "16a4844903bc17bcf2378dba10f1a32adaa0fd1901719b221083a0e6d8c263b6",
+   "6f258a1fe5f8fefa783940985088a2563771f5f2b25da0e34c3f1b88323a990d",
+   "20751f53555c24bb64dd6dd4a889beaff9e38b53911eb436a713f59d564148db",
+   "56766f3e7fc48e662b9ccb544e08a17c351438dde2393ad11a39376c83f1a4ab"
+  ],
+  "record": {
+   "name": "Extra Nose",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Extra Nose (WFRP: Tome of Corruption, pp. 30, 39, 41, 47, 57): Fear 0 (no Fear), multiple acquisition; applies characteristic modifier in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 5,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Extra Nose",
+    "sha256": "067c3f0305cb0218b9a37bd3ca6c44c04ed0e92870458370136adb8ee2c3d5a5"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Extra Nose",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Extra Nose): characteristic modifier; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 141. WFRP: Tome of Corruption, PDF p. 30, 39, 41, 47, 57. Retains all 5 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Eyestalks": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "51c795f39fd9b10f1a73ac9d78c74bc35e71ae6506a0aabbb14c8f3ee5618f7a",
+   "26210fc74b894e8791ed1e3e0b58ae616c974c174adc609d82e53ffee3caaccd"
+  ],
+  "record": {
+   "name": "Eyestalks",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Eyestalks (WFRP: Tome of Corruption, pp. 30, 57): Fear 1 (Menacing at Fear 1), multiple acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Eyestalks",
+    "sha256": "51c795f39fd9b10f1a73ac9d78c74bc35e71ae6506a0aabbb14c8f3ee5618f7a"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Eyestalks",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Eyestalks): physical/supernatural mutation feature; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 142. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Beast": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "1da7343d5f1555d11e8ca656523680a05982bb90ff0595e13c592db05b6cca7d"
+  ],
+  "record": {
+   "name": "Face of a Beast",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "174",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of a Beast (WFRP: Tome of Corruption, pp. 174): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, armour/toughness adjustment, natural weapon or combat attack, characteristic test trigger, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of a Beast",
+    "sha256": "1da7343d5f1555d11e8ca656523680a05982bb90ff0595e13c592db05b6cca7d"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of a Beast",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of a Beast): talent grant/interaction, armour/toughness adjustment, natural weapon or combat attack, characteristic test trigger, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 143. WFRP: Tome of Corruption, PDF p. 174. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, armour/toughness adjustment, natural weapon or combat attack, characteristic test trigger, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Bloodletter": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "45c370487f1b3988ee4dc9347e55e1c6c05622ecbcc87e5f856eeeeb12e5f414"
+  ],
+  "record": {
+   "name": "Face of a Bloodletter",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "172",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of a Bloodletter (WFRP: Tome of Corruption, pp. 172): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of a Bloodletter",
+    "sha256": "45c370487f1b3988ee4dc9347e55e1c6c05622ecbcc87e5f856eeeeb12e5f414"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of a Bloodletter",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of a Bloodletter): talent grant/interaction, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 144. WFRP: Tome of Corruption, PDF p. 172. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Bloodthirster": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "b6d9513953fc374bb72e2523e62450aa7c76edd778447b9be2f7d5d46b8a1399"
+  ],
+  "record": {
+   "name": "Face of a Bloodthirster",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "172",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of a Bloodthirster (WFRP: Tome of Corruption, pp. 172): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of a Bloodthirster",
+    "sha256": "b6d9513953fc374bb72e2523e62450aa7c76edd778447b9be2f7d5d46b8a1399"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of a Bloodthirster",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of a Bloodthirster): talent grant/interaction, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 145. WFRP: Tome of Corruption, PDF p. 172. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Daemonette": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "1ad0b3b57f7d60dd870ed90912647a1584c48658431bb81c9baa183bba7d7f29"
+  ],
+  "record": {
+   "name": "Face of a Daemonette",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "175",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of a Daemonette (WFRP: Tome of Corruption, pp. 175): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of a Daemonette",
+    "sha256": "1ad0b3b57f7d60dd870ed90912647a1584c48658431bb81c9baa183bba7d7f29"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of a Daemonette",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of a Daemonette): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 146. WFRP: Tome of Corruption, PDF p. 175. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Fiend": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "237ed6c5c9144ecc520ddd457dde86afe7275cd4bcfd118770658e6829f8e360"
+  ],
+  "record": {
+   "name": "Face of a Fiend",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "175",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of a Fiend (WFRP: Tome of Corruption, pp. 175): Chaos Reward/Gift or Blood Gift; applies characteristic modifier, armour/toughness adjustment, characteristic test trigger, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of a Fiend",
+    "sha256": "237ed6c5c9144ecc520ddd457dde86afe7275cd4bcfd118770658e6829f8e360"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of a Fiend",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of a Fiend): characteristic modifier, armour/toughness adjustment, characteristic test trigger, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 147. WFRP: Tome of Corruption, PDF p. 175. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, armour/toughness adjustment, characteristic test trigger, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Fleshhound": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "de86ae0d5edf660c327d8b460b4524b6cefcd74e59772ebd1ed736a818e61a4c"
+  ],
+  "record": {
+   "name": "Face of a Fleshhound",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "172",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of a Fleshhound (WFRP: Tome of Corruption, pp. 172): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of a Fleshhound",
+    "sha256": "de86ae0d5edf660c327d8b460b4524b6cefcd74e59772ebd1ed736a818e61a4c"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of a Fleshhound",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of a Fleshhound): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 148. WFRP: Tome of Corruption, PDF p. 172. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Horror": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "01e59548f506957c490a177ed1591183634d60300dbdd2c0eda534a66c95d6eb"
+  ],
+  "record": {
+   "name": "Face of a Horror",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "177",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of a Horror (WFRP: Tome of Corruption, pp. 177): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of a Horror",
+    "sha256": "01e59548f506957c490a177ed1591183634d60300dbdd2c0eda534a66c95d6eb"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of a Horror",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of a Horror): talent grant/interaction, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 149. WFRP: Tome of Corruption, PDF p. 177. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Juggernaut": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "1edc80074d05c0ac73d993a2508022faf76b545e7624917af2267397db516ba3"
+  ],
+  "record": {
+   "name": "Face of a Juggernaut",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "172",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of a Juggernaut (WFRP: Tome of Corruption, pp. 172): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, armour/toughness adjustment, natural weapon or combat attack, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of a Juggernaut",
+    "sha256": "1edc80074d05c0ac73d993a2508022faf76b545e7624917af2267397db516ba3"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of a Juggernaut",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of a Juggernaut): talent grant/interaction, armour/toughness adjustment, natural weapon or combat attack, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 150. WFRP: Tome of Corruption, PDF p. 172. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, armour/toughness adjustment, natural weapon or combat attack, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Keeper of Secrets": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "636e6d636cf60daa6d761ba57303d26f2812554822ea801b711531668af38422"
+  ],
+  "record": {
+   "name": "Face of a Keeper of Secrets",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "175",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of a Keeper of Secrets (WFRP: Tome of Corruption, pp. 175): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, natural weapon or combat attack, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of a Keeper of Secrets",
+    "sha256": "636e6d636cf60daa6d761ba57303d26f2812554822ea801b711531668af38422"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of a Keeper of Secrets",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of a Keeper of Secrets): talent grant/interaction, natural weapon or combat attack, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 151. WFRP: Tome of Corruption, PDF p. 175. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, natural weapon or combat attack, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Lord of Change": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "296f24202236a46c4dff0388c3fbcdda114b9479ab0bdd73865e265c5dabb718"
+  ],
+  "record": {
+   "name": "Face of a Lord of Change",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "177",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of a Lord of Change (WFRP: Tome of Corruption, pp. 177): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, natural weapon or combat attack, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of a Lord of Change",
+    "sha256": "296f24202236a46c4dff0388c3fbcdda114b9479ab0bdd73865e265c5dabb718"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of a Lord of Change",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of a Lord of Change): talent grant/interaction, natural weapon or combat attack, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 152. WFRP: Tome of Corruption, PDF p. 177. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, natural weapon or combat attack, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of a Plaguebearer": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "45a0aae2db50edb58a5c3df26caa4eb07fb40ac34957ed26aa4b46e0dc623ed7"
+  ],
+  "record": {
+   "name": "Face of a Plaguebearer",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "174",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of a Plaguebearer (WFRP: Tome of Corruption, pp. 174): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, natural weapon or combat attack, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of a Plaguebearer",
+    "sha256": "45a0aae2db50edb58a5c3df26caa4eb07fb40ac34957ed26aa4b46e0dc623ed7"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of a Plaguebearer",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of a Plaguebearer): talent grant/interaction, natural weapon or combat attack, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 153. WFRP: Tome of Corruption, PDF p. 174. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, natural weapon or combat attack, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of Khorne": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "58bd22ddb58ce4d9ebcd649b91e0a306b943fa294d049e1d532741ed6b3967e4"
+  ],
+  "record": {
+   "name": "Face of Khorne",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "172",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of Khorne (WFRP: Tome of Corruption, pp. 172): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of Khorne",
+    "sha256": "58bd22ddb58ce4d9ebcd649b91e0a306b943fa294d049e1d532741ed6b3967e4"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of Khorne",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of Khorne): talent grant/interaction, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 154. WFRP: Tome of Corruption, PDF p. 172. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of Nurgle": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "9ee432c61cff3a8a0d67ec5648ea8f519a920f3f776bad8a70da3d31cbd8fddb"
+  ],
+  "record": {
+   "name": "Face of Nurgle",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "174",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of Nurgle (WFRP: Tome of Corruption, pp. 174): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of Nurgle",
+    "sha256": "9ee432c61cff3a8a0d67ec5648ea8f519a920f3f776bad8a70da3d31cbd8fddb"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of Nurgle",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of Nurgle): talent grant/interaction, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 155. WFRP: Tome of Corruption, PDF p. 174. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of Slaanesh": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "c42db00eee179f3ed9d8676c936890ecfc99542f2d5624328645a43da79dfb68"
+  ],
+  "record": {
+   "name": "Face of Slaanesh",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "175",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of Slaanesh (WFRP: Tome of Corruption, pp. 175): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of Slaanesh",
+    "sha256": "c42db00eee179f3ed9d8676c936890ecfc99542f2d5624328645a43da79dfb68"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of Slaanesh",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of Slaanesh): talent grant/interaction, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 156. WFRP: Tome of Corruption, PDF p. 175. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Face of Tzeentch": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "8d01a2f64730e6fe14420908ee7fe9772f395ade55b80a2d6b2b40cbe221c8cb"
+  ],
+  "record": {
+   "name": "Face of Tzeentch",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "177",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Face of Tzeentch (WFRP: Tome of Corruption, pp. 177): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Face of Tzeentch",
+    "sha256": "8d01a2f64730e6fe14420908ee7fe9772f395ade55b80a2d6b2b40cbe221c8cb"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Face of Tzeentch",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Face of Tzeentch): talent grant/interaction, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 157. WFRP: Tome of Corruption, PDF p. 177. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Familiar": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "740ee415961bc2e863bc930e3c07a9e2b30c285fe552dea09877cf26882d5595",
+   "24cbc302105f46fc4f87ff165c6f6f26eb49adde9c6bcada6e749ceec8e4b9f4"
+  ],
+  "record": {
+   "name": "Familiar",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "175",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Familiar (WFRP: Tome of Corruption, pp. 175, 177): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Familiar",
+    "sha256": "740ee415961bc2e863bc930e3c07a9e2b30c285fe552dea09877cf26882d5595"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Familiar",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Familiar): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 158. WFRP: Tome of Corruption, PDF p. 175, 177. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Fangs": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "ddf1e57f5bec4058da1ae767fcb6e8043390d40a11f4f5af0787de9b86ca30d0",
+   "effa25a1243581d5491cd3412af6a9ea8cda1f8bb247ec20333f207bcf893c5b"
+  ],
+  "record": {
+   "name": "Fangs",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Fangs (WFRP: Tome of Corruption, pp. 30, 39): Fear 1 (Menacing at Fear 1), single acquisition; applies natural weapon or combat attack in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Fangs",
+    "sha256": "ddf1e57f5bec4058da1ae767fcb6e8043390d40a11f4f5af0787de9b86ca30d0"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Fangs",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Fangs): natural weapon or combat attack; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 159. WFRP: Tome of Corruption, PDF p. 30, 39. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific natural weapon or combat attack mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Fear of Blood": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "3cd40260bf8f059856fb1cae4c4f699758d38afd488853e1c8079bb821f36c71",
+   "a2542284935e33a07ad81f6ee8858ea746e36f87612addf890d9704021240c8d"
+  ],
+  "record": {
+   "name": "Fear of Blood",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Fear of Blood (WFRP: Tome of Corruption, pp. 30, 57): Fear 0 (no Fear), single acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Fear of Blood",
+    "sha256": "3cd40260bf8f059856fb1cae4c4f699758d38afd488853e1c8079bb821f36c71"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Fear of Blood",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Fear of Blood): physical/supernatural mutation feature; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 161. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Featureless Face": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "a5ef9300c4f5037ba5f2d82146cd91c358faecff1d2c7f2ca96114b9e9dfeb48",
+   "b0e6da73ee16dc84b8f851fd0e885c8af312c5be2db27700f69c385d87bf1c6e"
+  ],
+  "record": {
+   "name": "Featureless Face",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Featureless Face (WFRP: Tome of Corruption, pp. 30, 39): Fear 1 (Menacing at Fear 1), single acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Featureless Face",
+    "sha256": "a5ef9300c4f5037ba5f2d82146cd91c358faecff1d2c7f2ca96114b9e9dfeb48"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Featureless Face",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Featureless Face): physical/supernatural mutation feature; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 163. WFRP: Tome of Corruption, PDF p. 30, 39. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Fits": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "e13d5f21b74665becf78b80b4645ece401338ed54ce3d89536666eb843b2333a",
+   "1ce0c16a5dcc620193e9b96c11c54a04e619c665c39f54def7e8a99db0dafe36"
+  ],
+  "record": {
+   "name": "Fits",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Fits (WFRP: Tome of Corruption, pp. 30, 41): Fear 0 (no Fear), single acquisition; applies characteristic test trigger in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Fits",
+    "sha256": "e13d5f21b74665becf78b80b4645ece401338ed54ce3d89536666eb843b2333a"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Fits",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Fits): characteristic test trigger; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 164. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic test trigger mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Flaming Arm": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "bd31058cc803cc1b5bba29378265ecf2a5606c5f84fc9cca93752921a53fcba7"
+  ],
+  "record": {
+   "name": "Flaming Arm",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "177",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Flaming Arm (WFRP: Tome of Corruption, pp. 177): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, natural weapon or combat attack, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Flaming Arm",
+    "sha256": "bd31058cc803cc1b5bba29378265ecf2a5606c5f84fc9cca93752921a53fcba7"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Flaming Arm",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Flaming Arm): talent grant/interaction, natural weapon or combat attack, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 165. WFRP: Tome of Corruption, PDF p. 177. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, natural weapon or combat attack, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Flaming Skull Face": {
+  "kind": "mutation",
+  "tier": 4,
+  "sha256": [
+   "5b3bf0429ed455757160b2650082d4ba7f6a368a0b2cd9bc334374530a1d487e",
+   "7b469aa78c66c9c9dfdaea97e2d1c0032eb1be2c8ab4ef52c06121688131be0c"
+  ],
+  "record": {
+   "name": "Flaming Skull Face",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Flaming Skull Face (WFRP: Tome of Corruption, pp. 30, 39): Fear 2 (Unsettling at Fear 2-4), single acquisition; applies armour/toughness adjustment, natural weapon or combat attack in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Flaming Skull Face",
+    "sha256": "5b3bf0429ed455757160b2650082d4ba7f6a368a0b2cd9bc334374530a1d487e"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Flaming Skull Face",
+   "points": -4,
+   "note": "GURPS 4e Chaos Mutation/Gift (Flaming Skull Face): armour/toughness adjustment, natural weapon or combat attack; Fear 2 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 166. WFRP: Tome of Corruption, PDF p. 30, 39. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific armour/toughness adjustment, natural weapon or combat attack mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Foetid Touch": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "1f2ceaaa83c312bfd87f9f03ee8cfc0eedd7d8a98daa8cc9426adaab48773676",
+   "f1dad6beb18da7124b137e21c34e59ac7f40c20b226b3d40679f441184403f38"
+  ],
+  "record": {
+   "name": "Foetid Touch",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Foetid Touch (WFRP: Tome of Corruption, pp. 30, 41): Fear 0 (no Fear), single acquisition; applies armour/toughness adjustment, characteristic test trigger in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Foetid Touch",
+    "sha256": "1f2ceaaa83c312bfd87f9f03ee8cfc0eedd7d8a98daa8cc9426adaab48773676"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Foetid Touch",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Foetid Touch): armour/toughness adjustment, characteristic test trigger; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 167. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific armour/toughness adjustment, characteristic test trigger mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Foul Stench": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "84bf658f402def0d70a1069d4bfb854f375714acec82958c7a8e6681ac1fec80",
+   "b8f714eef7cc8fe50e0b34687c6196dffefbf140707a3ba0f973336e18196add"
+  ],
+  "record": {
+   "name": "Foul Stench",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Foul Stench (WFRP: Tome of Corruption, pp. 30, 41): Fear 0 (no Fear), single acquisition; applies characteristic modifier, natural weapon or combat attack in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Foul Stench",
+    "sha256": "84bf658f402def0d70a1069d4bfb854f375714acec82958c7a8e6681ac1fec80"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Foul Stench",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Foul Stench): characteristic modifier, natural weapon or combat attack; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 168. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, natural weapon or combat attack mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Frenzy": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "3cc79df4b4e0fa055377fb2eb4dc895f59bb3973af1d5597f384c62badd56449",
+   "02baa5939b1120b36cb6d34f4f617bfb61fa1d3f20c2adb4752bee93351abd22"
+  ],
+  "record": {
+   "name": "Frenzy",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "169",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Frenzy (WFRP: Tome of Corruption, pp. 169, 172): Chaos Reward/Gift or Blood Gift; applies characteristic modifier, talent grant/interaction, armour/toughness adjustment, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Frenzy",
+    "sha256": "3cc79df4b4e0fa055377fb2eb4dc895f59bb3973af1d5597f384c62badd56449"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Frenzy",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Frenzy): characteristic modifier, talent grant/interaction, armour/toughness adjustment, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 169. WFRP: Tome of Corruption, PDF p. 169, 172. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, talent grant/interaction, armour/toughness adjustment, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Froglike Eyes": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "12e5f0810c67d31c4959cfadcff3ac17fefd2682f47eba90184d4471c8253d73",
+   "13bf10adf81a6d1bdbe5b9d5d8b0d4441dc581e3d6f73c07a1d6782b22d1c20d"
+  ],
+  "record": {
+   "name": "Froglike Eyes",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Froglike Eyes (WFRP: Tome of Corruption, pp. 30, 41): Fear 1 (Menacing at Fear 1), single acquisition; applies characteristic modifier in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Froglike Eyes",
+    "sha256": "12e5f0810c67d31c4959cfadcff3ac17fefd2682f47eba90184d4471c8253d73"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Froglike Eyes",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Froglike Eyes): characteristic modifier; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 170. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Gift of Magic": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "dbc91d37a6907966dd174b008e33b15cd73c2522b3bd5bf6164aa4557b0c2d32"
+  ],
+  "record": {
+   "name": "Gift of Magic",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "177",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Gift of Magic (WFRP: Tome of Corruption, pp. 177): Chaos Reward/Gift or Blood Gift; applies talent grant/interaction, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Gift of Magic",
+    "sha256": "dbc91d37a6907966dd174b008e33b15cd73c2522b3bd5bf6164aa4557b0c2d32"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Gift of Magic",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Gift of Magic): talent grant/interaction, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 172. WFRP: Tome of Corruption, PDF p. 177. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Gift of the Gods": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "ddf5f8736abd175f107021437dc5859d1da5e3fd4039c6b2cadaf91ed45ab5a5"
+  ],
+  "record": {
+   "name": "Gift of the Gods",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "169",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Gift of the Gods (WFRP: Tome of Corruption, pp. 169): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Gift of the Gods",
+    "sha256": "ddf5f8736abd175f107021437dc5859d1da5e3fd4039c6b2cadaf91ed45ab5a5"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Gift of the Gods",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Gift of the Gods): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 173. WFRP: Tome of Corruption, PDF p. 169. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Grossly Fat": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "f3f7d8f280c35c0645c3cbb11f0d59587165af2b7480c0c7e1ecdec2d7fc4667",
+   "3d852919689634c22e3a468f366954bdbf41aaae4be76a7f2296766a2359b1d0"
+  ],
+  "record": {
+   "name": "Grossly Fat",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Grossly Fat (WFRP: Tome of Corruption, pp. 30, 41): Fear 0 (no Fear), multiple acquisition; applies characteristic modifier in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Grossly Fat",
+    "sha256": "f3f7d8f280c35c0645c3cbb11f0d59587165af2b7480c0c7e1ecdec2d7fc4667"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Grossly Fat",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Grossly Fat): characteristic modifier; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 174. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Growth": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "d9d15c7007d42ae6b21dd56db3a5623afd19bd58ea48f6341932725bd6a31817",
+   "1dec739cbdf7b0f113979c94239119d51a694843ea9b5f48f7a80f867e692b2a",
+   "24bb4ee99a1ed0e1672fc12100cfd8ac6a55b15f3356915e9d3197c83adc0516"
+  ],
+  "record": {
+   "name": "Growth",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Growth (WFRP: Tome of Corruption, pp. 30, 39, 41): Fear 1 (Menacing at Fear 1), multiple acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 3,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Growth",
+    "sha256": "d9d15c7007d42ae6b21dd56db3a5623afd19bd58ea48f6341932725bd6a31817"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Growth",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Growth): physical/supernatural mutation feature; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 175. WFRP: Tome of Corruption, PDF p. 30, 39, 41. Retains all 3 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Headless": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "b95c45f9be0c5b3c860d5a36312b8695ad7b8e81031efd578c963fe44aa8ca3e",
+   "ee98a3a30cd13895c60d70ceebd826e8f436bbac36fd93e259bc60bdddd4136d"
+  ],
+  "record": {
+   "name": "Headless",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Headless (WFRP: Tome of Corruption, pp. 30, 57): Fear 1 (Menacing at Fear 1), single acquisition; applies characteristic modifier, armour/toughness adjustment in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Headless",
+    "sha256": "b95c45f9be0c5b3c860d5a36312b8695ad7b8e81031efd578c963fe44aa8ca3e"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Headless",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Headless): characteristic modifier, armour/toughness adjustment; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 177. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, armour/toughness adjustment mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hide of Nurgle": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "5825347c9a8496cadbf06940dbd0b0b8b73e589b3541f28b6856ec900555870f"
+  ],
+  "record": {
+   "name": "Hide of Nurgle",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "174",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Hide of Nurgle (WFRP: Tome of Corruption, pp. 174): Chaos Reward/Gift or Blood Gift; applies characteristic modifier, natural weapon or combat attack, Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Hide of Nurgle",
+    "sha256": "5825347c9a8496cadbf06940dbd0b0b8b73e589b3541f28b6856ec900555870f"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Hide of Nurgle",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Hide of Nurgle): characteristic modifier, natural weapon or combat attack, Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 178. WFRP: Tome of Corruption, PDF p. 174. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, natural weapon or combat attack, Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hideous Appearance": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "063580b280edd40573d8aaaeb25de8a811bdf1f5e9a92959ad2b0bf8709d1e42",
+   "67968aa99128fab12bd84c5c2deef4b4213e54a09467fa81e01f06c530fc88cf",
+   "73e5e6ee2dac8bd43713f6520ae8c5e7983d0801bd4ccbd25a2066f10d187588",
+   "c1cb6f9c7031fb4e89d2e29ac651586ce292f7b85f465463fcecbfd462f9fe2d",
+   "d47ce586c346d779bbc1ae43aab421e163d90d95b04493e239b349bdd3e8dee8"
+  ],
+  "record": {
+   "name": "Hideous Appearance",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Hideous Appearance (WFRP: Tome of Corruption, pp. 30, 39, 41, 47, 57): Fear 10 (Terrifying at Fear 5+), single acquisition; applies talent grant/interaction in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 5,
+    "fear_points": 10
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Hideous Appearance",
+    "sha256": "063580b280edd40573d8aaaeb25de8a811bdf1f5e9a92959ad2b0bf8709d1e42"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Hideous Appearance",
+   "points": -20,
+   "note": "GURPS 4e Chaos Mutation/Gift (Hideous Appearance): talent grant/interaction; Fear 10 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 179. WFRP: Tome of Corruption, PDF p. 30, 39, 41, 47, 57. Retains all 5 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hopper": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "e79eb8025977e76fe33de95545dd7b81915a77d6bdc0246db663bef9d7b6554d",
+   "2dfd7dd8ce17114b7d2a49828af94742ad31b3a8707b265c629fc36aa684ad36"
+  ],
+  "record": {
+   "name": "Hopper",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Hopper (WFRP: Tome of Corruption, pp. 30, 57): Fear 0 (no Fear), single acquisition; applies movement modification in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Hopper",
+    "sha256": "e79eb8025977e76fe33de95545dd7b81915a77d6bdc0246db663bef9d7b6554d"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Hopper",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Hopper): movement modification; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 180. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific movement modification mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Horns": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "0d99255244d9e38916f5816a42cdf3ac64cd0616f803123c2e7bda5f61ce9888",
+   "fd1ef60b69a248f38e1e23be0a1fb8418eb631dd9022a6d0e86a4b909e4d97c5",
+   "6c4540091277de5199137347621bebe90000b1a2afd4ba3d978ffd453eb343c2"
+  ],
+  "record": {
+   "name": "Horns",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Horns (WFRP: Tome of Corruption, pp. 30, 39, 47): Fear 1 (Menacing at Fear 1), multiple acquisition; applies natural weapon or combat attack in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 3,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Horns",
+    "sha256": "0d99255244d9e38916f5816a42cdf3ac64cd0616f803123c2e7bda5f61ce9888"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Horns",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Horns): natural weapon or combat attack; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 181. WFRP: Tome of Corruption, PDF p. 30, 39, 47. Retains all 3 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific natural weapon or combat attack mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Horns of Nurgle": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "d447feb02eef67eb7669262599820649e12abbdb00f30a971dafb49c2dba85d3"
+  ],
+  "record": {
+   "name": "Horns of Nurgle",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "174",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Horns of Nurgle (WFRP: Tome of Corruption, pp. 174): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Horns of Nurgle",
+    "sha256": "d447feb02eef67eb7669262599820649e12abbdb00f30a971dafb49c2dba85d3"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Horns of Nurgle",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Horns of Nurgle): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 182. WFRP: Tome of Corruption, PDF p. 174. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Horns of Slaanesh": {
+  "kind": "noncombat",
+  "tier": 3,
+  "sha256": [
+   "5127f86b34b4ff0fe502c59d5dc1ca3a06ead2c4b6f92af6755e28c649c25267"
+  ],
+  "record": {
+   "name": "Horns of Slaanesh",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "175",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Horns of Slaanesh (WFRP: Tome of Corruption, pp. 175): Chaos Reward/Gift or Blood Gift; applies Chaos patron gift/reward in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 1,
+    "chaos_gift_or_blood_gift": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Horns of Slaanesh",
+    "sha256": "5127f86b34b4ff0fe502c59d5dc1ca3a06ead2c4b6f92af6755e28c649c25267"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Horns of Slaanesh",
+   "points": 5,
+   "note": "GURPS 4e Chaos Mutation/Gift (Horns of Slaanesh): Chaos patron gift/reward; Patron Gift/Blood Gift supernatural trait package."
+  },
+  "basis": [
+   "WFRP queue rank 183. WFRP: Tome of Corruption, PDF p. 175. Retains all 1 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific Chaos patron gift/reward mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Host of Maggots": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "e9172b69829f4fcc612bbe2593490048c68065e862da26d6f9d5618436ca4018",
+   "325fa41b05e43afa81843a3e922862ade7fdfff88c7550c42e95bfb0e702151c"
+  ],
+  "record": {
+   "name": "Host of Maggots",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Host of Maggots (WFRP: Tome of Corruption, pp. 30, 41): Fear 1 (Menacing at Fear 1), single acquisition; applies characteristic modifier, armour/toughness adjustment in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Host of Maggots",
+    "sha256": "e9172b69829f4fcc612bbe2593490048c68065e862da26d6f9d5618436ca4018"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Host of Maggots",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Host of Maggots): characteristic modifier, armour/toughness adjustment; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 184. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, armour/toughness adjustment mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hulking Brute": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "25c641fe73c6cb36dd1c9753e6f7386820212b2183a95f6c2d6a808f9b845720",
+   "b022c042ec2da26f46d33c24fae2796d170ba15de1c1c6720473fdbed94f91c4",
+   "cbda422c01a0edc2e6dc31960e9bff2ea75f9e4d9201775be7ed7848cb70a5f4"
+  ],
+  "record": {
+   "name": "Hulking Brute",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Hulking Brute (WFRP: Tome of Corruption, pp. 30, 39, 41): Fear 1 (Menacing at Fear 1), single acquisition; applies characteristic modifier, armour/toughness adjustment in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 3,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Hulking Brute",
+    "sha256": "25c641fe73c6cb36dd1c9753e6f7386820212b2183a95f6c2d6a808f9b845720"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Hulking Brute",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Hulking Brute): characteristic modifier, armour/toughness adjustment; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 185. WFRP: Tome of Corruption, PDF p. 30, 39, 41. Retains all 3 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, armour/toughness adjustment mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hunchback": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "c940fb1de2befbdf7dd5dad7b1bfa93bb3ddb76d8623247a21a2bfa64c8fef88",
+   "8e6899605d1070bd67497a3d5b617e9e14137ee17fa2a1768fdc6efe64424612"
+  ],
+  "record": {
+   "name": "Hunchback",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Hunchback (WFRP: Tome of Corruption, pp. 30, 41): Fear 1 (Menacing at Fear 1), single acquisition; applies armour/toughness adjustment in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Hunchback",
+    "sha256": "c940fb1de2befbdf7dd5dad7b1bfa93bb3ddb76d8623247a21a2bfa64c8fef88"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Hunchback",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Hunchback): armour/toughness adjustment; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 186. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific armour/toughness adjustment mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Hypnotic Gaze": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "9efdc79fb4bf300cdc52349440f64d324734eac57e4465835b5cc296de03c9b0",
+   "bca7f64c0b9084fd7ce1f34ef4a639d140cedf8d0049f1dacc5e14da0911d088",
+   "9809bee2d13ab0cad12315aa29675b226cb12a7d6134bc7a003225b625cdb484"
+  ],
+  "record": {
+   "name": "Hypnotic Gaze",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Hypnotic Gaze (WFRP: Tome of Corruption, pp. 30, 47, 57): Fear 0 (no Fear), single acquisition; applies characteristic test trigger in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 3,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Hypnotic Gaze",
+    "sha256": "9efdc79fb4bf300cdc52349440f64d324734eac57e4465835b5cc296de03c9b0"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Hypnotic Gaze",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Hypnotic Gaze): characteristic test trigger; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 187. WFRP: Tome of Corruption, PDF p. 30, 47, 57. Retains all 3 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic test trigger mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Illusion of Normality": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "71a96b44b2c964c97ce10514c90c1d43e0eb6da9d0a967326c78a66195c4f015",
+   "9e1f6e6f1a6dfe2a41e8a418ebd81a3942bcda2849d9e6be10a26710c48bb744",
+   "b7a6514f22653d476c3d3a9e61de224e1b23c9b990855a751b7ec37db4e0e2da"
+  ],
+  "record": {
+   "name": "Illusion of Normality",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Illusion of Normality (WFRP: Tome of Corruption, pp. 30, 47, 57): Fear 1 (Menacing at Fear 1), single acquisition; applies talent grant/interaction in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 3,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Illusion of Normality",
+    "sha256": "71a96b44b2c964c97ce10514c90c1d43e0eb6da9d0a967326c78a66195c4f015"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Illusion of Normality",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Illusion of Normality): talent grant/interaction; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 188. WFRP: Tome of Corruption, PDF p. 30, 47, 57. Retains all 3 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Inside Out": {
+  "kind": "noncombat",
+  "tier": 4,
+  "sha256": [
+   "c61d09430bb3d6da08e31d0eb84c27383a713aa9f3e027e9a4b93486a543c7fc",
+   "0fab7fcc094631aba0286d7ed700ae093e08f2d2718032700df66aad8257f541"
+  ],
+  "record": {
+   "name": "Inside Out",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Inside Out (WFRP: Tome of Corruption, pp. 30, 47): Fear 8 (Terrifying at Fear 5+), single acquisition; applies characteristic modifier, armour/toughness adjustment in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 8
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Inside Out",
+    "sha256": "c61d09430bb3d6da08e31d0eb84c27383a713aa9f3e027e9a4b93486a543c7fc"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Inside Out",
+   "points": -16,
+   "note": "GURPS 4e Chaos Mutation/Gift (Inside Out): characteristic modifier, armour/toughness adjustment; Fear 8 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 189. WFRP: Tome of Corruption, PDF p. 30, 47. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, armour/toughness adjustment mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Intelligent Cyst": {
+  "kind": "mutation",
+  "tier": 4,
+  "sha256": [
+   "0e5ec78b74b619f82f63b83df244473261e47334a8b6e98e8b155df8691a3259",
+   "caa2e5555a550f5c24235057fc918227d16ac0a0279b4cef88f778d2b39bc73a"
+  ],
+  "record": {
+   "name": "Intelligent Cyst",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Intelligent Cyst (WFRP: Tome of Corruption, pp. 30, 41): Fear 2 (Unsettling at Fear 2-4), multiple acquisition; applies characteristic modifier, armour/toughness adjustment, characteristic test trigger in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Intelligent Cyst",
+    "sha256": "0e5ec78b74b619f82f63b83df244473261e47334a8b6e98e8b155df8691a3259"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Intelligent Cyst",
+   "points": -4,
+   "note": "GURPS 4e Chaos Mutation/Gift (Intelligent Cyst): characteristic modifier, armour/toughness adjustment, characteristic test trigger; Fear 2 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 190. WFRP: Tome of Corruption, PDF p. 30, 41. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, armour/toughness adjustment, characteristic test trigger mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Invisibility": {
+  "kind": "mutation",
+  "tier": 4,
+  "sha256": [
+   "4d79300fba7934af154b350118735e295febe7a803eb2b9210594ef7149678a2",
+   "6197ad1ddd7fb78c6b4977e5aae49ed581d7cc3c37c41362b084807a2b99f19c"
+  ],
+  "record": {
+   "name": "Invisibility",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Invisibility (WFRP: Tome of Corruption, pp. 30, 47): Fear 2 (Unsettling at Fear 2-4), single acquisition; applies characteristic modifier, armour/toughness adjustment, natural weapon or combat attack, characteristic test trigger in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Invisibility",
+    "sha256": "4d79300fba7934af154b350118735e295febe7a803eb2b9210594ef7149678a2"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Invisibility",
+   "points": -4,
+   "note": "GURPS 4e Chaos Mutation/Gift (Invisibility): characteristic modifier, armour/toughness adjustment, natural weapon or combat attack, characteristic test trigger; Fear 2 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 191. WFRP: Tome of Corruption, PDF p. 30, 47. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier, armour/toughness adjustment, natural weapon or combat attack, characteristic test trigger mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Iron-hard Skin": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "7aaac43be9a7fd4f181981ffa01098104eb2152dbe55ffd56683aaab17ac27f4",
+   "7413795a7c67ad7312e03dfacee87527dae039671f12a86283bde9e33ce97c1c"
+  ],
+  "record": {
+   "name": "Iron-hard Skin",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Iron-hard Skin (WFRP: Tome of Corruption, pp. 30, 39): Fear 1 (Menacing at Fear 1), multiple acquisition; applies armour/toughness adjustment in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 1
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Iron-hard Skin",
+    "sha256": "7aaac43be9a7fd4f181981ffa01098104eb2152dbe55ffd56683aaab17ac27f4"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Iron-hard Skin",
+   "points": -2,
+   "note": "GURPS 4e Chaos Mutation/Gift (Iron-hard Skin): armour/toughness adjustment; Fear 1 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 192. WFRP: Tome of Corruption, PDF p. 30, 39. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific armour/toughness adjustment mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Irrational Fear": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "8d5219ce894ae0d30c0949b7059c581c98ec8581a138032312ac7756fda8d502",
+   "7db92a94ffdd960988d32e69f7fa9c92fa031b543bdd1ffdb2288efe21d73801"
+  ],
+  "record": {
+   "name": "Irrational Fear",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Irrational Fear (WFRP: Tome of Corruption, pp. 30, 47): Fear 0 (no Fear), multiple acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Irrational Fear",
+    "sha256": "8d5219ce894ae0d30c0949b7059c581c98ec8581a138032312ac7756fda8d502"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Irrational Fear",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Irrational Fear): physical/supernatural mutation feature; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 193. WFRP: Tome of Corruption, PDF p. 30, 47. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Irrational Hatred": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "40b8b5b45c02613c1e4876e3d985f9badaff3ea27888bff070b850d85f5dbd58",
+   "2085bc68f46e30b40126c95e63a3bf7fba38ec7d4c823bc6a1f002e0249707d7"
+  ],
+  "record": {
+   "name": "Irrational Hatred",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Irrational Hatred (WFRP: Tome of Corruption, pp. 30, 39): Fear 0 (no Fear), multiple acquisition; applies talent grant/interaction in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "multiple",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Irrational Hatred",
+    "sha256": "40b8b5b45c02613c1e4876e3d985f9badaff3ea27888bff070b850d85f5dbd58"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Irrational Hatred",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Irrational Hatred): talent grant/interaction; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 194. WFRP: Tome of Corruption, PDF p. 30, 39. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Large Ears": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "74ed2ffe521d9fe567d41edc1ae26b65a10a7cb56a6ca105ff4836b7d7f32da9",
+   "10df4dd59411a05c24ee40f2e7568a05ec237201acf996f241393d2f7b034700"
+  ],
+  "record": {
+   "name": "Large Ears",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Large Ears (WFRP: Tome of Corruption, pp. 30, 57): Fear 0 (no Fear), single acquisition; applies talent grant/interaction in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Large Ears",
+    "sha256": "74ed2ffe521d9fe567d41edc1ae26b65a10a7cb56a6ca105ff4836b7d7f32da9"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Large Ears",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Large Ears): talent grant/interaction; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 195. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Levitation": {
+  "kind": "mutation",
+  "tier": 4,
+  "sha256": [
+   "26a53cd40904c6869cb67634e1731b4cf1256bd7da878c5d81c738cf2470dcd6",
+   "856ae71d49af60c39548e0ea5e8ba29dfd6217a17cf5f72378b14aec45a06bbc"
+  ],
+  "record": {
+   "name": "Levitation",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Levitation (WFRP: Tome of Corruption, pp. 30, 57): Fear 2 (Unsettling at Fear 2-4), single acquisition; applies talent grant/interaction, movement modification in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 2
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Levitation",
+    "sha256": "26a53cd40904c6869cb67634e1731b4cf1256bd7da878c5d81c738cf2470dcd6"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Levitation",
+   "points": -4,
+   "note": "GURPS 4e Chaos Mutation/Gift (Levitation): talent grant/interaction, movement modification; Fear 2 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 196. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific talent grant/interaction, movement modification mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Limb Loss": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "0ba600f4d9026a6962bbb3ac60a6bc36541e08f85bee8447c40e20d57048023b",
+   "df3f96b05e56bac838343aa67e0804423ff8f9f507c727432a354a9f1310e948",
+   "371c779cce1cc6b3f9ad701c30c143b11b5386e9c18d0843046f5c53f38ece99"
+  ],
+  "record": {
+   "name": "Limb Loss",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Limb Loss (WFRP: Tome of Corruption, pp. 30, 41, 57): Fear 0 (no Fear), single acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 3,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Limb Loss",
+    "sha256": "0ba600f4d9026a6962bbb3ac60a6bc36541e08f85bee8447c40e20d57048023b"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Limb Loss",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Limb Loss): physical/supernatural mutation feature; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 197. WFRP: Tome of Corruption, PDF p. 30, 41, 57. Retains all 3 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Long Neck": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "a727a954ca65659451f0ece84b7006c4915f9f20f241084a947da0d2f4d6487e",
+   "775ba2aeee6b30a8cbd97c9575a49f0674c8f30cdf458e8d001e7fd9fd6e4eec"
+  ],
+  "record": {
+   "name": "Long Neck",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Long Neck (WFRP: Tome of Corruption, pp. 30, 57): Fear 0 (no Fear), single acquisition; applies physical/supernatural mutation feature in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Long Neck",
+    "sha256": "a727a954ca65659451f0ece84b7006c4915f9f20f241084a947da0d2f4d6487e"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Long Neck",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Long Neck): physical/supernatural mutation feature; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 200. WFRP: Tome of Corruption, PDF p. 30, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific physical/supernatural mutation feature mechanics beyond descriptive/Fear record"
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Long Nose": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "6240973efe343681c6d0d3b8287c3ab2274245369c4e70b731efd1987379fba0",
+   "afef01837a3cc8c116299103ea45c820aa49305eaa663df3228a786577006e66"
+  ],
+  "record": {
+   "name": "Long Nose",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "31",
+   "category": "descriptive",
+   "verdict": [
+    "WFRP Long Nose (WFRP: Tome of Corruption, pp. 31, 57): Fear 0 (no Fear), single acquisition; applies characteristic modifier in 3.5e conversion."
+   ],
+   "fields": {
+    "occurrence": "single",
+    "permanence": "permanent",
+    "source_tables": 2,
+    "fear_points": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Long Nose",
+    "sha256": "6240973efe343681c6d0d3b8287c3ab2274245369c4e70b731efd1987379fba0"
+   }
+  },
+  "gurps": {
+   "trait": "Chaos Mutation / Gift: Long Nose",
+   "points": 0,
+   "note": "GURPS 4e Chaos Mutation/Gift (Long Nose): characteristic modifier; Fear 0 maps to Appearance/Unnatural Features and Menacing/Unsettling reaction shifts."
+  },
+  "basis": [
+   "WFRP queue rank 201. WFRP: Tome of Corruption, PDF p. 31, 57. Retains all 2 source-table SHA-256 receipt(s).",
+   "Converted per Corpus Mass Translator / System Translator WFRP percentile and Fear-point tables."
+  ],
+  "omitted": [
+   "Source-specific characteristic modifier mechanics beyond descriptive/Fear record"
+  ]
+ }
+}
