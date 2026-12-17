@@ -137,6 +137,10 @@ def location_armour(text):
     not name has 0; several garments keep the best value per location."""
     if text is None or re.match(r"\s*None\b", text, re.I):
         return None
+    all_but_head = re.search(r"\(\s*(\d+)\s+All\s+but\s+Head\s*\)\.?$", text, re.I)
+    if all_but_head:
+        points = int(all_but_head[1])
+        return dict(head=0, arms=points, body=points, legs=points)
     words = LOCATION_WORD.findall(text)
     named = LOCATION_POINTS.findall(text)
     if not named or len(words) != len(named):
@@ -266,7 +270,7 @@ def skill_bonus(skills, name):
     return int(m[1] or 0)
 
 
-def parse(fields, full):
+def parse(fields, full, *, black_crusade=False):
     """Every stat the card idiom reads, from the index fields plus full text."""
     stats = characteristics(fields)
     split = split_cells(fields)
@@ -284,7 +288,7 @@ def parse(fields, full):
     if weapon_text is None:
         weapon_text = fields.get("weapons")
     move = movement(fields, full)
-    return dict(
+    parsed = dict(
         characteristics=stats,
         split_cells=split,
         wounds=wounds(fields, full),
@@ -301,3 +305,8 @@ def parse(fields, full):
         lightning_attack=bool(re.search(r"\bLightning Attack\b", talents, re.I)),
         natural_armour=bool(re.search(r"\bNatural Armou?r\b", traits, re.I)),
     )
+    if black_crusade:
+        daemonic = re.search(r"\bDaemonic\s*\(\s*\+?\s*(\d+)\s*\)", traits, re.I)
+        if daemonic and int(daemonic[1]) > 0:
+            parsed["daemonic_rank"] = int(daemonic[1])
+    return parsed

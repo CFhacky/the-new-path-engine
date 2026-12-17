@@ -91,9 +91,9 @@ def _codex(family):
 <!-- generated: python scripts/importers/codex_dnd35_subsystems.py --markdown -->
 | Family | Converted | Gap recorded |
 |---|---:|---:|
-| power | 61 | 319 |
-| maneuver | 76 | 98 |
-| mystery | 10 | 56 |
+| power | 63 | 317 |
+| maneuver | 69 | 105 |
+| mystery | 9 | 57 |
 | utterance | 4 | 52 |
 | soulmeld | 13 | 52 |
 | vestige | 9 | 20 |
@@ -105,6 +105,7 @@ def _codex(family):
 | needs primitive: lasting natural attack or weapon enchantment | 20 |
 | needs primitive: utility effect with no combat mechanic in the engine | 20 |
 | needs primitive: divination or information | 18 |
+| needs primitive: ability damage or drain | 14 |
 | needs primitive: allies (the effect only helps or targets allies) | 14 |
 | needs primitive: senses, climbing or non-combat movement | 13 |
 | source: the text defers to another spell's text | 13 |
@@ -119,7 +120,6 @@ def _codex(family):
 | needs primitive: instant death, petrification or banishment | 5 |
 | needs primitive: object or item effects | 5 |
 | needs primitive: nonlethal damage | 4 |
-| needs primitive: poison coating discharged on the next hit (Constitution damage, Fortitude negates) | 4 |
 | needs primitive: redirect an attack to another creature | 4 |
 | needs primitive: reroll or fixed result for attacks and checks | 4 |
 | needs primitive: a check against the target's AC | 3 |
@@ -150,7 +150,6 @@ def _codex(family):
 | needs primitive: AC bonus against creatures larger than you (size condition); the +2 on Strength checks alone would drop it | 1 |
 | needs primitive: Hit Dice limit on the target (as daze: a humanoid of 4 HD or less is dazed 1 round, Will negates) | 1 |
 | needs primitive: Hit Dice-limited compulsion to act as disabled (4 HD total, broken by a standard action or damage, Will negates) | 1 |
-| needs primitive: Strength damage on each hit gained by the wielder as an enhancement bonus (up to +8) | 1 |
 | needs primitive: Tumble ranks on the sheet (fire resistance 5, 10 or 20 by ranks) and energy immunity at 19 ranks | 1 |
 | needs primitive: a Spellcraft check to cast spells in an area | 1 |
 | needs primitive: a charge held on the weapon until the next successful attack, which then deals dissolving touch's 4d6 acid | 1 |
@@ -183,6 +182,10 @@ def _codex(family):
 | needs primitive: a thrown weapon that returns to the thrower's hand at once, usable again the same turn (Will negates for an attended object) | 1 |
 | needs primitive: a triggered glyph (trap) laid over 10 minutes (as glyph of warding) | 1 |
 | needs primitive: a wall of energy (2d6 within 10 ft. and 1d6 to 20 ft. of one side each round, 2d6 + level to those passing through) | 1 |
+| needs primitive: ability damage (2 Constitution damage on the next claw hit, Fortitude negates) | 1 |
+| needs primitive: ability damage (2 Constitution damage on the next weapon hit, Fortitude negates) | 1 |
+| needs primitive: ability damage and disease (1d4 Intelligence damage at once and each day, Fortitude negates) | 1 |
+| needs primitive: ability damage on each weapon hit (1 Strength) gained as a Strength enhancement bonus (up to +8) | 1 |
 | needs primitive: ability score change | 1 |
 | needs primitive: ability score change (+4 enhancement bonus to one chosen ability score for 1 min./level) | 1 |
 | needs primitive: ability score change (Strength, Dexterity or Constitution raised by up to manifester level, paid by ability burn) | 1 |
@@ -232,7 +235,6 @@ def _codex(family):
 | needs primitive: creating a permanent nonmagical item | 1 |
 | needs primitive: creature template | 1 |
 | needs primitive: critical-hit trigger or immunity | 1 |
-| needs primitive: d20 table choosing the effects of a hit | 1 |
 | needs primitive: damage conditioned on the target's remaining hit points | 1 |
 | needs primitive: damage over time on every creature in an area | 1 |
 | needs primitive: damage reduction 10/psionics (psionic attacks are not a 3.5 DR property the engine names), immunity to poison and critical hits, no physical attacks, 20 ft. perfect flight | 1 |
@@ -325,8 +327,6 @@ def _codex(family):
 | needs primitive: knocked prone and slowed (as slow) in a 20-ft. burst on a failed Fortitude save, slowed 1 round on a success, the manifester slowed too | 1 |
 | needs primitive: knocked prone on a failed save | 1 |
 | needs primitive: knocked prone on a failed save (and 1d4 nonlethal damage, Reflex negates both) | 1 |
-| needs primitive: land speed modifier (+10 ft. enhancement bonus for 1 round, swift action) | 1 |
-| needs primitive: land speed modifier (+15 ft. enhancement bonus for 1 min./level) | 1 |
 | needs primitive: language comprehension (as tongues; not with creatures immune to mind-affecting powers) | 1 |
 | needs primitive: lasting energy rider on an existing claw attack (+1d6 cold, electricity or fire, more on a critical hit) | 1 |
 | needs primitive: lasting nonlethal rider on natural weapon hits (+1d6 nonlethal damage for 1 round/level) | 1 |
@@ -417,13 +417,9 @@ def _codex(family):
 | needs primitive: teleport up to one move each turn as a swift action, without provoking attacks of opportunity | 1 |
 | needs primitive: teleport within close range without provoking attacks of opportunity | 1 |
 | needs primitive: teleportation of the manifester and touched creatures (as dimension door) | 1 |
-| needs primitive: the ability chosen per casting; one living creature per level in a spread | 1 |
-| needs primitive: the ability score chosen per utterance (heal 1d6 damage or drain; reverse: -1d6, not below 1) | 1 |
 | needs primitive: the next hit with a weapon deals force damage (no miss chance against incorporeal creatures, damage reduction does not apply as to a spell; discharged charges) | 1 |
 | needs primitive: the next hit with one natural weapon deals force damage (no miss chance against incorporeal creatures, damage reduction does not apply as to a spell; discharged charges) | 1 |
 | needs primitive: time stop | 1 |
-| needs primitive: touch or ray attack that deals no hit point damage; disease (1d4 Intelligence damage at once and each day, Fortitude negates) | 1 |
-| needs primitive: touch or ray attack that deals no hit point damage; the ability chosen per casting | 1 |
 | needs primitive: true seeing granted by an effect | 1 |
 | needs primitive: two natural claw attacks granted for 1 hour/level (1d4 plus Strength for a Medium creature) | 1 |
 | needs primitive: two natural claw attacks granted for 1 round/level (1d4 cold plus Strength for a Medium creature), slow on a grapple and +5 ft. reach as a swift action | 1 |

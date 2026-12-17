@@ -720,8 +720,9 @@ class Completeness(unittest.TestCase):
                 self.assertTrue(hasattr(getattr(module, cls), method), entry[key])
 
     def test_generated_table_is_current(self):
-        sys.path.insert(0, str(ROOT / "scripts"))
-        import arik_ability_table
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from scripts.fixtures import arik_ability_table
 
         path = ROOT / "migration" / "ARIK_ABILITIES.md"
         self.assertEqual(path.read_text(encoding="utf8"), arik_ability_table.render())

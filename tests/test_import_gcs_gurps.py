@@ -182,7 +182,8 @@ class Creatures(unittest.TestCase):
         self.assertEqual((card["hp"], card["dodge"]), (14, 9))
         self.assertEqual(card["defense"], 11)
         bite = card["abilities"]["Bite"]["effects"][0]
-        self.assertEqual((bite["dice"], bite["bonus"], bite["accuracy"]), ("1d6", 0, 8))
+        self.assertEqual((bite["dice"], bite["bonus"], bite["accuracy"]), ("1d6", 0, 14))  # skill 16: BAB +10, Strength 18
+        self.assertEqual((card["attributes"]["str"], card["ac"]), (18, 14))
         self.assertFalse(card["reviewed"])
         with self.assertRaises(ValueError):
             g.creature_card("Bugbear", fused=None)

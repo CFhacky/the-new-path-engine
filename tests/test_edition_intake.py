@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
-import characters, conversion, dnd4e_creature_harvest, kernel_bridge as bridge, roster as r  # noqa: E402
+import characters, conversion, kernel_bridge as bridge, roster as r  # noqa: E402
+from scripts.harvest import dnd4e_creature_harvest  # noqa: E402
 import test_native_translation as nt  # noqa: E402
 from test_native_combat import NATIVE, kernel  # noqa: E402
 

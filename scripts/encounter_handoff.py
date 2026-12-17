@@ -42,6 +42,7 @@ for extra in (ROOT / "scripts", ROOT / "examples" / "characters", ROOT / "migrat
     if str(extra) not in sys.path:
         sys.path.insert(0, str(extra))
 
+import abilities as a  # noqa: E402
 import combat_log as cl  # noqa: E402
 import kernel_bridge as clock  # noqa: E402
 import character_state  # noqa: E402
@@ -50,11 +51,11 @@ import roster as r  # noqa: E402
 
 SCHEMA = "new-path-encounter-handoff/1"
 AUTHORITIES = ("simulation", "replay", "actual-play")
-KINDS = ("adjust", "award", "recover", "lose", "expire", "keep", "rest", "ruling")
+KINDS = ("adjust", "award", "recover", "lose", "expire", "keep", "rest", "restore", "ruling")
 # Native fields that persist after the encounter closes. Turn counters,
 # stances and pending critical windows belong to the encounter.
 INJURY = ("hp", "max_hp", "nonlethal", "crippled", "no_brain", "no_head", "no_neck")
-ADJUSTABLE = {"hp", "nonlethal", "crippled", "fatigue"}
+ADJUSTABLE = {"hp", "nonlethal", "crippled", "fatigue", "fate_spent"}
 # Paths a handoff may never be written to: dated Notion mirrors and the vault.
 FORBIDDEN = ("mirrors/notion", "archivist of baen")
 
@@ -117,6 +118,23 @@ def external_spent(snapshot, before):
     }
 
 
+def regeneration_trait(report):
+    """Fastest permanent regeneration grant and its source-qualified group."""
+    return min(((a.integer(m["value"], 1), m["group"]) for m in a.initial_modifiers(report["rules"])
+                if m["stat"] == "gurps_regeneration_interval"),
+               default=(None, None))
+
+
+def permanent_hp_loss(loss):
+    """Validate the cumulative loss at both ends of an encounter."""
+    require(isinstance(loss, dict) and set(loss) == {"before", "after"},
+            "permanent HP loss needs before and after totals")
+    before, after = loss["before"], loss["after"]
+    require(type(before) is int and type(after) is int and 0 <= before <= after,
+            "permanent HP loss totals must be nonnegative and cannot decrease")
+    return before, after
+
+
 def export(trace, initial, final, *, authority, encounter, field=None):
     """The committed result of one encounter as a handoff record."""
     require(authority in AUTHORITIES, "authority must be one of " + ", ".join(AUTHORITIES))
@@ -136,6 +154,24 @@ def export(trace, initial, final, *, authority, encounter, field=None):
             form=unit.get("form"),
             resources=resource_state.export(report, unit),
         )
+        if unit.get("fate_spent", 0):
+            entry["fate_spent"] = unit["fate_spent"]
+        if "permanent_hp_loss" in before or "permanent_hp_loss" in unit:
+            loss = dict(before=before.get("permanent_hp_loss", 0),
+                        after=unit.get("permanent_hp_loss", 0))
+            _, total = permanent_hp_loss(loss)
+            if total:
+                entry["permanent_hp_loss"] = loss
+        rate = max((m["value"] for m in unit.get("mods", []) if m["stat"] == "natural_healing_rate"), default=1)
+        if rate > 1:
+            entry["natural_healing_rate"] = rate
+        interval, group = regeneration_trait(report)
+        if interval is not None and "shared_hp" not in actor:
+            progress = a.integer(unit.get("gurps_regeneration_hours", 0), 0, interval - 1)
+            entry["gurps_regeneration"] = dict(
+                group=group, interval_hours=interval,
+                elapsed_hours=progress if native["hp"] < native["max_hp"] else 0,
+            )
         entry["spent"] = dict(
             external=external_spent(entry["resources"], before),
             encounter_local=local_spent(report, before, unit),
@@ -182,6 +218,17 @@ def export(trace, initial, final, *, authority, encounter, field=None):
 # ---------------------------------------------------------------- GM interventions
 
 
+def check_regeneration_rest(entry, detail):
+    require(not {"level", "bed", "restore"} & detail.keys(),
+            "GURPS time does not take 3.5e rest fields")
+    require(detail.get("viable") is True, "GURPS recovery needs confirmed viability")
+    source = detail.get("source")
+    require(isinstance(source, str) and source.strip(), "GURPS recovery needs an elapsed-time source")
+    require("gurps_regeneration" in entry, "GURPS recovery needs the actor's regeneration trait")
+    injury = entry["injury"]
+    require(injury["hp"] > -5 * injury["max_hp"], "GURPS recovery cannot heal a dead actor")
+
+
 def intervene(record, *, by, kind, actor, note, **detail):
     """Append one GM intervention. The committed result is not changed.
 
@@ -190,8 +237,11 @@ def intervene(record, *, by, kind, actor, note, **detail):
     ``lose`` rule on a left-behind ``item``; ``expire`` and ``keep`` rule on
     an open ``effect``; ``rest`` declares elapsed ``hours`` of rest for a
     character of ``level`` (``bed`` for complete bed rest) and names the
-    daily or manual pools the GM rules restored (``restore``); ``ruling``
-    records a decision with no state change.
+    daily or manual pools the GM rules restored (``restore``). With explicit
+    ``system="GURPS"``, measured hours, ``viable=True`` and a ``source``,
+    it advances only the actor's timed Regeneration. ``restore``
+    records a separate repair or recharge of a manual pool, with its source;
+    ``ruling`` records a decision with no state change.
     """
     require(kind in KINDS, "unknown intervention " + str(kind))
     require(isinstance(by, str) and by.strip(), "name the GM who made the intervention")
@@ -202,6 +252,8 @@ def intervene(record, *, by, kind, actor, note, **detail):
     if kind == "adjust":
         require(detail.get("field") in ADJUSTABLE, "adjust one of " + ", ".join(sorted(ADJUSTABLE)))
         require("value" in detail, "adjust needs a value")
+        if detail["field"] == "fate_spent":
+            a.integer(detail["value"], 0)
     elif kind == "award":
         require(type(detail.get("amount")) is int and detail["amount"] > 0, "award needs an amount")
         require(isinstance(detail.get("source"), str) and detail["source"].strip(),
@@ -214,13 +266,25 @@ def intervene(record, *, by, kind, actor, note, **detail):
                 "no such open effect")
     elif kind == "rest":
         require(type(detail.get("hours")) is int and detail["hours"] > 0, "rest needs hours")
-        require(type(detail.get("level")) is int and detail["level"] > 0,
-                "rest needs the character level")
-        require(isinstance(detail.setdefault("bed", False), bool), "bed is true or false")
-        restore = detail.setdefault("restore", [])
-        require(isinstance(restore, list)
-                and all(name in entry["resources"]["pools"] for name in restore),
-                "restore names daily or manual pools of this actor")
+        system = detail.get("system", "3.5e")
+        require(system in ("3.5e", "GURPS"), "rest needs 3.5e or GURPS")
+        if system == "GURPS":
+            check_regeneration_rest(actors(resolved(record))[actor], detail)
+        else:
+            require(type(detail.get("level")) is int and detail["level"] > 0,
+                    "rest needs the character level")
+            require(isinstance(detail.setdefault("bed", False), bool), "bed is true or false")
+            restore = detail.setdefault("restore", [])
+            require(isinstance(restore, list)
+                    and all(name in entry["resources"]["pools"] for name in restore),
+                    "restore names daily or manual pools of this actor")
+    elif kind == "restore":
+        name = detail.get("pool")
+        pool = entry["resources"]["pools"].get(name) if isinstance(name, str) else None
+        require(pool is not None and pool.get("reset", "manual") == "manual",
+                "restore needs a manual pool of this actor")
+        require(isinstance(detail.get("source"), str) and detail["source"].strip(),
+                "restore needs the source for the completed repair or recharge")
     item = dict(authority="gm", by=by, kind=kind, actor=actor, note=note, **deepcopy(detail))
     record["interventions"].append(item)
     if kind == "award":
@@ -241,8 +305,8 @@ def resolved(record):
     for x in record["interventions"]:
         entry = table[x["actor"]]
         if x["kind"] == "adjust":
-            if x["field"] == "fatigue":
-                entry["fatigue"] = x["value"]
+            if x["field"] in ("fatigue", "fate_spent"):
+                entry[x["field"]] = x["value"]
             else:
                 entry["injury"][x["field"]] = deepcopy(x["value"])
         elif x["kind"] in ("recover", "lose"):
@@ -261,8 +325,24 @@ def resolved(record):
                     e["kept"] = True
         elif x["kind"] == "rest":
             injury = entry["injury"]
+            system = x.get("system", "3.5e")
+            require(system in ("3.5e", "GURPS"), "rest needs 3.5e or GURPS")
+            if system == "GURPS":
+                check_regeneration_rest(entry, x)
+                hours = a.integer(x.get("hours"), 1)
+                regen = entry["gurps_regeneration"]
+                interval = a.integer(regen["interval_hours"], 1)
+                elapsed = a.integer(regen["elapsed_hours"], 0, interval - 1)
+                healed, partial = divmod(elapsed + hours, interval)
+                if injury["hp"] < injury["max_hp"]:
+                    injury["hp"] = min(injury["max_hp"], injury["hp"] + healed)
+                regen["elapsed_hours"] = partial if injury["hp"] < injury["max_hp"] else 0
+                continue
+            rate = a.integer(entry.get("natural_healing_rate", 1), 1)
+            # Natural healing is proportional to level. Apply the recovery
+            # rate to the HP calculation independently of the character sheet.
             injury["hp"] = character_state.natural_healing(
-                injury["hp"], injury["max_hp"], x["level"], x["hours"], x["bed"])
+                injury["hp"], injury["max_hp"], x["level"] * rate, x["hours"], x["bed"])
             injury["nonlethal"] = character_state.nonlethal_recovery(
                 injury["nonlethal"], x["level"], x["hours"])
             for name in x["restore"]:
@@ -270,6 +350,11 @@ def resolved(record):
                 pool["current"] = pool["max"]
             entry.setdefault("rested_hours", 0)
             entry["rested_hours"] += x["hours"]
+        elif x["kind"] == "restore":
+            pool = entry["resources"]["pools"][x["pool"]]
+            pool["current"] = pool["max"]
+        if "gurps_regeneration" in entry and entry["injury"]["hp"] >= entry["injury"]["max_hp"]:
+            entry["gurps_regeneration"]["elapsed_hours"] = 0
     return out
 
 
@@ -320,8 +405,26 @@ def load(record, state, *, authority, same_field=False):
         checked = resource_state.apply(report["card"], entry["resources"])
         for name in entry["resources"]["pools"]:
             unit["left"][name] = checked["pools"][name]["current"]
+        # Sync a field's initial effects after restoring its manual balance.
+        a.restore_field_modifiers(report, unit)
+        if "gurps_regeneration" in entry:
+            regen = entry["gurps_regeneration"]
+            interval = a.integer(regen["interval_hours"], 1)
+            require("shared_hp" not in out["actors"][i]
+                    and regeneration_trait(report) == (interval, regen["group"]),
+                    f"{entry['id']}: changed GURPS regeneration trait")
+            elapsed = a.integer(regen["elapsed_hours"], 0, interval - 1)
+            if elapsed:
+                unit["gurps_regeneration_hours"] = elapsed
+            else:
+                unit.pop("gurps_regeneration_hours", None)
         unit["native"].update(deepcopy(entry["injury"]))
         unit["fatigue"] = entry["fatigue"]
+        if "fate_spent" in entry:
+            unit["fate_spent"] = a.integer(entry["fate_spent"], 0)
+        if "permanent_hp_loss" in entry:
+            # The copied injury snapshot already reflects the lower maximum.
+            _, unit["permanent_hp_loss"] = permanent_hp_loss(entry["permanent_hp_loss"])
     return out
 
 
@@ -331,11 +434,13 @@ def load(record, state, *, authority, same_field=False):
 def apply_to_sheet(record, actor, sheet):
     """Apply one actor's resolved result to a ``character_state`` sheet, on a copy.
 
-    Sets current HP, nonlethal damage and crippled locations, and adds sourced
-    awards: ``CP`` to the sheet's CP ledger, any other unit to its ``xp``
-    ledger. A sheet without an ``authority`` field is a campaign sheet
-    (``actual-play``); a simulation record never reaches one. A record is
-    applied once per sheet.
+    Sets current HP, nonlethal damage and crippled locations. The sheet's
+    intrinsic maximum loses only the permanent injury incurred in this
+    encounter. The encounter maximum can include temporary Constitution
+    changes. Adds sourced ``CP`` awards to the sheet's CP ledger and other
+    units to its ``xp`` ledger. A sheet without an ``authority`` field is a
+    campaign sheet (``actual-play``); a simulation record never reaches one.
+    A record is applied once per sheet.
     """
     require(record.get("schema") == SCHEMA and record.get("canon") is False,
             "not an encounter handoff record")
@@ -349,8 +454,18 @@ def apply_to_sheet(record, actor, sheet):
     applied = out.setdefault("handoffs", [])
     require(key not in applied, "this record is already applied to the sheet")
     injury = entry["injury"]
-    out["base"]["hp_cur"] = injury["hp"]
-    out["base"]["nonlethal"] = injury["nonlethal"]
+    base = out["base"]
+    base["hp_cur"] = injury["hp"]
+    if "permanent_hp_loss" in entry:
+        before, after = permanent_hp_loss(entry["permanent_hp_loss"])
+        if after > before:
+            maximum = base.get("hp_max")
+            require(type(maximum) is int, "applying permanent HP loss needs an intrinsic maximum")
+            maximum -= after - before
+            require(maximum > 0, "permanent HP loss to a nonpositive sheet maximum needs a GM ruling")
+            base["hp_max"] = maximum
+            base["hp_cur"] = min(base["hp_cur"], maximum)
+    base["nonlethal"] = injury["nonlethal"]
     out["injuries"] = list(injury["crippled"])
     for award in record["progression"]:
         if award["actor"] != actor:
@@ -403,12 +518,20 @@ def check_pair(record, trace):
 def injury_text(entry):
     x = entry["injury"]
     parts = [f"HP {x['hp']}/{x['max_hp']}"]
+    if "permanent_hp_loss" in entry:
+        before, after = permanent_hp_loss(entry["permanent_hp_loss"])
+        parts.append(f"permanent maximum HP loss {after - before} this encounter ({after} total)")
     if x["nonlethal"]:
         parts.append(f"nonlethal {x['nonlethal']}")
     if x["crippled"]:
         parts.append("crippled " + ", ".join(x["crippled"]))
     if entry["fatigue"]:
         parts.append(f"fatigue {entry['fatigue']}")
+    if entry.get("fate_spent"):
+        parts.append(f"Fate points spent {entry['fate_spent']}")
+    regen = entry.get("gurps_regeneration", {})
+    if regen.get("elapsed_hours"):
+        parts.append(f"Regeneration {regen['elapsed_hours']}/{regen['interval_hours']} hours")
     return "; ".join(parts)
 
 

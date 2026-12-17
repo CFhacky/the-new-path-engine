@@ -185,6 +185,27 @@ SYSTEMS = {"3.5e": {"35"}, "5e": {"5e"}, "GURPS": {"gurps4", "gurps 3e"},
            "d100": {"wh40k roleplay", "wfrp"}}
 
 
+def menacing_modifier(card, check, system):
+    """Read the single cumulative Fear talent's actual skill modifiers."""
+    if system not in ("3.5e", "GURPS"):
+        return 0, None
+    if system == "GURPS" and check == "intimidation":
+        check = "intimidate"
+    if check not in ("intimidate", "torture"):
+        return 0, None
+    try:
+        from .importers import codex_recovered_warhammer as wfrp
+        from .importers.codex_wh40krp_lib.idioms import D20_PER_10
+    except ImportError:
+        from importers import codex_recovered_warhammer as wfrp
+        from importers.codex_wh40krp_lib.idioms import D20_PER_10
+    active = card.get("abilities", {}).get(wfrp.MENACING, {})
+    percent = sum(e["value"] for e in active.get("effects", [])
+                  if e.get("stat") == "test." + check and e.get("op") == "mod")
+    # migration/CODEX_wh40krp.md's provisional conversion for ordinary checks.
+    return percent * (D20_PER_10 if system == "3.5e" else 1) // 10, wfrp.MENACING
+
+
 def modifier(card, check, system=None):
     """The sum of the card's stated non-combat modifiers on a check (by name,
     case and punctuation folded, or by engine skill name), with the records
@@ -204,15 +225,21 @@ def modifier(card, check, system=None):
             elif effect["op"] == "reaction_mod" and want == "reaction":
                 total += effect["value"]
                 sources.append(label)
+    bonus, source = menacing_modifier(card, want, system)
+    if bonus:
+        total += bonus
+        sources.append(source)
     return total, sources
 
 
-def check(card, label, target, system="3.5e", base=0):
+def check(card, label, target, system="3.5e", base=0, *, bionic_lungs_quality="common",
+          strenuous=False):
     """Roll an out-of-fight check with the card's non-combat modifiers of the
     same system: 3.5e and 5e d20 + base + modifiers against DC ``target``;
     GURPS 3d6 against ``target`` (effective skill) + modifiers; d100 (40K
     Roleplay, WFRP) a percentile roll at or under ``target`` (the
-    characteristic or skill) + modifiers."""
+    characteristic or skill) + modifiers. Declare strenuous checks and any
+    installed poor bionic lungs to apply their source-specific penalties."""
     try:
         from . import skill_check
     except ImportError:
@@ -221,6 +248,23 @@ def check(card, label, target, system="3.5e", base=0):
     if system not in SYSTEMS:
         raise ValueError("unknown check system " + str(system))
     mod, sources = modifier(card, label, system)
+    implant = (card.get("noncombat") or {}).get("Bionic Respiratory System", {})
+    profile = implant.get("fields", {})
+    if profile.get("respiratory_mode") == "bionic" and bionic_lungs_quality == "poor":
+        skill = _fold(label)
+        penalty = 0
+        prefix = {"3.5e": "d20", "GURPS": "3d6"}.get(system)
+        if prefix is not None and strenuous:
+            penalty += profile.get(f"poor_{prefix}_exertion", 0)
+        if prefix is not None:
+            stealth = {"move silently", "silent move"} if system == "3.5e" else {"stealth"}
+            if profile.get("poor_general_stealth"):
+                stealth.update(("hide", "stealth"))
+            if skill in stealth:
+                penalty += profile.get(f"poor_{prefix}_stealth", 0)
+        if penalty:
+            mod += penalty
+            sources.append("Bionic Respiratory System")
     if system == "GURPS":
         result = skill_check.check_gurps(label, target, mod)
     elif system == "d100":
@@ -236,6 +280,63 @@ def check(card, label, target, system="3.5e", base=0):
         result["system"] = system
     result["noncombat_sources"] = sources
     return result
+
+
+def command(card, skill, target, listeners, *, ability, base_range_ft,
+            system="3.5e", base=0, social_conflict=False, squad_order=False):
+    """Resolve one Air of Authority check against caller-supplied audience facts.
+
+    Listeners are in the declared order of address. Each supplies its stable
+    id, NPC/hostility status and distance. Own squad and present minions
+    are explicit flags. Success establishes reach, without deciding obedience.
+    """
+    try:
+        from . import skill_check
+    except ImportError:
+        import skill_check
+
+    label = "Air of Authority"
+    record = (card.get("noncombat") or {}).get(label)
+    require(record is not None, "Air of Authority record required")
+    fields = record["fields"]
+    require(system in ("3.5e", "GURPS"), "command requires 3.5e or GURPS")
+    gurps = system == "GURPS"
+    require(_fold(skill) in (("leadership",) if gurps else ("diplomacy", "intimidate")),
+            "command requires a skill for the selected rules")
+    require(type(ability) is int and ability >= fields["minimum_ability"],
+            "command requires the translated characteristic threshold")
+    require(type(base_range_ft) is int and base_range_ft >= 0, "command requires an earshot range in feet")
+
+    reach = base_range_ft + (fields["squad_extra_ft"] if squad_order else 0)
+    seen, eligible, loyalty = set(), [], {}
+    for listener in listeners:
+        name = listener["id"]
+        distance = listener["distance_ft"]
+        require(isinstance(name, str) and name and name not in seen, "command listener IDs must be unique")
+        require(type(distance) in (int, float) and distance >= 0, "command listener distance")
+        seen.add(name)
+        if listener["npc"] is not True or listener["hostile"] is not False:
+            continue
+        limit = reach if listener.get("own_squad") is True else base_range_ft
+        if distance <= limit:
+            eligible.append(name)
+        if (listener.get("present") is True and listener.get("own_minion") is True
+                and fields["loyalty_bonus"]):
+            loyalty[name] = fields["loyalty_bonus"]
+    bonus = fields["social_bonus"] if social_conflict else 0
+    result = check(card, skill, target + bonus if gurps else target,
+                   system, base if gurps else base + bonus)
+    capacity, audience_roll = 0, None
+    if result["success"]:
+        characteristic_bonus = ability - 7 if gurps else (ability - 10) // 2 + 3
+        capacity = fields["audience_multiplier"] * characteristic_bonus
+        die = fields["audience_die_gurps"] if gurps else fields["audience_die_35"]
+        if die:
+            audience_roll = skill_check.roll_die(die)
+            capacity += audience_roll + (fields["audience_add_gurps"] if gurps else 0)
+    return dict(check=result, source=record["text"], reached=eligible[:capacity],
+                capacity=capacity, audience_roll=audience_roll, social_bonus=bonus,
+                range_ft=reach, loyalty_bonus=loyalty)
 
 
 def senses(card):

@@ -175,7 +175,7 @@ def cost(zones, a, b):
     return length * (1 + extra)
 
 
-def visible(zones, x, y):
+def visible(zones, x, y, optical_range=0):
     a, b = x["position"], y["position"]
     distance = math.dist(a, b)
     if not clear(zones, a, b, {"solid", "opaque"}):
@@ -188,7 +188,7 @@ def visible(zones, x, y):
     if distance > OBSCURED_REACH:
         blocked.add(OBSCURING)
     if distance > x.get("darkvision", -1) and not all("light" in tags(zones, p) for p in (a, b)):
-        blocked.add("dark")
+        blocked.add("magical_darkness" if optical_range and distance <= optical_range else "dark")
     return distance <= x.get("sight", math.inf) and clear(zones, a, b, blocked)
 
 

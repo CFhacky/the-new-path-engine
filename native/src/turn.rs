@@ -129,7 +129,8 @@ fn aligned_entries(e: &Value, mods: &Value) -> Vec<Value> {
 const ALIGNMENT_COMPONENTS: &[&str] = &["lawful", "chaotic", "good", "evil"];
 /// abilities.RESIST and abilities.QUICK_CONTEST_KEYS: a GURPS resisted spell.
 const RESIST: [&str; 5] = ["st", "dx", "iq", "ht", "will"];
-const QUICK_CONTEST_KEYS: [&str; 7] = ["op", "target", "skill", "modifier", "resist", "resist_modifier", "effects"];
+const QUICK_CONTEST_KEYS: [&str; 9] = ["op", "target", "skill", "modifier", "resist", "resist_modifier", "effects", "max_range",
+                                       "resisted_ability"];
 
 /// abilities.gurps_success: (success, critical success) of a 3d6 roll
 /// against `target` (GURPS Basic Set 3e revised p. 45 and p. 86).
@@ -247,7 +248,7 @@ const STATE_KEYS: [&str; 32] = [
 ];
 const CARD_KEYS: &[&str] = &[
     // Read by the ported strike, saves, survival and tactics.
-    "attributes", "classes", "warblade_features", "natural_limits", "dodge", "repeat", "resistance",
+    "attributes", "classes", "warblade_features", "natural_limits", "dodge", "repeat", "resistance", "half_damage",
     "effect_immunities", "dex_denial_loss", "stunned_dex_loss", "fatigue_attack_ladder", "survival_pool",
     "lethal_triggers", "save_context", "reactions", "per_swing_power_cap", "free_hand", "displacement_protections",
     // Read only by paths that stay unsupported (concealment, openings,
@@ -255,10 +256,10 @@ const CARD_KEYS: &[&str] = &[
     "audit_feats", "contests", "grapple", "slow_fall_ft", "inventory",
     "passive_feats", "training", "prepared_limit", "feat_selections", "reference_pins", "level",
     "proficiencies", "enhanced_parry", "cp_ledger", "notes", "skill_ranks", "fighter_first_selections",
-    "mastery", "combat_reflexes", "native_attributes", "cp", "parry_skill", "native_hp", "native_skills",
+    "mastery", "combat_reflexes", "native_attributes", "wfb_profile", "cp", "parry_skill", "native_hp", "native_skills",
     "senses",
     // Recorded by the sheet translators (5e, AD&D, 3.5 legacy); no turn reads them.
-    "class_level", "stat_mod", "hd", "thac0", "proficiency", "legacy_saves", "edition_data",
+    "class_level", "stat_mod", "hd", "thac0", "proficiency", "legacy_saves", "edition_data", "basic_move",
     // conversion.RECORD_ONLY provenance; no turn reads them.
     "progression", "source_dc",
     // Read only by abilities.validate, which has already compiled them into rules.
@@ -267,7 +268,8 @@ const CARD_KEYS: &[&str] = &[
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
     // abilities.dex_ac_term: a cap on Dexterity's AC bonus (D35E maxDexBonus).
-    "max_dex",
+    "max_dex", "armor_bonus", "armor_check_penalty", "armor_category", "armor_proficiency", "armor_spell_failure",
+    "armor_nonproficiency", "equipped_armour",
     // Copied into the native record by roster.start (abilities.unit).
     "traits",
     // abilities.validate_creature_type; read by the only/except/by_type gate.
@@ -281,7 +283,7 @@ const CARD_KEYS: &[&str] = &[
     // abilities.CHARACTERISTICS: the d100 characteristics a "char.<k>"
     // modifier changes (Strength and Toughness Bonus deltas) and a d100
     // test rolls against (abilities.D100_TEST).
-    "characteristics",
+    "characteristics", "unnatural_toughness", "daemonic_toughness",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -289,6 +291,8 @@ const CARD_KEYS: &[&str] = &[
     "fate",
 ];
 const UNIT_KEYS: &[&str] = &[
+    "weapon_boon",
+    "permanent_hp_loss",
     "prone",
     "holding",
     "held_by",
@@ -333,13 +337,18 @@ const UNIT_KEYS: &[&str] = &[
     "casting",
     // abilities.Turn.entangle: the entangled condition or a grapple by an effect.
     "entangled",
+    "snare",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
     "con_hp",
     // abilities.sync_tb_dr: the DR offset an active Toughness Bonus change applied.
     "tb_dr",
     // abilities.Turn.d100_roll: Fate points spent on re-rolls.
     "fate_spent",
+    // encounter_handoff: a measured partial GURPS regeneration interval.
+    "gurps_regeneration_hours",
     // abilities RETEST: failed tests the tester rolls again each turn.
+    "cleave_used",
+    "miss_reroll_used",
     "retests",
 ];
 const NATIVE_KEYS: [&str; 25] = [
@@ -385,6 +394,7 @@ const PROFILE_KEYS: &[&str] = &[
     "multiplier",
     "power_category",
     "damage_kind",
+    "cutting_wound",
     "ranged",
     "touch",
     "fury",
@@ -396,7 +406,11 @@ const PROFILE_KEYS: &[&str] = &[
     "ability_terms",
     "pen",
     "primitive",
+    "primitive_pen_only",
     "drop_lowest",
+    "proven",
+    "stun_test",
+    "snare",
     "sb_damage",
     // abilities DR_BYPASS: declared DR properties, enhancement, GURPS armor divisor.
     "overcomes",
@@ -427,14 +441,23 @@ const RULE_TIMES: &[&str] = &[
 /// reads; evasion only matters on area saves (refused) and trackless only
 /// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
-    "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
+    "frightened_source",
+    "skip", "dazed", "ffg_stunned", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
+    "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate", "gurps_regeneration_interval", "ambush",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
-    "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment",
+    "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload", "field_ranged_only",
+    "cannot_be_flanked", "initiative_roll_twice",
+    "optical_darkvision", "optical_infravision", "night_visual_spot", "night_visual_vision",
+    "sealed_toxin_disease_ht", "olfactory_fright_will",
+    "night_visual_percentile", "photon_flash_immune",
+    "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage", "reroll_miss_per_round",
     // abilities.MODS DR_BYPASS: the wielder's enhancement against DR.
     "enhancement",
     // abilities.MODS: d100 Fate, Insanity and Corruption points.
     "fate", "insanity", "corruption",
+    // abilities.MODS SPEED_MOD: land and fly speed in feet.
+    "speed", "speed.fly",
 ];
 /// terrain.OBSCURING, OBSCURED_REACH, OBSCURED_CHANCE, SOLID_FOG and
 /// SOLID_FOG_SPEED: fog that blocks sight beyond 5 feet and gives 20%
@@ -462,6 +485,18 @@ const SKILL_NAMES: &[&str] = &[
 const CHECK_ABILITIES: &[&str] = &["str", "dex", "con", "int", "wis", "cha"];
 /// abilities.STACKING_BONUSES: the bonus types that add.
 const STACKING_BONUSES: &[&str] = &["untyped", "dodge", "penalty"];
+
+/// The first strike in an ordinary melee profile can end a charge.
+pub fn charge_rule(rule: &Value, unit: &Value) -> bool {
+    let profile = rule["effects"].as_array()
+        .filter(|effects| effects.len() == 1).map(|effects| &effects[0]);
+    rule["time"] == json!("main") && profile.is_some_and(|e| {
+        e["op"] == json!("profile") && !truthy(&e["ranged"]) && is_int(&e["accuracy"])
+            && !truthy(&e["paid_slot"])
+    }) && !["cost", "prepared", "manual", "full_round"].iter().any(|k| truthy(&rule[*k]))
+        && rule["seconds"].as_i64().unwrap_or(1) == 1
+        && unit.get("casting").is_none()
+}
 
 /// The modifier stats the slice reads: MOD_STATS, a known skill or ability
 /// check. Any other stat is refused as unsupported. The reference refuses an
@@ -557,6 +592,62 @@ fn mod_total<'a>(mods: impl Iterator<Item = &'a Value>) -> i64 {
         }
     }
     plain + typed.iter().map(|t| t.1 + t.2).sum::<i64>()
+}
+/// mod_total over feet (SPEED_MOD): the same consolidation with a haste row
+/// whose value may be fractional (a mobility speed of 22.5 ft.).
+fn feet_total(rows: &[(f64, &str)]) -> f64 {
+    let mut plain = 0.0;
+    let mut typed: Vec<(&str, f64, f64)> = Vec::new();
+    for &(value, kind) in rows {
+        if STACKING_BONUSES.contains(&kind.split('/').next().unwrap_or("")) {
+            plain += value;
+        } else if let Some(t) = typed.iter_mut().find(|t| t.0 == kind) {
+            t.1 = t.1.max(value);
+            t.2 = t.2.min(value);
+        } else {
+            typed.push((kind, value.max(0.0), value.min(0.0)));
+        }
+    }
+    plain + typed.iter().map(|t| t.1 + t.2).sum::<f64>()
+}
+/// abilities.land_speed (SPEED_MOD): the land speed after "speed" modifiers
+/// and, with `haste`, haste's extra speed as an enhancement bonus of up to
+/// +30 ft. (not more than the base). None: no modifier applies.
+fn land_speed(speed: f64, mods: &[Value], haste: bool) -> Option<f64> {
+    let mut rows: Vec<(f64, &str)> = mods
+        .iter()
+        .filter(|m| m["stat"] == json!("speed"))
+        .map(|m| (m["value"].as_f64().unwrap_or(0.0), m.get("bonus").and_then(Value::as_str).unwrap_or("untyped")))
+        .collect();
+    if haste && mods.iter().any(|m| m["group"] == json!("haste.extra")) {
+        rows.push((speed.min(30.0), "enhancement"));
+    }
+    if rows.is_empty() { None } else { Some((speed + feet_total(&rows)).max(0.0)) }
+}
+/// fight.approach's land speed: the form's mobility speed, else the actor's
+/// (30 when it has none), after speed modifiers and haste (land_speed).
+pub fn approach_speed(state: &Value, i: usize) -> f64 {
+    let x = &state["actors"][i];
+    let form = state["units"][i]["form"].as_str().unwrap_or("");
+    let base = x
+        .get("mobility")
+        .and_then(|m| m.get(form))
+        .and_then(|m| m.get("speed"))
+        .or(x.get("speed"))
+        .and_then(Value::as_f64)
+        .unwrap_or(30.0);
+    let mods = state["units"][i]["mods"].as_array().cloned().unwrap_or_default();
+    land_speed(base, &mods, true).unwrap_or(base)
+}
+/// abilities.fly_speed (SPEED_MOD): a fly speed after "speed.fly" modifiers;
+/// a creature without one gains none.
+fn fly_speed(fly: f64, mods: &[Value]) -> f64 {
+    let rows: Vec<(f64, &str)> = mods
+        .iter()
+        .filter(|m| m["stat"] == json!("speed.fly"))
+        .map(|m| (m["value"].as_f64().unwrap_or(0.0), m.get("bonus").and_then(Value::as_str).unwrap_or("untyped")))
+        .collect();
+    if rows.is_empty() || fly == 0.0 { fly } else { (fly + feet_total(&rows)).max(0.0) }
 }
 /// abilities.DR_PROPERTIES and ENHANCEMENT_OVERCOMES (DR_BYPASS, owner
 /// ruling 2026-12-09): what a 3.5 strike can carry to overcome DR, and the
@@ -701,13 +792,19 @@ fn card_hd(card: &Value) -> R<i64> {
         _ => reject(MISSING_SCORE),
     }
 }
-/// abilities.con_hp (D35E entity.js:776-779).
+/// abilities.con_hp (D35E entity.js:776-779) + max_hp bonuses.
 fn con_hp(card: &Value, mods: &Value) -> R<i64> {
+    let hp_mod = mod_total(
+        mods.as_array()
+            .into_iter()
+            .flatten()
+            .filter(|m| m.get("stat").and_then(Value::as_str) == Some("max_hp")),
+    );
     if ability_rows(mods, "con").is_empty() {
-        return Ok(0);
+        return Ok(hp_mod);
     }
     let hd = card_hd(card)?;
-    Ok(ability_delta(card, mods, "con")? * hd)
+    Ok(ability_delta(card, mods, "con")? * hd + hp_mod)
 }
 /// abilities.zero_scores (ABILITY_ZERO): the scores the active modifiers
 /// bring to 0 or less; a score the card does not carry is never 0 here.
@@ -913,11 +1010,12 @@ const SCENT_PINPOINT: f64 = 5.0;
 const LISTEN_DISTANCE_STEP: f64 = 10.0;
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 44] =
-    ["invisible", "perceived", "sight", "occupied_half", "audible", "known", "senses", "true_sight", "regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
+const ACTOR_KEYS: [&str; 45] =
+    ["invisible", "perceived", "sight", "occupied_half", "audible", "known", "senses", "true_sight", "regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields", "thermal_signature",
      "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by", "sheet", "dodge_override", "sustain", "plane"];
 /// Every declaration key the roster accepts (roster.py `run`).
-const DECLARATIONS: [&str; 23] = [
+const DECLARATIONS: [&str; 25] = [
+    "charge",
     "toward",
     "stride",
     "path",
@@ -941,9 +1039,10 @@ const DECLARATIONS: [&str; 23] = [
     "accelerated_tumble",
     "drop_item",
     "note_scent",
+    "escape_snare",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 23] = [
-    "note_scent",
+const SUPPORTED_DECLARATIONS: [&str; 25] = [
+    "charge", "note_scent", "escape_snare",
     "toward", "shadow", "stride", "exit", "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
     "tumble_order", "accelerated_tumble", "form", "drop_item", "retrieve", "purge_group", "dodge_target", "flanking",
 ];
@@ -1260,7 +1359,7 @@ fn entangled_record(r: &Value) -> bool {
 
 /// abilities.immobile: held in a grapple, or anchored or grappled by an effect.
 fn immobile(u: &Value) -> bool {
-    u.get("held_by").is_some()
+    u.get("snare").is_some() || u.get("held_by").is_some()
         || u.get("entangled").is_some_and(|r| r.get("anchored") == Some(&json!(true)) || r.get("grapple").is_some())
 }
 
@@ -1270,6 +1369,23 @@ fn grappled(u: &Value) -> bool {
 }
 
 /// Python truthiness of a JSON value (None, False, 0, "", [] and {} are false).
+fn valid_boon_damage(boon: &Map<String, Value>) -> bool {
+    let kind = boon.get("kind").and_then(Value::as_str);
+    matches!(kind, Some("fire" | "cold" | "electricity" | "force" | "negative" | "psychic" | "sonic"))
+        && boon.get("value").and_then(Value::as_str).and_then(parse_dice)
+            .is_some_and(|(n, sides, bonus)| (1..=5).contains(&n) && matches!(sides, 6 | 8) && bonus == 0)
+        && boon.get("level").and_then(Value::as_i64).is_some_and(|n| (1..=9).contains(&n))
+        && boon.get("concentration").is_some_and(|value| {
+            value.as_i64().is_some_and(|n| (-100000..=100000).contains(&n))
+                || value.is_null() && matches!(kind, Some("fire" | "cold" | "electricity"))
+        })
+        && boon.get("mind_affecting").map_or(true, |value| kind == Some("psychic") && *value == json!(true))
+        && boon.get("hit_effect").map_or(true, |value| {
+            matches!((value.as_str(), boon.get("kind").and_then(Value::as_str)),
+                     (Some("push_5"), Some("sonic")) | (Some("max_hp_loss"), Some("negative")))
+        })
+}
+
 fn truthy(v: &Value) -> bool {
     match v {
         Value::Null => false,
@@ -2245,6 +2361,7 @@ struct Turn {
     declaration: Option<Value>,
     /// The move action was spent moving (roster.Turn.moved).
     moved: bool,
+    charge_attack: Option<String>,
     /// The Tumble check under way for this move (roster `check`).
     tumbling: Tumbling,
     /// abilities.Turn.window: the open reaction window's facts.
@@ -2537,6 +2654,7 @@ impl Turn {
                 || !a.get("true_sight").map_or(true, range)
                 || !a.get("shadow_step").map_or(true, range)
                 || !a.get("audible").map_or(true, Value::is_boolean)
+                || !a.get("thermal_signature").map_or(true, Value::is_boolean)
                 || !a.get("senses").map_or(true, valid_senses)
                 || !a.get("dodge_target").map_or(true, Value::is_string)
                 || !a.get("dodge_override").map_or(true, dodge_override)
@@ -2605,9 +2723,15 @@ impl Turn {
                 s.as_object().is_some_and(|s| {
                     s.values().all(|x| {
                         x.as_object().is_some_and(|x| {
-                            x.len() == 2
+                            x.len() == 2 + usize::from(x.contains_key("armor_casting"))
                                 && x.get("level").is_some_and(is_int)
                                 && x.get("concentration").is_some_and(is_int)
+                                && x.get("armor_casting").map_or(true, |v| v.as_object().is_some_and(|facts| {
+                                    facts.len() == 3
+                                        && matches!(facts.get("tradition").and_then(Value::as_str), Some("arcane" | "bard" | "divine"))
+                                        && facts.get("somatic").is_some_and(Value::is_boolean)
+                                        && facts.get("source").and_then(Value::as_str).is_some_and(|s| !py_blank(s))
+                                }))
                         })
                     })
                 })
@@ -2941,6 +3065,12 @@ impl Turn {
                 }
             }
         }
+        for (i, watched) in watch.iter_mut().enumerate() {
+            let boon = &s["units"][i]["weapon_boon"];
+            if boon["until"].as_i64().is_some_and(|end| end > round) && !boon["concentration"].is_null() {
+                *watched = Some(Vec::new());
+            }
+        }
         let mut key_order = key_order;
         let sense_order = key_order.as_object_mut().and_then(|m| m.remove("senses"));
         let (summon_keys, summon_rules) = Turn::key_order(&s, sh, &ids, key_order)?;
@@ -2996,6 +3126,7 @@ impl Turn {
             ops: Map::new(),
             declaration: None,
             moved: false,
+            charge_attack: None,
         })
     }
 
@@ -3155,14 +3286,42 @@ impl Turn {
             && card.get("free_hand").map_or(true, Value::is_boolean)
             && card.get("dodge").map_or(true, int_or_null)
             && card.get("repeat").map_or(true, is_int)
+            && card.get("basic_move").map_or(true, |v| v.as_u64().is_some())
             && card.get("dex_denial_loss").map_or(true, int_or_null)
             && card.get("stunned_dex_loss").map_or(true, is_int)
             && card.get("max_dex").map_or(true, is_int)
+            && card.get("armor_bonus").map_or(true, is_int)
+            && card.get("armor_check_penalty").map_or(true, is_int)
+            && card.get("armor_spell_failure").map_or(true, |v| {
+                card.get("armor_category").is_some() && v.as_i64().is_some_and(|n| (0..=100).contains(&n))
+            })
+            && card.get("armor_category").map_or(true, |v| matches!(v.as_str(), Some("light" | "medium" | "heavy")))
+            && card.get("armor_proficiency").map_or(true, |v| v.as_object().is_some_and(|o| o.iter().all(|(key, record)| {
+                matches!(key.as_str(), "light" | "medium" | "heavy") &&
+                record.as_object().is_some_and(|r| r.len() == 2 &&
+                    r.get("trained").is_some_and(Value::is_boolean) &&
+                    r.get("source").and_then(Value::as_str).is_some_and(|s| !s.trim().is_empty()))
+            })))
+            && card.get("armor_nonproficiency").map_or(true, is_int)
+            && card.get("equipped_armour").map_or(true, Value::is_string)
             && card.get("characteristics").map_or(true, |c| {
                 c.as_object().is_some_and(|c| {
                     c.iter().all(|(k, v)| CHARACTERISTICS.contains(&k.as_str()) && is_int(v) && v.as_i64().is_some_and(|v| v >= 0))
                 })
             })
+            && {
+                let points = card.get("armour").and_then(|a| a.get("points")).unwrap_or(&Value::Null);
+                let body = points.as_i64().or_else(|| points["body"].as_i64()).unwrap_or(0);
+                let mut other = card.get("dr").and_then(Value::as_i64).unwrap_or(0).saturating_sub(body);
+                ["unnatural_toughness", "daemonic_toughness"].iter().filter_map(|k| card.get(*k)).all(|v| {
+                    let Some(r) = v.as_object() else { return false; };
+                    let Some(bonus) = r.get("bonus").and_then(Value::as_i64).filter(|n| (0..=other).contains(n))
+                        else { return false; };
+                    other -= bonus;
+                    r.len() == 2 && r.get("source").and_then(Value::as_str).is_some_and(|s| !py_blank(s))
+                })
+            }
+            && card.get("armour").and_then(|a| a.get("warp_warded")).map_or(true, Value::is_boolean)
             && card.get("fate").map_or(true, |f| is_int(f) && f.as_i64().is_some_and(|f| (0..=100).contains(&f)))
             && card.get("reactions").map_or(true, is_int)
             && card.get("per_swing_power_cap").map_or(true, int_or_null)
@@ -3170,6 +3329,11 @@ impl Turn {
             && card.get("fatigue_attack_ladder").map_or(true, |l| l.as_array().is_some_and(|l| !l.is_empty() && l.iter().all(is_int)))
             && card.get("resistance").map_or(true, |r| {
                 r.as_object().is_some_and(|r| r.values().all(|v| is_int(v) || v == &json!("immune")))
+            })
+            && card.get("half_damage").map_or(true, |r| {
+                r.as_array().is_some_and(|kinds| kinds.iter().enumerate().all(|(i, v)| {
+                    v.as_str().is_some_and(|k| RESIST_ENERGIES.contains(&k)) && !kinds[..i].contains(v)
+                }))
             })
             && card.get("save_context").map_or(true, |c| c.as_object().is_some_and(|c| c.values().all(ints)))
             && card.get("contests").map_or(true, |c| {
@@ -3303,7 +3467,8 @@ impl Turn {
                 let ok = is_int(n)
                     && n.as_i64().is_some_and(|n| (2..=3600).contains(&n))
                     && rule.get("time") == Some(&json!("main"))
-                    && !rule.get("full_round").is_some_and(truthy)
+                    && (!rule.get("full_round").is_some_and(truthy)
+                        || rule.get("ready_time").is_some_and(truthy))
                     && rule.get("ready_time").map_or(true, Value::is_boolean)
                     && rule.get("cast_concentration").map_or(true, |c| {
                         c.as_object().is_some_and(|c| {
@@ -3365,10 +3530,27 @@ impl Turn {
                 return unsupported(format!("nested {op} on {name}"));
             }
             match Some(op) {
+                Some("frighten") => {
+                    let valid = e.len() == 5 && e.get("target") == Some(&json!("other"))
+                        && e.get("save") == Some(&json!("will")) && e.get("dc").is_some_and(is_int)
+                        && e.get("radius").and_then(Value::as_u64).is_some_and(|r| r > 0);
+                    if !valid {
+                        return unsupported(format!("effect on {name}"));
+                    }
+                    continue;
+                }
                 Some("check" | "native_check" | "opposed") => {
                     let number = |k: &str| e.get(k).is_some_and(is_int);
                     let ok = e.get("target").map_or(true, |t| t == "self")
                         && e.get("modifier").map_or(true, is_int)
+                        && e.get("max_range").map_or(true, |v| {
+                            op == "native_check" && depth == 0 && v.as_u64().is_some()
+                        })
+                        && e.get("context").map_or(true, |v| {
+                            (op != "opposed" && v == "night_visual_perception")
+                                || (op == "native_check" && matches!(v.as_str(),
+                                    Some("nonpenetrating_toxin_or_disease" | "olfactory_fear" | "fettered_focus")))
+                        })
                         && match op {
                             "check" => number("dc"),
                             "opposed" => number("opponent"),
@@ -3398,8 +3580,12 @@ impl Turn {
                         }) && e.get("target").map_or(true, |t| t == "self")
                     });
                     let ok = e.keys().all(|k| matches!(k.as_str(), "op" | "target" | "stat" | "modifier" | "kind" | "dos"
-                            | "effects" | "fail" | "degrees" | "fail_degrees" | "opposed" | "fail_on" | "retest"))
+                            | "effects" | "fail" | "degrees" | "fail_degrees" | "opposed" | "fail_on" | "retest" | "max_range"))
                         && (e.get("retest").is_none() || retest_ok(&Value::Object(e.clone())))
+                        && e.get("max_range").map_or(true, |v| {
+                            e.get("kind") == Some(&json!("focus_power"))
+                                && v.as_i64().is_some_and(|n| (1..=100000).contains(&n))
+                        })
                         && e.get("fail_on").map_or(true, |f| is_int(f) && f.as_i64().is_some_and(|f| (2..=100).contains(&f)))
                         && e.get("target").map_or(true, |t| t == "self" || t == "other")
                         && e.get("stat").and_then(Value::as_str).is_some_and(|k| CHARACTERISTICS.contains(&k))
@@ -3454,7 +3640,9 @@ impl Turn {
                     let ok = e.keys().all(|k| QUICK_CONTEST_KEYS.contains(&k.as_str()))
                         && e.get("target") == Some(&json!("other"))
                         && e.get("skill").is_some_and(is_int)
+                        && e.get("max_range").map_or(true, |v| depth == 0 && v.as_u64().is_some())
                         && e.get("modifier").map_or(true, is_int)
+                        && e.get("resisted_ability").map_or(true, Value::is_boolean)
                         && e.get("resist_modifier").map_or(true, is_int)
                         && e.get("resist").and_then(Value::as_str).is_some_and(|r| RESIST.contains(&r));
                     let Some(subs) = e.get("effects").and_then(Value::as_array).filter(|_| ok) else {
@@ -3464,8 +3652,45 @@ impl Turn {
                     continue;
                 }
                 Some("profile") => {}
+                Some("weapon_boon") => {
+                    if depth != 0 {
+                        return unsupported("a weapon boon must be cast directly");
+                    }
+                    let extras = usize::from(e.contains_key("hit_effect")) + usize::from(e.contains_key("mind_affecting"));
+                    if e.len() != 6 + extras || !valid_boon_damage(e)
+                        || !e.get("rounds").and_then(Value::as_i64).is_some_and(|n| (1..=10).contains(&n)) {
+                        return unsupported("weapon boon effect");
+                    }
+                    continue;
+                }
                 // Turn::energy refuses a shape it does not resolve when it fires.
-                Some("energy") => continue,
+                Some("energy") => {
+                    if let Some(hit) = e.get("ffg_hit") {
+                        if hit.as_object().is_none_or(|r| {
+                            r.len() != 2 + ["fatigue_pen", "knockback", "felling", "snare", "psychic", "ignore_armour", "stun_test"].iter().filter(|k| r.contains_key(**k)).count()
+                                || !r.get("pen").and_then(Value::as_i64).is_some_and(|p| (0..=100000).contains(&p))
+                                || !matches!(r.get("location").and_then(Value::as_str), Some("body" | "head" | "rolled"))
+                                || r.get("fatigue_pen").is_some_and(|v| !v.is_boolean())
+                                || r.get("psychic").is_some_and(|v| !v.is_boolean())
+                                || r.get("ignore_armour").is_some_and(|v| !matches!(v.as_str(), Some("all" | "mundane")))
+                                || r.get("stun_test").is_some_and(|v| v.as_object().is_none_or(|stun| {
+                                    stun.len() != 2 || !matches!(stun.get("kind").and_then(Value::as_str), Some("shocking" | "concussive" | "psychic_scream_stun"))
+                                        || !stun.get("modifier").and_then(Value::as_i64).is_some_and(|n| (-200..=0).contains(&n))
+                                }))
+                                || r.get("felling").is_some_and(|v| !v.as_i64().is_some_and(|n| (0..=100000).contains(&n)))
+                                || r.get("snare").is_some_and(|v| !v.as_i64().is_some_and(|n| (0..=10000).contains(&n)))
+                                || r.get("knockback").is_some_and(|v| {
+                                    e.get("kind") != Some(&json!("impact")) || v.as_object().is_none_or(|move_spec| {
+                                        move_spec.len() != 1 || !move_spec.get("large_target_exception").is_some_and(Value::is_boolean)
+                                    })
+                                })
+                        }) || e.get("target") != Some(&json!("other"))
+                            || !matches!(e.get("kind").and_then(Value::as_str), Some("impact" | "energy" | "rending" | "explosive")) {
+                            return unsupported("invalid 40K focus hit");
+                        }
+                    }
+                    continue;
+                }
                 // An unknown skill or ability check is refused here
                 // (mod_stat); other stats are resolved, or refused, by
                 // Turn::effect.
@@ -3473,6 +3698,12 @@ impl Turn {
                     let stat = e.get("stat").and_then(Value::as_str).unwrap_or("");
                     if stat.starts_with("skill.") || stat.starts_with("check.") || stat.starts_with("spell_") {
                         mod_stat(stat)?;
+                    }
+                    if matches!(stat, "optical_darkvision" | "optical_infravision" | "night_visual_spot" | "night_visual_vision"
+                        | "sealed_toxin_disease_ht" | "olfactory_fright_will"
+                        | "night_visual_percentile" | "photon_flash_immune")
+                        && !e.get("value").and_then(Value::as_i64).is_some_and(|v| v > 0) {
+                        return unsupported(format!("{stat} modifier on {name}"));
                     }
                     continue;
                 }
@@ -3570,8 +3801,41 @@ impl Turn {
                 })
             }) || !e.get("enhancement").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| (0..=10).contains(&v)))
                 || !e.get("armor_divisor").map_or(true, valid_divisor)
+                || !e.get("cutting_wound").map_or(true, |v| {
+                    v == &json!(true) && !e.contains_key("ray_cl") && !e.contains_key("damage_kind")
+                })
+                || !e.get("primitive_pen_only").map_or(true, |v| {
+                    v == &json!(true) && e.get("primitive") == Some(&json!(true))
+                        && e.get("pen").and_then(Value::as_i64).is_some_and(|pen| pen > 0)
+                        && !e.contains_key("ray_cl") && !e.contains_key("damage_kind")
+                })
             {
                 return unsupported(format!("DR bypass fields on {name}"));
+            }
+            if let Some(p) = e.get("proven") {
+                if !p.as_i64().is_some_and(|n| (1..=10).contains(&n))
+                    || e.contains_key("check_bonus")
+                    || e.get("best_pair").is_some_and(truthy)
+                {
+                    return unsupported(format!("proven dice on {name}"));
+                }
+            }
+            if let Some(stun) = e.get("stun_test") {
+                let ok = stun.as_object().is_some_and(|s| {
+                    let expected = 2 + usize::from(s.contains_key("on_damage"));
+                    s.len() == expected
+                        && matches!(s.get("kind").and_then(Value::as_str), Some("shocking" | "concussive" | "psychic_scream_stun"))
+                        && s.get("modifier").and_then(Value::as_i64).is_some_and(|n| (-200..=0).contains(&n))
+                        && s.get("on_damage").is_none_or(Value::is_boolean)
+                });
+                if !ok {
+                    return unsupported(format!("stun_test on {name}"));
+                }
+            }
+            if let Some(snare) = e.get("snare") {
+                if !snare.as_i64().is_some_and(|n| (0..=10000).contains(&n)) {
+                    return unsupported(format!("snare on {name}"));
+                }
             }
             // abilities.validate_extra_dice (EXTRA_DICE).
             if let Some(dice) = e.get("extra_dice") {
@@ -3748,6 +4012,22 @@ impl Turn {
         if !u.get("form").is_some_and(|f| f.is_null() || f.is_string()) {
             return unsupported("form name");
         }
+        if u.get("permanent_hp_loss").is_some_and(|v| v.as_i64().is_none_or(|n| n < 0)) {
+            return unsupported("invalid permanent HP loss");
+        }
+        if !u.get("gurps_regeneration_hours").map_or(true, |hours| hours.as_u64().is_some_and(|n| n > 0)) {
+            return unsupported("GURPS regeneration progress");
+        }
+        if let Some(boon) = u.get("weapon_boon") {
+            if boon.as_object().is_none_or(|record| {
+                let extras = usize::from(record.contains_key("hit_effect")) + usize::from(record.contains_key("mind_affecting"));
+                record.len() != 7 + extras || !valid_boon_damage(record)
+            })
+                || !boon["until"].as_i64().is_some_and(|n| n >= 0)
+                || ["item", "rule"].iter().any(|key| boon[*key].as_str().is_none_or(py_blank)) {
+                return unsupported("weapon boon record");
+            }
+        }
         let mods = match u.get("mods").and_then(Value::as_array) {
             Some(m) => m,
             None => return unsupported("modifier record"),
@@ -3812,6 +4092,9 @@ impl Turn {
             }
         }
         // The entangled condition or a grapple by an effect (abilities.Turn.entangle).
+        if u.get("snare").is_some_and(|v| !v.as_i64().is_some_and(|n| (0..=10000).contains(&n))) {
+            return unsupported("Snare state");
+        }
         if !u.get("entangled").map_or(true, entangled_record) {
             return unsupported("entanglement record");
         }
@@ -3875,6 +4158,9 @@ impl Turn {
         }
         if u.get("cleave_used").is_some_and(|c| c != &json!(true)) {
             return unsupported("cleave flag");
+        }
+        if u.get("miss_reroll_used").is_some_and(|c| c != &json!(true)) {
+            return unsupported("miss reroll flag");
         }
         if !u.get("incoming").map_or(true, |x| x.as_u64().is_some())
             || !["pressure", "saw_idle"].iter().all(|k| u.get(*k).map_or(true, Value::is_boolean))
@@ -4034,17 +4320,15 @@ impl Turn {
         let mods: Vec<Value> = self.s["units"][k]["mods"].as_array().cloned().unwrap_or_default();
         if fly {
             let base = mobility.get("fly").or(x.get("fly")).and_then(Value::as_f64).unwrap_or(0.0);
-            mods.iter()
+            let fly = mods
+                .iter()
                 .filter(|m| m["stat"] == json!("flight"))
                 .filter_map(|m| m["value"].as_f64())
-                .fold(base, f64::max)
+                .fold(base, f64::max);
+            fly_speed(fly, &mods)
         } else {
             let speed = mobility.get("speed").or(x.get("speed")).and_then(Value::as_f64).unwrap_or(0.0);
-            if mods.iter().any(|m| m["group"] == json!("haste.extra")) {
-                speed + speed.min(30.0)
-            } else {
-                speed
-            }
+            land_speed(speed, &mods, true).unwrap_or(speed)
         }
     }
     /// The actor's reach in feet (roster default 5).
@@ -4160,7 +4444,24 @@ impl Turn {
     /// abilities.Turn.mod over abilities.mod_total: one stat's active
     /// modifiers, consolidated by bonus type.
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
-        mod_total(self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat))
+        let mods = self.s["units"][k]["mods"].as_array().into_iter().flatten();
+        let mut total = mod_total(mods.clone().filter(|m| m["stat"] == stat));
+        if matches!(stat, "accuracy" | "check.str" | "check.dex") {
+            total += self.sheets[k]["card"]["armor_nonproficiency"].as_i64().unwrap_or(0);
+        }
+        if matches!(stat, "accuracy" | "fort" | "ref" | "will" | "skill.*" | "check.*")
+            && mods.clone().any(|m| m["stat"] == "frightened_source")
+        {
+            total -= 2;
+        }
+        total
+    }
+    /// abilities.Turn.best_mod: equipment uses the highest active benefit.
+    fn best_mod(&self, k: usize, stat: &str) -> i64 {
+        self.s["units"][k]["mods"].as_array().into_iter().flatten()
+            .filter(|m| m["stat"] == stat)
+            .filter_map(|m| m["value"].as_i64())
+            .max().unwrap_or(0)
     }
     /// abilities.Turn.resistance (ENERGY_RESIST_MOD): k's resistance to one
     /// damage kind, its card's entry raised to its highest "resist.<kind>"
@@ -4178,10 +4479,15 @@ impl Turn {
             .filter(|m| m["stat"] == stat.as_str())
             .filter_map(|m| m["value"].as_i64())
             .max();
-        match (card.as_i64(), best) {
+        let flat = match (card.as_i64(), best) {
             (Some(c), Some(b)) => json!(c.max(b)),
             (None, Some(b)) => json!(b),
             _ => card,
+        };
+        if self.sheets[k]["card"]["half_damage"].as_array().is_some_and(|kinds| kinds.contains(&json!(kind))) {
+            json!({"flat": flat, "half": true})
+        } else {
+            flat
         }
     }
     /// abilities.Turn.dr_parts: k's DR against a strike with DR properties
@@ -4438,11 +4744,17 @@ impl Turn {
     /// abilities.Turn.disabled: helpless, or dazed (abilities.py DAZED: no
     /// actions, defenses kept).
     fn disabled(&mut self, k: usize) -> bool {
-        self.helpless(k) || self.mod_sum(k, "dazed") > 0
+        self.evasion_blocked(k) || self.mod_sum(k, "dazed") > 0
+    }
+    fn evasion_blocked(&mut self, k: usize) -> bool {
+        self.helpless(k) || self.mod_sum(k, "ffg_stunned") > 0
     }
     /// abilities.Turn.helpless: a Critical, an active skip, or unconscious;
     /// the suppression that also closes the evasion window.
     fn helpless(&mut self, k: usize) -> bool {
+        self.s["units"][k].get("snare").is_some() || self.helpless_except_snare(k)
+    }
+    fn helpless_except_snare(&mut self, k: usize) -> bool {
         self.nb(k, "incapacitated")
             || self.mod_sum(k, "skip") > 0
             || self.unconscious(k)
@@ -4521,6 +4833,9 @@ impl Turn {
     /// otherwise terrain.visible decides, with the creature invisible while
     /// it is flagged or modified invisible and not outlined.
     fn sees(&self, a: usize, b: usize) -> bool {
+        self.sees_with_senses(a, b, true)
+    }
+    fn sees_with_senses(&self, a: usize, b: usize, include_senses: bool) -> bool {
         if a == b {
             return true;
         }
@@ -4534,15 +4849,36 @@ impl Turn {
                 return false;
             }
         }
-        if self.sense_sees(a, b) {
+        if include_senses && self.sense_sees(a, b) {
             return true;
         }
         self.visible(a, b, hidden && !self.outlined(b))
+    }
+    fn declares_unaware(&self, observer: usize, attacker: usize) -> bool {
+        let facts = &self.s["actors"][observer];
+        let identity = json!(self.ids[attacker]);
+        facts["perceived"].as_array().is_some_and(|list| !list.contains(&identity))
+            && !facts["known"].as_array().is_some_and(|list| list.contains(&identity))
+            && self.s["fixes"][self.ids[observer].as_str()].get(self.ids[attacker].as_str()).is_none()
+            && !self.sense_locates(observer, attacker)
+            && !self.sense_sees(observer, attacker)
     }
     /// The creature is flagged or modified invisible (roster.Turn.sees's
     /// `hidden`: the actor's invisible flag, or abilities.Turn.mod).
     fn hidden(&self, b: usize) -> bool {
         self.s["actors"][b].get("invisible").is_some_and(truthy) || self.mod_sum(b, "invisible") != 0
+    }
+    /// roster.Turn.optical_range: the declared heat contrast overrides usual
+    /// living-creature defaults for a thermal lens.
+    fn optical_range(&self, i: usize, j: usize) -> f64 {
+        let visible_light = self.best_mod(i, "optical_darkvision");
+        let emits_heat = self.s["actors"][j]["thermal_signature"].as_bool()
+            .unwrap_or_else(|| living(&self.sheets[j]["card"]));
+        if emits_heat {
+            visible_light.max(self.best_mod(i, "optical_infravision")) as f64
+        } else {
+            visible_light as f64
+        }
     }
     /// terrain.visible: solid and opaque zones block; true sight sees
     /// within its range; an invisible creature is otherwise unseen; fog
@@ -4569,7 +4905,12 @@ impl Turn {
             blocked.push(OBSCURING);
         }
         if distance > darkvision && !(lit(pa) && lit(pb)) {
-            blocked.push("dark");
+            let optical_range = self.optical_range(a, b);
+            blocked.push(if optical_range > 0.0 && distance <= optical_range {
+                "magical_darkness"
+            } else {
+                "dark"
+            });
         }
         let clear = self.clear(pa, pb, &blocked);
         distance <= x.get("sight").and_then(Value::as_f64).unwrap_or(f64::INFINITY) && clear
@@ -4948,7 +5289,11 @@ impl Turn {
         if self.outlined(j) {
             return chance;
         }
-        chance.max(if self.tagged(&self.s["actors"][j]["position"], "shadowy") { 20 } else { 0 })
+        let tags = self.tags(&self.s["actors"][j]["position"]);
+        let optical_range = self.optical_range(i, j);
+        let ignores_shadows = optical_range > 0.0 && self.dist(i, j) <= optical_range
+            && !tags.iter().any(|tag| tag == "magical_darkness");
+        chance.max(if !ignores_shadows && tags.iter().any(|tag| tag == "shadowy") { 20 } else { 0 })
     }
     /// abilities.mod_concealment: j's highest concealment modifier, else 0.
     fn mod_concealment(&self, j: usize) -> i64 {
@@ -4960,6 +5305,40 @@ impl Turn {
             .filter_map(|m| m["value"].as_i64())
             .max()
             .unwrap_or(0)
+    }
+    /// abilities.Turn.force_field_miss. The same percentile roll tests
+    /// protection and overload. An overloaded field loses the whole group.
+    fn force_field_miss(&mut self, i: usize, j: usize, ranged: bool) -> R<bool> {
+        let mods = self.s["units"][j]["mods"].as_array().unwrap();
+        let Some(field) = mods.iter().find(|m| m["stat"] == "force_field") else {
+            return Ok(false);
+        };
+        let group = field["group"].clone();
+        let min_range = mods.iter()
+            .find(|m| m["stat"] == "field_ranged_only" && m["group"] == group)
+            .and_then(|m| m["value"].as_i64());
+        if let Some(min_ft) = min_range {
+            if !ranged || dist(self.pos(i), self.pos(j)) < min_ft as f64 {
+                return Ok(false);
+            }
+        }
+        let protection = field["value"].as_i64().unwrap();
+        let overload = mods.iter()
+            .find(|m| m["stat"] == "field_overload" && m["group"] == group)
+            .and_then(|m| m["value"].as_i64()).unwrap_or(0);
+        let roll = self.die(100)?;
+        let stopped = roll <= protection;
+        let overloaded = roll <= overload;
+        if overloaded {
+            let unit = &mut self.s["units"][j];
+            unit["mods"].as_array_mut().unwrap().retain(|m| m["group"] != group);
+            if let Some(balance) = group.as_str().and_then(|g| unit["left"].get_mut(g)) {
+                *balance = json!(0);
+            }
+        }
+        self.event(json!({"actor": i, "target": j, "force_field": group, "protection": protection,
+                          "overload": overload, "roll": roll, "stopped": stopped, "overloaded": overloaded}));
+        Ok(stopped)
     }
     /// roster.Turn.sees_through: i's true sight reaches j, or a seeing
     /// sense finds it.
@@ -5170,6 +5549,7 @@ impl Turn {
     fn turn(&mut self, mut plan: Map<String, Value>) -> R<Value> {
         let i = self.i;
         self.moved = false;
+        self.charge_attack = None;
         // roster.Turn.run: declaration checks, in the reference order.
         if plan.keys().any(|k| !DECLARATIONS.contains(&k.as_str())) {
             return reject("unknown declaration");
@@ -5186,7 +5566,35 @@ impl Turn {
                 return unsupported("non-scalar window choice");
             }
         }
-        if let Some(main) = plan.get("main").and_then(Value::as_str) {
+        let snared = self.s["units"][i].get("snare").is_some();
+        let mut snare_choice = None;
+        if snared || plan.contains_key("escape_snare") {
+            if !snared {
+                return reject("no Snare to escape");
+            }
+            if plan.iter().any(|(k, v)| k != "escape_snare" && !(matches!(k.as_str(), "main" | "swift") && v == &json!("pass"))) {
+                return reject("Snare allows only an escape attempt");
+            }
+            let scores = &self.sheets[i]["card"]["characteristics"];
+            if let Some(choice) = plan.get("escape_snare") {
+                let Some(stat @ ("s" | "ag")) = choice.as_str().filter(|k| scores.get(*k).is_some()) else {
+                    return reject("Snare escape needs declared Strength or Agility");
+                };
+                snare_choice = Some(if stat == "s" { "s" } else { "ag" });
+            } else if plan.get("main") != Some(&json!("pass")) {
+                snare_choice = ["ag", "s"].into_iter().filter(|k| scores.get(*k).is_some())
+                    .max_by_key(|k| self.characteristic(i, k).unwrap_or(0));
+            }
+        }
+        if plan.contains_key("charge") && !plan.contains_key("move") {
+            return reject("charge requires a move");
+        }
+        let main = match plan.get("main") {
+            None => self.s["units"][i]["casting"]["rule"].as_str(),
+            Some(v) if v.as_str() == Some("auto") => self.s["units"][i]["casting"]["rule"].as_str(),
+            Some(v) => v.as_str(),
+        };
+        if let Some(main) = main {
             if self.rule(i, main).get("full_round").is_some_and(truthy)
                 && ["move", "stride", "toward", "path", "shadow", "exit", "retrieve"].iter().any(|k| plan.contains_key(*k))
             {
@@ -5351,6 +5759,7 @@ impl Turn {
             u.remove("flat_footed");
             u.remove("expertise");
             u.remove("power_attack");
+            u.remove("miss_reroll_used");
         }
         // Turn upkeep, start-of-turn expiry (no modifiers), then the own turn.
         let (names, pools) = self.pools(i, true);
@@ -5386,12 +5795,18 @@ impl Turn {
                 }
             }
         }
-        let skipped = self.begin_own_turn(i)? || self.disabled(i) || self.mod_sum(i, "forgo_turn") != 0;
+        let cannot_act = self.begin_own_turn(i)? || self.helpless_except_snare(i)
+            || self.mod_sum(i, "dazed") > 0 || self.mod_sum(i, "ffg_stunned") > 0
+            || self.mod_sum(i, "forgo_turn") != 0;
+        let skipped = cannot_act || self.s["units"][i].get("snare").is_some();
         if skipped && self.trace {
             let mut causes: Vec<String> =
                 if self.nb(i, "incapacitated") { vec!["incapacitated".into()] } else { vec![] };
+            if self.s["units"][i].get("snare").is_some() {
+                causes.push("snare".into());
+            }
             for m in self.s["units"][i]["mods"].as_array().into_iter().flatten() {
-                if matches!(m["stat"].as_str(), Some("skip" | "dazed" | "forgo_turn")) && m["value"].as_i64().unwrap_or(0) > 0 {
+                if matches!(m["stat"].as_str(), Some("skip" | "dazed" | "ffg_stunned" | "forgo_turn")) && m["value"].as_i64().unwrap_or(0) > 0 {
                     causes.push(m["group"].as_str().unwrap_or("").to_string());
                 }
             }
@@ -5562,7 +5977,14 @@ impl Turn {
         }
         self.dot_tick(i)?;
         self.retest_tick(i)?;
-        if !skipped && !self.done() {
+        if let Some(stat) = snare_choice {
+            if let Some(rating) = self.s["units"][i]["snare"].as_i64() {
+                if !cannot_act && !self.done() {
+                    self.snare_escape(i, stat, rating)?;
+                }
+            }
+        }
+        if !skipped && !self.done() && self.s["units"][i].get("snare").is_none() {
             let spent_main = self.prepare_action(&mut plan)?;
             let spent_main = self.transition(&plan, spent_main)?;
             self.fire(i, "start", None)?;
@@ -5617,6 +6039,7 @@ impl Turn {
         if self.sensing {
             self.record_activity(i);
         }
+        self.maintain_weapon_boons()?;
         self.casting_concentration()?;
         if self.s.get("timeline").is_some() {
             let held = self.s["held"].get(&self.ids[i]).cloned();
@@ -5685,16 +6108,26 @@ impl Turn {
             json!(feet)
         };
         let speaking = fired.iter().any(|n| self.rule(i, n).get("verbal") == Some(&json!(true)));
-        let record = json!({
-            "index": self.s["index"],
-            "feet": feet_json,
-            "speed": self.s["actors"][i]
+        let speed = {
+            let base = self.s["actors"][i]
                 .get("mobility")
                 .and_then(|m| m.get(self.s["units"][i]["form"].as_str().unwrap_or("")))
                 .and_then(|m| m.get("speed"))
                 .or_else(|| self.s["actors"][i].get("speed"))
                 .cloned()
-                .unwrap_or(json!(0)),
+                .unwrap_or(json!(0));
+            // roster.Turn.land_speed(haste=False): "speed" modifiers only.
+            let mods = self.s["units"][i]["mods"].as_array().cloned().unwrap_or_default();
+            match land_speed(base.as_f64().unwrap_or(0.0), &mods, false) {
+                Some(v) if is_int(&base) => json!(v as i64),
+                Some(v) => json!(v),
+                None => base,
+            }
+        };
+        let record = json!({
+            "index": self.s["index"],
+            "feet": feet_json,
+            "speed": speed,
             "combat": !fired.is_empty(),
             "speaking": speaking,
             "physical": !fired.is_empty() || feet != 0.0,
@@ -5840,6 +6273,179 @@ impl Turn {
                 self.event(json!({"actor": i, "summon_failed": key}));
             }
         }
+    }
+
+    fn bind_weapon_boon(&mut self, i: usize, effect: &Value) -> R<()> {
+        let Some(name) = effect["_rule"].as_str().filter(|name| !py_blank(name)) else {
+            return reject("a weapon boon must be cast directly");
+        };
+        let form = self.form(i);
+        let Some(item) = form.get("item").filter(|item| truthy(item)).cloned() else {
+            return reject("weapon boon requires a sourced equipped weapon");
+        };
+        if form.get("item_source").is_none() {
+            return reject("weapon boon requires a sourced equipped weapon");
+        }
+        self.s["units"][i]["weapon_boon"] = json!({
+            "item": item, "rule": name, "until": self.round + effect["rounds"].as_i64().unwrap_or(10),
+            "kind": effect["kind"], "value": effect["value"], "level": effect["level"],
+            "concentration": effect["concentration"],
+        });
+        for label in ["hit_effect", "mind_affecting"] {
+            if let Some(value) = effect.get(label) {
+                self.s["units"][i]["weapon_boon"][label] = value.clone();
+            }
+        }
+        if !effect["concentration"].is_null() {
+            self.watch[i] = Some(Vec::new());
+        }
+        self.event(json!({"actor": i, "weapon_boon": name, "item": item,
+                           "kind": effect["kind"], "value": effect["value"]}));
+        Ok(())
+    }
+
+    fn weapon_boon_rider(&mut self, i: usize, rule: &Value, effect: &Value) -> Option<Value> {
+        if self.s["units"][i]["weapon_boon"]["until"].as_i64()? <= self.round
+            || !self.alive(i) || self.helpless(i) {
+            return None;
+        }
+        let boon = &self.s["units"][i]["weapon_boon"];
+        let item = self.form(i).get("item").cloned()?;
+        let forms = rule["forms"].as_array()?;
+        if boon["item"] != item || forms.is_empty()
+            || forms.iter().any(|f| self.sheets[i]["card"]["forms"][f.as_str().unwrap_or("")]["item"] != item)
+            || ["spell", "touch", "damage_kind", "check_bonus"].iter().any(|key| effect.get(*key).is_some()) {
+            return None;
+        }
+        let mut part = json!({"kind": boon["kind"], "value": boon["value"]});
+        for label in ["hit_effect", "mind_affecting"] {
+            if let Some(value) = boon.get(label) {
+                part[label] = value.clone();
+            }
+        }
+        Some(part)
+    }
+
+    fn thunder_boon_contact(&mut self, i: usize, j: usize, effect: &Value) -> R<bool> {
+        if !self.displace_ground(i, j, 5.0, json!({"thunder_push": 5}))? {
+            return Ok(false);
+        }
+        let reach = if effect["ranged"] == json!(true) {
+            effect["max_range"].as_f64().unwrap_or(f64::INFINITY)
+        } else {
+            self.reach(i)
+        };
+        Ok(self.dist(i, j) > reach)
+    }
+
+    fn displace_ground(&mut self, i: usize, j: usize, feet: f64, mut event: Value) -> R<bool> {
+        if !self.present(j) {
+            return Ok(false);
+        }
+        let (a, b) = (self.pos(i), self.pos(j));
+        let length = dist(a, b);
+        let origin = self.s["actors"][j]["position"].clone();
+        event["actor"] = json!(i);
+        event["target"] = json!(j);
+        event["origin"] = origin.clone();
+        if length == 0.0 || a[2] != 0.0 || b[2] != 0.0 || !self.same_plane(i, j)
+            || ["held_by", "holding", "entangled"].iter().any(|k| self.s["units"][j].get(*k).is_some()) {
+            event["reason"] = json!("unresolved forced movement");
+            self.event(event);
+            return Ok(false);
+        }
+        let dest = [0, 1, 2].map(|k| py_round3(b[k] + feet * (b[k] - a[k]) / length));
+        let destination = json!(dest);
+        if self.occupied_passages(j, &origin, std::slice::from_ref(&destination), false).is_err() {
+            event["reason"] = json!("occupied forced route");
+            self.event(event);
+            return Ok(false);
+        }
+        if !self.clear(&origin, &destination, &["solid", "barrier"])
+            || (0..self.n).any(|k| k != j && self.present(k) && self.same_plane(j, k) && self.pos(k) == dest) {
+            event["reason"] = json!("blocked forced route");
+            self.event(event);
+            return Ok(false);
+        }
+        self.s["actors"][j]["position"] = destination.clone();
+        event["destination"] = destination.clone();
+        self.event(event);
+        self.enter_areas(j, &origin, &destination)?;
+        Ok(true)
+    }
+
+    fn telekinetic_knockback(&mut self, i: usize, j: usize, spec: &Value) -> R<()> {
+        if !self.present(j) {
+            return Ok(());
+        }
+        if spec["large_target_exception"] == json!(true)
+            && self.sheets[j]["card"]["effect_immunities"].as_array()
+                .is_some_and(|items| items.contains(&json!("telekinetic knockback"))) {
+            self.event(json!({"actor": i, "target": j, "telekinetic_knockback": "immune"}));
+            return Ok(());
+        }
+        let metres = self.die(5)?;
+        if self.displace_ground(i, j, metres as f64 * 3.28, json!({"telekinetic_knockback": metres}))? {
+            self.s["units"][j]["prone"] = json!(true);
+            self.event(json!({"actor": j, "prone": true, "source": "telekinetic knockback"}));
+        }
+        Ok(())
+    }
+
+    fn necrotic_boon_maximum(&mut self, j: usize, damage: i64, event: &mut Map<String, Value>) {
+        if damage <= 0 {
+            return;
+        }
+        let before = self.ni(j, "max_hp");
+        let con = self.s["units"][j]["con_hp"].as_i64().unwrap_or(0);
+        let mut result = json!({"damage": damage, "before": before});
+        if self.hp_owner[j] != j || self.hp_owner.iter().filter(|&&owner| owner == j).count() > 1 {
+            result["reason"] = json!("shared HP maximum");
+        } else if event.get("nonlethal_damage").is_some_and(truthy) {
+            result["reason"] = json!("nonlethal damage");
+        } else if damage >= before.min(before - con) {
+            result["reason"] = json!("maximum would reach zero");
+        } else {
+            self.set_nat(j, "max_hp", json!(before - damage));
+            let total = self.s["units"][j]["permanent_hp_loss"].as_i64().unwrap_or(0);
+            self.s["units"][j]["permanent_hp_loss"] = json!(total + damage);
+            result["after"] = json!(before - damage);
+        }
+        event.insert("necrotic_boon".into(), result);
+    }
+
+    fn maintain_weapon_boons(&mut self) -> R<()> {
+        for i in 0..self.n {
+            let boon = self.s["units"][i]["weapon_boon"].clone();
+            let Some(until) = boon["until"].as_i64() else { continue; };
+            let concentration = boon["concentration"].as_i64();
+            let mut reason = if self.round >= until {
+                Some("duration")
+            } else if concentration.is_some() && (!self.alive(i) || self.helpless(i)) {
+                Some("incapacitated")
+            } else { None };
+            if let (None, Some(concentration)) = (reason, concentration) {
+                for damage in self.watch[i].clone().unwrap_or_default() {
+                    let dc = 10 + damage + boon["level"].as_i64().expect("validated slot level");
+                    let skill_mod = self.skill_mod(i, "concentration");
+                    let total = self.die(20)? + concentration + skill_mod;
+                    let mut event = json!({"actor": i, "concentration": total, "dc": dc, "maintained": boon["rule"]});
+                    if skill_mod != 0 {
+                        event["skill_mod"] = json!(skill_mod);
+                    }
+                    self.event(event);
+                    if total < dc {
+                        reason = Some("concentration");
+                        break;
+                    }
+                }
+            }
+            if let Some(reason) = reason {
+                self.s["units"][i].as_object_mut().expect("unit").remove("weapon_boon");
+                self.event(json!({"actor": i, "weapon_boon_ended": boon["rule"], "reason": reason}));
+            }
+        }
+        Ok(())
     }
 
     /// roster.Turn.casting_concentration: damage while a 1-round casting is
@@ -6075,6 +6681,70 @@ impl Turn {
         Ok(())
     }
 
+    /// roster.Turn.charge_route.
+    fn charge_route(&mut self, i: usize, plan: &Map<String, Value>) -> R<()> {
+        let conflicts = ["path", "toward", "stride", "shadow", "withdraw", "tumble",
+                         "form", "retrieve", "exit", "ready", "expertise", "note_scent"];
+        if plan["charge"] != json!(true) || conflicts.iter().any(|k| plan.contains_key(*k)) {
+            return reject("charge needs one straight move and a melee attack");
+        }
+        let Some(main) = plan.get("main").and_then(Value::as_str) else {
+            return reject("charge requires an ordinary melee attack");
+        };
+        let rule = self.rule(i, main);
+        if !charge_rule(rule, &self.s["units"][i]) {
+            return reject("charge requires an ordinary melee attack");
+        }
+        let Some(j) = plan.get("target").and_then(Value::as_str)
+            .and_then(|target| self.ids.iter().position(|id| id == target))
+            .filter(|j| self.enemies(i).contains(j) && self.sees(i, *j))
+        else {
+            return reject("charge requires a visible enemy");
+        };
+        let origin = self.pos(i);
+        let goal = self.pos(j);
+        let Some(dest) = point(&plan["move"]) else {
+            return reject("expected finite [x,y,z]");
+        };
+        let reach = self.reach(i);
+        let distance = dist(origin, goal) - reach;
+        if origin[2] != 0.0 || dest[2] != 0.0 || goal[2] != 0.0 || distance < 10.0 - 1e-9
+            || (dist(origin, dest) - distance).abs() > 1e-6
+            || (dist(dest, goal) - reach).abs() > 1e-6 {
+            return reject("charge must move at least 10 feet to the nearest space in reach");
+        }
+        let lame = self.nat(i, "crippled").as_array().is_some_and(|limbs| {
+            limbs.iter().any(|limb| limb.as_str().is_some_and(|name| name.contains("Leg")))
+        });
+        if self.s["units"][i]["statuses"].as_array().is_some_and(|s| s.contains(&json!("entangled")))
+            || lame || !self.clear(
+            &self.s["actors"][i]["position"], &plan["move"], &["solid", "barrier", "rough", "solid_fog"],
+        ) {
+            return reject("charge path is obstructed");
+        }
+        for k in 0..self.n {
+            if k == i || k == j || !self.alive(k) || !self.same_plane(i, k) {
+                continue;
+            }
+            let centre = self.pos(k);
+            if dist(origin, centre) + dist(centre, dest) <= distance + 1e-6 {
+                return reject("charge path is occupied");
+            }
+            if let Some(half) = self.s["actors"][k].get("occupied_half").and_then(coords) {
+                let low = std::array::from_fn(|c| centre[c] - half[c]);
+                let high = std::array::from_fn(|c| centre[c] + half[c]);
+                if interval(origin, dest, low, high, None, [false; 3], [false; 3])
+                    .is_some_and(|(lo, hi)| lo != hi) {
+                    return reject("charge path is occupied");
+                }
+            }
+        }
+        self.charge_attack = Some(main.to_string());
+        self.effect(i, &json!({"op": "mod", "stat": "ac", "value": -2, "until": "start", "group": "charge.ac"}))?;
+        self.event(json!({"actor": i, "charge": self.ids[j], "attack_bonus": 2 + self.mod_sum(i, "charge_accuracy")}));
+        Ok(())
+    }
+
     /// roster.Turn.prepare_action: an optional route, then choose and bind
     /// the target. Returns whether the main action was spent moving.
     fn prepare_action(&mut self, plan: &mut Map<String, Value>) -> R<bool> {
@@ -6250,6 +6920,10 @@ impl Turn {
             if withdraw && tumble {
                 return reject("choose withdrawal or Tumble");
             }
+            let charge = plan.contains_key("charge");
+            if charge {
+                self.charge_route(i, plan)?;
+            }
             if withdraw || tumble {
                 if self.condition(i).as_deref() == Some("staggered") {
                     return reject("staggered: full-round movement");
@@ -6317,7 +6991,7 @@ impl Turn {
             let (mut distance, mut budget) = (0.0f64, 0.0f64);
             let limit = if tumble {
                 if accelerated { 1.0 } else { 0.5 }
-            } else if withdraw {
+            } else if withdraw || (charge && self.condition(i).as_deref() != Some("staggered")) {
                 2.0
             } else {
                 1.0 + stride.is_some() as i64 as f64
@@ -6327,6 +7001,17 @@ impl Turn {
                     return reject("expected finite [x,y,z]");
                 }
                 let start = self.pos(i);
+                let sources = self.s["units"][i]["mods"].as_array().into_iter().flatten()
+                    .filter(|m| m["stat"] == "frightened_source").filter_map(|m| m["value"].as_u64());
+                for source in sources.map(|s| s as usize).filter(|&s| s != i && s < self.ids.len()) {
+                    if self.present(source) && self.same_plane(i, source) {
+                        let fear_at = self.pos(source);
+                        let towards: f64 = (0..3).map(|k| (start[k] - fear_at[k]) * (end[k] - start[k])).sum();
+                        if towards < -1e-9 {
+                            return reject("frightened creature cannot move closer to its source");
+                        }
+                    }
+                }
                 let from = self.s["actors"][i]["position"].clone();
                 let kinds_se = (kinds(&from), kinds(dest));
                 let fly = end[2] != 0.0 || start[2] != 0.0;
@@ -6380,7 +7065,9 @@ impl Turn {
             spent = (distance != 0.0 && (withdraw || tumble))
                 || (distance > 5.0 && (stride.is_none() || budget > 1.0 + 1e-10));
             self.moved = spent;
-            if spent && !(withdraw || tumble) {
+            if charge {
+                spent = false;
+            } else if spent && !(withdraw || tumble) {
                 let standard = self.standard(i);
                 let main = plan.get("main").cloned().unwrap_or(json!("pass"));
                 if !(main == "pass" || main == "auto" || standard.contains(&main)) {
@@ -7152,7 +7839,8 @@ impl Turn {
             return no("barrier");
         }
         let window = rule["time"].as_str().unwrap_or("").to_string();
-        if self.moved && k == self.i && window == "main" && !self.standard(k).contains(&json!(name)) {
+        let charging = self.charge_attack.as_deref() == Some(name);
+        if self.moved && k == self.i && window == "main" && !charging && !self.standard(k).contains(&json!(name)) {
             return no("movement restriction");
         }
         if self.dream_rounds(k, j) >= 3 && rule["effects"].as_array().is_some_and(|l| l.iter().any(|e| e["op"] == "dream_call")) {
@@ -7160,6 +7848,7 @@ impl Turn {
         }
         if k == self.i
             && window == "main"
+            && !charging
             && (self.moved || !self.standard(k).contains(&json!(name)))
             && self.condition(k).as_deref() == Some("staggered")
         {
@@ -7199,7 +7888,7 @@ impl Turn {
             }
             let max_range = e.get("max_range").and_then(Value::as_f64);
             match e["op"].as_str() {
-                Some("energy" | "area")
+                Some("energy" | "area" | "test" | "native_check" | "quick_contest")
                     if e.get("max_range").is_some()
                         && (max_range.is_some_and(|m| distance > m) || !self.clear(&at, &there, &["solid", "barrier"])) =>
                 {
@@ -7292,7 +7981,7 @@ impl Turn {
         if (self.disabled(k) && !excused) || self.done() {
             return no(if self.nb(k, "incapacitated") {
                 "critical turn suppression"
-            } else if self.mod_sum(k, "skip") != 0 || self.mod_sum(k, "dazed") != 0 {
+            } else if self.mod_sum(k, "skip") != 0 || self.mod_sum(k, "dazed") != 0 || self.mod_sum(k, "ffg_stunned") > 0 {
                 "turn suppressed by active effect"
             } else {
                 "encounter ended"
@@ -7300,6 +7989,14 @@ impl Turn {
         }
         if effects.iter().any(|e| e.get("from_pool").and_then(Value::as_str).is_some_and(|p| self.left(k, p) == 0)) {
             return no("empty effect pool");
+        }
+        if effects.iter().any(|e| e["fate_recovery"] == json!(true)) {
+            if self.fate_left(k) <= 0 {
+                return no("no Fate point available");
+            }
+            if !is_int(&self.sheets[k]["card"]["attributes"]["con"]) {
+                return no("missing Constitution for Fate recovery");
+            }
         }
         if effects.iter().any(|e| e.get("max_range").and_then(Value::as_f64).is_some_and(|m| distance > m)) {
             return no("range");
@@ -7903,6 +8600,19 @@ impl Turn {
         }
         let cost = rule.get("cost").cloned().unwrap_or(json!({}));
         self.event(json!({"actor": k, "ability": name, "time": window, "cost": cost}));
+        let card = &self.sheets[k]["card"];
+        let chance = card["armor_spell_failure"].as_i64().unwrap_or(0);
+        let casting = &self.s["actors"][k]["spells"][&name]["armor_casting"];
+        let tradition = casting["tradition"].as_str();
+        if chance > 0 && casting["somatic"] == json!(true) && tradition != Some("divine")
+            && !(tradition == Some("bard") && card["armor_category"] == json!("light")) {
+            let roll = self.die(100)?;
+            let failed = roll <= chance;
+            self.event(json!({"actor": k, "spell_failure": name, "chance": chance, "roll": roll, "failed": failed}));
+            if failed {
+                return Ok(true);
+            }
+        }
         // roster.Turn.begin_effects: a hostile action ends ordinary
         // invisibility before it resolves.
         if self.breaks_concealment(k, &name) {
@@ -7938,7 +8648,16 @@ impl Turn {
                 ongoing.as_array_mut().expect("checked ongoing").push(json!({"name": name, "target": j, "left": rounds - 1}));
             }
         }
-        if let Some(field) = self.s["actors"][k].get("fields").and_then(|f| f.get(&name)).cloned() {
+        if let Some(mut field) = self.s["actors"][k].get("fields").and_then(|f| f.get(&name)).cloned() {
+            if name == "Darkness" && (0..self.ids.len()).any(|j|
+                self.mod_sum(j, "optical_darkvision") != 0 || self.mod_sum(j, "optical_infravision") != 0)
+            {
+                if let Some(tags) = field["tags"].as_array_mut() {
+                    if !tags.iter().any(|tag| tag == "magical_darkness") {
+                        tags.push(json!("magical_darkness"));
+                    }
+                }
+            }
             self.field(k, &field)?;
         }
         self.depth += 1;
@@ -7954,9 +8673,18 @@ impl Turn {
             if let (Some(group), true) = (&selected, e["op"] == json!("purge")) {
                 e["groups"] = json!([group]);
             }
-            if e["op"] == json!("summon") {
+            if window == "main" && k == self.i && self.charge_attack.as_deref() == Some(name.as_str()) {
+                e["accuracy"] = json!(e["accuracy"].as_i64().expect("charge attack accuracy") + 2 + self.mod_sum(k, "charge_accuracy"));
+                e["offsets"] = json!([0]);
+            }
+            if matches!(e["op"].as_str(), Some("summon" | "weapon_boon")) {
                 // abilities.Turn.fire: the record keeps the rule that fired.
                 e["_rule"] = json!(name);
+            }
+            if e["op"] == json!("profile") {
+                if let Some(boon) = self.weapon_boon_rider(k, &rule, &e) {
+                    e["_boon_rider"] = boon;
+                }
             }
             if rule.get("opening").is_some() {
                 let mut e = e.clone();
@@ -8036,6 +8764,7 @@ impl Turn {
         };
         // roster.Turn.effect: summons, disarms and areas first.
         match op.as_str() {
+            "weapon_boon" => return self.bind_weapon_boon(i, e),
             "summon" => return self.summon(i, e),
             "dismiss" => return self.dismiss(i, e),
             "disarm" => {
@@ -8064,7 +8793,7 @@ impl Turn {
             }
             return self.line(i, e);
         }
-        if op == "energy" && e.get("radius").is_some() {
+        if matches!(op.as_str(), "energy" | "frighten") && e.get("radius").is_some() {
             return self.burst(i, e);
         }
         if op == "area" {
@@ -8288,8 +9017,26 @@ impl Turn {
         let Some(radius) = e["radius"].as_f64() else {
             return unsupported("area radius");
         };
-        let center = self.pos(if e.get("center") == Some(&json!("other")) { primary } else { i });
-        let mut targets = self.enemies(i);
+        let frightening = e["op"] == "frighten";
+        let center_actor = if frightening || e.get("center") == Some(&json!("other")) { primary } else { i };
+        let center = self.pos(center_actor);
+        let blast = e.get("weapon_blast").and_then(Value::as_str);
+        if e.get("weapon_blast").is_some() {
+            let valid = matches!(blast, Some("individual" | "shared"))
+                && e["center"] == "other" && e["target"] == "other" && radius > 0.0
+                && !["secondary", "limit", "packets", "only", "except", "by_type"]
+                    .iter().any(|k| e.get(*k).is_some());
+            if !valid {
+                return unsupported("weapon blast");
+            }
+        }
+        let mut targets = if blast.is_some() || frightening {
+            self.s["order"].as_array().expect("checked roster order").iter()
+                .filter_map(Value::as_u64).map(|j| j as usize)
+                .filter(|&j| self.present(j) && self.same_plane(i, j)).collect()
+        } else {
+            self.enemies(i)
+        };
         targets.sort_by(|a, b| {
             ((*a != primary), dist(center, self.pos(*a)))
                 .partial_cmp(&((*b != primary), dist(center, self.pos(*b))))
@@ -8302,15 +9049,43 @@ impl Turn {
         };
         let old = self.pair;
         let mut count = 0;
-        let centre_at = self.s["actors"][if e.get("center") == Some(&json!("other")) { primary } else { i }]["position"].clone();
+        let mut shared = None;
+        let centre_at = self.s["actors"][center_actor]["position"].clone();
         for j in targets {
             if dist(center, self.pos(j)) > radius || !self.clear(&centre_at, &self.s["actors"][j]["position"], &["solid", "barrier"]) {
                 continue;
             }
-            self.pair = Some((i, j));
+            if blast.is_some() && self.force_field_miss(i, j, true)? {
+                continue;
+            }
+            if frightening {
+                self.pair = Some((i, j));
+                let result = self.frighten(i, j, e["dc"].as_i64().expect("checked frightened DC"));
+                self.pair = old;
+                result?;
+                continue;
+            }
             let mut sub = e.clone();
-            sub.as_object_mut().expect("effect record").remove("radius");
-            if j != primary {
+            let sub_record = sub.as_object_mut().expect("effect record");
+            sub_record.remove("radius");
+            sub_record.remove("weapon_blast");
+            if blast == Some("shared") {
+                let raw = match shared {
+                    Some(value) => value,
+                    None => {
+                        let value = match &e["value"] {
+                            n if is_int(n) => n.as_i64().unwrap_or(0),
+                            Value::String(dice) => self.effect_roll(dice, e)?,
+                            _ => return unsupported("weapon blast damage"),
+                        };
+                        shared = Some(value);
+                        value
+                    }
+                };
+                sub_record.insert("value".to_string(), json!(raw));
+                sub_record.remove("empower");
+                sub_record.remove("maximize");
+            } else if j != primary {
                 // roster reads value first, so an area without one fails there.
                 let Some(v) = e.get("value") else {
                     self.pair = old;
@@ -8318,17 +9093,36 @@ impl Turn {
                 };
                 sub["value"] = e.get("secondary").cloned().unwrap_or_else(|| v.clone());
             }
+            self.pair = Some((i, j));
             let result = self.base_effect(i, &sub, "energy");
-            if result.is_err() {
-                self.pair = old;
-                return result;
-            }
+            self.pair = old;
+            result?;
             count += 1;
             if count as f64 >= limit {
                 break;
             }
         }
         self.pair = old;
+        Ok(())
+    }
+
+    fn frighten(&mut self, i: usize, j: usize, dc: i64) -> R<()> {
+        let card = &self.sheets[j]["card"];
+        if card["effect_immunities"].as_array().is_some_and(|tags| tags.iter().any(|tag| {
+            matches!(tag.as_str(), Some("fear" | "frightened" | "mind_affecting"))
+        })) || matches!(card["type"]["type"].as_str(), Some("undead" | "construct" | "ooze" | "plant" | "vermin")) {
+            self.event(json!({"actor": j, "immune": "fear"}));
+            return Ok(());
+        }
+        if self.save(j, "will", dc, &[json!("fear")])? {
+            return Ok(());
+        }
+        let group = format!("frightened.{i}");
+        let expiry = self.s["units"][j]["turns"].as_i64().expect("checked turn count") + 1;
+        let mods = self.s["units"][j]["mods"].as_array_mut().expect("checked modifiers");
+        mods.retain(|m| m["group"] != group);
+        mods.push(json!({"stat": "frightened_source", "value": i, "group": group, "until": "end", "expiry": expiry}));
+        self.event(json!({"actor": i, "frightened": j, "expires_at_own_turn_end": expiry}));
         Ok(())
     }
 
@@ -8456,6 +9250,15 @@ impl Turn {
         self.sheets[j]["card"].get("fate").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(j, "fate")
             - self.s["units"][j].get("fate_spent").and_then(Value::as_i64).unwrap_or(0)
     }
+    fn spend_fate(&mut self, j: usize) -> R<i64> {
+        let available = self.fate_left(j);
+        if available <= 0 {
+            return reject("no Fate point available");
+        }
+        let spent = self.s["units"][j].get("fate_spent").and_then(Value::as_i64).unwrap_or(0);
+        self.s["units"][j]["fate_spent"] = json!(spent + 1);
+        Ok(available - 1)
+    }
     /// abilities.Turn.d100_roll: one tester's d100 test, its event fields
     /// under ``prefix``; (success, degrees, roll or None).
     #[allow(clippy::too_many_arguments)]
@@ -8467,6 +9270,11 @@ impl Turn {
         }
         let total = modifier + self.mod_sum(j, "test.all")
             + names.iter().map(|n| self.mod_sum(j, &format!("test.{n}"))).sum::<i64>();
+        let total = if k == "per" && kind == Some("night_visual_perception") {
+            total + self.best_mod(j, "night_visual_percentile")
+        } else {
+            total
+        };
         let value = self.characteristic(j, k)?;
         let target = value + total;
         event[format!("{prefix}characteristic")] = json!(value);
@@ -8481,8 +9289,7 @@ impl Turn {
             let free = names.iter().any(|n| self.mod_sum(j, &format!("test_reroll.{n}")) > 0);
             if free || self.fate_left(j) > 0 {
                 if !free {
-                    let spent = self.s["units"][j].get("fate_spent").and_then(Value::as_i64).unwrap_or(0);
-                    self.s["units"][j]["fate_spent"] = json!(spent + 1);
+                    self.spend_fate(j)?;
                 }
                 event[format!("{prefix}first_roll")] = json!(face);
                 event[format!("{prefix}reroll")] = json!(if free { "talent" } else { "fate" });
@@ -8496,6 +9303,80 @@ impl Turn {
         Ok((success, degrees, Some(face)))
     }
 
+    fn ffg_stun(&mut self, i: usize, j: usize, spec: &Value, damage: i64) -> R<()> {
+        let kind = spec["kind"].as_str().expect("validated FFG Stun kind");
+        let modifier = spec["modifier"].as_i64().expect("validated FFG Stun modifier");
+        let mut event = json!({"actor": i, "tester": j, "test": "t", "kind": kind, "modifier": modifier});
+        if kind == "concussive" && damage > 0 {
+            event["prone_check_unresolved"] = json!(true);
+        }
+        if self.sheets[j]["card"]["effect_immunities"].as_array().is_some_and(|xs| xs.contains(&json!("stun"))) {
+            event["result"] = json!("immune");
+        } else if self.sheets[j]["card"]["characteristics"].get("t").is_none() {
+            event["result"] = json!("missing Toughness");
+        } else {
+            let rogue_trader = kind == "psychic_scream_stun";
+            let style = if rogue_trader { "tens" } else { "plus_one" };
+            let (success, degrees, _) = self.d100_roll(j, "t", Some(kind), modifier, style, &mut event, "", 101)?;
+            if !success {
+                let rounds = degrees + i64::from(rogue_trader);
+                self.apply_ffg_stun(j, rounds)?;
+                event["stunned_rounds"] = json!(rounds);
+            }
+        }
+        self.event(event);
+        Ok(())
+    }
+
+    fn apply_ffg_stun(&mut self, j: usize, rounds: i64) -> R<()> {
+        if self.mod_sum(j, "stun_resist") > 0 {
+            let mut res = json!({"actor": j, "tester": j, "test": "t", "kind": "iron_jaw", "modifier": 0});
+            if self.sheets[j]["card"]["characteristics"].get("t").is_none() {
+                res["result"] = json!("missing Toughness");
+                self.event(res);
+            } else {
+                let (passed, _, _) = self.d100_roll(j, "t", Some("iron_jaw"), 0, "tens", &mut res, "", 101)?;
+                self.event(res);
+                if passed {
+                    return Ok(());
+                }
+            }
+        }
+        let current = j == self.i && self.s["stun_duration"] == json!("current");
+        let expiry = self.op("mod_expiry", json!({"turns": self.s["units"][j]["turns"],
+                                                 "duration": rounds, "until": "end", "own_turn": current}))?;
+        let mods = self.s["units"][j]["mods"].as_array_mut().expect("validated unit modifiers");
+        if let Some(previous) = mods.iter_mut().find(|m| m["group"] == json!("40k.stunned")) {
+            if previous["expiry"].as_i64() < expiry.as_i64() {
+                previous["expiry"] = expiry;
+            }
+        } else {
+            mods.push(json!({"stat": "ffg_stunned", "value": 1, "group": "40k.stunned", "until": "end", "expiry": expiry}));
+        }
+        Ok(())
+    }
+
+    fn snare(&mut self, i: usize, j: usize, rating: i64) -> R<()> {
+        let mut event = json!({"actor": i, "tester": j, "test": "ag", "kind": "snare_initial", "snare": rating});
+        if self.sheets[j]["card"]["characteristics"].get("ag").is_none() {
+            event["result"] = json!("missing Agility");
+        } else if !self.d100_roll(j, "ag", Some("snare_initial"), -10 * rating, "tens", &mut event, "", 101)?.0 {
+            self.s["units"][j]["snare"] = json!(rating.max(self.s["units"][j]["snare"].as_i64().unwrap_or(0)));
+        }
+        self.event(event);
+        Ok(())
+    }
+
+    fn snare_escape(&mut self, i: usize, stat: &str, rating: i64) -> R<()> {
+        let mut event = json!({"actor": i, "tester": i, "test": stat, "kind": "snare_escape", "snare": rating, "time": "main"});
+        let (escaped, _, _) = self.d100_roll(i, stat, Some("snare_escape"), -10 * rating, "tens", &mut event, "", 101)?;
+        self.event(event);
+        if escaped {
+            self.s["units"][i].as_object_mut().expect("validated unit").remove("snare");
+        }
+        Ok(())
+    }
+
     /// abilities.Turn.d100_test: a d100 test by j; outcomes act from i.
     fn d100_test(&mut self, i: usize, j: usize, e: &Value) -> R<()> {
         let style = e.get("dos").and_then(Value::as_str).unwrap_or("tens").to_string();
@@ -8503,6 +9384,9 @@ impl Turn {
             return unsupported("test record");
         };
         let kind = e.get("kind").and_then(Value::as_str).map(str::to_string);
+        if kind.as_deref() == Some("unsettling") && !self.sees_with_senses(j, i, false) {
+            return Ok(());
+        }
         let modifier = e.get("modifier").and_then(Value::as_i64).unwrap_or(0);
         let mut event = json!({"actor": i, "tester": j, "test": stat});
         if let Some(kind) = &kind {
@@ -8633,7 +9517,7 @@ impl Turn {
         }
         let result = if !success {
             "failed"
-        } else if critical {
+        } else if critical && e.get("resisted_ability") != Some(&json!(true)) {
             "critical"
         } else {
             let against = [self.die(6)?, self.die(6)?, self.die(6)?];
@@ -8751,7 +9635,7 @@ impl Turn {
         let tag = condition.or(e.get("kind")).cloned().unwrap_or(Value::Null);
         let immune = self.sheets[j]["card"].get("effect_immunities").and_then(Value::as_array)
             .is_some_and(|l| l.contains(&tag));
-        if immune {
+        if immune || (tag == "photon_flash" && self.best_mod(j, "photon_flash_immune") > 0) {
             self.event(json!({"actor": j, "immune": tag}));
             return Ok(());
         }
@@ -8957,7 +9841,7 @@ impl Turn {
             return Ok(());
         }
         let half = truthy(e.get("half").unwrap_or(&Value::Null));
-        let window = op == "energy" && half && e.get("save") == Some(&json!("ref")) && !self.helpless(j);
+        let window = op == "energy" && half && e.get("save") == Some(&json!("ref")) && !self.evasion_blocked(j);
         let outcome = self.op(
             "save_outcome",
             json!({"saved": saved, "half": half, "evasion_window": window,
@@ -8997,6 +9881,13 @@ impl Turn {
         ) {
             return unsupported(format!("{op} effect"));
         }
+        if let Some(fate) = e.get("fate_recovery") {
+            if fate != &json!(true) || op != "heal" || e["value"] != json!("1d5")
+                || e.as_object().is_none_or(|spec| spec.len() != 3)
+            {
+                return unsupported("invalid Fate recovery");
+            }
+        }
         let raw = match e.get("value") {
             None => 0,
             Some(v) if is_int(v) => v.as_i64().unwrap_or(0),
@@ -9012,10 +9903,11 @@ impl Turn {
                 let Some(kind) = e.get("kind").and_then(Value::as_str) else {
                     return unsupported("energy without a kind");
                 };
-                if kind == "physical" {
+                if e.get("ffg_hit").is_some() || kind == "physical" {
+                    let dr = if e.get("ffg_hit").is_some() { self.focus_hit_soak(i, j, value, e)? } else { self.dr(j)? };
                     let armor = self.op(
                         "armor_damage",
-                        json!({"raw": value, "dr": self.dr(j)?, "ignores_armor": false, "multiplier": 1}),
+                        json!({"raw": value, "dr": dr, "ignores_armor": false, "multiplier": 1}),
                     )?;
                     value = armor["final"].as_i64().unwrap_or(0);
                 }
@@ -9040,13 +9932,29 @@ impl Turn {
                 }
                 let crit_immune = self.nb(j, "critical_immune") || truthy(&self.form(j)["critical_immune"]);
                 if self.ni(j, "hp") <= 0 && !crit_immune {
-                    let table = self.critical_table(j, value)?;
+                    let head_hit = e["ffg_hit"]["location"] == json!("head") && !self.nb(j, "no_head");
+                    let table = self.critical_table(j, value, head_hit.then_some("Head"))?;
                     self.event(json!({"location": table["location"], "severity": table["severity_d6"],
                                       "consequence": table["consequence"]}));
                 }
             }
             "heal" => {
                 let pool = e.get("from_pool").and_then(Value::as_str).map(String::from);
+                if e["fate_recovery"] == json!(true) {
+                    let constitution = effective_score(
+                        &self.sheets[j]["card"], &self.s["units"][j]["mods"], "con",
+                    )?;
+                    let toughness_bonus = (score_modifier(constitution) + 3).clamp(0, 7);
+                    let remaining = self.spend_fate(j)?;
+                    let fatigue = self.s["units"][j]["fatigue"].as_i64().unwrap_or(0);
+                    let restored = fatigue.min(1);
+                    self.s["units"][j]["fatigue"] = json!(fatigue - restored);
+                    self.event(json!({
+                        "actor": j, "fate_recovery": true, "wounds_roll": value,
+                        "toughness_bonus": toughness_bonus, "fatigue_removed": restored, "fate_left": remaining,
+                    }));
+                    value = 4 * (value + toughness_bonus);
+                }
                 let left = pool.as_ref().map(|p| self.left(j, p));
                 let out = self.op(
                     "heal",
@@ -9103,9 +10011,27 @@ impl Turn {
                 // skill_check.check_35e / check_gurps on the turn's dice; the
                 // nested effects run, in order, only on a success.
                 let int = |k: &str| e.get(k).filter(|v| is_int(v)).and_then(Value::as_i64);
-                let modifier = match e.get("modifier") {
+                let mut modifier = match e.get("modifier") {
                     None => 0,
                     Some(_) => int("modifier").ok_or_else(|| Stop::Unsupported(format!("{op} record")))?,
+                };
+                let context = e.get("context").and_then(Value::as_str);
+                let label = match context {
+                    Some("night_visual_perception") => {
+                        let stat = if op == "native_check" { "night_visual_vision" } else { "night_visual_spot" };
+                        modifier += self.best_mod(j, stat);
+                        "night visual perception"
+                    }
+                    Some("nonpenetrating_toxin_or_disease") => {
+                        modifier += self.best_mod(j, "sealed_toxin_disease_ht");
+                        "nonpenetrating toxin or disease"
+                    }
+                    Some("olfactory_fear") => {
+                        modifier += self.best_mod(j, "olfactory_fright_will");
+                        "olfactory Fright Check"
+                    }
+                    Some("fettered_focus") => "Fettered Focus",
+                    _ => "ability",
                 };
                 let Some(subs) = e.get("effects").and_then(Value::as_array).cloned() else {
                     return unsupported(format!("{op} record"));
@@ -9114,20 +10040,28 @@ impl Turn {
                     let Some(skill) = int("skill") else {
                         return unsupported(format!("{op} record"));
                     };
+                    if context == Some("olfactory_fear") {
+                        modifier = modifier.min(13i64.saturating_sub(skill));
+                    }
                     let rolls = [self.die(6)?, self.die(6)?, self.die(6)?];
                     let total: i64 = rolls.iter().sum();
                     let effective = skill + modifier;
-                    let success = total <= effective;
+                    let success = if context == Some("fettered_focus") {
+                        gurps_success(total, effective).0
+                    } else {
+                        total <= effective
+                    };
                     let margin = effective - total;
+                    let critical_on_17_at = if context == Some("fettered_focus") { 15 } else { 14 };
                     let header = format!(
-                        "═══ SKILL CHECK: ability (GURPS) ═══\n3d6 roll: [{}, {}, {}] = {total}  vs target {effective} (skill {modifier:+} applied)\nRESULT: {}",
+                        "═══ SKILL CHECK: {label} (GURPS) ═══\n3d6 roll: [{}, {}, {}] = {total}  vs target {effective} (skill {modifier:+} applied)\nRESULT: {}",
                         rolls[0], rolls[1], rolls[2], if success { "SUCCESS" } else { "FAILURE" }
                     );
-                    json!({"mode": "check", "system": "GURPS", "label": "ability", "skill": skill, "modifier": modifier,
+                    json!({"mode": "check", "system": "GURPS", "label": label, "skill": skill, "modifier": modifier,
                            "effective_skill": effective, "roll_3d6": total, "rolls": rolls, "margin": margin,
                            "success": success,
                            "critical_success": total <= 4 || (total == 5 && effective >= 15) || (total == 6 && effective >= 16),
-                           "critical_failure": total >= 18 || (total == 17 && effective < 15) || (!success && margin <= -10),
+                           "critical_failure": total >= 18 || (total == 17 && effective <= critical_on_17_at) || (!success && margin <= -10),
                            "header": header})
                 } else {
                     let dc = if op == "check" {
@@ -9145,10 +10079,10 @@ impl Turn {
                     let total = roll + modifier;
                     let success = total >= dc;
                     let header = format!(
-                        "═══ SKILL CHECK: ability (3.5e) ═══\nd20 roll: {roll} + modifier {modifier:+} = {total}  vs DC {dc}\nRESULT: {}",
+                        "═══ SKILL CHECK: {label} (3.5e) ═══\nd20 roll: {roll} + modifier {modifier:+} = {total}  vs DC {dc}\nRESULT: {}",
                         if success { "SUCCESS" } else { "FAILURE" }
                     );
-                    json!({"mode": "check", "system": "3.5e", "label": "ability", "dc": dc, "modifier": modifier,
+                    json!({"mode": "check", "system": "3.5e", "label": label, "dc": dc, "modifier": modifier,
                            "roll_d20": roll, "total": total, "success": success, "critical": roll == 20,
                            "fumble": roll == 1, "header": header})
                 };
@@ -9210,6 +10144,19 @@ impl Turn {
             }
         }
         self.event(json!({"actor": i, "target": j, "effect": op, "value": value}));
+        if op == "energy" {
+            if let Some(knockback) = e["ffg_hit"].get("knockback") {
+                self.telekinetic_knockback(i, j, knockback)?;
+            }
+            if self.alive(j) {
+                if let Some(rating) = e["ffg_hit"]["snare"].as_i64() {
+                    self.snare(i, j, rating)?;
+                }
+                if let Some(stun) = e["ffg_hit"].get("stun_test") {
+                    self.ffg_stun(i, j, stun, value)?;
+                }
+            }
+        }
         Ok(())
     }
 
@@ -9315,7 +10262,7 @@ impl Turn {
 
     /// abilities.flanks: roster.Turn.flanking_pair names this attacker and target.
     fn flanks(&self, i: usize, j: usize) -> bool {
-        self.flanking_pair == Some((i, j))
+        self.flanking_pair == Some((i, j)) && self.mod_sum(j, "cannot_be_flanked") <= 0
     }
 
     /// abilities.dex_denied: this strike denies j its Dexterity bonus to AC,
@@ -9670,15 +10617,23 @@ impl Turn {
                 keep.push(record);
                 continue;
             }
-            let stat = record["stat"].as_str().unwrap_or("").to_string();
             let kind = record.get("kind").and_then(Value::as_str).map(str::to_string);
-            let style = record["dos"].as_str().unwrap_or("tens").to_string();
-            let modifier = record["modifier"].as_i64().unwrap_or(0);
-            let mut event = json!({"actor": j, "tester": j, "test": stat, "retest": record["groups"][0]});
-            if let Some(kind) = &kind {
-                event["kind"] = json!(kind);
-            }
-            let (success, _, _) = self.d100_roll(j, &stat, kind.as_deref(), modifier, &style, &mut event, "", 101)?;
+            let lost_sight = kind.as_deref() == Some("unsettling")
+                && record["source"].as_u64()
+                    .is_some_and(|i| i < self.n as u64 && !self.sees_with_senses(j, i as usize, false));
+            let (event, success) = if lost_sight {
+                (json!({"actor": j, "retest_ended": record["groups"][0], "reason": "lost sight"}), true)
+            } else {
+                let stat = record["stat"].as_str().unwrap_or("").to_string();
+                let style = record["dos"].as_str().unwrap_or("tens").to_string();
+                let modifier = record["modifier"].as_i64().unwrap_or(0);
+                let mut event = json!({"actor": j, "tester": j, "test": stat, "retest": record["groups"][0]});
+                if let Some(kind) = &kind {
+                    event["kind"] = json!(kind);
+                }
+                let (success, _, _) = self.d100_roll(j, &stat, kind.as_deref(), modifier, &style, &mut event, "", 101)?;
+                (event, success)
+            };
             self.event(event);
             if success {
                 let groups = record["groups"].as_array().cloned().unwrap_or_default();
@@ -9734,22 +10689,23 @@ impl Turn {
             self.event(json!({"actor": j, "substitute": k, "roll": x, "bonus": sub, "dc": dc}));
             return Ok(self.op("d20_check", json!({"raw": x, "total": x + sub, "target": dc, "natural": false}))? == json!(true));
         }
-        if self.save_test(j, k, bonus, dc)? {
+        let fear_favor = contexts.iter().any(|c| c == &json!("fear")) && self.mod_sum(j, "test_reroll.fear") > 0;
+        if self.save_test(j, k, bonus, dc, fear_favor)? {
             return Ok(true);
         }
         let old = std::mem::replace(&mut self.window, Map::new());
         self.fire(j, "save", None)?;
         let pass = self.window.get("pass") == Some(&json!(true));
         let reroll = self.window.get("reroll") == Some(&json!(true));
-        let result = pass || (reroll && self.save_test(j, k, bonus, dc)?);
+        let result = pass || (reroll && self.save_test(j, k, bonus, dc, fear_favor)?);
         self.window = old;
         Ok(result)
     }
 
-    fn save_test(&mut self, j: usize, k: &str, bonus: i64, dc: i64) -> R<bool> {
+    fn save_test(&mut self, j: usize, k: &str, bonus: i64, dc: i64, fear_favor: bool) -> R<bool> {
         let mut x = self.die(20)?;
         let other = self.other(j);
-        let favor = (self.mod_sum(j, "sovereignty") != 0) as i64
+        let favor = ((self.mod_sum(j, "sovereignty") != 0) || fear_favor) as i64
             - other.map_or(0, |o| (self.mod_sum(o, "sovereignty") != 0) as i64);
         if favor != 0 {
             let y = self.die(20)?;
@@ -9905,7 +10861,7 @@ impl Turn {
             };
             let mut evade = false;
             let mut halve = saved;
-            if success == "half" && save == "ref" && !self.helpless(k) {
+            if success == "half" && save == "ref" && !self.evasion_blocked(k) {
                 let improved = self.mod_sum(k, "improved_evasion") > 0;
                 evade = saved && (improved || self.mod_sum(k, "evasion") > 0);
                 halve = saved || improved;
@@ -10027,6 +10983,9 @@ impl Turn {
             (pair[0].as_i64().unwrap_or(0), pair[1].as_i64().unwrap_or(0))
         };
         let substituted = e.get("check_bonus").is_some();
+        let ambush = self.mod_sum(i, "ambush") != 0 && !substituted
+            && !["spell", "touch", "damage_kind"].iter().any(|key| truthy(e.get(*key)))
+            && self.declares_unaware(j, i);
         if substituted {
             extra_damage = 0;
         }
@@ -10217,7 +11176,13 @@ impl Turn {
         // its form's: the declared rider re-reads the form after the strike.
         let old_immune = self.nb(j, "critical_immune");
         let crit_immune = old_immune || truthy(form_j.get("critical_immune"));
-        let all_out = self.nb(j, "all_out") || self.mod_sum(j, "skip") != 0;
+        let ffg_stunned = self.mod_sum(j, "ffg_stunned") > 0;
+        let no_parry = self.mod_sum(j, "frenzied_no_parry") > 0 && self.mod_sum(j, "battle_rage") <= 0;
+        let has_dodge = form_j.get("dodge").filter(|v| !v.is_null()).is_some()
+            || card.get("dodge").is_some_and(|v| !v.is_null())
+            || self.s["units"][j].get("dodge_override").is_some();
+        let frenzied_no_defense = no_parry && !has_dodge;
+        let all_out = self.nb(j, "all_out") || self.mod_sum(j, "skip") != 0 || ffg_stunned || frenzied_no_defense;
         // resolve_strike sees the form's immunity and a skipped turn's
         // All-Out on the defender itself, restored once it survives.
         let was = [("critical_immune", self.nb(j, "critical_immune"), crit_immune), ("all_out", self.nb(j, "all_out"), all_out)];
@@ -10259,10 +11224,25 @@ impl Turn {
             raw = raw.max(self.die(20)?);
         }
         x.insert("initial_d20".into(), json!(raw));
-        // The before hook: the defender's window when the swing would hit.
-        let mut would_hit = raw + bonus + deceptive >= ac;
-        if natural {
-            would_hit = raw == 20 || (raw != 1 && would_hit);
+        let roll_would_hit = |r: i64| -> bool {
+            let h = r + bonus + deceptive >= ac;
+            if natural {
+                r == 20 || (r != 1 && h)
+            } else {
+                h
+            }
+        };
+        let mut would_hit = roll_would_hit(raw);
+        if !would_hit
+            && !ranged
+            && self.mod_sum(i, "reroll_miss_per_round") > 0
+            && self.s["units"][i].get("miss_reroll_used") != Some(&json!(true))
+        {
+            self.s["units"][i]["miss_reroll_used"] = json!(true);
+            let reroll = self.die(20)?;
+            self.event(json!({"actor": i, "reroll_miss": true, "old_d20": raw, "d20": reroll}));
+            raw = reroll;
+            would_hit = roll_would_hit(raw);
         }
         self.window.insert("would_hit".into(), json!(would_hit));
         if would_hit {
@@ -10323,23 +11303,31 @@ impl Turn {
                 phased = self.die(100)? <= phase;
             }
             if !phased {
-                let chance = self.concealment(i, j);
+                let mut chance = self.concealment(i, j);
                 if chance != 0 {
-                    let mut rolls = vec![self.die(100)?];
-                    let blind_fight = match self.sheets[i]["card"].get("audit_feats") {
+                    let melee = !truthy(e.get("ranged"));
+                    let blind_fight = melee && match self.sheets[i]["card"].get("audit_feats") {
                         Some(Value::Array(l)) => l.contains(&json!("Blind-Fight")),
                         Some(Value::Object(m)) => m.contains_key("Blind-Fight"),
                         Some(Value::String(s)) => s.contains("Blind-Fight"),
                         _ => false,
                     };
-                    if rolls[0] <= chance && !truthy(e.get("ranged")) && blind_fight {
+                    let training = self.mod_sum(i, "blind_fighting");
+                    let half = training >= 2 || (training >= 1 && melee);
+                    let reduced = (chance + 1) / 2;
+                    let use_half = half && (!blind_fight || chance * chance > reduced * 100);
+                    if use_half {
+                        chance = reduced;
+                    }
+                    let mut rolls = vec![self.die(100)?];
+                    if rolls[0] <= chance && blind_fight && !use_half {
                         rolls.push(self.die(100)?);
                     }
                     self.event(json!({"actor": i, "concealment": chance, "rolls": rolls}));
                     phased = rolls[rolls.len() - 1] <= chance;
                 }
             }
-            if phased {
+            if phased || self.force_field_miss(i, j, truthy(e.get("ranged")))? {
                 x.insert("result".into(), json!("phase"));
                 x.insert("damage_dealt".into(), json!(0));
                 break 'strike;
@@ -10356,6 +11344,8 @@ impl Turn {
                 Some("critical") => "Confirmed crit — undefendable, no 3d6 rolled.".to_string(),
                 Some("suppressed") if unconscious => "Unconscious from nonlethal damage.".to_string(),
                 Some("suppressed") => "Critical suppression through the next affected own turn.".to_string(),
+                Some("all_out") if ffg_stunned => format!("{} is Stunned - no active defenses.", self.name(j)),
+                Some("all_out") if frenzied_no_defense => format!("{} is Frenzied - no active defenses.", self.name(j)),
                 Some("all_out") => format!("{} is All-Out this round — no active defenses.", self.name(j)),
                 _ => {
                     // The rating hook: Dodge against the best Parry.
@@ -10368,12 +11358,16 @@ impl Turn {
                             basis = Some(format!("fixture override: {}", o["label"].as_str().unwrap_or("")));
                         }
                     }
-                    let mut primary = Some(form.get("defense").and_then(Value::as_i64).unwrap_or(self.ni(j, "defense_value")));
+                    let mut primary = if no_parry {
+                        None
+                    } else {
+                        Some(form.get("defense").and_then(Value::as_i64).unwrap_or(self.ni(j, "defense_value")))
+                    };
                     let unbalanced = form.get("unbalanced") == Some(&json!(true));
                     if ranged || (unbalanced && self.s["units"][j]["committed"] == json!(true)) {
                         primary = None;
                     }
-                    let spare = if ranged {
+                    let spare = if ranged || no_parry {
                         None
                     } else {
                         form.get("spare_defense").and_then(Value::as_i64).filter(|v| *v != 0)
@@ -10518,6 +11512,15 @@ impl Turn {
                     dmg_total += dmg_rolls.iter().sum::<i64>() - before;
                     x.insert("dropped_dice".into(), json!(dropped));
                 }
+                if let Some(p) = e.get("proven").and_then(Value::as_i64).filter(|p| *p > 0) {
+                    let before: i64 = dmg_rolls.iter().sum();
+                    for r in &mut dmg_rolls {
+                        if *r < p {
+                            *r = p;
+                        }
+                    }
+                    dmg_total += dmg_rolls.iter().sum::<i64>() - before;
+                }
                 if let Some(p) = sneak {
                     precision = self.roll_value(p)?;
                 }
@@ -10542,6 +11545,13 @@ impl Turn {
                 }
                 dmg_total *= scale;
             }
+            if ambush {
+                let bonus = ((roll["total"].as_i64().unwrap_or(0) - ac - 2) / 4).clamp(0, 4);
+                if bonus > 0 {
+                    x.insert("ambush_damage".into(), json!(bonus));
+                    dmg_total += bonus;
+                }
+            }
             // abilities.Turn.profile location_armour: the target's Armour
             // Points at the hit (a d100 location when they differ by
             // location), after Primitive and Penetration, replace the body's
@@ -10556,12 +11566,18 @@ impl Turn {
                 if let Some(armour) = self.sheets[j]["card"].get("armour").cloned() {
                     let points = armour["points"].clone();
                     let face = if points.is_object() { Some(self.die(100)?) } else { None };
+                    let primitive_armour = armour.get("primitive") == Some(&json!(true));
+                    let pen = if !primitive_armour && e.get("primitive_pen_only") == Some(&json!(true)) {
+                        0
+                    } else {
+                        e.get("pen").and_then(Value::as_i64).unwrap_or(0)
+                    };
                     let hit = self.op(
                         "location_armour",
                         json!({"points": points, "table": armour.get("table").cloned().unwrap_or(Value::Null),
-                               "roll": face, "pen": e.get("pen").and_then(Value::as_i64).unwrap_or(0),
+                               "roll": face, "pen": pen,
                                "primitive_weapon": e.get("primitive") == Some(&json!(true)),
-                               "primitive_armour": armour.get("primitive") == Some(&json!(true))}),
+                               "primitive_armour": primitive_armour}),
                     )?;
                     let ap = hit["points"].as_i64().unwrap_or(0);
                     dr = divide_dr((standing - hit["reference"].as_i64().unwrap_or(0) + ap).max(0), divisor);
@@ -10645,15 +11661,23 @@ impl Turn {
                 let applied = self.typed(packet, &resistance)?;
                 x.insert("base_packet".into(), json!({"kind": kind, "raw": packet, "applied": applied}));
                 packet = applied;
+            } else if e.get("cutting_wound") == Some(&json!(true)) {
+                let injury = packet + packet / 2;
+                x.insert("base_packet".into(), json!({"kind": "cutting", "raw": packet, "applied": injury}));
+                packet = injury;
             }
             let base_nonlethal = if nonlethal_base { packet } else { 0 };
             // The riders hook.
             let dreaming = self.dream(i);
             let has_riders = !substituted
-                && (punishing || truthy(e.get("riders")) || truthy(e.get("crit_riders")) || truthy(e.get("precision")) || favored
+                && (punishing || truthy(e.get("riders")) || e.get("_boon_rider").is_some()
+                    || truthy(e.get("crit_riders")) || truthy(e.get("precision")) || favored
                     || dreaming["precision"] == json!(true));
             if has_riders {
                 let mut parts: Vec<Value> = e.get("riders").and_then(Value::as_array).cloned().unwrap_or_default();
+                if let Some(boon) = e.get("_boon_rider") {
+                    parts.push(boon.clone());
+                }
                 if punishing {
                     parts.push(json!({"kind": "physical", "value": "1d6"}));
                 }
@@ -10695,6 +11719,15 @@ impl Turn {
                     let rolled = self.roll_value(&part["value"])?;
                     let raw = 0.max(rolled - (beyond_close && n == 0 && first > 0) as i64);
                     let mut resistance = self.resistance(j, &kind);
+                    if part.get("mind_affecting") == Some(&json!(true)) {
+                        let card = &self.sheets[j]["card"];
+                        if card.get("effect_immunities").and_then(Value::as_array)
+                            .is_some_and(|tags| tags.contains(&json!("mind_affecting")))
+                            || matches!(card["type"]["type"].as_str(), Some("undead" | "construct" | "ooze" | "plant" | "vermin"))
+                        {
+                            resistance = json!("immune");
+                        }
+                    }
                     if kind == "electricity" && resistance == json!("immune") && e.get("bypass_electric") == Some(&json!(true)) {
                         resistance = json!(0);
                     }
@@ -10763,7 +11796,7 @@ impl Turn {
                 }
             }
             if (confirmed || hp <= 0) && !crit_immune && !(immune_base && packet == 0) {
-                let table = self.critical_table(j, packet)?;
+                let table = self.critical_table(j, packet, None)?;
                 x.insert("crit_table".into(), table);
             }
             if fury && !immune_base && !dmg_rolls.is_empty() && dmg_rolls.iter().all(|&r| r == sides) {
@@ -10825,6 +11858,11 @@ impl Turn {
         if e.get("flurry_slots").and_then(Value::as_array).is_some_and(|f| f.contains(&json!(slot))) {
             x.insert("flurry".into(), json!(true));
         }
+        let boon_hit = if x.contains_key("dmg_rolls") { e["_boon_rider"]["hit_effect"].as_str() } else { None };
+        if boon_hit == Some("max_hp_loss") {
+            let damage = x["damage_dealt"].as_i64().unwrap_or(0) + fury_damage;
+            self.necrotic_boon_maximum(j, damage, &mut x);
+        }
         self.survive(j)?;
         for (field, old, now) in was {
             if old != now {
@@ -10840,6 +11878,7 @@ impl Turn {
             }
         }
         self.struck(i, j, &x, e);
+        let displaced = boon_hit == Some("push_5") && self.thunder_boon_contact(i, j, e)?;
         if self.adaptive[j] {
             let incoming = self.s["units"][j].get("incoming").and_then(Value::as_i64).unwrap_or(0);
             self.s["units"][j]["incoming"] = json!(incoming + 1);
@@ -10854,13 +11893,25 @@ impl Turn {
             && !matches!(x.get("result").and_then(Value::as_str), Some("phase" | "negated after defense"));
         if hit_through {
             for sub in e.get("contact").and_then(Value::as_array).cloned().unwrap_or_default() {
-                if !self.done() {
+                if sub["op"] == "frighten" || !self.done() {
                     self.effect(i, &sub)?;
                 }
             }
         }
         let dealt = x["damage_dealt"].as_i64().unwrap_or(0);
-        let damaging = dealt + fury_damage > 0;
+        let dealt_total = dealt + fury_damage;
+        let damaging = dealt_total > 0;
+        if hit_through && !self.done() {
+            if let Some(rating) = e.get("snare").and_then(Value::as_i64) {
+                self.snare(i, j, rating)?;
+            }
+            if let Some(stun) = e.get("stun_test") {
+                let on_damage = stun.get("on_damage").and_then(Value::as_bool).unwrap_or(false);
+                if !on_damage || damaging {
+                    self.ffg_stun(i, j, stun, dealt_total)?;
+                }
+            }
+        }
         let set_reason = |t: &mut Turn, reason: Value| {
             if let Some(k) = declared {
                 t.events[k]["no_trigger_reason"] = reason;
@@ -10953,7 +12004,79 @@ impl Turn {
                 }
             }
         }
-        Ok(true)
+        Ok(!displaced)
+    }
+
+    /// Penetration applies to the target's Armour Points, separately from other DR.
+    fn focus_hit_soak(&mut self, i: usize, j: usize, value: i64, effect: &Value) -> R<i64> {
+        let hit = &effect["ffg_hit"];
+        let standing = self.dr(j)?;
+        let mut pen = hit["pen"].as_i64().expect("validated Focus penetration");
+        if hit["fatigue_pen"] == json!(true) {
+            pen += self.s["units"][j]["fatigue"].as_i64().unwrap_or(0);
+        }
+        let mut event = json!({"actor": i, "target": j, "focus_hit": value, "pen": pen, "kind": effect["kind"]});
+        let (mut ap, mut reference) = (0, 0);
+        let location = hit["location"].as_str().unwrap_or("rolled");
+        if location == "head" {
+            event["location"] = json!("head");
+        }
+        if let Some(armour) = self.sheets[j]["card"].get("armour").cloned() {
+            let mut points = armour["points"].clone();
+            let mode = hit["ignore_armour"].as_str();
+            let mut face = None;
+            let lookup = if points.is_object() {
+                match location {
+                    "body" => { points = points["body"].clone(); None }
+                    "head" => Some(1),
+                    _ if mode == Some("all") => { points = points["body"].clone(); None }
+                    _ => { face = Some(self.die(100)?); face }
+                }
+            } else { None };
+            let result = self.op("location_armour", json!({
+                "points": points, "table": armour["table"], "roll": lookup, "pen": pen,
+                "primitive_weapon": false, "primitive_armour": armour["primitive"] == json!(true),
+            }))?;
+            ap = result["points"].as_i64().unwrap_or(0);
+            reference = result["reference"].as_i64().unwrap_or(0);
+            if mode == Some("all") || (mode == Some("mundane") && armour["warp_warded"] != json!(true)) {
+                event["armour_bypassed"] = json!(true);
+                ap = 0;
+            }
+            event["points"] = json!(ap);
+            if let Some(face) = face {
+                event["location"] = result["location"].clone();
+                event["location_d100"] = json!(face);
+            } else if location == "body" {
+                event["location"] = json!("body");
+            }
+        } else if standing > 0 {
+            event["armour_unresolved"] = json!(true);
+        } else {
+            event["points"] = json!(0);
+        }
+        let mut other = (standing - reference).max(0);
+        if hit["psychic"] == json!(true) {
+            if let Some(bonus) = self.sheets[j]["card"]["daemonic_toughness"]["bonus"].as_i64() {
+                let bypass = bonus.min(other);
+                other -= bypass;
+                event["daemonic_toughness_bypassed"] = json!(bypass);
+            }
+        }
+        if let Some(felling) = hit["felling"].as_i64() {
+            event["felling"] = json!(felling);
+            if let Some(bonus) = self.sheets[j]["card"]["unnatural_toughness"]["bonus"].as_i64() {
+                let reduction = felling.min(bonus).min(other);
+                other -= reduction;
+                event["unnatural_toughness_reduced"] = json!(reduction);
+            } else {
+                event["felling_unresolved"] = json!(true);
+            }
+        }
+        let dr = other + ap;
+        event["dr"] = json!(dr);
+        self.event(event);
+        Ok(dr)
     }
 
     /// abilities.roll for a value that may be an int or a dice expression.
@@ -10965,19 +12088,22 @@ impl Turn {
         }
     }
 
-    /// fused_round.typed_damage: "immune" blocks the packet.
+    /// fused_round.typed_damage: flat reduction before halving. Immunity blocks the packet.
     fn typed(&mut self, raw: i64, resistance: &Value) -> R<i64> {
         let immune = resistance == &json!("immune");
-        let r = if immune { 0 } else { resistance.as_i64().unwrap_or(0) };
-        if raw < 0 || r < 0 {
+        let half = resistance["half"] == json!(true);
+        let r = if half { resistance["flat"].as_i64().unwrap_or(0) } else { resistance.as_i64().unwrap_or(0) };
+        let applied = if raw < 0 || r < 0 {
             // The transition refuses a negative packet; the reference's own
             // fused_round.typed_damage does not (a 1d4-3 ray that rolls -2
             // lands 0): `0 if immune else max(0, raw - resistance)`.
             let seen = self.ops.entry("typed_damage").or_insert(json!(0));
             *seen = json!(seen.as_u64().unwrap_or(0) + 1);
-            return Ok(if immune { 0 } else { (raw - r).max(0) });
-        }
-        Ok(self.op("typed_damage", json!({"raw": raw, "resistance": r, "immune": immune}))?.as_i64().unwrap_or(0))
+            if immune { 0 } else { (raw - r).max(0) }
+        } else {
+            self.op("typed_damage", json!({"raw": raw, "resistance": r, "immune": immune}))?.as_i64().unwrap_or(0)
+        };
+        Ok(if half { applied / 2 } else { applied })
     }
 
     /// abilities.Turn.change: a form transition.
@@ -11011,6 +12137,48 @@ impl Turn {
         self.check_landing(i, flying)
     }
 
+    /// roster.Turn.catfall_distance. Measures the reduction before damage dice.
+    fn catfall_distance(&mut self, i: usize) -> R<i64> {
+        let mode = self.mod_sum(i, "catfall");
+        let disabled = self.disabled(i);
+        if mode == 0 || (mode == 1 && disabled) {
+            return Ok(0);
+        }
+        let dex = score_modifier(effective_score(
+            &self.sheets[i]["card"], &self.s["units"][i]["mods"], "dex",
+        )?);
+        let agility_bonus = (dex + 3).max(0);
+        let to_feet = |metres: i64| (metres as f64 / 0.3048).round() as i64;
+        let mut reduction = if mode >= 2 { to_feet(agility_bonus) } else { 0 };
+        let mut record = json!({"actor": i, "catfall": mode, "automatic": reduction});
+        if mode == 1 {
+            let roll = self.die(20)?;
+            let total = roll + dex + self.check_mod(i, "dex");
+            let degrees = (1 + (total - 15).div_euclid(2)).clamp(0, 10);
+            reduction = to_feet(agility_bonus * degrees);
+            record["roll"] = json!(roll);
+            record["total"] = json!(total);
+            record["dc"] = json!(15);
+            record["degrees"] = json!(degrees);
+        } else if !disabled {
+            let tumble = self.s["actors"][i].get("tumble").cloned().or(self.sheet_tumble(i)?);
+            if let Some(tumble) = tumble.and_then(|v| v.as_i64()) {
+                let roll = self.die(20)?;
+                let total = roll + tumble + self.skill_mod(i, "tumble") + 2;
+                if total >= 15 {
+                    reduction += 10;
+                }
+                record["roll"] = json!(roll);
+                record["total"] = json!(total);
+                record["dc"] = json!(15);
+                record["tumble"] = json!(true);
+            }
+        }
+        record["reduction"] = json!(reduction);
+        self.event(record);
+        Ok(reduction)
+    }
+
     /// roster.Turn.check_landing: a creature that loses flight aloft falls
     /// to the ground below (no zones: nothing obstructs, no wall slows it),
     /// taking the scene's fall policy.
@@ -11035,16 +12203,18 @@ impl Turn {
         } else {
             json!(0)
         };
+        let policy = self.s.get("fall_policy").cloned().unwrap_or(Value::Null);
+        let catfall = if policy == json!("safe") { 0 } else { self.catfall_distance(i)? };
         let s = slow.as_f64().unwrap_or(0.0);
         let ints = is_int(&fall) && is_int(&slow);
-        let effective = if z - s > 0.0 {
-            if ints { json!(fall.as_i64().unwrap_or(0) - slow.as_i64().unwrap_or(0)) } else { json!(z - s) }
+        let drop = z - s - catfall as f64;
+        let effective = if drop > 0.0 {
+            if ints { json!(fall.as_i64().unwrap_or(0) - slow.as_i64().unwrap_or(0) - catfall) } else { json!(drop) }
         } else {
             json!(0)
         };
         let slow_fall = if z <= s { fall.clone() } else { slow.clone() };
         let dice = ((effective.as_f64().unwrap_or(0.0) / 10.0).floor() as i64).min(20);
-        let policy = self.s.get("fall_policy").cloned().unwrap_or(Value::Null);
         let physical = policy == json!("physical_d6");
         if dice != 0 && !(physical || policy == json!("safe")) {
             return reject("flight lost aloft; select scenario fall_policy physical_d6 or safe");
@@ -11389,17 +12559,21 @@ impl Turn {
     }
 
     /// Location, severity and consequence, applied to the defender.
-    fn critical_table(&mut self, j: usize, packet: i64) -> R<Value> {
+    fn critical_table(&mut self, j: usize, packet: i64, fixed_location: Option<&str>) -> R<Value> {
         let mut faces = Vec::new();
-        let location = loop {
-            let face = self.die(10)?;
-            faces.push(face);
-            let found = self.op(
-                "location",
-                json!({"face": face, "no_head": self.nb(j, "no_head"), "no_neck": self.nb(j, "no_neck")}),
-            )?;
-            if let Some(l) = found.as_str() {
-                break l.to_string();
+        let location = if let Some(location) = fixed_location {
+            location.to_string()
+        } else {
+            loop {
+                let face = self.die(10)?;
+                faces.push(face);
+                let found = self.op(
+                    "location",
+                    json!({"face": face, "no_head": self.nb(j, "no_head"), "no_neck": self.nb(j, "no_neck")}),
+                )?;
+                if let Some(l) = found.as_str() {
+                    break l.to_string();
+                }
             }
         };
         let severity = self.die(6)?;

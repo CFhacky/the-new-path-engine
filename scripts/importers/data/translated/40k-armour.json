@@ -1,0 +1,849 @@
+{
+ "wh40krp_armour|Deathwatch - Core Rulebook|Astartes Power Armour": {
+  "sha256": [
+   "148853d79c2ca055f6c183c34f545b86073feb8597af9ccf809f8480242cf0eb"
+  ],
+  "tier": 3,
+  "kind": "armour",
+  "armour": {
+   "ac": 10,
+   "max_dex": 1,
+   "check_penalty": -6,
+   "points": {
+    "head": 8,
+    "arms": 8,
+    "body": 10,
+    "legs": 8
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 35
+  },
+  "gurps": {
+   "name": "Astartes Power Armour",
+   "DR": "head 8, arms 8, torso 10, legs 8",
+   "equipment_rule": "Powered integration grants +2 Lifting and Striking ST. The life-support, sensory and pain-suppression systems are separate source effects."
+  },
+  "basis": [
+   "FFG Deathwatch — Core Rulebook, printed p. 165, PDF p. 166. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "Source +20 Strength maps to +4 enhancement Strength.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved dual-system item frame is heavy armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Astartes_Power_Armour.md: the worn armour contributes 35% arcane spell failure."
+  ],
+  "omitted": [
+   "size and Black Carapace exceptions, and a speed adjustment for the powered suit",
+   "armour systems for sensors, sealed-air supply, stimm doses, pain suppression, weapon grip and targeting",
+   "Full GURPS Gadget cost remains open"
+  ],
+  "rules": {
+   "Astartes Power Armour": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "str",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.astartes_power_armour.str"
+     }
+    ]
+   }
+  }
+ },
+ "wh40krp_armour|Rogue Trader - Hostile Acquisitions|Augmetic Engine-Plate": {
+  "sha256": [
+   "7f7503cb8610055d7d7d60b773d349136744be1ec99f01c8b1bdd54f629fe49d"
+  ],
+  "tier": 4,
+  "kind": "armour",
+  "armour": {
+   "ac": 7,
+   "max_dex": 0,
+   "check_penalty": -7,
+   "points": {
+    "head": 7,
+    "arms": 7,
+    "body": 7,
+    "legs": 7
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 40
+  },
+  "gurps": {
+   "name": "Augmetic Engine-Plate",
+   "DR": "head 7, arms 7, torso 7, legs 7; DR 10 against Energy, immune to Flame",
+   "equipment_rule": "DX -1 while worn, with a further -1 for fine manipulation. Source +30 environmental resistance and just over eight hours of breathing supply. Original AP differs by energy or Flame."
+  },
+  "basis": [
+   "FFG Rogue Trader — Hostile Acquisitions, printed p. 62, PDF p. 63. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "Source standard AP 7 is preserved in each location.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved dual-system item frame is heavy armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Augmetic_Engine_Plate.md: the worn armour contributes 40% arcane spell failure."
+  ],
+  "omitted": [
+   "AP 10 versus Energy and immunity to Flame",
+   "Agility and fine manipulation penalties, environmental resistance, air supply, vox, boots and visor",
+   "3.5 speed adjustment for the heavy chassis",
+   "Full GURPS Gadget cost remains open"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy - The Radical's Handbook|Cameleoline Combat Armour": {
+  "sha256": [
+   "4db438a5a5505f257fe1690dee9f14555d6ef7d0ce4e627df87accbc3956f63a"
+  ],
+  "tier": 4,
+  "kind": "armour",
+  "armour": {
+   "ac": 5,
+   "max_dex": 3,
+   "check_penalty": -4,
+   "points": {
+    "head": 5,
+    "arms": 5,
+    "body": 5,
+    "legs": 5
+   },
+   "primitive": false,
+   "category": "medium",
+   "spell_failure": 25
+  },
+  "gurps": {
+   "name": "Cameleoline Combat Armour",
+   "DR": "head 5, arms 5, torso 5, legs 5",
+   "equipment_rule": "+2 to visual concealment. When stationary, count the wearer one range band farther from ranged attackers."
+  },
+  "basis": [
+   "FFG Dark Heresy — The Radical's Handbook, printed p. 154, PDF p. 155. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "Source AP 5 and it covers all locations.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Cameleoline_Combat_Armour.md: the worn armour contributes 25% arcane spell failure."
+  ],
+  "omitted": [
+   "+20 visual Concealment and the stationary wearer's extra effective range bracket",
+   "3.5 movement speed associated with the armour frame",
+   "Full GURPS Gadget cost remains open"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy - The Radical's Handbook|Holo-Armour": {
+  "sha256": [
+   "76dba253254c7ff4f9a5027bbe40da50f75459d45bb11236d382821b2e1c3754"
+  ],
+  "tier": 3,
+  "kind": "armour",
+  "armour": {
+   "ac": 4,
+   "category": "light",
+   "max_dex": 6,
+   "check_penalty": 0,
+   "points": {
+    "head": 4,
+    "arms": 4,
+    "body": 4,
+    "legs": 4
+   },
+   "primitive": false,
+   "spell_failure": 10
+  },
+  "gurps": {
+   "name": "Holo-Armour",
+   "DR": "head 4, arms 4, torso 4, legs 4",
+   "equipment_rule": "While the wearer moves, attacks and rolls to discern details incur -3. A separate exterior Awareness roll to notice the suit receives +1."
+  },
+  "basis": [
+   "FFG Dark Heresy — The Radical's Handbook, printed p. 202, PDF p. 203. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "The AP 4 chassis is passive. The saved 3.5e mithral-shirt frame uses a +6 Dexterity cap and a zero armour-check penalty.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved per-item conversion 40k-arms/Holo_Armour.md: the worn armour contributes 10% arcane spell failure."
+  ],
+  "omitted": [
+   "motion-dependent attack and detail-perception penalties and the distinct exterior Awareness check",
+   "Full GURPS Gadget cost remains open"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy - Blood of Martyrs|Hospitaller Carapace": {
+  "sha256": [
+   "5c3edcf5ae7dfa59bbeade32216b66ce134ebcba2d2a3f51de55301d986dde16"
+  ],
+  "tier": 4,
+  "kind": "armour",
+  "armour": {
+   "ac": 5,
+   "max_dex": 2,
+   "check_penalty": -5,
+   "points": {
+    "head": 4,
+    "arms": 5,
+    "body": 5,
+    "legs": 5
+   },
+   "primitive": false,
+   "category": "medium",
+   "spell_failure": 30,
+   "save_context": {
+    "nonpenetrating_toxin_or_disease": {
+     "fort": 2
+    },
+    "olfactory_fear": {
+     "will": 1
+    }
+   }
+  },
+  "gurps": {
+   "name": "Hospitaller Carapace",
+   "DR": "head 4, arms 5, torso 5, legs 5",
+   "equipment_rule": "+2 HT against nonpenetrating toxins and disease; +1 Will against smell-based Fear. Helmet rebreather."
+  },
+  "rules": {
+   "Hospitaller Carapace": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "sealed_toxin_disease_ht",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.hospitaller.seal"
+     },
+     {
+      "op": "mod",
+      "stat": "olfactory_fright_will",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.hospitaller.incense"
+     }
+    ]
+   }
+  },
+  "basis": [
+   "FFG Dark Heresy — Blood of Martyrs, printed p. 118, PDF p. 119. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "AP 4 on the head, AP 5 elsewhere.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Hospitaller_Carapace.md: the worn armour contributes 30% arcane spell failure.",
+   "Blood of Martyrs printed p. 118: +20 to resist nonpenetrating toxin or disease and +10 to Fear tests with a smell component. The saved item applies +2 Fortitude and +1 Will respectively, or +2 HT and +1 to a GURPS Fright Check. Both bindings require explicit contexts. An injury poison delivered through armour receives no protection from the seal.",
+   "GURPS Basic Set B360 caps adjusted Fright Check Will at 13. The contextual native check applies the cap after the armour's +1."
+  ],
+  "omitted": [
+   "Integrated rebreather supply, elapsed use and recharge",
+   "Saved 20 ft movement speed for the medium armour frame",
+   "Full GURPS Gadget cost remains open"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy - The Radical's Handbook|Mecronid Armour": {
+  "sha256": [
+   "afb954587e2d59a69d7e8d33a5ef850d7b3ffdebb1a83d8dc863eadeb21f3ee0"
+  ],
+  "tier": 4,
+  "kind": "armour",
+  "armour": {
+   "ac": 7,
+   "category": "light",
+   "max_dex": null,
+   "check_penalty": 0,
+   "points": {
+    "head": 7,
+    "arms": 7,
+    "body": 7,
+    "legs": 7
+   },
+   "primitive": false,
+   "spell_failure": 0
+  },
+  "gurps": {
+   "name": "Mecronid Armour",
+   "DR": "head 7, arms 7, torso 7, legs 7; protection while conscious",
+   "equipment_rule": "Apply the armour only while conscious. On unconsciousness test Will, then adjudicate suffocation that bypasses both armour and personal Toughness on failure. The source host can revive as an animated corpse."
+  },
+  "basis": [
+   "FFG Dark Heresy — The Radical's Handbook, printed p. 202, PDF p. 203. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "Table AP 7 supports the conscious equipment chassis on printed p. 201. The saved 3.5e living-skin frame has no Dexterity cap or armour-check penalty.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved per-item conversion 40k-arms/Mecronid_Armour.md: the worn armour contributes 0% arcane spell failure."
+  ],
+  "omitted": [
+   "AP chassis is available while conscious; removal when the wearer is unconscious and subsequent parasite effects remain open",
+   "unconscious Willpower test, 1d10 suffocation per round through AP/Toughness Bonus, reanimation and scan resistance",
+   "Full GURPS Gadget cost remains open"
+  ]
+ },
+ "wh40krp_armour|Black Crusade - Core Rulebook|Obsidian Armour": {
+  "sha256": [
+   "84779adf1f6489b6189619345eaca286fb007d13cb49af224bad5e865ece7fcf"
+  ],
+  "tier": 3,
+  "kind": "armour",
+  "armour": {
+   "ac": 7,
+   "max_dex": 3,
+   "check_penalty": -2,
+   "points": {
+    "head": 0,
+    "arms": 7,
+    "body": 7,
+    "legs": 7
+   },
+   "primitive": false,
+   "category": "medium",
+   "spell_failure": 25
+  },
+  "gurps": {
+   "name": "Obsidian Armour",
+   "DR": "head 0, arms 7, torso 7, legs 7",
+   "equipment_rule": "Negates the attacking weapon's Force quality. The original table classifies the suit as Exotic."
+  },
+  "basis": [
+   "FFG Black Crusade — Core Rulebook, printed p. 174, PDF p. 175. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "Original full table Exotic subsection controls; the joined export row inherited the wrong Primitive table heading.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Obsidian_Armour.md: the worn armour contributes 25% arcane spell failure."
+  ],
+  "omitted": [
+   "negates the Force quality of weapons used against the wearer",
+   "Full GURPS Gadget cost remains open"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy - Blood of Martyrs|Sanctif ed Chain Coat": {
+  "sha256": [
+   "7c941f6ef8e983481de6159c651d23c8de1b83fae1ddf2c9400a55e18ba9d83a"
+  ],
+  "tier": 5,
+  "kind": "armour",
+  "armour": {
+   "ac": 4,
+   "max_dex": 4,
+   "check_penalty": -2,
+   "points": {
+    "head": 0,
+    "arms": 4,
+    "body": 4,
+    "legs": 0
+   },
+   "primitive": false,
+   "category": "light",
+   "spell_failure": 20
+  },
+  "gurps": {
+   "name": "Sanctified Chain Coat",
+   "DR": "head 0, arms 4, torso 4, legs 0; its DR also applies against direct psychic/warp damage and Warp Weapon",
+   "equipment_rule": "Ordinary DR remains applicable against direct psychic/warp damage and Warp Weapon attacks."
+  },
+  "basis": [
+   "FFG Dark Heresy — Blood of Martyrs, printed p. 118, PDF p. 119. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "Armour only covers arms and torso. Source applies ordinary AP to otherwise armour-ignoring psychic and warp effects.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved dual-system item frame is light armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Sanctified_Chain_Coat.md: the worn armour contributes 20% arcane spell failure."
+  ],
+  "omitted": [
+   "preserve AP against otherwise armour-ignoring psychic or Warp Weapon effects",
+   "Full GURPS Gadget cost remains open"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy - The Inquisitor's Handbook|Scale Armour": {
+  "sha256": [
+   "648e0d0943e40a8b06e71277db5ceb0a4e81b9324214885a9af7f52783396fbe"
+  ],
+  "tier": 5,
+  "kind": "armour",
+  "armour": {
+   "ac": 3,
+   "max_dex": 4,
+   "check_penalty": -3,
+   "points": {
+    "head": 0,
+    "arms": 3,
+    "body": 3,
+    "legs": 3
+   },
+   "primitive": true,
+   "category": "medium",
+   "spell_failure": 20
+  },
+  "gurps": {
+   "name": "Scale Armour (Monrass)",
+   "DR": "head 0, arms 3, torso 3, legs 3; against non-Primitive weapons, DR 2 on protected locations",
+   "equipment_rule": "+1 DX on the specific test to avoid catching fire. Primitive DR halves rounding up against non-Primitive weapons."
+  },
+  "basis": [
+   "FFG Dark Heresy — The Inquisitor's Handbook, printed p. 101, PDF p. 102. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "Inquisitor's Handbook Table 3-3 supplies Primitive armour; DH core printed p. 144 halves AP against non-Primitive weapons, rounding up (3 to 2). The native AP path uses that rule.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Scale_Armour_Monrass.md: the worn armour contributes 20% arcane spell failure."
+  ],
+  "omitted": [
+   "3.5 equivalent of technology-specific armour and the +10 fire-avoidance test",
+   "Full GURPS Gadget cost remains open"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy - The Radical's Handbook|Shock Carapace": {
+  "sha256": [
+   "af72ef54c31a29481ee163b3527fa13a08d2b54fe6f8f5550dbd4b6a7703f4ba"
+  ],
+  "tier": 4,
+  "kind": "armour",
+  "armour": {
+   "ac": 6,
+   "max_dex": 1,
+   "check_penalty": -6,
+   "points": {
+    "head": 0,
+    "arms": 6,
+    "body": 6,
+    "legs": 6
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 35
+  },
+  "gurps": {
+   "name": "Shock Carapace",
+   "DR": "head 0, arms 6, torso 6, legs 6",
+   "equipment_rule": "A successful conductive melee hit invokes the referenced Shocking test. Bare contact with wood, ceramite and glass weapons is excluded. The arm protection bonus belongs to the attacker. Timing and duration are open."
+  },
+  "basis": [
+   "FFG Dark Heresy — The Radical's Handbook, printed p. 154, PDF p. 155. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "Source chassis does not cover the head.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved dual-system item frame is heavy armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Shock_Carapace.md: the worn armour contributes 35% arcane spell failure."
+  ],
+  "omitted": [
+   "successful conductive melee hit provokes the return Shocking test. Service needs material identity and attacker arm AP",
+   "timing/duration of the returned shock and heavy-armour movement speed",
+   "Full GURPS Gadget cost remains open"
+  ]
+ },
+ "wh40krp_armour|Black Crusade - Tome of Blood|Talax Hide Armour": {
+  "sha256": [
+   "9431d7c026ffc64a2f5a0bd4d53c196efaae8daf316c7d5934b270c77e2d91b2"
+  ],
+  "tier": 4,
+  "kind": "armour",
+  "armour": {
+   "ac": 6,
+   "max_dex": 5,
+   "check_penalty": -1,
+   "points": {
+    "head": 6,
+    "arms": 6,
+    "body": 6,
+    "legs": 6
+   },
+   "primitive": false,
+   "save_context": {
+    "concussive": {
+     "fort": 1
+    }
+   },
+   "category": "light",
+   "spell_failure": 15
+  },
+  "gurps": {
+   "name": "Talax Hide Armour",
+   "DR": "head 6, arms 6, torso 6, legs 6",
+   "equipment_rule": "+1 HT on the resistance test against Concussive stun. The separate source prone result is independent."
+  },
+  "basis": [
+   "FFG Black Crusade — Tome of Blood, printed p. 43, PDF p. 44. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "Source AP 6 is uniform.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Tome of Blood printed p. 43 and Black Crusade core printed p. 148. The saved per-item conversion gives +1 Fortitude and +1 HT. The source +10 applies to the Concussive test; this binding limits those bonuses to the test.",
+   "Saved dual-system item frame is light armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Talax_Hide_Armour.md: the worn armour contributes 15% arcane spell failure."
+  ],
+  "omitted": [
+   "Full GURPS Gadget cost remains open"
+  ]
+ },
+ "wh40krp_armour|Dark Heresy - The Inquisitor's Handbook|Volcanis Shroud": {
+  "sha256": [
+   "01f65cd6239d17ea970ebc1b51751ba29944cd819820b936467a7413e95194f4"
+  ],
+  "tier": 5,
+  "kind": "armour",
+  "armour": {
+   "ac": 3,
+   "max_dex": 4,
+   "check_penalty": -3,
+   "points": {
+    "head": 3,
+    "arms": 3,
+    "body": 3,
+    "legs": 3
+   },
+   "primitive": false,
+   "category": "medium",
+   "spell_failure": 20
+  },
+  "gurps": {
+   "name": "Volcanis Shroud",
+   "DR": "head 3, arms 3, torso 3, legs 3; DR 6 against fire, acid and corrosives",
+   "equipment_rule": "-1 on DX-based rolls while worn. Rebreather and photo-visor. Conditional DR covers fire and corrosives."
+  },
+  "basis": [
+   "FFG Dark Heresy — The Inquisitor's Handbook, printed p. 125, PDF p. 126. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "Source AP 6 against fire or corrosives. The approved armour chassis difference is 3, used for fire and acid resistance.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Volcanis_Shroud.md: the worn armour contributes 20% arcane spell failure.",
+   "The source specifies a built-in photo-visor. Dark Heresy Core Rulebook printed p. 147 gives photo-visors the Dark Sight trait. The saved Shroud conversion uses 60 ft of ordinary darkvision from the 3.5e Goggles of Night analogue, equivalent to 20 yd in the shared GURPS roster. The item's source does not specify Good quality or photon-flash immunity."
+  ],
+  "omitted": [
+   "Native AP 6 against source-tagged fire, acid and corrosive packets",
+   "Bulk applies -10 to native Agility Tests, mapped to -1 on 3.5e Dexterity checks and Dexterity-based skills or GURPS DX-based rolls",
+   "Integrated rebreather supply, elapsed use and recharge",
+   "Full GURPS Gadget cost remains open"
+  ],
+  "rules": {
+   "Volcanis Shroud": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "resist.fire",
+      "value": 3,
+      "until": "encounter",
+      "group": "tr.volcanis_shroud.fire"
+     },
+     {
+      "op": "mod",
+      "stat": "resist.acid",
+      "value": 3,
+      "until": "encounter",
+      "group": "tr.volcanis_shroud.acid"
+     },
+     {
+      "op": "mod",
+      "stat": "optical_darkvision",
+      "value": 60,
+      "until": "encounter",
+      "group": "tr.volcanis_shroud.photo_visor"
+     }
+    ]
+   }
+  }
+ },
+ "wh40krp_armour|Dark Heresy - The Inquisitor's Handbook|Wind Armour": {
+  "sha256": [
+   "fbda021240e125fa1e913d2e23d1bfa607ae0e0864fea301fed2a03f9d444241"
+  ],
+  "tier": 5,
+  "kind": "armour",
+  "armour": {
+   "ac": 3,
+   "max_dex": 4,
+   "check_penalty": -3,
+   "points": {
+    "head": 3,
+    "arms": 3,
+    "body": 3,
+    "legs": 3
+   },
+   "primitive": false,
+   "category": "medium",
+   "spell_failure": 20
+  },
+  "gurps": {
+   "name": "Wind Armour",
+   "DR": "head 3, arms 3, torso 3, legs 3",
+   "equipment_rule": "Protection against strong environmental wind and storms. Three hours of air while buried, with vox and photo-visor."
+  },
+  "basis": [
+   "FFG Dark Heresy — The Inquisitor's Handbook, printed p. 151, PDF p. 152. The retained Codex row is pinned above.",
+   "Item procedure: keep the rank's tier and model the source coverage in GURPS DR and native AP. The saved 3.5e conversion uses body AP for its armour bonus and adjudicates an armour frame for Max Dex and check penalty.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection. Max Dex changes the carried Dexterity term in normal and touch AC; the armour check penalty is doubled for Swim.",
+   "Source uniform AP 3 is structurally complete.",
+   "GURPS equipment DR and source conditions supplied. Full Gadget costs depend on modelling the remaining source effects.",
+   "Saved dual-system item frame is medium armour. SRD armour nonproficiency applies once when both relevant training statuses and armour penalties are resolved.",
+   "Saved per-item conversion 40k-arms/Wind_Armour.md: the worn armour contributes 20% arcane spell failure."
+  ],
+  "omitted": [
+   "environmental wind/storm immunity, three-hour air supply while buried, vox and photo-visor",
+   "Full GURPS Gadget cost remains open"
+  ]
+ },
+ "wh40krp_armour|Black Crusade — Tome of Blood|Mantle of Hate": {
+  "sha256": [
+   "4c6d064b3d6cc047985fc1e7a2b4d781b54fb73bf80f852f63bf50fb3acce138"
+  ],
+  "tier": 2,
+  "kind": "armour",
+  "armour": {
+   "ac": 8,
+   "max_dex": 1,
+   "check_penalty": -6,
+   "points": {
+    "head": 8,
+    "arms": 8,
+    "body": 8,
+    "legs": 8
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 35
+  },
+  "gurps": {
+   "name": "Mantle of Hate",
+   "DR": "head 8, arms 8, torso 8, legs 8",
+   "equipment_rule": "Legion powered integration grants +2 Lifting and Striking ST. Includes Enhanced Ceramite Plating, Osmatic Gill, Sustainable Power Source, Chain Bandoliers, and a Full Action Will-contested hatred sap."
+  },
+  "basis": [
+   "Queue rank 8. FFG Black Crusade — Tome of Blood, PDF p. 44 (Table 2-4). Legion Power Armour pattern, All locations AP 8 (Table 2-4), 150 kg, Near Unique.",
+   "Item procedure: model the printed AP 8 coverage in GURPS DR and native AP, using body AP 8 for 3.5e armour bonus on the heavy power-armour chassis (Max Dex +1, check penalty -6, 35% arcane spell failure).",
+   "Legion Power Armour grants +20 Strength, mapping to +4 enhancement Strength in 3.5e and +2 Lifting and Striking ST in GURPS.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection."
+  ],
+  "omitted": [
+   "Full Action Opposed Difficult (-10, or +10 with Hatred) Willpower Test melee sap (-20 WS and -20 Dodge/Parry for combat, Disorder on 2+ DoF)",
+   "Khorne dedication requirement, Enhanced Ceramite Plating, Osmatic Gill Life Sustainer, Sustainable Power Source, Chain Bandoliers, and Legion glove/weapon restrictions",
+   "3.5e heavy-armour speed adjustment and full GURPS Gadget cost"
+  ],
+  "rules": {
+   "Mantle of Hate": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "str",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.mantle_of_hate.str"
+     }
+    ]
+   }
+  }
+ },
+ "wh40krp_armour|Black Crusade — Core Rulebook|Power Armour": {
+  "sha256": [
+   "2ceaf5030ce085d98b071dc6263d794b97cdd724b5455884480fcb22d7bb146f"
+  ],
+  "tier": 3,
+  "kind": "armour",
+  "armour": {
+   "ac": 8,
+   "max_dex": 1,
+   "check_penalty": -6,
+   "points": {
+    "head": 8,
+    "arms": 8,
+    "body": 8,
+    "legs": 8
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 35
+  },
+  "gurps": {
+   "name": "Power Armour",
+   "DR": "head 8, arms 8, torso 8, legs 8",
+   "equipment_rule": "Powered integration grants +2 Lifting and Striking ST. 24-hour power supply; -10 (-1) to delicate manual tasks without power-armour gear."
+  },
+  "basis": [
+   "Queue rank 13. FFG Black Crusade — Core Rulebook, printed pp. 174-175 (PDF pp. 175-176, Table 5-10). All locations AP 8, 65 kg, Extremely Rare.",
+   "Item procedure: model the printed AP 8 coverage in GURPS DR and native AP, using body AP 8 for 3.5e armour bonus on the heavy power-armour chassis (Max Dex +1, check penalty -6, 35% arcane spell failure).",
+   "Source +20 Strength maps to +4 enhancement Strength in 3.5e and +2 Lifting and Striking ST in GURPS.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection."
+  ],
+  "omitted": [
+   "Size step increase (Hulking without Black Carapace), 24-hour power supply endurance, and -10 delicate-task glove penalty",
+   "Black Crusade power-armour customization chart and sub-systems",
+   "3.5e heavy-armour speed adjustment and full GURPS Gadget cost"
+  ],
+  "rules": {
+   "Power Armour": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "str",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.power_armour_bc.str"
+     }
+    ]
+   }
+  }
+ },
+ "wh40krp_armour|Dark Heresy — Core Rulebook|Power Armour": {
+  "sha256": [
+   "fedbabb7277c7f39d6b3677ba800ea335df4fcd4a13b7356970a7450227eaf57"
+  ],
+  "tier": 3,
+  "kind": "armour",
+  "armour": {
+   "ac": 8,
+   "max_dex": 1,
+   "check_penalty": -6,
+   "points": {
+    "head": 8,
+    "arms": 8,
+    "body": 8,
+    "legs": 8
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 35
+  },
+  "gurps": {
+   "name": "Power Armour",
+   "DR": "head 8, arms 8, torso 8, legs 8",
+   "equipment_rule": "Powered integration grants +2 Lifting and Striking ST. Standard non-military power supply lasts 1d5 hours."
+  },
+  "basis": [
+   "Queue rank 14. FFG Dark Heresy — Core Rulebook, PDF p. 146 (Table 5-12). All locations AP 8, 65 kg, 15,000 Thrones, Very Rare.",
+   "Item procedure: model the printed AP 8 coverage in GURPS DR and native AP, using body AP 8 for 3.5e armour bonus on the heavy power-armour chassis (Max Dex +1, check penalty -6, 35% arcane spell failure).",
+   "Source +20 Strength maps to +4 enhancement Strength in 3.5e and +2 Lifting and Striking ST in GURPS.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection."
+  ],
+  "omitted": [
+   "Size step increase (Hulking) and 1d5-hour non-military power supply endurance",
+   "3.5e heavy-armour speed adjustment and full GURPS Gadget cost"
+  ],
+  "rules": {
+   "Power Armour": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "str",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.power_armour_dh.str"
+     }
+    ]
+   }
+  }
+ },
+ "wh40krp_armour|Rogue Trader — Core Rulebook|Power Armour": {
+  "sha256": [
+   "52d1b6f99761a4271c2fdbbda07db47cb0065c79dd6341179bbe83443c7c2c3b"
+  ],
+  "tier": 3,
+  "kind": "armour",
+  "armour": {
+   "ac": 8,
+   "max_dex": 1,
+   "check_penalty": -6,
+   "points": {
+    "head": 8,
+    "arms": 8,
+    "body": 8,
+    "legs": 8
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 35
+  },
+  "gurps": {
+   "name": "Power Armour",
+   "DR": "head 8, arms 8, torso 8, legs 8",
+   "equipment_rule": "Powered integration grants +2 Lifting and Striking ST (requires body, arms, and legs). Weight excluded from carrying limit; 1d5-hour non-military power supply."
+  },
+  "basis": [
+   "Queue rank 15. FFG Rogue Trader — Core Rulebook, PDF p. 139 (Table 5-12). Standard Power Armour: All locations AP 8, 65 kg, Extremely Rare.",
+   "Item procedure: model the printed AP 8 coverage in GURPS DR and native AP, using body AP 8 for 3.5e armour bonus on the heavy power-armour chassis (Max Dex +1, check penalty -6, 35% arcane spell failure).",
+   "Source +20 Strength maps to +4 enhancement Strength in 3.5e and +2 Lifting and Striking ST in GURPS.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection."
+  ],
+  "omitted": [
+   "Separate Light Power Armour variant (AP 7, 40 kg, +10 Strength, no size step) listed in the same table row",
+   "Size step increase (Hulking), 1d5-hour non-military power supply endurance, vacuum seal/rebreather/auto-senses sub-systems, and carrying-limit weight exclusion",
+   "3.5e heavy-armour speed adjustment and full GURPS Gadget cost"
+  ],
+  "rules": {
+   "Power Armour": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "str",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.power_armour_rt.str"
+     }
+    ]
+   }
+  }
+ },
+ "wh40krp_armour|Black Crusade — Core Rulebook|Terminator Armour": {
+  "sha256": [
+   "9034f0211ffe4c31cc0d6071af1b4a98ff2da45a7dbb24e04e6fea36892a7360"
+  ],
+  "tier": 2,
+  "kind": "armour",
+  "armour": {
+   "ac": 14,
+   "max_dex": 0,
+   "check_penalty": -8,
+   "points": {
+    "head": 14,
+    "arms": 14,
+    "body": 14,
+    "legs": 14
+   },
+   "primitive": false,
+   "category": "heavy",
+   "spell_failure": 45
+  },
+  "gurps": {
+   "name": "Terminator Armour",
+   "DR": "head 14, arms 14, torso 14, legs 14",
+   "equipment_rule": "Tactical dreadnought micro-fibre bundles grant +3 Lifting and Striking ST. Increases wearer size to Hulking even with Black Carapace."
+  },
+  "basis": [
+   "Queue rank 23. FFG Black Crusade — Core Rulebook, printed pp. 174-176 (PDF pp. 175-177, Table 5-10). All locations AP 14, 400 kg, Near Unique.",
+   "Item procedure: model the printed AP 14 coverage in GURPS DR and native AP, using body AP 14 for 3.5e armour bonus on a super-heavy powered chassis (Max Dex 0, check penalty -8, 45% arcane spell failure).",
+   "Source +30 Strength maps to +6 enhancement Strength in 3.5e and +3 Lifting and Striking ST in GURPS, proportional to +20 Strength -> +4 / +2.",
+   "D&D 3.5e SRD Armour Qualities: replacement exchanges the worn AC and armour-check components, preserving unrelated protection."
+  ],
+  "omitted": [
+   "Hulking size step (including Black Carapace override), Terminator movement/run/dodge restrictions, and built-in tactical systems",
+   "Black Crusade armour customization chart and power supply endurance",
+   "3.5e heavy-armour speed adjustment and full GURPS Gadget cost"
+  ],
+  "rules": {
+   "Terminator Armour": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "str",
+      "value": 6,
+      "until": "encounter",
+      "group": "tr.terminator_armour_bc.str"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -809,16 +809,23 @@ def compile_spell(name, *, level, energy=1, attack=0, magery=0, st=10, book=None
 # reference-only band the sheet compiler reports as martial_bab_reference_only.
 FIXTURE = dict(ac=10, touch=10, initiative=0, saves=dict(fort=0, ref=0, will=0),
                accuracy="martial_band")
-FIXTURE_LABEL = ("fixture: AC 10, touch 10, initiative 0, saves +0, attack from the "
-                 "sheets.MARTIAL reference band; no GURPS-to-d20 conversion is approved")
+FIXTURE_LABEL = ("d20 values from the translator tables: scores by exchange-rates.md "
+                 "(3.5e score to GURPS attribute), AC 10 + Dex with DR kept, initiative Dex, "
+                 "saves HD // 3 + Con/Dex/Wis, attack by wargame-profile-conversion.md "
+                 "(GURPS skill to WS to 3.5e attack)")
 MARTIAL = [(0, 10), (2, 12), (5, 14), (8, 16), (11, 18), (15, 20), (18, 22)]
 
 
 def martial_band(skill):
-    """Lower end of the d20 attack range for a GURPS weapon skill."""
-    if skill < 10:
-        return skill - 10
-    return max(k for k, v in MARTIAL if v <= skill)
+    """The 3.5e attack total for a GURPS weapon skill, by the translator's
+    tables (translator_scores.gurps_attack)."""
+    return _scripts("translator_scores").gurps_attack(skill)
+
+
+def d20(card):
+    """The card's 3.5e scores, AC, initiative, Hit Dice and saves from its
+    GURPS attributes, by the translator's tables."""
+    return _scripts("translator_scores").gurps_d20(card)
 
 
 def _attr(sheet, key):
@@ -966,7 +973,7 @@ def creature_card(name, *, fused, book=None, strict_book=False):
         card["dodge"] = int(dodge)
     if parry is None:
         card["notes"].append("no parrying weapon: hybrid defense set to the GCS Dodge")
-    return card, gaps
+    return d20(card), gaps
 
 
 def creature_report(name, *, fused, reviewed=False, book=None):

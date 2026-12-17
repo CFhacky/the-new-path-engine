@@ -57,7 +57,7 @@ import statistics
 import sys
 from typing import Dict, List, Optional, Tuple
 
-if sys.platform == "win32":          # cp1252 consoles choke on box glyphs
+if sys.platform == "win32" and hasattr(sys.stdout, "reconfigure"):          # cp1252 consoles choke on box glyphs
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # ============================================================================
