@@ -134,8 +134,10 @@ class Conversion(unittest.TestCase):
         card = g.creature_card("Wolf", fused=g.FIXTURE, book="GURPS Bestiary (3e)")
         self.assertEqual((card["hp"], card["dr"], card["defense"], card["dodge"]), (11, 1, 8, 8))
         (rule,) = card["abilities"].values()
-        self.assertEqual(rule["effects"], [dict(op="profile", accuracy=9, dice="1d6", bonus=-2)])
-        # Skill 14 is the WS 5 row (+9 to +12); DX 14 is Dex 18-19, so AC 14.
+        self.assertEqual(rule["effects"], [dict(op="profile", accuracy=6, dice="1d6", bonus=-2)])
+        # Skill 14 is BAB +5 to +7 (hybrid-35e-conversion), less 1 for
+        # Strength 8; DX 14 is Dex 18-19, so AC 14.
+        self.assertEqual((card["bab"], card["hd"]), (7, 7))
         self.assertEqual((card["attributes"]["dex"], card["ac"], card["initiative"]), (18, 14, 4))
 
     def test_every_creature_card_compiles(self):

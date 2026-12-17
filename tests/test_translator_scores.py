@@ -32,8 +32,9 @@ class Tables(unittest.TestCase):
         self.assertTrue(48 <= ts.gurps_score(92) <= 54)
 
     def test_attack_totals_follow_the_ws_rows(self):
-        # "GURPS weapon skill = (WS x 2) + 2" beside "WS -> attack (total)".
-        for skill, low, high in ((8, 3, 6), (12, 6, 9), (14, 9, 12), (18, 12, 16), (20, 16, 20), (22, 20, 26)):
+        # hybrid-35e-conversion, "Combat Conversion (BAB -> GURPS Weapon Skill)".
+        for skill, low, high in ((10, 0, 1), (12, 2, 4), (14, 5, 7), (16, 8, 10), (18, 11, 14),
+                                 (20, 15, 17), (22, 18, 20)):
             self.assertTrue(low <= ts.gurps_attack(skill) <= high, skill)
         # The file's anchors: State Trooper WS 31, Chaos Warrior 45, Bloodthirster 90.
         for ws, low, high in ((31, 3, 6), (45, 9, 12), (90, 26, 34)):
