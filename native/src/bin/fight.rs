@@ -1789,11 +1789,23 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
         } else {
             String::new()
         };
+        let verdict = match get("resisted").and_then(Value::as_bool) {
+            Some(true) => ": resisted",
+            Some(false) => ": overcome",
+            None => "",
+        };
         return Some(format!(
-            "Spell resistance {}: caster level check {}+{}{pen}",
+            "Spell resistance {}: caster level check {}+{}{pen}{verdict}",
             text(e, "sr"),
             text(e, "roll"),
             text(e, "cl")
+        ));
+    }
+    if has("temp_hp_absorbed") {
+        return Some(format!(
+            "{}'s temporary hit points absorb {} damage",
+            name(ids, get("actor")),
+            text(e, "temp_hp_absorbed")
         ));
     }
     // kernel_bridge._events_like: a spell resistance record keeps its own key order.

@@ -1529,7 +1529,7 @@
  "spell|Complete Mage|Heart Of Earth": {
   "sha256": "da330ae74f5651f3419d0ad82cdee54c424c67369a66e34da529a1bdf9494d30",
   "spell_level": 4,
-  "gap": "needs primitive: stoneskin DR that ends after absorbing a damage total (activated as a swift action; with temporary hit points and +8 against bull rush, overrun and trip)",
+  "gap": "needs primitive: stoneskin DR that ends after absorbing a damage total (activated as a swift action)",
   "tags": [
    "transmutation",
    "earth"
@@ -2322,7 +2322,7 @@
  "spell|Complete Mage|Transcend Mortality": {
   "sha256": "e170d69d86fef6ed10a6795b8c51adf7ad8e7eac911972eebc4c292fa00b1740",
   "spell_level": 9,
-  "gap": "needs primitive: death when the spell ends (with DR 30/epic, SR, energy resistance 50 and immunities)",
+  "gap": "needs primitive: death when the spell ends (after DR 30/epic, SR, energy resistance 50 and immunities)",
   "tags": [
    "transmutation"
   ]
@@ -10301,7 +10301,7 @@
    "cost"
   ],
   "omitted": [
-   "casting time, components and duration are aid's (the text defers to it: PH 196, SRD 3.5 Aid)",
+   "casting time, components and duration are aid's (the text defers to it)",
    "+1 morale bonus on saves against fear effects",
    "one or more creatures: the rule aids the caster"
   ]
@@ -12430,7 +12430,7 @@
    "attack"
   ],
   "omitted": [
-   "catching fire on a failed DC 15 Reflex save (the DMG 303 rule is not in the row)",
+   "catching fire on a failed DC 15 Reflex save (the rule is not in the row)",
    "a combustible object as the target"
   ]
  },
@@ -12624,7 +12624,7 @@
  "spell|Spell Compendium|Crown Of Glory": {
   "sha256": "6d0c7841a3c74f5f3258554fd772bdbe64a83d071c8242e9ca339efd4b7fe37e",
   "spell_level": 8,
-  "gap": "needs primitive: immunity to fear effects (with +4 Charisma, +4 morale on attacks, saves and skills and temporary hit points)",
+  "gap": "needs primitive: immunity to fear effects (with +4 Charisma, +4 morale on attacks, saves and skill checks)",
   "tags": [
    "enchantment",
    "compulsion",
@@ -18565,7 +18565,7 @@
  "spell|Spell Compendium|Ruin Delver’S Fortune": {
   "sha256": "1dc31759065154d3aa812074ec2c42a5f955b9abee8baf697d4c8cc21fbc00e5",
   "spell_level": 4,
-  "gap": "needs primitive: a cast parameter for the caster's Charisma modifier (luck bonus on one save, or 4d8 + Cha temporary hit points), one benefit chosen per casting; a 1d4-round duration; an immediate action casting",
+  "gap": "needs primitive: a Charisma-modifier cast parameter; one of four benefits chosen per casting; 1d4-round duration",
   "tags": [
    "transmutation"
   ]
@@ -19771,7 +19771,7 @@
    "dc"
   ],
   "omitted": [
-   "close range (25 ft. + 5 ft./2 levels): the rule reaches its target at any distance"
+   "close range: the rule reaches its target at any distance"
   ]
  },
  "spell|Spell Compendium|Sphere Of Ultimate Destruction": {
