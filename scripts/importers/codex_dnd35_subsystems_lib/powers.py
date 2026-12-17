@@ -30,7 +30,6 @@ G_CONTINUING = "needs primitive: damage over time on every creature in an area"
 G_ENERGY_RES = "needs primitive: energy resistance or immunity as an effect"
 G_TEMP_HP = "needs primitive: temporary hit points"
 G_INCOMPLETE = "source: the row's text is incomplete for the mechanic"
-G_STAT = "needs primitive: ability score change"
 G_HD = "needs primitive: Hit Dice limit on the target"
 G_CONFUSION = "needs primitive: confusion"
 
@@ -99,7 +98,10 @@ P = {
     "Bite of the Wolf": gap("needs primitive: a natural bite attack granted for 1 min./level (1d8 for a Medium creature, extra 1d8 per 5 psychic warrior levels)"),
     "Blackstone Hammer": gap("needs primitive: petrification on a weapon hit (Fortitude negates, flesh creatures only)"),
     "Body Equilibrium": gap("needs primitive: walking on liquid and unfirm surfaces, and halved falling damage"),
-    "Body Purification": gap("needs primitive: healing ability damage (2 points to one ability score)"),
+    # Ability damage only, never drain; the sheet names the score ("ability").
+    "Body Purification": (pw(5, dict(op="ability_heal", ability="{ability}", value=2), full_round=True),
+                          ["the psychic warrior cost (3 power points)",
+                           "augment: 1 more point healed per additional power point"]),
     "Bolt": gap("needs primitive: created ammunition (2d4 bolts, arrows or bullets with +1 enhancement on attack and damage rolls with them)"),
     "Brain Lock": (pw(3, dazed(turns=2, save="will", dc=dc(3), sr=SR)),
                    ["concentration upkeep: dazed for 2 rounds", "humanoids only"]),
@@ -427,10 +429,18 @@ P = {
     "Vigor": gap(G_TEMP_HP),
     "Wall of Ectoplasm": gap(G_TRAMPLE),
     "Zone Of Alertness": gap(G_ALLY),
-    "Adrenaline Boost": gap(G_STAT),
+    # Until the beginning of the manifester's next turn (a modifier's default end).
+    "Adrenaline Boost": (pw(1, dict(mod("str", 2, group="adrenaline_boost.str"), bonus="insight"),
+                            dict(mod("dex", 2, group="adrenaline_boost.dex"), bonus="insight"),
+                            time="swift"),
+                         ["augment: +1 to the bonus per 3 additional power points"]),
     "Analyze Dweomer, Psionic": gap(G_INFO),
     "Anchored Navigation": gap(G_UTILITY),
-    "Animal Affinity": gap("needs primitive: ability score change (+4 enhancement bonus to one chosen ability score for 1 min./level)"),
+    # The sheet names the score it boosts ("ability").
+    "Animal Affinity": (pw(3, dict(mod("{ability}", 4, turns=ML, group="animal_affinity.{ability}"),
+                                   bonus="enhancement")),
+                        ["augment: another ability score per 5 additional power points",
+                         "bonus power points and the animal's look (no combat effect)"]),
     "Animate Plants, Psionic": gap("needs primitive: animated plants as created creatures (as animate plants)"),
     "Anticipatory Strike": gap("needs primitive: acting out of initiative order (the manifester takes its round's actions at once, as an immediate action)"),
     "Apopsi": gap("needs primitive: deleting 1d4 powers from a psionic creature's repertoire (Fortitude negates)"),

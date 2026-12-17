@@ -5466,7 +5466,7 @@
  "spell|SRD 3.5|Divine Power": {
   "sha256": "dd4b8a0ada59d1c0b9126e2536785a785c46cb55ed3e0c03b8eea379af6a4085",
   "spell_level": 4,
-  "gap": "needs primitive: base attack bonus and ability score modifier",
+  "gap": "needs primitive: base attack bonus equal to character level (extra attacks); temporary hit points",
   "tags": [
    "evocation"
   ]
@@ -8455,7 +8455,7 @@
  "spell|SRD 3.5|Ray of Enfeeblement": {
   "sha256": "903cc6be202f16ed078ff0296f4019ec8b899412a5cbc1c53ab51fbaa75106be",
   "spell_level": 1,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: touch or ray attack that deals no hit point damage (Strength penalty, not below 1)",
   "tags": [
    "necromancy"
   ]
@@ -8695,7 +8695,7 @@
  "spell|SRD 3.5|Restoration": {
   "sha256": "576a837c439aff01db24ca33da8f7f065d2bc61124da6356a32575ee8276bc1a",
   "spell_level": 4,
-  "gap": "needs primitive: negative level removal, ability damage cure and fatigue removal",
+  "gap": "needs primitive: negative levels (the spell dispels them and restores a drained level)",
   "tags": [
    "conjuration",
    "healing"
@@ -8704,10 +8704,43 @@
  "spell|SRD 3.5|Restoration, Lesser": {
   "sha256": "89f6be6a1c960dcc16ff049cab1bbb38d54c373419a5fa17fb0ca35e8866be16",
   "spell_level": 1,
-  "gap": "needs primitive: curing ability damage",
   "tags": [
    "conjuration",
    "healing"
+  ],
+  "cast_rounds": 3,
+  "choices": {
+   "ability": [
+    "str",
+    "dex",
+    "con",
+    "int",
+    "wis",
+    "cha"
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "ability_heal",
+     "ability": "$ability",
+     "value": "1d4"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "ability"
+  ],
+  "omitted": [
+   "touch, creature touched: the rule heals the caster",
+   "instead of the cure, dispelling a magical effect that reduces one ability score",
+   "fatigue removed and exhaustion improved to fatigue (the engine has no 3.5 fatigued condition to remove)"
   ]
  },
  "spell|SRD 3.5|Resurrection": {
@@ -9616,7 +9649,7 @@
  "spell|SRD 3.5|Touch of Idiocy": {
   "sha256": "3a63e4496441a8a5193c2e171b677f6cc01b605e238dea08d226347cc1038b44",
   "spell_level": 2,
-  "gap": "no combat effect: utility",
+  "gap": "needs primitive: touch or ray attack that deals no hit point damage (Intelligence, Wisdom and Charisma penalty, not below 1)",
   "tags": [
    "enchantment",
    "compulsion",
@@ -9626,99 +9659,9 @@
  "spell|SRD 3.5|Transformation": {
   "sha256": "7946cb508bd4b63e318ceae81cfdbe41fbc9e38a9935d3aeeca14f60ac1262ac",
   "spell_level": 6,
+  "gap": "needs primitive: base attack bonus equal to character level (extra attacks); loss of spellcasting",
   "tags": [
    "transmutation"
-  ],
-  "rule": {
-   "time": "main",
-   "verbal": true,
-   "effects": [
-    {
-     "op": "mod",
-     "stat": "str",
-     "value": 4,
-     "group": "codex.transformation.str",
-     "until": "end",
-     "turns": {
-      "$turns": {
-       "per": 1,
-       "every": 1,
-       "unit": 1
-      }
-     },
-     "bonus": "enhancement"
-    },
-    {
-     "op": "mod",
-     "stat": "dex",
-     "value": 4,
-     "group": "codex.transformation.dex",
-     "until": "end",
-     "turns": {
-      "$turns": {
-       "per": 1,
-       "every": 1,
-       "unit": 1
-      }
-     },
-     "bonus": "enhancement"
-    },
-    {
-     "op": "mod",
-     "stat": "con",
-     "value": 4,
-     "group": "codex.transformation.con",
-     "until": "end",
-     "turns": {
-      "$turns": {
-       "per": 1,
-       "every": 1,
-       "unit": 1
-      }
-     },
-     "bonus": "enhancement"
-    },
-    {
-     "op": "mod",
-     "stat": "ac",
-     "value": 4,
-     "group": "codex.transformation.ac",
-     "until": "end",
-     "turns": {
-      "$turns": {
-       "per": 1,
-       "every": 1,
-       "unit": 1
-      }
-     },
-     "bonus": "natural_armor"
-    },
-    {
-     "op": "mod",
-     "stat": "fort",
-     "value": 5,
-     "group": "codex.transformation.fort",
-     "until": "end",
-     "turns": {
-      "$turns": {
-       "per": 1,
-       "every": 1,
-       "unit": 1
-      }
-     },
-     "bonus": "competence"
-    }
-   ]
-  },
-  "params": [
-   "level",
-   "spell_level",
-   "concentration",
-   "cost"
-  ],
-  "omitted": [
-   "proficiency with all simple and martial weapons",
-   "no spellcasting or spell activation or completion items meanwhile"
   ]
  },
  "spell|SRD 3.5|Transmute Metal to Wood": {
@@ -9768,7 +9711,7 @@
  "spell|SRD 3.5|Tree Shape": {
   "sha256": "24daa05725228efbc5f018cbf15fc37702ed00a71e92be18e97cf398de76d790",
   "spell_level": 2,
-  "gap": "needs primitive: speed modifier; immunity to critical hits granted by a spell",
+  "gap": "needs primitive: immunity to critical hits granted by a spell (tree form: effective Dexterity 0, speed 0)",
   "tags": [
    "transmutation"
   ]
@@ -11467,10 +11410,46 @@
  "spell|Spell Compendium|Blood To Water": {
   "sha256": "b590c788291aa2a873ef2d75b46c905e61decc4da11641fb4c4b0bb272ea1116",
   "spell_level": 7,
-  "gap": "needs primitive: Constitution damage halved on a successful save",
   "tags": [
    "necromancy",
    "water"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "ability_damage",
+     "ability": "con",
+     "value": "2d6",
+     "target": "other",
+     "save": "fort",
+     "dc": "$dc",
+     "half": true,
+     "sr": true,
+     "cl": "$level",
+     "except": {
+      "types": [
+       "undead",
+       "construct"
+      ],
+      "subtypes": [
+       "fire",
+       "water"
+      ]
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
+  "omitted": [
+   "up to five living creatures no two more than 30 ft. apart: the rule strikes one"
   ]
  },
  "spell|Spell Compendium|Blood Wind": {
@@ -15023,10 +15002,82 @@
  "spell|Spell Compendium|Grace": {
   "sha256": "659eb6d1eb97f1d1a85b0f20497a7177a6ebb2752e033d2753938f9b80639265",
   "spell_level": 2,
-  "gap": "needs primitive: speed modifier",
   "tags": [
    "transmutation",
    "good"
+  ],
+  "rule": {
+   "time": "swift",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dex",
+     "value": 2,
+     "group": "codex.grace.dex",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "sacred"
+    },
+    {
+     "op": "mod",
+     "stat": "speed",
+     "value": 10,
+     "group": "codex.grace.speed",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "overcome.good",
+     "value": 1,
+     "group": "codex.grace.overcome",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "skill.hide",
+     "value": -20,
+     "group": "codex.grace.hide",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "circumstance"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "illumination to a radius of 60 ft."
   ]
  },
  "spell|Spell Compendium|Grave Strike": {

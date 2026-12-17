@@ -146,7 +146,7 @@ M = {
     "Giant’s Stance": gap("needs primitive: weapon damage dice as one size larger"),
     "Girallon Windmill Flesh Rip": gap(G_BOOST_RIDER),
     "Hamstring Attack": (strike(hit(on_hit=[ability_damage("dex", "1d8", "fort", "{17+str}", half=True)])),
-                         ["-10 ft. speed for 1 minute, halved on the save (needs primitive: speed modifier)"]),
+                         ["-10 ft. speed for 1 minute, halved on the same save (needs primitive: one save for several effects)"]),
     "Hand of Death": (strike(mod("skip", 1, turns=2, until="end", other=True, save="fort",
                                  dc="{14+wis}", group="paralysis.skip")),
                       ["the melee touch attack before the save", "1d3 rounds taken as 2"]),

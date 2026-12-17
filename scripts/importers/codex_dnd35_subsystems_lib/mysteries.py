@@ -63,7 +63,8 @@ T = {
                               group="sight_obscured.sleight_of_hand")),
     # The image touches unerringly: no attack roll (abilities ABILITY_DAMAGE).
     "Afraid of the Dark": mys(3, dict(ability_damage("wis", "1d6+{min(level//4,5)}", "will", dc(3), half=True),
-                                      sr=True, cl=SR, **{"except": {"types": ["undead", "construct"]}})),
+                                      sr=True, cl=SR, condition="mind_affecting",
+                                      **{"except": {"types": ["undead", "construct"]}})),
     # Gaps
     "Sight Eclipsed": gap(G_SKILL), "Sharp Shadows": gap(G_RETALIATE),
     "Carpet of Shadow": gap("needs primitive: difficult terrain as an effect"), "Black Fire": gap("needs primitive: shapeable area of 5-ft. squares (the engine's persistent area is a radius)"),

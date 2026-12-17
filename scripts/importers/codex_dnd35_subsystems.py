@@ -54,6 +54,7 @@ GAPS = DATA / "gaps.json"
 FAMILIES = translations.BOOKS
 PP = "pp"
 MYSTERY_POOL = "mystery"
+ABILITY_CHOICES = ("str", "dex", "con", "int", "wis", "cha")
 CONTROL = ROOT / "examples" / "characters" / "controls" / "hobgoblin-warrior.json"
 
 
@@ -231,6 +232,10 @@ def compile_entry(family, name, **params):
         elif k == "pool":
             if not isinstance(v, str) or not v:
                 raise ValueError("pool names a pool")
+        elif k == "ability":
+            # The score a power lets its manifester choose (Animal Affinity).
+            if v not in ABILITY_CHOICES:
+                raise ValueError("ability is one of " + ", ".join(ABILITY_CHOICES))
         elif type(v) is not int:
             raise ValueError(f"parameter {k} must be an integer")
     rule = expr.render(copy.deepcopy(entry["rule"]), params)
@@ -273,7 +278,8 @@ def sample_params(family, entry):
     level = max(2 * entry.get("spell_level", 1) - 1, 5)
     base = dict(attack=2, dice="1d8", bonus=1, critical=19, multiplier=2, level=level,
                 str=1, dex=0, con=1, int=0, wis=0, cha=-1, ranged=2, jump=5, sense_motive=5,
-                concentration=level + 3, essentia=1, key=3, truespeak=level + 10, dc=13, speed=30)
+                concentration=level + 3, essentia=1, key=3, truespeak=level + 10, dc=13, speed=30,
+                ability="str")
     return {k: base[k] for k in entry["params"] + ["concentration"] if k in base}
 
 
