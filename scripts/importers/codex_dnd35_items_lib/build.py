@@ -324,7 +324,7 @@ TRIAGE = [
     (r"against (?:any )?(?:evil|good|lawful|chaotic|undead|living|outsider|dragon|aberration|giant|elf|orc|plant)", "needs primitive: modifier limited by target type or alignment"),
     (r"enhancement bonus to (?:your )?(?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)", "needs primitive: ability score modifier"),
     (r"damage reduction|DR \d", "needs primitive: damage reduction modifier"),
-    (r"spell resistance|\bSR \d", "needs primitive: spell resistance modifier"),
+    (r"spell resistance|\bSR \d", "needs review: spell resistance wording (keyword triage)"),
     (r"resistance to (?:acid|cold|electricity|fire|sonic)|energy resistance|resist energy", "needs primitive: energy resistance modifier"),
     (r"strikes you|struck by|that hits you|hit by an? ", "needs primitive: damage to a creature that strikes the wearer"),
     (r"\bline\b", "needs review: line wording (keyword triage)"),
@@ -484,6 +484,16 @@ def compile_row(row, spec):
             effect = dict(op="mod", stat="resist." + kind, value=value, until="encounter",
                           group=f"{group}.resist.{kind.lstrip('$')}")
             rules.setdefault(worn, dict(time="initial", effects=[]))["effects"].append(effect)
+        if "worn" not in kinds:
+            kinds.append("worn")
+
+    # Continuous spell resistance (abilities SR_MOD): "sr": N while worn or
+    # carried; the highest of the wearer's SR applies.
+    if spec.get("sr"):
+        worn = name + " (worn)" if rules and name + " (worn)" in rules or (rules and name in rules
+                                                                         and rules[name]["time"] != "initial") else name
+        effect = dict(op="mod", stat="sr", value=spec["sr"], until="encounter", group=f"{group}.sr")
+        rules.setdefault(worn, dict(time="initial", effects=[]))["effects"].append(effect)
         if "worn" not in kinds:
             kinds.append("worn")
 

@@ -9,7 +9,7 @@ from .dsl import dazed, energy, gap, melee_touch, mod
 from .maneuvers import G_ABILITY, G_MOVE, G_INCORPOREAL
 from .maneuvers import G_RETALIATE, G_SAVE_MULTI
 from .powers import (G_UTILITY, G_CHARM, G_SUMMON, G_DEATH, G_INFO, G_FEAR, G_CONTINUING,
-                     G_INCOMPLETE, G_TEMP_HP, G_ENERGY_RES)
+                     G_INCOMPLETE, G_ENERGY_RES)
 
 PROVOKES = "cast a spell (1 action casting time)"
 G_NONLETHAL = "needs primitive: nonlethal damage"
@@ -75,7 +75,10 @@ T = {
     "Liquid Night": gap(G_UTILITY), "Umbral Hand": gap(G_REFERS),
     "Widened Eyes": gap(G_INFO), "Warp Spell": gap(G_SPELLS), "Echo Spell": gap(G_SPELLS),
     "Flood of Shadow": gap("needs primitive: a Spellcraft check to cast spells in an area"),
-    "Bolster": gap(G_TEMP_HP),
+    # abilities TEMP_HP. Hit Dice of the subject: the sheet's "hd" parameter.
+    "Bolster": (mys(4, mod("temp_hp", "{min(5*hd,75)}", turns="{100*level}", until="end",
+                           group="bolster.temp_hp")),
+                ["creature touched: the rule bolsters the caster"]),
     "Languor": gap(G_REFERS), "Shadow Investiture": (mys(6, mod("resist.cold", 15, turns=RL, until="end", group="shadow_investiture.cold"),
                                    mod("evasion", 1, turns=RL, until="end", group="shadow_investiture.evasion")),
                                ["one creature within close range (Fortitude negates): the rule invests the caster",

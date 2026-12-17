@@ -90,11 +90,15 @@ Every effect dict in `rule["effects"]` may use these common keys alongside its `
 
 All 29 supported `op` values:
 
-### `profile` — Weapon / Natural / Ray Attack Profile (56 keys)
+### `profile` — Weapon / Natural / Ray Attack Profile (57 keys)
 
 - **Core attack & range**: `accuracy`, `dice`, `bonus`, `critical`, `multiplier`, `offsets`, `enhancement`, `ranged`, `max_range`, `close_range`, `touch`, `contact`, `confirm`, `once`, `declare`, `primary`
 - **Damage, DR, & weapon qualities**: `damage_kind`, `overcomes`, `pen`, `armor_divisor`, `primitive`, `primitive_pen_only`, `drop_lowest`, `proven`, `stun_test`, `snare`, `cutting_wound`, `nonlethal_packets`, `aligned_dice`, `extra_dice`, `riders`, `crit_riders`, `bypass_electric`, `sb_damage`, `ability_terms`, `fury`, `scale`
-- **Special, ranged feats, & attack slots**: `precision`, `precision_when`, `point_blank`, `shoot_into_melee`, `precise_shot`, `deflectable`, `deceptive`, `nightmare`, `ray_cl`, `flurry_slots`, `paid_slot`, `extra_slots`, `power_category`, `best_pair`, `check_bonus`, `fatigue_exempt`, `requires_limb`, `on_hit`
+- **Special, ranged feats, & attack slots**: `precision`, `precision_when`, `point_blank`, `shoot_into_melee`, `precise_shot`, `deflectable`, `deceptive`, `nightmare`, `ray_cl`, `flurry_slots`, `paid_slot`, `extra_slots`, `power_category`, `best_pair`, `check_bonus`, `fatigue_exempt`, `requires_limb`, `on_hit`, `drain_temp_hp`
+
+Notes on touch spells:
+- `ray_cl`: a touch spell's caster level, checked against the target's spell resistance after the attack lands: a ray (`ranged` touch) or a melee touch spell (Shocking Grasp). The check reads the target's current SR (see the `sr` modifier).
+- `drain_temp_hp`: `{"turns": N, "group": G, "over": K}` gives the attacker a `temp_hp` pool equal to the damage a damaging strike dealt to its target (the hit points lost plus what the target's own `temp_hp` pools absorbed), for N of its turns; `over` caps the gain at the target's hit points and highest pool before the strike plus K (Vampiric Touch: `{"turns": 600, "over": 10}`).
 
 Notes on recent weapon-quality primitives:
 - `drop_lowest`: rolls `n + drop_lowest` dice per die term and drops the lowest `drop_lowest` dice (Tearing).
@@ -145,12 +149,16 @@ Notes on recent weapon-quality primitives:
 
 ## 4. Modifier Stats (`abilities.MODS` + Parameterized Families)
 
-### Static `MODS` (65 keys)
+### Static `MODS` (67 keys)
 
-- **Defenses, saves, & HP**: `ac`, `defense`, `dodge`, `dr`, `evasion`, `improved_evasion`, `fort`, `ref`, `will`, `max_hp`, `natural_healing_rate`, `gurps_regeneration_interval`, `force_field`, `field_overload`, `field_ranged_only`, `catfall`, `sealed_toxin_disease_ht`
+- **Defenses, saves, & HP**: `ac`, `defense`, `dodge`, `dr`, `sr`, `temp_hp`, `evasion`, `improved_evasion`, `fort`, `ref`, `will`, `max_hp`, `natural_healing_rate`, `gurps_regeneration_interval`, `force_field`, `field_overload`, `field_ranged_only`, `catfall`, `sealed_toxin_disease_ht`
 - **Attacks, combat states, & actions**: `accuracy`, `bonus`, `enhancement`, `confirm`, `extra`, `charge_accuracy`, `ambush`, `blind_fighting`, `cannot_be_flanked`, `frenzied_no_parry`, `battle_rage`, `reroll_miss_per_round`, `stun_resist`, `ffg_stunned`, `forgo_turn`, `skip`, `dazed`, `silence_reactions`, `initiative`, `initiative_roll_twice`, `flight`, `phase`, `fate`, `sovereignty`
 - **Ability scores & setters**: `str`, `dex`, `con`, `int`, `wis`, `cha`, `str_set`, `dex_set`, `con_set`, `int_set`, `wis_set`, `cha_set`
 - **Stealth, senses, & mental states**: `concealment`, `invisible`, `trackless`, `optical_darkvision`, `optical_infravision`, `night_visual_percentile`, `night_visual_spot`, `night_visual_vision`, `olfactory_fright_will`, `photon_flash_immune`, `frightened_source`, `corruption`, `insanity`
+
+Note on spell resistance & temporary hit points:
+- `sr`: a positive value grants spell resistance; SR does not stack, so the holder's SR is the highest of its card's `sr` and its positive `sr` modifiers. A negative value lowers it (Spell Vulnerability, a shattermantle weapon): reductions add up (`stack: true` keeps several from one source) and never take SR below 0. Every caster level check (`sr`, `ray_cl`, sustained spells) and `inspect_resistance` read the result.
+- `temp_hp`: a pool of temporary hit points (an integer or dice, rolled on application). Lethal damage comes off the pool before hit points and a spent pool is removed (`temp_hp_absorbed` event). Pools do not stack: the highest holds, every pool loses what a packet takes, and a new pool leaves a larger one of its group standing. A pool is at least 1 point: dice that can roll under 1 (`1d4-6`) are refused. Healing does not refill a pool; damage a pool takes is still damage dealt (a caster's Concentration check after an attack of opportunity, a readied attack or during a longer casting, and a disarm attempt interrupted by the defender's attack of opportunity, all count it); nonlethal damage is not absorbed.
 
 Note on Sprint 2–3 conditions & talents:
 - `max_hp`: adds flat HP to both max and current HP on application (Sound Constitution).

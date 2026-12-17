@@ -39,7 +39,7 @@ A rule is a template over the sheet's numbers: `level` (manifester, initiator,
 caster, truenamer, meldshaper or binder level), `key` (the casting ability
 modifier), `attack` / `ranged` (melee and ranged touch or weapon attack
 bonus), the weapon (`dice`, `bonus`, `critical`, `multiplier`), ability
-modifiers (`str`, `dex`, `con`), `essentia`, `truespeak`, `sense_motive`,
+modifiers (`str`, `dex`, `con`), `hd` (Hit Dice), `essentia`, `truespeak`, `sense_motive`,
 `jump`. `compile_entry(family, name, **params)` returns `(rule, receipt,
 casting)`; a vestige returns one rule per granted ability it can run. A rule
 that provokes (powers, mysteries, utterances) needs `concentration`, and its
@@ -86,15 +86,22 @@ def _codex(family):
 "codex_subsystem": (_codex(None), {"family"}, True),
 ```
 
+Temporary hit points and spell resistance (abilities.py `TEMP_HP`, `SR_MOD`):
+Vigor (5 temporary hit points for 1 minute/level, unaugmented), Bolster (5 per
+Hit Die of the subject, at most 75; the sheet's `hd` parameter) and Magic
+Contraction (spell resistance 11 + truenamer level for 5 rounds) run.
+`python fight.py codex-vigor vs owlbear --seed 3` shows the pool taking the
+first 5 points of a bite.
+
 ## Coverage
 
 <!-- generated: python scripts/importers/codex_dnd35_subsystems.py --markdown -->
 | Family | Converted | Gap recorded |
 |---|---:|---:|
-| power | 63 | 317 |
+| power | 64 | 316 |
 | maneuver | 69 | 105 |
-| mystery | 9 | 57 |
-| utterance | 4 | 52 |
+| mystery | 10 | 56 |
+| utterance | 5 | 51 |
 | soulmeld | 13 | 52 |
 | vestige | 9 | 20 |
 
@@ -137,7 +144,6 @@ def _codex(family):
 | needs primitive: removing conditions or ongoing effects | 2 |
 | needs primitive: target cannot be attacked (sanctuary-style ward) | 2 |
 | needs primitive: temporary damage reduction | 2 |
-| needs primitive: temporary hit points | 2 |
 | needs primitive: terrain, cover or area control | 2 |
 | needs primitive: transfer damage to the target (up to the damage taken, healed by the same amount, Will half) | 2 |
 | needs primitive: unlimited no-action retaliation damage when struck in melee (free hurt-window effects need a limit) | 2 |
@@ -343,7 +349,7 @@ def _codex(family):
 | needs primitive: negative levels (1d4 in a 120-ft. line, Reflex negates) | 1 |
 | needs primitive: negative levels (1d4 in a 15-ft. cylinder, no save) | 1 |
 | needs primitive: negative levels (a stygian ray on the next melee hit this round) | 1 |
-| needs primitive: negative levels (one per touch, Fortitude negates) and temporary hit points | 1 |
+| needs primitive: negative levels (one per touch, Fortitude negates; 5 temporary hit points to the manifester for each one bestowed) | 1 |
 | needs primitive: negative levels (two for 1 hour, Fortitude negates) | 1 |
 | needs primitive: nonlethal damage and one Will save gating both 3d6 nonlethal damage and dazed for 1d4 rounds | 1 |
 | needs primitive: nonlethal damage conversion of one weapon's damage | 1 |
@@ -398,7 +404,6 @@ def _codex(family):
 | needs primitive: slaying a dying creature by touch for temporary hit points, +2 Strength and +1 caster level (as death knell) | 1 |
 | needs primitive: speed halved (Reflex negates) | 1 |
 | needs primitive: speed set by an effect (20 ft.) and ignoring terrain within 5 ft. of the ground | 1 |
-| needs primitive: spell resistance granted as an effect | 1 |
 | needs primitive: stabilizing a dying creature at range | 1 |
 | needs primitive: stance adding typed damage dice to attacks | 1 |
 | needs primitive: stance granting sneak attack dice | 1 |

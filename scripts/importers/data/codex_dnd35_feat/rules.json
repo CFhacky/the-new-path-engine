@@ -730,7 +730,7 @@
   "sha256": null
  },
  "epic_feat|Epic Level Handbook|Improved Spell Resistance": {
-  "gap": "needs primitive: spell resistance modifier",
+  "gap": "source: the row has no text in the Codex export",
   "sha256": null
  },
  "epic_feat|Epic Level Handbook|Improved Stunning Fist": {
@@ -6232,9 +6232,48 @@
   "sha256": "7dcec4d3e2d1f83d770e995ef25d3eb6a8be7a44a26cff54a3706cd4eb62ca15"
  },
  "feat|Complete_Warrior|DIVINE VIGOR": {
-  "gap": "needs primitive: temporary hit points",
+  "derive": {
+   "rounds": "10 * cha_bonus",
+   "temp_hp": "2 * character_level"
+  },
+  "kind": "activated",
+  "needs": [
+   "turn_undead"
+  ],
+  "params": [
+   "cha_bonus",
+   "character_level"
+  ],
   "prerequisites": {
    "review": 1
+  },
+  "rule": {
+   "cost": {
+    "turn_undead": 1
+   },
+   "effects": [
+    {
+     "group": "codex.divine_vigor.speed",
+     "op": "mod",
+     "stat": "speed",
+     "turns": "$rounds",
+     "until": "end",
+     "value": 10
+    },
+    {
+     "group": "codex.divine_vigor.temp_hp",
+     "op": "mod",
+     "stat": "temp_hp",
+     "turns": "$rounds",
+     "until": "end",
+     "value": "$temp_hp"
+    }
+   ],
+   "time": "main"
+  },
+  "sample": {
+   "cha_bonus": 3,
+   "character_level": 6
   },
   "sha256": "1ea08412ff6f1fce2799d47e4cbc1544af4def8ef56a99cce07b1eaa67571cbb"
  },
@@ -8320,11 +8359,44 @@
   "sha256": "ad6ec5f9787c84e9d14192b60ec093f9335e82f3cf0007d45653d77d838f883b"
  },
  "feat|Magic_of_Incarnum|AZURE TOUGHNESS": {
-  "gap": "needs primitive: temporary hit points; essentia investment",
+  "derive": {
+   "temp_hp": "3 * essentia"
+  },
+  "kind": "activated",
+  "omits": "the essentia point the feat grants; investing essentia is taken as the swift action (the row names no action)",
+  "params": [
+   "essentia"
+  ],
+  "pools": {
+   "codex.azure_toughness": {
+    "max": 1,
+    "reset": "day",
+    "shared": false
+   }
+  },
   "prerequisites": {
    "abilities": {
     "con": 13
    }
+  },
+  "rule": {
+   "cost": {
+    "codex.azure_toughness": 1
+   },
+   "effects": [
+    {
+     "group": "codex.azure_toughness.temp_hp",
+     "op": "mod",
+     "stat": "temp_hp",
+     "turns": 14400,
+     "until": "end",
+     "value": "$temp_hp"
+    }
+   ],
+   "time": "swift"
+  },
+  "sample": {
+   "essentia": 2
   },
   "sha256": "7073cea2d6599e316dacde041e241eeb598857c07a820a8a320280af78540834"
  },
