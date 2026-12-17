@@ -76,7 +76,7 @@ import translator_scores  # noqa: E402
 import roster as r  # noqa: E402
 
 EX = ROOT / "examples" / "characters"
-CAMPAIGN = ("arik", "rilvyr")
+CAMPAIGN = ("arik", "rilvyr", "arik-tempest")
 # name: (sheet files, actor settings). The campaign settings are the ones the
 # fresh encounter reproductions use (migration/encounter_repro.py).
 FILES = {
@@ -188,7 +188,15 @@ def names():
 def campaign():
     reports = pit.prepare("measured", "default")
     people = pit.actors(reports, 5)
-    return {"arik": (reports[0], people[0]), "rilvyr": (reports[1], people[1])}
+    # Arik as he goes to war: the same level-20 card, Tempest drawn from the
+    # first round (the pit duel's "measured" opening with Narrow Measure is
+    # for the Rilvyr reproductions only).
+    tempest = copy.deepcopy(reports[0])
+    tempest["card"]["initial_form"] = "tempest"
+    tempest["card"]["forms"]["narrow"].pop("auto", None)
+    tempest["card"]["forms"]["narrow"].pop("switch_hp", None)
+    return {"arik": (reports[0], people[0]), "rilvyr": (reports[1], people[1]),
+            "arik-tempest": (tempest, copy.deepcopy(people[0]))}
 
 
 _CONTROL = None

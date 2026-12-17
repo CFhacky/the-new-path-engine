@@ -36,6 +36,17 @@ class IronhallFighters(unittest.TestCase):
                 self.assertEqual((card["hp"], card["ac"], card.get("dr", 0)), (hp, ac, dr))
                 self.assertTrue(actor["living"])
 
+    def test_lirien_carries_nightwind_the_bastard_sword(self):
+        effects = fight.sheet("lirien", {})[0]["rules"]["Nightwind"]["effects"]
+        self.assertEqual([(e["accuracy"], e["dice"], e["bonus"], e["critical"]) for e in effects],
+                         [(18, "1d10", 5, 18), (13, "1d10", 5, 18), (8, "1d10", 5, 18)])
+        self.assertTrue(all(e["riders"] == [{"kind": "negative", "value": "2d6"}] for e in effects))
+
+    def test_arik_tempest_opens_with_tempest(self):
+        cards = fight.campaign()
+        self.assertEqual(cards["arik-tempest"][0]["card"]["initial_form"], "tempest")
+        self.assertNotEqual(cards["arik"][0]["card"].get("initial_form"), "tempest")
+
     def test_lirien_sr_and_thunderwolf_immunity(self):
         self.assertEqual(fight.sheet("lirien", {})[0]["card"]["sr"], 29)
         self.assertEqual(fight.sheet("thunderwolf", {})[0]["card"]["resistance"]["electricity"], "immune")
