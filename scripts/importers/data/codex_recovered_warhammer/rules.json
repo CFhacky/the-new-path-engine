@@ -667,6 +667,21 @@
   ],
   "gap": "needs primitive: lost limb effects (WFRP p.134), rolled location"
  },
+ "wfrp_mutation|WFRP: Tome of Corruption|Limb Transference": {
+  "sha256": [
+   "10c92119cd47a710d1f1156b2c734de3b6411c3d80a03a374d93b54017331ad6",
+   "11cc51d142b05a358043690f0b9992fe4b99cd44128800f03a1af3cfdb83ad40"
+  ],
+  "mutation": {
+   "dr": 0,
+   "attack": null,
+   "characteristics": []
+  },
+  "omitted": [
+   "an acquisition roll of 36-44 has no printed result"
+  ],
+  "note": "Tome of Corruption printed p. 42: resolved appearance and the existing cumulative Fear rule."
+ },
  "wfrp_mutation|WFRP: Tome of Corruption|Long Nose": {
   "sha256": [
    "6240973efe343681c6d0d3b8287c3ab2274245369c4e70b731efd1987379fba0",

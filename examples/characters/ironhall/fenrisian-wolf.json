@@ -1,0 +1,50 @@
+{
+  "name": "Fenrisian wolf (New Path canon)",
+  "system": "35",
+  "status": "New Path canon creature block, read from Notion",
+  "scope": "Fenrisian wolf of the Ironhall kennel: bite, AC, saves, GURPS Dodge.",
+  "source": "Notion: Fenrisian Wolf creature stat block 3a8e821484b081069ef3db495820334f (its source: Deathwatch: The First Founding p. 108); module CFhacky/campaign-development-vault, branch claude/odin-two-beings, projects/in-progress/odin-two-beings/IRONHALL_01_STAT_BLOCKS.md section 5.4.",
+  "reviewed": true,
+  "attributes": {
+    "str": 28,
+    "dex": 15,
+    "con": 19,
+    "int": 3,
+    "wis": 14,
+    "cha": 8
+  },
+  "hp": 76,
+  "ac": 20,
+  "touch": 11,
+  "dr": 0,
+  "sr": 0,
+  "defense": 0,
+  "dodge": 12,
+  "initiative": 6,
+  "bab": 8,
+  "saves": {
+    "fort": 10,
+    "ref": 8,
+    "will": 4
+  },
+  "abilities": {
+    "Bite": {
+      "time": "main",
+      "effects": [
+        {
+          "op": "profile",
+          "accuracy": 13,
+          "dice": "2d6",
+          "bonus": 9,
+          "critical": 20,
+          "power_category": "natural"
+        }
+      ]
+    }
+  },
+  "omitted": [
+    "Trip on a bite (+14)",
+    "Wolf-Dodge, Furious Assault, Lightning Reflexes (three bites), Frenzy, Pack Hunter",
+    "Scent"
+  ]
+}

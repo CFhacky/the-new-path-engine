@@ -91,7 +91,7 @@ def _codex(family):
 <!-- generated: python scripts/importers/codex_dnd35_subsystems.py --markdown -->
 | Family | Converted | Gap recorded |
 |---|---:|---:|
-| power | 61 | 319 |
+| power | 63 | 317 |
 | maneuver | 69 | 105 |
 | mystery | 9 | 57 |
 | utterance | 4 | 52 |
@@ -327,8 +327,6 @@ def _codex(family):
 | needs primitive: knocked prone and slowed (as slow) in a 20-ft. burst on a failed Fortitude save, slowed 1 round on a success, the manifester slowed too | 1 |
 | needs primitive: knocked prone on a failed save | 1 |
 | needs primitive: knocked prone on a failed save (and 1d4 nonlethal damage, Reflex negates both) | 1 |
-| needs primitive: land speed modifier (+10 ft. enhancement bonus for 1 round, swift action) | 1 |
-| needs primitive: land speed modifier (+15 ft. enhancement bonus for 1 min./level) | 1 |
 | needs primitive: language comprehension (as tongues; not with creatures immune to mind-affecting powers) | 1 |
 | needs primitive: lasting energy rider on an existing claw attack (+1d6 cold, electricity or fire, more on a critical hit) | 1 |
 | needs primitive: lasting nonlethal rider on natural weapon hits (+1d6 nonlethal damage for 1 round/level) | 1 |

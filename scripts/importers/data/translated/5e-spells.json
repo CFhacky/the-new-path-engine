@@ -1,0 +1,3109 @@
+{
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Grasp": {
+    "kind": "rule",
+    "tier": 5,
+    "sha256": [
+      "cb89411a49227ac2a7cbfbe69a22a49517990dc0015761f51c15a1a23f41d014"
+    ],
+    "gurps": {
+      "trait": "Spell: Abyssal Grasp (Level 0 Necromancy)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; negative energy)."
+    },
+    "basis": [
+      "5e queue rank 345. Diabolical Designs (5e, 3pp), PDF p. 96. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Abyssal Grasp": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "1d6",
+            "kind": "negative",
+            "save": "fort",
+            "dc": 12
+          }
+        ]
+      }
+    },
+    "pools": {}
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Maelstrom": {
+    "kind": "noncombat",
+    "tier": 1,
+    "sha256": [
+      "b983950e2f30432418eca2d844d26bdfb91d1ad9bfaa9d0d81f990315269d443"
+    ],
+    "record": {
+      "name": "Abyssal Maelstrom",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "110",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 9 Conjuration (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 9 + casting stat; negative energy, force)."
+      ],
+      "fields": {
+        "spell_level_35e": 9,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Abyssal Maelstrom",
+        "sha256": "b983950e2f30432418eca2d844d26bdfb91d1ad9bfaa9d0d81f990315269d443"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Abyssal Maelstrom (Level 9 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); negative energy, force)."
+    },
+    "basis": [
+      "5e queue rank 346. Diabolical Designs (5e, 3pp), PDF p. 110. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Abyssal Maelstrom (Level 9 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Mark": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "c483fc6a33d313f33ac5bf90c2242c662d9c10c3239f98494b5c1a593a9e1878"
+    ],
+    "record": {
+      "name": "Abyssal Mark",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "101",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 1 Transmutation (standard action, Duration instantaneous or rounds/level, Save DC 10 + 1 + casting stat; negative energy)."
+      ],
+      "fields": {
+        "spell_level_35e": 1,
+        "school_35e": "Transmutation",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Abyssal Mark",
+        "sha256": "c483fc6a33d313f33ac5bf90c2242c662d9c10c3239f98494b5c1a593a9e1878"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Abyssal Mark (Level 1 Transmutation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; negative energy)."
+    },
+    "basis": [
+      "5e queue rank 347. Diabolical Designs (5e, 3pp), PDF p. 101. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Abyssal Mark (Level 1 Transmutation)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Maw": {
+    "kind": "rule",
+    "tier": 3,
+    "sha256": [
+      "6f9abac11d60e643f5c38423b64daefd9ef1b80799aca73831d513b17a105721"
+    ],
+    "gurps": {
+      "trait": "Spell: Abyssal Maw (Level 5 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 348. Diabolical Designs (5e, 3pp), PDF p. 106. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Abyssal Maw": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "5d8",
+            "kind": "physical",
+            "save": "ref",
+            "dc": 17,
+            "half": true
+          }
+        ],
+        "cost": {
+          "abyssal_maw_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "abyssal_maw_slots": {
+        "max": 2,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Transformation": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "9fd8ae4e92a0497f605ed7ce779fa23a6ff418e6016e836a2ef248e573e28896"
+    ],
+    "record": {
+      "name": "Abyssal Transformation",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "108",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 7 Transmutation (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 7 + casting stat; negative energy, fire)."
+      ],
+      "fields": {
+        "spell_level_35e": 7,
+        "school_35e": "Transmutation",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Abyssal Transformation",
+        "sha256": "9fd8ae4e92a0497f605ed7ce779fa23a6ff418e6016e836a2ef248e573e28896"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Abyssal Transformation (Level 7 Transmutation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); negative energy, fire)."
+    },
+    "basis": [
+      "5e queue rank 349. Diabolical Designs (5e, 3pp), PDF p. 108. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Abyssal Transformation (Level 7 Transmutation)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Arcane Wall": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "c41b230c773a990dd8e824d5f6c06fe0ae02eaced7e5387b00f1f9a2e4c25e88"
+    ],
+    "record": {
+      "name": "Arcane Wall",
+      "family": "dnd5e_spell",
+      "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+      "page": "81",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 4 Abjuration (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 4 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 4,
+        "school_35e": "Abjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+        "name": "Arcane Wall",
+        "sha256": "c41b230c773a990dd8e824d5f6c06fe0ae02eaced7e5387b00f1f9a2e4c25e88"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Arcane Wall (Level 4 Abjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 350. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 81. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Arcane Wall (Level 4 Abjuration)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Armor of Faith": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "32409f6443af4b3156c8a199e508f6d96fbd6533f6e45fcb60aa23d61d7b3376"
+    ],
+    "record": {
+      "name": "Armor of Faith",
+      "family": "dnd5e_spell",
+      "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+      "page": "84",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 2 Abjuration (standard action, Duration 100 rounds (10 minutes), Save DC 10 + 2 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 2,
+        "school_35e": "Abjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "100 rounds (10 minutes)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+        "name": "Armor of Faith",
+        "sha256": "32409f6443af4b3156c8a199e508f6d96fbd6533f6e45fcb60aa23d61d7b3376"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Armor of Faith (Level 2 Abjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 100 rounds (10 minutes); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 351. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 84. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Armor of Faith (Level 2 Abjuration)"
+    ]
+  },
+  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Battletide": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "7337091f30ae09bff652c63812f62458d04043205d972821c214224a13455994"
+    ],
+    "record": {
+      "name": "Battletide",
+      "family": "dnd5e_spell",
+      "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+      "page": "81",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 5 Transmutation (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 5 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 5,
+        "school_35e": "Transmutation",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+        "name": "Battletide",
+        "sha256": "7337091f30ae09bff652c63812f62458d04043205d972821c214224a13455994"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Battletide (Level 5 Transmutation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 352. Darkhold: Secrets of the Zhentarim (5e, 3pp), PDF p. 81. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Battletide (Level 5 Transmutation)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Blade of Disaster": {
+    "kind": "rule",
+    "tier": 1,
+    "sha256": [
+      "31a149c1962455a4b37c9e963b2ce5aaa187b7d5e045e2b6b1574a4af2d66713"
+    ],
+    "gurps": {
+      "trait": "Spell: Blade of Disaster (Level 9 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); force)."
+    },
+    "basis": [
+      "5e queue rank 353. Tasha's Cauldron of Everything (5e), PDF p. 107. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Blade of Disaster": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "4d12",
+            "kind": "force"
+          }
+        ],
+        "cost": {
+          "blade_of_disaster_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "blade_of_disaster_slots": {
+        "max": 1,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Blight Aura": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "4aca5c4e8e633ff7a5d670a609b8282e4d32a3f3521c3f5ee51206c901ae0946"
+    ],
+    "gurps": {
+      "trait": "Spell: Blight Aura (Level 3 Necromancy)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); negative energy)."
+    },
+    "basis": [
+      "5e queue rank 354. Diabolical Designs (5e, 3pp), PDF p. 104. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Blight Aura": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "3d6",
+            "kind": "negative",
+            "save": "fort",
+            "dc": 15
+          }
+        ],
+        "cost": {
+          "blight_aura_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "blight_aura_slots": {
+        "max": 2,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Blinding Shield": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "a9a3f790b6100264e679f27051ec1cd9181c397e98a31c75e74eed7c780e6b0c"
+    ],
+    "record": {
+      "name": "Blinding Shield",
+      "family": "dnd5e_spell",
+      "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+      "page": "81",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 3 Necromancy (swift action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 3 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 3,
+        "school_35e": "Necromancy",
+        "casting_action_35e": "swift",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+        "name": "Blinding Shield",
+        "sha256": "a9a3f790b6100264e679f27051ec1cd9181c397e98a31c75e74eed7c780e6b0c"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Blinding Shield (Level 3 Necromancy)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 355. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 81. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Blinding Shield (Level 3 Necromancy)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Blitz Burst": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "d0626b8c0d0c74191223437439a4f1b65afe641373e0c1204d993a7eaeada5f0"
+    ],
+    "record": {
+      "name": "Blitz Burst",
+      "family": "dnd5e_spell",
+      "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+      "page": "81",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 2 Conjuration (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 2 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 2,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+        "name": "Blitz Burst",
+        "sha256": "d0626b8c0d0c74191223437439a4f1b65afe641373e0c1204d993a7eaeada5f0"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Blitz Burst (Level 2 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 356. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 81. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Blitz Burst (Level 2 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Cannon": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "ba464dfca48bdac149aefcca35f3a050f35e076da9c09db2c826135ff2d1ec5a"
+    ],
+    "record": {
+      "name": "Cannon",
+      "family": "dnd5e_spell",
+      "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+      "page": "81",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 2 Evocation (swift action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 2 + casting stat; force)."
+      ],
+      "fields": {
+        "spell_level_35e": 2,
+        "school_35e": "Evocation",
+        "casting_action_35e": "swift",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+        "name": "Cannon",
+        "sha256": "ba464dfca48bdac149aefcca35f3a050f35e076da9c09db2c826135ff2d1ec5a"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Cannon (Level 2 Evocation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); force)."
+    },
+    "basis": [
+      "5e queue rank 357. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 81. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Cannon (Level 2 Evocation)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Channel Evil": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "3dccdd398a911284cfe4d8b717901e6ec3f2ed97852102ecf5ab5b6adec3bc04"
+    ],
+    "record": {
+      "name": "Channel Evil",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "97",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 0 Transmutation (swift action, Duration instantaneous or rounds/level, Save DC 10 + 0 + casting stat; negative energy)."
+      ],
+      "fields": {
+        "spell_level_35e": 0,
+        "school_35e": "Transmutation",
+        "casting_action_35e": "swift",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Channel Evil",
+        "sha256": "3dccdd398a911284cfe4d8b717901e6ec3f2ed97852102ecf5ab5b6adec3bc04"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Channel Evil (Level 0 Transmutation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; negative energy)."
+    },
+    "basis": [
+      "5e queue rank 358. Diabolical Designs (5e, 3pp), PDF p. 97. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Channel Evil (Level 0 Transmutation)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Conjure Weapon": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "bbfef873dd26256723afc8e4825d891d3fe3ab880ccebb1f8d543425acfa53d8"
+    ],
+    "record": {
+      "name": "Conjure Weapon",
+      "family": "dnd5e_spell",
+      "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+      "page": "81",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 1 Conjuration (swift action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 1 + casting stat; force)."
+      ],
+      "fields": {
+        "spell_level_35e": 1,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "swift",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+        "name": "Conjure Weapon",
+        "sha256": "bbfef873dd26256723afc8e4825d891d3fe3ab880ccebb1f8d543425acfa53d8"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Conjure Weapon (Level 1 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); force)."
+    },
+    "basis": [
+      "5e queue rank 359. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 81. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Conjure Weapon (Level 1 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Curse of Weakness": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "cb9ec7c950a078df33443c4834c6f0f21c5ad5c420fd1a304c5301a127f2443a"
+    ],
+    "record": {
+      "name": "Curse of Weakness",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "100",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 1 Necromancy (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 1 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 1,
+        "school_35e": "Necromancy",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Curse of Weakness",
+        "sha256": "cb9ec7c950a078df33443c4834c6f0f21c5ad5c420fd1a304c5301a127f2443a"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Curse of Weakness (Level 1 Necromancy)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 360. Diabolical Designs (5e, 3pp), PDF p. 100. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Curse of Weakness (Level 1 Necromancy)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Dark Bargain": {
+    "kind": "rule",
+    "tier": 5,
+    "sha256": [
+      "9c6253848cd73741c36e19a468ae29041d70c25676c29790be3ed3ecfe88368c"
+    ],
+    "gurps": {
+      "trait": "Spell: Dark Bargain (Level 1 Necromancy)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; negative energy)."
+    },
+    "basis": [
+      "5e queue rank 361. Diabolical Designs (5e, 3pp), PDF p. 100. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Dark Bargain": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "2d8",
+            "kind": "negative",
+            "save": "fort",
+            "dc": 13
+          }
+        ],
+        "cost": {
+          "dark_bargain_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "dark_bargain_slots": {
+        "max": 3,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Dazzle Strike": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "59eecb20b61ecb60488cff0384817f76260b4487758b7d3661d57d1f218aa480"
+    ],
+    "record": {
+      "name": "Dazzle Strike",
+      "family": "dnd5e_spell",
+      "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+      "page": "81",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 1 Enchantment (swift action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 1 + casting stat; untyped divine light (radiant))."
+      ],
+      "fields": {
+        "spell_level_35e": 1,
+        "school_35e": "Enchantment",
+        "casting_action_35e": "swift",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+        "name": "Dazzle Strike",
+        "sha256": "59eecb20b61ecb60488cff0384817f76260b4487758b7d3661d57d1f218aa480"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Dazzle Strike (Level 1 Enchantment)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); untyped divine light (radiant))."
+    },
+    "basis": [
+      "5e queue rank 362. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 81. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Dazzle Strike (Level 1 Enchantment)"
+    ]
+  },
+  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Demonflesh": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "40381b33fe7fa28972cca324ee7b65ffdeed0cb4dfcd34c37ea4a573d62d0165"
+    ],
+    "record": {
+      "name": "Demonflesh",
+      "family": "dnd5e_spell",
+      "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+      "page": "82",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 6 Transmutation (standard action, Duration instantaneous or rounds/level, Save DC 10 + 6 + casting stat; fire, cold, electricity, poison)."
+      ],
+      "fields": {
+        "spell_level_35e": 6,
+        "school_35e": "Transmutation",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+        "name": "Demonflesh",
+        "sha256": "40381b33fe7fa28972cca324ee7b65ffdeed0cb4dfcd34c37ea4a573d62d0165"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Demonflesh (Level 6 Transmutation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; fire, cold, electricity, poison)."
+    },
+    "basis": [
+      "5e queue rank 363. Darkhold: Secrets of the Zhentarim (5e, 3pp), PDF p. 82. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Demonflesh (Level 6 Transmutation)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Demonic Cackle": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "8e8f33494b8b21487efa981ccf86f7e25e49133ac91e0dce9817bfbae8a150c8"
+    ],
+    "record": {
+      "name": "Demonic Cackle",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "97",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 0 Enchantment (standard action, Duration instantaneous or rounds/level, Save DC 10 + 0 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 0,
+        "school_35e": "Enchantment",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Demonic Cackle",
+        "sha256": "8e8f33494b8b21487efa981ccf86f7e25e49133ac91e0dce9817bfbae8a150c8"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Demonic Cackle (Level 0 Enchantment)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 364. Diabolical Designs (5e, 3pp), PDF p. 97. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Demonic Cackle (Level 0 Enchantment)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Demonic Touch": {
+    "kind": "rule",
+    "tier": 5,
+    "sha256": [
+      "ea7fdade78837382c602eb471fedd417bd868a67693540db08c2e073859d5413"
+    ],
+    "gurps": {
+      "trait": "Spell: Demonic Touch (Level 1 Spells)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; negative energy, poison)."
+    },
+    "basis": [
+      "5e queue rank 365. Diabolical Designs (5e, 3pp), PDF p. 98. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Demonic Touch": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "1d6",
+            "kind": "negative",
+            "save": "fort",
+            "dc": 12
+          }
+        ]
+      }
+    },
+    "pools": {}
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Devil’s Mark": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "f9447996fca3a778d0da31f9969b8e7a5104541a0a9d0d0e0ae75befa2e80751"
+    ],
+    "record": {
+      "name": "Devil’s Mark",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "106",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 5 Enchantment (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 5 + casting stat; fire)."
+      ],
+      "fields": {
+        "spell_level_35e": 5,
+        "school_35e": "Enchantment",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Devil’s Mark",
+        "sha256": "f9447996fca3a778d0da31f9969b8e7a5104541a0a9d0d0e0ae75befa2e80751"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Devil’s Mark (Level 5 Enchantment)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); fire)."
+    },
+    "basis": [
+      "5e queue rank 366. Diabolical Designs (5e, 3pp), PDF p. 106. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Devil’s Mark (Level 5 Enchantment)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Devil’s Whip": {
+    "kind": "rule",
+    "tier": 5,
+    "sha256": [
+      "ca1921f762dfcb1c1425ef6ebcd3ef87ead122413e3fb912b64197252d07be39"
+    ],
+    "gurps": {
+      "trait": "Spell: Devil’s Whip (Level 0 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); fire)."
+    },
+    "basis": [
+      "5e queue rank 367. Diabolical Designs (5e, 3pp), PDF p. 96. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Devil’s Whip": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "1d6",
+            "kind": "physical"
+          }
+        ]
+      }
+    },
+    "pools": {}
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Diabolic Pact": {
+    "kind": "rule",
+    "tier": 2,
+    "sha256": [
+      "065e6a6103a720970b12be89a50ed2df1e0910a6f7c40d7950adf50b944e28e1"
+    ],
+    "gurps": {
+      "trait": "Spell: Diabolic Pact (Level 7 Enchantment)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; untyped [mind-affecting])."
+    },
+    "basis": [
+      "5e queue rank 368. Diabolical Designs (5e, 3pp), PDF p. 108. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Diabolic Pact": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "12d10",
+            "kind": "psychic"
+          }
+        ],
+        "cost": {
+          "diabolic_pact_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "diabolic_pact_slots": {
+        "max": 1,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Divine Guardian": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "9ce4a7bf2e0874a696328a285992f33afc070f4f4fb910e30bba03111a09b9d1"
+    ],
+    "record": {
+      "name": "Divine Guardian",
+      "family": "dnd5e_spell",
+      "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+      "page": "84",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 1 Conjuration (immediate action, Duration instantaneous or rounds/level, Save DC 10 + 1 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 1,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "immediate",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+        "name": "Divine Guardian",
+        "sha256": "9ce4a7bf2e0874a696328a285992f33afc070f4f4fb910e30bba03111a09b9d1"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Divine Guardian (Level 1 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 369. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 84. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Divine Guardian (Level 1 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Dreadful Visage": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "dc60efd6ee407e179072b1cf9c1dad667b1763c91e62cd1438ecc54cfef5d266"
+    ],
+    "record": {
+      "name": "Dreadful Visage",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "101",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 1 Illusion (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 1 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 1,
+        "school_35e": "Illusion",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Dreadful Visage",
+        "sha256": "dc60efd6ee407e179072b1cf9c1dad667b1763c91e62cd1438ecc54cfef5d266"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Dreadful Visage (Level 1 Illusion)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 370. Diabolical Designs (5e, 3pp), PDF p. 101. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Dreadful Visage (Level 1 Illusion)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Dream of the Blue Veil": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "5b09bb08cf17a4c84ca9fd9956e1e1c1207813078a756a4d230cc225d683a151"
+    ],
+    "record": {
+      "name": "Dream of the Blue Veil",
+      "family": "dnd5e_spell",
+      "book": "Tasha's Cauldron of Everything (5e)",
+      "page": "107",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 7 Conjuration (standard action, Duration 100 rounds (10 minutes), Save DC 10 + 7 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 7,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "100 rounds (10 minutes)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Tasha's Cauldron of Everything (5e)",
+        "name": "Dream of the Blue Veil",
+        "sha256": "5b09bb08cf17a4c84ca9fd9956e1e1c1207813078a756a4d230cc225d683a151"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Dream of the Blue Veil (Level 7 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 100 rounds (10 minutes); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 371. Tasha's Cauldron of Everything (5e), PDF p. 107. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Dream of the Blue Veil (Level 7 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Drown": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "f41b81c453a2db35f51d56a3611b6d57c809f3b2e8092a5b0c5b43d5a3c2e745"
+    ],
+    "record": {
+      "name": "Drown",
+      "family": "dnd5e_spell",
+      "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+      "page": "82",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 5 Transmutation (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 5 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 5,
+        "school_35e": "Transmutation",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+        "name": "Drown",
+        "sha256": "f41b81c453a2db35f51d56a3611b6d57c809f3b2e8092a5b0c5b43d5a3c2e745"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Drown (Level 5 Transmutation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 372. Darkhold: Secrets of the Zhentarim (5e, 3pp), PDF p. 82. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Drown (Level 5 Transmutation)"
+    ]
+  },
+  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|False Sending": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "e7e8339055c33131cf6bedd4f5834f3b669565703344b165e0a83c07baf86020"
+    ],
+    "record": {
+      "name": "False Sending",
+      "family": "dnd5e_spell",
+      "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+      "page": "82",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 4 Evocation (standard action, Duration instantaneous or rounds/level, Save DC 10 + 4 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 4,
+        "school_35e": "Evocation",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+        "name": "False Sending",
+        "sha256": "e7e8339055c33131cf6bedd4f5834f3b669565703344b165e0a83c07baf86020"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: False Sending (Level 4 Evocation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 373. Darkhold: Secrets of the Zhentarim (5e, 3pp), PDF p. 82. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for False Sending (Level 4 Evocation)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Fiendish Miasma": {
+    "kind": "rule",
+    "tier": 3,
+    "sha256": [
+      "e47f4272d0a6f62027a1c718f7f8c1e990a9568bd22c3b5c009ad9ec26eb792c"
+    ],
+    "gurps": {
+      "trait": "Spell: Fiendish Miasma (Level 4 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 100 rounds (10 minutes); poison)."
+    },
+    "basis": [
+      "5e queue rank 374. Diabolical Designs (5e, 3pp), PDF p. 105. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Fiendish Miasma": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "4d8",
+            "kind": "poison",
+            "save": "fort",
+            "dc": 16
+          }
+        ],
+        "cost": {
+          "fiendish_miasma_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "fiendish_miasma_slots": {
+        "max": 2,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Fiendish Smite": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "fa959cbfc55b2bc618ed38f0930c12190222c2b8750f78f43f2fc3c43aa676ba"
+    ],
+    "record": {
+      "name": "Fiendish Smite",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "100",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 1 Evocation (swift action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 1 + casting stat; negative energy)."
+      ],
+      "fields": {
+        "spell_level_35e": 1,
+        "school_35e": "Evocation",
+        "casting_action_35e": "swift",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Fiendish Smite",
+        "sha256": "fa959cbfc55b2bc618ed38f0930c12190222c2b8750f78f43f2fc3c43aa676ba"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Fiendish Smite (Level 1 Evocation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); negative energy)."
+    },
+    "basis": [
+      "5e queue rank 375. Diabolical Designs (5e, 3pp), PDF p. 100. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Fiendish Smite (Level 1 Evocation)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Fiendish Vigor": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "7bf05482d5f23de4429ecf3debd862555eb25ab5eedae94258095a634bfe142e"
+    ],
+    "record": {
+      "name": "Fiendish Vigor",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "103",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 2 Transmutation (standard action, Duration instantaneous or rounds/level, Save DC 10 + 2 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 2,
+        "school_35e": "Transmutation",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Fiendish Vigor",
+        "sha256": "7bf05482d5f23de4429ecf3debd862555eb25ab5eedae94258095a634bfe142e"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Fiendish Vigor (Level 2 Transmutation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 376. Diabolical Designs (5e, 3pp), PDF p. 103. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Fiendish Vigor (Level 2 Transmutation)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Flame Wreath": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "b136e4d59f9a38b10eef433de1c02e8058690f24fc3886d496add3fa9844585a"
+    ],
+    "gurps": {
+      "trait": "Spell: Flame Wreath (Level 3 Abjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); fire)."
+    },
+    "basis": [
+      "5e queue rank 378. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 82. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Flame Wreath": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "1d10",
+            "kind": "fire"
+          }
+        ],
+        "cost": {
+          "flame_wreath_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "flame_wreath_slots": {
+        "max": 2,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Forbidden Speech": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "816c69005989f5c8b69e2a016c342b798ecabc0bfd0e97fb43802a43fb01c91a"
+    ],
+    "record": {
+      "name": "Forbidden Speech",
+      "family": "dnd5e_spell",
+      "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+      "page": "82",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 5 Enchantment (standard action, Duration instantaneous or rounds/level, Save DC 10 + 5 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 5,
+        "school_35e": "Enchantment",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+        "name": "Forbidden Speech",
+        "sha256": "816c69005989f5c8b69e2a016c342b798ecabc0bfd0e97fb43802a43fb01c91a"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Forbidden Speech (Level 5 Enchantment)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 379. Darkhold: Secrets of the Zhentarim (5e, 3pp), PDF p. 82. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Forbidden Speech (Level 5 Enchantment)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Force": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "db5a19e4478c64318086e7eed449904303d7ab72a120169c8699e2b01e5895e4"
+    ],
+    "gurps": {
+      "trait": "Spell: Force (Level 3 Evocation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; force)."
+    },
+    "basis": [
+      "5e queue rank 380. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 84. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Force": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "5d10",
+            "kind": "force",
+            "save": "fort",
+            "dc": 15,
+            "half": true
+          }
+        ],
+        "cost": {
+          "force_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "force_slots": {
+        "max": 2,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Greater Soul Absorption": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "b6598e2e71fe7df90154bfdf3843682050391f690848c19bc1f45434e21b233f"
+    ],
+    "record": {
+      "name": "Greater Soul Absorption",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "106",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 5 Enchantment (swift action, Duration 100 rounds (10 minutes), Save DC 10 + 5 + casting stat; negative energy, force)."
+      ],
+      "fields": {
+        "spell_level_35e": 5,
+        "school_35e": "Enchantment",
+        "casting_action_35e": "swift",
+        "duration_35e": "100 rounds (10 minutes)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Greater Soul Absorption",
+        "sha256": "b6598e2e71fe7df90154bfdf3843682050391f690848c19bc1f45434e21b233f"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Greater Soul Absorption (Level 5 Enchantment)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 100 rounds (10 minutes); negative energy, force)."
+    },
+    "basis": [
+      "5e queue rank 382. Diabolical Designs (5e, 3pp), PDF p. 106. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Greater Soul Absorption (Level 5 Enchantment)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Greater Soul Leech": {
+    "kind": "rule",
+    "tier": 2,
+    "sha256": [
+      "6b8fc08ea35b687ed5abf4480b9de89583e4b32b3b5ca37afd0ab44844da0305"
+    ],
+    "gurps": {
+      "trait": "Spell: Greater Soul Leech (Level 6 Necromancy)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; negative energy, force)."
+    },
+    "basis": [
+      "5e queue rank 383. Diabolical Designs (5e, 3pp), PDF p. 107. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Greater Soul Leech": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "6d10",
+            "kind": "negative",
+            "save": "fort",
+            "dc": 18,
+            "half": true
+          }
+        ],
+        "cost": {
+          "greater_soul_leech_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "greater_soul_leech_slots": {
+        "max": 1,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Hellfire Storm": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "3ba200f76917089dfe90d383cebcde8c35a73f8706b77bcff38cd84a3c5e0d24"
+    ],
+    "gurps": {
+      "trait": "Spell: Hellfire Storm (Level 3 Evocation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; negative energy, fire)."
+    },
+    "basis": [
+      "5e queue rank 384. Diabolical Designs (5e, 3pp), PDF p. 104. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Hellfire Storm": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "5d6",
+            "kind": "fire",
+            "save": "ref",
+            "dc": 15
+          }
+        ],
+        "cost": {
+          "hellfire_storm_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "hellfire_storm_slots": {
+        "max": 2,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Hellish Chains": {
+    "kind": "rule",
+    "tier": 5,
+    "sha256": [
+      "e1a99517382f654a3581bf9f7f63f9718b19b31414b5b8c9ed940eb88dafe957"
+    ],
+    "gurps": {
+      "trait": "Spell: Hellish Chains (Level 1 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); fire)."
+    },
+    "basis": [
+      "5e queue rank 385. Diabolical Designs (5e, 3pp), PDF p. 99. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Hellish Chains": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "1d6",
+            "kind": "fire",
+            "save": "fort",
+            "dc": 13
+          }
+        ],
+        "cost": {
+          "hellish_chains_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "hellish_chains_slots": {
+        "max": 3,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Hellish Gaze": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "386c9affcb98d456d1a88de466b44fb7e40d14fddf592cc93fe9e502a03ec174"
+    ],
+    "record": {
+      "name": "Hellish Gaze",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "96",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 0 Illusion (standard action, Duration instantaneous or rounds/level, Save DC 10 + 0 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 0,
+        "school_35e": "Illusion",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Hellish Gaze",
+        "sha256": "386c9affcb98d456d1a88de466b44fb7e40d14fddf592cc93fe9e502a03ec174"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Hellish Gaze (Level 0 Illusion)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 386. Diabolical Designs (5e, 3pp), PDF p. 96. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Hellish Gaze (Level 0 Illusion)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Infernal Command": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "41df5764fe967d992aa06972ae506c89f8f727a18686008f43c1e2ecb4c3afad"
+    ],
+    "record": {
+      "name": "Infernal Command",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "103",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 2 Enchantment (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 2 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 2,
+        "school_35e": "Enchantment",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Infernal Command",
+        "sha256": "41df5764fe967d992aa06972ae506c89f8f727a18686008f43c1e2ecb4c3afad"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Infernal Command (Level 2 Enchantment)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 388. Diabolical Designs (5e, 3pp), PDF p. 103. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Infernal Command (Level 2 Enchantment)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Intellect Fortress": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "244e92a24487b5e68240fdd329fc8a3b94fcdc9da93ffdbb737610a04e9fbb05"
+    ],
+    "record": {
+      "name": "Intellect Fortress",
+      "family": "dnd5e_spell",
+      "book": "Tasha's Cauldron of Everything (5e)",
+      "page": "108",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 3 Abjuration (standard action, Duration instantaneous or rounds/level, Save DC 10 + 3 + casting stat; untyped [mind-affecting])."
+      ],
+      "fields": {
+        "spell_level_35e": 3,
+        "school_35e": "Abjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Tasha's Cauldron of Everything (5e)",
+        "name": "Intellect Fortress",
+        "sha256": "244e92a24487b5e68240fdd329fc8a3b94fcdc9da93ffdbb737610a04e9fbb05"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Intellect Fortress (Level 3 Abjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; untyped [mind-affecting])."
+    },
+    "basis": [
+      "5e queue rank 389. Tasha's Cauldron of Everything (5e), PDF p. 108. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Intellect Fortress (Level 3 Abjuration)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Lesser Soul Absorption": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "ee3333fe68d275dec38819aa61f41d10bc3ab44d1267270ef5269a6ee6bff781"
+    ],
+    "record": {
+      "name": "Lesser Soul Absorption",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "99",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 1 Enchantment (swift action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 1 + casting stat; negative energy, force)."
+      ],
+      "fields": {
+        "spell_level_35e": 1,
+        "school_35e": "Enchantment",
+        "casting_action_35e": "swift",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Lesser Soul Absorption",
+        "sha256": "ee3333fe68d275dec38819aa61f41d10bc3ab44d1267270ef5269a6ee6bff781"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Lesser Soul Absorption (Level 1 Enchantment)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); negative energy, force)."
+    },
+    "basis": [
+      "5e queue rank 390. Diabolical Designs (5e, 3pp), PDF p. 99. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Lesser Soul Absorption (Level 1 Enchantment)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Lightning Whip": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "abc0518e828eac4f95ed8a765b4ef1bdc369cf01d70cf72431ea3ba37e7f56d9"
+    ],
+    "record": {
+      "name": "Lightning Whip",
+      "family": "dnd5e_spell",
+      "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+      "page": "82",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 2 Conjuration (swift action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 2 + casting stat; electricity)."
+      ],
+      "fields": {
+        "spell_level_35e": 2,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "swift",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+        "name": "Lightning Whip",
+        "sha256": "abc0518e828eac4f95ed8a765b4ef1bdc369cf01d70cf72431ea3ba37e7f56d9"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Lightning Whip (Level 2 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); electricity)."
+    },
+    "basis": [
+      "5e queue rank 392. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 82. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Lightning Whip (Level 2 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Lightning Wreath": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "0d8250a1ae6073ba6c77080b454be2da559518f666d491be01837f84cfac39d9"
+    ],
+    "gurps": {
+      "trait": "Spell: Lightning Wreath (Level 3 Abjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); electricity)."
+    },
+    "basis": [
+      "5e queue rank 393. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 82. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Lightning Wreath": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "1d10",
+            "kind": "electricity"
+          }
+        ],
+        "cost": {
+          "lightning_wreath_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "lightning_wreath_slots": {
+        "max": 2,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Magnetize": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "1521cdc3f4947fdaba7b30136e0fe93512006c2dde36c5dad1832749ed9c7722"
+    ],
+    "gurps": {
+      "trait": "Spell: Magnetize (Level 2 Transmutation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); untyped [mind-affecting])."
+    },
+    "basis": [
+      "5e queue rank 394. Darkhold: Secrets of the Zhentarim (5e, 3pp), PDF p. 83. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Magnetize": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "1d4",
+            "kind": "psychic",
+            "save": "fort",
+            "dc": 14
+          }
+        ],
+        "cost": {
+          "magnetize_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "magnetize_slots": {
+        "max": 3,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Malefic Shroud": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "c2d2a85a999a97260555d80c95a1b4ff9a657d5e59cb8115f776166ca3ebe524"
+    ],
+    "record": {
+      "name": "Malefic Shroud",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "97",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 0 Illusion (standard action, Duration instantaneous or rounds/level, Save DC 10 + 0 + casting stat; untyped [mind-affecting])."
+      ],
+      "fields": {
+        "spell_level_35e": 0,
+        "school_35e": "Illusion",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Malefic Shroud",
+        "sha256": "c2d2a85a999a97260555d80c95a1b4ff9a657d5e59cb8115f776166ca3ebe524"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Malefic Shroud (Level 0 Illusion)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; untyped [mind-affecting])."
+    },
+    "basis": [
+      "5e queue rank 395. Diabolical Designs (5e, 3pp), PDF p. 97. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Malefic Shroud (Level 0 Illusion)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Necrotic Wreath": {
+    "kind": "rule",
+    "tier": 3,
+    "sha256": [
+      "b0c9d2b6005f4b98957ef34fb046e44a35ddfc2d3bc071b5c6174fc8069cb97b"
+    ],
+    "gurps": {
+      "trait": "Spell: Necrotic Wreath (Level 4 Abjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); negative energy)."
+    },
+    "basis": [
+      "5e queue rank 397. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 83. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Necrotic Wreath": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "1d10",
+            "kind": "negative"
+          }
+        ],
+        "cost": {
+          "necrotic_wreath_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "necrotic_wreath_slots": {
+        "max": 2,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Saintly Aid": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "77d9b838e1bb2d58273187021a469dc9f76b8ca7d963305304cab37042ba293f"
+    ],
+    "record": {
+      "name": "Saintly Aid",
+      "family": "dnd5e_spell",
+      "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+      "page": "84",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 4 Conjuration (standard action, Duration instantaneous or rounds/level, Save DC 10 + 4 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 4,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+        "name": "Saintly Aid",
+        "sha256": "77d9b838e1bb2d58273187021a469dc9f76b8ca7d963305304cab37042ba293f"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Saintly Aid (Level 4 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 399. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 84. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Saintly Aid (Level 4 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Saintly Favor": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "21283f9a1e6ff731fe051db409cbe5d1226a8afe2df72d2a0b0954f7445ba7cf"
+    ],
+    "record": {
+      "name": "Saintly Favor",
+      "family": "dnd5e_spell",
+      "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+      "page": "84",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 1 Abjuration (swift action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 1 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 1,
+        "school_35e": "Abjuration",
+        "casting_action_35e": "swift",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+        "name": "Saintly Favor",
+        "sha256": "21283f9a1e6ff731fe051db409cbe5d1226a8afe2df72d2a0b0954f7445ba7cf"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Saintly Favor (Level 1 Abjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 400. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 84. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Saintly Favor (Level 1 Abjuration)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Saintly Smite": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "12c7563eecb670580e03ed4d30d4e2655ce36ed140be47296fd5045debbec5f8"
+    ],
+    "gurps": {
+      "trait": "Spell: Saintly Smite (Level 2 Evocation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; untyped divine light (radiant))."
+    },
+    "basis": [
+      "5e queue rank 401. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 84. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Saintly Smite": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "6d6",
+            "kind": "divine"
+          }
+        ],
+        "cost": {
+          "saintly_smite_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "saintly_smite_slots": {
+        "max": 3,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Shadow Walk": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "583cdd4937141b59cde412447310b12243640cc0e118c57fc028905942136882"
+    ],
+    "record": {
+      "name": "Shadow Walk",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "105",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 4 Conjuration (swift action, Duration instantaneous or rounds/level, Save DC 10 + 4 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 4,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "swift",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Shadow Walk",
+        "sha256": "583cdd4937141b59cde412447310b12243640cc0e118c57fc028905942136882"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Shadow Walk (Level 4 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 402. Diabolical Designs (5e, 3pp), PDF p. 105. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Shadow Walk (Level 4 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Sigil of Defense": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "1ac0e229b402e3e4c40e7bacd450d2aa4b29de21024dafe7b4719f6ff1dc2639"
+    ],
+    "record": {
+      "name": "Sigil of Defense",
+      "family": "dnd5e_spell",
+      "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+      "page": "85",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 5 Abjuration (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 5 + casting stat; poison)."
+      ],
+      "fields": {
+        "spell_level_35e": 5,
+        "school_35e": "Abjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Mordenkainen's Almanac of Adventurers (5e, 3pp)",
+        "name": "Sigil of Defense",
+        "sha256": "1ac0e229b402e3e4c40e7bacd450d2aa4b29de21024dafe7b4719f6ff1dc2639"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Sigil of Defense (Level 5 Abjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); poison)."
+    },
+    "basis": [
+      "5e queue rank 403. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 85. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Sigil of Defense (Level 5 Abjuration)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Spirit Shroud": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "ef86635ede2a7b91334ac4972451a162ae5b74a1d9d5db2ee1174f5f5ffd5bf8"
+    ],
+    "record": {
+      "name": "Spirit Shroud",
+      "family": "dnd5e_spell",
+      "book": "Tasha's Cauldron of Everything (5e)",
+      "page": "109",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 3 Necromancy (swift action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 3 + casting stat; negative energy, untyped divine light (radiant), cold)."
+      ],
+      "fields": {
+        "spell_level_35e": 3,
+        "school_35e": "Necromancy",
+        "casting_action_35e": "swift",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Tasha's Cauldron of Everything (5e)",
+        "name": "Spirit Shroud",
+        "sha256": "ef86635ede2a7b91334ac4972451a162ae5b74a1d9d5db2ee1174f5f5ffd5bf8"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Spirit Shroud (Level 3 Necromancy)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); negative energy, untyped divine light (radiant), cold)."
+    },
+    "basis": [
+      "5e queue rank 404. Tasha's Cauldron of Everything (5e), PDF p. 109. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Spirit Shroud (Level 3 Necromancy)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Aberration": {
+    "kind": "rule",
+    "tier": 3,
+    "sha256": [
+      "4b487bfbbd94e9584e6c20df6654d7fc3ddc63d97d7bc529d2aa7be9a9e699fc"
+    ],
+    "gurps": {
+      "trait": "Spell: Summon Aberration (Level 4 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; untyped [mind-affecting])."
+    },
+    "basis": [
+      "5e queue rank 405. Tasha's Cauldron of Everything (5e), PDF p. 110. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Summon Aberration": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "2d6",
+            "kind": "psychic",
+            "save": "will",
+            "dc": 16
+          }
+        ],
+        "cost": {
+          "summon_aberration_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "summon_aberration_slots": {
+        "max": 2,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Beast": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "2dc8f7a40e11c6135e04e565b50b03a8edb5e9fa537afbc825fe06b2b5ca11f6"
+    ],
+    "record": {
+      "name": "Summon Beast",
+      "family": "dnd5e_spell",
+      "book": "Tasha's Cauldron of Everything (5e)",
+      "page": "110",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 2 Conjuration (standard action, Duration instantaneous or rounds/level, Save DC 10 + 2 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 2,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Tasha's Cauldron of Everything (5e)",
+        "name": "Summon Beast",
+        "sha256": "2dc8f7a40e11c6135e04e565b50b03a8edb5e9fa537afbc825fe06b2b5ca11f6"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Summon Beast (Level 2 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 406. Tasha's Cauldron of Everything (5e), PDF p. 110. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Summon Beast (Level 2 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Celestial": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "1938549d4c6c888505cbc0d9aa3f8af6ffe00fa094cc62854404825c63005cac"
+    ],
+    "record": {
+      "name": "Summon Celestial",
+      "family": "dnd5e_spell",
+      "book": "Tasha's Cauldron of Everything (5e)",
+      "page": "111",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 5 Conjuration (standard action, Duration instantaneous or rounds/level, Save DC 10 + 5 + casting stat; untyped divine light (radiant))."
+      ],
+      "fields": {
+        "spell_level_35e": 5,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Tasha's Cauldron of Everything (5e)",
+        "name": "Summon Celestial",
+        "sha256": "1938549d4c6c888505cbc0d9aa3f8af6ffe00fa094cc62854404825c63005cac"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Summon Celestial (Level 5 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; untyped divine light (radiant))."
+    },
+    "basis": [
+      "5e queue rank 407. Tasha's Cauldron of Everything (5e), PDF p. 111. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Summon Celestial (Level 5 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Construct": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "534e8ac6d3053c8695f76ecd2a36a258129d6eaaeca3d87a3d008d1ddfd2e26e"
+    ],
+    "record": {
+      "name": "Summon Construct",
+      "family": "dnd5e_spell",
+      "book": "Tasha's Cauldron of Everything (5e)",
+      "page": "112",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 4 Conjuration (standard action, Duration instantaneous or rounds/level, Save DC 10 + 4 + casting stat; force, fire, poison)."
+      ],
+      "fields": {
+        "spell_level_35e": 4,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Tasha's Cauldron of Everything (5e)",
+        "name": "Summon Construct",
+        "sha256": "534e8ac6d3053c8695f76ecd2a36a258129d6eaaeca3d87a3d008d1ddfd2e26e"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Summon Construct (Level 4 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; force, fire, poison)."
+    },
+    "basis": [
+      "5e queue rank 408. Tasha's Cauldron of Everything (5e), PDF p. 112. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Summon Construct (Level 4 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Elemental": {
+    "kind": "noncombat",
+    "tier": 3,
+    "sha256": [
+      "c13d5030887215aa5eea215cc4cb390720b82a93ab6cb8d2142cba04efcaabbf"
+    ],
+    "record": {
+      "name": "Summon Elemental",
+      "family": "dnd5e_spell",
+      "book": "Tasha's Cauldron of Everything (5e)",
+      "page": "112",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 4 Conjuration (standard action, Duration instantaneous or rounds/level, Save DC 10 + 4 + casting stat; sonic, fire, electricity, acid, poison)."
+      ],
+      "fields": {
+        "spell_level_35e": 4,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Tasha's Cauldron of Everything (5e)",
+        "name": "Summon Elemental",
+        "sha256": "c13d5030887215aa5eea215cc4cb390720b82a93ab6cb8d2142cba04efcaabbf"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Summon Elemental (Level 4 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; sonic, fire, electricity, acid, poison)."
+    },
+    "basis": [
+      "5e queue rank 409. Tasha's Cauldron of Everything (5e), PDF p. 112. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Summon Elemental (Level 4 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Fey": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "69e0fcd60b8cd05805508788ca7fe843b2cf7ae829818339a89bd185024a78de"
+    ],
+    "record": {
+      "name": "Summon Fey",
+      "family": "dnd5e_spell",
+      "book": "Tasha's Cauldron of Everything (5e)",
+      "page": "113",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 3 Conjuration (standard action, Duration instantaneous or rounds/level, Save DC 10 + 3 + casting stat; force)."
+      ],
+      "fields": {
+        "spell_level_35e": 3,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Tasha's Cauldron of Everything (5e)",
+        "name": "Summon Fey",
+        "sha256": "69e0fcd60b8cd05805508788ca7fe843b2cf7ae829818339a89bd185024a78de"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Summon Fey (Level 3 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; force)."
+    },
+    "basis": [
+      "5e queue rank 410. Tasha's Cauldron of Everything (5e), PDF p. 113. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Summon Fey (Level 3 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Fiend": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "ef17c1b9c30ed564b608fd46337b2aafec971225dbe9f96929b88b7d2572fc46"
+    ],
+    "record": {
+      "name": "Summon Fiend",
+      "family": "dnd5e_spell",
+      "book": "Tasha's Cauldron of Everything (5e)",
+      "page": "113",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 6 Conjuration (standard action, Duration instantaneous or rounds/level, Save DC 10 + 6 + casting stat; negative energy, fire, poison)."
+      ],
+      "fields": {
+        "spell_level_35e": 6,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Tasha's Cauldron of Everything (5e)",
+        "name": "Summon Fiend",
+        "sha256": "ef17c1b9c30ed564b608fd46337b2aafec971225dbe9f96929b88b7d2572fc46"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Summon Fiend (Level 6 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; negative energy, fire, poison)."
+    },
+    "basis": [
+      "5e queue rank 411. Tasha's Cauldron of Everything (5e), PDF p. 113. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Summon Fiend (Level 6 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Summon Infernal Hound": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "57c7a9217542f0926271a86591383c44e0fc6c21fbc568a7f8f47c693cc6fa2e"
+    ],
+    "record": {
+      "name": "Summon Infernal Hound",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "102",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 2 Conjuration (standard action, Duration instantaneous or rounds/level, Save DC 10 + 2 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 2,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Summon Infernal Hound",
+        "sha256": "57c7a9217542f0926271a86591383c44e0fc6c21fbc568a7f8f47c693cc6fa2e"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Summon Infernal Hound (Level 2 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 412. Diabolical Designs (5e, 3pp), PDF p. 102. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Summon Infernal Hound (Level 2 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Shadowspawn": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "1c55ef53837d285c9ae34354af08b1b84b1a9271aa45a3d5c2bd3d2d5798f3d2"
+    ],
+    "record": {
+      "name": "Summon Shadowspawn",
+      "family": "dnd5e_spell",
+      "book": "Tasha's Cauldron of Everything (5e)",
+      "page": "114",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 3 Conjuration (standard action, Duration instantaneous or rounds/level, Save DC 10 + 3 + casting stat; negative energy, cold)."
+      ],
+      "fields": {
+        "spell_level_35e": 3,
+        "school_35e": "Conjuration",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Tasha's Cauldron of Everything (5e)",
+        "name": "Summon Shadowspawn",
+        "sha256": "1c55ef53837d285c9ae34354af08b1b84b1a9271aa45a3d5c2bd3d2d5798f3d2"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Summon Shadowspawn (Level 3 Conjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; negative energy, cold)."
+    },
+    "basis": [
+      "5e queue rank 413. Tasha's Cauldron of Everything (5e), PDF p. 114. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Summon Shadowspawn (Level 3 Conjuration)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Undead": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "bfa0fc540c93bd902ecd60609c2d94d53a0e3a8b60d9d606d87957ca46b97664"
+    ],
+    "record": {
+      "name": "Summon Undead",
+      "family": "dnd5e_spell",
+      "book": "Tasha's Cauldron of Everything (5e)",
+      "page": "115",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 3 Necromancy (standard action, Duration instantaneous or rounds/level, Save DC 10 + 3 + casting stat; negative energy, force, poison)."
+      ],
+      "fields": {
+        "spell_level_35e": 3,
+        "school_35e": "Necromancy",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Tasha's Cauldron of Everything (5e)",
+        "name": "Summon Undead",
+        "sha256": "bfa0fc540c93bd902ecd60609c2d94d53a0e3a8b60d9d606d87957ca46b97664"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Summon Undead (Level 3 Necromancy)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; negative energy, force, poison)."
+    },
+    "basis": [
+      "5e queue rank 414. Tasha's Cauldron of Everything (5e), PDF p. 115. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Summon Undead (Level 3 Necromancy)"
+    ]
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Tasha's Caustic Brew": {
+    "kind": "rule",
+    "tier": 5,
+    "sha256": [
+      "252b8eb3b4e8b13fe8f23f0064a865320548ca2f996839d4ad49db553bd3bf04"
+    ],
+    "gurps": {
+      "trait": "Spell: Tasha's Caustic Brew (Level 1 Evocation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); acid)."
+    },
+    "basis": [
+      "5e queue rank 415. Tasha's Cauldron of Everything (5e), PDF p. 116. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Tasha's Caustic Brew": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "2d4",
+            "kind": "acid",
+            "save": "ref",
+            "dc": 13
+          }
+        ],
+        "cost": {
+          "tasha_s_caustic_brew_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "tasha_s_caustic_brew_slots": {
+        "max": 3,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Theft of Tongue": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "1381e6e7aceaeba98b54fdc0440209d6457d256a6ffb191a552af0b4fcd3b2fe"
+    ],
+    "record": {
+      "name": "Theft of Tongue",
+      "family": "dnd5e_spell",
+      "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+      "page": "84",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 3 Enchantment (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 3 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 3,
+        "school_35e": "Enchantment",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+        "name": "Theft of Tongue",
+        "sha256": "1381e6e7aceaeba98b54fdc0440209d6457d256a6ffb191a552af0b4fcd3b2fe"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Theft of Tongue (Level 3 Enchantment)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 416. Darkhold: Secrets of the Zhentarim (5e, 3pp), PDF p. 84. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Theft of Tongue (Level 3 Enchantment)"
+    ]
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Thunder Wreath": {
+    "kind": "rule",
+    "tier": 3,
+    "sha256": [
+      "a91a5895dd4d9aa6dbfdc59329e7136bad0a0334fa0086c2ba8885d51b5ec735"
+    ],
+    "gurps": {
+      "trait": "Spell: Thunder Wreath (Level 4 Abjuration)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); sonic)."
+    },
+    "basis": [
+      "5e queue rank 418. Mordenkainen's Almanac of Adventurers (5e, 3pp), PDF p. 83. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Thunder Wreath": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "1d10",
+            "kind": "sonic"
+          }
+        ],
+        "cost": {
+          "thunder_wreath_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "thunder_wreath_slots": {
+        "max": 2,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Unholy Beacon": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "368f568814541f42b5caaad7ba0f0911db065a694220a24055a3d3c843414d97"
+    ],
+    "record": {
+      "name": "Unholy Beacon",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "107",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 6 Necromancy (standard action, Duration 100 rounds (10 minutes), Save DC 10 + 6 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 6,
+        "school_35e": "Necromancy",
+        "casting_action_35e": "standard",
+        "duration_35e": "100 rounds (10 minutes)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Unholy Beacon",
+        "sha256": "368f568814541f42b5caaad7ba0f0911db065a694220a24055a3d3c843414d97"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Unholy Beacon (Level 6 Necromancy)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 100 rounds (10 minutes); non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 419. Diabolical Designs (5e, 3pp), PDF p. 107. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Unholy Beacon (Level 6 Necromancy)"
+    ]
+  },
+  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Varalla’s Claws of Darkness": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "05e1511d8900a8b3b2e8f1cc1602da4dbc4de605167703bd4615c4d12a7fdf8c"
+    ],
+    "gurps": {
+      "trait": "Spell: Varalla’s Claws of Darkness (Level 2 Necromancy)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); negative energy)."
+    },
+    "basis": [
+      "5e queue rank 420. Darkhold: Secrets of the Zhentarim (5e, 3pp), PDF p. 84. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "5e-converted casting scaling, spatial AoE/range targeting, concentration, and secondary non-damage riders"
+    ],
+    "rules": {
+      "Varalla’s Claws of Darkness": {
+        "time": "main",
+        "manual": true,
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "2d10",
+            "kind": "negative"
+          }
+        ],
+        "cost": {
+          "varalla_s_claws_of_darkness_slots": 1
+        }
+      }
+    },
+    "pools": {
+      "varalla_s_claws_of_darkness_slots": {
+        "max": 3,
+        "reset": "day"
+      }
+    }
+  },
+  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Varalla’s Gruesome Flensing": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "10bbf744e868a0a5803a3acb031ccacc9feb9e261e38a17b4ee9cb48445c3ce5"
+    ],
+    "record": {
+      "name": "Varalla’s Gruesome Flensing",
+      "family": "dnd5e_spell",
+      "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+      "page": "84",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 7 Transmutation (standard action, Duration instantaneous or rounds/level, Save DC 10 + 7 + casting stat; non-damaging effect)."
+      ],
+      "fields": {
+        "spell_level_35e": 7,
+        "school_35e": "Transmutation",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+        "name": "Varalla’s Gruesome Flensing",
+        "sha256": "10bbf744e868a0a5803a3acb031ccacc9feb9e261e38a17b4ee9cb48445c3ce5"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Varalla’s Gruesome Flensing (Level 7 Transmutation)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; non-damaging effect)."
+    },
+    "basis": [
+      "5e queue rank 421. Darkhold: Secrets of the Zhentarim (5e, 3pp), PDF p. 84. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Varalla’s Gruesome Flensing (Level 7 Transmutation)"
+    ]
+  },
+  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Vile Blood": {
+    "kind": "noncombat",
+    "tier": 5,
+    "sha256": [
+      "96d09b90803185f5c88b9ae227a3b483be827f9ab16b787c0fb55747938c4ef0"
+    ],
+    "record": {
+      "name": "Vile Blood",
+      "family": "dnd5e_spell",
+      "book": "Diabolical Designs (5e, 3pp)",
+      "page": "98",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 0 Necromancy (standard action, Duration 10 rounds (60 GURPS turns), Save DC 10 + 0 + casting stat; negative energy)."
+      ],
+      "fields": {
+        "spell_level_35e": 0,
+        "school_35e": "Necromancy",
+        "casting_action_35e": "standard",
+        "duration_35e": "10 rounds (60 GURPS turns)"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Diabolical Designs (5e, 3pp)",
+        "name": "Vile Blood",
+        "sha256": "96d09b90803185f5c88b9ae227a3b483be827f9ab16b787c0fb55747938c4ef0"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Vile Blood (Level 0 Necromancy)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; 10 rounds (60 GURPS turns); negative energy)."
+    },
+    "basis": [
+      "5e queue rank 422. Diabolical Designs (5e, 3pp), PDF p. 98. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Vile Blood (Level 0 Necromancy)"
+    ]
+  },
+  "dnd5e_spell|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Wave of Pain": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "c3b2a0f7d6e69a22a2676b1abbe143ff1ef8cdab9d98780a6ce7683b20a3ad5b"
+    ],
+    "record": {
+      "name": "Wave of Pain",
+      "family": "dnd5e_spell",
+      "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+      "page": "85",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "3.5e Level 3 Enchantment (standard action, Duration instantaneous or rounds/level, Save DC 10 + 3 + casting stat; untyped [mind-affecting])."
+      ],
+      "fields": {
+        "spell_level_35e": 3,
+        "school_35e": "Enchantment",
+        "casting_action_35e": "standard",
+        "duration_35e": "instantaneous or rounds/level"
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "dnd5e_spell",
+        "book": "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+        "name": "Wave of Pain",
+        "sha256": "c3b2a0f7d6e69a22a2676b1abbe143ff1ef8cdab9d98780a6ce7683b20a3ad5b"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Wave of Pain (Level 3 Enchantment)",
+      "points": 0,
+      "note": "GURPS Magic / Path-Book spell equivalent (0 CP on sheet; instantaneous or rounds/level; untyped [mind-affecting])."
+    },
+    "basis": [
+      "5e queue rank 423. Darkhold: Secrets of the Zhentarim (5e, 3pp), PDF p. 85. Converted per binding 5e-conversion-dictionary.md (3.5e DC 10+level+stat, swift/standard action, 10 rounds/min, mapped damage types)."
+    ],
+    "omitted": [
+      "Full tactical spell resolution, area targeting, and scaling dice for Wave of Pain (Level 3 Enchantment)"
+    ]
+  }
+}

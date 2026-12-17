@@ -68,8 +68,12 @@ ADDED = [
     # Several chained, from different converters.
     "hobgoblin+prc8-heal+tob-steely-strike troll",
     "hobgoblin+codex-spell-haste+psionic-energy-ray troll",
-    # A Strength change Arik's attacks cannot take: a "Left out:" line.
+    # A Strength change on Arik: applied to every attack by its score.
     "arik+prc8-towering-oak troll",
+    # A Strength change on a Monster Manual sheet, and a ranged spell at a
+    # sheet with no Dodge score: both were refused once and now run.
+    "hobgoblin+prc8-fist-of-stone troll",
+    "hobgoblin+5e-spell-acid-arrow dire-rat",
     # Slower than a round: last in the policy.
     "hobgoblin+codex-spell-abyssal-army@dire-rat troll",
     # Named summons, one and two groups, and on both sides.
@@ -87,11 +91,7 @@ STOPPED = [
     "hobgoblin@dire-rat troll",
     "hobgoblin+owlbear troll",
     "hobgoblin+prc8-heal+prc8-heal troll",
-    "hobgoblin+prc8-fist-of-stone troll",
     "hobgoblin+table-no-such-entry troll",
-    # A turn with no legal declaration (a ranged spell at a sheet with no
-    # Dodge score): both stop with the rule's reason, fight.py with no traceback.
-    "hobgoblin+5e-spell-acid-arrow dire-rat",
 ]
 # Creatures a summoning spell above brings by its own name.
 BROUGHT = ["bearded-devil"]
@@ -138,6 +138,14 @@ MARKDOWN_PRIVATE = [
 ALIAS = ("owlbear-d35e", "owlbear")
 UNCONVERTED = "allip"
 SHEET = ROOT / "examples" / "characters" / "retsu.json"
+RESPIRATORY = "hobgoblin+tr-rebreather-from-only-war-core-rulebook-wh40krp-gear dire-rat"
+TRANSLATED = [
+    "arik+tr-power-sword-from-dark-heresy-core-rulebook-wh40krp-weapon troll",
+    "hobgoblin troll+tr-refractor-field-from-only-war-core-rulebook-wh40krp-forcefield",
+    "hobgoblin+tr-extra-fingers-or-toes troll",
+    "hobgoblin+tr-berserk-charge-from-rogue-trader-core-rulebook-wh40krp-talent dire-rat",
+    RESPIRATORY,
+]
 
 
 def python(words, seed, *options):
@@ -172,7 +180,7 @@ class RustFight(unittest.TestCase):
         cls.exe = kernel.with_name("new-path-fight" + kernel.suffix)
         cls.tmp = tempfile.TemporaryDirectory()
         cls.dir = Path(cls.tmp.name)
-        wanted = sorted({w for line in PUBLIC + PRIVATE + ADDED + STOPPED + MARKDOWN + MARKDOWN_PRIVATE
+        wanted = sorted({w for line in PUBLIC + PRIVATE + ADDED + STOPPED + MARKDOWN + MARKDOWN_PRIVATE + TRANSLATED
                          for w in line.split() if w != "vs"})
         cls.index = fight.export_fighters(cls.dir, wanted + BROUGHT + [UNCONVERTED])
 
@@ -219,6 +227,13 @@ class RustFight(unittest.TestCase):
             with self.subTest(fight=line):
                 self.compare(line)
 
+    def test_translated_grafts_print_what_fight_py_prints(self):
+        for line in TRANSLATED:
+            options = ("--gap", "65") if "berserk-charge" in line else ()
+            with self.subTest(line=line):
+                self.assertTrue(self.exported(line), line)
+                self.assertEqual(self.compare(line, seeds=(0,), options=options), 1)
+
     def test_private_codex_fights_print_what_fight_py_prints(self):
         ran = 0
         for line in PRIVATE:
@@ -236,7 +251,8 @@ class RustFight(unittest.TestCase):
         self.assertEqual(record["report"], json.loads(json.dumps(report)))
         self.assertEqual(record["actor"], actor)
         self.assertEqual(record["format"], fight.FIGHTER_FORMAT)
-        self.assertFalse(record["no_dodge"])
+        # A Monster Manual sheet has no Dodge score: AC alone against a shot.
+        self.assertTrue(record["no_dodge"])
         owlbear = json.loads((self.dir / "owlbear.json").read_text(encoding="utf8"))
         self.assertTrue(owlbear["no_dodge"])
         self.assertIn("Owlbear", owlbear["notes"])
@@ -281,7 +297,7 @@ class RustFight(unittest.TestCase):
             self.assertNotIn("None HP", text)
             self.assertEqual(self.compare(RESISTED, (0,), options), 1)
 
-    def test_an_added_fight_names_what_it_left_out_once_in_a_count(self):
+    def test_an_added_score_change_is_applied_not_left_out(self):
         line = "arik+prc8-towering-oak hobgoblin"
         if "prc8-towering-oak" not in self.index["additions"]:
             self.skipTest("the private Codex export is absent")
@@ -293,7 +309,13 @@ class RustFight(unittest.TestCase):
             fight.main(words)
         cut = lambda t: t.split(" Time: ")[0]  # noqa: E731
         self.assertEqual(cut(done.stdout.decode("utf8")), cut(want.getvalue()))
-        self.assertEqual(want.getvalue().count("Left out: Towering Oak"), 1)
+        self.assertNotIn("Left out: Towering Oak", want.getvalue())
+
+    def test_translated_table_gear_reports_its_source_and_open_mechanics(self):
+        self.assertTrue(self.exported(RESPIRATORY))
+        stdout = python(RESPIRATORY.split(), 0)
+        self.assertIn("Translated source: wh40krp_gear|Only War", stdout)
+        self.assertIn("Left out: Rebreather: Automatic air-use countdown", stdout)
 
     def test_a_fight_fight_py_stops_is_stopped_with_the_same_message(self):
         ran = 0
@@ -331,7 +353,10 @@ class RustFight(unittest.TestCase):
         out = fight._Quiet()
         with contextlib.redirect_stdout(out):
             fight.main(["hobgoblin", "dire-rat", "--seed", "0", "--count", "2"])
-        self.assertTrue(out.getvalue().startswith("hobgoblin vs dire-rat, seeds 0-1"), out.getvalue()[:200])
+        text = out.getvalue()
+        self.assertIn("hobgoblin vs dire-rat, seeds 0-1", text)
+        for stale in ("a note from an earlier run", "another", "Nobody"):
+            self.assertNotIn(stale, text)
 
     def test_markdown_prints_the_combat_log_page_fight_py_prints(self):
         self.assertEqual(len(MARKDOWN), 15)

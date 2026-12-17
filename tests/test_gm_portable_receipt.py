@@ -74,6 +74,12 @@ class PortableReceiptTests(unittest.TestCase):
                          ("needs_reconciliation", "claims", 0))
         self.assertNotIn("content_update", result)
 
+    def test_portable_register_rejects_a_different_original_id_or_synthetic_scope(self):
+        for metadata in ("[[SESSION:U2-002:Fixture]]", "Universe / lane / branch: Universe 2 / Quay / synthetic"):
+            with self.subTest(metadata=metadata):
+                saved = self.req | {"master_markdown": self.req["master_markdown"].replace("# Session 1\n", f"# Session 1\n{metadata}\n")}
+                self.check_blocked(saved, "master_markdown")
+
     def test_low_level_reader_still_raises_value_error_with_ordinal_and_path(self):
         with self.assertRaises(PortableReceiptError) as caught:
             state("U2J 000001 {\nU2 CLOSE CURSOR 000001")

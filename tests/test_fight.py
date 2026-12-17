@@ -185,14 +185,22 @@ class Fight(unittest.TestCase):
         self.assertTrue(all("target_hp_after" not in e for e in negated))
         self.assertIn("failed; negated after defense", fight.prose(trace))
 
-    def test_score_changes_a_fighter_cannot_take_are_left_out(self):
+    def test_score_changes_are_applied_never_left_out(self):
         fight.LEFT_OUT.clear()
         report, _actor = fight.sheet("arik+prc8-towering-oak", fight.campaign())
         stats = [e.get("stat") for e in report["rules"]["Towering Oak"]["effects"]]
-        self.assertNotIn("str", stats)
-        self.assertTrue(fight.LEFT_OUT)
-        with self.assertRaises(SystemExit):
-            fight.sheet("hobgoblin+prc8-fist-of-stone", {})
+        self.assertIn("str", stats)
+        self.assertFalse(fight.LEFT_OUT)
+        # No Weapon Finesse on the sheet: melee on Strength, the off hand at
+        # half, two hands at one and a half, a ray on Dexterity.
+        first, second = (e["ability_terms"] for e in report["rules"]["tempest Balor"]["effects"])
+        self.assertEqual((first, second["halves"]), (dict(attack="str", damage="str", halves=3), 1))
+        self.assertEqual(report["rules"]["Eldritch Blast"]["effects"][0]["ability_terms"],
+                         dict(attack="dex", damage=None))
+        report, _actor = fight.sheet("hobgoblin+prc8-fist-of-stone", {})
+        self.assertIn("str", [e.get("stat") for e in report["rules"]["Fist Of Stone"]["effects"]])
+        trace, final, skipped, engine = fight.run(["arik+codex-spell-bulls-strength-mass"], ["troll"], 3)
+        self.assertTrue(trace["attempts"])
 
     def test_spells_slower_than_a_round_go_last(self):
         report, _actor = fight.sheet("hobgoblin+codex-spell-abyssal-army", {})

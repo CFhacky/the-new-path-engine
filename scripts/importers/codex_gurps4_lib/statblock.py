@@ -432,6 +432,8 @@ def creature_card(row, *, slug_name, hand=None):
         "omitted": omitted + ["statblock traits, skills and special abilities other than "
                               "the attack lines (not applied)"],
         "notes": ["GURPS attributes " + ", ".join(attrs), "fighter name " + slug_name] + natural,
+        "native_attributes": {k.lower(): v for k, v in ((k, number(f.get(k))) for k in
+                              ("ST", "DX", "IQ", "HT", "Will", "Per")) if type(v) is int and v > 0},
     }
     if hand:
         card["notes"].append("attack lines written out from the row's text "
@@ -442,4 +444,4 @@ def creature_card(row, *, slug_name, hand=None):
         card["notes"].append(hp_note)
     if parry is None:
         card["notes"].append("no Parry: hybrid defense set to the statblock Dodge")
-    return card
+    return g.d20(card)

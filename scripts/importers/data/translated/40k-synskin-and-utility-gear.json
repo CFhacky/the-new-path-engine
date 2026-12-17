@@ -1,0 +1,745 @@
+{
+ "wh40krp_gear|Black Crusade — Core Rulebook|Synskin": {
+  "sha256": [
+   "efd6686ef4202ab0e7bf52d9cf2bb3cc4740e6078a7cf4ae6ea3bb092acb2c41"
+  ],
+  "tier": 4,
+  "kind": "armour",
+  "armour": {
+   "ac": 2,
+   "max_dex": 8,
+   "check_penalty": 0,
+   "points": {
+    "head": 2,
+    "arms": 2,
+    "body": 2,
+    "legs": 2
+   },
+   "primitive": false,
+   "category": "light",
+   "spell_failure": 0
+  },
+  "rules": {
+   "Synskin": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.synskin.stealth"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.move_silently",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.synskin.stealth"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Synskin",
+   "DR": "head 2, arms 2, torso 2, legs 2 (non-stacking with worn armour)",
+   "equipment_rule": "Bio-reactive bodyglove: +1 Stealth; renders wearer invisible to infravision/darksight."
+  },
+  "basis": [
+   "Queue rank 235. Black Crusade — Core Rulebook, PDF p. 182 (Table 5-14). Wt 2 kg, Very Rare. 2 AP to all unarmoured locations, +10 Stealth (+2 Hide and Move Silently in 3.5e, +1 Stealth in GURPS), invisible to darksight/infravision.",
+   "Tier 4 (competent): Very Rare bio-reactive infiltration suit."
+  ],
+  "omitted": [
+   "Invisibility to darksight, infravision, and thermal sensors",
+   "Partial layering onto unarmoured locations only while wearing other armour",
+   "Full GURPS Gadget cost"
+  ]
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Synskin": {
+  "sha256": [
+   "b7c79aeb9e38888674a953a531b4569b193d2740bada046209016679f90e619e"
+  ],
+  "tier": 4,
+  "kind": "armour",
+  "armour": {
+   "ac": 2,
+   "max_dex": 8,
+   "check_penalty": 0,
+   "points": {
+    "head": 2,
+    "arms": 2,
+    "body": 2,
+    "legs": 2
+   },
+   "primitive": false,
+   "category": "light",
+   "spell_failure": 0
+  },
+  "rules": {
+   "Synskin": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.synskin.stealth"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.move_silently",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.synskin.stealth"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Synskin",
+   "DR": "head 2, arms 2, torso 2, legs 2",
+   "equipment_rule": "Bio-reactive bodyglove: +1 Stealth; renders wearer invisible to infravision/darksight."
+  },
+  "basis": [
+   "Queue rank 236. Dark Heresy — Core Rulebook, PDF p. 147 (Table 5-13). Wt 2 kg, Cost 2,500, Very Rare. 2 AP all locations, +10 Concealment and Silent Move (+2 Hide and Move Silently in 3.5e, +1 Stealth in GURPS), invisible to darksight/infravision.",
+   "Tier 4 (competent): Very Rare bio-reactive infiltration suit."
+  ],
+  "omitted": [
+   "Invisibility to darksight, infravision, and thermal sensors",
+   "Dark Heresy stacking of Synskin AP beneath other worn armour",
+   "Full GURPS Gadget cost"
+  ]
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Synskin": {
+  "sha256": [
+   "ae8a66ccb3588466c4c3fa4c9a572371121e94eef10a688e20e1a39c324ce265"
+  ],
+  "tier": 4,
+  "kind": "armour",
+  "armour": {
+   "ac": 2,
+   "max_dex": 8,
+   "check_penalty": 0,
+   "points": {
+    "head": 2,
+    "arms": 2,
+    "body": 2,
+    "legs": 2
+   },
+   "primitive": false,
+   "category": "light",
+   "spell_failure": 0
+  },
+  "rules": {
+   "Synskin": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.synskin.stealth"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.move_silently",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.synskin.stealth"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Synskin",
+   "DR": "head 2, arms 2, torso 2, legs 2 (non-stacking with worn armour)",
+   "equipment_rule": "Bio-reactive bodyglove: +1 Stealth; renders wearer invisible to infravision/darksight."
+  },
+  "basis": [
+   "Queue rank 237. Only War — Core Rulebook, PDF p. 198 (Table 6-20). Wt 2 kg, Very Rare. 2 AP to all unarmoured locations, +10 Stealth (+2 Hide and Move Silently in 3.5e, +1 Stealth in GURPS), invisible to darksight/infravision.",
+   "Tier 4 (competent): Very Rare bio-reactive infiltration suit."
+  ],
+  "omitted": [
+   "Invisibility to darksight, infravision, and thermal sensors",
+   "Partial layering onto unarmoured locations only while wearing other armour",
+   "Full GURPS Gadget cost"
+  ]
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Synskin": {
+  "sha256": [
+   "5519a0f62e1f143c79da0e9270ace2c35111fb4f2c6d9f6a438f56f86ae2cdf9"
+  ],
+  "tier": 4,
+  "kind": "armour",
+  "armour": {
+   "ac": 2,
+   "max_dex": 8,
+   "check_penalty": 0,
+   "points": {
+    "head": 2,
+    "arms": 2,
+    "body": 2,
+    "legs": 2
+   },
+   "primitive": false,
+   "category": "light",
+   "spell_failure": 0
+  },
+  "rules": {
+   "Synskin": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.synskin.stealth"
+     },
+     {
+      "op": "mod",
+      "stat": "skill.move_silently",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.synskin.stealth"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Synskin",
+   "DR": "head 2, arms 2, torso 2, legs 2 (non-stacking with worn armour)",
+   "equipment_rule": "Bio-reactive bodyglove: +1 Stealth; renders wearer invisible to infravision/darksight."
+  },
+  "basis": [
+   "Queue rank 238. Rogue Trader — Core Rulebook, PDF p. 141 (Table 5-13). Wt 2 kg, Extremely Rare. 2 AP all locations (non-stacking with worn armour), +10 Concealment and Silent Move (+2 Hide and Move Silently in 3.5e, +1 Stealth in GURPS), invisible to darksight/infravision.",
+   "Tier 4 (competent): Extremely Rare bio-reactive infiltration suit."
+  ],
+  "omitted": [
+   "Invisibility to darksight, infravision, and thermal sensors",
+   "Full GURPS Gadget cost"
+  ]
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Bionic Arm": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "56f0afb15037be3e6eb53992390b1bc0e766757cd0309e46c6de00e38bd45203"
+  ],
+  "record": {
+   "name": "Bionic Arm",
+   "family": "wh40krp_gear",
+   "book": "Black Crusade — Core Rulebook",
+   "page": "193",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Common Craftsmanship replacement arm mirrors normal strength, dexterity, and touch with no modifier; Poor halves Agility on fine tasks; Good/Best add fine-dexterity or Strength bonuses."
+   ],
+   "fields": {
+    "availability": "Scarce",
+    "common_modifier": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Black Crusade — Core Rulebook",
+    "name": "Bionic Arm",
+    "sha256": "56f0afb15037be3e6eb53992390b1bc0e766757cd0309e46c6de00e38bd45203"
+   }
+  },
+  "gurps": {
+   "name": "Bionic Arm (Common Craftsmanship)",
+   "points": 0,
+   "notes": "GURPS Ultra-Tech bionic prosthesis (TL9-10): restores lost limb at baseline ST/DX with zero net point change; Poor craftsmanship acts as Ham-Fisted."
+  },
+  "basis": [
+   "Queue rank 21. Black Crusade — Core Rulebook, PDF p. 193 (Table 5-18). Scarce. Common Craftsmanship apes a normal arm exactly.",
+   "Tier 5 (baseline): standard prosthetic cybernetic."
+  ],
+  "omitted": [
+   "Poor, Good, and Best Craftsmanship variant modifiers"
+  ]
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Bionic Arm": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "24ec7f31e73ca6b36940e3ed1df21ec6c358e90a4fbb59e85a267d55b6e790b8"
+  ],
+  "record": {
+   "name": "Bionic Arm",
+   "family": "wh40krp_gear",
+   "book": "Dark Heresy — Core Rulebook",
+   "page": "154",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Common Craftsmanship replacement arm mirrors normal strength, dexterity, and touch with no modifier (1,000 Thrones, Scarce); Poor halves fine-dexterity Agility and penalizes WS/BS with that arm."
+   ],
+   "fields": {
+    "cost_thrones": 1000,
+    "availability": "Scarce",
+    "common_modifier": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Dark Heresy — Core Rulebook",
+    "name": "Bionic Arm",
+    "sha256": "24ec7f31e73ca6b36940e3ed1df21ec6c358e90a4fbb59e85a267d55b6e790b8"
+   }
+  },
+  "gurps": {
+   "name": "Bionic Arm (Common Craftsmanship)",
+   "points": 0,
+   "notes": "GURPS Ultra-Tech bionic prosthesis: restores lost limb at baseline ST/DX with zero net point change."
+  },
+  "basis": [
+   "Queue rank 22. Dark Heresy — Core Rulebook, PDF p. 154 (Table 5-19). Cost 1,000, Scarce. Common version mirrors normal arm function.",
+   "Tier 5 (baseline): standard prosthetic cybernetic."
+  ],
+  "omitted": [
+   "Poor, Good, and Best Craftsmanship variant modifiers"
+  ]
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Bionic Arm": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "6068efa92cecd7b1b8275adae6f24240c12744ec681d1c6094805ea2af54812f"
+  ],
+  "record": {
+   "name": "Bionic Arm",
+   "family": "wh40krp_gear",
+   "book": "Only War — Core Rulebook",
+   "page": "205",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Common Craftsmanship replacement arm mirrors normal strength, dexterity, and touch with no modifier; Poor halves Agility on fine tasks; Good/Best grant craftsmanship bonuses."
+   ],
+   "fields": {
+    "availability": "Scarce",
+    "common_modifier": 0
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Only War — Core Rulebook",
+    "name": "Bionic Arm",
+    "sha256": "6068efa92cecd7b1b8275adae6f24240c12744ec681d1c6094805ea2af54812f"
+   }
+  },
+  "gurps": {
+   "name": "Bionic Arm (Common Craftsmanship)",
+   "points": 0,
+   "notes": "GURPS Ultra-Tech bionic prosthesis: restores lost limb at baseline ST/DX with zero net point change."
+  },
+  "basis": [
+   "Queue rank 23. Only War — Core Rulebook, PDF p. 205 (Table 6-24). Scarce. Common Craftsmanship apes a normal arm exactly.",
+   "Tier 5 (baseline): standard prosthetic cybernetic."
+  ],
+  "omitted": [
+   "Poor, Good, and Best Craftsmanship variant modifiers"
+  ]
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|De-Tox": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "af2dd09331efdb5de1fa2151ee60464fa5bd7f536e0761d7955f260ab203d3f5"
+  ],
+  "record": {
+   "name": "De-Tox",
+   "family": "wh40krp_gear",
+   "book": "Dark Heresy — Core Rulebook",
+   "page": "149",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Single-dose antitoxin (65 Thrones, Rare): immediately ends ongoing positive and negative effects of drugs, toxins, or gases (unless an effect explicitly states otherwise)."
+   ],
+   "fields": {
+    "cost_thrones": 65,
+    "availability": "Rare",
+    "clears_ongoing_toxins_and_drugs": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Dark Heresy — Core Rulebook",
+    "name": "De-Tox",
+    "sha256": "af2dd09331efdb5de1fa2151ee60464fa5bd7f536e0761d7955f260ab203d3f5"
+   }
+  },
+  "gurps": {
+   "name": "De-Tox (universal antitoxin dose)",
+   "points": 0,
+   "notes": "GURPS equipment (broad-spectrum antitoxin / Neutralize Poison consumable): immediately terminates ongoing chemical toxins, gases, and drugs (positive and negative)."
+  },
+  "basis": [
+   "Queue rank 71. Dark Heresy — Core Rulebook, PDF p. 149 (Table 5-14). Cost 65, Rare. Immediately ends ongoing positive and negative effects of drugs, toxins, or gases.",
+   "Tier 5 (baseline): single-use antitoxin consumable."
+  ],
+  "omitted": [
+   "Combat-turn administration action and automatic purging of active toxin/drug state"
+  ]
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|De-Tox": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "50ff46af0849b13aa33c3770ceb50c4cde1c4bf3ca7e5a83c64d01070b20c6b5"
+  ],
+  "record": {
+   "name": "De-Tox",
+   "family": "wh40krp_gear",
+   "book": "Deathwatch — Core Rulebook",
+   "page": "173",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Single-dose antitoxin (Req 10): immediately ends ongoing positive and negative effects of drugs, toxins, or gases."
+   ],
+   "fields": {
+    "requisition": 10,
+    "clears_ongoing_toxins_and_drugs": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Deathwatch — Core Rulebook",
+    "name": "De-Tox",
+    "sha256": "50ff46af0849b13aa33c3770ceb50c4cde1c4bf3ca7e5a83c64d01070b20c6b5"
+   }
+  },
+  "gurps": {
+   "name": "De-Tox (universal antitoxin dose)",
+   "points": 0,
+   "notes": "GURPS equipment (broad-spectrum antitoxin): immediately terminates ongoing chemical toxins, gases, and drugs."
+  },
+  "basis": [
+   "Queue rank 72. Deathwatch — Core Rulebook, PDF p. 173 (Table 5-18). Req 10. Immediately ends ongoing positive and negative effects of drugs, toxins, or gases.",
+   "Tier 5 (baseline): single-use antitoxin consumable."
+  ],
+  "omitted": [
+   "Combat-turn administration action and automatic purging of active toxin/drug state"
+  ]
+ },
+ "wh40krp_gear|Only War — Core Rulebook|De-Tox": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "744edf81a28930edaa4e5baeb9df124acb764438383b32b260cdb360e10a1abb"
+  ],
+  "record": {
+   "name": "De-Tox",
+   "family": "wh40krp_gear",
+   "book": "Only War — Core Rulebook",
+   "page": "199",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Single-dose antitoxin (Rare): immediately ends ongoing positive and negative effects of drugs, toxins, or gases."
+   ],
+   "fields": {
+    "availability": "Rare",
+    "clears_ongoing_toxins_and_drugs": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Only War — Core Rulebook",
+    "name": "De-Tox",
+    "sha256": "744edf81a28930edaa4e5baeb9df124acb764438383b32b260cdb360e10a1abb"
+   }
+  },
+  "gurps": {
+   "name": "De-Tox (universal antitoxin dose)",
+   "points": 0,
+   "notes": "GURPS equipment (broad-spectrum antitoxin): immediately terminates ongoing chemical toxins, gases, and drugs."
+  },
+  "basis": [
+   "Queue rank 73. Only War — Core Rulebook, PDF p. 199 (Table 6-21). Rare. Immediately ends ongoing positive and negative effects of drugs, toxins, or gases.",
+   "Tier 5 (baseline): single-use antitoxin consumable."
+  ],
+  "omitted": [
+   "Combat-turn administration action and automatic purging of active toxin/drug state"
+  ]
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Internal Reservoir": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "b83c8561a27cbb0db06dfcea61f5d994dcddd9e8fbf6e30fba21da47c3d9d6bf"
+  ],
+  "record": {
+   "name": "Internal Reservoir",
+   "family": "wh40krp_gear",
+   "book": "Black Crusade — Core Rulebook",
+   "page": "193",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Cybernetic capacitor battery (Rare): when charged, prevents Fatigue from using Luminen Capacitors."
+   ],
+   "fields": {
+    "availability": "Rare",
+    "prevents_luminen_fatigue": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Black Crusade — Core Rulebook",
+    "name": "Internal Reservoir",
+    "sha256": "b83c8561a27cbb0db06dfcea61f5d994dcddd9e8fbf6e30fba21da47c3d9d6bf"
+   }
+  },
+  "gurps": {
+   "trait": "Energy Reserve 3 (Electrical/Cybernetic, Gadget)",
+   "points": 9,
+   "note": "GURPS Powers p. 119: internal battery supplying electrical implant energy without draining personal FP."
+  },
+  "basis": [
+   "Queue rank 121. Black Crusade — Core Rulebook, PDF p. 193 (Table 5-18). Rare. Prevents Fatigue from using Luminen Capacitors while charged.",
+   "Tier 5 (baseline): Rare cybernetic battery implant."
+  ],
+  "omitted": [
+   "Luminen Capacitor charge/depletion tracking"
+  ]
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Internal Reservoir": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "6ebc86c8f3d2c8fc2a074cc9dc0881496a3eae92310181bb67c076921c25d630"
+  ],
+  "record": {
+   "name": "Internal Reservoir",
+   "family": "wh40krp_gear",
+   "book": "Only War — Core Rulebook",
+   "page": "205",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Cybernetic capacitor battery (Rare): when charged, prevents Fatigue from using Luminen Capacitors."
+   ],
+   "fields": {
+    "availability": "Rare",
+    "prevents_luminen_fatigue": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Only War — Core Rulebook",
+    "name": "Internal Reservoir",
+    "sha256": "6ebc86c8f3d2c8fc2a074cc9dc0881496a3eae92310181bb67c076921c25d630"
+   }
+  },
+  "gurps": {
+   "trait": "Energy Reserve 3 (Electrical/Cybernetic, Gadget)",
+   "points": 9,
+   "note": "GURPS Powers p. 119: internal battery supplying electrical implant energy without draining personal FP."
+  },
+  "basis": [
+   "Queue rank 122. Only War — Core Rulebook, PDF p. 205 (Table 6-24). Rare. Prevents Fatigue from using Luminen Capacitors while charged.",
+   "Tier 5 (baseline): Rare cybernetic battery implant."
+  ],
+  "omitted": [
+   "Luminen Capacitor charge/depletion tracking"
+  ]
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Recoil Gloves": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "958c809a588a2127cb3d2c196d4628e4075823c014b6d6ef6e897e1f3fa7b4a5"
+  ],
+  "record": {
+   "name": "Recoil Gloves",
+   "family": "wh40krp_gear",
+   "book": "Only War — Core Rulebook",
+   "page": "198",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Locking recoil-strut gauntlets (0.5 kg, Common): fire a Basic ranged weapon one-handed without the -20 (-4) one-handed penalty."
+   ],
+   "fields": {
+    "weight_kg": 0.5,
+    "availability": "Common",
+    "one_handed_basic_weapon": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Only War — Core Rulebook",
+    "name": "Recoil Gloves",
+    "sha256": "958c809a588a2127cb3d2c196d4628e4075823c014b6d6ef6e897e1f3fa7b4a5"
+   }
+  },
+  "gurps": {
+   "name": "Recoil Gloves",
+   "points": 0,
+   "notes": "GURPS equipment: mechanical wrist-brace gauntlets removing the one-handed ST/recoil penalty when firing a light two-handed firearm one-handed."
+  },
+  "basis": [
+   "Queue rank 193. Only War — Core Rulebook, PDF p. 198 (Table 6-20). Wt 0.5 kg, Common. Allows firing a Basic weapon one-handed without penalty.",
+   "Tier 5 (baseline): Common tactical gear."
+  ],
+  "omitted": [
+   "One-handed Basic weapon firing check in weapon-handedness enforcement"
+  ]
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Recoil Gloves": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "81d35a68bbe4a3dde78b6430252953a5adce9f863080c0ddde093a43b13217fe"
+  ],
+  "record": {
+   "name": "Recoil Gloves",
+   "family": "wh40krp_gear",
+   "book": "Rogue Trader — Core Rulebook",
+   "page": "141",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Locking recoil-strut gauntlets (0.5 kg, Rare): fire a Basic ranged weapon one-handed without the -20 (-4) one-handed penalty."
+   ],
+   "fields": {
+    "weight_kg": 0.5,
+    "availability": "Rare",
+    "one_handed_basic_weapon": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Rogue Trader — Core Rulebook",
+    "name": "Recoil Gloves",
+    "sha256": "81d35a68bbe4a3dde78b6430252953a5adce9f863080c0ddde093a43b13217fe"
+   }
+  },
+  "gurps": {
+   "name": "Recoil Gloves",
+   "points": 0,
+   "notes": "GURPS equipment: mechanical wrist-brace gauntlets removing the one-handed ST/recoil penalty when firing a light two-handed firearm one-handed."
+  },
+  "basis": [
+   "Queue rank 194. Rogue Trader — Core Rulebook, PDF p. 141 (Table 5-13). Wt 0.5 kg, Rare. Allows firing a Basic weapon one-handed without penalty.",
+   "Tier 5 (baseline): tactical gear."
+  ],
+  "omitted": [
+   "One-handed Basic weapon firing check in weapon-handedness enforcement"
+  ]
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Sacred Unguents": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "6098107030fe540cea8f6e0d14b0555fec47788112bdba3265d3301e3f6b115f"
+  ],
+  "record": {
+   "name": "Sacred Unguents",
+   "family": "wh40krp_gear",
+   "book": "Only War — Core Rulebook",
+   "page": "199",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Full Action application (Very Rare): renders a weapon immune to Jamming for one Clip Size (or immediately unjams a jammed weapon)."
+   ],
+   "fields": {
+    "availability": "Very Rare",
+    "prevents_jamming_clip": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Only War — Core Rulebook",
+    "name": "Sacred Unguents",
+    "sha256": "6098107030fe540cea8f6e0d14b0555fec47788112bdba3265d3301e3f6b115f"
+   }
+  },
+  "gurps": {
+   "name": "Sacred Unguents",
+   "points": 0,
+   "notes": "GURPS equipment (consecrated gun oil): 1-turn Ready application grants Malf. None for one magazine or clears a jam immediately."
+  },
+  "basis": [
+   "Queue rank 203. Only War — Core Rulebook, PDF p. 199 (Table 6-21). Very Rare. Full Action makes a weapon immune to jamming for one Clip Size.",
+   "Tier 5 (baseline): single-use weapon-maintenance consumable."
+  ],
+  "omitted": [
+   "Combat-turn Full Action application and weapon Jamming state tracking"
+  ]
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Sacred Unguents": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "6e35c1ccf2bf7fc29cc8e9ddf27a2a90600a63330d5244e4308a0bb226f2db17"
+  ],
+  "record": {
+   "name": "Sacred Unguents",
+   "family": "wh40krp_gear",
+   "book": "Rogue Trader — Core Rulebook",
+   "page": "143",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Full Action application (Very Rare): renders a weapon immune to Jamming for one Clip Size (or immediately unjams a jammed weapon)."
+   ],
+   "fields": {
+    "availability": "Very Rare",
+    "prevents_jamming_clip": true
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Rogue Trader — Core Rulebook",
+    "name": "Sacred Unguents",
+    "sha256": "6e35c1ccf2bf7fc29cc8e9ddf27a2a90600a63330d5244e4308a0bb226f2db17"
+   }
+  },
+  "gurps": {
+   "name": "Sacred Unguents",
+   "points": 0,
+   "notes": "GURPS equipment (consecrated gun oil): 1-turn Ready application grants Malf. None for one magazine or clears a jam immediately."
+  },
+  "basis": [
+   "Queue rank 204. Rogue Trader — Core Rulebook, PDF p. 143 (Table 5-14). Very Rare. Full Action makes a weapon immune to jamming for one Clip Size.",
+   "Tier 5 (baseline): single-use weapon-maintenance consumable."
+  ],
+  "omitted": [
+   "Combat-turn Full Action application and weapon Jamming state tracking"
+  ]
+ }
+}

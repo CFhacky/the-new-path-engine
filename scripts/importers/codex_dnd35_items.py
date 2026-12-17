@@ -383,6 +383,7 @@ def fight_main(argv):
     p.add_argument("fighters", nargs="+")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--count", type=int, default=1)
+    p.add_argument("--gap", type=int, default=5)
     args, rest = p.parse_known_args(argv)
     # --item applies to the fighter named just before it.
     tokens, items, last = [], {}, None
@@ -390,7 +391,7 @@ def fight_main(argv):
     for tok in it:
         if tok == "--item":
             items.setdefault(last, []).append(next(it))
-        elif tok in ("--seed", "--count"):
+        elif tok in ("--seed", "--count", "--gap"):
             next(it)
         else:
             tokens.append(tok.lower())
@@ -445,7 +446,7 @@ def fight_main(argv):
         side_a, side_b = fight.teams(tokens)
         title = " and ".join(side_a) + " vs " + " and ".join(side_b)
         if args.count == 1:
-            trace, final, skipped, engine = fight.run(side_a, side_b, args.seed)
+            trace, final, skipped, engine = fight.run(side_a, side_b, args.seed, gap=args.gap)
             print(f"{title}, seed {args.seed}, on the {engine}\n")
             print(fight.prose(trace))
             print(f"\nWinner: {fight.winner(trace, final)}")
@@ -453,7 +454,7 @@ def fight_main(argv):
             from collections import Counter
             wins = Counter()
             for seed in range(args.seed, args.seed + args.count):
-                trace, final, _, engine = fight.run(side_a, side_b, seed)
+                trace, final, _, engine = fight.run(side_a, side_b, seed, gap=args.gap)
                 wins[fight.winner(trace, final)] += 1
             print(f"{title}, seeds {args.seed}-{args.seed + args.count - 1}")
             for who, n in wins.most_common():

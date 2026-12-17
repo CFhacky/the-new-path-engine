@@ -1,0 +1,577 @@
+{
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Amasec": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "6cae30a21ef1c75e8b948f6264c7e649e61d72bacde67c9a93cb43fbc2c85158"
+  ],
+  "record": {
+   "name": "Amasec",
+   "family": "wh40krp_gear",
+   "book": "Dark Heresy — Core Rulebook",
+   "page": "149",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Alcoholic spirit distilled from wine (Scarce, 50 Thrones); mundane consumable with no combat modifier."
+   ],
+   "fields": {
+    "cost_thrones": 50,
+    "availability": "Scarce"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Dark Heresy — Core Rulebook",
+    "name": "Amasec",
+    "sha256": "6cae30a21ef1c75e8b948f6264c7e649e61d72bacde67c9a93cb43fbc2c85158"
+   }
+  },
+  "gurps": {
+   "name": "Amasec",
+   "points": 0,
+   "notes": "Mundane distilled alcoholic beverage (wine spirit); no character-point cost. Standard intoxication rules (Basic Set B440) apply if consumed to excess."
+  },
+  "basis": [
+   "Queue rank 3. Dark Heresy — Core Rulebook, PDF p. 149 (Table 5-14). Wt -, Cost 50, Scarce. Popular alcoholic drink distilled from wine.",
+   "Tier 6 (mortal): mundane consumable."
+  ],
+  "omitted": []
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Amasec": {
+  "kind": "noncombat",
+  "tier": 6,
+  "sha256": [
+   "31b2b3e9afbfc4784645fe4b392367f24c4c3b26283df0070bee3b4e8903c945"
+  ],
+  "record": {
+   "name": "Amasec",
+   "family": "wh40krp_gear",
+   "book": "Rogue Trader — Core Rulebook",
+   "page": "143",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Alcoholic spirit distilled from wine (Scarce); mundane consumable with no combat modifier."
+   ],
+   "fields": {
+    "availability": "Scarce"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Rogue Trader — Core Rulebook",
+    "name": "Amasec",
+    "sha256": "31b2b3e9afbfc4784645fe4b392367f24c4c3b26283df0070bee3b4e8903c945"
+   }
+  },
+  "gurps": {
+   "name": "Amasec",
+   "points": 0,
+   "notes": "Mundane distilled alcoholic beverage (wine spirit); no character-point cost. Standard intoxication rules (Basic Set B440) apply if consumed to excess."
+  },
+  "basis": [
+   "Queue rank 4. Rogue Trader — Core Rulebook, PDF p. 143 (Table 5-14). Wt -, Scarce. Popular alcoholic drink distilled from wine.",
+   "Tier 6 (mortal): mundane consumable."
+  ],
+  "omitted": []
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Bionic Heart": {
+  "sha256": [
+   "fa3ab8b008e865550f842092429cbf73ebd049b93d8b775faa65af869c968a59"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Bionic Heart": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "dr",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.bionic_heart"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Damage Resistance 1 (Torso only, -10%; Tough Skin -40%) + Enhanced Move 0.5 (Ground, Temporary Disadvantage)",
+   "points": 3,
+   "note": "GURPS Basic Set B46-47: +1 DR on torso from bionic heart shielding (3 pts), plus Sprint burst equivalent on exceptional models."
+  },
+  "basis": [
+   "Queue rank 24. Deathwatch — Core Rulebook, PDF p. 179 (Table 5-20). Req 15. Adds +1 to Body location Toughness Bonus (DR +1 in hybrid) and grants Sprint on exceptional models.",
+   "Tier 4 (competent): cybernetic organ replacement."
+  ],
+  "omitted": [
+   "Body-only hit-location restriction and Sprint Talent movement burst"
+  ]
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Bionic Heart": {
+  "sha256": [
+   "cbaa3659c1dd21de272c92aaae305f17350ab8be3d580e0c6a527851775b03f2"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Bionic Heart": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "dr",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.bionic_heart"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Damage Resistance 1 (Torso only, -10%; Tough Skin -40%)",
+   "points": 3,
+   "note": "GURPS Basic Set B46-47: +1 DR on torso stacking with worn armour (3 pts), plus Sprint Talent on superior models."
+  },
+  "basis": [
+   "Queue rank 25. Only War — Core Rulebook, PDF p. 205 (Table 6-24). Very Rare. Adds +1 Armour to Body (stacking with worn armour; DR +1 in hybrid) and grants the Sprint Talent.",
+   "Tier 4 (competent): cybernetic organ replacement."
+  ],
+  "omitted": [
+   "Body-only hit-location restriction, Penetration interaction against implanted Armour vs Toughness Bonus, and Sprint Talent movement burst"
+  ]
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Bionic Heart": {
+  "sha256": [
+   "820b96ef74e9dda6078baf91458dda01d4425cd48ac9ad58cb09f76add15ffba"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Bionic Heart": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "dr",
+      "value": 1,
+      "until": "encounter",
+      "group": "tr.bionic_heart"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Damage Resistance 1 (Torso only, -10%; Tough Skin -40%)",
+   "points": 3,
+   "note": "GURPS Basic Set B46-47: +1 DR on torso stacking with worn armour (3 pts), plus Sprint Talent on superior models."
+  },
+  "basis": [
+   "Queue rank 26. Rogue Trader — Core Rulebook, PDF p. 153 (Table 5-16). Rare. Adds +1 Armour to Body (stacking with worn armour; DR +1 in hybrid) and grants the Sprint Talent.",
+   "Tier 4 (competent): cybernetic organ replacement."
+  ],
+  "omitted": [
+   "Body-only hit-location restriction, Penetration interaction against implanted Armour vs Toughness Bonus, and Sprint Talent movement burst"
+  ]
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Cameleoline Cloak": {
+  "sha256": [
+   "a859489f99e31734a48c4dc8b79310a7e9eb59cbc1acb584e119dcd01c9d2f5e"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Cameleoline Cloak": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.cameleoline_cloak.hide"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Cameleoline Cloak",
+   "points": 0,
+   "notes": "GURPS equipment: +2 Stealth (visual concealment) from mimic fibres; stationary wearer imposes -3 to ranged attacks against them."
+  },
+  "basis": [
+   "Queue rank 41. Black Crusade — Core Rulebook, PDF p. 182 (Table 5-14). Wt 1 kg, Rare. +20 Concealment (+4 Hide in 3.5e, +2 Stealth in GURPS); stationary wearer imposes -30 BS on ranged attacks.",
+   "Tier 4 (competent): Rare tactical camouflage cloak."
+  ],
+  "omitted": [
+   "Stationary wearer -30 Ballistic Skill penalty to incoming ranged attacks",
+   "The normal fight planner does not declare Hide checks; the +4 Hide modifier is carried on the card."
+  ]
+ },
+ "wh40krp_gear|Dark Heresy — Core Rulebook|Cameleoline Cloak": {
+  "sha256": [
+   "0124d5d89d29aed7793590708577aeb315f5c762df32ec867a9e7c38b41ab35c"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Cameleoline Cloak": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.cameleoline_cloak.hide"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Cameleoline Cloak",
+   "points": 0,
+   "notes": "GURPS equipment: +2 Stealth (visual concealment) from mimic fibres; stationary wearer counts as Extreme Range (-3 ranged penalty)."
+  },
+  "basis": [
+   "Queue rank 42. Dark Heresy — Core Rulebook, PDF p. 147 (Table 5-13). Wt 0.5 kg, Cost 500, Rare. +20 Concealment (+4 Hide in 3.5e, +2 Stealth in GURPS); stationary wearer counts as Extreme Range.",
+   "Tier 4 (competent): Rare tactical camouflage cloak."
+  ],
+  "omitted": [
+   "Stationary wearer Extreme Range classification against incoming ranged attacks",
+   "The normal fight planner does not declare Hide checks; the +4 Hide modifier is carried on the card."
+  ]
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Cameleoline Cloak": {
+  "sha256": [
+   "888f74ebf54cbc3e0b117173626b3bbec6251284adbe47b027e668f643cd2e14"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Cameleoline Cloak": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "skill.hide",
+      "value": 4,
+      "until": "encounter",
+      "group": "tr.cameleoline_cloak.hide"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "name": "Cameleoline Cloak",
+   "points": 0,
+   "notes": "GURPS equipment: +2 Stealth (visual concealment) from mimic fibres; stationary wearer counts as one range bracket farther away."
+  },
+  "basis": [
+   "Queue rank 43. Rogue Trader — Core Rulebook, PDF p. 141 (Table 5-13). Wt 0.5 kg, Rare. +20 Concealment (+4 Hide in 3.5e, +2 Stealth in GURPS); stationary wearer counts as one Range Bracket farther away.",
+   "Tier 4 (competent): Rare tactical camouflage cloak."
+  ],
+  "omitted": [
+   "Stationary wearer +1 Range Bracket shift against incoming ranged attacks",
+   "The normal fight planner does not declare Hide checks; the +4 Hide modifier is carried on the card."
+  ]
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Cranial Armour": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "f8eb09dea95ada2d3fb5e9c816f87903443da513df9817aca96e358248f007f7"
+  ],
+  "record": {
+   "name": "Cranial Armour",
+   "family": "wh40krp_gear",
+   "book": "Black Crusade — Core Rulebook",
+   "page": "193",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Subdermal plasteel skull plating: +1 Armour Point to Head location (stacks with worn armour); Poor craftsmanship permanently reduces Intelligence."
+   ],
+   "fields": {
+    "head_ap_bonus": 1,
+    "availability": "Scarce"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Black Crusade — Core Rulebook",
+    "name": "Cranial Armour",
+    "sha256": "f8eb09dea95ada2d3fb5e9c816f87903443da513df9817aca96e358248f007f7"
+   }
+  },
+  "gurps": {
+   "trait": "Damage Resistance 1 (Skull only, -70%)",
+   "points": 2,
+   "note": "GURPS Basic Set B47: +1 DR to Skull location, stacking with worn helmet."
+  },
+  "basis": [
+   "Queue rank 53. Black Crusade — Core Rulebook, PDF p. 193 (Table 5-18). Scarce. Common Craftsmanship grants +1 AP to Head location; Poor reduces Intelligence permanently.",
+   "Tier 5 (baseline): Scarce subdermal cybernetic."
+  ],
+  "omitted": [
+   "Automatic addition of +1 Head AP onto hit-location armour maps during strikes"
+  ]
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Cranial Armour": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "c2fe3f3b9426ee991d8d4da0cbf95b5c2d4563d6aa499997e4977c8cfaefb638"
+  ],
+  "record": {
+   "name": "Cranial Armour",
+   "family": "wh40krp_gear",
+   "book": "Only War — Core Rulebook",
+   "page": "205",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Subdermal plasteel and gel skull plating: +1 Armour Point to Head location (stacks with worn armour)."
+   ],
+   "fields": {
+    "head_ap_bonus": 1,
+    "availability": "Scarce"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Only War — Core Rulebook",
+    "name": "Cranial Armour",
+    "sha256": "c2fe3f3b9426ee991d8d4da0cbf95b5c2d4563d6aa499997e4977c8cfaefb638"
+   }
+  },
+  "gurps": {
+   "trait": "Damage Resistance 1 (Skull only, -70%)",
+   "points": 2,
+   "note": "GURPS Basic Set B47: +1 DR to Skull location, stacking with worn helmet."
+  },
+  "basis": [
+   "Queue rank 54. Only War — Core Rulebook, PDF p. 205 (Table 6-24). Scarce. Adds +1 Armour to Head location, stacking with worn armour.",
+   "Tier 5 (baseline): Scarce subdermal cybernetic."
+  ],
+  "omitted": [
+   "Automatic addition of +1 Head AP onto hit-location armour maps during strikes"
+  ]
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Cranial Armour": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "71f6263e10e2e4527cff4dc72fec23d5e90857ac7c15161ab20aff36e38ea1fa"
+  ],
+  "record": {
+   "name": "Cranial Armour",
+   "family": "wh40krp_gear",
+   "book": "Rogue Trader — Core Rulebook",
+   "page": "153",
+   "edition": "35",
+   "category": "item",
+   "verdict": [
+    "Subdermal plasteel and gel skull plating: +1 Armour Point to Head location (stacks with worn armour)."
+   ],
+   "fields": {
+    "head_ap_bonus": 1,
+    "availability": "Scarce"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Rogue Trader — Core Rulebook",
+    "name": "Cranial Armour",
+    "sha256": "71f6263e10e2e4527cff4dc72fec23d5e90857ac7c15161ab20aff36e38ea1fa"
+   }
+  },
+  "gurps": {
+   "trait": "Damage Resistance 1 (Skull only, -70%)",
+   "points": 2,
+   "note": "GURPS Basic Set B47: +1 DR to Skull location, stacking with worn helmet."
+  },
+  "basis": [
+   "Queue rank 55. Rogue Trader — Core Rulebook, PDF p. 153 (Table 5-16). Scarce. Adds +1 Armour to Head location, stacking with worn armour.",
+   "Tier 5 (baseline): Scarce subdermal cybernetic."
+  ],
+  "omitted": [
+   "Automatic addition of +1 Head AP onto hit-location armour maps during strikes"
+  ]
+ },
+ "wh40krp_gear|Black Crusade — Core Rulebook|Multikey": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "21b1eb2a42c2dd14ed3d6581e41c69865356b7a67638aaea32e3cfd579b7fb8d"
+  ],
+  "record": {
+   "name": "Multikey",
+   "family": "wh40krp_gear",
+   "book": "Black Crusade — Core Rulebook",
+   "page": "187",
+   "edition": "35",
+   "category": "technical",
+   "verdict": [
+    "Electronic lockpick: +4 circumstance bonus on Open Lock checks (+20 Security in Black Crusade; +2 GURPS Lockpicking)."
+   ],
+   "fields": {
+    "open_lock_bonus_35": 4,
+    "lockpicking_bonus_gurps": 2,
+    "availability": "Scarce"
+   },
+   "timing": {},
+   "effects": [
+    {
+     "op": "check_mod",
+     "check": "Open Lock",
+     "skill": "open lock",
+     "value": 4
+    }
+   ],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Black Crusade — Core Rulebook",
+    "name": "Multikey",
+    "sha256": "21b1eb2a42c2dd14ed3d6581e41c69865356b7a67638aaea32e3cfd579b7fb8d"
+   }
+  },
+  "gurps": {
+   "name": "Multikey",
+   "points": 0,
+   "notes": "GURPS equipment (fine electronic lockpicks, B289): +2 to Lockpicking rolls on standard Imperial locks."
+  },
+  "basis": [
+   "Queue rank 155. Black Crusade — Core Rulebook, PDF p. 187 (Table 5-16). Scarce, no varying craftsmanship. +20 Security when opening locks (+4 Open Lock in 3.5e, +2 Lockpicking in GURPS).",
+   "Tier 5 (baseline): Scarce infiltration tool."
+  ],
+  "omitted": []
+ },
+ "wh40krp_gear|Deathwatch — Core Rulebook|Multikey": {
+  "kind": "noncombat",
+  "tier": 5,
+  "sha256": [
+   "1bcb9716d7b5a6fba4a322f6c162e31f2fd619c73763330d870d6b88a5c458aa"
+  ],
+  "record": {
+   "name": "Multikey",
+   "family": "wh40krp_gear",
+   "book": "Deathwatch — Core Rulebook",
+   "page": "175",
+   "edition": "35",
+   "category": "technical",
+   "verdict": [
+    "Electronic lockpick: +6 circumstance bonus on Open Lock checks (+30 Security in Deathwatch; +3 GURPS Lockpicking)."
+   ],
+   "fields": {
+    "open_lock_bonus_35": 6,
+    "lockpicking_bonus_gurps": 3,
+    "requisition": 15
+   },
+   "timing": {},
+   "effects": [
+    {
+     "op": "check_mod",
+     "check": "Open Lock",
+     "skill": "open lock",
+     "value": 6
+    }
+   ],
+   "text": {
+    "export": "codex",
+    "family": "wh40krp_gear",
+    "book": "Deathwatch — Core Rulebook",
+    "name": "Multikey",
+    "sha256": "1bcb9716d7b5a6fba4a322f6c162e31f2fd619c73763330d870d6b88a5c458aa"
+   }
+  },
+  "gurps": {
+   "name": "Multikey",
+   "points": 0,
+   "notes": "GURPS equipment (very fine electronic lockpicks): +3 to Lockpicking rolls on standard Imperial locks."
+  },
+  "basis": [
+   "Queue rank 156. Deathwatch — Core Rulebook, PDF p. 175 (Table 5-19). Req 15. +30 Security when opening locks (+6 Open Lock in 3.5e, +3 Lockpicking in GURPS).",
+   "Tier 5 (baseline): infiltration tool."
+  ],
+  "omitted": []
+ },
+ "wh40krp_gear|Only War — Core Rulebook|Subskin Armour": {
+  "sha256": [
+   "070713533e28c441e9936aaa52d7201abdc7adc6b2a12d1a0837aa73e9c652ca"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Subskin Armour": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "dr",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.subskin_armour"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Damage Resistance 2 (Tough Skin -40%, Partial: Torso/Arms/Legs)",
+   "points": 6,
+   "note": "GURPS Basic Set B46-47: +2 DR on torso, arms, and legs stacking with worn armour (head uncovered)."
+  },
+  "basis": [
+   "Queue rank 231. Only War — Core Rulebook, PDF p. 205 (Table 6-24). Very Rare. Adds +2 Armour Points to Arms, Body, and Legs, stacking with worn armour (DR +2 in hybrid).",
+   "Tier 4 (competent): Very Rare subdermal carapace implant."
+  ],
+  "omitted": [
+   "Head location excluded from the +2 AP bonus and Penetration interaction against implanted Armour vs DR"
+  ]
+ },
+ "wh40krp_gear|Rogue Trader — Core Rulebook|Subskin Armour": {
+  "sha256": [
+   "68e5fecc039499c2a6d6f3f6b2b59a54f3693e2cc2c68acde234a2dc391f4b0b"
+  ],
+  "tier": 4,
+  "kind": "rule",
+  "rules": {
+   "Subskin Armour": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "dr",
+      "value": 2,
+      "until": "encounter",
+      "group": "tr.subskin_armour"
+     }
+    ]
+   }
+  },
+  "gurps": {
+   "trait": "Damage Resistance 2 (Tough Skin -40%, Partial: Torso/Arms/Legs)",
+   "points": 6,
+   "note": "GURPS Basic Set B46-47: +2 DR on torso, arms, and legs stacking with worn armour (head uncovered)."
+  },
+  "basis": [
+   "Queue rank 232. Rogue Trader — Core Rulebook, PDF p. 153 (Table 5-16). Very Rare. Adds +2 Armour Points to Arms, Body, and Legs, stacking with worn armour (DR +2 in hybrid).",
+   "Tier 4 (competent): Very Rare subdermal carapace implant."
+  ],
+  "omitted": [
+   "Head location excluded from the +2 AP bonus and Penetration interaction against implanted Armour vs DR"
+  ]
+ }
+}

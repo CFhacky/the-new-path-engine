@@ -1,0 +1,163 @@
+{
+ "wfrp_mutation|WFRP: Tome of Corruption|Animalistic Legs": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "fc1ba934b9da55edd5846f7019e1aba5fcce198c9c048409f6f234ab91514af8",
+   "1286b26841e687f023f768ebdc6cb6011a3eb862eacc081f0835b477e614170f",
+   "864a711e68062a2cb87ac85ee222e540226cce33eb20621b3fdd59957fe28bdc",
+   "015d06ebed3c18c4971e5ee5d8f41360e4d35ffdc88e8f8f1daccc0d2e6d7d33"
+  ],
+  "record": {
+   "name": "Animalistic Legs",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "30",
+   "category": "movement",
+   "verdict": [
+    "Animal legs replace the existing legs. Default appearance is deer legs."
+   ],
+   "fields": {
+    "movement_increase": 1,
+    "fear_points": 2,
+    "occurrence": "single",
+    "permanence": "permanent",
+    "alternate_form_chance": 10,
+    "alternate_form": "Choose an animal type or take an idea from the Zoological Mutation donor table. The Movement increase is identical."
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Animalistic Legs",
+    "sha256": "fc1ba934b9da55edd5846f7019e1aba5fcce198c9c048409f6f234ab91514af8"
+   }
+  },
+  "gurps": {
+   "trait": "Basic Move",
+   "modifier": 1,
+   "points": 5,
+   "scope": "Ground movement only."
+  },
+  "basis": [
+   "WFRP queue rank 85, Tome of Corruption printed p. 30, PDF p. 32. The item adds 1 to WFRP Movement. Source Fear 2 and single acquisition.",
+   "The translated WFRP creature speed fixture rounds M times 7.5 feet to the nearest five. It recomputes from the retained source M and the cumulative increase. The resulting speed uses the ordinary roster movement path.",
+   "[ADJUDICATED] GURPS Basic Set p. B17 defines ground speed with Basic Move. Preserve the one-step source improvement as +1 Basic Move (5 character points) in the GURPS profile. The translated fight uses the existing feet-based roster speed.",
+   "The printed variant assigns approximately 10% to alternative animal legs. It expressly retains the same mechanics.",
+   "The existing cumulative Fear point total selects its one talent and replaces the previous talent when the threshold changes.",
+   "Table 3-1: Mutations, export PDF p. 30, selection 031\u2013035. SHA-256 fc1ba934b9da55edd5846f7019e1aba5fcce198c9c048409f6f234ab91514af8.",
+   "Table 3-2: Mutations of Khorne, export PDF p. 39, selection 01. SHA-256 1286b26841e687f023f768ebdc6cb6011a3eb862eacc081f0835b477e614170f.",
+   "Table 3-4: Mutations of Slaanesh, export PDF p. 47, selection 11\u201312. SHA-256 864a711e68062a2cb87ac85ee222e540226cce33eb20621b3fdd59957fe28bdc.",
+   "Table 3-5: Mutations of Tzeentch, export PDF p. 57, selection 03\u201304. SHA-256 015d06ebed3c18c4971e5ee5d8f41360e4d35ffdc88e8f8f1daccc0d2e6d7d33."
+  ],
+  "omitted": [
+   "Apply +1 Basic Move in a separately compiled GURPS character and its movement mode.",
+   "The approximate 10% alternate form decision and Zoological donor appearance are left to acquisition.",
+   "Unsettling still needs first sight for every eligible enemy and separate target-system Will resolution."
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Fast": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "096017e3be98b36c10698133938144b7fa6732a599e7e007e934583b6ba41188",
+   "1df7d1392864db3148f53a2aff8e44d5f6804a88baba2045979104ba112e5a72"
+  ],
+  "record": {
+   "name": "Fast",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "38",
+   "category": "movement",
+   "verdict": [
+    "Each acquisition increases normal ground Movement."
+   ],
+   "fields": {
+    "movement_increase": 1,
+    "fear_points": 0,
+    "occurrence": "multiple",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Fast",
+    "sha256": "096017e3be98b36c10698133938144b7fa6732a599e7e007e934583b6ba41188"
+   }
+  },
+  "gurps": {
+   "trait": "Basic Move",
+   "modifier": 1,
+   "points": 5,
+   "scope": "Ground movement only."
+  },
+  "basis": [
+   "WFRP queue rank 160, Tome of Corruption printed p. 38, PDF p. 40. The item adds 1 to WFRP Movement. Source Fear 0 and multiple acquisition.",
+   "The translated WFRP creature speed fixture rounds M times 7.5 feet to the nearest five. It recomputes from the retained source M and the cumulative increase. The resulting speed uses the ordinary roster movement path.",
+   "[ADJUDICATED] GURPS Basic Set p. B17 defines ground speed with Basic Move. Preserve the one-step source improvement as +1 Basic Move (5 character points) in the GURPS profile. The translated fight uses the existing feet-based roster speed.",
+   "Table 3-1: Mutations, export PDF p. 30, selection 361\u2013365. SHA-256 096017e3be98b36c10698133938144b7fa6732a599e7e007e934583b6ba41188.",
+   "Table 3-4: Mutations of Slaanesh, export PDF p. 47, selection 32\u201333. SHA-256 1df7d1392864db3148f53a2aff8e44d5f6804a88baba2045979104ba112e5a72."
+  ],
+  "omitted": [
+    "Recompute GURPS encumbered Move from the increased Basic Move. Unencumbered movement runs from the separately compiled GURPS sheet."
+  ]
+ },
+ "wfrp_mutation|WFRP: Tome of Corruption|Long Legs": {
+  "kind": "mutation",
+  "tier": 5,
+  "sha256": [
+   "f84e6fdcb3efde903acb2bba16f8572069cc483bad5380b882c54a4a098abae6",
+   "babc7b3df392457bc1ca2adab79ca57b76f0009cc46c3d8bc253b3f050072a73"
+  ],
+  "record": {
+   "name": "Long Legs",
+   "family": "wfrp_mutation",
+   "edition": "wfrp",
+   "book": "WFRP: Tome of Corruption",
+   "page": "42",
+   "category": "movement",
+   "verdict": [
+    "Lengthened legs increase normal ground Movement."
+   ],
+   "fields": {
+    "movement_increase": 1,
+    "fear_points": 1,
+    "occurrence": "single",
+    "permanence": "permanent"
+   },
+   "timing": {},
+   "effects": [],
+   "text": {
+    "export": "codex",
+    "family": "wfrp_mutation",
+    "book": "WFRP: Tome of Corruption",
+    "name": "Long Legs",
+    "sha256": "f84e6fdcb3efde903acb2bba16f8572069cc483bad5380b882c54a4a098abae6"
+   }
+  },
+  "gurps": {
+   "trait": "Basic Move",
+   "modifier": 1,
+   "points": 5,
+   "scope": "Ground movement only."
+  },
+  "basis": [
+   "WFRP queue rank 199, Tome of Corruption printed p. 42, PDF p. 44. The item adds 1 to WFRP Movement. Source Fear 1 and single acquisition.",
+   "The translated WFRP creature speed fixture rounds M times 7.5 feet to the nearest five. It recomputes from the retained source M and the cumulative increase. The resulting speed uses the ordinary roster movement path.",
+   "[ADJUDICATED] GURPS Basic Set p. B17 defines ground speed with Basic Move. Preserve the one-step source improvement as +1 Basic Move (5 character points) in the GURPS profile. The translated fight uses the existing feet-based roster speed.",
+   "The existing cumulative Fear point total selects its one talent and replaces the previous talent when the threshold changes.",
+   "Table 3-1: Mutations, export PDF p. 30, selection 526\u2013530. SHA-256 f84e6fdcb3efde903acb2bba16f8572069cc483bad5380b882c54a4a098abae6.",
+   "Table 3-5: Mutations of Tzeentch, export PDF p. 57, selection 43. SHA-256 babc7b3df392457bc1ca2adab79ca57b76f0009cc46c3d8bc253b3f050072a73."
+  ],
+  "omitted": [
+    "Recompute GURPS encumbered Move from the increased Basic Move. Unencumbered movement runs from the separately compiled GURPS sheet."
+  ]
+ }
+}

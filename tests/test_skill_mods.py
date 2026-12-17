@@ -222,10 +222,10 @@ class SkillMods(unittest.TestCase):
         # Any other unread stat stays an explicit kernel refusal.
         state = r.start(pit.prepare("measured", "default"),
                         pit.actors(pit.prepare("measured", "default"), 5, None, False), 0, True)
-        held = given(dict(state, tape=[], cursor=0), state["actors"][1]["id"], mod("speed", 1))
+        held = given(dict(state, tape=[], cursor=0), state["actors"][1]["id"], mod("speed.swim", 1))
         with bridge.native(self.exe), self.assertRaises(bridge.Unsupported) as caught:
             bridge.turn(held, {})
-        self.assertEqual(str(caught.exception), "modifier stat speed")
+        self.assertEqual(str(caught.exception), "modifier stat speed.swim")
 
 
     def carrying(self, effect, unit_mod):

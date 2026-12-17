@@ -1,0 +1,152 @@
+{
+  "name": "Ruin in his Dreadnought",
+  "system": "35",
+  "status": "campaign conversion for the Ironhall waking module; values marked in the module as unsourced are the GM's adjudication",
+  "scope": "Ruin interred in a Dreadnought: two close combat weapons, heavy flamer, storm bolter, AC, DR, saves.",
+  "source": "Deathwatch: Rites of Battle p. 181 (Dreadnought: structural integrity 35, armour 37/37/20, S 70, DCCW 2d10+24 power field, heavy flamer clip 20, storm bolter clip 200) and pp. 112-113 (Weight of Years, Engine of War), translated in the module: CFhacky/campaign-development-vault, branch claude/odin-two-beings, projects/in-progress/odin-two-beings/IRONHALL_01_STAT_BLOCKS.md section 1. Pilot figures are the GM's until Ruin's own sheet exists.",
+  "reviewed": true,
+  "attributes": {
+    "str": 40,
+    "dex": 10,
+    "con": 10,
+    "int": 14,
+    "wis": 18,
+    "cha": 16
+  },
+  "hp": 210,
+  "ac": 26,
+  "touch": 8,
+  "dr": 20,
+  "sr": 0,
+  "defense": 11,
+  "dodge": 6,
+  "initiative": 4,
+  "bab": 16,
+  "saves": {
+    "fort": 16,
+    "ref": 5,
+    "will": 14
+  },
+  "abilities": {
+    "Two fists": {
+      "time": "main",
+      "effects": [
+        {
+          "op": "profile",
+          "accuracy": 25,
+          "dice": "4d8",
+          "bonus": 15,
+          "critical": 19,
+          "power_category": "natural",
+          "overcomes": [
+            "adamantine"
+          ]
+        },
+        {
+          "op": "profile",
+          "accuracy": 20,
+          "dice": "4d8",
+          "bonus": 15,
+          "critical": 19,
+          "power_category": "natural",
+          "overcomes": [
+            "adamantine"
+          ]
+        },
+        {
+          "op": "profile",
+          "accuracy": 15,
+          "dice": "4d8",
+          "bonus": 15,
+          "critical": 19,
+          "power_category": "natural",
+          "overcomes": [
+            "adamantine"
+          ]
+        },
+        {
+          "op": "profile",
+          "accuracy": 10,
+          "dice": "4d8",
+          "bonus": 15,
+          "critical": 19,
+          "power_category": "natural",
+          "overcomes": [
+            "adamantine"
+          ]
+        },
+        {
+          "op": "profile",
+          "accuracy": 25,
+          "dice": "4d8",
+          "bonus": 7,
+          "critical": 20,
+          "power_category": "natural",
+          "overcomes": [
+            "adamantine"
+          ]
+        }
+      ]
+    },
+    "Heavy flamer": {
+      "time": "main",
+      "cost": {
+        "flamer": 1
+      },
+      "effects": [
+        {
+          "op": "energy",
+          "value": "6d6",
+          "kind": "fire",
+          "cone": 40,
+          "target": "other",
+          "save": "ref",
+          "dc": 20,
+          "half": true
+        }
+      ]
+    },
+    "Storm bolter": {
+      "time": "main",
+      "effects": [
+        {
+          "op": "profile",
+          "accuracy": 14,
+          "dice": "4d8",
+          "bonus": 0,
+          "critical": 19,
+          "ranged": true,
+          "max_range": 1000
+        },
+        {
+          "op": "profile",
+          "accuracy": 14,
+          "dice": "4d8",
+          "bonus": 0,
+          "critical": 19,
+          "ranged": true,
+          "max_range": 1000
+        }
+      ]
+    }
+  },
+  "omitted": [
+    "Rear armour DR 10/adamantine",
+    "Reinforced Hull: 50% to negate a critical hit or sneak attack",
+    "Immune poison, disease, fatigue, nonlethal, ability damage; fearless",
+    "Weight of Years",
+    "Catching fire from the flamer",
+    "Brown mold doubling from the flamer",
+    "Storm bolter Penetrator"
+  ],
+  "dr_bypass": "adamantine",
+  "pools": {
+    "flamer": {
+      "max": 20,
+      "reset": "day"
+    }
+  },
+  "effect_immunities": [
+    "stun"
+  ]
+}

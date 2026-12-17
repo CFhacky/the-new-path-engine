@@ -1,0 +1,29 @@
+{
+  "name": "Armour Wearer",
+  "system": "35",
+  "status": "constructed equipment control",
+  "scope": "A constructed armour control with chain shirt, heavy wooden shield, Dexterity 16 and worn armour's separately sourced AC and check-penalty contributions.",
+  "source": "D&D 3.5e SRD Armor Qualities, Table: Armor and Shields. Chain shirt +4 armour, Max Dex +4, ACP -2. Heavy wooden shield +2 shield bonus, ACP -2. Constructed pre-armour Dexterity modifier +3 and skill totals, with 20 HP.",
+  "reviewed": true,
+  "attributes": {"str": 14, "dex": 16},
+  "hp": 20,
+  "ac": 19,
+  "touch": 13,
+  "armor_bonus": 4,
+  "armor_check_penalty": -2,
+  "max_dex": 4,
+  "dr": 0,
+  "sr": 0,
+  "defense": 0,
+  "dodge": 0,
+  "initiative": 3,
+  "bab": 1,
+  "saves": {"fort": 3, "ref": 3, "will": 0},
+  "skills": {"Listen": 2, "Move Silently": 1, "Swim": -4},
+  "abilities": {
+    "Longsword": {"time": "main", "effects": [
+      {"op": "profile", "accuracy": 3, "dice": "1d8", "bonus": 2, "critical": 19, "power_category": "one_hand",
+       "ability_terms": {"attack": "str", "damage": "str", "halves": 2}}
+    ]}
+  }
+}

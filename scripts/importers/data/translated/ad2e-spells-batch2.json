@@ -1,0 +1,2292 @@
+{
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Anti-Magic Aura": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "7e7b75060193f7cdb82d7a3e7dd6e4b0d7f105b7c3b3db25818189734a5616f5"
+    ],
+    "record": {
+      "name": "Anti-Magic Aura",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "66",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Abjuration, Range varies, Duration 1 turn/level, Save Neg. are summoned or teleported from anywhere on) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Abjuration",
+        "range_2e": "varies",
+        "duration_2e": "1 turn/level",
+        "save_2e": "Neg. are summoned or teleported from anywhere on",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Anti-Magic Aura",
+        "sha256": "7e7b75060193f7cdb82d7a3e7dd6e4b0d7f105b7c3b3db25818189734a5616f5"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Anti-Magic Aura",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 147. FOR5 Elves of Evermeet (2e), PDF p. 66. School Abjuration, Range varies, Duration 1 turn/level, Save Neg. are summoned or teleported from anywhere on."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Anti-Magic Aura (Abjuration, Range varies, Duration 1 turn/level)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|at -2. If the saving throw succeeds": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "ade4d1b9c2ee773c9e716a9dabd38690b523b5c1221f5b0acc2bcaeb550fdd0a"
+    ],
+    "record": {
+      "name": "at -2. If the saving throw succeeds",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "63",
+      "edition": "35",
+      "category": "descriptive",
+      "verdict": [
+        "OCR-split fragment from FOR2 Drow of the Underdark (2e) p. 63 (part of preceding spellweb/spell entry; retained for queue receipt)."
+      ],
+      "fields": {
+        "school_2e": "Universal",
+        "range_2e": "varies",
+        "duration_2e": "varies",
+        "save_2e": "Neg. or 1/2",
+        "ocr_fragment": true
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "at -2. If the saving throw succeeds",
+        "sha256": "ade4d1b9c2ee773c9e716a9dabd38690b523b5c1221f5b0acc2bcaeb550fdd0a"
+      }
+    },
+    "gurps": {
+      "trait": "OCR Split Fragment (No independent GURPS trait)",
+      "points": 0,
+      "note": "Non-independent OCR split row from source export."
+    },
+    "basis": [
+      "Other-editions queue rank 148. FOR2 Drow of the Underdark (2e), PDF p. 63. School Universal, Range varies, Duration varies, Save Neg. or 1/2."
+    ],
+    "omitted": [
+      "OCR split fragment — resolve with parent spell entry"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Call of Despair": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "288136f67ad24ce9997c76126ba683c63d77c6c3bf800efa601d3aefad81b10e"
+    ],
+    "record": {
+      "name": "Call of Despair",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "69",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (High Magic, Range 10 yards/level, Duration Special, Save Special) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "High Magic",
+        "range_2e": "10 yards/level",
+        "duration_2e": "Special",
+        "save_2e": "Special",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Call of Despair",
+        "sha256": "288136f67ad24ce9997c76126ba683c63d77c6c3bf800efa601d3aefad81b10e"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Call of Despair",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 151. FOR5 Elves of Evermeet (2e), PDF p. 69. School High Magic, Range 10 yards/level, Duration Special, Save Special."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Call of Despair (High Magic, Range 10 yards/level, Duration Special)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Celestial Army": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "45e8aa226bc64aeb24ebeef0bf22fe60f5b4555212e413f9fe347fb4475bbb58"
+    ],
+    "record": {
+      "name": "Celestial Army",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "69",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (High Magic, Range 10 yards/level, Duration Special, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "High Magic",
+        "range_2e": "10 yards/level",
+        "duration_2e": "Special",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Celestial Army",
+        "sha256": "45e8aa226bc64aeb24ebeef0bf22fe60f5b4555212e413f9fe347fb4475bbb58"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Celestial Army",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 152. FOR5 Elves of Evermeet (2e), PDF p. 69. School High Magic, Range 10 yards/level, Duration Special, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Celestial Army (High Magic, Range 10 yards/level, Duration Special)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Construction": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "0826c5a547abaa4fc463f7d43ce0805bd2afe44d3c4be5d884341f47eb0911d1"
+    ],
+    "record": {
+      "name": "Construction",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "66",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Range Touch, Duration Permanent, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration",
+        "range_2e": "Touch",
+        "duration_2e": "Permanent",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Construction",
+        "sha256": "0826c5a547abaa4fc463f7d43ce0805bd2afe44d3c4be5d884341f47eb0911d1"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Construction",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 158. FOR5 Elves of Evermeet (2e), PDF p. 66. School Alteration, Range Touch, Duration Permanent, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Construction (Alteration, Range Touch, Duration Permanent)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Darkfire": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "c5a53deb9aaa2996786d4af248941c38653ace985108622dbbed5dafe1356e0d"
+    ],
+    "record": {
+      "name": "Darkfire",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "60",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Range Touch, Duration 2 rounds/level, Save Special) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration",
+        "range_2e": "Touch",
+        "duration_2e": "2 rounds/level",
+        "save_2e": "Special",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Darkfire",
+        "sha256": "c5a53deb9aaa2996786d4af248941c38653ace985108622dbbed5dafe1356e0d"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Darkfire",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 161. FOR2 Drow of the Underdark (2e), PDF p. 60. School Alteration, Range Touch, Duration 2 rounds/level, Save Special."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Darkfire (Alteration, Range Touch, Duration 2 rounds/level)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Dark Wings": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "bbbde2d3187686d69ce8472f822f664bdc45e69f4f24dc8190b6c7925f355338"
+    ],
+    "gurps": {
+      "trait": "Spell: Dark Wings",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 162. FOR2 Drow of the Underdark (2e), PDF p. 52. School Alteration, Range Touch, Duration 1 round/level, Save Neg.."
+    ],
+    "omitted": [
+      "Missile attack roll and number-of-feathers scaling beyond single strike packet"
+    ],
+    "rules": {
+      "Dark Wings": {
+        "time": "main",
+        "manual": true,
+        "cost": {
+          "dark_wings_slots": 1
+        },
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "2d4",
+            "kind": "physical"
+          }
+        ]
+      }
+    },
+    "pools": {
+      "dark_wings_slots": {
+        "max": 2,
+        "reset": "day"
+      }
+    }
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Death Spider": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "4a44d826966f839c9447de8802dcff281175eb79c4457735a4d650c710613c0c"
+    ],
+    "record": {
+      "name": "Death Spider",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "57",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Necromancy, Range Touch, Duration Special, Save Neg.) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration, Necromancy",
+        "range_2e": "Touch",
+        "duration_2e": "Special",
+        "save_2e": "Neg.",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Death Spider",
+        "sha256": "4a44d826966f839c9447de8802dcff281175eb79c4457735a4d650c710613c0c"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Death Spider",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 163. FOR2 Drow of the Underdark (2e), PDF p. 57. School Alteration, Necromancy, Range Touch, Duration Special, Save Neg.."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Death Spider (Alteration, Necromancy, Range Touch, Duration Special)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Deceive Prying": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "8787fe4ee0734484a1eea5ccb44e65297cfdb38ed7696b02c506fac3c6d8750f"
+    ],
+    "record": {
+      "name": "Deceive Prying",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "84",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Divination, Range Touch, Duration 1 turn +1 turn/level, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Divination",
+        "range_2e": "Touch",
+        "duration_2e": "1 turn +1 turn/level",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Deceive Prying",
+        "sha256": "8787fe4ee0734484a1eea5ccb44e65297cfdb38ed7696b02c506fac3c6d8750f"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Deceive Prying",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 164. Menzoberranzan Boxed Set (2e), PDF p. 84. School Divination, Range Touch, Duration 1 turn +1 turn/level, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Deceive Prying (Divination, Range Touch, Duration 1 turn +1 turn/level)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Discord": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "b77ca8839980d69027ae1023c00e5356dc3a15cf864d2c033e7adb2ab2057c6c"
+    ],
+    "record": {
+      "name": "Discord",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "66",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Enchantment/Charm, Range 0, Duration Special, Save Neg.) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Enchantment/Charm",
+        "range_2e": "0",
+        "duration_2e": "Special",
+        "save_2e": "Neg.",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Discord",
+        "sha256": "b77ca8839980d69027ae1023c00e5356dc3a15cf864d2c033e7adb2ab2057c6c"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Discord",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 165. FOR5 Elves of Evermeet (2e), PDF p. 66. School Enchantment/Charm, Range 0, Duration Special, Save Neg.."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Discord (Enchantment/Charm, Range 0, Duration Special)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Dragonrage": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "add91af2dce59e1aeb6839f3f8f7b2b469c17401c9c76c7302112ad8ea54eb35"
+    ],
+    "record": {
+      "name": "Dragonrage",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "68",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (High Magic, Range 0, Duration 1 turn/level, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "High Magic",
+        "range_2e": "0",
+        "duration_2e": "1 turn/level",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Dragonrage",
+        "sha256": "add91af2dce59e1aeb6839f3f8f7b2b469c17401c9c76c7302112ad8ea54eb35"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Dragonrage",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 166. FOR5 Elves of Evermeet (2e), PDF p. 68. School High Magic, Range 0, Duration 1 turn/level, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Dragonrage (High Magic, Range 0, Duration 1 turn/level)"
+    ]
+  },
+  "ad2e_spell|Ravenloft Campaign Setting (2e)|Eyes of the Undead": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "ba420189996663116cd5754e66653fb36d47fe705eaf1159c6b2b944c96e2214"
+    ],
+    "record": {
+      "name": "Eyes of the Undead",
+      "family": "ad2e_spell",
+      "book": "Ravenloft Campaign Setting (2e)",
+      "page": "101",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Necromancy, Range 40 feet, Duration 2 hours/level, Save Negates) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Necromancy",
+        "range_2e": "40 feet",
+        "duration_2e": "2 hours/level",
+        "save_2e": "Negates",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Ravenloft Campaign Setting (2e)",
+        "name": "Eyes of the Undead",
+        "sha256": "ba420189996663116cd5754e66653fb36d47fe705eaf1159c6b2b944c96e2214"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Eyes of the Undead",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 167. Ravenloft Campaign Setting (2e), PDF p. 101. School Necromancy, Range 40 feet, Duration 2 hours/level, Save Negates."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Eyes of the Undead (Necromancy, Range 40 feet, Duration 2 hours/level)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Fatigue": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "5b8dd02f77eb29a7c08508df35fbff16096fa9ec92f5b1c4fc55d351dfc3d2c4"
+    ],
+    "record": {
+      "name": "Fatigue",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "65",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Enchantment/Charm, Range 0, Duration 1 round /level, Save Neg.) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Enchantment/Charm",
+        "range_2e": "0",
+        "duration_2e": "1 round /level",
+        "save_2e": "Neg.",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Fatigue",
+        "sha256": "5b8dd02f77eb29a7c08508df35fbff16096fa9ec92f5b1c4fc55d351dfc3d2c4"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Fatigue",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 168. FOR5 Elves of Evermeet (2e), PDF p. 65. School Enchantment/Charm, Range 0, Duration 1 round /level, Save Neg.."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Fatigue (Enchantment/Charm, Range 0, Duration 1 round /level)"
+    ]
+  },
+  "ad2e_spell|Ravenloft Campaign Setting (2e)|Feign Undead": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "8e6b2ae27f98cb5b33253324ee2f4bd2d2eafb2e5fade2717bbe82d1e1c3df1c"
+    ],
+    "record": {
+      "name": "Feign Undead",
+      "family": "ad2e_spell",
+      "book": "Ravenloft Campaign Setting (2e)",
+      "page": "102",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Necromancy, Range 0, Duration 1 turn + 1 round/level, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Necromancy",
+        "range_2e": "0",
+        "duration_2e": "1 turn + 1 round/level",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Ravenloft Campaign Setting (2e)",
+        "name": "Feign Undead",
+        "sha256": "8e6b2ae27f98cb5b33253324ee2f4bd2d2eafb2e5fade2717bbe82d1e1c3df1c"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Feign Undead",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 169. Ravenloft Campaign Setting (2e), PDF p. 102. School Necromancy, Range 0, Duration 1 turn + 1 round/level, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Feign Undead (Necromancy, Range 0, Duration 1 turn + 1 round/level)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Giant Spider": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "c33db6e7ff1f8911029b96a70021e83787b66f92238e5887da904973213ed1e1"
+    ],
+    "record": {
+      "name": "Giant Spider",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "64",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Range 20 yards, Duration 3 rounds + 1 round/ level, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration",
+        "range_2e": "20 yards",
+        "duration_2e": "3 rounds + 1 round/ level",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Giant Spider",
+        "sha256": "c33db6e7ff1f8911029b96a70021e83787b66f92238e5887da904973213ed1e1"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Giant Spider",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 170. FOR2 Drow of the Underdark (2e), PDF p. 64. School Alteration, Range 20 yards, Duration 3 rounds + 1 round/ level, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Giant Spider (Alteration, Range 20 yards, Duration 3 rounds + 1 round/ level)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Gift of Life": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "b31f3e5b8e250100048df5feca36fbdaf873e4605abdefd7fdd4fe61d82aa57a"
+    ],
+    "record": {
+      "name": "Gift of Life",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "70",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (High Magic, Range 1 yard/level, Duration Special, Save Neg.) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "High Magic",
+        "range_2e": "1 yard/level",
+        "duration_2e": "Special",
+        "save_2e": "Neg.",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Gift of Life",
+        "sha256": "b31f3e5b8e250100048df5feca36fbdaf873e4605abdefd7fdd4fe61d82aa57a"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Gift of Life",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 171. FOR5 Elves of Evermeet (2e), PDF p. 70. School High Magic, Range 1 yard/level, Duration Special, Save Neg.."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Gift of Life (High Magic, Range 1 yard/level, Duration Special)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|ily navigate in existing webs": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "431b2a02af0c7fe8db1b1cf11bfd3c1d4c02d65b55c81ea0e3972609dd59bbac"
+    ],
+    "record": {
+      "name": "ily navigate in existing webs",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "41",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Universal, Range Touch the sticky strands of web or spellweb, Duration Varies If spellcasting is interrupted for any, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Universal",
+        "range_2e": "Touch the sticky strands of web or spellweb",
+        "duration_2e": "Varies If spellcasting is interrupted for any",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "ily navigate in existing webs",
+        "sha256": "431b2a02af0c7fe8db1b1cf11bfd3c1d4c02d65b55c81ea0e3972609dd59bbac"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: ily navigate in existing webs",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 172. FOR2 Drow of the Underdark (2e), PDF p. 41. School Universal, Range Touch the sticky strands of web or spellweb, Duration Varies If spellcasting is interrupted for any, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for ily navigate in existing webs (Universal, Range Touch the sticky strands of web or spellweb, Duration Varies If spellcasting is interrupted for any)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Immunity to Adherence": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "b8cee1cb6a11f6e2f0e31c09b52e0a3de496eb9da9dbe25ed572f0c0c4127a34"
+    ],
+    "record": {
+      "name": "Immunity to Adherence",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "67",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Abjura- tion, Alteration, Range Touch, Duration 1 round/level, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Abjura- tion, Alteration",
+        "range_2e": "Touch",
+        "duration_2e": "1 round/level",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Immunity to Adherence",
+        "sha256": "b8cee1cb6a11f6e2f0e31c09b52e0a3de496eb9da9dbe25ed572f0c0c4127a34"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Immunity to Adherence",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 173. Menzoberranzan Boxed Set (2e), PDF p. 67. School Abjura- tion, Alteration, Range Touch, Duration 1 round/level, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Immunity to Adherence (Abjura- tion, Alteration, Range Touch, Duration 1 round/level)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Immunity to Spider Venom": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "7311be6310b1f41a84f4e57647d180b068fc97fca6deb05d14da63a7059021bc"
+    ],
+    "record": {
+      "name": "Immunity to Spider Venom",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "68",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Abjura- tion, Range Touch, Duration 2 rounds + 1 round/level, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Abjura- tion",
+        "range_2e": "Touch",
+        "duration_2e": "2 rounds + 1 round/level",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Immunity to Spider Venom",
+        "sha256": "7311be6310b1f41a84f4e57647d180b068fc97fca6deb05d14da63a7059021bc"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Immunity to Spider Venom",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 174. Menzoberranzan Boxed Set (2e), PDF p. 68. School Abjura- tion, Range Touch, Duration 2 rounds + 1 round/level, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Immunity to Spider Venom (Abjura- tion, Range Touch, Duration 2 rounds + 1 round/level)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Improved Spider Climb": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "77dd3fe2883fe78823ecdc1b1f92a362469bd42992f5c6480ed98cc553503c28"
+    ],
+    "record": {
+      "name": "Improved Spider Climb",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "69",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Range Touch, Duration 3 rounds +1 round/level, Save Neg.) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration",
+        "range_2e": "Touch",
+        "duration_2e": "3 rounds +1 round/level",
+        "save_2e": "Neg.",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Improved Spider Climb",
+        "sha256": "77dd3fe2883fe78823ecdc1b1f92a362469bd42992f5c6480ed98cc553503c28"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Improved Spider Climb",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 175. Menzoberranzan Boxed Set (2e), PDF p. 69. School Alteration, Range Touch, Duration 3 rounds +1 round/level, Save Neg.."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Improved Spider Climb (Alteration, Range Touch, Duration 3 rounds +1 round/level)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Lesser Spellsong": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "d3656d8049167bcd73b186f6869c5df4bc2541674b168e4a6a9875bf300d6c73"
+    ],
+    "record": {
+      "name": "Lesser Spellsong",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "27",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Evocation, Alteration, Range Variable, Duration Variable, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Evocation, Alteration",
+        "range_2e": "Variable",
+        "duration_2e": "Variable",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Lesser Spellsong",
+        "sha256": "d3656d8049167bcd73b186f6869c5df4bc2541674b168e4a6a9875bf300d6c73"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Lesser Spellsong",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 176. FOR2 Drow of the Underdark (2e), PDF p. 27. School Evocation, Alteration, Range Variable, Duration Variable, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Lesser Spellsong (Evocation, Alteration, Range Variable, Duration Variable)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Leviathan": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "f6d35bb0c61803c70f7219c259d9b7c7b20a00ac678e0f451af2911e3c79fbac"
+    ],
+    "record": {
+      "name": "Leviathan",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "68",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (High Magic, Range 10 yards /level, Duration Special, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "High Magic",
+        "range_2e": "10 yards /level",
+        "duration_2e": "Special",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Leviathan",
+        "sha256": "f6d35bb0c61803c70f7219c259d9b7c7b20a00ac678e0f451af2911e3c79fbac"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Leviathan",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 177. FOR5 Elves of Evermeet (2e), PDF p. 68. School High Magic, Range 10 yards /level, Duration Special, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Leviathan (High Magic, Range 10 yards /level, Duration Special)"
+    ]
+  },
+  "ad2e_spell|Ravenloft Campaign Setting (2e)|Living Ward": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "73e7ec11c5cf7c3f78db06fa6190602f32185ace92b23c9176f070a32e143054"
+    ],
+    "record": {
+      "name": "Living Ward",
+      "family": "ad2e_spell",
+      "book": "Ravenloft Campaign Setting (2e)",
+      "page": "103",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Abjuration, Necromancy, Range Special, Duration 1 turn/level, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Abjuration, Necromancy",
+        "range_2e": "Special",
+        "duration_2e": "1 turn/level",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Ravenloft Campaign Setting (2e)",
+        "name": "Living Ward",
+        "sha256": "73e7ec11c5cf7c3f78db06fa6190602f32185ace92b23c9176f070a32e143054"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Living Ward",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 178. Ravenloft Campaign Setting (2e), PDF p. 103. School Abjuration, Necromancy, Range Special, Duration 1 turn/level, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Living Ward (Abjuration, Necromancy, Range Special, Duration 1 turn/level)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Masque Mask": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "ddca6b56d7d6419804af6bcbaba1cbaf21041a1599c300e7bd72898db3a13ad2"
+    ],
+    "record": {
+      "name": "Masque Mask",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "67",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Illusion/Phantasm, Range 0, Duration Special, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Illusion/Phantasm",
+        "range_2e": "0",
+        "duration_2e": "Special",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Masque Mask",
+        "sha256": "ddca6b56d7d6419804af6bcbaba1cbaf21041a1599c300e7bd72898db3a13ad2"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Masque Mask",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 179. Menzoberranzan Boxed Set (2e), PDF p. 67. School Illusion/Phantasm, Range 0, Duration Special, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Masque Mask (Illusion/Phantasm, Range 0, Duration Special)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Maximum Damage": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "1ae6c2eb9b562a81ff3a811711286d0eea67d207658bf8c31373db29b61df02d"
+    ],
+    "record": {
+      "name": "Maximum Damage",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "66",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Range 0, Duration 1 round, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration",
+        "range_2e": "0",
+        "duration_2e": "1 round",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Maximum Damage",
+        "sha256": "1ae6c2eb9b562a81ff3a811711286d0eea67d207658bf8c31373db29b61df02d"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Maximum Damage",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 180. FOR5 Elves of Evermeet (2e), PDF p. 66. School Alteration, Range 0, Duration 1 round, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Maximum Damage (Alteration, Range 0, Duration 1 round)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Meld of Lolth": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "43dcaf7e6f75c50fc516da8494752b4edb594d7723745a565b84ca9a4b3a6bf5"
+    ],
+    "record": {
+      "name": "Meld of Lolth",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "81",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Enchantment/Charm, Range Touch, Duration 1 hour/level, Save Special) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Enchantment/Charm",
+        "range_2e": "Touch",
+        "duration_2e": "1 hour/level",
+        "save_2e": "Special",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Meld of Lolth",
+        "sha256": "43dcaf7e6f75c50fc516da8494752b4edb594d7723745a565b84ca9a4b3a6bf5"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Meld of Lolth",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 181. Menzoberranzan Boxed Set (2e), PDF p. 81. School Enchantment/Charm, Range Touch, Duration 1 hour/level, Save Special."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Meld of Lolth (Enchantment/Charm, Range Touch, Duration 1 hour/level)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Mindtouch": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "e35aae631ec22ac56837578efd82e9b34a76d98245fa6b61bbe8fe30cfd7bb7e"
+    ],
+    "record": {
+      "name": "Mindtouch",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "61",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Divination, Range varies, Duration 1 turn/level, Save Neg.) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Divination",
+        "range_2e": "varies",
+        "duration_2e": "1 turn/level",
+        "save_2e": "Neg.",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Mindtouch",
+        "sha256": "e35aae631ec22ac56837578efd82e9b34a76d98245fa6b61bbe8fe30cfd7bb7e"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Mindtouch",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 182. FOR2 Drow of the Underdark (2e), PDF p. 61. School Divination, Range varies, Duration 1 turn/level, Save Neg.."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Mindtouch (Divination, Range varies, Duration 1 turn/level)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Nymphs Aura": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "0632bc63e8677cd839f78a7c02b70f972810dd779f0cb60810dae4c386d8278e"
+    ],
+    "record": {
+      "name": "Nymphs Aura",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "69",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (High Magic, Range 0, Duration 1 round/level, Save Neg.) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "High Magic",
+        "range_2e": "0",
+        "duration_2e": "1 round/level",
+        "save_2e": "Neg.",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Nymphs Aura",
+        "sha256": "0632bc63e8677cd839f78a7c02b70f972810dd779f0cb60810dae4c386d8278e"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Nymphs Aura",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 183. FOR5 Elves of Evermeet (2e), PDF p. 69. School High Magic, Range 0, Duration 1 round/level, Save Neg.."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Nymphs Aura (High Magic, Range 0, Duration 1 round/level)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Passweb": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "463e3867c62fc23ce98a6c7278af37a04b1ef54dabf048fb51a226aa2f59d4a5"
+    ],
+    "record": {
+      "name": "Passweb",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "55",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Abjuration/Alteration, Range Touch, Duration 1 round/level, Save Special) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Abjuration/Alteration",
+        "range_2e": "Touch",
+        "duration_2e": "1 round/level",
+        "save_2e": "Special",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Passweb",
+        "sha256": "463e3867c62fc23ce98a6c7278af37a04b1ef54dabf048fb51a226aa2f59d4a5"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Passweb",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 184. FOR2 Drow of the Underdark (2e), PDF p. 55. School Abjuration/Alteration, Range Touch, Duration 1 round/level, Save Special."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Passweb (Abjuration/Alteration, Range Touch, Duration 1 round/level)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Repulsion": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "07fb974331b12822c1bd3162315d3aa5021320eb2ab6aab2996360a723533378"
+    ],
+    "record": {
+      "name": "Repulsion",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "67",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Abjuration, Range varies, Duration varies, Save Neg.) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Abjuration",
+        "range_2e": "varies",
+        "duration_2e": "varies",
+        "save_2e": "Neg.",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Repulsion",
+        "sha256": "07fb974331b12822c1bd3162315d3aa5021320eb2ab6aab2996360a723533378"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Repulsion",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 185. FOR2 Drow of the Underdark (2e), PDF p. 67. School Abjuration, Range varies, Duration varies, Save Neg.."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Repulsion (Abjuration, Range varies, Duration varies)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Revenance": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "b2ce3306e38ed14fb07eca6cf9cbaf6e9eeb5e1a9dec9fc1ea774c7f113082d2"
+    ],
+    "record": {
+      "name": "Revenance",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "78",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Necromancy, Range Touch, Duration Special, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Necromancy",
+        "range_2e": "Touch",
+        "duration_2e": "Special",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Revenance",
+        "sha256": "b2ce3306e38ed14fb07eca6cf9cbaf6e9eeb5e1a9dec9fc1ea774c7f113082d2"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Revenance",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 186. Menzoberranzan Boxed Set (2e), PDF p. 78. School Necromancy, Range Touch, Duration Special, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Revenance (Necromancy, Range Touch, Duration Special)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Skyhook": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "c566c8552c157280d8bb63f6caabfa14e1d9ffa7cda9915fb84fa325f8585826"
+    ],
+    "record": {
+      "name": "Skyhook",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "51",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Evocation, Range varies, Duration varies, Save 2) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Evocation",
+        "range_2e": "varies",
+        "duration_2e": "varies",
+        "save_2e": "2",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Skyhook",
+        "sha256": "c566c8552c157280d8bb63f6caabfa14e1d9ffa7cda9915fb84fa325f8585826"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Skyhook",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 187. FOR2 Drow of the Underdark (2e), PDF p. 51. School Evocation, Range varies, Duration varies, Save 2."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Skyhook (Evocation, Range varies, Duration varies)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Song of Battle": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "a8b5414f3c78b25ec4753d5d85240afd0f905fcce794c6ff6ed9a7812627af5f"
+    ],
+    "record": {
+      "name": "Song of Battle",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "69",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (High Magic, Range 10 yards/level, Duration Special, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "High Magic",
+        "range_2e": "10 yards/level",
+        "duration_2e": "Special",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Song of Battle",
+        "sha256": "a8b5414f3c78b25ec4753d5d85240afd0f905fcce794c6ff6ed9a7812627af5f"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Song of Battle",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 188. FOR5 Elves of Evermeet (2e), PDF p. 69. School High Magic, Range 10 yards/level, Duration Special, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Song of Battle (High Magic, Range 10 yards/level, Duration Special)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Soul Freedom": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "33edf051074ff8c2580c8a1260bbd32f59e63a5d7e0f902b21ac2a0a81ddd86c"
+    ],
+    "record": {
+      "name": "Soul Freedom",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "70",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (High Magic, Range 1 yard /level, Duration Special, Save Neg.) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "High Magic",
+        "range_2e": "1 yard /level",
+        "duration_2e": "Special",
+        "save_2e": "Neg.",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Soul Freedom",
+        "sha256": "33edf051074ff8c2580c8a1260bbd32f59e63a5d7e0f902b21ac2a0a81ddd86c"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Soul Freedom",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 189. FOR5 Elves of Evermeet (2e), PDF p. 70. School High Magic, Range 1 yard /level, Duration Special, Save Neg.."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Soul Freedom (High Magic, Range 1 yard /level, Duration Special)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Spider Bite": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "b4a2ebdc3b423244f9b9f8e2143f0915593a447d49346157851e8e94b924ea7e"
+    ],
+    "record": {
+      "name": "Spider Bite",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "67",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Evocation, Range Touch, Duration Special, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Evocation",
+        "range_2e": "Touch",
+        "duration_2e": "Special",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Spider Bite",
+        "sha256": "b4a2ebdc3b423244f9b9f8e2143f0915593a447d49346157851e8e94b924ea7e"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Spider Bite",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 190. FOR2 Drow of the Underdark (2e), PDF p. 67. School Evocation, Range Touch, Duration Special, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Spider Bite (Evocation, Range Touch, Duration Special)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Spider Climb": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "7cbe671898111c73133a89d307f1f6b68441b2769f394e048ee1f288a0adbfa7"
+    ],
+    "record": {
+      "name": "Spider Climb",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "59",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Range varies, Duration varies, Save Neg.) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration",
+        "range_2e": "varies",
+        "duration_2e": "varies",
+        "save_2e": "Neg.",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Spider Climb",
+        "sha256": "7cbe671898111c73133a89d307f1f6b68441b2769f394e048ee1f288a0adbfa7"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Spider Climb",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 191. FOR2 Drow of the Underdark (2e), PDF p. 59. School Alteration, Range varies, Duration varies, Save Neg.."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Spider Climb (Alteration, Range varies, Duration varies)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Spidereyes": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "22df189a5bce20cf17a48cbaf8dcf0fd5a336fb050e2a5c32845a3fd4a0655b2"
+    ],
+    "record": {
+      "name": "Spidereyes",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "50",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Range Touch, Duration 1 round/level, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration",
+        "range_2e": "Touch",
+        "duration_2e": "1 round/level",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Spidereyes",
+        "sha256": "22df189a5bce20cf17a48cbaf8dcf0fd5a336fb050e2a5c32845a3fd4a0655b2"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Spidereyes",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 192. FOR2 Drow of the Underdark (2e), PDF p. 50. School Alteration, Range Touch, Duration 1 round/level, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Spidereyes (Alteration, Range Touch, Duration 1 round/level)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Spider Leap": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "ff4815e6ea4985ba6570650f551ac63442a9a8cfb88ecf20142f07b6bd81136f"
+    ],
+    "record": {
+      "name": "Spider Leap",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "70",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Range 0, Duration Instantaneous, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration",
+        "range_2e": "0",
+        "duration_2e": "Instantaneous",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Spider Leap",
+        "sha256": "ff4815e6ea4985ba6570650f551ac63442a9a8cfb88ecf20142f07b6bd81136f"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Spider Leap",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 193. Menzoberranzan Boxed Set (2e), PDF p. 70. School Alteration, Range 0, Duration Instantaneous, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Spider Leap (Alteration, Range 0, Duration Instantaneous)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Spider Shape": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "291a015369b83c653ee77948439ffe0330ebef2841bf52a18a9a9e25458ea0f7"
+    ],
+    "record": {
+      "name": "Spider Shape",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "71",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Range 0, Duration 4d4 rounds + 2 rounds/level, Save Neg.) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration",
+        "range_2e": "0",
+        "duration_2e": "4d4 rounds + 2 rounds/level",
+        "save_2e": "Neg.",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Spider Shape",
+        "sha256": "291a015369b83c653ee77948439ffe0330ebef2841bf52a18a9a9e25458ea0f7"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Spider Shape",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 194. Menzoberranzan Boxed Set (2e), PDF p. 71. School Alteration, Range 0, Duration 4d4 rounds + 2 rounds/level, Save Neg.."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Spider Shape (Alteration, Range 0, Duration 4d4 rounds + 2 rounds/level)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Spider Summoning": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "9c0bea6c5d543555cbdbf4e37f6f42700d1eebe98a5af995a84d85b9f59c54eb"
+    ],
+    "record": {
+      "name": "Spider Summoning",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "81",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Conjuration/ Summoning, Range 0, Duration 1 round +1 round/level, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Conjuration/ Summoning",
+        "range_2e": "0",
+        "duration_2e": "1 round +1 round/level",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Spider Summoning",
+        "sha256": "9c0bea6c5d543555cbdbf4e37f6f42700d1eebe98a5af995a84d85b9f59c54eb"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Spider Summoning",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 195. Menzoberranzan Boxed Set (2e), PDF p. 81. School Conjuration/ Summoning, Range 0, Duration 1 round +1 round/level, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Spider Summoning (Conjuration/ Summoning, Range 0, Duration 1 round +1 round/level)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Sprites": {
+    "kind": "rule",
+    "tier": 4,
+    "sha256": [
+      "104fa4e8599ae30856fc457f3d03198bb7d852c37fb4e320e504a5bff10d6fb5"
+    ],
+    "gurps": {
+      "trait": "Spell: Sprites",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 196. FOR5 Elves of Evermeet (2e), PDF p. 67. School Conjuration/Summoning, Range 50 yards, Duration 6 rounds + 1 round/level, Save None."
+    ],
+    "omitted": [
+      "High Magic multi-target missile/swarm targeting beyond single-target burst"
+    ],
+    "rules": {
+      "Sprites": {
+        "time": "main",
+        "manual": true,
+        "cost": {
+          "sprites_slots": 1
+        },
+        "effects": [
+          {
+            "op": "energy",
+            "target": "other",
+            "value": "8d4",
+            "kind": "force",
+            "save": "ref",
+            "dc": 15,
+            "half": true
+          }
+        ]
+      }
+    },
+    "pools": {
+      "sprites_slots": {
+        "max": 1,
+        "reset": "day"
+      }
+    }
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Stone Walk": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "3bfe4a485e48eb6bc6e870ebfb61596e443ec3f63cfb9025337cb1400994898a"
+    ],
+    "record": {
+      "name": "Stone Walk",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "80",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Range 0, Duration 1 round + 1 round/level, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration",
+        "range_2e": "0",
+        "duration_2e": "1 round + 1 round/level",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Stone Walk",
+        "sha256": "3bfe4a485e48eb6bc6e870ebfb61596e443ec3f63cfb9025337cb1400994898a"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Stone Walk",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 197. Menzoberranzan Boxed Set (2e), PDF p. 80. School Alteration, Range 0, Duration 1 round + 1 round/level, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Stone Walk (Alteration, Range 0, Duration 1 round + 1 round/level)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Stop": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "b29e4884ad83aad23609f3208ed09ba9c44219a2a212d2ebd0c95da06e84cc9e"
+    ],
+    "record": {
+      "name": "Stop",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "55",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Range varies, Duration 4 rounds, Save Special) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration",
+        "range_2e": "varies",
+        "duration_2e": "4 rounds",
+        "save_2e": "Special",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Stop",
+        "sha256": "b29e4884ad83aad23609f3208ed09ba9c44219a2a212d2ebd0c95da06e84cc9e"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Stop",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 198. FOR2 Drow of the Underdark (2e), PDF p. 55. School Alteration, Range varies, Duration 4 rounds, Save Special."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Stop (Alteration, Range varies, Duration 4 rounds)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Summon Spider": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "74361879232c6c64e0ac4ab41be991020080d90d54ae35261bea3a06ab7f027b"
+    ],
+    "record": {
+      "name": "Summon Spider",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "56",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Summoning, Range varies, Duration varies, Save 6) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Summoning",
+        "range_2e": "varies",
+        "duration_2e": "varies",
+        "save_2e": "6",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Summon Spider",
+        "sha256": "74361879232c6c64e0ac4ab41be991020080d90d54ae35261bea3a06ab7f027b"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Summon Spider",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 199. FOR2 Drow of the Underdark (2e), PDF p. 56. School Summoning, Range varies, Duration varies, Save 6."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Summon Spider (Summoning, Range varies, Duration varies)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Undead Battlemight": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "50b3064c1c43112f33eb8928d123c16df980ca313add5a61f7ff0158e03f7f09"
+    ],
+    "record": {
+      "name": "Undead Battlemight",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "78",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Necromancy, Range Touch, Duration 1 round + round/level, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Necromancy",
+        "range_2e": "Touch",
+        "duration_2e": "1 round + round/level",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Undead Battlemight",
+        "sha256": "50b3064c1c43112f33eb8928d123c16df980ca313add5a61f7ff0158e03f7f09"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Undead Battlemight",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 200. Menzoberranzan Boxed Set (2e), PDF p. 78. School Necromancy, Range Touch, Duration 1 round + round/level, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Undead Battlemight (Necromancy, Range Touch, Duration 1 round + round/level)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Venom Bolt": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "10e4ebb18b49e377ea3945a59fd48141579081997194b3088d8ef033782b4b89"
+    ],
+    "record": {
+      "name": "Venom Bolt",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "70",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Evocation, Range 30 yards, Duration Instantaneous, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Evocation",
+        "range_2e": "30 yards",
+        "duration_2e": "Instantaneous",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Venom Bolt",
+        "sha256": "10e4ebb18b49e377ea3945a59fd48141579081997194b3088d8ef033782b4b89"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Venom Bolt",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 201. Menzoberranzan Boxed Set (2e), PDF p. 70. School Evocation, Range 30 yards, Duration Instantaneous, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Venom Bolt (Evocation, Range 30 yards, Duration Instantaneous)"
+    ]
+  },
+  "ad2e_spell|FOR2 Drow of the Underdark (2e)|Venom Immunity": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "866bb7d784c060454c12c2c1ddca291739da992112bda4fea9b39e6779a34525"
+    ],
+    "record": {
+      "name": "Venom Immunity",
+      "family": "ad2e_spell",
+      "book": "FOR2 Drow of the Underdark (2e)",
+      "page": "64",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Necromancy, Range Touch, Duration Special, Save 3) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Necromancy",
+        "range_2e": "Touch",
+        "duration_2e": "Special",
+        "save_2e": "3",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR2 Drow of the Underdark (2e)",
+        "name": "Venom Immunity",
+        "sha256": "866bb7d784c060454c12c2c1ddca291739da992112bda4fea9b39e6779a34525"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Venom Immunity",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 202. FOR2 Drow of the Underdark (2e), PDF p. 64. School Necromancy, Range Touch, Duration Special, Save 3."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Venom Immunity (Necromancy, Range Touch, Duration Special)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Web of Shadows": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "3d17bff3ce2abcf3010ed0d1ea0d1d47a6f4af9ac5ed2d924c72f5ba6165f23b"
+    ],
+    "record": {
+      "name": "Web of Shadows",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "61",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Conjuration/    Summoning, Range 40 yards, Duration 1 hour/level, Save Special) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Conjuration/    Summoning",
+        "range_2e": "40 yards",
+        "duration_2e": "1 hour/level",
+        "save_2e": "Special",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Web of Shadows",
+        "sha256": "3d17bff3ce2abcf3010ed0d1ea0d1d47a6f4af9ac5ed2d924c72f5ba6165f23b"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Web of Shadows",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 203. Menzoberranzan Boxed Set (2e), PDF p. 61. School Conjuration/    Summoning, Range 40 yards, Duration 1 hour/level, Save Special."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Web of Shadows (Conjuration/    Summoning, Range 40 yards, Duration 1 hour/level)"
+    ]
+  },
+  "ad2e_spell|Menzoberranzan Boxed Set (2e)|Wonderform": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "01d907173e97f695553370eb41f0e0d6b91478fa011ddddd6f90bf43e2593322"
+    ],
+    "record": {
+      "name": "Wonderform",
+      "family": "ad2e_spell",
+      "book": "Menzoberranzan Boxed Set (2e)",
+      "page": "72",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Alteration, Range 0, Duration Special, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Alteration",
+        "range_2e": "0",
+        "duration_2e": "Special",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Menzoberranzan Boxed Set (2e)",
+        "name": "Wonderform",
+        "sha256": "01d907173e97f695553370eb41f0e0d6b91478fa011ddddd6f90bf43e2593322"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Wonderform",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 204. Menzoberranzan Boxed Set (2e), PDF p. 72. School Alteration, Range 0, Duration Special, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Wonderform (Alteration, Range 0, Duration Special)"
+    ]
+  },
+  "ad2e_spell|FOR5 Elves of Evermeet (2e)|Wrath of the Just": {
+    "kind": "noncombat",
+    "tier": 2,
+    "sha256": [
+      "f5eead0e69a25c24724afc1535beff086f08f38816716be8ecbe3cec740ececd"
+    ],
+    "record": {
+      "name": "Wrath of the Just",
+      "family": "ad2e_spell",
+      "book": "FOR5 Elves of Evermeet (2e)",
+      "page": "70",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (High Magic, Range 1 mile/level, Duration Special, Save None) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "High Magic",
+        "range_2e": "1 mile/level",
+        "duration_2e": "Special",
+        "save_2e": "None",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "FOR5 Elves of Evermeet (2e)",
+        "name": "Wrath of the Just",
+        "sha256": "f5eead0e69a25c24724afc1535beff086f08f38816716be8ecbe3cec740ececd"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Wrath of the Just",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 205. FOR5 Elves of Evermeet (2e), PDF p. 70. School High Magic, Range 1 mile/level, Duration Special, Save None."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Wrath of the Just (High Magic, Range 1 mile/level, Duration Special)"
+    ]
+  },
+  "ad2e_spell|Ravenloft Campaign Setting (2e)|Zone of Deception": {
+    "kind": "noncombat",
+    "tier": 4,
+    "sha256": [
+      "0aeaa80735545abc6ef74ad2cd1e555a61f32175fb3671ba67909a5d3ff8448a"
+    ],
+    "record": {
+      "name": "Zone of Deception",
+      "family": "ad2e_spell",
+      "book": "Ravenloft Campaign Setting (2e)",
+      "page": "101",
+      "edition": "35",
+      "category": "utility",
+      "verdict": [
+        "AD&D 2e spell (Enchantment/Charm, Range 30 yards, Duration 1 round/level, Save Negates) converted to D&D 3.5e spellcasting."
+      ],
+      "fields": {
+        "school_2e": "Enchantment/Charm",
+        "range_2e": "30 yards",
+        "duration_2e": "1 round/level",
+        "save_2e": "Negates",
+        "ocr_fragment": false
+      },
+      "timing": {},
+      "effects": [],
+      "text": {
+        "export": "codex",
+        "family": "ad2e_spell",
+        "book": "Ravenloft Campaign Setting (2e)",
+        "name": "Zone of Deception",
+        "sha256": "0aeaa80735545abc6ef74ad2cd1e555a61f32175fb3671ba67909a5d3ff8448a"
+      }
+    },
+    "gurps": {
+      "trait": "Spell: Zone of Deception",
+      "points": 0,
+      "note": "GURPS Magic: spell effect (0 CP on sheet); cast via Thaumatology/Path/College skill."
+    },
+    "basis": [
+      "Other-editions queue rank 206. Ravenloft Campaign Setting (2e), PDF p. 101. School Enchantment/Charm, Range 30 yards, Duration 1 round/level, Save Negates."
+    ],
+    "omitted": [
+      "Full tactical spell resolution for Zone of Deception (Enchantment/Charm, Range 30 yards, Duration 1 round/level)"
+    ]
+  }
+}

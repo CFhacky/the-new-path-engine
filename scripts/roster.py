@@ -214,12 +214,13 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
             require(existing == field, "conflicting field " + label)
         for label, casting in reports[i].get("castings", {}).items():
             existing = x.setdefault("spells", {}).setdefault(label, deepcopy(casting))
-            require(existing == casting, "conflicting casting data " + label)
+            require(isinstance(existing, dict) and all(existing.get(key) == value for key, value in casting.items()),
+                    "conflicting casting data " + label)
         require(scoped or reports[i]["coverage"] != "scoped", "use --scoped for restricted sheets")
         require(
             not set(x)
             - set(
-                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers summoned_by dodge_override audible senses".split()
+                "flat_footed dodge_target living languages id team sheet position plane speed fly reach occupied_half disarm_profiles disarm_size counter_disarm arrival exit shared_hp shared_pools ranges standard opportunity perceived sight true_sight darkvision invisible mobility shadow_step tumble requires_ground spells regeneration regen_start fields sustain known lethal_bindings omitted_lethal_triggers summoned_by dodge_override audible senses thermal_signature".split()
             ),
             "unknown actor option",
         )
@@ -283,8 +284,9 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
         for k in ("sight", "true_sight", "darkvision", "shadow_step", "regeneration"):
             if k in x:
                 a.integer(x[k], 0)
-        if "audible" in x:
-            require(type(x["audible"]) is bool, "audible must be boolean")
+        for k in ("audible", "thermal_signature"):
+            if k in x:
+                require(type(x[k]) is bool, k + " must be boolean")
         if "senses" in x:
             sensing.validate_senses(x["senses"])
         if "occupied_half" in x:
@@ -334,6 +336,13 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
         for spec in x.get("spells", {}).values():
             a.integer(spec["level"], 0)
             a.integer(spec["concentration"])
+            if "armor_casting" in spec:
+                facts = spec["armor_casting"]
+                require(isinstance(facts, dict) and set(facts) == {"tradition", "somatic", "source"}
+                        and facts["tradition"] in ("arcane", "bard", "divine")
+                        and type(facts["somatic"]) is bool
+                        and isinstance(facts["source"], str) and bool(facts["source"].strip()),
+                        "invalid sourced armour spellcasting facts")
         for spec in x.get("fields", {}).values():
             require(all(v >= 0 for v in point(spec["half"])), "negative extent")
             a.integer(spec["rounds"], 1)
@@ -346,7 +355,7 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
             if "cl" in spec:
                 a.integer(spec["cl"], 0)
             for e in spec["effects"]:
-                a.validate_effect(e, reports[i]["card"].get("pools", {}))
+                a.validate_effect(e, reports[i]["card"].get("pools", {}), direct_cast=False)
         if "exit" in x:
             point(x["exit"])
         if "known" in x:
@@ -448,7 +457,12 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
                 cli.check_pair([reports[i], reports[j]], scoped)
     bonus = [a.initiative(x, u) for x, u in zip(reports, units)]
     rng = random.Random(f"{seed}/initiative")
-    rolls = [rng.randint(1, 20) for _ in actors]
+    rolls = [
+        max(rng.randint(1, 20), rng.randint(1, 20))
+        if any(m["stat"] == "initiative_roll_twice" and m["value"] > 0 for m in u["mods"])
+        else rng.randint(1, 20)
+        for u in units
+    ]
     order = sorted(
         range(n),
         key=lambda i: (
@@ -509,6 +523,113 @@ class Turn(a.Turn):
         for key, record in self.s.get("summons", {}).items():
             if record["state"] == "casting" or self.held(key):
                 self.d[self.ids.index(record["by"])].watch = []
+        for i, unit in enumerate(self.u):
+            boon = unit.get("weapon_boon", {})
+            if boon.get("until", 0) > self.round and boon.get("concentration") is not None:
+                self.d[i].watch = []
+
+    def weapon_boon_rider(self, i, rule, effect):
+        boon = self.u[i].get("weapon_boon")
+        if not boon or boon["until"] <= self.round or not self.alive(i) or self.helpless(i):
+            return None
+        forms = self.c[i].get("forms", {})
+        item = self.form(i).get("item")
+        if (boon["item"] != item or not rule.get("forms")
+                or any(forms[form].get("item") != item for form in rule["forms"])
+                or any(key in effect for key in ("spell", "touch", "damage_kind", "check_bonus"))):
+            return None
+        return {k: boon[k] for k in ("kind", "value", "hit_effect", "mind_affecting") if k in boon}
+
+    def weapon_boon_contact(self, i, j, effect):
+        """A Thunder Boon hit displaces its target along the incoming ground line."""
+        if not self.displace_ground(i, j, 5, {"thunder_push": 5}):
+            return False
+        reach = effect.get("max_range", math.inf) if effect.get("ranged") else self.people[i].get("reach", 5)
+        return self.distance(i) > reach
+
+    def displace_ground(self, i, j, feet, details):
+        """Push on the source–target ground line and apply genuine area entry."""
+        if not self.present(j):
+            return False
+        attacker, origin = self.people[i]["position"], self.people[j]["position"]
+        length = math.dist(attacker, origin)
+        event = dict(actor=i, target=j, origin=list(origin), **details)
+        if (not length or attacker[2] or origin[2] or not self.same_plane(i, j)
+                or any(k in self.u[j] for k in ("held_by", "holding", "entangled"))):
+            self.events.append(dict(event, reason="unresolved forced movement"))
+            return False
+        destination = [round(end + feet * (end - start) / length, 3) for start, end in zip(attacker, origin)]
+        try:
+            self.occupied_passages(j, origin, [destination], False)
+        except ValueError:
+            self.events.append(dict(event, reason="occupied forced route"))
+            return False
+        if not terrain.clear(self.zones, origin, destination, {"solid", "barrier"}) or any(
+            k != j and self.present(k) and self.same_plane(j, k) and self.people[k]["position"] == destination
+            for k in range(len(self.people))
+        ):
+            self.events.append(dict(event, reason="blocked forced route"))
+            return False
+        self.people[j]["position"] = destination
+        self.events.append(dict(event, destination=destination))
+        self.enter_areas(j, origin, destination)
+        return True
+
+    def telekinetic_knockback(self, i, j, spec):
+        if not self.present(j):
+            return
+        if spec["large_target_exception"] and "telekinetic knockback" in self.c[j].get("effect_immunities", []):
+            self.events.append(dict(actor=i, target=j, telekinetic_knockback="immune"))
+            return
+        metres = self.die(5)
+        if self.displace_ground(i, j, metres * 3.28, {"telekinetic_knockback": metres}):
+            self.u[j]["prone"] = True
+            self.events.append(dict(actor=j, prone=True, source="telekinetic knockback"))
+
+    def weapon_boon_maximum(self, j, event):
+        """Necrotic Boon uses this strike's settled damage against a distinct HP track."""
+        damage = event.get("damage_dealt", 0) + event.get("fury", {}).get("bonus_damage", 0)
+        if damage <= 0:
+            return
+        w = self.d[j]
+        before = w.max_hp
+        unit = self.u[j]
+        result = dict(damage=damage, before=before)
+        if self.people[j].get("shared_hp") or any(x.get("shared_hp") == self.ids[j] for x in self.people):
+            result["reason"] = "shared HP maximum"
+        elif event.get("nonlethal_damage"):
+            result["reason"] = "nonlethal damage"
+        elif damage >= min(before, before - unit.get("con_hp", 0)):
+            result["reason"] = "maximum would reach zero"
+        else:
+            w.max_hp -= damage
+            unit["permanent_hp_loss"] = unit.get("permanent_hp_loss", 0) + damage
+            result["after"] = w.max_hp
+        event["necrotic_boon"] = result
+
+    def maintain_weapon_boons(self):
+        for i, unit in enumerate(self.u):
+            boon = unit.get("weapon_boon")
+            if not boon:
+                continue
+            reason = None
+            if self.round >= boon["until"]:
+                reason = "duration"
+            elif boon["concentration"] is not None and (not self.alive(i) or self.helpless(i)):
+                reason = "incapacitated"
+            elif boon["concentration"] is not None:
+                for damage in getattr(self.d[i], "watch", []):
+                    dc = 10 + damage + boon["level"]
+                    skill_mod = self.skill_mod(i, "concentration")
+                    total = self.die(20) + boon["concentration"] + skill_mod
+                    event = dict(actor=i, concentration=total, dc=dc, maintained=boon["rule"])
+                    self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
+                    if total < dc:
+                        reason = "concentration"
+                        break
+            if reason:
+                del unit["weapon_boon"]
+                self.events.append(dict(actor=i, weapon_boon_ended=boon["rule"], reason=reason))
 
     def held(self, key):
         """A creature its caster is still concentrating on: active, within
@@ -681,13 +802,21 @@ class Turn(a.Turn):
     def outlined(self, j):
         return any(m["group"] == "faerie fire" for m in self.u[j]["mods"])
 
+    def optical_range(self, i, j):
+        """Light-enhancing optics see the scene, thermal optics see heat contrast."""
+        visible_light = self.best_mod(i, "optical_darkvision")
+        if not self.people[j].get("thermal_signature", a.living(self.c[j])):
+            return visible_light
+        return max(visible_light, self.best_mod(i, "optical_infravision"))
+
     def concealment(self, i, j):
         """The miss chance on i's strike at j. Total when located but unseen;
         else the highest of: 20 when an obscuring zone lies between them
         within 5 feet, j's concealment modifiers unless outlined (both
         ignored by an attacker that sees through them, ``sees_through``),
-        and 20 in shadowy terrain unless outlined. Concealment does not
-        stack (TemplePlus to_hit_processing.py:120-123, the highest)."""
+        and 20 in shadowy terrain unless outlined or ordinary shadows are
+        in range of the attacker's optics. Keep magical concealment.
+        Concealment does not stack (TemplePlus to_hit_processing.py:120-123)."""
         if not self.sees(i, j) and self.pinpointed(i, j):
             return 50  # total concealment: located but unseen (DMG 3.5 p.296)
         chance = 0
@@ -698,7 +827,13 @@ class Turn(a.Turn):
                 chance = max(chance, a.mod_concealment(self.u[j]["mods"]))
         if self.outlined(j):
             return chance
-        return max(chance, 20 if "shadowy" in terrain.tags(self.zones, self.people[j]["position"]) else 0)
+        tags = terrain.tags(self.zones, self.people[j]["position"])
+        optical_range = self.optical_range(i, j)
+        ignores_shadows = (
+            optical_range and "magical_darkness" not in tags
+            and math.dist(self.people[i]["position"], self.people[j]["position"]) <= optical_range
+        )
+        return max(chance, 20 if "shadowy" in tags and not ignores_shadows else 0)
 
     def sees_through(self, i, j):
         """i's true sight reaches j, or a seeing sense (blindsight) finds it:
@@ -876,7 +1011,7 @@ class Turn(a.Turn):
         self.s.setdefault("activity", {})[self.ids[i]] = dict(
             index=self.s["index"],
             feet=feet,
-            speed=self.travel(i).get("speed", x.get("speed", 0)),
+            speed=self.land_speed(i, self.travel(i), haste=False),
             combat=bool(fired),
             speaking=any(self.rules[i].get(n, {}).get("verbal") for n in fired),
             physical=bool(fired or feet),
@@ -885,6 +1020,16 @@ class Turn(a.Turn):
 
     def perceives(self, i, j):
         return self.sees(i, j) or self.pinpointed(i, j)
+
+    def declares_unaware(self, observer, attacker):
+        facts = self.people[observer]
+        identity = self.ids[attacker]
+        previous_fixes = self.s.get("fixes", {}).get(self.ids[observer], {})
+        return ("perceived" in facts and identity not in facts["perceived"]
+                and identity not in facts.get("known", [])
+                and identity not in previous_fixes
+                and not self.sense_locates(observer, attacker)
+                and not self.sense_sees(observer, attacker))
 
     def struck(self, i, j, event, effect):
         """An unseen attacker's hit reveals it to the creature struck.
@@ -910,7 +1055,10 @@ class Turn(a.Turn):
             self.events.append(dict(actor=j, sensed=self.ids[i], located=False,
                                     source=SENSING_SOURCE))
 
-    def sees(self, i, j):
+    def sees_unsettling_source(self, j, source):
+        return not 0 <= source < len(self.people) or self.sees(j, source, visual_only=True)
+
+    def sees(self, i, j, *, visual_only=False):
         if i == j:
             return True
         if not self.same_plane(i, j):
@@ -918,12 +1066,13 @@ class Turn(a.Turn):
         hidden = bool(self.people[j].get("invisible") or self.mod(j, "invisible"))
         if self.ids[j] not in self.people[i].get("perceived", self.ids):
             return False
-        if self.sense_sees(i, j):
+        if not visual_only and self.sense_sees(i, j):
             return True
         return terrain.visible(
             self.zones,
             self.people[i],
             dict(self.people[j], invisible=hidden and not self.outlined(j)),
+            self.optical_range(i, j),
         )
 
     def enemies(self, i):
@@ -955,6 +1104,11 @@ class Turn(a.Turn):
         if not self.same_plane(i, self.other(i)):
             return math.inf
         return math.dist(self.people[i]["position"], self.people[self.other(i)]["position"])
+
+    def pair_distance(self, i, j):
+        if not self.same_plane(i, j):
+            return math.inf
+        return math.dist(self.people[i]["position"], self.people[j]["position"])
 
     def target_engaged_in_melee(self, i, j):
         return any(
@@ -1133,13 +1287,16 @@ class Turn(a.Turn):
             getattr(self, "moved", False)
             and i == self.i
             and r["time"] == "main"
+            and name != getattr(self, "charge_attack", None)
             and name not in x.get("standard", [])
         ):
             return self.reject("movement restriction")
         if self.dream_rounds(i, j) >= 3 and any(e["op"] == "dream_call" for e in r["effects"]):
             return self.reject("dream limit")
         if i == self.i and r["time"] == "main" and self.d[i].nonlethal_condition() == "staggered":
-            if getattr(self, "moved", False) or name not in x.get("standard", []):
+            if name != getattr(self, "charge_attack", None) and (
+                getattr(self, "moved", False) or name not in x.get("standard", [])
+            ):
                 return self.reject("staggered: one move or standard action")
         if getattr(self, "moved", False) and i == self.i and r.get("lock_prepared"):
             return self.reject("moved before recovery")
@@ -1152,7 +1309,7 @@ class Turn(a.Turn):
                 return self.reject("cone requires a nonzero direction")
             if e.get("line") and self.people[j]["position"] == x["position"]:
                 return self.reject("line requires a nonzero direction")
-            if e["op"] in ("energy", "area") and "max_range" in e and (
+            if e["op"] in ("energy", "area", "test", "native_check", "quick_contest") and "max_range" in e and (
                 dist > e["max_range"] or not terrain.clear(
                     self.zones, x["position"], self.people[j]["position"], {"solid", "barrier"}
                 )
@@ -1187,13 +1344,46 @@ class Turn(a.Turn):
         x = self.people[i]
         travel = dict(x.get("mobility", {}).get(self.u[i].get("form"), {}))
         speeds = [m["value"] for m in self.u[i]["mods"] if m["stat"] == "flight"]
-        travel["fly"] = max([travel.get("fly", x.get("fly", 0)), *speeds])
+        travel["fly"] = a.fly_speed(max([travel.get("fly", x.get("fly", 0)), *speeds]),
+                                    self.u[i]["mods"])
         return travel
+
+    def land_speed(self, i, travel, haste=True):
+        """The land speed after "speed" modifiers and haste (abilities.SPEED_MOD)."""
+        x = self.people[i]
+        return a.land_speed(travel.get("speed", x.get("speed", 0)), self.u[i]["mods"], haste)
 
     def expire(self, i, at):
         flying = self.travel(i)["fly"]
         super().expire(i, at)
         self.check_landing(i, flying)
+
+    def catfall_distance(self, i):
+        mode = self.mod(i, "catfall")
+        disabled = self.disabled(i)
+        if not mode or (mode == 1 and disabled):
+            return 0
+        dex = a.score_modifier(a.effective_score(self.c[i], self.u[i]["mods"], "dex"))
+        # FFG's Agility Bonus is its tens digit. A target-system modifier of
+        # zero anchors the 30s characteristic band.
+        agility_bonus = max(0, dex + 3)
+        reduction = round(agility_bonus / 0.3048) if mode >= 2 else 0
+        record = dict(actor=i, catfall=mode, automatic=reduction)
+        if mode == 1:
+            roll = self.die(20)
+            total = roll + dex + self.check_mod(i, "dex")
+            degrees = max(0, min(10, 1 + (total - 15) // 2))
+            reduction = round(agility_bonus * degrees / 0.3048)
+            record.update(roll=roll, total=total, dc=15, degrees=degrees)
+        elif not disabled:
+            tumble = self.people[i].get("tumble", sheet_tumble(self.c[i]))
+            if tumble is not None:
+                roll = self.die(20)
+                total = roll + tumble + self.skill_mod(i, "tumble") + 2
+                reduction += 10 if total >= 15 else 0
+                record.update(roll=roll, total=total, dc=15, tumble=True)
+        self.events.append(dict(record, reduction=reduction))
+        return reduction
 
     def check_landing(self, i, flying):
         origin = self.people[i]["position"]
@@ -1209,9 +1399,10 @@ class Turn(a.Turn):
             if "wall_contact" in terrain.tags(self.zones, origin) and not self.disabled(i)
             else 0
         )
-        effective = max(0, origin[2] - slow)
-        dice = min(20, int(effective // 10))
         policy = self.s.get("fall_policy")
+        catfall = 0 if policy == "safe" else self.catfall_distance(i)
+        effective = max(0, origin[2] - slow - catfall)
+        dice = min(20, int(effective // 10))
         require(
             not dice or policy in ("physical_d6", "safe"),
             "flight lost aloft; select scenario fall_policy physical_d6 or safe",
@@ -1230,6 +1421,68 @@ class Turn(a.Turn):
         )
         if dice and policy == "physical_d6":
             self.effect(i, dict(op="energy", kind="physical", value=f"{dice}d6"))
+
+    def charge_rule(self, i, name):
+        """The single ordinary melee rule whose first strike can end a charge."""
+        rule = self.rules[i].get(name, {}) if isinstance(name, str) else {}
+        effects = rule.get("effects", [])
+        return (
+            rule.get("time") == "main" and len(effects) == 1
+            and effects[0].get("op") == "profile" and not effects[0].get("ranged")
+            and type(effects[0].get("accuracy")) is int
+            and not effects[0].get("paid_slot")
+            and not any(rule.get(key) for key in ("cost", "prepared", "manual", "full_round"))
+            and rule.get("seconds", 1) == 1 and "casting" not in self.u[i]
+        )
+
+    def charge_route(self, i, plan):
+        """Validate a ground charge before spending movement or rolling dice (SRD Charge)."""
+        require(
+            plan["charge"] is True and "move" in plan
+            and not set(plan) & {"path", "toward", "stride", "shadow", "withdraw", "tumble",
+                                 "form", "retrieve", "exit", "ready", "expertise", "note_scent"},
+            "charge needs one straight move and a melee attack",
+        )
+        main = plan.get("main")
+        require(self.charge_rule(i, main), "charge requires an ordinary melee attack")
+        target = plan.get("target")
+        require(target in self.ids, "charge requires a visible enemy")
+        j = self.ids.index(target)
+        require(j in self.enemies(i) and self.sees(i, j), "charge requires a visible enemy")
+        origin = self.people[i]["position"]
+        dest = point(plan["move"])
+        goal = self.people[j]["position"]
+        reach = self.people[i].get("reach", 5)
+        gap = math.dist(origin, goal)
+        distance = gap - reach
+        require(
+            not any(p[2] for p in (origin, dest, goal)) and distance >= 10 - 1e-9
+            and abs(math.dist(origin, dest) - distance) <= 1e-6
+            and abs(math.dist(dest, goal) - reach) <= 1e-6,
+            "charge must move at least 10 feet to the nearest space in reach",
+        )
+        require(
+            "entangled" not in self.u[i] and not any("Leg" in limb for limb in self.d[i].crippled)
+            and terrain.clear(self.zones, origin, dest, {"solid", "barrier", "rough", "solid_fog"}),
+            "charge path is obstructed",
+        )
+        for k, person in enumerate(self.people):
+            if k in (i, j) or not self.alive(k) or not self.same_plane(i, k):
+                continue
+            centre = person["position"]
+            require(
+                math.dist(origin, centre) + math.dist(centre, dest) > distance + 1e-6,
+                "charge path is occupied",
+            )
+            half = person.get("occupied_half")
+            if half:
+                box = dict(min=[c - h for c, h in zip(centre, half)],
+                           max=[c + h for c, h in zip(centre, half)])
+                span = terrain.interval(origin, dest, box)
+                require(not span or span[0] == span[1], "charge path is occupied")
+        self.charge_attack = main
+        self.effect(i, dict(op="mod", stat="ac", value=-2, until="start", group="charge.ac"))
+        self.events.append(dict(actor=i, charge=target, attack_bonus=2 + self.mod(i, "charge_accuracy")))
 
     def prepare_action(self, plan):
         i = self.i
@@ -1272,9 +1525,7 @@ class Turn(a.Turn):
                 not a.immobile(self.u[i]) and "holding" not in self.u[i] and not self.moved,
                 "movement unavailable",
             )
-            speed = travel.get("speed", x.get("speed", 0))
-            if any(m["group"] == "haste.extra" for m in self.u[i]["mods"]):
-                speed += min(speed, 30)
+            speed = self.land_speed(i, travel)
             fly = travel.get("fly", x.get("fly", 0))
             if "entangled" in self.u[i]:
                 # SRD Entangled: half speed.
@@ -1338,6 +1589,9 @@ class Turn(a.Turn):
             tumble = plan.get("tumble", False)
             require(type(withdraw) is bool and type(tumble) is bool, "movement mode flag")
             require(not (withdraw and tumble), "choose withdrawal or Tumble")
+            charge = "charge" in plan
+            if charge:
+                self.charge_route(i, plan)
             if withdraw or tumble:
                 require(self.d[i].nonlethal_condition() != "staggered", "staggered: full-round movement")
                 require(not stride and "form" not in plan, "full-round movement conflict")
@@ -1370,16 +1624,25 @@ class Turn(a.Turn):
             )
             priority = {self.ids.index(name): rank for rank, name in enumerate(order)}
             accelerated = plan.get("accelerated_tumble", False)
-            limit = 2 if withdraw else 1 + bool(stride)
+            limit = 2 if withdraw or charge else 1 + bool(stride)
+            if charge and self.d[i].nonlethal_condition() == "staggered":
+                limit = 1
             if tumble:
                 limit = 1 if accelerated else 0.5
             for segment, dest in enumerate(route):
                 point(dest)
                 prev = x["position"]
+                for m in self.u[i]["mods"]:
+                    source = m["value"]
+                    if (m["stat"] != "frightened_source" or source == i or not 0 <= source < len(self.people)
+                            or not self.present(source) or not self.same_plane(i, source)):
+                        continue
+                    fear_at = self.people[source]["position"]
+                    towards = sum((a - f) * (b - a) for a, b, f in zip(prev, dest, fear_at)) < -1e-9
+                    require(not towards, "frightened creature cannot move closer to its source")
                 mode = "fly" if dest[2] or prev[2] else "speed"
-                speed = travel.get(mode, x.get(mode, 0))
-                if mode == "speed" and any(m["group"] == "haste.extra" for m in self.u[i]["mods"]):
-                    speed += min(speed, 30)
+                speed = (self.land_speed(i, travel) if mode == "speed"
+                         else travel.get(mode, x.get(mode, 0)))
                 if "entangled" in self.u[i]:
                     speed = speed / 2
                 speed = self.fogbound(prev, speed)
@@ -1422,7 +1685,9 @@ class Turn(a.Turn):
                 distance > 5 and (not stride or budget > 1 + 1e-10)
             )
             self.moved = spent
-            if spent:
+            if charge:
+                spent = False
+            elif spent:
                 standard = x.get("standard", [])
                 if withdraw or tumble:
                     spent = True
@@ -1810,6 +2075,16 @@ class Turn(a.Turn):
 
     def begin_effects(self, i, name):
         x = self.people[i]
+        card = self.c[i]
+        chance = card.get("armor_spell_failure", 0)
+        casting = x.get("spells", {}).get(name, {}).get("armor_casting", {})
+        if (chance and casting.get("somatic") and casting["tradition"] != "divine"
+                and not (casting["tradition"] == "bard" and card.get("armor_category") == "light")):
+            roll = self.die(100)
+            failed = roll <= chance
+            self.events.append(dict(actor=i, spell_failure=name, chance=chance, roll=roll, failed=failed))
+            if failed:
+                return False
         if self.breaks_concealment(i, name):
             self.end_ordinary_invisibility(i, name)
         spec = x.get("sustain", {}).get(name)
@@ -1829,6 +2104,11 @@ class Turn(a.Turn):
                 )
         field = x.get("fields", {}).get(name)
         if field:
+            if name == "Darkness" and "magical_darkness" not in field["tags"] and any(
+                self.mod(k, "optical_darkvision") or self.mod(k, "optical_infravision")
+                for k in range(len(self.u))
+            ):
+                field = dict(field, tags=[*field["tags"], "magical_darkness"])
             self.lay_zone(i, self.other(i) if field.get("target") else i, field)
         return True
 
@@ -2131,11 +2411,13 @@ class Turn(a.Turn):
     @event_trace.traced
     def run(self, plan):
         self.moved = False
+        self.charge_attack = None
         plan = dict(plan)
         require(
             not set(plan)
             - {
                 "toward",
+                "charge",
                 "stride",
                 "path",
                 "retrieve",
@@ -2158,13 +2440,17 @@ class Turn(a.Turn):
                 "accelerated_tumble",
                 "drop_item",
                 "note_scent",
+                "escape_snare",
             },
             "unknown declaration",
         )
         i = self.i
         self.complete_summons(i)
         require(self.present(i) or not plan, "absent actor cannot declare actions")
-        main = plan.get("main")
+        require("charge" not in plan or "move" in plan, "charge requires a move")
+        main = plan.get("main", "auto")
+        if main == "auto":
+            main = self.u[i].get("casting", {}).get("rule")
         if isinstance(main, str) and self.rules[i].get(main, {}).get("full_round"):
             require(
                 not set(plan) & {"move", "stride", "toward", "path", "shadow", "exit", "retrieve"},
@@ -2247,6 +2533,7 @@ class Turn(a.Turn):
         if self.sensing_active():
             self.record_activity(i, log)
         with a.f.using_dice(self.die):
+            self.maintain_weapon_boons()
             self.casting_concentration()
         if self.timeline:
             held = self.s["held"].get(self.ids[i])
@@ -2366,6 +2653,22 @@ class Turn(a.Turn):
             self.disarm_contest(defender, attacker, self.disarm_feat(defender), counter=True)
 
     def effect(self, i, e):
+        if e["op"] == "weapon_boon":
+            name = e.get("_rule")
+            require(isinstance(name, str) and bool(name.strip()), "a weapon boon must be cast directly")
+            form = self.form(i)
+            item = form.get("item")
+            require(item and form.get("item_source"), "weapon boon requires a sourced equipped weapon")
+            self.u[i]["weapon_boon"] = dict(item=item, rule=name, until=self.round + e["rounds"],
+                                           kind=e["kind"], value=e["value"], level=e["level"],
+                                           concentration=e["concentration"])
+            for label in ("hit_effect", "mind_affecting"):
+                if label in e:
+                    self.u[i]["weapon_boon"][label] = e[label]
+            if e["concentration"] is not None:
+                self.d[i].watch = []
+            self.events.append(dict(actor=i, weapon_boon=name, item=item, kind=e["kind"], value=e["value"]))
+            return
         if e["op"] == "summon":
             self.summon(i, e)
             return
@@ -2386,15 +2689,23 @@ class Turn(a.Turn):
         if e["op"] == "area":
             self.area(i, e)
             return
-        if e["op"] == "energy" and "radius" in e:
+        if e["op"] in ("energy", "frighten") and "radius" in e:
             primary = self.other(i)
-            center = self.people[primary if e.get("center") == "other" else i]["position"]
+            frightening = e["op"] == "frighten"
+            center = self.people[primary if frightening or e.get("center") == "other" else i]["position"]
             old = getattr(self, "pair", None)
+            blast = e.get("weapon_blast")
+            if blast or frightening:
+                # Contact bursts can reach allies as well as opponents.
+                candidates = [j for j in self.s["order"] if self.present(j) and self.same_plane(i, j)]
+            else:
+                candidates = self.enemies(i)
             targets = sorted(
-                self.enemies(i),
+                candidates,
                 key=lambda j: (j != primary, math.dist(center, self.people[j]["position"])),
             )
             count = 0
+            shared = None
             try:
                 for j in targets:
                     pos = self.people[j]["position"]
@@ -2402,10 +2713,22 @@ class Turn(a.Turn):
                         self.zones, center, pos, {"solid", "barrier"}
                     ):
                         continue
+                    if blast and self.force_field_miss(i, j, ranged=True):
+                        continue
                     self.pair = {i: j, j: i}
+                    if frightening:
+                        self.frighten(i, j, e["dc"])
+                        continue
                     sub = dict(e)
                     sub.pop("radius")
-                    if j != primary:
+                    sub.pop("weapon_blast", None)
+                    if blast == "shared":
+                        if shared is None:
+                            shared = a.effect_value(e)
+                        sub["value"] = shared
+                        sub.pop("empower", None)
+                        sub.pop("maximize", None)
+                    elif j != primary:
                         sub["value"] = e.get("secondary", e["value"])
                     super().effect(i, sub)
                     count += 1
@@ -2417,6 +2740,21 @@ class Turn(a.Turn):
         super().effect(i, e)
         if e["op"] == "dream_call":
             self.u[i]["dreams"][self.ids[self.other(i)]] = self.u[i]["dream"]
+
+    def frighten(self, i, j, dc):
+        card = self.c[j]
+        if (set(card.get("effect_immunities", ())) & {"fear", "frightened", "mind_affecting"}
+                or card.get("type", {}).get("type") in ("undead", "construct", "ooze", "plant", "vermin")):
+            self.events.append(dict(actor=j, immune="fear"))
+            return
+        if self.save(j, "will", dc, ("fear",)):
+            return
+        group = f"frightened.{i}"
+        unit = self.u[j]
+        unit["mods"] = [m for m in unit["mods"] if m["group"] != group]
+        expiry = a.mod_expiry(unit["turns"], 1, "end", False)
+        unit["mods"].append(dict(stat="frightened_source", value=i, group=group, until="end", expiry=expiry))
+        self.events.append(dict(actor=i, frightened=j, expires_at_own_turn_end=expiry))
 
     def lethal_trigger(self, j):
         available = [
@@ -2470,7 +2808,7 @@ class Turn(a.Turn):
                 saved = self.save(k, binding["save"], binding["dc"])
                 evade = False
                 halve = saved
-                if binding["success"] == "half" and binding["save"] == "ref" and not self.helpless(k):
+                if binding["success"] == "half" and binding["save"] == "ref" and not self.evasion_blocked(k):
                     improved = self.mod(k, "improved_evasion") > 0
                     evade = saved and (improved or self.mod(k, "evasion") > 0)
                     halve = saved or improved

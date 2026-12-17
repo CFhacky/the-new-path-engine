@@ -359,6 +359,10 @@ The following pass moved composed ability source hashes into sheet inputs and ch
 
 ## Next executable work
 
+The [corpus translation continuation](CORPUS_TRANSLATION.md) records the
+seven saved worklists, recoverable conversion records, and source verification
+for the batch conversion work.
+
 1. Basic visibility and flight expiry now work in roster combat. Check the dated activation and concentration sources for Cloak of Shadows and One with Shadows. Independently test target loss, movement, expiry, true sight, Faerie Fire and Ready interruption with generic fixtures. Extend landing to elevated surfaces and automatic descent planning. Preserve source uncertainty.
 2. Audit every feature against dated sheets. Track grant, compilation, prerequisites, legal windows, actual use and effect independently. Make missing mechanics explicit in generated reports. Test manual options in constructed scenarios. Never enable a power merely to raise its use count.
 3. Expand the tactical environment. Test caster movement, expiring flight, awareness, sustained effects and resource sharing. Compare alternative policies on fresh seeds. Preserve private observations. Reproduce decision counts and investigate every unexplained divergence.
