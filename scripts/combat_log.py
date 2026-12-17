@@ -498,7 +498,10 @@ def line(trace, entry, bound=None):
         return f"{name(trace, e.get('actor'))}'s {e['cancelled']} is lost{why}"
     if "sr" in e and "roll" in e:
         pen = f"+{e['penetration']} (spell penetration)" if e.get("penetration") else ""
-        return f"Spell resistance {e['sr']}: caster level check {e['roll']}+{e.get('cl')}{pen}"
+        verdict = {True: ": resisted", False: ": overcome"}.get(e.get("resisted"), "")
+        return f"Spell resistance {e['sr']}: caster level check {e['roll']}+{e.get('cl')}{pen}{verdict}"
+    if "temp_hp_absorbed" in e:
+        return f"{name(trace, e.get('actor'))}'s temporary hit points absorb {e['temp_hp_absorbed']} damage"
     keys = [k for k in e if k not in ("actor",)]
     return f"{name(trace, e.get('actor'))}: " + ", ".join(f"{k} {e[k]}" for k in keys[:3])
 

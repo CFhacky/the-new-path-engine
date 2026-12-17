@@ -285,7 +285,7 @@ def sample_params(family, entry):
     base = dict(attack=2, dice="1d8", bonus=1, critical=19, multiplier=2, level=level,
                 str=1, dex=0, con=1, int=0, wis=0, cha=-1, ranged=2, jump=5, sense_motive=5,
                 concentration=level + 3, essentia=1, key=3, truespeak=level + 10, dc=13, speed=30,
-                ability="str")
+                ability="str", hd=level)
     return {k: base[k] for k in entry["params"] + ["concentration"] if k in base}
 
 

@@ -49,6 +49,11 @@ PRIVATE = [
     "aasimar-ad2e hobgoblin",
     # A feat that changes initiative: the opening order must follow it.
     "codex-feat-superior-initiative hobgoblin",
+    # Temporary hit points take a bite first (the "absorb" line), and a melee
+    # touch spell is stopped by spell resistance another spell granted.
+    "codex-vigor owlbear",
+    "codex-spell-vampiric-touch owlbear",
+    "codex-spell-shocking-grasp codex-spell-spell-resistance",
 ]
 # ``+`` additions and ``@`` summons, two seeds each. Most additions convert
 # from the private Codex export; a case whose files are absent is skipped.

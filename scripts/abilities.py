@@ -372,6 +372,9 @@ MODS = {
     # encounter rolls initiative (initiative()); initial effects only.
     "initiative",
     "dr",
+    # SR_MOD and TEMP_HP (notes below).
+    "sr",
+    "temp_hp",
     # DR_BYPASS: the wielder's enhancement for overcoming DR ("overcome.<p>"
     # modifiers are read through modifier_stat).
     "enhancement",
@@ -425,6 +428,59 @@ MODS = {
 # features into one DR per location (gcs_gurps). An optional
 # "dr_bypass" label names what overcomes it (DR_BYPASS below); the label is
 # kept on the unit's modifier record.
+# SR_MOD: {op: "mod", stat: "sr", value: N} changes its holder's spell
+# resistance for the modifier's duration. A positive N grants SR N (Spell
+# Resistance, a mantle of spell resistance). Spell resistance does not stack,
+# it overlaps: the holder's SR is the highest of its card's "sr" and its
+# positive "sr" modifiers, whatever their bonus types (Epic Level Handbook,
+# Greater Spell Resistance: the SR granted "does not stack, but overlaps
+# with" other spell resistance; OpenTemple puts every source into one bonus
+# list as bonus type 36, where only the highest counts:
+# vendor/opentemple/Core/Systems/D20/Conditions/CommonConditionCallbacks.cs
+# SpellResistanceMod_Callback, SpellEffectCallbacks2.cs
+# SpellResistanceMod_spSpellResistance_Callback). A negative N lowers it
+# (Spell Vulnerability, a shattermantle weapon): the reductions add up
+# ("stack": true keeps several from one source) and come off that highest
+# value, never below 0. Every caster level check against SR (an effect's
+# "sr", a touch attack's "ray_cl", a sustained spell) and
+# inspect_resistance read it (Turn.sr).
+# TEMP_HP: {op: "mod", stat: "temp_hp", value: N or dice} gives its holder N
+# temporary hit points for the modifier's duration (False Life, Righteous
+# Fury, an amulet of tears). Lethal damage comes off them before hit points:
+# OpenTemple's Temporary_Hit_Points condition (vendor/opentemple/Core/
+# Systems/D20/Conditions/StatusEffects.cs:240-249, ApplyTemporaryHitpoints
+# :3219-3259) takes each packet's final damage off its pool, lowers the pool
+# by it and passes on only what the pool could not hold; a spent pool is
+# removed (SIG_Temporary_Hit_Points_Removed). Temporary hit points do not
+# stack with each other, they overlap (Magic Item Compendium, Mindfeeder:
+# "As with temporary hit points, temporary power points do not stack with
+# each other; they overlap ... the wielder gains only the higher of the two
+# values"): the holder has the highest of its pools, a packet takes up to
+# that much, and every pool loses what was taken. A new pool replaces a
+# smaller one of its group and leaves a larger one standing. Healing does
+# not refill a pool, and a pool that runs out its duration takes no hit
+# points with it. Damage a pool takes is still damage dealt (SRD 3.5
+# Concentration: "DC 10 + damage dealt"; Disarm: "If the defender's attack of
+# opportunity deals any damage, your disarm attempt fails"): the
+# Concentration checks (an attack of opportunity or readied action against a
+# caster, a multi-round casting, a summoning, a held weapon boon) and an
+# interrupted disarm count it (Turn.soaked). A pool is never below 1 point:
+# dice whose lowest roll is under 1 ("1d4-6") are refused. Nonlethal damage
+# reaches the holder's nonlethal total untouched. Turn.absorb.
+# DRAIN_TEMP_HP: a profile's {"drain_temp_hp": {"turns": N, "group": G,
+# "over": K}} gives the attacker temporary hit points equal to the hit points
+# a damaging strike took from its target, as a TEMP_HP pool of group G for N
+# of its turns (SRD 3.5 Vampiric Touch: "You gain temporary hit points equal
+# to the damage you deal ... The temporary hit points disappear 1 hour
+# later"). "over" caps the gain at the target's hit points before the strike
+# plus K ("you can't gain more than the subject's current hit points +10,
+# which is enough to kill the subject"). Damage the target's own temporary
+# hit points took is damage dealt too, and those points are part of its
+# current hit points: the gain is the hit points lost plus the points its
+# pools absorbed, at most its hit points and highest pool before the strike
+# plus K. (OpenTemple's script, vendor/opentemple/Scripts/Spells/
+# VampiricTouch.cs:44-52, compares hit points only, so there a target's
+# temporary hit points give the caster nothing; the row's text governs.)
 # DR_BYPASS (owner ruling 2026-12-09, "each system's own rule"). D&D 3.5: a
 # DR's label is "—" (nothing overcomes it) or alternatives joined by "or",
 # each a property or several joined by "and" (SRD 3.5 Damage Reduction:
@@ -1372,6 +1428,7 @@ EXTRA = {
         "aligned_dice",
         "extra_dice",
         "ray_cl",
+        "drain_temp_hp",
         "damage_kind",
         "cutting_wound",
         "nonlethal_packets",
@@ -2308,6 +2365,15 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
                     "force field modifiers require a group")
         if e["stat"].startswith("resist."):
             integer(e["value"], 0)
+        if e["stat"] == "sr":
+            require(integer(e["value"]) != 0, "a spell resistance modifier grants or lowers SR")
+        if e["stat"] == "temp_hp":
+            # The lowest roll of "NdS+K" is N+K: a pool is at least 1 point.
+            pool = e["value"]
+            if isinstance(pool, str):
+                dice = DICE.fullmatch(pool)
+                pool = int(dice[1]) + int(dice[3] or 0) if dice else 0
+            require(pool >= 1 and not e.get("stack"), "temporary hit points are a positive pool")
         if "dr_bypass" in e:
             require(e["stat"] == "dr" and isinstance(e["dr_bypass"], str)
                     and bool(e["dr_bypass"].strip()), "invalid DR bypass label")
@@ -2469,12 +2535,18 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         if "cutting_wound" in e:
             require(e["cutting_wound"] is True and "damage_kind" not in e and "ray_cl" not in e,
                     "cutting wounds require a physical weapon packet")
+        if "drain_temp_hp" in e:
+            drain = e["drain_temp_hp"]
+            require(isinstance(drain, dict) and set(drain) <= {"turns", "group", "over"}
+                    and isinstance(drain.get("group"), str) and bool(drain["group"].strip()),
+                    "invalid temporary hit point drain")
+            integer(drain["turns"], 1)
+            integer(drain.get("over", 0), 0)
         if "ray_cl" in e:
+            # A touch spell's caster level against the target's SR: a ray
+            # (ranged touch) or a melee touch spell (Shocking Grasp).
             integer(e["ray_cl"], 1)
-            require(
-                e.get("ranged") and e.get("touch") and not e.get("deflectable"),
-                "ray needs ranged touch",
-            )
+            require(e.get("touch") and not e.get("deflectable"), "a spell's SR check needs a touch attack")
         if "point_blank" in e:
             require(e.get("ranged") and type(e["point_blank"]) is bool, "ranged bonus only")
         if "shoot_into_melee" in e:
@@ -3603,6 +3675,9 @@ class Turn:
         self.d = [f.Defender(**x["native"]) for x in self.u]
         self.events = []
         self.dice = []
+        # TEMP_HP: the points each unit's temporary hit points absorbed this
+        # step, for the measures of damage dealt that compare hit points.
+        self.soaked = [0] * len(self.u)
         self.depth = 0
         self.swift = False
         self.lock = False
@@ -3627,6 +3702,35 @@ class Turn:
     def best_mod(self, i, stat):
         """One equipment benefit at its highest active value."""
         return max((m["value"] for m in self.u[i]["mods"] if m["stat"] == stat), default=0)
+
+    def sr(self, j):
+        """j's spell resistance (SR_MOD): the highest of its card's and its
+        positive "sr" modifiers, less its negative ones, never below 0."""
+        values = [m["value"] for m in self.u[j]["mods"] if m["stat"] == "sr"]
+        best = max([self.c[j].get("sr", 0)] + [v for v in values if v > 0])
+        return max(0, best + sum(v for v in values if v < 0))
+
+    def temp_hp(self, j):
+        """j's temporary hit points (TEMP_HP): its highest pool."""
+        return max([0] + [m["value"] for m in self.u[j]["mods"] if m["stat"] == "temp_hp"])
+
+    def absorb(self, j, amount):
+        """Lethal damage to j less what its temporary hit points take
+        (TEMP_HP): up to its highest "temp_hp" pool, taken off every pool, a
+        spent pool removed. Records the points absorbed as an event and in
+        self.soaked; a casting under way counts them as damage dealt to its
+        caster."""
+        pools = [m for m in self.u[j]["mods"] if m["stat"] == "temp_hp"]
+        absorbed = max(0, min([amount, self.temp_hp(j)]))
+        for m in pools:
+            m["value"] = max(0, m["value"] - absorbed)
+        if absorbed:
+            self.soaked[j] += absorbed
+            self.u[j]["mods"] = [m for m in self.u[j]["mods"] if m["stat"] != "temp_hp" or m["value"] > 0]
+            self.events.append(dict(actor=j, temp_hp_absorbed=absorbed))
+            if "casting" in self.u[j]:
+                self.u[j]["casting"]["hp"] += absorbed
+        return amount - absorbed
 
     def resistance(self, j, kind):
         """j's resistance to one damage kind, plus its sourced half-damage rule."""
@@ -4593,6 +4697,7 @@ class Turn:
             return
         if op == "inspect_resistance":
             known = knowledge(self.c[j], self.form(j), d.critical_immune, self.mod(j, "sovereignty"))
+            known["sr"] = self.sr(j)
             self.u[i].setdefault("assessed", {})[str(j)] = known
             self.events.append(dict(actor=i, assessed=j, private_to=i, knowledge=known))
             return
@@ -4676,7 +4781,7 @@ class Turn:
             x = f.roll_d20()
             if self.mod(i, "sovereignty"):
                 x = max(x, f.roll_d20())
-            sr = self.c[j].get("sr", 0)
+            sr = self.sr(j)
             penetration = self.spell_mod(i, e, "spell_penetration")
             event = dict(sr=sr, roll=x, cl=e["cl"])
             self.events.append(dict(event, penetration=penetration) if penetration else event)
@@ -4730,7 +4835,7 @@ class Turn:
             if self.mod(j, "sovereignty") and e["kind"] not in ("radiant", "force", "divine"):
                 resistance = "immune"
             value = f.typed_damage(value, resistance)
-            d.take_packet(value)
+            d.take_packet(self.absorb(j, value))
             self.survive(j)
             if value and j != i:
                 self.s["score"][i] += 1
@@ -4826,7 +4931,10 @@ class Turn:
             if op == "mod" and not e.get("_stand_in"):
                 check_ability_mod(self.c[j], e["stat"])
             if not e.get("stack"):
-                u["mods"] = [m for m in u["mods"] if m["group"] != group]
+                # TEMP_HP: pools overlap, so a larger pool of the group stays.
+                pool = op == "mod" and e["stat"] == "temp_hp"
+                u["mods"] = [m for m in u["mods"] if m["group"] != group
+                             or pool and m["stat"] == "temp_hp" and m["value"] > value]
             if op == "mod":
                 until = e.get("until", "start")
                 expiry = mod_expiry(u["turns"], e.get("turns", 1), until, j == self.i)
@@ -5336,6 +5444,8 @@ class Turn:
                 self.u[i]["committed"] = True
             if self.done() or self.disabled(i) or not self.present(j):
                 break
+            hp_before = self.d[j].hp
+            pool_before, soaked_before = self.temp_hp(j), self.soaked[j]
             amount = self.u[i].get("power_attack", 0)
             if "_cleave_exchange" in e:
                 amount = e["_cleave_exchange"]
@@ -5826,6 +5936,7 @@ class Turn:
                 nonlethal_fury="fury" in e.get("nonlethal_packets", []),
                 strike_multiplier=focus_multiplier,
                 extra_weapon_damage=extra_hook,
+                absorb=lambda amount: self.absorb(j, amount),
                 ambush=bool(self.mod(i, "ambush") and not substituted
                             and not any(e.get(k) for k in ("spell", "touch", "damage_kind"))
                             and self.declares_unaware(j, i)),
@@ -5833,7 +5944,7 @@ class Turn:
             if "ray_cl" in e:
 
                 def resisted():
-                    sr = c.get("sr", 0)
+                    sr = self.sr(j)
                     if not sr:
                         return False
                     face = f.roll_d20()
@@ -5841,7 +5952,7 @@ class Turn:
                         face = max(face, f.roll_d20())
                     penetration = self.spell_mod(i, e, "spell_penetration")
                     failed = not f.d20_success(face, face + e["ray_cl"] + penetration, sr, False)
-                    event = dict(actor=i, target=j, ray=True, sr=sr, roll=face, cl=e["ray_cl"],
+                    event = dict(actor=i, target=j, ray=bool(e.get("ranged")), sr=sr, roll=face, cl=e["ray_cl"],
                                  resisted=failed)
                     self.events.append(dict(event, penetration=penetration) if penetration else event)
                     return failed
@@ -5952,6 +6063,7 @@ class Turn:
             boon_hit = e.get("_boon_rider", {}).get("hit_effect") if "dmg_rolls" in event else None
             if boon_hit == "max_hp_loss":
                 self.weapon_boon_maximum(j, event)
+            hp_lost = hp_before - t.hp
             self.survive(j)
             t.all_out = was
             t.critical_immune = old_immune
@@ -5994,6 +6106,16 @@ class Turn:
                 )
             if damaging:
                 self.s["score"][i] += 1
+                drain = e.get("drain_temp_hp")
+                if drain:
+                    # DRAIN_TEMP_HP: the damage this strike dealt, to hit
+                    # points and to the target's temporary hit points.
+                    gained = hp_lost + self.soaked[j] - soaked_before
+                    if "over" in drain:
+                        gained = min(gained, hp_before + pool_before + drain["over"])
+                    if gained > 0:
+                        self.effect(i, dict(op="mod", stat="temp_hp", value=gained, group=drain["group"],
+                                            until="end", turns=drain["turns"]))
                 if (
                     t.hp <= 0
                     and not self.done()

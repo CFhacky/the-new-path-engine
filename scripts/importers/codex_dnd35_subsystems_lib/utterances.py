@@ -16,7 +16,6 @@ PROVOKES = "use spell-like ability"
 DC_SELF = "{15+2*level}"
 G_CRIT_DEF = "needs primitive: fortification (chance to negate critical hits)"
 G_EXTRA_ACTION = "needs primitive: extra action or feat granted for a turn"
-G_SR = "needs primitive: spell resistance granted as an effect"
 G_ITEM = "needs primitive: object or item effects"
 G_HEAL_COND = "needs primitive: removing conditions or ongoing effects"
 G_HEAL_REPEAT = "needs primitive: healing that repeats each round"
@@ -63,7 +62,10 @@ T = {
     "Temporal Spiral": gap(G_EXTRA_ACTION), "Vision Sharpened": gap(G_SENSES),
     "Word of Nurturing, Moderate": gap(G_HEAL_REPEAT), "Breath of Cleansing": gap(G_REROLL),
     "Caster Lens": gap(G_SPELLS), "Confounding Resistance": gap(G_UTILITY),
-    "Magic Contraction": gap(G_SR), "Morale Boost": gap(G_FEAR), "Spell Rebirth": gap(G_SPELLS),
+    "Magic Contraction": (utter(4, 5, mod("sr", "{11+level}", turns=5, until="end",
+                                          group="magic_contraction.sr")),
+                          ["spoken on another creature: the rule protects the speaker",
+                           "reverse: Empower Spell on the target's spells for 5 rounds"]), "Morale Boost": gap(G_FEAR), "Spell Rebirth": gap(G_SPELLS),
     "Word of Bolstering": gap("needs primitive: the ability score chosen per utterance (heal 1d6 damage or drain; reverse: -1d6, not below 1)"), "Word of Nurturing, Potent": gap(G_HEAL_REPEAT),
     "Eldritch Attraction": gap(G_MOVE), "Energy Negation, Greater": gap("needs primitive: energy immunity as an effect"),
     "Essence of Lifespark": gap(G_NEGLEVEL), "Sensory Focus": gap(G_SENSES),

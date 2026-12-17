@@ -157,7 +157,7 @@
  "epic_spell|Epic Level Handbook|Greater Spell Resistance": {
   "sha256": "cde8a3914638377f35079ed02b8bbbe8d333735a06e22dba1cd70fabce200eab",
   "spell_level": 10,
-  "gap": "needs primitive: epic spellcasting (Spellcraft DC 45); ritual casting; spell resistance 35 granted"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 45); ritual casting"
  },
  "epic_spell|Epic Level Handbook|Hellball": {
   "sha256": "b1610fece70c3aeedeb62fa8913c268b92357e61b91f4c7cdc79c70f3e480dfb",
@@ -635,7 +635,7 @@
  "spell|Complete Champion|Rejuvenating Light": {
   "sha256": "36021c39477c7137658292b3fc4503210337966d14bff8d5486ded98bef87c6e",
   "spell_level": 7,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: light area granting fast healing 1 and positive energy damage to undead each round (Fortitude negates)",
   "tags": [
    "conjuration",
    "healing",
@@ -964,7 +964,7 @@
  "spell|Complete Mage|Aspect Of The Icy Hunter": {
   "sha256": "2f4d2e29fe7d748f53a73e434a8682eedf098cb7f00188fa46ea5438a0c444b8",
   "spell_level": 4,
-  "gap": "needs primitive: polymorph into a winter wolf; temporary hit points",
+  "gap": "needs primitive: polymorph into a winter wolf",
   "tags": [
    "transmutation"
   ]
@@ -1529,7 +1529,7 @@
  "spell|Complete Mage|Heart Of Earth": {
   "sha256": "da330ae74f5651f3419d0ad82cdee54c424c67369a66e34da529a1bdf9494d30",
   "spell_level": 4,
-  "gap": "needs primitive: temporary hit points; stoneskin DR that ends after absorbing a damage total",
+  "gap": "needs primitive: stoneskin DR that ends after absorbing a damage total (activated as a swift action)",
   "tags": [
    "transmutation",
    "earth"
@@ -1770,7 +1770,7 @@
  "spell|Complete Mage|Karmic Aura": {
   "sha256": "74980f1b5cde3ba062c6f233f920f5cb6a17402cf424e358e35fa2173f460d7a",
   "spell_level": 1,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: fatigue on whoever damages the caster (Will negates)",
   "tags": [
    "abjuration"
   ]
@@ -1926,7 +1926,7 @@
  "spell|Complete Mage|Mysterious Redirection": {
   "sha256": "7dfe7be6126e80e83f6c4eb927c434ac7da5d14760c50366d4986c8bb3376380",
   "spell_level": 8,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: attacks deflected to another adjacent target (50%, Will negates)",
   "tags": [
    "abjuration"
   ]
@@ -1960,7 +1960,7 @@
  "spell|Complete Mage|Otiluke'S Impressing Field": {
   "sha256": "58744a8720600fd8534e7b96ec1964fb1443cab4a3b83182e97bff25834e6e9f",
   "spell_level": 4,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: area suppressing one school or descriptor (caster level check DC 11 + caster level)",
   "tags": [
    "abjuration"
   ]
@@ -2322,7 +2322,7 @@
  "spell|Complete Mage|Transcend Mortality": {
   "sha256": "e170d69d86fef6ed10a6795b8c51adf7ad8e7eac911972eebc4c292fa00b1740",
   "spell_level": 9,
-  "gap": "needs primitive: death when the spell ends (with SR grant and immunities)",
+  "gap": "needs primitive: death when the spell ends (after DR 30/epic, SR, energy resistance 50 and immunities)",
   "tags": [
    "transmutation"
   ]
@@ -2330,7 +2330,7 @@
  "spell|Complete Mage|True Casting": {
   "sha256": "9472f7c12e0029e2ada8589e5ce97cc4f97f16734c370eccd4f0133599970887",
   "spell_level": 1,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: modifier spent by the next spell cast (+10 insight on its caster level check against SR)",
   "tags": [
    "divination"
   ]
@@ -2663,7 +2663,7 @@
  "spell|Dragon Magic|Aspect Of The Chromatic Dragon": {
   "sha256": "725977c5d2138fc6480b2a5e1a439c8be4a4d80e7054c6c21f1278ded6d6ffb7",
   "spell_level": 8,
-  "gap": "needs primitive: polymorph into an aspect of Tiamat; temporary hit points",
+  "gap": "needs primitive: polymorph into an aspect of Tiamat",
   "tags": [
    "transmutation",
    "evil"
@@ -2672,7 +2672,7 @@
  "spell|Dragon Magic|Aspect Of The Platinum Dragon": {
   "sha256": "fd393bc4ca5fc331054a1cd55b306294d60727097c3717c30effd1a3ce5608f6",
   "spell_level": 7,
-  "gap": "needs primitive: polymorph into an aspect of Bahamut; temporary hit points",
+  "gap": "needs primitive: polymorph into an aspect of Bahamut",
   "tags": [
    "transmutation",
    "good"
@@ -2897,7 +2897,7 @@
  "spell|Dragon Magic|Kiss Of Draconic Defiance": {
   "sha256": "f19dc06344e497d84971b628b78f1051abe558c2884f7c82eff2db5abfe2969a",
   "spell_level": 7,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: area where enemy casting fails on a failed Fortitude save; counterspell as an immediate action",
   "tags": [
    "abjuration"
   ]
@@ -3431,7 +3431,7 @@
  "spell|Races of the Dragon|Tail Slap": {
   "sha256": "523f6ab8f40b920dade84297531dac522b43fd43ac255a6eb55ddbdd5cc8c42e",
   "spell_level": 2,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
+  "gap": "needs primitive: spell weapon held for the duration (melee touch, 1d6/2 levels; push back on a failed Strength check)",
   "tags": [
    "evocation",
    "force"
@@ -4495,7 +4495,7 @@
  "spell|SRD 3.5|Chill Touch": {
   "sha256": "9106deb3e5d085bbf647499ec8b13b425352d2df4b4a7614d9e281d35cfc305c",
   "spell_level": 1,
-  "gap": "needs primitive: spell resistance on a melee touch attack; one charge per caster level of touches",
+  "gap": "needs primitive: one charge per caster level of touches (1d6 negative energy and 1 Strength damage, Fortitude partial)",
   "tags": [
    "necromancy"
   ]
@@ -5453,7 +5453,7 @@
  "spell|SRD 3.5|Disrupting Weapon": {
   "sha256": "4f1ab76c22f4248bde65221ee15c07bc1ab4bd1b9b47aa1252ace5b2aef81de0",
   "spell_level": 5,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: weapon destroying undead struck (HD up to caster level, Will negates)",
   "tags": [
    "transmutation"
   ]
@@ -5779,9 +5779,46 @@
  "spell|SRD 3.5|False Life": {
   "sha256": "7fe00bbb309e80dabe741a21520b9b2fec0cb9ef0a509ac1065c303049f63f09",
   "spell_level": 2,
-  "gap": "needs primitive: temporary hit points",
   "tags": [
    "necromancy"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "temp_hp",
+     "value": {
+      "$dice": {
+       "n": 1,
+       "d": 10,
+       "plus": {
+        "$per": {
+         "per": 1,
+         "every": 1,
+         "max": 10
+        }
+       }
+      }
+     },
+     "group": "codex.false_life",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|SRD 3.5|False Vision": {
@@ -5926,7 +5963,7 @@
  "spell|SRD 3.5|Flame Blade": {
   "sha256": "75e7abe3537e2f122ec52c9e2151d70481fa13473eb141575de580c9596a7bf8",
   "spell_level": 2,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
+  "gap": "needs primitive: spell weapon held for the duration (melee touch, 1d8 fire + 1/2 levels)",
   "tags": [
    "evocation",
    "fire"
@@ -6258,7 +6295,7 @@
  "spell|SRD 3.5|Ghoul Touch": {
   "sha256": "0ddd422f5e1af31cc9304c2bcc5f5c4e675cc11a515f80b8a5fcacce8c49b557",
   "spell_level": 2,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
+  "gap": "needs primitive: paralyzed condition (on a melee touch attack, Fortitude negates)",
   "tags": [
    "necromancy"
   ]
@@ -7147,7 +7184,7 @@
  "spell|SRD 3.5|Irresistible Dance": {
   "sha256": "5d55757b6d4e4683f3bda74b3215476500892fda23260bb8665dc78a6c7daa0f",
   "spell_level": 6,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
+  "gap": "needs primitive: melee touch attack without damage (AC -4, Reflex -10, no shield bonus)",
   "tags": [
    "enchantment",
    "compulsion",
@@ -7250,7 +7287,7 @@
  "spell|SRD 3.5|Limited Wish": {
   "sha256": "ddb56b9effa07f351236b1991690375da77a7931fd2dd979f086792c6eeb15dd",
   "spell_level": 7,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: duplicating another spell chosen at casting",
   "tags": [
    "universal"
   ]
@@ -7755,7 +7792,7 @@
  "spell|SRD 3.5|Miracle": {
   "sha256": "f7f9b35efa1a54c67b2481a52f8852937e09817f28bce23a92c776835104a5e2",
   "spell_level": 9,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: duplicating another spell chosen at casting",
   "tags": [
    "evocation"
   ]
@@ -8875,7 +8912,7 @@
  "spell|SRD 3.5|Seeming": {
   "sha256": "fba292b6fc893607c3b79a16411d57b3e8fdce0fe56db81620ac5356b850b200",
   "spell_level": 5,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "source: no combat effect (illusory disguise)",
   "tags": [
    "illusion",
    "glamer"
@@ -8937,7 +8974,7 @@
  "spell|SRD 3.5|Shadow Evocation": {
   "sha256": "b5bf20c1054a25cf0b9b008cec6b9ab4ba3a4496854cecd874d2e484cb8f8837",
   "spell_level": 5,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: duplicating another spell at partial strength (Will disbelief)",
   "tags": [
    "illusion",
    "shadow"
@@ -9086,10 +9123,45 @@
  "spell|SRD 3.5|Shocking Grasp": {
   "sha256": "5a5f74eeaeef5c9567332e2b6747444a7c346e05d6a2084f9b472ec5faa25f65",
   "spell_level": 1,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
   "tags": [
    "evocation",
    "electricity"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 1,
+         "max": 5
+        }
+       },
+       "d": 6
+      }
+     },
+     "fury": false,
+     "touch": true,
+     "damage_kind": "electricity",
+     "ray_cl": "$level"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "attack"
+  ],
+  "omitted": [
+   "+3 on the attack roll against a foe in metal armor or made of metal"
   ]
  },
  "spell|SRD 3.5|Shout": {
@@ -9254,7 +9326,7 @@
  "spell|SRD 3.5|Spell Immunity": {
   "sha256": "36e0b211c2874058b7c808123133f50780a0d088c927413c9b6b7e386031fed2",
   "spell_level": 4,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: immunity to named spells",
   "tags": [
    "abjuration"
   ]
@@ -9270,9 +9342,43 @@
  "spell|SRD 3.5|Spell Resistance": {
   "sha256": "f5dd52271acb6ccf59ff2505ba8b29615820bf93b0327657aebf7d0eb6e0bde3",
   "spell_level": 5,
-  "gap": "needs primitive: spell resistance grant",
   "tags": [
    "abjuration"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "sr",
+     "value": {
+      "$per": {
+       "base": 12,
+       "per": 1,
+       "every": 1
+      }
+     },
+     "group": "codex.spell_resistance",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "touch, creature touched: the rule protects the caster"
   ]
  },
  "spell|SRD 3.5|Spell Turning": {
@@ -9702,7 +9808,7 @@
  "spell|SRD 3.5|Trap the Soul": {
   "sha256": "f31d9c14a51da1865ed537ad94f5428d158bb5c97c6b09211496ee7516709ce2",
   "spell_level": 8,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: removal from the fight (soul trapped in a gem)",
   "tags": [
    "conjuration",
    "summoning"
@@ -9856,15 +9962,57 @@
  "spell|SRD 3.5|Vampiric Touch": {
   "sha256": "15942d1c0d74eae430bc9a666417a87c7075eff3851e4f79801e335fcafa7691",
   "spell_level": 3,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
   "tags": [
    "necromancy"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 2,
+         "max": 10
+        }
+       },
+       "d": 6
+      }
+     },
+     "fury": false,
+     "touch": true,
+     "ray_cl": "$level",
+     "except": {
+      "types": [
+       "construct",
+       "undead"
+      ]
+     },
+     "drain_temp_hp": {
+      "turns": 600,
+      "over": 10,
+      "group": "codex.vampiric_touch.temp_hp"
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "attack"
   ]
  },
  "spell|SRD 3.5|Veil": {
   "sha256": "d7c1bacd7f5816e8a39240e52273bd528718dd536617c8335139cd8f116b832d",
   "spell_level": 6,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "source: no combat effect (illusory disguise)",
   "tags": [
    "illusion",
    "glamer"
@@ -10232,11 +10380,68 @@
  "spell|Spell Compendium|Aid, Mass": {
   "sha256": "e2ddf1b49ef3871a2628c5350ae23101ad3e16cbeb26263a0f75e8ac753693a6",
   "spell_level": 3,
-  "gap": "needs primitive: temporary hit points (1d8 + caster level, max +15)",
   "tags": [
    "enchantment",
    "compulsion",
    "mind_affecting"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "accuracy",
+     "value": 1,
+     "group": "codex.aid.accuracy",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "morale"
+    },
+    {
+     "op": "mod",
+     "stat": "temp_hp",
+     "value": {
+      "$dice": {
+       "n": 1,
+       "d": 8,
+       "plus": {
+        "$per": {
+         "per": 1,
+         "every": 1,
+         "max": 15
+        }
+       }
+      }
+     },
+     "group": "codex.aid.temp_hp",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "casting time, components and duration are aid's (the text defers to it)",
+   "+1 morale bonus on saves against fear effects",
+   "one or more creatures: the rule aids the caster"
   ]
  },
  "spell|Spell Compendium|Aiming At The Target": {
@@ -11055,7 +11260,7 @@
  "spell|Spell Compendium|Belker Claws": {
   "sha256": "cf2f6e7cc3fcfd5ca3d93df3d7d13173f89389349471581e664192693b0bdfb0",
   "spell_level": 2,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
+  "gap": "needs primitive: lasting effect from a melee touch (smoke claws each round)",
   "tags": [
    "transmutation",
    "air"
@@ -12361,10 +12566,46 @@
  "spell|Spell Compendium|Combust": {
   "sha256": "fdf6e3e8d80cfcad31435c0ee3821e7900fe9b7d5cf0105391306b0e2d2cc87f",
   "spell_level": 2,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
   "tags": [
    "evocation",
    "fire"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 1,
+         "max": 10
+        }
+       },
+       "d": 8
+      }
+     },
+     "fury": false,
+     "touch": true,
+     "damage_kind": "fire",
+     "ray_cl": "$level"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "attack"
+  ],
+  "omitted": [
+   "catching fire on a failed DC 15 Reflex save (the rule is not in the row)",
+   "a combustible object as the target"
   ]
  },
  "spell|Spell Compendium|Cometfall": {
@@ -12477,7 +12718,7 @@
  "spell|Spell Compendium|Corrosive Grasp": {
   "sha256": "302ef2bf586873b47ad5da3bebe9fc9e748d4ab73acd53347df753020a0b8e02",
   "spell_level": 1,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
+  "gap": "needs primitive: one charge per caster level of touches (1d8 acid)",
   "tags": [
    "conjuration",
    "creation",
@@ -12557,7 +12798,7 @@
  "spell|Spell Compendium|Crown Of Glory": {
   "sha256": "6d0c7841a3c74f5f3258554fd772bdbe64a83d071c8242e9ca339efd4b7fe37e",
   "spell_level": 8,
-  "gap": "needs primitive: temporary hit points",
+  "gap": "needs primitive: immunity to fear effects (with +4 Charisma, +4 morale on attacks, saves and skill checks)",
   "tags": [
    "enchantment",
    "compulsion",
@@ -12714,7 +12955,7 @@
  "spell|Spell Compendium|Dead End": {
   "sha256": "1d018b35b5a99233ebb59709c44a843d49b8382e7be518382d3ba91bad75200d",
   "spell_level": 1,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "source: no combat effect (concealing tracks)",
   "tags": [
    "illusion",
    "shadow"
@@ -13255,7 +13496,7 @@
  "spell|Spell Compendium|Divine Interdiction": {
   "sha256": "a62d76b0ab62014d2856fe0e7c5914f245b1b353fd0facc68ae377f0fb61ce93",
   "spell_level": 2,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: loss of turning and domain powers in an area",
   "tags": [
    "abjuration"
   ]
@@ -14278,9 +14519,128 @@
  "spell|Spell Compendium|Favorable Sacrifice": {
   "sha256": "ce79e6f53186a48b8337fde4305adf8df058bdefb0a0da42377604508962e34c",
   "spell_level": 3,
-  "gap": "needs primitive: spell resistance grant (beside DR and energy resistance, by the component's value)",
   "tags": [
    "abjuration"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "group": "codex.favorable_sacrifice.dr",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     },
+     "dr_bypass": "magic"
+    },
+    {
+     "op": "mod",
+     "stat": "resist.acid",
+     "value": 10,
+     "group": "codex.favorable_sacrifice.resist.acid",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "resist.cold",
+     "value": 10,
+     "group": "codex.favorable_sacrifice.resist.cold",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "resist.electricity",
+     "value": 10,
+     "group": "codex.favorable_sacrifice.resist.electricity",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "resist.fire",
+     "value": 10,
+     "group": "codex.favorable_sacrifice.resist.fire",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "resist.sonic",
+     "value": 10,
+     "group": "codex.favorable_sacrifice.resist.sonic",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     }
+    },
+    {
+     "op": "mod",
+     "stat": "sr",
+     "value": {
+      "$per": {
+       "per": 1,
+       "every": 1
+      }
+     },
+     "group": "codex.favorable_sacrifice.sr",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 600
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "touch, creature touched: the rule protects the caster",
+   "the 1,000 gp and 10,000 gp components (the rule casts the 250 gp benefit)"
   ]
  },
  "spell|Spell Compendium|Fearsome Grapple": {
@@ -14563,7 +14923,7 @@
  "spell|Spell Compendium|Fires Of Purity": {
   "sha256": "a8834acc5b09b5add58b67a1f69b9eee2623d749d6bff545c5039945b3d63d1a",
   "spell_level": 6,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: fire damage rider on the subject's melee attacks and fire to its melee attackers; half fire damage",
   "tags": [
    "evocation",
    "fire"
@@ -14580,7 +14940,7 @@
  "spell|Spell Compendium|Flame Dagger": {
   "sha256": "968f6cbef39599fb98606beea2821dc7d9dc435d55ebdbd1f877690ee0c12052",
   "spell_level": 2,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
+  "gap": "needs primitive: spell weapon held for the duration (melee touch, 1d4 fire + 1/level)",
   "tags": [
    "evocation",
    "fire"
@@ -15938,7 +16298,7 @@
  "spell|Spell Compendium|Ice Axe": {
   "sha256": "8d31b71f84214912537cd6c26b6a6ef57c758dcd175c0e924840f23ed3174f5a",
   "spell_level": 3,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
+  "gap": "needs primitive: spell weapon held for the duration (melee touch, 2d12 cold + 1/2 levels)",
   "tags": [
    "evocation",
    "cold"
@@ -16743,7 +17103,7 @@
  "spell|Spell Compendium|Maddening Scream": {
   "sha256": "1160f4031615334e3b8414f19ad50e5169a3d9e51a35b3861c34f94167014318",
   "spell_level": 8,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
+  "gap": "needs primitive: melee touch attack without damage (compelled to scream and caper)",
   "tags": [
    "enchantment",
    "compulsion",
@@ -16844,7 +17204,7 @@
  "spell|Spell Compendium|Mage Hand, Greater": {
   "sha256": "085e74de73aa6569103d641f4b5072ce6f443454cc70fabe9fca00edfbc901a3",
   "spell_level": 1,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: telekinetic movement of an object or creature (Will negates)",
   "tags": [
    "transmutation"
   ]
@@ -16944,7 +17304,7 @@
  "spell|Spell Compendium|Mantle Of Chaos": {
   "sha256": "4f6c8e516e9ad01af250e1302bbc40515b3e68494878d55ba08334a7762c3af9",
   "spell_level": 3,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: spell resistance against one descriptor (lawful spells)",
   "tags": [
    "abjuration",
    "chaotic"
@@ -16953,7 +17313,7 @@
  "spell|Spell Compendium|Mantle Of Evil": {
   "sha256": "a421a2f5d622179c29e23f04c7dcd35729b516791b28f0786cb134d9d79a10b0",
   "spell_level": 3,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: spell resistance against one descriptor (good spells)",
   "tags": [
    "abjuration",
    "evil"
@@ -16962,7 +17322,7 @@
  "spell|Spell Compendium|Mantle Of Good": {
   "sha256": "7e0ca5e4fa5c89e40bc66a45712dc5390cad32417d1168a91b3b2d607f3fa30a",
   "spell_level": 3,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: spell resistance against one descriptor (evil spells)",
   "tags": [
    "abjuration",
    "good"
@@ -16971,7 +17331,7 @@
  "spell|Spell Compendium|Mantle Of Law": {
   "sha256": "a683ede0b34de7c42ac6e8c9e28b8d784d2268c4b6135baf3bd6a34cd20299c4",
   "spell_level": 3,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: spell resistance against one descriptor (chaotic spells)",
   "tags": [
    "abjuration",
    "lawful"
@@ -17220,7 +17580,7 @@
  "spell|Spell Compendium|Moon Blade": {
   "sha256": "d58d07004b8d3a78e810124b6e58c125fca67e0ab4e98fd1750cc759e583a850",
   "spell_level": 3,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
+  "gap": "needs primitive: spell weapon held for the duration",
   "tags": [
    "evocation"
   ]
@@ -18883,9 +19243,49 @@
  "spell|Spell Compendium|Righteous Fury": {
   "sha256": "d61344a0f88feb3d872e38f360b19fcf3377c88b9af3e5cc43fd0d9086df7ce5",
   "spell_level": 3,
-  "gap": "needs primitive: temporary hit points",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "temp_hp",
+     "value": {
+      "$per": {
+       "per": 5,
+       "every": 1,
+       "max": 50
+      }
+     },
+     "group": "codex.righteous_fury.hp",
+     "until": "end",
+     "turns": 600
+    },
+    {
+     "op": "mod",
+     "stat": "str",
+     "value": 4,
+     "group": "codex.righteous_fury.str",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "sacred"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Righteous Wrath Of The Faithful": {
@@ -18971,7 +19371,7 @@
  "spell|Spell Compendium|Ruin Delver’S Fortune": {
   "sha256": "1dc31759065154d3aa812074ec2c42a5f955b9abee8baf697d4c8cc21fbc00e5",
   "spell_level": 4,
-  "gap": "needs primitive: save bonus equal to the caster's Charisma modifier; temporary hit points",
+  "gap": "needs primitive: a Charisma-modifier cast parameter; one of four benefits chosen per casting; 1d4-round duration",
   "tags": [
    "transmutation"
   ]
@@ -19698,7 +20098,7 @@
  "spell|Spell Compendium|Silent Portal": {
   "sha256": "c142969d7ae69beac5413c6b573b2fb28553e091e820820a7bcd908f8c5436ba",
   "spell_level": 0,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "source: no combat effect (silences a portal)",
   "tags": [
    "illusion",
    "glamer"
@@ -20062,7 +20462,7 @@
  "spell|Spell Compendium|Spell Immunity, Lesser": {
   "sha256": "093216d30f5820598bb5d79d19fe61dbf074b3c62313f14cc5779296107ee917",
   "spell_level": 2,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "needs primitive: immunity to named spells",
   "tags": [
    "abjuration"
   ]
@@ -20094,17 +20494,90 @@
  "spell|Spell Compendium|Spell Resistance, Mass": {
   "sha256": "b3b77e0c7f090ca6cd140c3069c32335c13473f181ec2617ed24f240785fd3fd",
   "spell_level": 7,
-  "gap": "needs primitive: spell resistance grant",
   "tags": [
    "abjuration"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "sr",
+     "value": {
+      "$per": {
+       "base": 12,
+       "per": 1,
+       "every": 1
+      }
+     },
+     "group": "codex.spell_resistance",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "one creature/level: the rule protects the caster"
   ]
  },
  "spell|Spell Compendium|Spell Vulnerability": {
   "sha256": "517160ad0b4ffa5193a0138821444622d5e7e0c604232483bb93a529767b2abf",
   "spell_level": 3,
-  "gap": "needs primitive: spell resistance grant",
   "tags": [
    "transmutation"
+  ],
+  "cast_rounds": 1,
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "sr",
+     "value": {
+      "$per": {
+       "per": -1,
+       "every": 1,
+       "min": -15
+      }
+     },
+     "group": "codex.spell_vulnerability.sr",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "target": "other",
+     "save": "fort",
+     "dc": "$dc"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
+  "omitted": [
+   "close range: the rule reaches its target at any distance"
   ]
  },
  "spell|Spell Compendium|Sphere Of Ultimate Destruction": {
@@ -21292,7 +21765,7 @@
  "spell|Spell Compendium|Touch Of Madness": {
   "sha256": "e9a8d855152ad5ae9fa90aaf05742566b08cad4d4a834ddb232da2ec042e6b3f",
   "spell_level": 2,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
+  "gap": "needs primitive: melee touch attack without damage (dazed, Will negates)",
   "tags": [
    "enchantment",
    "mind_affecting"
@@ -21311,7 +21784,7 @@
  "spell|Spell Compendium|Transcribe Symbol": {
   "sha256": "e5acdf835ee489ad30179131125044b99e7c5c090f7d64478d22d9ff3f8d2299",
   "spell_level": 6,
-  "gap": "needs primitive: spell resistance grant",
+  "gap": "source: no combat effect (moving a symbol)",
   "tags": [
    "abjuration"
   ]
@@ -21684,7 +22157,7 @@
  "spell|Spell Compendium|Visage Of The Deity": {
   "sha256": "7a63e8db28edf5ec053877451b3a5f2ce997e052eb6cb779cf94302157fc8f3d",
   "spell_level": 6,
-  "gap": "source: DR and SR values unreadable (encoded glyphs); needs primitive: spell resistance grant",
+  "gap": "source: DR and SR values unreadable (encoded glyphs)",
   "tags": [
    "transmutation",
    "evil",
@@ -22182,7 +22655,7 @@
  "spell|Spell Compendium|Wracking Touch": {
   "sha256": "58c702ce68192abfe4667b911ca1da3591715fd81b4eb7505d824580004ce48a",
   "spell_level": 2,
-  "gap": "needs primitive: spell resistance on a melee touch attack",
+  "gap": "needs primitive: Fortitude half against a melee touch attack's damage; sneak attack without flanking",
   "tags": [
    "necromancy"
   ]

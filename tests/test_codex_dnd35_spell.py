@@ -448,8 +448,13 @@ class KernelParity(unittest.TestCase):
                     with self.subTest(row=k, seed=seed):
                         scores = any(e.get("stat") in ("str", "dex", "con", "int", "wis", "cha")
                                      for e in rule["effects"])
-                        log = self.same_turn(duel(tmp, seed, label, receipt, scores),
-                                             {"main": label}
+                        state = duel(tmp, seed, label, receipt, scores)
+                        if any(e["op"] == "profile" and not e.get("ranged")
+                               for e in rule["effects"]):
+                            # A melee touch spell (Shocking Grasp, Vampiric
+                            # Touch): the caster stands next to its target.
+                            state["actors"][1]["position"] = [5, 0, 0]
+                        log = self.same_turn(state, {"main": label}
                                              if rule["time"] == "main" else {"swift": label})
                         self.assertTrue(any(e.get("ability") == label for e in log["events"]),
                                         (k, log["events"][:5]))

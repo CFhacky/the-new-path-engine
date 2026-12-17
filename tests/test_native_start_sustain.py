@@ -210,6 +210,22 @@ class NativeStartSustain(unittest.TestCase):
         reply, want = self.both(EXAMPLES)
         self.assertEqual(json.dumps(reply), json.dumps(want))
 
+    def test_temporary_hit_point_pools_are_at_least_one_point(self):
+        """abilities TEMP_HP: the lowest roll of "NdS+K" is N+K."""
+        pool = {"op": "mod", "stat": "temp_hp", "value": 5, "group": "g", "until": "encounter"}
+        for good in (1, "1d10+5", "2d4-1", "1d6+0"):
+            with self.subTest(value=good):
+                reply, want = self.both([dict(pool, value=good)])
+                self.assertIn("state", want)
+                self.assertEqual(json.dumps(reply), json.dumps(want))
+        for bad in (0, -3, "-1d4", "1d4-6", "1d6-1", "2d4-2"):
+            with self.subTest(value=bad):
+                reply, want = self.both([dict(pool, value=bad)])
+                self.assertEqual(want.get("error", "").split(": ")[-1], "temporary hit points are a positive pool")
+                self.assertEqual(reply, {"error": want["error"]})
+        reply, want = self.both([dict(pool, stack=True)])
+        self.assertEqual(reply, {"error": want["error"]})
+
     def test_effects_the_reference_refuses_are_refused_with_its_message(self):
         cases = [
             (DIRECT_CAST_ONLY[0], "a weapon boon must be cast directly"),

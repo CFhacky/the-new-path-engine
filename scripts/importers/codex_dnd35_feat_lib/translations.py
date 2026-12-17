@@ -164,6 +164,30 @@ add("feat|Complete_Champion|Armor of God",
          sample={"base_will": 5},
          omits="immediate action taken on your own turn"))
 
+# ---------------------------------------------------------------- temporary hit points
+# abilities TEMP_HP: a "temp_hp" pool takes damage before hit points and does
+# not stack with another pool. Divine Vigor: TemplePlus runs it the same way
+# (vendor/opentemple .../TemplePlus/CompleteWarrior/DivineVigor.cs).
+add("feat|Complete_Warrior|DIVINE VIGOR",
+    dict(kind="activated",
+         rule=dict(time="main", cost={"turn_undead": 1},
+                   effects=[dict(op="mod", stat="speed", value=10, until="end", turns="$rounds",
+                                 group="codex.divine_vigor.speed"),
+                            dict(op="mod", stat="temp_hp", value="$temp_hp", until="end",
+                                 turns="$rounds", group="codex.divine_vigor.temp_hp")]),
+         params=["cha_bonus", "character_level"],
+         derive={"rounds": "10 * cha_bonus", "temp_hp": "2 * character_level"},
+         sample={"cha_bonus": 3, "character_level": 6}, needs=["turn_undead"]))
+add("feat|Magic_of_Incarnum|AZURE TOUGHNESS",
+    dict(kind="activated",
+         rule=dict(time="swift", cost={"codex.azure_toughness": 1},
+                   effects=[dict(op="mod", stat="temp_hp", value="$temp_hp", until="end",
+                                 turns=14400, group="codex.azure_toughness.temp_hp")]),
+         params=["essentia"], derive={"temp_hp": "3 * essentia"}, sample={"essentia": 2},
+         pools=pool("codex.azure_toughness"),
+         omits="the essentia point the feat grants; investing essentia is taken as the swift "
+               "action (the row names no action)"))
+
 # ---------------------------------------------------------------- damage reduction
 # DR N/- as a "dr" modifier (abilities DR_MOD).
 add("feat|PHB2|DIVINE ARMOR",
@@ -348,7 +372,6 @@ G = {
         "needs primitive: Combat Expertise trade above 5",
     "feat|Complete_Champion|CHAOS DEVOTION": "needs primitive: bonus re-rolled each action",
     "feat|Complete_Champion|LUCK DEVOTION": "needs primitive: damage roll floor",
-    "feat|Complete_Warrior|DIVINE VIGOR": "needs primitive: temporary hit points",
     "feat|Complete_Adventurer|RAZING STRIKE": "needs primitive: dice-valued damage on every hit",
     "feat|Complete_Scoundrel|Dumb Luck": "needs primitive: natural-1 trigger",
     "feat|Complete_Scoundrel|Better Lucky than Good": "needs primitive: natural-1 trigger",
@@ -372,7 +395,7 @@ G = {
     "epic_feat|Epic Level Handbook|Fast Healing": "needs primitive: fast healing",
     "epic_feat|Epic Level Handbook|Damage Reduction": "covered elsewhere (D35E)",
     "epic_feat|Epic Level Handbook|Energy Resistance": "needs primitive: energy resistance that stacks with other resistance (+10 per time taken)",
-    "epic_feat|Epic Level Handbook|Improved Spell Resistance": "needs primitive: spell resistance modifier",
+    "epic_feat|Epic Level Handbook|Improved Spell Resistance": "source: the row has no text in the Codex export",
 }
 
 
@@ -978,7 +1001,6 @@ G.update({
     "feat|Magic_of_Incarnum|AZURE ENMITY": "needs primitive: favored-enemy condition; essentia investment",
     "feat|Magic_of_Incarnum|AZURE TALENT": "needs primitive: essentia investment (bonus power points)",
     "feat|Magic_of_Incarnum|AZURE TOUCH": "needs primitive: lay on hands class feature; essentia investment",
-    "feat|Magic_of_Incarnum|AZURE TOUGHNESS": "needs primitive: temporary hit points; essentia investment",
     "feat|Magic_of_Incarnum|AZURE TURNING": "needs primitive: turn undead (damage to turnable undead); essentia investment",
     "feat|Magic_of_Incarnum|AZURE WILD SHAPE": "needs primitive: wild shape; essentia investment",
     "feat|Complete_Arcane|Ability to cast": "needs primitive: take 10 on caster level checks (row spans Arcane Mastery and Arcane Preparation)",

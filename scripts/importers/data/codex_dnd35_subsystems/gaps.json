@@ -415,10 +415,6 @@
   "gap": "needs primitive: shapeable area of 5-ft. squares (the engine's persistent area is a radius)",
   "sha256": "d0a86e7ff8ae54eb947d0a46da71a7e4404f768864d88a87eb4653b6b8f0d508"
  },
- "mystery|Tome of Magic (Shadow Magic)|Bolster": {
-  "gap": "needs primitive: temporary hit points",
-  "sha256": "3ef2f2a51717122bd13c065a766aec7005058ce07277ea620d4c9c35c629494a"
- },
  "mystery|Tome of Magic (Shadow Magic)|Carpet of Shadow": {
   "gap": "needs primitive: difficult terrain as an effect",
   "sha256": "a0705d498c38d3a5ad43f594f5a12c8485efe8f9b6f6ccbd669d26e1555d5091"
@@ -976,7 +972,7 @@
   "sha256": "3665a4677fce6829e231e61d79bdecf16f13d912f86ed5f9398b52f5f1847f78"
  },
  "power|Complete Psionic|Stygian Touch": {
-  "gap": "needs primitive: negative levels (one per touch, Fortitude negates) and temporary hit points",
+  "gap": "needs primitive: negative levels (one per touch, Fortitude negates; 5 temporary hit points to the manifester for each one bestowed)",
   "sha256": "3bc751bc4556c2ef54f209c56963f320c0b7bccfad354976a8ec98010fedda68"
  },
  "power|Complete Psionic|Stygian Veil": {
@@ -1851,10 +1847,6 @@
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "2e00506f41523628d12c857f1444a3faaa735d98c62fdf0fbe3220cf7b10e74b"
  },
- "power|Expanded Psionics Handbook|Vigor": {
-  "gap": "needs primitive: temporary hit points",
-  "sha256": "bf9ca6f33b8c4c6ffc6a53187a02d951610ad8fb8d2d9e4d438fd307756d11d4"
- },
  "power|Expanded Psionics Handbook|Vismissal, rsioni": {
   "gap": "needs primitive: instant death, petrification or banishment",
   "sha256": "9c9bd82f3ec006963e78fe63ca88ea78d8d014a4c27ec9b8ee55c46a44d912a8"
@@ -2166,10 +2158,6 @@
  "utterance|Tome of Magic (Truename Magic)|Lore of the World": {
   "gap": "source: the text defers to another spell's text",
   "sha256": "01ce1c28086788e6775e3fbae9c3df64d90da961206b883ff18d8a2490d3be48"
- },
- "utterance|Tome of Magic (Truename Magic)|Magic Contraction": {
-  "gap": "needs primitive: spell resistance granted as an effect",
-  "sha256": "120c8f0e54baa3854b490177459d160d923ebcfad4e757519be6b43aab73a926"
  },
  "utterance|Tome of Magic (Truename Magic)|Master the Four Winds": {
   "gap": "source: the text defers to another spell's text",

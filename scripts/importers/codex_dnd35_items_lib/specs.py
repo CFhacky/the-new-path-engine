@@ -532,7 +532,6 @@ _GAPS = {
     ELH + "The path": U,
     ELH + "Restless death": "needs primitive: turn or rebuke undead",
     ELH + "Excellent magic": "out of combat: experience point costs",
-    MIC + "Bloodstone": "spell Vampiric Touch: needs primitive: spell resistance on a melee touch attack",
     MIC + "Dispelling": "needs primitive: dispel magic",
     MIC + "Dispelling, Greater": "needs primitive: dispel magic",
     MIC + "Illusion Theft": "needs primitive: dispel magic",
@@ -631,8 +630,6 @@ _GAPS = {
     AEG + "Saddle of Weather Protection": U,
     AEG + "Steadfast Stone": "needs primitive: wall (persistent area of effect)",
     AEG + "Yondalla’s Wagon Wheel": U,
-    AEG + "Necklace of the Vampire": "spell Vampiric Touch: needs primitive: spell resistance on "
-                                     "a melee touch attack",
 }
 for _k, _gap in _GAPS.items():
     SPECS.setdefault(_k, {})["gap"] = _gap
@@ -2439,3 +2436,72 @@ SPECS.update({
     MIC + "Talisman Of Undying Fortitude": dict(gap="needs primitive: immunities granted by an item "
                                                     "(undead traits for 3 rounds)"),
 })
+
+
+# ---------------------------------------------------------------- spell resistance, temporary hit points
+# abilities SR_MOD: "sr" is worn spell resistance (the highest applies);
+# activated SR is a power's "sr" modifier, and a negative "sr" modifier
+# lowers the target's (a shattermantle hit). abilities TEMP_HP: temporary hit
+# points are a power's "temp_hp" modifier; they do not stack with other
+# temporary hit points (the rows say so). An immediate action is taken on
+# the wearer's own turn as its swift action.
+def temp_hp(value, rounds, name, **power):
+    return dict(power, effects=[dict(op="mod", stat="temp_hp", value=value, until="end",
+                                     turns=rounds, group=f"cx.{name}.temp_hp")])
+
+
+SPECS.update({
+    DMG + "Mantle of Spell Resistance": dict(sr=21),
+    ELH + "Mantle of epic spell resistance": dict(sr=40),
+    MIC + "Salve Of Minor Spell Resistance": dict(
+        powers={"Spread Salve": dict(charges=1, time="main", effects=[dict(
+            op="mod", stat="sr", value=17, until="end", turns=50,
+            group="cx.salve_of_minor_spell_resistance.sr")])},
+        omit=["a full-round activation: spent as the standard action"]),
+    MIC + "Amulet Of Tears": dict(
+        pool=dict(uses=3),
+        powers={f"Tears {n}": temp_hp(v, 100, "amulet_of_tears", cost=n, time="swift")
+                for n, v in ((1, 12), (2, 18), (3, 24))}),
+    MIC + "Elixir Of Adamantine Blood": dict(
+        powers={"Adamantine Blood": temp_hp(10, 600, "elixir_of_adamantine_blood", charges=1,
+                                            time="main")},
+        omit=["20 temporary hit points instead while wearing adamantine armor (the sheet's armor "
+              "is not read)"]),
+    MIC + "Heartening": dict(
+        powers={"Heartening": temp_hp(5, 50, "heartening", uses=2, time="swift")},
+        omit=[IMMEDIATE]),
+    MIC + "Hellcat Gauntlets": dict(gap="needs primitive: slashing damage added to the next "
+                                        "single-target spell (1d6 per spell level)"),
+    AEG + "Thurible of Warding": dict(gap="needs converter: spell effects of an item not in a "
+                                          "converted spell record (a continuous prayer, entropic "
+                                          "shield, sanctuary, silence, dispel magic, spell "
+                                          "immunity, blade barrier); needs primitive: uses per "
+                                          "week and per month"),
+    MIC + "Body Feeder": dict(gap="needs primitive: temporary hit points equal to half the "
+                                  "damage of a confirmed critical hit (living targets only)"),
+    ELH + "Souldrinker": dict(gap=NEG_LEVELS + " (2d4 on damage, 5 temporary hit points to the "
+                                               "wielder per level bestowed)"),
+    MIC + "Bloodstone": dict(gap="needs primitive: stored spell on hit (an empowered vampiric "
+                                 "touch, as a spell storing weapon)"),
+    AEG + "Necklace of the Vampire": dict(
+        cl=20, partial=True, spells={"Vampiric Touch": dict(spell="Vampiric Touch", uses=3),
+                       "Finger of Death": dict(spell="Finger of Death", uses=1)},
+        omit=["darkvision 60 feet", "doubled natural healing",
+              "the curse: the necklace binds to the wearer at the first finger of death and "
+              "kills her at the tenth"]),
+    MIC + "Cornucopia Of The Needful": dict(gap="needs primitive: a daily d% roll choosing one "
+                                                "fruit's effect (heal, spell resistance 25, death "
+                                                "ward, divine power and others)"),
+    MIC + "Dragondoom Scepter": dict(gap="needs primitive: caster level bonus against the spell "
+                                         "resistance of one creature type (dragons); +50% spell "
+                                         "damage to dragons"),
+    MIC + "Shattermantle": dict(
+        property=dict(on_hit=[dict(op="mod", stat="sr", value=-2, target="other", until="end",
+                                   turns=1, stack=True, group="cx.shattermantle.sr")]),
+        omit=["the reduction ends at the start of the wielder's next turn (the rule: at the end "
+              "of the struck creature's next turn)"]),
+    MIC + "Tomebound Eye Of Boccob": dict(gap="needs primitive: caster level bonus against spell "
+                                              "resistance bound to prepared spells (+4 to +8)"),
+})
+for _n in (21, 23, 25, 27):
+    SPECS[ELH + f"Great spell resistance (SR {_n})"] = dict(gap=ELH_GARBLED)

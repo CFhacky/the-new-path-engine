@@ -385,7 +385,7 @@ const PROFILE_KEYS: &[&str] = &[
     "best_pair", "deceptive", "bypass_electric", "check_bonus", "close_range", "confirm", "contact", "declare",
     "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "precision_when", "primary",
     "requires_limb", "riders", "crit_riders", "aligned_dice", "extra_dice", "scale", "paid_slot", "on_hit", "once", "deflectable",
-    "only", "except", "by_type", "spell",
+    "only", "except", "by_type", "spell", "drain_temp_hp",
     "op",
     "accuracy",
     "dice",
@@ -452,6 +452,8 @@ const MOD_STATS: &[&str] = &[
     "sealed_toxin_disease_ht", "olfactory_fright_will",
     "night_visual_percentile", "photon_flash_immune",
     "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage", "reroll_miss_per_round",
+    // abilities.MODS SR_MOD and TEMP_HP: spell resistance and temporary hit points.
+    "sr", "temp_hp",
     // abilities.MODS DR_BYPASS: the wielder's enhancement against DR.
     "enhancement",
     // abilities.MODS: d100 Fate, Insanity and Corruption points.
@@ -2438,6 +2440,13 @@ struct Turn {
     entered_areas: Vec<(usize, usize)>,
     /// HP lost by a caster while a summoning is under way (roster Body.watch).
     watch: Vec<Option<Vec<i64>>>,
+    /// What temporary hit points took of the packet being applied to a
+    /// watched caster (roster Body "carry").
+    carry: Vec<i64>,
+    /// abilities.Turn.soaked (TEMP_HP): the points each unit's temporary hit
+    /// points absorbed, for the measures of damage dealt that compare hit
+    /// points (only differences across one strike are read).
+    soaked: Vec<i64>,
     /// The `summons` keys in the reference's mapping order (key_order
     /// "summons"; roster.start's actor order when the caller names none).
     summon_keys: Vec<String>,
@@ -3144,6 +3153,8 @@ impl Turn {
             purge_selection: None,
             flanking_pair: None,
             watch,
+            carry: vec![0; n],
+            soaked: vec![0; n],
             summon_keys,
             summon_rules,
             senses,
@@ -3840,6 +3851,17 @@ impl Turn {
             if let Some(k) = e.keys().find(|k| !PROFILE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("profile key {k} on {name}"));
             }
+            // abilities.validate DRAIN_TEMP_HP.
+            if !e.get("drain_temp_hp").map_or(true, |d| {
+                d.as_object().is_some_and(|m| {
+                    m.keys().all(|k| matches!(k.as_str(), "turns" | "group" | "over"))
+                        && m.get("group").and_then(Value::as_str).is_some_and(|g| !g.trim().is_empty())
+                        && m.get("turns").is_some_and(|v| is_int(v) && v.as_i64().is_some_and(|v| v >= 1))
+                        && m.get("over").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| v >= 0))
+                })
+            }) {
+                return unsupported(format!("temporary hit point drain on {name}"));
+            }
             // abilities.validate DR_BYPASS profile fields.
             if !e.get("overcomes").map_or(true, |o| {
                 o.as_array().is_some_and(|l| {
@@ -4315,9 +4337,10 @@ impl Turn {
     fn set_nat(&mut self, k: usize, f: &str, v: Value) {
         if f == "hp" {
             let (old, new) = (self.ni(k, "hp"), v.as_i64().unwrap_or(0));
+            let carried = std::mem::take(&mut self.carry[k]);
             if let Some(w) = self.watch[k].as_mut() {
-                if new < old {
-                    w.push(old - new);
+                if old - new + carried > 0 {
+                    w.push(old - new + carried);
                 }
             }
         }
@@ -4508,6 +4531,58 @@ impl Turn {
             .filter(|m| m["stat"] == stat)
             .filter_map(|m| m["value"].as_i64())
             .max().unwrap_or(0)
+    }
+    /// abilities.Turn.sr (SR_MOD): k's spell resistance, the highest of its
+    /// card's and its positive "sr" modifiers, less its negative ones, never
+    /// below 0.
+    fn sr(&self, k: usize) -> Value {
+        let card = self.sheets[k]["card"].get("sr").cloned().unwrap_or(json!(0));
+        let Some(mut best) = card.as_i64() else {
+            return card;
+        };
+        let mut lowered = 0;
+        for m in self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == "sr") {
+            let value = m["value"].as_i64().unwrap_or(0);
+            if value > 0 {
+                best = best.max(value);
+            } else {
+                lowered += value;
+            }
+        }
+        json!(0.max(best + lowered))
+    }
+    /// abilities.Turn.temp_hp (TEMP_HP): j's highest pool.
+    fn temp_hp(&self, j: usize) -> i64 {
+        let pools = self.s["units"][j]["mods"].as_array().into_iter().flatten();
+        pools.filter(|m| m["stat"] == "temp_hp").filter_map(|m| m["value"].as_i64()).max().unwrap_or(0).max(0)
+    }
+    /// abilities.Turn.absorb (TEMP_HP): lethal damage to j less what its
+    /// temporary hit points take: up to its highest "temp_hp" pool, taken off
+    /// every pool; a spent pool is removed and the points absorbed are an
+    /// event. A casting under way, and a watched caster's next hit point
+    /// change (roster.Turn.absorb), count them as damage dealt.
+    fn absorb(&mut self, j: usize, amount: i64) -> i64 {
+        let Some(mods) = self.s["units"][j]["mods"].as_array_mut() else {
+            return amount;
+        };
+        let best = mods.iter().filter(|m| m["stat"] == "temp_hp").filter_map(|m| m["value"].as_i64()).max();
+        let absorbed = best.map_or(0, |b| b.min(amount)).max(0);
+        for m in mods.iter_mut().filter(|m| m["stat"] == "temp_hp") {
+            let value = m["value"].as_i64().unwrap_or(0);
+            m["value"] = json!(0.max(value - absorbed));
+        }
+        if absorbed != 0 {
+            mods.retain(|m| m["stat"] != "temp_hp" || m["value"].as_i64().unwrap_or(0) > 0);
+            self.soaked[j] += absorbed;
+            self.event(json!({"actor": j, "temp_hp_absorbed": absorbed}));
+            if let Some(hp) = self.s["units"][j].get("casting").and_then(|c| c["hp"].as_i64()) {
+                self.s["units"][j]["casting"]["hp"] = json!(hp + absorbed);
+            }
+            if self.watch[j].is_some() {
+                self.carry[j] = absorbed;
+            }
+        }
+        amount - absorbed
     }
     /// abilities.Turn.resistance (ENERGY_RESIST_MOD): k's resistance to one
     /// damage kind, its card's entry raised to its highest "resist.<kind>"
@@ -7485,6 +7560,7 @@ impl Turn {
             let prior = self.target;
             let partners = self.partner.clone();
             let (hp, nonlethal) = (self.ni(mover, "hp"), self.ni(mover, "nonlethal"));
+            let soaked = self.soaked[mover];
             self.bind(attacker, mover);
             self.event(json!({
                 "actor": attacker,
@@ -7504,7 +7580,9 @@ impl Turn {
             self.target = prior;
             self.restore_partners(partners);
             struck?;
-            let taken = hp - self.ni(mover, "hp") + self.ni(mover, "nonlethal") - nonlethal;
+            // TEMP_HP: damage the mover's temporary hit points took is dealt.
+            let taken = hp - self.ni(mover, "hp") + self.ni(mover, "nonlethal") - nonlethal
+                + self.soaked[mover] - soaked;
             if taken > 0 {
                 damage.push(taken);
             }
@@ -7708,6 +7786,7 @@ impl Turn {
         }
         let original = self.target;
         let mut hp = self.ni(i, "hp");
+        let mut soaked = self.soaked[i];
         let keys: Vec<String> = self.s["timeline"]["order"]
             .as_array()
             .map(|o| o.iter().filter_map(|k| k.as_str().map(String::from)).collect())
@@ -7760,8 +7839,9 @@ impl Turn {
                 self.event(json!({"cancelled": name, "actor": i}));
                 return Ok(false);
             }
-            let damage = hp - self.ni(i, "hp");
+            let damage = hp - self.ni(i, "hp") + self.soaked[i] - soaked;
             hp = self.ni(i, "hp");
+            soaked = self.soaked[i];
             if damage > 0 && !self.concentration_check(i, name, damage)? {
                 return Ok(false);
             }
@@ -8703,7 +8783,7 @@ impl Turn {
                 if self.mod_sum(k, "sovereignty") != 0 {
                     face = face.max(self.die(20)?);
                 }
-                let sr = self.sheets[j]["card"].get("sr").cloned().unwrap_or(json!(0));
+                let sr = self.sr(j);
                 let Some(target) = sr.as_i64() else {
                     return unsupported("spell resistance");
                 };
@@ -9754,7 +9834,7 @@ impl Turn {
                 let known = json!({
                     "resistance": card.get("resistance").cloned().unwrap_or_else(|| json!({})),
                     "immunities": card.get("effect_immunities").cloned().unwrap_or_else(|| json!([])),
-                    "sr": card.get("sr").cloned().unwrap_or(json!(0)),
+                    "sr": self.sr(j),
                     "critical": self.nb(j, "critical_immune") || truthy(&self.form(j)["critical_immune"]),
                     "sovereignty": self.mod_sum(j, "sovereignty") != 0,
                 });
@@ -9879,7 +9959,7 @@ impl Turn {
             if self.mod_sum(i, "sovereignty") != 0 {
                 x = x.max(self.die(20)?);
             }
-            let sr = self.sheets[j]["card"].get("sr").cloned().unwrap_or(json!(0));
+            let sr = self.sr(j);
             let Some(target) = sr.as_i64() else {
                 return unsupported("spell resistance");
             };
@@ -10011,7 +10091,8 @@ impl Turn {
                     resistance = json!("immune");
                 }
                 value = self.typed(value, &resistance)?;
-                let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": value}))?;
+                let taken = self.absorb(j, value);
+                let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": taken}))?;
                 self.set_nat(j, "hp", hp);
                 self.survive(j)?;
                 if value != 0 && j != i {
@@ -10206,7 +10287,10 @@ impl Turn {
                 }
                 if !e.get("stack").is_some_and(truthy) {
                     let mods = self.s["units"][j]["mods"].as_array().cloned().unwrap_or_default();
-                    let kept: Vec<Value> = mods.into_iter().filter(|m| m["group"] != group).collect();
+                    // TEMP_HP: pools overlap, so a larger pool of the group stays.
+                    let pool = (op == "mod" && stat == "temp_hp").then_some(value);
+                    let larger = |m: &Value| pool.is_some_and(|v| m["stat"] == "temp_hp" && m["value"].as_i64().is_some_and(|x| x > v));
+                    let kept: Vec<Value> = mods.into_iter().filter(|m| m["group"] != group || larger(m)).collect();
                     self.s["units"][j]["mods"] = Value::Array(kept);
                 }
                 if op == "mod" {
@@ -11047,6 +11131,8 @@ impl Turn {
     #[allow(clippy::too_many_arguments)]
     fn swing(&mut self, i: usize, j: usize, e: &Value, slot: usize, delta: i64, opportunity: bool, applied: &mut bool) -> R<bool> {
         let truthy = |v: Option<&Value>| v.is_some_and(crate::turn::truthy);
+        let hp_before = self.ni(j, "hp");
+        let (pool_before, soaked_before) = (self.temp_hp(j), self.soaked[j]);
         let ranged = e.get("ranged") == Some(&json!(true));
         let amount = match e.get("_cleave_exchange") {
             Some(x) => x.as_i64().unwrap_or(0),
@@ -11537,7 +11623,7 @@ impl Turn {
             }
             // A ray checks spell resistance after the defense.
             if let Some(cl) = e.get("ray_cl").and_then(Value::as_i64) {
-                let sr = card["sr"].as_i64().unwrap_or(0);
+                let sr = self.sr(j).as_i64().unwrap_or(0);
                 if sr != 0 {
                     let mut face = self.die(20)?;
                     if favored {
@@ -11546,7 +11632,8 @@ impl Turn {
                     let penetration = self.spell_mod(i, e, "spell_penetration");
                     let beat = self.op("d20_check", json!({"raw": face, "total": face + cl + penetration, "target": sr, "natural": false}))?;
                     let failed = beat != json!(true);
-                    let mut event = json!({"actor": i, "target": j, "ray": true, "sr": sr, "roll": face, "cl": cl, "resisted": failed});
+                    let ray = truthy(e.get("ranged"));
+                    let mut event = json!({"actor": i, "target": j, "ray": ray, "sr": sr, "roll": face, "cl": cl, "resisted": failed});
                     if penetration != 0 {
                         event["penetration"] = json!(penetration);
                     }
@@ -11832,10 +11919,14 @@ impl Turn {
                 }
                 x.insert("riders".into(), json!(list));
             }
+            let mut lethal = packet - base_nonlethal;
+            if lethal != 0 {
+                lethal = self.absorb(j, lethal);
+            }
             let after = self.op(
                 "injury_packet",
                 json!({"hp": self.ni(j, "hp"), "nonlethal": self.nat(j, "nonlethal"),
-                       "lethal_damage": packet - base_nonlethal, "nonlethal_damage": base_nonlethal}),
+                       "lethal_damage": lethal, "nonlethal_damage": base_nonlethal}),
             )?;
             self.set_nat(j, "hp", after[0].clone());
             self.set_nat(j, "nonlethal", after[1].clone());
@@ -11900,7 +11991,8 @@ impl Turn {
                     x.insert("nonlethal_damage".into(), json!(before + bonus_roll));
                     after[0].clone()
                 } else {
-                    self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": bonus_roll}))?
+                    let taken = self.absorb(j, bonus_roll);
+                    self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": taken}))?
                 };
                 self.set_nat(j, "hp", left.clone());
                 fury_damage = bonus_roll;
@@ -11951,6 +12043,7 @@ impl Turn {
             let damage = x["damage_dealt"].as_i64().unwrap_or(0) + fury_damage;
             self.necrotic_boon_maximum(j, damage, &mut x);
         }
+        let hp_lost = hp_before - self.ni(j, "hp");
         self.survive(j)?;
         for (field, old, now) in was {
             if old != now {
@@ -12018,6 +12111,20 @@ impl Turn {
         if damaging {
             let score = self.s["score"][i].as_i64().unwrap_or(0);
             self.s["score"][i] = json!(score + 1);
+            // abilities DRAIN_TEMP_HP: the damage this strike dealt, to hit
+            // points and to the target's temporary hit points.
+            if let Some(drain) = e.get("drain_temp_hp") {
+                let dealt = hp_lost + self.soaked[j] - soaked_before;
+                let gained = match drain.get("over").and_then(Value::as_i64) {
+                    Some(over) => dealt.min(hp_before + pool_before + over),
+                    None => dealt,
+                };
+                if gained > 0 {
+                    let pool = json!({"op": "mod", "stat": "temp_hp", "value": gained, "group": drain["group"],
+                                      "until": "end", "turns": drain["turns"]});
+                    self.effect(i, &pool)?;
+                }
+            }
             if self.ni(j, "hp") <= 0 && !self.done() && self.after_drop(i, j, e, bonus, exchange, opportunity)? {
                 set_reason(self, json!("target dropped before save"));
                 return Ok(false);
