@@ -1,0 +1,149 @@
+"""Ability damage, drain and healing (abilities ABILITY_DAMAGE), on both engines.
+
+``{op: "ability_damage", ability: <k>, value: N or dice}`` lowers one score
+by that many points (``drain``: ability drain) for the encounter, capped at
+the score left; the loss accumulates as one untyped modifier per score and
+kind, and every derived value follows it. ``{op: "ability_heal"}`` heals it.
+A score at 0 (ABILITY_ZERO): Constitution 0 kills, any other score at 0
+leaves the creature helpless (D35E conditions "Ability Drained").
+
+Each scene plays two D35E bestiary Owlbears through ``roster.step`` and the
+kernel turn on one retained tape and compares logs and states.
+"""
+
+import copy
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "examples" / "characters"), str(ROOT / "tests")]
+import abilities as a, kernel_bridge as bridge, roster as r  # noqa: E402
+from test_ability_scores import owlbear, rename, scene, taped  # noqa: E402
+from test_native_combat import NATIVE, kernel  # noqa: E402
+from test_native_turn import dumps  # noqa: E402
+
+SEEDS = range(6)
+SAP = {"time": "main", "effects": [
+    {"op": "ability_damage", "ability": "str", "value": "2d6", "target": "other"}]}
+WITHER = {"time": "main", "effects": [
+    {"op": "ability_damage", "ability": "con", "value": "3d6", "target": "other",
+     "save": "fort", "dc": 18, "half": True, "drain": True}]}
+MEND = {"time": "main", "effects": [
+    {"op": "ability_heal", "ability": "all", "drain": True}]}
+
+
+def touching(card):
+    """The second Owlbear's natural attacks deal 1d4 Dexterity damage."""
+    rename(card)
+    for rule in card["abilities"].values():
+        for e in rule["effects"]:
+            if e.get("op") == "profile":
+                e["on_hit"] = [{"op": "ability_damage", "ability": "dex", "value": "1d4",
+                                "target": "other"}]
+
+
+class Shape(unittest.TestCase):
+    def test_validation(self):
+        for e in (SAP, WITHER, MEND):
+            a.validate_effect(e["effects"][0], {})
+        a.validate_effect({"op": "ability_heal", "ability": "wis", "value": "1d4"}, {})
+        with self.assertRaisesRegex(ValueError, "unknown ability"):
+            a.validate_effect({"op": "ability_damage", "ability": "luck", "value": 2}, {})
+        with self.assertRaisesRegex(ValueError, "every point"):
+            a.validate_effect({"op": "ability_heal", "ability": "all", "value": 2}, {})
+        with self.assertRaises(ValueError):
+            a.validate_effect({"op": "ability_damage", "ability": "str", "value": -2}, {})
+
+    def test_loss_accumulates_caps_and_heals(self):
+        state = scene(0, owlbear(), owlbear(change=rename))
+        turn = r.Turn(copy.deepcopy(state))
+        base = turn.c[1]["attributes"]["str"]
+        turn.ability_loss(0, 1, {"op": "ability_damage", "ability": "str"}, 3)
+        turn.ability_loss(0, 1, {"op": "ability_damage", "ability": "str"}, 4)
+        groups = [m for m in turn.u[1]["mods"] if m["group"] == "ability_damage.str"]
+        self.assertEqual([m["value"] for m in groups], [-7])
+        self.assertFalse(turn.helpless(1))
+        turn.ability_loss(0, 1, {"op": "ability_damage", "ability": "str"}, 99)
+        self.assertEqual(a.effective_score(turn.c[1], turn.u[1]["mods"], "str"), 0)
+        self.assertEqual(turn.events[-1]["value"], base - 7)
+        self.assertTrue(turn.helpless(1))
+        turn.ability_loss(0, 1, {"op": "ability_heal", "ability": "str", "value": 5}, 5)
+        self.assertEqual(a.effective_score(turn.c[1], turn.u[1]["mods"], "str"), 5)
+        self.assertFalse(turn.helpless(1))
+        turn.ability_loss(0, 1, {"op": "ability_heal", "ability": "all"}, 0)
+        self.assertFalse([m for m in turn.u[1]["mods"] if m["group"].startswith("ability_")])
+
+    def test_constitution_zero_kills(self):
+        state = scene(0, owlbear(), owlbear(change=rename))
+        turn = r.Turn(copy.deepcopy(state))
+        turn.ability_loss(0, 1, {"op": "ability_damage", "ability": "con", "drain": True}, 99)
+        self.assertEqual(turn.d[1].hp, 0)
+        self.assertIn(dict(actor=1, ability_zero="con", dead=True), turn.events)
+        self.assertTrue(turn.done())
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelAbilityDamage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    def parity(self, state, plans):
+        a_, b, out = copy.deepcopy(state), copy.deepcopy(state), []
+        with bridge.native(self.exe, "replay"):
+            for plan in plans:
+                if a_["winner"] is not None:
+                    break
+                a_, la = r.step(a_, plan)
+                b, lb = bridge.turn(b, plan)
+                self.assertEqual(dumps(la), dumps(lb))
+                self.assertEqual(dumps(a_), dumps(b))
+                out.append((a_, la))
+        self.assertEqual(b["cursor"], len(state["tape"]))
+        return out
+
+    def test_strength_damage_to_helpless(self):
+        seen = []
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                plans = [{"main": "Sap"}, {}] * 6 + [{}] * 10
+                state = taped(scene(seed, owlbear({"Sap": SAP}), owlbear(change=rename)), plans)
+                for _, log in self.parity(state, plans):
+                    seen += [e for e in log["events"] if e.get("effect") == "ability_damage"]
+        self.assertTrue(seen)
+        self.assertTrue(any(e["score"] == 0 for e in seen), seen)
+
+    def test_constitution_drain_with_half_save_and_heal(self):
+        dead = healed = 0
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                plans = [{"main": "Wither"}, {"main": "Mend"}] * 5 + [{}] * 6
+                first = owlbear({"Wither": WITHER})
+                second = owlbear({"Mend": MEND}, change=rename)
+                state = taped(scene(seed, first, second), plans)
+                for _, log in self.parity(state, plans):
+                    dead += sum(1 for e in log["events"] if e.get("ability_zero") == "con")
+                    healed += sum(e["value"] for e in log["events"] if e.get("effect") == "ability_heal")
+                plans = [{"main": "Wither"}, {}] * 6
+                state = taped(scene(seed, first, owlbear(change=rename)), plans)
+                for _, log in self.parity(state, plans):
+                    dead += sum(1 for e in log["events"] if e.get("ability_zero") == "con")
+        self.assertTrue(healed)
+        self.assertTrue(dead)
+
+    def test_on_hit_dexterity_damage(self):
+        seen = []
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                plans = [{}] * 24
+                state = taped(scene(seed, owlbear(), owlbear(change=touching)), plans)
+                for _, log in self.parity(state, plans):
+                    seen += [e for e in log["events"]
+                             if e.get("effect") == "ability_damage" and e["ability"] == "dex"]
+        self.assertTrue(seen)
+        self.assertTrue(all(1 <= e["value"] <= 4 or e["score"] == 0 for e in seen), seen)
+
+
+if __name__ == "__main__":
+    unittest.main()

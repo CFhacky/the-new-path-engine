@@ -46,9 +46,18 @@ def params_for(entry):
     return p
 
 
+# The SRD 3.5 hobgoblin warrior's scores and Hit Dice, for the rows that raise
+# an ability score (Great Strength): a modifier needs the base score it
+# changes (abilities.check_ability_mod).
+HOBGOBLIN_SCORES = dict(attributes=dict(str=13, dex=13, con=14, int=10, wis=9, cha=8), hd=1)
+
+
 def holder(key, entry, base=None):
     family, book, name = key.split("|", 2)
     card = copy.deepcopy(base or control("hobgoblin-warrior.json"))
+    if any(e.get("stat") in ("str", "dex", "con", "int", "wis", "cha")
+           for e in entry["rule"]["effects"]):
+        card.update(copy.deepcopy(HOBGOBLIN_SCORES))
     card["pools"] = copy.deepcopy(CLASS_POOLS)
     return c.opt_in(card, name, book=book, family=family, **params_for(entry))
 

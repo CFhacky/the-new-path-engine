@@ -291,7 +291,7 @@ def parse_damage(text, omitted, label):
         elif low in ("nonlethal", "subdual"):
             out["nonlethal_packets"] = ["base"]
         elif low.split()[0] in ABILITY_WORDS:
-            raise Unsupported("needs primitive: ability damage attack")
+            raise Unsupported("needs primitive: natural attack that deals ability damage and no hit point damage")
         elif low.startswith(("negative", "positive")):
             raise Unsupported("needs primitive: attack damage type negative/positive energy")
         elif low in ("points", "damage", "pts.", "points of damage"):

@@ -841,7 +841,7 @@
  "spell|Complete Champion|Touch Of Restoration": {
   "sha256": "a0946627c173873c1dc440a95830095c525893fbac691009dc610116c5f497cb",
   "spell_level": 2,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs feature: lay on hands pool (curing ability damage from it)",
   "tags": [
    "conjuration",
    "healing"
@@ -883,7 +883,7 @@
  "spell|Complete Champion|Wooden Blight": {
   "sha256": "45cc4b00a5472b1ae630cd6bdf5aac8ad7448a5c1f217dcf999cc5885682ab39",
   "spell_level": 6,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability damage each round with a save each round",
   "tags": [
    "transmutation"
   ]
@@ -1209,7 +1209,7 @@
  "spell|Complete Mage|Cryptwarden'S Grasp": {
   "sha256": "09ef314c3df82ea3ae01862dc9639875875865cab0ca2dcbaf68c7276703d513",
   "spell_level": 5,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack; disease (mummy rot)",
   "tags": [
    "necromancy",
    "evil"
@@ -1218,7 +1218,7 @@
  "spell|Complete Mage|Crystalline Memories": {
   "sha256": "1ff89417e948fde25f509c115915bd742075320b6e9f737915fa38a349234b78",
   "spell_level": 2,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: three rounds of concentration before the effect",
   "tags": [
    "transmutation",
    "mind_affecting"
@@ -1368,7 +1368,7 @@
  "spell|Complete Mage|Escalating Enfeeblement": {
   "sha256": "1f8291b52fe7658a4dcabfe890a281b0d1b29f8eeeba2e8b65e055a9742c6265",
   "spell_level": 2,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: touch or ray attack that deals no hit point damage; penalty only on a weakened target",
   "tags": [
    "necromancy"
   ]
@@ -2049,7 +2049,7 @@
  "spell|Complete Mage|Resonating Agony": {
   "sha256": "b85b55de9956e581cbc1fe67c9fa0012d6fc71fccdf627842ca037cd7d71d5fb",
   "spell_level": 6,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack; nauseated condition",
   "tags": [
    "evocation",
    "sonic"
@@ -2268,7 +2268,7 @@
  "spell|Complete Mage|Toxic Tongue": {
   "sha256": "47f6a831658f5995617d021b8c217e75f1e644856835b3b9cfd926adf39143e3",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: touch or ray attack that deals no hit point damage; poison applied to a weapon",
   "tags": [
    "conjuration",
    "creation"
@@ -3271,7 +3271,7 @@
  "spell|Races of the Dragon|Power Word Maladroit": {
   "sha256": "45a0a38bb32364612920dba8816aaee272fd786f4204ff556c4d0690fc25fca0",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: effect gated by the target's current hit points",
   "tags": [
    "enchantment",
    "compulsion"
@@ -3316,7 +3316,7 @@
  "spell|Races of the Dragon|Power Word Weaken": {
   "sha256": "3b77aff639c31a1ea6b0e2e80481b380f9d261b964d5f92806f9d5053d2aa1e6",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: effect gated by the target's current hit points",
   "tags": [
    "enchantment",
    "compulsion",
@@ -3977,9 +3977,39 @@
  "spell|SRD 3.5|Bear's Endurance, Mass": {
   "sha256": "fa06e4ae42c9893560196231472b8d2446fba859ae79efb288c229e00c9b51f4",
   "spell_level": 6,
-  "gap": "needs primitive: ability score modifier",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "con",
+     "value": 4,
+     "group": "codex.bears_endurance_mass.con",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "enhancement"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "the other subjects (one creature/level within 30 ft.; the caster is one)",
+   "the +4 bonus comes from the base spell's row, which this row cites"
   ]
  },
  "spell|SRD 3.5|Bestow Curse": {
@@ -5556,7 +5586,7 @@
  "spell|SRD 3.5|Enlarge Person": {
   "sha256": "5acd36fc794c87061fec72b60e2b27978b789e4cd237f461ae769f6dec9c609e",
   "spell_level": 1,
-  "gap": "needs primitive: ability score modifier and size change",
+  "gap": "needs primitive: size change (weapon damage dice, reach)",
   "tags": [
    "transmutation"
   ]
@@ -5564,7 +5594,7 @@
  "spell|SRD 3.5|Enlarge Person, Mass": {
   "sha256": "692afe453dd3f87061a89d1311721c66cb420f37a9fc643d798744c3ef567714",
   "spell_level": 4,
-  "gap": "needs primitive: ability score modifier and size change",
+  "gap": "needs primitive: size change (weapon damage dice, reach)",
   "tags": [
    "transmutation"
   ]
@@ -7769,7 +7799,7 @@
  "spell|SRD 3.5|Neutralize Poison": {
   "sha256": "f4dea77687147086db07d79b89dd48aaedb53406d27ee0ddc5f2775175edf16a",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ending poison effects and immunity to poison",
   "tags": [
    "conjuration",
    "healing"
@@ -8060,7 +8090,7 @@
  "spell|SRD 3.5|Poison": {
   "sha256": "26ac9ffaaa1d038a65d9a4a9f364d0908c87c5679b8d4a91b96e91393071ce14",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack; the second dose 1 minute later",
   "tags": [
    "necromancy"
   ]
@@ -8276,11 +8306,86 @@
  "spell|SRD 3.5|Rage": {
   "sha256": "dda152d0379f0b38d83a78976fd7034fd200c368eb3ebf561301168b1426b83c",
   "spell_level": 2,
-  "gap": "needs primitive: ability score modifier",
   "tags": [
    "enchantment",
    "compulsion",
    "mind_affecting"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "str",
+     "value": 2,
+     "group": "codex.rage.str",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "morale"
+    },
+    {
+     "op": "mod",
+     "stat": "con",
+     "value": 2,
+     "group": "codex.rage.con",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "morale"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 1,
+     "group": "codex.rage.will",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "morale"
+    },
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": -2,
+     "group": "codex.rage.ac",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "one willing living creature per three levels: the rule enrages the caster",
+   "concentration added to the 1 round/level duration",
+   "the rest of a barbarian's rage (no fatigue at its end)"
   ]
  },
  "spell|SRD 3.5|Rainbow Pattern": {
@@ -8329,7 +8434,7 @@
  "spell|SRD 3.5|Reduce Person": {
   "sha256": "0c90f93f851d33e418224fea7cbb81bbb709434f05822cfda2a98e32e7681cfc",
   "spell_level": 1,
-  "gap": "needs primitive: ability score modifier and size change",
+  "gap": "needs primitive: size change (weapon damage dice, reach)",
   "tags": [
    "transmutation"
   ]
@@ -8337,7 +8442,7 @@
  "spell|SRD 3.5|Reduce Person, Mass": {
   "sha256": "e5d17712141182fffd036a33b736111aee80ac117cff5afb04e48c3e8ffbf9dd",
   "spell_level": 4,
-  "gap": "needs primitive: ability score modifier and size change",
+  "gap": "needs primitive: size change (weapon damage dice, reach)",
   "tags": [
    "transmutation"
   ]
@@ -9476,9 +9581,99 @@
  "spell|SRD 3.5|Transformation": {
   "sha256": "7946cb508bd4b63e318ceae81cfdbe41fbc9e38a9935d3aeeca14f60ac1262ac",
   "spell_level": 6,
-  "gap": "needs primitive: ability score modifier",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "str",
+     "value": 4,
+     "group": "codex.transformation.str",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "dex",
+     "value": 4,
+     "group": "codex.transformation.dex",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "con",
+     "value": 4,
+     "group": "codex.transformation.con",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 4,
+     "group": "codex.transformation.ac",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "natural_armor"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 5,
+     "group": "codex.transformation.fort",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "competence"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "proficiency with all simple and martial weapons",
+   "no spellcasting or spell activation or completion items meanwhile"
   ]
  },
  "spell|SRD 3.5|Transmute Metal to Wood": {
@@ -9528,7 +9723,7 @@
  "spell|SRD 3.5|Tree Shape": {
   "sha256": "24daa05725228efbc5f018cbf15fc37702ed00a71e92be18e97cf398de76d790",
   "spell_level": 2,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: speed modifier; immunity to critical hits granted by a spell",
   "tags": [
    "transmutation"
   ]
@@ -11252,7 +11447,7 @@
  "spell|Spell Compendium|Bloodstar": {
   "sha256": "ed9341ce34e3d8f2df1c4965958f0aa4240aeaf93b631d81a917be3f85372d3f",
   "spell_level": 4,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability damage when a creature near a moving spell effect takes damage",
   "tags": [
    "conjuration",
    "creation"
@@ -12142,7 +12337,7 @@
  "spell|Spell Compendium|Consumptive Field": {
   "sha256": "f68bd9ec6dfcc3a8c04734aaf8b62f0f5f4a5aad73d054a8bc6c10b3b2ee246c",
   "spell_level": 4,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: death of creatures below 0 hit points; bonuses per death",
   "tags": [
    "necromancy",
    "death",
@@ -12581,9 +12776,84 @@
  "spell|Spell Compendium|Dehydrate": {
   "sha256": "23c9a530ec291e3c1ea708640c75a2489f7bb1127e42c4bd8d6a32fbb9925131",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
   "tags": [
    "necromancy"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "ability_damage",
+     "ability": "con",
+     "value": {
+      "$dice": {
+       "n": 1,
+       "d": 6,
+       "plus": {
+        "$per": {
+         "per": 1,
+         "every": 3,
+         "max": 5,
+         "min": 0
+        }
+       }
+      }
+     },
+     "target": "other",
+     "save": "fort",
+     "dc": "$dc",
+     "sr": true,
+     "cl": "$level",
+     "except": {
+      "types": [
+       "undead",
+       "construct"
+      ]
+     },
+     "by_type": [
+      {
+       "types": [
+        "ooze",
+        "plant"
+       ],
+       "subtypes": [
+        "aquatic"
+       ],
+       "effect": {
+        "op": "ability_damage",
+        "ability": "con",
+        "value": {
+         "$dice": {
+          "n": 1,
+          "d": 8,
+          "plus": {
+           "$per": {
+            "per": 1,
+            "every": 3,
+            "max": 5,
+            "min": 0
+           }
+          }
+         }
+        },
+        "target": "other",
+        "save": "fort",
+        "dc": "$dc",
+        "sr": true,
+        "cl": "$level"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
   ]
  },
  "spell|Spell Compendium|Deific Vengeance": {
@@ -12644,7 +12914,7 @@
  "spell|Spell Compendium|Delay Disease": {
   "sha256": "56154eba0baa134316fd360cb7a2fcde40f74cff1cba1ee0b540384b0d1c7c50",
   "spell_level": 1,
-  "gap": "needs primitive: ability damage",
+  "gap": "no combat effect: halts a disease's daily progress",
   "tags": [
    "conjuration",
    "healing"
@@ -12738,7 +13008,7 @@
  "spell|Spell Compendium|Dirge": {
   "sha256": "1add9c4d309c6966604d654127105b6d132484a67f35d6092c277d47a0326f4b",
   "spell_level": 6,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: one save or SR roll for several effects (Strength and Dexterity damage each round)",
   "tags": [
    "evocation",
    "sonic"
@@ -12888,9 +13158,38 @@
  "spell|Spell Compendium|Divine Agility": {
   "sha256": "9eadbdff48efffaeeeb5e3ef00e075c212dd716552b58b59c446cc940df2626b",
   "spell_level": 5,
-  "gap": "needs primitive: ability score modifier",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dex",
+     "value": 10,
+     "group": "codex.divine_agility.dex",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "enhancement"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "touch, another creature: the rule grants it to the caster"
   ]
  },
  "spell|Spell Compendium|Divine Insight": {
@@ -13023,9 +13322,85 @@
  "spell|Spell Compendium|Draconic Might": {
   "sha256": "4022fb46943c56f3b46a947c44c15f911d888d63119db481312e5bb651b1d9af",
   "spell_level": 4,
-  "gap": "needs primitive: ability score modifier",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "str",
+     "value": 4,
+     "group": "codex.draconic_might.str",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "con",
+     "value": 4,
+     "group": "codex.draconic_might.con",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "cha",
+     "value": 4,
+     "group": "codex.draconic_might.cha",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "ac",
+     "value": 4,
+     "group": "codex.draconic_might.ac",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "enhancement/nac"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "touch, another creature: the rule grants it to the caster",
+   "immunity to magic sleep and paralysis effects",
+   "sorcerers cast it at +1 caster level"
   ]
  },
  "spell|Spell Compendium|Dragon Ally": {
@@ -13501,7 +13876,7 @@
  "spell|Spell Compendium|Enlarge Person, Greater": {
   "sha256": "b2c9c77a94e684fe786fa49de3e1ed523c0830817b7f3a3631f3e0f230a102e3",
   "spell_level": 5,
-  "gap": "needs primitive: ability score modifier and size change",
+  "gap": "needs primitive: size change (weapon damage dice, reach)",
   "tags": [
    "transmutation"
   ]
@@ -14187,7 +14562,7 @@
  "spell|Spell Compendium|Flensing": {
   "sha256": "573cd3bbee609b3d399a7ee0869c6c938eca5b7bc56953192383ebb8a1849bb8",
   "spell_level": 8,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: damage and ability damage each round with a save each round",
   "tags": [
    "transmutation",
    "evil"
@@ -14415,7 +14790,7 @@
  "spell|Spell Compendium|Fuse Arms": {
   "sha256": "beee1499cbb2a59242d4cce5970b9d5daa39678e549734d3329822c54c832872",
   "spell_level": 2,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: Strength bonus that applies to some limbs only",
   "tags": [
    "transmutation"
   ]
@@ -14575,7 +14950,7 @@
  "spell|Spell Compendium|Grace": {
   "sha256": "659eb6d1eb97f1d1a85b0f20497a7177a6ebb2752e033d2753938f9b80639265",
   "spell_level": 2,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: speed modifier",
   "tags": [
    "transmutation",
    "good"
@@ -15127,19 +15502,216 @@
  "spell|Spell Compendium|Holy Transformation": {
   "sha256": "4d5698152f88d63e8dbe06828df05a285f6adee6a6be3adf3f913cd93f166776",
   "spell_level": 7,
-  "gap": "needs primitive: ability score modifier",
   "tags": [
    "transmutation",
    "good"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "str",
+     "value": 4,
+     "group": "codex.holy_transformation.str",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "sacred"
+    },
+    {
+     "op": "mod",
+     "stat": "con",
+     "value": 4,
+     "group": "codex.holy_transformation.con",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "sacred"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 4,
+     "group": "codex.holy_transformation.fort",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "sacred"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 4,
+     "group": "codex.holy_transformation.ref",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "sacred"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 4,
+     "group": "codex.holy_transformation.will",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "sacred"
+    },
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "group": "codex.holy_transformation.dr",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "dr_bypass": "evil"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "type outsider (archon, good, lawful), size Medium, space and reach 5 ft.",
+   "evil creatures within 10 ft. take -2 on attack rolls and saving throws",
+   "darkvision 60 ft., speaks Celestial",
+   "duration 1 round/level from the lesser spell's row, which this row cites"
   ]
  },
  "spell|Spell Compendium|Holy Transformation, Lesser": {
   "sha256": "0ff84f0f2b868ca5c1d981d346c48145c8b7dbe8780f8d63f6a93ae5eb763f2c",
   "spell_level": 4,
-  "gap": "needs primitive: ability score modifier",
   "tags": [
    "transmutation",
    "good"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "str",
+     "value": 2,
+     "group": "codex.holy_transformation_lesser.str",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "sacred"
+    },
+    {
+     "op": "mod",
+     "stat": "con",
+     "value": 2,
+     "group": "codex.holy_transformation_lesser.con",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "sacred"
+    },
+    {
+     "op": "mod",
+     "stat": "fort",
+     "value": 2,
+     "group": "codex.holy_transformation_lesser.fort",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "sacred"
+    },
+    {
+     "op": "mod",
+     "stat": "ref",
+     "value": 2,
+     "group": "codex.holy_transformation_lesser.ref",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "sacred"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 2,
+     "group": "codex.holy_transformation_lesser.will",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "sacred"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "creature type outsider (good), size Medium, space and reach 5 ft.",
+   "fly speed 60 ft. (good), darkvision 60 ft., speaks Celestial"
   ]
  },
  "spell|Spell Compendium|Horrible Taste": {
@@ -15433,7 +16005,7 @@
  "spell|Spell Compendium|Infernal Transformation": {
   "sha256": "1df6b7fc60141f1f2a36a023c711ed4e09dcb8d4c658b154c9a6e7a6a60c5c7f",
   "spell_level": 7,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: extra natural attack granted by a spell (tail, with poison)",
   "tags": [
    "transmutation",
    "evil"
@@ -15442,7 +16014,7 @@
  "spell|Spell Compendium|Infernal Transformation, Lesser": {
   "sha256": "e26961439123181c231cfccaa001bfde5e8c1a8f3d96b568034ead5df7481b33",
   "spell_level": 4,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: extra natural attack granted by a spell (beard, with disease)",
   "tags": [
    "transmutation",
    "evil"
@@ -15469,7 +16041,7 @@
  "spell|Spell Compendium|Infestation Of Maggots": {
   "sha256": "afaa6154b639a16a3ebb6c89a1156b2b0c2920112067377926cc0ed2049d980a",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack; ability damage each round with a save each round",
   "tags": [
    "necromancy"
   ]
@@ -15716,9 +16288,43 @@
  "spell|Spell Compendium|Jungle’S Rapture": {
   "sha256": "a302ae170ee4ce138bb3e1382b60ed69d1ab66e4fd4a91381937192fc500d09b",
   "spell_level": 5,
-  "gap": "needs primitive: ability damage",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "ability_damage",
+     "ability": "dex",
+     "value": "1d6",
+     "target": "other",
+     "drain": true,
+     "save": "will",
+     "dc": "$dc",
+     "sr": true,
+     "cl": "$level",
+     "except": {
+      "types": [
+       "undead",
+       "construct",
+       "plant"
+      ]
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
+  "omitted": [
+   "another 1d6 Dexterity drain each day until the curse is lifted",
+   "a victim drained to Dexterity 0 becomes a plant"
   ]
  },
  "spell|Spell Compendium|Kelpstrand": {
@@ -15968,7 +16574,7 @@
  "spell|Spell Compendium|Love’S Lament": {
   "sha256": "d78cfd034085e788ec7b25a1c3e8f330cc0a010119e0ec5adada4a627ebd254a",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: nauseated condition",
   "tags": [
    "enchantment",
    "compulsion",
@@ -16393,7 +16999,7 @@
  "spell|Spell Compendium|Memory Rot": {
   "sha256": "c7d74dc5d005ea640cbde49badb80346344dc94583f8624a75918c52b173decd",
   "spell_level": 5,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: ability drain each round until a save",
   "tags": [
    "evocation"
   ]
@@ -16436,7 +17042,7 @@
  "spell|Spell Compendium|Mind Poison": {
   "sha256": "fe970a5b239e2427a2b4148dbad4a07ad1e8b1a955078a25b6f6022e65cef792",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack; the second dose 1 minute later",
   "tags": [
    "necromancy"
   ]
@@ -16498,9 +17104,55 @@
  "spell|Spell Compendium|Moon Bolt": {
   "sha256": "7275e80f923d24c7925046d42b4692526fb571090728a6a2332bc27f8bc81f86",
   "spell_level": 4,
-  "gap": "needs primitive: ability damage",
   "tags": [
    "evocation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "ability_damage",
+     "ability": "str",
+     "value": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 3,
+         "max": 5,
+         "min": 1
+        }
+       },
+       "d": 4
+      }
+     },
+     "target": "other",
+     "save": "fort",
+     "dc": "$dc",
+     "half": true,
+     "sr": true,
+     "cl": "$level",
+     "except": {
+      "types": [
+       "undead",
+       "construct"
+      ]
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
+  "omitted": [
+   "an undead target instead: Will negates, helpless 1d4 rounds",
+   "an undead target after that: -2 on attack rolls and Will saves for 1 minute",
+   "a second target within 15 ft. of the first"
   ]
  },
  "spell|Spell Compendium|Moon Lust": {
@@ -16733,7 +17385,7 @@
  "spell|Spell Compendium|Nightstalker’S Transformation": {
   "sha256": "8248f541f7158597a525db72b5e917645e815214330c3c5319b2fb1dcf7df47d",
   "spell_level": 5,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: sneak attack granted by a spell; loss of spellcasting",
   "tags": [
    "transmutation"
   ]
@@ -16741,7 +17393,7 @@
  "spell|Spell Compendium|Night’S Caress": {
   "sha256": "c2686ff4ff5c7ea6a3b9d1a0bbb245b8c4b0da790172c40dda02589972e568c1",
   "spell_level": 5,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack; undead branch (panicked)",
   "tags": [
    "necromancy",
    "evil"
@@ -16759,10 +17411,84 @@
  "spell|Spell Compendium|Nixie’S Grace": {
   "sha256": "4dc3cf73abb7f19f8c87e6b29766aabfebc2c0820d210946cdbfe686ade63813",
   "spell_level": 6,
-  "gap": "needs primitive: ability score modifier",
   "tags": [
    "transmutation",
    "water"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dex",
+     "value": 6,
+     "group": "codex.nixies_grace.dex",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "wis",
+     "value": 2,
+     "group": "codex.nixies_grace.wis",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "cha",
+     "value": 8,
+     "group": "codex.nixies_grace.cha",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "group": "codex.nixies_grace.dr",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "dr_bypass": "cold iron"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "swim speed 30 ft., water breathing, low-light vision"
   ]
  },
  "spell|Spell Compendium|Obedient Avalanche": {
@@ -17030,7 +17756,7 @@
  "spell|Spell Compendium|Phantasmal Assailants": {
   "sha256": "31859ad891eaee3781dae4612e31e0c8155df8925b7375d76869dc424de7361d",
   "spell_level": 2,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: two saves in sequence (Will disbelief, then Fortitude half)",
   "tags": [
    "illusion",
    "phantasm",
@@ -17376,9 +18102,38 @@
  "spell|Spell Compendium|Ram’S Might": {
   "sha256": "ee62c13474bd2b20913a8b16dce09d14bdacfc7b9ea831d725e582c063d81bc5",
   "spell_level": 1,
-  "gap": "needs primitive: ability score modifier",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "str",
+     "value": 2,
+     "group": "codex.rams_might.str",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "enhancement"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "unarmed attacks deal lethal damage and count as armed"
   ]
  },
  "spell|Spell Compendium|Rapid Burrowing": {
@@ -17523,7 +18278,7 @@
  "spell|Spell Compendium|Ray Of Stupidity": {
   "sha256": "80054deb0a48a09fbe25b55fd2a30e6082a1b3ed8d3587008cac96d47c9dedb2",
   "spell_level": 2,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: touch or ray attack that deals no hit point damage",
   "tags": [
    "enchantment",
    "compulsion",
@@ -17704,7 +18459,7 @@
  "spell|Spell Compendium|Red Tide": {
   "sha256": "ead01ffd9eb96e32df5eaf678ded154203b2316559b6cb723161a798a6336b7a",
   "spell_level": 8,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: nauseated condition; knocked prone in an area",
   "tags": [
    "evocation",
    "water"
@@ -17713,7 +18468,7 @@
  "spell|Spell Compendium|Reduce Person, Greater": {
   "sha256": "d7c03a920da8dd1bf66a57e8e19b3898b33f4d306f0087248b0a915b228dcd3a",
   "spell_level": 5,
-  "gap": "needs primitive: ability score modifier and size change",
+  "gap": "needs primitive: size change (weapon damage dice, reach)",
   "tags": [
    "transmutation"
   ]
@@ -17994,7 +18749,7 @@
  "spell|Spell Compendium|Righteous Aura": {
   "sha256": "e123242be99fe333784ac7e11d971a42ac102a3095342adef1b1752f6c97145d",
   "spell_level": 4,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: burst of damage and healing on the caster's death",
   "tags": [
    "abjuration",
    "good",
@@ -18489,7 +19244,7 @@
  "spell|Spell Compendium|Shadow Spray": {
   "sha256": "cfe4589d8d493d2dd2eb3cfc7948c8446c736b202df731c5318382603751e3ae",
   "spell_level": 2,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: one save or SR roll for several effects (Strength damage and dazed)",
   "tags": [
    "illusion",
    "shadow"
@@ -18608,7 +19363,7 @@
  "spell|Spell Compendium|Sheltered Vitality": {
   "sha256": "8a5317d2bd43b9b0352a63d60b417723b70cbb9553285d2528ec5900749e10e1",
   "spell_level": 4,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: immunity to ability damage and fatigue granted by a spell",
   "tags": [
    "abjuration"
   ]
@@ -18869,7 +19624,7 @@
  "spell|Spell Compendium|Sirine’S Grace": {
   "sha256": "e0a05fee95a63199f9fc7be14efc9b18fd093fda20eef2a08789cdf6eec7a445",
   "spell_level": 4,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: AC bonus equal to the caster's Charisma modifier; swim speed",
   "tags": [
    "evocation"
   ]
@@ -18980,7 +19735,7 @@
  "spell|Spell Compendium|Snakebite": {
   "sha256": "660123f36e85f82843f966c037ada3e00363edd0b2e98659cfc962f72e59e0aa",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: extra natural attack granted by a spell (bite, with poison)",
   "tags": [
    "transmutation"
   ]
@@ -19280,7 +20035,7 @@
  "spell|Spell Compendium|Spider Poison": {
   "sha256": "f098033ae62588418b56b8ef685b57a761ece4c0534a7f0157cc3a724cec07fb",
   "spell_level": 3,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack; the second dose 1 minute later",
   "tags": [
    "necromancy"
   ]
@@ -19350,7 +20105,7 @@
  "spell|Spell Compendium|Spirit Worm": {
   "sha256": "28bb55e2cbaed7286987b9465ea0a22b0d0d7db16e2c1d425d2f4479520de77f",
   "spell_level": 1,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack; ability damage each round with a save each round",
   "tags": [
    "necromancy"
   ]
@@ -20276,7 +21031,7 @@
  "spell|Spell Compendium|Symphonic Nightmare": {
   "sha256": "0d93fcbc51baf3453808a60627e0b4d6ecda25771b0f9d7ccb5035e8e9755cb7",
   "spell_level": 6,
-  "gap": "needs primitive: ability damage",
+  "gap": "no combat effect: rest, sleep and natural healing",
   "tags": [
    "enchantment",
    "compulsion",
@@ -20644,9 +21399,82 @@
  "spell|Spell Compendium|Valiant Fury": {
   "sha256": "1ac1b3c8729ddddec5bf33246f67c2f3a4331dc4667a912c53a1cc6a3e2d3a66",
   "spell_level": 5,
-  "gap": "needs primitive: ability score modifier",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "str",
+     "value": 4,
+     "group": "codex.valiant_fury.str",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "morale"
+    },
+    {
+     "op": "mod",
+     "stat": "con",
+     "value": 4,
+     "group": "codex.valiant_fury.con",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "morale"
+    },
+    {
+     "op": "mod",
+     "stat": "will",
+     "value": 2,
+     "group": "codex.valiant_fury.will",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "morale"
+    },
+    {
+     "op": "mod",
+     "stat": "extra",
+     "value": 1,
+     "group": "codex.valiant_fury.extra",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "one living creature in close range: the rule grants it to the caster"
   ]
  },
  "spell|Spell Compendium|Veil Of Undeath": {
@@ -20752,7 +21580,7 @@
  "spell|Spell Compendium|Visage Of The Deity, Lesser": {
   "sha256": "ad1d32d67a429af6f552901f186426fe246571b7f1301b61d1117692b2fa222f",
   "spell_level": 3,
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: energy resistances chosen by the caster's alignment",
   "tags": [
    "transmutation",
    "evil",
@@ -21169,7 +21997,7 @@
  "spell|Spell Compendium|Withering Palm": {
   "sha256": "6b76314598a4a5f5da315f754452e94971d6574fe333a221fa4e22300f2e14ac",
   "spell_level": 7,
-  "gap": "needs primitive: ability damage",
+  "gap": "needs primitive: spell resistance on a melee touch attack; drain instead on a critical hit",
   "tags": [
    "necromancy"
   ]

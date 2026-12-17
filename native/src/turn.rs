@@ -709,6 +709,23 @@ fn con_hp(card: &Value, mods: &Value) -> R<i64> {
     let hd = card_hd(card)?;
     Ok(ability_delta(card, mods, "con")? * hd)
 }
+/// abilities.zero_scores (ABILITY_ZERO): the scores the active modifiers
+/// bring to 0 or less; a score the card does not carry is never 0 here.
+fn zero_scores(card: &Value, mods: &Value) -> Vec<&'static str> {
+    ABILITIES
+        .iter()
+        .copied()
+        .filter(|k| {
+            !ability_rows(mods, k).is_empty()
+                && card.get("attributes").and_then(|a| a.get(*k)).is_some_and(is_int)
+                && effective_score(card, mods, k).is_ok_and(|x| x <= 0)
+        })
+        .collect()
+}
+/// abilities.loss_group (ABILITY_DAMAGE).
+fn loss_group(k: &str, drain: bool) -> String {
+    format!("{}.{k}", if drain { "ability_drain" } else { "ability_damage" })
+}
 /// abilities.check_ability_mod.
 fn check_ability_mod(card: &Value, stat: &str) -> R<()> {
     let k = stat.strip_suffix("_set").unwrap_or(stat);
@@ -4253,7 +4270,104 @@ impl Turn {
     /// abilities.Turn.sync_scores: sync_con_hp, then sync_tb_dr.
     fn sync_scores(&mut self, k: usize) -> R<()> {
         self.sync_con_hp(k)?;
-        self.sync_tb_dr(k)
+        self.sync_tb_dr(k)?;
+        // ABILITY_ZERO: Constitution 0 kills.
+        if self.ni(k, "hp") > 0 && zero_scores(&self.sheets[k]["card"], &self.s["units"][k]["mods"]).contains(&"con") {
+            self.set_nat(k, "hp", json!(0));
+            self.event(json!({"actor": k, "ability_zero": "con", "dead": true}));
+        }
+        Ok(())
+    }
+    /// abilities.Turn.ability_loss (ABILITY_DAMAGE): j loses value points of
+    /// one score, at most the score left, or heals them.
+    fn ability_loss(&mut self, i: usize, j: usize, e: &Value, value: i64) -> R<()> {
+        let ability = e.get("ability").and_then(Value::as_str).unwrap_or("").to_string();
+        let drain = e.get("drain").is_some_and(truthy);
+        if e["op"] == "ability_damage" {
+            if !ABILITIES.contains(&ability.as_str()) {
+                return unsupported("ability damage record");
+            }
+            check_ability_mod(&self.sheets[j]["card"], &ability)?;
+            if value < 0 {
+                return reject("negative ability damage");
+            }
+            let score = effective_score(&self.sheets[j]["card"], &self.s["units"][j]["mods"], &ability)?;
+            let lost = value.min(score.max(0));
+            let group = loss_group(&ability, drain);
+            if lost != 0 {
+                let at = self.s["units"][j]["mods"]
+                    .as_array()
+                    .and_then(|ms| ms.iter().position(|m| m["group"] == json!(group)));
+                match at {
+                    Some(x) => {
+                        let v = self.s["units"][j]["mods"][x]["value"].as_i64().unwrap_or(0);
+                        self.s["units"][j]["mods"][x]["value"] = json!(v - lost);
+                    }
+                    None => {
+                        let expiry = self.op(
+                            "mod_expiry",
+                            json!({"turns": self.s["units"][j]["turns"], "duration": 1, "until": "encounter",
+                                   "own_turn": j == self.i}),
+                        )?;
+                        let record = json!({"stat": ability, "value": -lost, "group": group, "until": "encounter",
+                                            "expiry": expiry});
+                        if let Some(ms) = self.s["units"][j]["mods"].as_array_mut() {
+                            ms.push(record);
+                        }
+                    }
+                }
+            }
+            let now = effective_score(&self.sheets[j]["card"], &self.s["units"][j]["mods"], &ability)?;
+            let mut event = json!({"actor": i, "target": j, "effect": "ability_damage", "ability": ability,
+                                   "value": lost, "score": now});
+            if drain {
+                event["drain"] = json!(true);
+            }
+            self.event(event);
+            return self.sync_scores(j);
+        }
+        let all = ability == "all";
+        if !all && !ABILITIES.contains(&ability.as_str()) {
+            return unsupported("ability healing record");
+        }
+        let mut left = if e.get("value").is_some() { Some(value) } else { None };
+        if left.is_some_and(|x| x < 0) {
+            return reject("negative ability healing");
+        }
+        let names: Vec<&str> = if all { ABILITIES.to_vec() } else { vec![ability.as_str()] };
+        let mut healed = 0;
+        for k in names {
+            let mut groups = vec![loss_group(k, false)];
+            if drain {
+                groups.push(loss_group(k, true));
+            }
+            for group in groups {
+                let at = self.s["units"][j]["mods"]
+                    .as_array()
+                    .and_then(|ms| ms.iter().position(|m| m["group"] == json!(group)));
+                let Some(x) = at else { continue };
+                if left == Some(0) {
+                    continue;
+                }
+                let v = self.s["units"][j]["mods"][x]["value"].as_i64().unwrap_or(0);
+                let take = match left {
+                    None => -v,
+                    Some(l) => l.min(-v),
+                };
+                self.s["units"][j]["mods"][x]["value"] = json!(v + take);
+                healed += take;
+                if let Some(l) = left.as_mut() {
+                    *l -= take;
+                }
+                if v + take == 0 {
+                    if let Some(ms) = self.s["units"][j]["mods"].as_array_mut() {
+                        ms.remove(x);
+                    }
+                }
+            }
+        }
+        self.event(json!({"actor": i, "target": j, "effect": "ability_heal", "ability": ability, "value": healed}));
+        self.sync_scores(j)
     }
     /// abilities.sync_tb_dr: a Toughness Bonus change moves DR.
     fn sync_tb_dr(&mut self, k: usize) -> R<()> {
@@ -4329,7 +4443,10 @@ impl Turn {
     /// abilities.Turn.helpless: a Critical, an active skip, or unconscious;
     /// the suppression that also closes the evasion window.
     fn helpless(&mut self, k: usize) -> bool {
-        self.nb(k, "incapacitated") || self.mod_sum(k, "skip") > 0 || self.unconscious(k)
+        self.nb(k, "incapacitated")
+            || self.mod_sum(k, "skip") > 0
+            || self.unconscious(k)
+            || !zero_scores(&self.sheets[k]["card"], &self.s["units"][k]["mods"]).is_empty()
     }
     /// abilities.Turn.expire: drop the acting unit's modifiers that end at
     /// this boundary of its turn.
@@ -8876,7 +8993,7 @@ impl Turn {
             op.as_str(),
             "energy" | "profile" | "mod" | "remove" | "guard" | "replace_ac" | "dodge_ac" | "cancel" | "pass" | "reroll"
                 | "recover" | "purge" | "heal" | "restore" | "concede" | "substitute" | "save_bonus" | "check"
-                | "native_check" | "opposed" | "relocate"
+                | "native_check" | "opposed" | "relocate" | "ability_damage" | "ability_heal"
         ) {
             return unsupported(format!("{op} effect"));
         }
@@ -9045,6 +9162,10 @@ impl Turn {
             }
             "relocate" => value = self.relocate(i, j, e)? as i64,
             "profile" => self.profile(i, e, false)?,
+            "ability_damage" | "ability_heal" => {
+                self.ability_loss(i, j, e, value)?;
+                return Ok(());
+            }
             _ => {
                 // mod / remove
                 let stat = e["stat"].as_str().unwrap_or("");

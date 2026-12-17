@@ -128,7 +128,7 @@ The 455 rows that do not convert, by reason (`gaps.json`):
 | source: saves not in stat-block form | 13 |
 | source: attack without damage | 9 |
 | source: AC components disagree with the total (OCR) | 7 |
-| needs primitive: ability damage attack | 6 |
+| needs primitive: natural attack that deals ability damage and no hit point damage | 6 |
 | swarm damage | 6 |
 | needs primitive: attack damage type necrotic | 5 |
 | needs primitive: immobile creature | 5 |

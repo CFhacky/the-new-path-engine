@@ -553,19 +553,79 @@
   "sha256": "340244d67adee3517e36dc6373244a4d68076129608971fc4a07622fa4fc6f1f"
  },
  "epic_feat|Epic Level Handbook|Great Charisma": {
-  "gap": "needs primitive: ability score modifier",
+  "kind": "modifier",
+  "omits": [
+   "taken again, the increases stack (a sheet that takes it twice sets its score)"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.great_charisma.cha",
+     "op": "mod",
+     "stat": "cha",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "c2cb2041d30ee8a79014b50d2f5d848b802f01d93abacc9c1a47af833d046e9d"
  },
  "epic_feat|Epic Level Handbook|Great Constitution": {
-  "gap": "needs primitive: ability score modifier",
+  "kind": "modifier",
+  "omits": [
+   "taken again, the increases stack (a sheet that takes it twice sets its score)"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.great_constitution.con",
+     "op": "mod",
+     "stat": "con",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "6e0c59ab2992a037f582a7f4235d3762d50eb0b0488971b232f4ca96222ae1e2"
  },
  "epic_feat|Epic Level Handbook|Great Dexterity": {
-  "gap": "needs primitive: ability score modifier",
+  "kind": "modifier",
+  "omits": [
+   "taken again, the increases stack (a sheet that takes it twice sets its score)"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.great_dexterity.dex",
+     "op": "mod",
+     "stat": "dex",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "a09e832b3c3e9747fc252b128471bf29aa60e06deb1938d470703d1bd8c9bf32"
  },
  "epic_feat|Epic Level Handbook|Great Intelligence": {
-  "gap": "needs primitive: ability score modifier",
+  "kind": "modifier",
+  "omits": [
+   "taken again, the increases stack (a sheet that takes it twice sets its score)"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.great_intelligence.int",
+     "op": "mod",
+     "stat": "int",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "70ef46b308b19741370528898c56d815b526e6d8261ea5e8e503629cd4dbc50b"
  },
  "epic_feat|Epic Level Handbook|Great Smiting": {
@@ -580,11 +640,41 @@
   "sha256": "f46cf64cbafdb7858b81d0f07df35e5610f8c63b26bafeb42b2afbf6b43b394b"
  },
  "epic_feat|Epic Level Handbook|Great Strength": {
-  "gap": "needs primitive: ability score modifier",
+  "kind": "modifier",
+  "omits": [
+   "taken again, the increases stack (a sheet that takes it twice sets its score)"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.great_strength.str",
+     "op": "mod",
+     "stat": "str",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "b0bd74982eceed8221ea6d49c6552ccc6111bddfe8524e7c1d1ef51aa4df0e3a"
  },
  "epic_feat|Epic Level Handbook|Great Wisdom": {
-  "gap": "needs primitive: ability score modifier",
+  "kind": "modifier",
+  "omits": [
+   "taken again, the increases stack (a sheet that takes it twice sets its score)"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.great_wisdom.wis",
+     "op": "mod",
+     "stat": "wis",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "d43920740c8141890903d43e7b5482feffa82abbc32a443b5431fa6b06bb3f42"
  },
  "epic_feat|Epic Level Handbook|Group Inspiration": {
@@ -1935,7 +2025,7 @@
   "sha256": "02d0d6c717d8cd1af3fcec717fdb05525f2162a720dd61bb88165330066ae3a5"
  },
  "feat|Complete_Adventurer|TACTILE TRAPSMITH": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "source: no combat effect (Search and Disable Device)",
   "sha256": "7bc6ca9bf52f2b96a63bf99e5531d3d80d45bc63e2e350dc603febc041015b48"
  },
  "feat|Complete_Adventurer|VERSATILE PERFORMER": {
@@ -2770,7 +2860,7 @@
   "sha256": "f89df4bb603727a588509cf60803c0ab44b4d9ba1433249ee54d0e64194b5522"
  },
  "feat|Complete_Champion|ANIMAL DEVOTION": {
-  "gap": "needs primitive: ability score modifier, speed and flight options (chosen per activation)",
+  "gap": "needs primitive: speed modifier and flight (cheetah, hawk); a bite that deals no hit point damage (serpent)",
   "sha256": "1007e37a7401a6aed83e72f59899e2fcded12ed9f7dcb25a863e0b44e3add640"
  },
  "feat|Complete_Champion|AWESOME SMITE": {
@@ -3493,7 +3583,7 @@
   "sha256": "6971340c90538bffc4ada2f28c0e78c9a57a54bfab5c6fe899a5bae36c090843"
  },
  "feat|Complete_Divine|OLVERINE’S RAGE": {
-  "gap": "needs primitive: ability score modifier (rage spending wild shape after damage)",
+  "gap": "needs primitive: trigger on damage taken in the last round; wild shape uses spent on it",
   "prerequisites": {
    "review": 1
   },
@@ -5531,9 +5621,21 @@
   "sha256": "667e25f5dfe8862cff50bddeb694f5688e22c64b2e3b48e78b95403bcf6ecf88"
  },
  "feat|Complete_Scoundrel|Menacing Demeanor": {
-  "gap": "needs primitive: ability score modifier",
+  "kind": "modifier",
   "prerequisites": {
    "review": 1
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.menacing_demeanor.skill_intimidate",
+     "op": "mod",
+     "stat": "skill.intimidate",
+     "until": "encounter",
+     "value": 4
+    }
+   ],
+   "time": "initial"
   },
   "sha256": "6ea736d7226c34445ec7b4ffc7158ff51cf64ceff63c05763ec87f935a7aa6fe"
  },
@@ -6654,7 +6756,7 @@
   "sha256": "e8f2e0f4291d7c04c41c89d0ced8e62cddfc1c835ece1162c2d69b13579c282a"
  },
  "feat|Complete_Warrior|NET AND TRIDENT": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: net attack controlled by an opposed Strength check, then a 5-foot step and full attack",
   "prerequisites": {
    "abilities": {
     "dex": 15
@@ -9813,7 +9915,7 @@
   "sha256": "e2407cdf24cf89541b3769280d76c65687963b555acc844a2f3462a2e6f5beff"
  },
  "feat|PHB2|STEADFAST DETERMINATION": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: a save using another ability's modifier; no automatic failure on a natural 1",
   "prerequisites": {
    "feats": [
     "Endurance"
@@ -10262,7 +10364,7 @@
   "sha256": "ea8638748c529ba39406021003e6549225fca0e795c468ea7fefbb2dfa2e1833"
  },
  "feat|Races_of_the_Dragon|OPTIONS": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "source: no combat effect (handling and training dragons)",
   "prerequisites": {
    "review": 2,
    "skills": {
@@ -10714,7 +10816,7 @@
   "sha256": "cc281c06927355e139424bbf6d7cf34ae9ea0657e05612d6ef121c2d304e6e20"
  },
  "feat|SRD 3.5|Augment Summoning": {
-  "gap": "needs primitive: ability score modifier on summoned creatures",
+  "gap": "needs primitive: modifier applied to the creatures the caster summons",
   "prerequisites": {
    "review": 1
   },
@@ -11681,7 +11783,7 @@
   "sha256": "6c51435c84e9021cbf7c8d558257a8b77321904c9ae98f2971ac2abf3259d508"
  },
  "feat|SRD 3.5|Spell Mastery": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "source: no combat effect (preparing spells without a spellbook)",
   "prerequisites": {
    "class_level": {
     "Wizard": 1
@@ -11819,7 +11921,7 @@
   "sha256": "19eaf7abef90b752eb94b040b0d66adef6f4d89a9210a2612b95627b4a5878b6"
  },
  "feat|SRD 3.5|Weapon Finesse": {
-  "gap": "needs primitive: ability score modifier",
+  "gap": "needs primitive: the attack ability of light weapons chosen by a feat (Dexterity instead of Strength)",
   "prerequisites": {
    "bab": 1
   },

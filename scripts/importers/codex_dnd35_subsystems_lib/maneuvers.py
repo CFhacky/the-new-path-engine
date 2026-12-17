@@ -11,6 +11,17 @@ from .dsl import (boost, check, counter_ac, counter_replace_ac, dazed, dazzled, 
                   heal, hit, melee_touch, mod, ray, stance, strike, stunned, trip)
 
 G_ABILITY = "needs primitive: ability damage or drain"
+G_NO_DAMAGE = "needs primitive: touch or ray attack that deals no hit point damage"
+
+
+def ability_damage(ability, value, save=None, dc=None, half=False):
+    """abilities ABILITY_DAMAGE on the struck foe."""
+    e = dict(op="ability_damage", ability=ability, value=value, target="other")
+    if save:
+        e.update(save=save, dc=dc)
+        if half:
+            e["half"] = True
+    return e
 G_NEGLEVEL = "needs primitive: negative levels"
 G_MOVE = "needs primitive: movement or position in the turn (charge path, move, step, teleport)"
 G_ALLY = "needs primitive: allies (the effect only helps or targets allies)"
@@ -59,10 +70,10 @@ M = {
                                ["charge movement"]),
     "Blistering Flourish": strike(dazzled(turns=10, save="fort", dc="{11+wis}")),
     "Blood in the Water": gap(G_CRIT),
-    "Bloodletting Strike": gap(G_ABILITY),
+    "Bloodletting Strike": strike(hit(on_hit=[ability_damage("con", 4, "fort", "{15+wis}", half=True)])),
     "Bolstering Voice": gap(G_ALLY),
     "Bonecrusher": (strike(hit(extra="4d6")), ["+10 to confirm criticals on a failed save"]),
-    "Bonesplitting Strike": gap(G_ABILITY),
+    "Bonesplitting Strike": strike(hit(on_hit=[ability_damage("con", 2)])),
     "Boulder Roll": gap(G_COMBAT_MANEUVER),
     "Bounding Assault": (strike(hit(acc=2), full_round=True), ["double move"]),
     "Burning Blade": gap(G_BOOST_RIDER),
@@ -107,7 +118,7 @@ M = {
     "Doom Charge": (strike(hit(acc=2, extra="6d6"), CHARGE, full_round=True),
                     ["only against good targets (assumed)", "DR 10/- for 1 round"]),
     "Douse the Flames": gap(G_ACTION_LOSS),
-    "Drain Vitality": gap(G_ABILITY),
+    "Drain Vitality": strike(hit(on_hit=[ability_damage("con", 2, "fort", "{12+wis}")])),
     "Earthstrike Quake": gap("needs primitive: knocked prone on a failed save"),
     "Elder Mountain Hammer": (strike(hit(extra="6d6")), ["overcomes DR and hardness"]),
     "Enervating Shadow Strike": gap(G_NEGLEVEL),
@@ -122,7 +133,7 @@ M = {
                           effects=[melee_touch("4d6", "fire")]),
                      ["only a melee or natural weapon hit triggers it (any melee hit in the engine)"]),
     "Firesnake": strike(energy("6d6", "fire", save="ref", dc="{14+wis}", half=True, max_range=60)),
-    "Five-Shadow Creeping Ice Enervation Strike": gap(G_ABILITY),
+    "Five-Shadow Creeping Ice Enervation Strike": gap("needs primitive: d20 table choosing the effects of a hit"),
     "Flame’s Blessing": gap("needs primitive: Tumble ranks on the sheet (fire resistance 5, 10 or 20 by ranks) and energy immunity at 19 ranks"),
     "Flanking Maneuver": gap(G_ALLY),
     "Flesh Ripper": gap(G_SAVE_MULTI),
@@ -134,7 +145,8 @@ M = {
     "Giant Killing Style": gap("needs primitive: attack and damage bonus against creatures larger than you (size condition)"),
     "Giant’s Stance": gap("needs primitive: weapon damage dice as one size larger"),
     "Girallon Windmill Flesh Rip": gap(G_BOOST_RIDER),
-    "Hamstring Attack": gap(G_ABILITY),
+    "Hamstring Attack": (strike(hit(on_hit=[ability_damage("dex", "1d8", "fort", "{17+str}", half=True)])),
+                         ["-10 ft. speed for 1 minute, halved on the save (needs primitive: speed modifier)"]),
     "Hand of Death": (strike(mod("skip", 1, turns=2, until="end", other=True, save="fort",
                                  dc="{14+wis}", group="paralysis.skip")),
                       ["the melee touch attack before the save", "1d3 rounds taken as 2"]),
@@ -170,13 +182,13 @@ M = {
     "Martial Spirit": gap(G_TRIGGER),
     "Mighty Throw": (strike(trip("{max(str,dex)+4}", energy(0))),
                      ["the melee touch attack before the trip", "throw distance"]),
-    "Mind Strike": gap(G_ABILITY),
+    "Mind Strike": strike(hit(on_hit=[ability_damage("wis", "1d4", "will", "{14+str}")])),
     "Mirrored Pursuit": gap(G_MOVE),
     "Mithral Tornado": (strike(hit(acc=2)), ["every adjacent foe: one foe in a duel"]),
     "Moment of Alacrity": gap(G_INIT),
     "Mountain Avalanche": gap(G_MOVE),
     "Mountain Hammer": (strike(hit(extra="2d6")), ["overcomes DR and hardness"]),
-    "Mountain Tombstone Strike": gap(G_ABILITY),
+    "Mountain Tombstone Strike": strike(hit(on_hit=[ability_damage("con", "2d6")])),
     "Obscuring Shadow Veil": (strike(hit(extra="5d6")), ["50% miss chance on a failed save"]),
     "One With Shadow": gap(G_INCORPOREAL),
     "Order Forged from Chaos": gap(G_ALLY),
@@ -236,7 +248,7 @@ M = {
                              "the extra 4d6 meets damage reduction apart from the weapon damage"]),
     "Stone Vise": (strike(hit(extra="1d6")), ["speed 0 for 1 round on a failed save"]),
     "Stonefoot Stance": gap("needs primitive: AC bonus against creatures larger than you (size condition); the +2 on Strength checks alone would drop it"),
-    "Strength Draining Strike": gap(G_ABILITY),
+    "Strength Draining Strike": strike(hit(on_hit=[ability_damage("str", 4, "fort", "{13+wis}", half=True)])),
     "Strength of Stone": gap("needs primitive: immunity to critical hits as an effect"),
     "Strike of Righteous Vitality": gap("needs primitive: heal spell (full heal and conditions)"),
     "Strike of the Broken Shield": (strike(hit(extra="4d6")), ["flat-footed on a failed save"]),

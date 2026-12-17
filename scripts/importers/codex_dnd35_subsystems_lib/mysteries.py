@@ -6,7 +6,7 @@ spends one "mystery" use from the sheet's pool.
 """
 
 from .dsl import dazed, energy, gap, melee_touch, mod
-from .maneuvers import G_ABILITY, G_MOVE, G_INCORPOREAL
+from .maneuvers import G_ABILITY, G_MOVE, G_INCORPOREAL, G_NO_DAMAGE, ability_damage
 from .maneuvers import G_RETALIATE, G_SAVE_MULTI
 from .powers import (G_UTILITY, G_CHARM, G_SUMMON, G_DEATH, G_INFO, G_FEAR, G_CONTINUING,
                      G_INCOMPLETE, G_TEMP_HP, G_ENERGY_RES)
@@ -61,6 +61,9 @@ T = {
     "Sight Obscured": mys(0, mod("skill.hide", 5, turns=RL, until="end", group="sight_obscured.hide"),
                           mod("skill.sleight_of_hand", 5, turns=RL, until="end",
                               group="sight_obscured.sleight_of_hand")),
+    # The image touches unerringly: no attack roll (abilities ABILITY_DAMAGE).
+    "Afraid of the Dark": mys(3, dict(ability_damage("wis", "1d6+{min(level//4,5)}", "will", dc(3), half=True),
+                                      sr=True, cl=SR, **{"except": {"types": ["undead", "construct"]}})),
     # Gaps
     "Sight Eclipsed": gap(G_SKILL), "Sharp Shadows": gap(G_RETALIATE),
     "Carpet of Shadow": gap("needs primitive: difficult terrain as an effect"), "Black Fire": gap("needs primitive: shapeable area of 5-ft. squares (the engine's persistent area is a radius)"),
@@ -68,8 +71,8 @@ T = {
     "Congress of Shadows": gap(G_UTILITY), "Flicker": gap("needs primitive: teleport as an immediate action (and a 50% miss chance on the one attack it answers)"),
     "Bend Perspective": gap(G_INFO), "Piercing Sight": gap("needs primitive: see invisibility and darkvision granted by an effect"),
     "Shadow Skin": gap(G_INCOMPLETE),
-    "Life Fades": gap(G_NONLETHAL), "Flesh Fails": gap(G_ABILITY),
-    "Thoughts of Shadow": gap(G_ABILITY), "Afraid of the Dark": gap(G_ABILITY),
+    "Life Fades": gap(G_NONLETHAL), "Flesh Fails": gap(G_NO_DAMAGE + "; the ability chosen per casting"),
+    "Thoughts of Shadow": gap(G_ABILITY),
     "Mystic Reflections": gap(G_INFO),
     "Arrow of Dusk": gap(G_NONLETHAL), "Black Candle": gap(G_UTILITY),
     "Liquid Night": gap(G_UTILITY), "Umbral Hand": gap(G_REFERS),
@@ -91,7 +94,7 @@ T = {
     "Shadow Vision": gap(G_SAVE_MULTI + " (-4 on attacks, saves and checks, and total concealment from the subject)"),
     "Curtain of Shadows": gap("needs primitive: wall effect (blocks line of sight; damage on passing through)"),
     "Unveil": gap("needs primitive: end named conditions on a touched creature (ability damage, blinded, confused, dazed, dazzled, deafened, diseased, exhausted, fatigued, immobilized, nauseated, sickened, stunned, poisoned)"), "Life Fades, Greater": gap(G_NONLETHAL),
-    "Flesh Fails, Greater": gap(G_ABILITY), "Ephemeral Storm": gap(G_DEATH),
+    "Flesh Fails, Greater": gap("needs primitive: the ability chosen per casting; one living creature per level in a spread"), "Ephemeral Storm": gap(G_DEATH),
     "Ephemeral Image": gap(G_SUMMON), "Umbral Body": gap(G_INCORPOREAL),
     "Shadow Time": gap("needs primitive: time stop"), "Prison of Night": gap(G_PRISON + " (1d6 cold each round, 1d4 Con damage on a failed escape)"),
     "Tomb of Night": gap(G_PRISON + " (3d6 cold each round, a negative level on a failed escape)"),

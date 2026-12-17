@@ -765,6 +765,60 @@ def dex_ac_delta(card, mods, denied):
     return dex_ac_term(card, now, denied) - dex_ac_term(card, base, denied)
 
 
+# ABILITY_DAMAGE: {op: "ability_damage", ability: <ability>, value: N or
+# dice} deals that many points of ability damage to one score ("drain":
+# true, ability drain); {op: "ability_heal", ability: <ability> or "all",
+# value: N or dice} heals ability damage ("drain": true also restores
+# drained points, after the damage), every point when it has no value.
+# D35E's conditions "Ability Damaged" and "Ability Drained"
+# (vendor/d35e/packs/conditions.db:3, :13): damage returns at 1 point a day,
+# drain only by magic, so within an encounter each is one untyped penalty to
+# the score that accumulates, kept as the modifier record of group
+# "ability_damage.<k>" or "ability_drain.<k>" (until "encounter"); every
+# derived value follows it as any ability modifier does (ability_delta,
+# con_hp). OpenTemple keeps the loss as a stacking condition on the score
+# (StatusEffects.cs:391-412 Temp_Ability_Loss / Damage_Ability_Loss,
+# AbilityScoreLevel). A score is never lowered below 0 (the loss is capped at
+# the score left). A score at 0, whatever lowered it (ABILITY_ZERO,
+# conditions.db:13): "Strength 0 falls to the ground and is helpless",
+# Dexterity 0 is paralyzed, Intelligence, Wisdom or Charisma 0 unconscious,
+# so each of those leaves the creature helpless (Turn.helpless); Constitution
+# 0 "is dead" (its HP drop to 0, Turn.sync_scores). A save halves the points
+# rolled ("half"), rounding down.
+ABILITY_LOSS = ("ability_damage", "ability_drain")
+
+
+def validate_ability_loss(e):
+    k = e.get("ability")
+    if e["op"] == "ability_heal":
+        require(k in ABILITIES or k == "all", "unknown ability")
+        require(k != "all" or "value" not in e, "healing every score heals every point")
+        if "value" in e:
+            amount(e["value"])
+    else:
+        require(k in ABILITIES, "unknown ability")
+        amount(e["value"])
+    require(isinstance(e.get("drain", False), bool), "drain is true or false")
+    if isinstance(e.get("value"), int):
+        integer(e["value"], 0)
+
+
+def loss_group(k, drain):
+    return ("ability_drain." if drain else "ability_damage.") + k
+
+
+def zero_scores(card, mods):
+    """ABILITY_ZERO: the abilities whose score its active modifiers bring to
+    0 or less, Constitution included. A score the card does not carry is
+    never 0 here (a Dexterity stand-in moves only a modifier)."""
+    out = []
+    for k in ABILITIES:
+        if ability_rows(mods, k) and type(card.get("attributes", {}).get(k)) is int:
+            if effective_score(card, mods, k) <= 0:
+                out.append(k)
+    return out
+
+
 def ability_damage(modifier, halves):
     """D35E module/item/entity.js:2616-2619: floor(mod x damageMult); a
     negative modifier is never multiplied."""
@@ -1026,6 +1080,8 @@ OPS = {
     "entangle",
     "test",
     "power_roll",
+    "ability_damage",
+    "ability_heal",
 }
 COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl",
           "only", "except", "by_type", "spell"}
@@ -1178,6 +1234,9 @@ EXTRA = {
     "mod": {"stat", "value", "until", "turns", "stack", "group", "bonus", "empower", "maximize",
             "dr_bypass"},
     "restore": {"pool", "value"},
+    # ABILITY_DAMAGE (Turn.ability_damage, Turn.ability_heal).
+    "ability_damage": {"ability", "value", "drain", "empower", "maximize"},
+    "ability_heal": {"ability", "value", "drain"},
     "profile": {
         "ability_terms",
         "sb_damage",
@@ -1912,7 +1971,7 @@ def validate_effect(e, pools, depth=0):
                 "a maximized value without empower is an integer")
     if e.get("half"):
         require(
-            "save" in e and op in ("heal", "mod", "restore", "energy"),
+            "save" in e and op in ("heal", "mod", "restore", "energy", "ability_damage"),
             "half requires a numeric saved effect",
         )
     if op == "guard":
@@ -1966,6 +2025,8 @@ def validate_effect(e, pools, depth=0):
                 "half of a negative dice value (ability damage) is not supported")
     if op == "dodge_ac":
         integer(e["value"], 1)
+    if op in ("ability_damage", "ability_heal"):
+        validate_ability_loss(e)
     if op == "heal" and "from_pool" in e:
         require(e["from_pool"] in pools, "missing healing pool")
     if op == "energy":
@@ -3342,6 +3403,55 @@ class Turn:
     def sync_scores(self, i):
         sync_con_hp(self.c[i], self.u[i], self.d[i])
         sync_tb_dr(self.c[i], self.u[i], self.d[i])
+        # ABILITY_ZERO: Constitution 0 kills.
+        if self.d[i].hp > 0 and "con" in zero_scores(self.c[i], self.u[i]["mods"]):
+            self.d[i].hp = 0
+            self.events.append(dict(actor=i, ability_zero="con", dead=True))
+
+    def ability_loss(self, i, j, e, value):
+        """ABILITY_DAMAGE: j loses ``value`` points of one score (at most the
+        score left), or heals them (ability_heal)."""
+        u = self.u[j]
+        if e["op"] == "ability_damage":
+            k = e["ability"]
+            check_ability_mod(self.c[j], k)
+            require(value >= 0, "negative ability damage")
+            lost = min(value, max(0, effective_score(self.c[j], u["mods"], k)))
+            group = loss_group(k, e.get("drain", False))
+            if lost:
+                record = next((m for m in u["mods"] if m["group"] == group), None)
+                if record is None:
+                    expiry = mod_expiry(u["turns"], 1, "encounter", j == self.i)
+                    u["mods"].append(dict(stat=k, value=-lost, group=group, until="encounter",
+                                          expiry=expiry))
+                else:
+                    record["value"] -= lost
+            event = dict(actor=i, target=j, effect="ability_damage", ability=k, value=lost,
+                         score=effective_score(self.c[j], u["mods"], k))
+            if e.get("drain"):
+                event["drain"] = True
+            self.events.append(event)
+            self.sync_scores(j)
+            return
+        left = value if "value" in e else None
+        require(left is None or left >= 0, "negative ability healing")
+        healed = 0
+        names = ABILITIES if e["ability"] == "all" else (e["ability"],)
+        for k in names:
+            for group in [loss_group(k, False)] + ([loss_group(k, True)] if e.get("drain") else []):
+                record = next((m for m in u["mods"] if m["group"] == group), None)
+                if record is None or left == 0:
+                    continue
+                take = -record["value"] if left is None else min(left, -record["value"])
+                record["value"] += take
+                healed += take
+                if left is not None:
+                    left -= take
+                if record["value"] == 0:
+                    u["mods"] = [m for m in u["mods"] if m is not record]
+        self.events.append(dict(actor=i, target=j, effect="ability_heal", ability=e["ability"],
+                                value=healed))
+        self.sync_scores(j)
 
     def characteristic_damage(self, i, e):
         """The Strength Bonus delta a WFRP profile's damage takes
@@ -3360,7 +3470,8 @@ class Turn:
     def helpless(self, i):
         """Turn suppression that also takes the defenses (evasion)."""
         return (self.d[i].incapacitated or self.mod(i, "skip") > 0
-                or self.d[i].nonlethal_condition() == "unconscious")
+                or self.d[i].nonlethal_condition() == "unconscious"
+                or bool(zero_scores(self.c[i], self.u[i]["mods"])))
 
     def learned_against(self, i, j, dream):
         return dream.get("engaged") and dream.get("learned")
@@ -4154,6 +4265,9 @@ class Turn:
                 self.effect(i, packet)
             return
         value = halve(effect_value(e), halved)
+        if op in ("ability_damage", "ability_heal"):
+            self.ability_loss(i, j, e, value)
+            return
         if op in ("heal", "restore", "energy"):
             require(value >= 0, "negative restoration")
         if op == "energy":

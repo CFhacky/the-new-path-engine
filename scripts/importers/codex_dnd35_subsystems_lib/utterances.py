@@ -7,7 +7,7 @@ defers to a spell, are gaps.
 """
 
 from .dsl import check, gap, mod
-from .maneuvers import G_ABILITY, G_DR, G_MOVE, G_NEGLEVEL, G_SENSES, G_MISS, G_REROLL
+from .maneuvers import G_DR, G_MOVE, G_NEGLEVEL, G_SENSES, G_MISS, G_REROLL
 from .powers import (G_UTILITY, G_SUMMON, G_CONTINUING, G_ENERGY_RES, G_INFO, G_FEAR,
                      G_NATURAL, G_CHARM)
 from .mysteries import G_NONLETHAL, G_REFERS, G_SPELLS
@@ -64,7 +64,7 @@ T = {
     "Word of Nurturing, Moderate": gap(G_HEAL_REPEAT), "Breath of Cleansing": gap(G_REROLL),
     "Caster Lens": gap(G_SPELLS), "Confounding Resistance": gap(G_UTILITY),
     "Magic Contraction": gap(G_SR), "Morale Boost": gap(G_FEAR), "Spell Rebirth": gap(G_SPELLS),
-    "Word of Bolstering": gap(G_ABILITY), "Word of Nurturing, Potent": gap(G_HEAL_REPEAT),
+    "Word of Bolstering": gap("needs primitive: the ability score chosen per utterance (heal 1d6 damage or drain; reverse: -1d6, not below 1)"), "Word of Nurturing, Potent": gap(G_HEAL_REPEAT),
     "Eldritch Attraction": gap(G_MOVE), "Energy Negation, Greater": gap("needs primitive: energy immunity as an effect"),
     "Essence of Lifespark": gap(G_NEGLEVEL), "Sensory Focus": gap(G_SENSES),
     "Ward of Peace": gap(G_WARD), "Word of Nurturing, Critical": gap(G_HEAL_REPEAT),

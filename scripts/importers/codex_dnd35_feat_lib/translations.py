@@ -374,8 +374,6 @@ G = {
     "epic_feat|Epic Level Handbook|Energy Resistance": "needs primitive: energy resistance that stacks with other resistance (+10 per time taken)",
     "epic_feat|Epic Level Handbook|Improved Spell Resistance": "needs primitive: spell resistance modifier",
 }
-for ability in ("Charisma", "Constitution", "Dexterity", "Intelligence", "Strength", "Wisdom"):
-    G[f"epic_feat|Epic Level Handbook|Great {ability}"] = "needs primitive: ability score modifier"
 
 
 # ---------------------------------------------------------------- spellcasting
@@ -638,7 +636,7 @@ G.update({
     "feat|Complete_Champion|KNOWLEDGE DEVOTION": "needs primitive: attack and damage bonus from a Knowledge check table",
     "feat|PHB2|MAD ALCHEMIST": "needs primitive: tactical-feat trigger sequence",
     "feat|Complete_Scoundrel|Master Spellthief": "needs primitive: caster level stacking and arcane spell failure (sheet totals)",
-    "feat|Complete_Divine|OLVERINE’S RAGE": "needs primitive: ability score modifier (rage spending wild shape after damage)",
+    "feat|Complete_Divine|OLVERINE’S RAGE": "needs primitive: trigger on damage taken in the last round; wild shape uses spent on it",
     "feat|Complete_Psionic|PSIONIC MASTERY": "needs primitive: take 10 on manifester level checks",
     "feat|Complete_Psionic|PSYMBIOT": "needs primitive: psionic focus state and psionic ally within 10 feet",
     "feat|Complete_Scoundrel|Poison Expert": "needs primitive: save DC of poisons the holder applies",
@@ -949,7 +947,7 @@ G.update({
     "feat|Complete_Mage|ALACRITOUS COGITATION": "needs primitive: spontaneous casting from an open prepared slot",
     "feat|Expanded_Psionics_Handbook|ALIGNED ATTACK": "needs primitive: psionic focus (expended for +1d6 and an aligned attack)",
     "feat|Complete_Warrior|AMSTRING": "needs primitive: sneak attack dice traded for a speed reduction",
-    "feat|Complete_Champion|ANIMAL DEVOTION": "needs primitive: ability score modifier, speed and flight options (chosen per activation)",
+    "feat|Complete_Champion|ANIMAL DEVOTION": "needs primitive: speed modifier and flight (cheetah, hawk); a bite that deals no hit point damage (serpent)",
     "feat|Complete_Psionic|ANTAGONIST": "needs primitive: feat-granted psi-like ability (energy ray or crystal shard 1/day)",
     "feat|Expanded_Psionics_Handbook|ANTIPSIONIC MAGIC": "needs primitive: caster level bonus against power resistance of psionic creatures only",
     "feat|Complete_Warrior|ANVIL OF THUNDER": "needs primitive: two-weapon fighting (daze save when both weapons hit one foe)",
@@ -987,7 +985,7 @@ G.update({
     "feat|Complete_Scoundrel|Assume Quirk": NO_FIGHT.format("disguise"),
     "feat|Complete_Scoundrel|Athlete": "needs primitive: one-check skill bonus spent as an immediate action (3/day)",
     "feat|PHB2|Attack": "needs primitive: readied charge against a charging foe",
-    "feat|SRD 3.5|Augment Summoning": "needs primitive: ability score modifier on summoned creatures",
+    "feat|SRD 3.5|Augment Summoning": "needs primitive: modifier applied to the creatures the caster summons",
     "feat|Complete_Adventurer|Augmented Alchemy": NO_FIGHT.format("alchemical item creation"),
     "feat|Complete_Psionic|Automatic Quicken Power": "needs primitive: metapsionic by power level while psionically focused (focus not expended)",
     "feat|Races_of_the_Wild|BATTLE CASTING": "needs primitive: AC bonus triggered by casting a spell",
@@ -1605,4 +1603,26 @@ G.update({
     "feat|Complete_Warrior|MONKEY GRIP": "needs primitive: weapon size categories",
     "feat|Complete_Mage|MYSTIC BACKLASH": _RESERVE + "; damage to a target each time it casts",
     "feat|Complete_Divine|Magical Beast Wild Shape": "needs primitive: wild shape",
+})
+
+
+# ---------------------------------------------------------------- ability scores
+# Rows the keyword triage sent to "ability score modifier", read by hand.
+# Great <Ability> raises the score by 1 (abilities ABILITY_SET: an untyped
+# change to the score); every derived value follows it.
+for ability, k in (("Charisma", "cha"), ("Constitution", "con"), ("Dexterity", "dex"),
+                   ("Intelligence", "int"), ("Strength", "str"), ("Wisdom", "wis")):
+    add(f"epic_feat|Epic Level Handbook|Great {ability}",
+        modifier(f"Great {ability}", (k, 1),
+                 omits=["taken again, the increases stack (a sheet that takes it twice sets its "
+                        "score)"]))
+add("feat|Complete_Scoundrel|Menacing Demeanor",
+    modifier("Menacing Demeanor", ("skill.intimidate", 4)))
+G.update({
+    "feat|Complete_Adventurer|TACTILE TRAPSMITH": NO_FIGHT.format("Search and Disable Device"),
+    "feat|Races_of_the_Dragon|OPTIONS": NO_FIGHT.format("handling and training dragons"),
+    "feat|SRD 3.5|Spell Mastery": NO_FIGHT.format("preparing spells without a spellbook"),
+    "feat|Complete_Warrior|NET AND TRIDENT": "needs primitive: net attack controlled by an opposed Strength check, then a 5-foot step and full attack",
+    "feat|PHB2|STEADFAST DETERMINATION": "needs primitive: a save using another ability's modifier; no automatic failure on a natural 1",
+    "feat|SRD 3.5|Weapon Finesse": "needs primitive: the attack ability of light weapons chosen by a feat (Dexterity instead of Strength)",
 })
