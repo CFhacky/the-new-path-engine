@@ -1616,14 +1616,10 @@ G.update({
 
 # ---------------------------------------------------------------- ability scores
 # Rows the keyword triage sent to "ability score modifier", read by hand.
-# Great <Ability> raises the score by 1 (abilities ABILITY_SET: an untyped
-# change to the score); every derived value follows it.
-for ability, k in (("Charisma", "cha"), ("Constitution", "con"), ("Dexterity", "dex"),
-                   ("Intelligence", "int"), ("Strength", "str"), ("Wisdom", "wis")):
-    add(f"epic_feat|Epic Level Handbook|Great {ability}",
-        modifier(f"Great {ability}", (k, 1),
-                 omits=["taken again, the increases stack (a sheet that takes it twice sets its "
-                        "score)"]))
+# Great <Ability> (+1 to the score) already runs from the vendored D35E
+# record (scripts/d35e_import.codex_converted), so it stays there.
+for ability in ("Charisma", "Constitution", "Dexterity", "Intelligence", "Strength", "Wisdom"):
+    G[f"epic_feat|Epic Level Handbook|Great {ability}"] = "covered elsewhere (D35E)"
 add("feat|Complete_Scoundrel|Menacing Demeanor",
     modifier("Menacing Demeanor", ("skill.intimidate", 4)))
 G.update({

@@ -567,79 +567,19 @@
   "sha256": "340244d67adee3517e36dc6373244a4d68076129608971fc4a07622fa4fc6f1f"
  },
  "epic_feat|Epic Level Handbook|Great Charisma": {
-  "kind": "modifier",
-  "omits": [
-   "taken again, the increases stack (a sheet that takes it twice sets its score)"
-  ],
-  "rule": {
-   "effects": [
-    {
-     "group": "codex.great_charisma.cha",
-     "op": "mod",
-     "stat": "cha",
-     "until": "encounter",
-     "value": 1
-    }
-   ],
-   "time": "initial"
-  },
+  "gap": "covered elsewhere (D35E)",
   "sha256": "c2cb2041d30ee8a79014b50d2f5d848b802f01d93abacc9c1a47af833d046e9d"
  },
  "epic_feat|Epic Level Handbook|Great Constitution": {
-  "kind": "modifier",
-  "omits": [
-   "taken again, the increases stack (a sheet that takes it twice sets its score)"
-  ],
-  "rule": {
-   "effects": [
-    {
-     "group": "codex.great_constitution.con",
-     "op": "mod",
-     "stat": "con",
-     "until": "encounter",
-     "value": 1
-    }
-   ],
-   "time": "initial"
-  },
+  "gap": "covered elsewhere (D35E)",
   "sha256": "6e0c59ab2992a037f582a7f4235d3762d50eb0b0488971b232f4ca96222ae1e2"
  },
  "epic_feat|Epic Level Handbook|Great Dexterity": {
-  "kind": "modifier",
-  "omits": [
-   "taken again, the increases stack (a sheet that takes it twice sets its score)"
-  ],
-  "rule": {
-   "effects": [
-    {
-     "group": "codex.great_dexterity.dex",
-     "op": "mod",
-     "stat": "dex",
-     "until": "encounter",
-     "value": 1
-    }
-   ],
-   "time": "initial"
-  },
+  "gap": "covered elsewhere (D35E)",
   "sha256": "a09e832b3c3e9747fc252b128471bf29aa60e06deb1938d470703d1bd8c9bf32"
  },
  "epic_feat|Epic Level Handbook|Great Intelligence": {
-  "kind": "modifier",
-  "omits": [
-   "taken again, the increases stack (a sheet that takes it twice sets its score)"
-  ],
-  "rule": {
-   "effects": [
-    {
-     "group": "codex.great_intelligence.int",
-     "op": "mod",
-     "stat": "int",
-     "until": "encounter",
-     "value": 1
-    }
-   ],
-   "time": "initial"
-  },
+  "gap": "covered elsewhere (D35E)",
   "sha256": "70ef46b308b19741370528898c56d815b526e6d8261ea5e8e503629cd4dbc50b"
  },
  "epic_feat|Epic Level Handbook|Great Smiting": {
@@ -654,41 +594,11 @@
   "sha256": "f46cf64cbafdb7858b81d0f07df35e5610f8c63b26bafeb42b2afbf6b43b394b"
  },
  "epic_feat|Epic Level Handbook|Great Strength": {
-  "kind": "modifier",
-  "omits": [
-   "taken again, the increases stack (a sheet that takes it twice sets its score)"
-  ],
-  "rule": {
-   "effects": [
-    {
-     "group": "codex.great_strength.str",
-     "op": "mod",
-     "stat": "str",
-     "until": "encounter",
-     "value": 1
-    }
-   ],
-   "time": "initial"
-  },
+  "gap": "covered elsewhere (D35E)",
   "sha256": "b0bd74982eceed8221ea6d49c6552ccc6111bddfe8524e7c1d1ef51aa4df0e3a"
  },
  "epic_feat|Epic Level Handbook|Great Wisdom": {
-  "kind": "modifier",
-  "omits": [
-   "taken again, the increases stack (a sheet that takes it twice sets its score)"
-  ],
-  "rule": {
-   "effects": [
-    {
-     "group": "codex.great_wisdom.wis",
-     "op": "mod",
-     "stat": "wis",
-     "until": "encounter",
-     "value": 1
-    }
-   ],
-   "time": "initial"
-  },
+  "gap": "covered elsewhere (D35E)",
   "sha256": "d43920740c8141890903d43e7b5482feffa82abbc32a443b5431fa6b06bb3f42"
  },
  "epic_feat|Epic Level Handbook|Group Inspiration": {

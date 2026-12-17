@@ -18,7 +18,6 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
 import characters  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 import roster as r  # noqa: E402
-import translator_scores  # noqa: E402
 from importers import codex_dnd35_feat as c  # noqa: E402
 from importers.codex_dnd35_feat_lib import build, translations  # noqa: E402
 from native_gate import NATIVE, kernel  # noqa: E402
@@ -47,18 +46,9 @@ def params_for(entry):
     return p
 
 
-# The SRD 3.5 hobgoblin warrior's scores and Hit Dice, for the rows that raise
-# an ability score (Great Strength): a modifier needs the base score it
-# changes (abilities.check_ability_mod).
-HOBGOBLIN_SCORES = dict(attributes=dict(str=13, dex=13, con=14, int=10, wis=9, cha=8), hd=1)
-
-
 def holder(key, entry, base=None):
     family, book, name = key.split("|", 2)
     card = copy.deepcopy(base or control("hobgoblin-warrior.json"))
-    if any(e.get("stat") in ("str", "dex", "con", "int", "wis", "cha")
-           for e in entry["rule"]["effects"]):
-        card.update(copy.deepcopy(HOBGOBLIN_SCORES))
     card["pools"] = copy.deepcopy(CLASS_POOLS)
     return c.opt_in(card, name, book=book, family=family, **params_for(entry))
 
@@ -81,11 +71,7 @@ def compile_card(card, tag):
     path = ROOT / "tests" / f"_codex_feat_{tag}.json"
     try:
         path.write_text(json.dumps(card), encoding="utf8")
-        report = characters.compile_files([path])
-        # As fight.py does for a sheet with its six scores: each attack
-        # records the score that feeds it, so a Strength change reaches it.
-        translator_scores.sheet_terms(report)
-        return report
+        return characters.compile_files([path])
     finally:
         path.unlink(missing_ok=True)
 
