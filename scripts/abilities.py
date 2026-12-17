@@ -764,15 +764,23 @@ def ability_delta(card, mods, k):
     return now - base
 
 
-def con_hp(card, mods):
+def con_hp(card, mods, base_max):
     """D35E entity.js:776-779: Constitution adds con.mod x racial and class
-    HD to maximum HP, plus active max_hp bonuses."""
+    HD to maximum HP, plus active max_hp bonuses. ``base_max`` is the maximum
+    without either. A lowered Constitution never takes the maximum below 1
+    hit point per Hit Die (SRD Ability Score Loss: "A hit point score can't
+    be reduced by Constitution damage or drain to less than 1 hit point per
+    Hit Die"; PHB Constitution: a penalty never drops a Hit Die below 1); a
+    maximum already under that takes no further loss."""
     hp_mod = mod_total([m for m in mods if m["stat"] == "max_hp"])
     if not ability_rows(mods, "con"):
         return hp_mod
     hd = card.get("hd")
     require(type(hd) is int and hd >= 0, MISSING_SCORE)
-    return ability_delta(card, mods, "con") * hd + hp_mod
+    con = ability_delta(card, mods, "con") * hd
+    if con < 0:
+        con = max(con, min(0, hd - (base_max + hp_mod)))
+    return con + hp_mod
 
 
 def check_ability_mod(card, stat):
@@ -793,8 +801,9 @@ def sync_con_hp(card, unit, d):
     """D35E entity.js:2008-2014: a change of maximum HP moves current HP by
     the same amount, capped by the new maximum. ``con_hp`` records the
     offset applied so far, so an expiry reverses it."""
-    want = con_hp(card, unit["mods"])
-    diff = want - unit.get("con_hp", 0)
+    have = unit.get("con_hp", 0)
+    want = con_hp(card, unit["mods"], d.max_hp - have)
+    diff = want - have
     if not diff:
         return
     d.max_hp += diff
@@ -856,6 +865,8 @@ def dex_ac_delta(card, mods, denied):
 # d35e_import and the Codex creature converter write it) cannot be damaged;
 # and a card may list "ability_damage" or "ability_drain" under
 # "effect_immunities".
+# The creature type gate (only / except / by_type) is read before this, so a
+# by_type branch for a type that takes no loss runs in its place.
 ABILITY_LOSS = ("ability_damage", "ability_drain")
 PHYSICAL_ABILITIES = ("str", "dex", "con")
 
@@ -4554,16 +4565,6 @@ class Turn:
         ):
             self.events.append(dict(actor=j, immune=tag))
             return
-        if op == "ability_damage":
-            # ABILITY_IMMUNE, before spell resistance and the save.
-            why = loss_immunity(self.c[j], e["ability"], e.get("drain"))
-            if why:
-                event = dict(actor=i, target=j, effect="ability_damage", stat=e["ability"],
-                             immune=why)
-                if e.get("drain"):
-                    event["drain"] = True
-                self.events.append(event)
-                return
         if op != "profile" and ("only" in e or "except" in e or "by_type" in e):
             # The target's creature type, before spell resistance and the
             # save (OpenTemple HoldPerson.cs:122-155, CureLightWounds.cs:46-109):
@@ -4572,6 +4573,19 @@ class Turn:
             if not go:
                 if alt is not None:
                     self.effect(i, dict(alt, target=e.get("target", "self")))
+                return
+        if op == "ability_damage":
+            # ABILITY_IMMUNE, before spell resistance and the save, and after
+            # the creature type gate: a by_type branch written for a type
+            # that takes no ability damage still runs, and a branch that is
+            # itself ability damage is tested here on its own score.
+            why = loss_immunity(self.c[j], e["ability"], e.get("drain"))
+            if why:
+                event = dict(actor=i, target=j, effect="ability_damage", stat=e["ability"],
+                             immune=why)
+                if e.get("drain"):
+                    event["drain"] = True
+                self.events.append(event)
                 return
         if op == "entangle" and "entangled" in u:
             # One entanglement at a time: a creature already entangled is

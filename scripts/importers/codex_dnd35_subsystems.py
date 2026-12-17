@@ -152,6 +152,12 @@ def build(path):
         except (ValueError, KeyError, TypeError) as exc:
             missing[key] = dict(sha256=sha, gap="engine validation: " + str(exc))
             continue
+        if row["fam"] == "power":
+            # A power's discipline and descriptors (compile_entry's "spell"
+            # tags): a rebuild writes them, so it never drops them.
+            named = _sibling("_spell_tags").tags(row["full"], row["name"])
+            if named:
+                entry["tags"] = named
         rules[key] = entry
     unused = {(f, n) for f, n in translations.names() if (f, translations.norm(n)) not in found}
     RULES.write_text(json.dumps(rules, indent=1, sort_keys=True, ensure_ascii=False) + "\n",

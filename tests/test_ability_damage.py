@@ -53,6 +53,27 @@ def restoring(card):
     card["abilities"] = {"Restore": RESTORE, **card["abilities"]}
 
 
+# Constitution damage against a creature with few hit points for its Hit Dice.
+SICKEN = {"time": "main", "effects": [
+    {"op": "ability_damage", "ability": "con", "value": 16, "target": "other"}]}
+# Ability damage that does something else to one creature type: undead take
+# no Strength damage, and the branch written for them still runs.
+MOONLIGHT = {"time": "main", "effects": [
+    {"op": "ability_damage", "ability": "str", "value": "2d4", "target": "other",
+     "save": "fort", "dc": 15, "half": True,
+     "by_type": [{"types": ["undead"], "effect": {
+         "op": "mod", "stat": "skip", "value": 1, "turns": 2, "target": "other",
+         "save": "will", "dc": 40, "group": "moonlight.helpless"}},
+                 {"types": ["animal"], "effect": {
+                     "op": "ability_damage", "ability": "wis", "value": 2, "target": "other"}}]}]}
+
+
+def frail(card):
+    """10 hit points on 5 Hit Dice."""
+    rename(card)
+    card["hp"] = 10
+
+
 def typed(kind):
     def change(card):
         rename(card)
@@ -146,6 +167,36 @@ class Shape(unittest.TestCase):
         self.assertIn(dict(actor=1, ability_zero="con", dead=True), turn.events)
         self.assertTrue(turn.done())
 
+    def test_constitution_loss_leaves_one_hit_point_per_hit_die(self):
+        # SRD Ability Score Loss: "A hit point score can't be reduced by
+        # Constitution damage or drain to less than 1 hit point per Hit Die."
+        state = scene(0, owlbear(), owlbear(change=frail))
+        turn = r.Turn(copy.deepcopy(state))
+        self.assertEqual((turn.d[1].hp, turn.d[1].max_hp, turn.c[1]["hd"]), (10, 10, 5))
+        # Constitution 21 to 5 is +5 to -3: 40 hit points by the modifier.
+        turn.ability_loss(0, 1, {"op": "ability_damage", "ability": "con"}, 16)
+        self.assertEqual(turn.events[-1]["score"], 5)
+        self.assertEqual(turn.events[-1]["hp"], 5)
+        self.assertEqual((turn.d[1].hp, turn.d[1].max_hp), (5, 5))
+        self.assertEqual(turn.u[1]["con_hp"], -5)
+        self.assertFalse(turn.done())
+        # More loss short of Constitution 0 takes no more hit points.
+        turn.ability_loss(0, 1, {"op": "ability_damage", "ability": "con", "drain": True}, 4)
+        self.assertEqual((turn.d[1].hp, turn.d[1].max_hp), (5, 5))
+        self.assertNotIn("hp", turn.events[-1])
+        # A wound still counts: the total stays at the floor, the wound below it.
+        turn.d[1].hp = 2
+        turn.ability_loss(0, 1, {"op": "ability_heal", "ability": "all", "drain": True}, 0)
+        self.assertEqual((turn.d[1].hp, turn.d[1].max_hp), (7, 10))
+        self.assertNotIn("con_hp", turn.u[1])
+        # A sound owlbear (52 hit points) loses the full 40.
+        turn = r.Turn(copy.deepcopy(scene(0, owlbear(), owlbear(change=rename))))
+        turn.ability_loss(0, 1, {"op": "ability_damage", "ability": "con"}, 16)
+        self.assertEqual((turn.d[1].hp, turn.d[1].max_hp), (12, 12))
+        # Constitution 0 still kills.
+        turn.ability_loss(0, 1, {"op": "ability_damage", "ability": "con"}, 5)
+        self.assertEqual(turn.d[1].hp, 0)
+
 
 @unittest.skipUnless(NATIVE, "Rust unavailable")
 class KernelAbilityDamage(unittest.TestCase):
@@ -217,6 +268,45 @@ class KernelAbilityDamage(unittest.TestCase):
                 self.assertEqual(seen, want[name])
                 saves = [e for e in log["events"] if "save" in e]
                 self.assertEqual(len(saves), 1 if want[name][-1][1] is None else 0, log["events"])
+
+    def test_constitution_loss_leaves_one_hit_point_per_hit_die(self):
+        plans = [{"main": "Sicken"}, {}, {"main": "Sicken"}, {}]
+        state = taped(scene(2, owlbear({"Sicken": SICKEN}), owlbear(change=frail)), plans)
+        runs = self.parity(state, plans)
+        self.assertEqual(len(runs), 3)
+        first = [e for e in runs[0][1]["events"] if e.get("effect") == "ability_damage"]
+        self.assertEqual([(e["score"], e["hp"]) for e in first], [(5, 5)])
+        native = runs[0][0]["units"][1]["native"]
+        self.assertEqual((native["hp"], native["max_hp"]), (5, 5))
+        self.assertIsNone(runs[0][0]["winner"])
+        # The second dose reaches Constitution 0, which kills.
+        self.assertIn(dict(actor=1, ability_zero="con", dead=True), runs[2][1]["events"])
+        self.assertEqual(runs[2][0]["winner"], "a")
+
+    def test_a_type_branch_runs_for_a_type_immune_to_the_loss(self):
+        want = {"undead": ("by_type", 0), "animal": ("by_type", 1), "magical_beast": None}
+        for kind, branch in want.items():
+            with self.subTest(target=kind):
+                plans = [{"main": "Moonlight"}, {}]
+                state = taped(scene(3, owlbear({"Moonlight": MOONLIGHT}),
+                                    owlbear(change=typed(kind))), plans)
+                (after, log), _ = self.parity(state, plans)
+                events = log["events"]
+                marks = [e["by_type"] for e in events if "by_type" in e]
+                losses = [(e["stat"], e.get("immune")) for e in events
+                          if e.get("effect") == "ability_damage"]
+                saves = [e["save"] for e in events if "save" in e]
+                groups = [m["group"] for m in after["units"][1]["mods"]]
+                if kind == "undead":
+                    # No "immune" line: the Will save and the modifier instead.
+                    self.assertEqual((marks, losses, saves), ([0], [], ["will"]))
+                    self.assertIn("moonlight.helpless", groups)
+                elif kind == "animal":
+                    # The branch's own score is the one tested and damaged.
+                    self.assertEqual((marks, losses, saves), ([1], [("wis", None)], []))
+                    self.assertIn("ability_damage.wis", groups)
+                else:
+                    self.assertEqual((marks, losses, saves), ([], [("str", None)], ["fort"]))
 
     def test_a_fighter_heals_only_damage_it_has(self):
         plans = [{}, {"main": "Sap"}, {}, {}]

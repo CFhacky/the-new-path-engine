@@ -147,7 +147,8 @@ Note on `ability_damage` / `ability_heal` (D&D 3.5 "Ability Score Loss"):
 - `ability` is one of `str`, `dex`, `con`, `int`, `wis`, `cha`; `value` is an integer or dice. The loss lasts the encounter, adds up hit after hit, and never takes a score below 0. Attack, damage, AC, saves and hit points follow the score exactly as they follow an ability-score modifier.
 - With `save` and `half`, a successful save halves the points (rounded down); without `half` it negates them. `sr` and `cl` roll spell resistance first.
 - A score at 0 from damage or drain leaves the creature helpless; Constitution 0 kills it (`ability_zero` in the log). A plain penalty (`mod` with a negative value) never does this.
-- No loss, and no dice rolled, against a construct, an undead (drain to any score, damage to `str`, `dex`, `con`), a score the card lists as a nonability (`"no Con score (nonability)"` under `omitted`), or a card listing `ability_damage` / `ability_drain` under `effect_immunities`. The log shows `immune` with the reason.
+- A lowered Constitution takes 1 hit point per Hit Die for each point the modifier drops, but never takes the hit point total below 1 per Hit Die (`hd`); only Constitution 0 kills outright.
+- No loss, and no dice rolled, against a construct, an undead (drain to any score, damage to `str`, `dex`, `con`), a score the card lists as a nonability (`"no Con score (nonability)"` under `omitted`), or a card listing `ability_damage` / `ability_drain` under `effect_immunities`. The log shows `immune` with the reason. `only` / `except` / `by_type` are read first, so a `by_type` branch written for such a creature (an undead that is held instead) still runs, and a branch that is itself `ability_damage` is tested on its own score.
 - The target card needs the base score under `attributes` (and `hd` for Constitution), as for any ability-score modifier.
 
 ---

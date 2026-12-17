@@ -792,8 +792,10 @@ fn card_hd(card: &Value) -> R<i64> {
         _ => reject(MISSING_SCORE),
     }
 }
-/// abilities.con_hp (D35E entity.js:776-779) + max_hp bonuses.
-fn con_hp(card: &Value, mods: &Value) -> R<i64> {
+/// abilities.con_hp (D35E entity.js:776-779) + max_hp bonuses. A lowered
+/// Constitution never takes the maximum below 1 hit point per Hit Die (SRD
+/// Ability Score Loss); base_max is the maximum without either term.
+fn con_hp(card: &Value, mods: &Value, base_max: i64) -> R<i64> {
     let hp_mod = mod_total(
         mods.as_array()
             .into_iter()
@@ -804,7 +806,11 @@ fn con_hp(card: &Value, mods: &Value) -> R<i64> {
         return Ok(hp_mod);
     }
     let hd = card_hd(card)?;
-    Ok(ability_delta(card, mods, "con")? * hd + hp_mod)
+    let mut con = ability_delta(card, mods, "con")? * hd;
+    if con < 0 {
+        con = con.max((hd - (base_max + hp_mod)).min(0));
+    }
+    Ok(con + hp_mod)
 }
 /// abilities.zero_scores (ABILITY_ZERO): the scores ability damage or drain
 /// has brought to 0 or less; a score without a loss record is never 0 here.
@@ -4754,8 +4760,8 @@ impl Turn {
     }
     /// abilities.sync_con_hp (D35E entity.js:2008-2014).
     fn sync_con_hp(&mut self, k: usize) -> R<()> {
-        let want = con_hp(&self.sheets[k]["card"], &self.s["units"][k]["mods"])?;
         let have = self.s["units"][k].get("con_hp").and_then(Value::as_i64).unwrap_or(0);
+        let want = con_hp(&self.sheets[k]["card"], &self.s["units"][k]["mods"], self.ni(k, "max_hp") - have)?;
         let diff = want - have;
         if diff == 0 {
             return Ok(());
@@ -9706,20 +9712,6 @@ impl Turn {
             self.event(json!({"actor": j, "immune": tag}));
             return Ok(());
         }
-        if op == "ability_damage" {
-            // ABILITY_IMMUNE, before spell resistance and the save.
-            let ability = e.get("ability").and_then(Value::as_str).unwrap_or("");
-            let drain = e.get("drain").is_some_and(truthy);
-            if let Some(why) = loss_immunity(&self.sheets[j]["card"], ability, drain) {
-                let mut event = json!({"actor": i, "target": j, "effect": "ability_damage", "stat": ability,
-                                       "immune": why});
-                if drain {
-                    event["drain"] = json!(true);
-                }
-                self.event(event);
-                return Ok(());
-            }
-        }
         if op != "profile" && TYPE_FILTERS.iter().any(|k| e.get(*k).is_some()) {
             // abilities.Turn.effect: the target's creature type, before spell
             // resistance and the save; an unaffected target draws no dice.
@@ -9734,6 +9726,21 @@ impl Turn {
                     alt["target"] = e.get("target").cloned().unwrap_or(json!("self"));
                     return self.effect(i, &alt);
                 }
+            }
+        }
+        if op == "ability_damage" {
+            // ABILITY_IMMUNE, before spell resistance and the save, and
+            // after the creature type gate (abilities.Turn.effect).
+            let ability = e.get("ability").and_then(Value::as_str).unwrap_or("");
+            let drain = e.get("drain").is_some_and(truthy);
+            if let Some(why) = loss_immunity(&self.sheets[j]["card"], ability, drain) {
+                let mut event = json!({"actor": i, "target": j, "effect": "ability_damage", "stat": ability,
+                                       "immune": why});
+                if drain {
+                    event["drain"] = json!(true);
+                }
+                self.event(event);
+                return Ok(());
             }
         }
         match op.as_str() {

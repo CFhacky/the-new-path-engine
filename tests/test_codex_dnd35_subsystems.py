@@ -101,6 +101,18 @@ class Compile(unittest.TestCase):
         self.assertEqual(casting, dict(level=entry["spell_level"], concentration=9))
         self.assertEqual(list(rule["cost"]), ["psi"])
 
+    def test_powers_keep_their_discipline_and_descriptor_tags(self):
+        # Spellcasting modifiers read them from the compiled effects; a
+        # rebuild of the table once dropped every one.
+        powers = {k: v for k, v in c.table().items() if c.family_of(k) == "power"}
+        untagged = sorted(k for k, v in powers.items() if not v.get("tags"))
+        self.assertEqual(untagged, [])
+        entry = c.find("power", "Concussive Detonation")[1]
+        self.assertEqual(entry["tags"], ["force", "psychokinesis"])
+        rule, _, _ = c.compile_entry("power", "Concussive Detonation", concentration=9,
+                                     pool="psi", **{k: 5 for k in entry["params"]})
+        self.assertEqual(rule["effects"][0]["spell"], ["psionic", "force", "psychokinesis"])
+
     def test_vestige_compiles_to_several_abilities(self):
         rule, _, _ = c.compile_entry("vestige", "Balam", level=8, key=3)
         self.assertEqual(rule["Prescience"]["effects"][0]["value"], 2)
