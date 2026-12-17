@@ -1058,7 +1058,7 @@ fn approach(state: &Value, sheets: &Rc<Value>, order: &Value) -> Result<Vec<Map<
         return Ok(vec![target, Map::new()]);
     }
     // Stop a hair inside reach so rounding never leaves the fighter short.
-    let speed = people[i].get("speed").and_then(Value::as_f64).unwrap_or(30.0);
+    let speed = turn::approach_speed(state, i);
     let near = gap - reach + 0.01;
     let travel = if speed < near { speed } else { near };
     let dest: Vec<Value> =
@@ -3031,6 +3031,7 @@ struct Args {
     fighters: Vec<String>,
     seed: i64,
     count: i64,
+    /// `--gap FEET`: fight.py's opening distance between the sides.
     gap: i64,
     list: bool,
     markdown: bool,

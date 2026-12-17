@@ -907,6 +907,8 @@ def approach(state, history):
         return [target, {}]
     speed = people[i].get("speed", 30)
     # Stop a hair inside reach so rounding never leaves the fighter short.
+    # The land speed after speed modifiers and haste (abilities SPEED_MOD).
+    speed = r.a.land_speed(t.travel(i).get("speed", people[i].get("speed", 30)), t.u[i]["mods"])
     travel = min(gap - reach + 0.01, speed)
     dest = [round(a + (b - a) * travel / gap, 3) for a, b in zip(here, there)]
     options = [dict(target, move=dest), dict(move=dest), {}]
@@ -1462,8 +1464,6 @@ def main(argv=None):
     p.add_argument("fighters", nargs="*")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--count", type=int, default=1)
-    p.add_argument("--gap", type=int, default=5, metavar="FEET",
-                   help="opening distance between the two sides (default: 5)")
     p.add_argument("--markdown", action="store_true", help="the full combat-log page")
     p.add_argument("--python", action="store_true", help="the Python reference instead of the kernel")
     p.add_argument("--list", action="store_true")
@@ -1483,6 +1483,8 @@ def main(argv=None):
                         "new-path-fight PATH ... runs it (repeat for more sheets)")
     p.add_argument("--gm", action="store_true",
                    help="pause before the fight so the GM can apply table-resolved effects")
+    p.add_argument("--gap", type=int, default=5, metavar="FEET",
+                   help="opening distance between the sides (default 5: adjacent)")
     args = p.parse_args(argv)
     if args.gap < 1:
         p.error("--gap must be positive")

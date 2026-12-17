@@ -1316,7 +1316,7 @@ class KernelInjury(unittest.TestCase):
             (unit(statuses=[5]), "statuses"),
             (unit(fatigue=-1), "fatigue"),
             (lambda s: s.__setitem__("stun_duration", "later"), "stun duration"),
-            (mod(stat="speed"), "modifier stat speed"),
+            (mod(stat="speed.swim"), "modifier stat speed.swim"),
             (lambda s: s["units"][0]["mods"].append({"stat": "ac", "value": 1}), "modifier record"),
             (unit(spent="Longsword"), "spent abilities"),
             (unit(cool={"Longsword": "soon"}), "cooldowns"),
