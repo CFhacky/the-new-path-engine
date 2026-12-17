@@ -44,7 +44,7 @@ class ConventionalMeleeSource(unittest.TestCase):
                 rule, receipt, _ = translated.compile_gurps_weapon(name, book=book, st=12, skill=14)
                 native = rule["effects"][0]
                 self.assertEqual((native["dice"], native["bonus"], native["accuracy"], native["multiplier"]),
-                                 ("1d6", 2 + swing, 9, 1))  # skill 14: the WS 5 row, +9 to +12
+                                 ("1d6", 2 + swing, 7, 1))  # skill 14: BAB +5 to +7
                 self.assertEqual(native["overcomes"], ["bludgeoning" if name == "Hammer" else "slashing"])
                 self.assertEqual(native.get("armor_divisor"), 2 if pen and not primitive else None)
                 self.assertEqual(native.get("cutting_wound", False), name != "Hammer")

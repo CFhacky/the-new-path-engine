@@ -83,21 +83,21 @@ def gurps_score(v):
     return band(GURPS, v)
 
 
-# A GURPS weapon skill as a 3.5e total attack bonus, by the WFB tables in
-# wargame-profile-conversion.md: "GURPS weapon skill = (WS x 2) + 2" with its
-# sanity-check column, and "WS -> Target 3.5e melee attack (total)".
-# (skill low, skill high, attack low, attack high)
-GURPS_SKILL_ATTACK = ((4, 7, 0, 3), (8, 10, 3, 6), (11, 13, 6, 9), (14, 16, 9, 12), (17, 18, 12, 16),
-                      (19, 20, 16, 20), (21, 22, 20, 26))
+# A GURPS weapon skill as a 3.5e base attack bonus: the campaign's own table
+# (hybrid-35e-conversion, "Combat Conversion (BAB -> GURPS Weapon Skill)"),
+# read backwards. (skill low, skill high, BAB low, BAB high)
+GURPS_SKILL_BAB = ((9, 10, 0, 1), (11, 12, 2, 4), (13, 14, 5, 7), (15, 16, 8, 10), (17, 18, 11, 14),
+                   (19, 20, 15, 17), (21, 22, 18, 20))
 
 
 def gurps_attack(skill):
-    """The 3.5e attack total for a GURPS skill level."""
-    if skill < 4:
-        return skill - 4
+    """The 3.5e base attack bonus for a GURPS skill level; the Strength or
+    Dexterity modifier is added when the card's scores are written (d20)."""
+    if skill < 9:
+        return skill - 9
     if skill > 22:
-        return 26 + (skill - 22)
-    return band(GURPS_SKILL_ATTACK, skill)
+        return 20 + (skill - 22)
+    return band(GURPS_SKILL_BAB, skill)
 
 
 # The middle of each "WS -> Target 3.5e melee attack (total)" row.
@@ -156,8 +156,20 @@ def d20(card, found):
 
 
 def gurps_d20(card):
-    """d20() for a GURPS creature card carrying native_attributes."""
-    return d20(card, from_gurps(card.get("native_attributes") or {}))
+    """d20() for a GURPS creature card carrying native_attributes. Its attacks
+    arrive at their base attack bonus (gurps_attack): each takes the Strength
+    modifier in melee and the Dexterity modifier at range (3.5e), and the
+    creature has one Hit Die a point of base attack."""
+    found = from_gurps(card.get("native_attributes") or {})
+    base = card["bab"]
+    for rule in (card.get("abilities") or {}).values():
+        for e in rule.get("effects", []) if isinstance(rule, dict) else []:
+            if e.get("op") == "profile" and type(e.get("accuracy")) is int:
+                score = found.get("dex" if e.get("ranged") else "str")
+                e["accuracy"] += modifier(score) if type(score) is int else 0
+    if type(card.get("hd")) is not int:
+        card["hd"] = max(1, base)
+    return d20(card, found)
 
 
 def from_gurps(c):
