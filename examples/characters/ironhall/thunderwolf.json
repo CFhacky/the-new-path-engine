@@ -1,29 +1,29 @@
 {
-  "name": "Thunderwolf (New Path canon)",
+  "name": "Thunderwolf Alpha (New Path canon)",
   "system": "35",
   "status": "New Path canon creature block, read from Notion",
-  "scope": "Thunderwolf, the Ironhall kennel's alpha: bite with electricity, DR, immunities.",
-  "source": "Notion: Thunderwolf creature stat block 3a8e821484b0812fb726c177cc3217ae; module CFhacky/campaign-development-vault, branch claude/odin-two-beings, projects/in-progress/odin-two-beings/IRONHALL_01_STAT_BLOCKS.md section 5.4.",
+  "scope": "Thunderwolf Alpha, the Ironhall kennel's leader: bite with electricity, DR, immunities.",
+  "source": "Notion: Thunderwolf creature stat block 3a8e821484b0812fb726c177cc3217ae, its Thunderwolf Alpha entry (CR 12, 18 HD, hp 225, AC 27, DR 5/-, Fort +18, bite +27 4d6+18, Str 34, Con 24); Ref and Will from the standard block. Module CFhacky/campaign-development-vault, branch claude/odin-two-beings, projects/in-progress/odin-two-beings/IRONHALL_01_STAT_BLOCKS.md section 5.4.",
   "reviewed": true,
   "attributes": {
-    "str": 30,
+    "str": 34,
     "dex": 15,
-    "con": 22,
+    "con": 24,
     "int": 4,
     "wis": 14,
     "cha": 10
   },
-  "hp": 138,
-  "ac": 24,
+  "hp": 225,
+  "ac": 27,
   "touch": 10,
   "dr": 5,
   "sr": 0,
   "defense": 0,
   "dodge": 12,
   "initiative": 2,
-  "bab": 12,
+  "bab": 18,
   "saves": {
-    "fort": 14,
+    "fort": 18,
     "ref": 10,
     "will": 6
   },
@@ -33,9 +33,9 @@
       "effects": [
         {
           "op": "profile",
-          "accuracy": 20,
-          "dice": "3d6",
-          "bonus": 15,
+          "accuracy": 27,
+          "dice": "4d6",
+          "bonus": 18,
           "critical": 20,
           "power_category": "natural"
         }
@@ -45,14 +45,14 @@
   "omitted": [
     "Bite electricity +1d6 (typed electricity; the engine's extra dice are untyped, so it is left out rather than hurt an electricity-immune target)",
     "Storm-Drinker: after 10+ electricity in a round, next bite +2d6 electricity",
-    "Thunderous Charge",
+    "Thunderous Charge (Fort DC 26)",
     "Crushing Jaws (ignores 5 DR, improved grab)",
     "Sorcerer-Killer",
     "Trip on a bite (+18)",
+    "Skysplitter Howl",
     "Vulnerability to fire",
     "Immune sleep and paralysis"
   ],
-  "dr_bypass": "adamantine",
   "resistance": {
     "electricity": "immune",
     "cold": "immune"

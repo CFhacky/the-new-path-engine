@@ -23,7 +23,7 @@ EXPECTED = {
     "ruin-dreadnought": (210, 26, 20),
     "lirien": (126, 22, 7),
     "fenrisian-wolf": (76, 20, 0),
-    "thunderwolf": (138, 24, 5),
+    "thunderwolf": (225, 27, 5),
 }
 
 
