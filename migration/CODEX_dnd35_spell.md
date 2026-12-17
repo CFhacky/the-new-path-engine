@@ -91,8 +91,9 @@ target. A melee touch spell that allows spell resistance (Shocking Grasp,
 Combust, Vampiric Touch) rolls the caster level check after the touch hits.
 Temporary hit points (False Life, Aid, Mass, Righteous Fury) are a `temp_hp`
 pool: damage comes off the pool first, and two pools do not add (the larger
-one holds). Vampiric Touch gives the caster a pool equal to the hit points
-its touch took, at most the target's hit points + 10, for 1 hour. Try it:
+one holds). Vampiric Touch gives the caster a pool equal to the damage its
+touch dealt (temporary hit points the target lost count), at most the
+target's hit points and temporary hit points + 10, for 1 hour. Try it:
 
     python fight.py codex-spell-shocking-grasp vs codex-spell-spell-resistance --seed 1
     python fight.py codex-spell-vampiric-touch vs owlbear --seed 1

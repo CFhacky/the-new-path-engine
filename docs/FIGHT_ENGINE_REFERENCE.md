@@ -98,7 +98,7 @@ All 29 supported `op` values:
 
 Notes on touch spells:
 - `ray_cl`: a touch spell's caster level, checked against the target's spell resistance after the attack lands: a ray (`ranged` touch) or a melee touch spell (Shocking Grasp). The check reads the target's current SR (see the `sr` modifier).
-- `drain_temp_hp`: `{"turns": N, "group": G, "over": K}` gives the attacker a `temp_hp` pool equal to the hit points a damaging strike took from its target, for N of its turns; `over` caps the gain at the target's hit points before the strike plus K (Vampiric Touch: `{"turns": 600, "over": 10}`).
+- `drain_temp_hp`: `{"turns": N, "group": G, "over": K}` gives the attacker a `temp_hp` pool equal to the damage a damaging strike dealt to its target (the hit points lost plus what the target's own `temp_hp` pools absorbed), for N of its turns; `over` caps the gain at the target's hit points and highest pool before the strike plus K (Vampiric Touch: `{"turns": 600, "over": 10}`).
 
 Notes on recent weapon-quality primitives:
 - `drop_lowest`: rolls `n + drop_lowest` dice per die term and drops the lowest `drop_lowest` dice (Tearing).
@@ -158,7 +158,7 @@ Notes on recent weapon-quality primitives:
 
 Note on spell resistance & temporary hit points:
 - `sr`: a positive value grants spell resistance; SR does not stack, so the holder's SR is the highest of its card's `sr` and its positive `sr` modifiers. A negative value lowers it (Spell Vulnerability, a shattermantle weapon): reductions add up (`stack: true` keeps several from one source) and never take SR below 0. Every caster level check (`sr`, `ray_cl`, sustained spells) and `inspect_resistance` read the result.
-- `temp_hp`: a pool of temporary hit points (an integer or dice, rolled on application). Lethal damage comes off the pool before hit points and a spent pool is removed (`temp_hp_absorbed` event). Pools do not stack: the highest holds, every pool loses what a packet takes, and a new pool leaves a larger one of its group standing. Healing does not refill a pool; damage a pool takes still counts for a caster's Concentration check; nonlethal damage is not absorbed.
+- `temp_hp`: a pool of temporary hit points (an integer or dice, rolled on application). Lethal damage comes off the pool before hit points and a spent pool is removed (`temp_hp_absorbed` event). Pools do not stack: the highest holds, every pool loses what a packet takes, and a new pool leaves a larger one of its group standing. A pool is at least 1 point: dice that can roll under 1 (`1d4-6`) are refused. Healing does not refill a pool; damage a pool takes is still damage dealt (a caster's Concentration check after an attack of opportunity, a readied attack or during a longer casting, and a disarm attempt interrupted by the defender's attack of opportunity, all count it); nonlethal damage is not absorbed.
 
 Note on Sprint 2–3 conditions & talents:
 - `max_hp`: adds flat HP to both max and current HP on application (Sound Constitution).

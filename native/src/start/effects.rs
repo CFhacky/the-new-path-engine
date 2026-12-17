@@ -1179,7 +1179,8 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
         if stat == "temp_hp" {
             let v = idx(e, "value")?;
             let ok = match v.as_str() {
-                Some(t) => !t.starts_with('-'),
+                // The lowest roll of "NdS+K" is N+K: a pool is at least 1.
+                Some(t) => dice(t).is_some_and(|(count, flat)| count + flat.unwrap_or(0) >= 1),
                 None => v.py_int().is_some_and(|n| n > 0),
             };
             require(ok && !truthy(e, "stack"), "temporary hit points are a positive pool")?;

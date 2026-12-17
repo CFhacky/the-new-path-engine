@@ -1848,6 +1848,7 @@ class Turn(a.Turn):
             dreams = [u.get("dream") for u in self.u]
             hp = self.d[mover].hp
             nonlethal = self.d[mover].nonlethal
+            soaked = self.soaked[mover]
             try:
                 self.bind(attacker, mover)
                 self.events.append(
@@ -1874,7 +1875,9 @@ class Turn(a.Turn):
                         entry.pop("dream", None)
                     else:
                         entry["dream"] = dream
-            damage_taken = hp - self.d[mover].hp + self.d[mover].nonlethal - nonlethal
+            # TEMP_HP: damage the mover's temporary hit points took is dealt.
+            damage_taken = (hp - self.d[mover].hp + self.d[mover].nonlethal - nonlethal
+                            + self.soaked[mover] - soaked)
             if damage_taken > 0:
                 damage.append(damage_taken)
             if not self.present(mover) or self.disabled(mover) or self.done():
@@ -2351,7 +2354,7 @@ class Turn(a.Turn):
         if not self.timeline or i != self.i or w not in ("main", "swift", "move"):
             return True
         original = self.target
-        hp = self.d[i].hp
+        hp, soaked = self.d[i].hp, self.soaked[i]
         for key in self.timeline["order"].copy():
             held = self.s["held"].get(key)
             if not held or held["against"] != self.ids[i] or held["when"] != name:
@@ -2380,8 +2383,8 @@ class Turn(a.Turn):
             if self.done() or not self.present(i) or self.disabled(i) or not self.present(original):
                 self.events.append(dict(cancelled=name, actor=i))
                 return False
-            damage = hp - self.d[i].hp
-            hp = self.d[i].hp
+            damage = hp - self.d[i].hp + self.soaked[i] - soaked
+            hp, soaked = self.d[i].hp, self.soaked[i]
             if damage > 0 and not self.concentration_check(i, name, damage):
                 return False
             if w == "move":

@@ -12,11 +12,14 @@ An ``{op: "mod", stat: "temp_hp", value: N}`` effect gives its holder a pool
 of temporary hit points that takes lethal damage before its hit points
 (OpenTemple Temporary_Hit_Points); pools do not stack (the highest
 holds, Magic Item Compendium "Mindfeeder"), and a spent pool is removed.
-Damage a pool takes still counts for a caster's Concentration check.
+Damage a pool takes is still damage dealt: a caster's Concentration check
+(an attack of opportunity, a readied attack, a casting under way) and an
+interrupted disarm count it.
 
-A profile's ``drain_temp_hp`` gives the attacker a pool equal to the hit
-points its strike took, at most the target's hit points before it plus
-``over`` (SRD 3.5 Vampiric Touch; OpenTemple Scripts/Spells/VampiricTouch.cs).
+A profile's ``drain_temp_hp`` gives the attacker a pool equal to the damage
+its strike dealt (to hit points and to the target's own temporary hit
+points), at most the target's hit points and pool before it plus ``over``
+(SRD 3.5 Vampiric Touch).
 
 Each scene plays two D35E bestiary Owlbears through ``roster.step`` and the
 kernel turn on one retained tape and compares logs and states.
@@ -30,14 +33,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "examples" / "characters"), str(ROOT / "tests")]
-import abilities as a, kernel_bridge as bridge, roster as r  # noqa: E402
+import abilities as a, combat_log as cl, kernel_bridge as bridge, roster as r  # noqa: E402
 import test_multi_second_casting as casting  # noqa: E402
+import test_native_turn as nt  # noqa: E402
 import test_weapon_boons as boons  # noqa: E402
 from test_ability_scores import owlbear, rename, scene, taped  # noqa: E402
 from test_native_combat import NATIVE, kernel  # noqa: E402
 from test_native_turn import dumps  # noqa: E402
 
 SEEDS = range(8)
+
+
+def state_ids(state):
+    return [x["id"] for x in state["actors"]]
 MANTLE = {"time": "initial", "effects": [
     {"op": "mod", "stat": "sr", "value": 25, "group": "mantle", "until": "encounter"}]}
 SALVE = {"time": "initial", "effects": [
@@ -79,9 +87,12 @@ class Shape(unittest.TestCase):
                 a.validate_effect({"op": "mod", "stat": "sr", "value": bad}, {})
         with self.assertRaises(ValueError):
             a.validate_effect({"op": "mod", "stat": "temp_hp", "value": 5, "stack": True}, {})
-        for bad in (0, -3, "-1d4"):
+        # A pool is at least 1 point: dice that can roll under 1 are refused.
+        for bad in (0, -3, "-1d4", "1d4-6", "1d6-1", "2d4-2"):
             with self.assertRaises(ValueError):
                 a.validate_effect({"op": "mod", "stat": "temp_hp", "value": bad}, {})
+        for good in (1, "1d4", "2d4-1", "1d6+0"):
+            a.validate_effect({"op": "mod", "stat": "temp_hp", "value": good, "until": "encounter"}, {})
         a.validate_effect(GRASP["effects"][0], {})
         a.validate_effect(DRAIN["effects"][0], {})
         for bad in ({"turns": 600}, {"turns": 0, "group": "g"}, {"turns": 5, "group": " "},
@@ -250,6 +261,121 @@ class KernelParity(unittest.TestCase):
                 check = next(e for e in log["events"] if "maintained" in e)
                 self.assertEqual(check["dc"], 16)
 
+    def pooled(self, state, who, value):
+        state["units"][state_ids(state).index(who)]["mods"].append(
+            dict(stat="temp_hp", value=value, group="vigor", until="encounter", expiry=0))
+        return state
+
+    def test_an_attack_of_opportunity_counts_absorbed_damage(self):
+        """SRD 3.5 Concentration: "DC 10 + damage dealt". Casting in a
+        threatened square: the attack of opportunity's damage sets the DC
+        whether hit points or temporary hit points took it."""
+        compared = 0
+        for seed in range(12):
+            checks = {}
+            for pool in (0, 3, 500):
+                with self.subTest(seed=seed, pool=pool):
+                    state = nt.caster_duel(seed)
+                    if pool:
+                        self.pooled(state, "Evoker", pool)
+                    state = nt.retained(state, nt.CASTING)
+                    out = self.parity(state, nt.CASTING)
+                    events = [e for _, log in out[:2] for e in log["events"]]
+                    absorbed = sum(e["temp_hp_absorbed"] for e in events if "temp_hp_absorbed" in e)
+                    checks[pool] = [e["dc"] for e in events if "concentration" in e], absorbed
+                    if pool == 500:
+                        self.assertEqual(out[1][0]["units"][0]["native"]["hp"], 60)
+            if not checks[0][0]:
+                continue
+            compared += 1
+            for pool in (3, 500):
+                self.assertEqual(checks[pool][0], checks[0][0], (seed, pool))
+                self.assertTrue(checks[pool][1], (seed, pool))
+        self.assertTrue(compared, "no seed struck the caster")
+
+    def test_a_readied_attack_counts_absorbed_damage(self):
+        """The readied longsword against a casting: the same DC with a pool."""
+        compared = 0
+        for seed in range(12):
+            checks = {}
+            for pool in (0, 500):
+                with self.subTest(seed=seed, pool=pool):
+                    setup = dict(cl.INTERRUPT, seed=seed)
+
+                    def build():
+                        state = cl.control_state(setup)
+                        return self.pooled(state, "Evoker", pool) if pool else state
+
+                    plans = [[nt.ready("Magic Missile")], [dict(main="Magic Missile", move=[5, 0, 0])]]
+                    trace, _, _ = cl.record(build(), nt.planner(plans), setup=setup, step=cl.r.step)
+                    with bridge.native(self.exe, "replay"):
+                        self.assertFalse(cl.replay(trace, build(), step=bridge.turn)["diverged"])
+                    events = [x["event"] for t in trace["attempts"] if t["kind"] == "turn"
+                              for x in t["events"] if "event" in x]
+                    self.assertTrue(any("interrupt" in e for e in events))
+                    absorbed = sum(e["temp_hp_absorbed"] for e in events if "temp_hp_absorbed" in e)
+                    checks[pool] = [e["dc"] for e in events if "concentration" in e], absorbed
+            if not checks[0][0]:
+                continue
+            compared += 1
+            self.assertEqual(checks[500][0], checks[0][0], seed)
+            self.assertTrue(checks[500][1], seed)
+        self.assertTrue(compared, "no seed struck the caster")
+
+    def test_a_disarm_attempt_reads_absorbed_damage(self):
+        """SRD 3.5 Disarm: "If the defender's attack of opportunity deals any
+        damage, your disarm attempt fails." roster.Turn.disarm reads
+        provoke_threats, which counts what a pool took."""
+        struck = 0
+        for seed in range(12):
+            taken = {}
+            for pool in (0, 500):
+                state, _ = r.step(nt.caster_duel(seed), nt.CASTING[0])
+                if pool:
+                    self.pooled(state, "Evoker", pool)
+                turn = r.Turn(copy.deepcopy(state))
+                with a.f.using_dice(turn.die), a.skill_check.using_dice(turn.die):
+                    taken[pool] = turn.provoke_threats(0, turn.people[0]["position"], set(), "disarm foe",
+                                                       candidates={1})
+                if pool:
+                    self.assertEqual(turn.d[0].hp, 60)
+            self.assertEqual(taken[500], taken[0], seed)
+            struck += bool(taken[0])
+        self.assertTrue(struck, "no seed struck")
+
+    def test_drain_counts_what_the_targets_pool_took(self):
+        """SRD 3.5 Vampiric Touch: temporary hit points "equal to the damage
+        you deal", at most "the subject's current hit points +10": damage the
+        target's own temporary hit points took is dealt, and those points are
+        part of its current hit points."""
+        partly = wholly = capped = 0
+        for seed in SEEDS:
+            for left, pool in ((None, 12), (None, 500), (3, 2)):
+                with self.subTest(seed=seed, left=left, pool=pool):
+                    plans = [{"main": "Drain"}, {}] * 3
+                    state = scene(seed, owlbear({"Drain": DRAIN}), owlbear(change=rename))
+                    if left:
+                        state["units"][1]["native"]["hp"] = left
+                    state["units"][1]["mods"].append(
+                        dict(stat="temp_hp", value=pool, group="vigor", until="encounter", expiry=0))
+                    state = taped(state, plans)
+                    before, held = state["units"][1]["native"]["hp"], pool
+                    for after, log in self.parity(state, plans):
+                        hp = after["units"][1]["native"]["hp"]
+                        if log["actor"] == 0:
+                            absorbed = sum(e["temp_hp_absorbed"] for e in log["events"]
+                                           if e.get("actor") == 1 and "temp_hp_absorbed" in e)
+                            gained = [e["value"] for e in log["events"]
+                                      if e.get("effect") == "mod" and e.get("actor") == 0 and e.get("target") == 0]
+                            dealt = before - hp + absorbed
+                            self.assertEqual(gained, [min(dealt, before + held + 10)] if dealt else [])
+                            partly += bool(absorbed and before > hp)
+                            wholly += bool(absorbed and before == hp)
+                            capped += dealt > before + held + 10
+                            held -= absorbed
+                        before = hp
+        self.assertTrue(partly and wholly and capped, (partly, wholly, capped))
+
     def test_drain_gives_the_hit_points_taken(self):
         gains = capped = 0
         for seed in SEEDS:
@@ -275,6 +401,23 @@ class KernelParity(unittest.TestCase):
                             self.assertEqual(gained, [])
                         before = hp
         self.assertTrue(gains and capped)
+
+    def test_a_pool_never_adds_damage(self):
+        """A pool below 1 cannot be written (test_native_start_sustain holds
+        the kernel's validator to the reference's); one forced into a state
+        takes nothing and adds nothing to a packet."""
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                plans = [{"main": "Bolt"}]
+                state = scene(seed, owlbear({"Bolt": BOLT}), owlbear(change=rename))
+                bare = taped(copy.deepcopy(state), plans)
+                state["units"][1]["mods"].append(
+                    dict(stat="temp_hp", value=-5, group="vigor", until="encounter", expiry=0))
+                state = taped(state, plans)
+                (plain, _), (forced, log) = self.parity(bare, plans)[0], self.parity(state, plans)[0]
+                self.assertLess(plain["units"][1]["native"]["hp"], 52)
+                self.assertEqual(forced["units"][1]["native"]["hp"], plain["units"][1]["native"]["hp"])
+                self.assertFalse([e for e in log["events"] if "temp_hp_absorbed" in e])
 
     def test_kernel_refuses_bad_shapes(self):
         state = scene(0, owlbear({"Drain": DRAIN}), owlbear(change=rename))

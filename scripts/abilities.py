@@ -459,21 +459,28 @@ MODS = {
 # that much, and every pool loses what was taken. A new pool replaces a
 # smaller one of its group and leaves a larger one standing. Healing does
 # not refill a pool, and a pool that runs out its duration takes no hit
-# points with it. Damage a pool takes is still damage dealt to a caster:
-# the Concentration checks (a multi-round casting, a summoning, a held
-# weapon boon) count it. Nonlethal damage reaches the holder's nonlethal
-# total untouched. Turn.absorb.
+# points with it. Damage a pool takes is still damage dealt (SRD 3.5
+# Concentration: "DC 10 + damage dealt"; Disarm: "If the defender's attack of
+# opportunity deals any damage, your disarm attempt fails"): the
+# Concentration checks (an attack of opportunity or readied action against a
+# caster, a multi-round casting, a summoning, a held weapon boon) and an
+# interrupted disarm count it (Turn.soaked). A pool is never below 1 point:
+# dice whose lowest roll is under 1 ("1d4-6") are refused. Nonlethal damage
+# reaches the holder's nonlethal total untouched. Turn.absorb.
 # DRAIN_TEMP_HP: a profile's {"drain_temp_hp": {"turns": N, "group": G,
 # "over": K}} gives the attacker temporary hit points equal to the hit points
 # a damaging strike took from its target, as a TEMP_HP pool of group G for N
 # of its turns (SRD 3.5 Vampiric Touch: "You gain temporary hit points equal
 # to the damage you deal ... The temporary hit points disappear 1 hour
 # later"). "over" caps the gain at the target's hit points before the strike
-# plus K ("you can't gain more than the subject's current hit points +10").
-# OpenTemple's script measures the same way: the target's hit points before
-# less after, at most the old hit points + 10
-# (vendor/opentemple/Scripts/Spells/VampiricTouch.cs:44-52), so damage the
-# target's own temporary hit points took gives nothing.
+# plus K ("you can't gain more than the subject's current hit points +10,
+# which is enough to kill the subject"). Damage the target's own temporary
+# hit points took is damage dealt too, and those points are part of its
+# current hit points: the gain is the hit points lost plus the points its
+# pools absorbed, at most its hit points and highest pool before the strike
+# plus K. (OpenTemple's script, vendor/opentemple/Scripts/Spells/
+# VampiricTouch.cs:44-52, compares hit points only, so there a target's
+# temporary hit points give the caster nothing; the row's text governs.)
 # DR_BYPASS (owner ruling 2026-12-09, "each system's own rule"). D&D 3.5: a
 # DR's label is "—" (nothing overcomes it) or alternatives joined by "or",
 # each a property or several joined by "and" (SRD 3.5 Damage Reduction:
@@ -2255,8 +2262,12 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         if e["stat"] == "sr":
             require(integer(e["value"]) != 0, "a spell resistance modifier grants or lowers SR")
         if e["stat"] == "temp_hp":
-            require(not str(e["value"]).startswith("-") and e["value"] != 0
-                    and not e.get("stack"), "temporary hit points are a positive pool")
+            # The lowest roll of "NdS+K" is N+K: a pool is at least 1 point.
+            pool = e["value"]
+            if isinstance(pool, str):
+                dice = DICE.fullmatch(pool)
+                pool = int(dice[1]) + int(dice[3] or 0) if dice else 0
+            require(pool >= 1 and not e.get("stack"), "temporary hit points are a positive pool")
         if "dr_bypass" in e:
             require(e["stat"] == "dr" and isinstance(e["dr_bypass"], str)
                     and bool(e["dr_bypass"].strip()), "invalid DR bypass label")
@@ -3558,6 +3569,9 @@ class Turn:
         self.d = [f.Defender(**x["native"]) for x in self.u]
         self.events = []
         self.dice = []
+        # TEMP_HP: the points each unit's temporary hit points absorbed this
+        # step, for the measures of damage dealt that compare hit points.
+        self.soaked = [0] * len(self.u)
         self.depth = 0
         self.swift = False
         self.lock = False
@@ -3590,16 +3604,22 @@ class Turn:
         best = max([self.c[j].get("sr", 0)] + [v for v in values if v > 0])
         return max(0, best + sum(v for v in values if v < 0))
 
+    def temp_hp(self, j):
+        """j's temporary hit points (TEMP_HP): its highest pool."""
+        return max([0] + [m["value"] for m in self.u[j]["mods"] if m["stat"] == "temp_hp"])
+
     def absorb(self, j, amount):
         """Lethal damage to j less what its temporary hit points take
         (TEMP_HP): up to its highest "temp_hp" pool, taken off every pool, a
-        spent pool removed. Records the points absorbed as an event; a
-        casting under way counts them as damage dealt to its caster."""
+        spent pool removed. Records the points absorbed as an event and in
+        self.soaked; a casting under way counts them as damage dealt to its
+        caster."""
         pools = [m for m in self.u[j]["mods"] if m["stat"] == "temp_hp"]
-        absorbed = min([amount, max(m["value"] for m in pools)]) if pools else 0
+        absorbed = max(0, min([amount, self.temp_hp(j)]))
         for m in pools:
             m["value"] = max(0, m["value"] - absorbed)
         if absorbed:
+            self.soaked[j] += absorbed
             self.u[j]["mods"] = [m for m in self.u[j]["mods"] if m["stat"] != "temp_hp" or m["value"] > 0]
             self.events.append(dict(actor=j, temp_hp_absorbed=absorbed))
             if "casting" in self.u[j]:
@@ -5234,6 +5254,7 @@ class Turn:
             if self.done() or self.disabled(i) or not self.present(j):
                 break
             hp_before = self.d[j].hp
+            pool_before, soaked_before = self.temp_hp(j), self.soaked[j]
             amount = self.u[i].get("power_attack", 0)
             if "_cleave_exchange" in e:
                 amount = e["_cleave_exchange"]
@@ -5896,8 +5917,11 @@ class Turn:
                 self.s["score"][i] += 1
                 drain = e.get("drain_temp_hp")
                 if drain:
-                    # DRAIN_TEMP_HP: the hit points this strike took.
-                    gained = min(hp_lost, hp_before + drain["over"]) if "over" in drain else hp_lost
+                    # DRAIN_TEMP_HP: the damage this strike dealt, to hit
+                    # points and to the target's temporary hit points.
+                    gained = hp_lost + self.soaked[j] - soaked_before
+                    if "over" in drain:
+                        gained = min(gained, hp_before + pool_before + drain["over"])
                     if gained > 0:
                         self.effect(i, dict(op="mod", stat="temp_hp", value=gained, group=drain["group"],
                                             until="end", turns=drain["turns"]))
