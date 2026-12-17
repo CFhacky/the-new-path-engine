@@ -835,13 +835,40 @@ def dex_ac_delta(card, mods, denied):
 # con_hp). OpenTemple keeps the loss as a stacking condition on the score
 # (StatusEffects.cs:391-412 Temp_Ability_Loss / Damage_Ability_Loss,
 # AbilityScoreLevel). A score is never lowered below 0 (the loss is capped at
-# the score left). A score at 0, whatever lowered it (ABILITY_ZERO,
+# the score left). A score that damage or drain has brought to 0 (ABILITY_ZERO,
 # conditions.db:13): "Strength 0 falls to the ground and is helpless",
 # Dexterity 0 is paralyzed, Intelligence, Wisdom or Charisma 0 unconscious,
 # so each of those leaves the creature helpless (Turn.helpless); Constitution
-# 0 "is dead" (its HP drop to 0, Turn.sync_scores). A save halves the points
-# rolled ("half"), rounding down.
+# 0 "is dead" (its HP drop to 0, Turn.sync_scores). A penalty alone (a
+# negative ``mod``) never does this: the 3.5 spells that impose one say the
+# score cannot drop below 1 (ray of enfeeblement, touch of idiocy, bestow
+# curse). A save halves the points rolled ("half"), rounding down.
+#
+# ABILITY_IMMUNE (loss_immunity): a target that takes no loss rolls nothing,
+# neither spell resistance nor the save, and logs the reason. A construct is
+# "not subject to ... ability damage, ability drain" and an undead "not
+# subject to ... ability drain" and "immune to damage to its physical ability
+# scores (Strength, Dexterity, and Constitution)" (vendor/d35e/packs/
+# racial-hd.db:6 and :15), read from the card's "type"; a score the card
+# lists as a nonability ("no Con score (nonability)" under "omitted", as
+# d35e_import and the Codex creature converter write it) cannot be damaged;
+# and a card may list "ability_damage" or "ability_drain" under
+# "effect_immunities".
 ABILITY_LOSS = ("ability_damage", "ability_drain")
+PHYSICAL_ABILITIES = ("str", "dex", "con")
+
+
+def loss_immunity(card, k, drain):
+    """ABILITY_IMMUNE: why this card takes no damage (or drain) to score k,
+    or None."""
+    if ABILITY_LOSS[bool(drain)] in card.get("effect_immunities", []):
+        return "immune"
+    if "no " + k.capitalize() + " score (nonability)" in card.get("omitted", []):
+        return "nonability"
+    kind = (card.get("type") or {}).get("type")
+    if kind == "construct" or kind == "undead" and (drain or k in PHYSICAL_ABILITIES):
+        return kind
+    return None
 
 
 def validate_ability_loss(e):
@@ -864,15 +891,12 @@ def loss_group(k, drain):
 
 
 def zero_scores(card, mods):
-    """ABILITY_ZERO: the abilities whose score its active modifiers bring to
-    0 or less, Constitution included. A score the card does not carry is
-    never 0 here (a Dexterity stand-in moves only a modifier)."""
-    out = []
-    for k in ABILITIES:
-        if ability_rows(mods, k) and type(card.get("attributes", {}).get(k)) is int:
-            if effective_score(card, mods, k) <= 0:
-                out.append(k)
-    return out
+    """ABILITY_ZERO: the abilities that ability damage or drain has brought
+    to 0 (or less, once a bonus that was holding the score up ends),
+    Constitution included. A score without a loss record is never 0 here."""
+    lost = {m["group"].partition(".")[2] for m in mods
+            if m["group"].partition(".")[0] in ABILITY_LOSS}
+    return [k for k in ABILITIES if k in lost and effective_score(card, mods, k) <= 0]
 
 
 def ability_damage(modifier, halves):
@@ -4501,6 +4525,13 @@ class Turn:
         ):
             self.events.append(dict(actor=j, immune=tag))
             return
+        if op == "ability_damage":
+            # ABILITY_IMMUNE, before spell resistance and the save.
+            why = loss_immunity(self.c[j], e["ability"], e.get("drain"))
+            if why:
+                self.events.append(dict(actor=i, target=j, effect="ability_damage",
+                                        ability=e["ability"], immune=why))
+                return
         if op != "profile" and ("only" in e or "except" in e or "by_type" in e):
             # The target's creature type, before spell resistance and the
             # save (OpenTemple HoldPerson.cs:122-155, CureLightWounds.cs:46-109):

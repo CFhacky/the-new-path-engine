@@ -806,18 +806,45 @@ fn con_hp(card: &Value, mods: &Value) -> R<i64> {
     let hd = card_hd(card)?;
     Ok(ability_delta(card, mods, "con")? * hd + hp_mod)
 }
-/// abilities.zero_scores (ABILITY_ZERO): the scores the active modifiers
-/// bring to 0 or less; a score the card does not carry is never 0 here.
+/// abilities.zero_scores (ABILITY_ZERO): the scores ability damage or drain
+/// has brought to 0 or less; a score without a loss record is never 0 here.
 fn zero_scores(card: &Value, mods: &Value) -> Vec<&'static str> {
+    let lost = |k: &str| {
+        mods.as_array().is_some_and(|ms| {
+            ms.iter().any(|m| {
+                m["group"].as_str().and_then(|g| g.split_once('.')).is_some_and(|(kind, score)| {
+                    score == k && matches!(kind, "ability_damage" | "ability_drain")
+                })
+            })
+        })
+    };
     ABILITIES
         .iter()
         .copied()
-        .filter(|k| {
-            !ability_rows(mods, k).is_empty()
-                && card.get("attributes").and_then(|a| a.get(*k)).is_some_and(is_int)
-                && effective_score(card, mods, k).is_ok_and(|x| x <= 0)
-        })
+        .filter(|k| lost(k) && effective_score(card, mods, k).is_ok_and(|x| x <= 0))
         .collect()
+}
+/// abilities.loss_immunity (ABILITY_IMMUNE): why this card takes no damage
+/// (or drain) to score k, if it takes none.
+fn loss_immunity(card: &Value, k: &str, drain: bool) -> Option<&'static str> {
+    let listed = |field: &str, name: &str| {
+        card.get(field).and_then(Value::as_array).is_some_and(|l| l.iter().any(|x| x.as_str() == Some(name)))
+    };
+    if listed("effect_immunities", if drain { "ability_drain" } else { "ability_damage" }) {
+        return Some("immune");
+    }
+    let mut score = k.to_string();
+    if let Some(first) = score.get_mut(0..1) {
+        first.make_ascii_uppercase();
+    }
+    if listed("omitted", &format!("no {score} score (nonability)")) {
+        return Some("nonability");
+    }
+    match card.get("type").and_then(|t| t.get("type")).and_then(Value::as_str) {
+        Some("construct") => Some("construct"),
+        Some("undead") if drain || matches!(k, "str" | "dex" | "con") => Some("undead"),
+        _ => None,
+    }
 }
 /// abilities.loss_group (ABILITY_DAMAGE).
 fn loss_group(k: &str, drain: bool) -> String {
@@ -9638,6 +9665,16 @@ impl Turn {
         if immune || (tag == "photon_flash" && self.best_mod(j, "photon_flash_immune") > 0) {
             self.event(json!({"actor": j, "immune": tag}));
             return Ok(());
+        }
+        if op == "ability_damage" {
+            // ABILITY_IMMUNE, before spell resistance and the save.
+            let ability = e.get("ability").and_then(Value::as_str).unwrap_or("");
+            let drain = e.get("drain").is_some_and(truthy);
+            if let Some(why) = loss_immunity(&self.sheets[j]["card"], ability, drain) {
+                self.event(json!({"actor": i, "target": j, "effect": "ability_damage", "ability": ability,
+                                  "immune": why}));
+                return Ok(());
+            }
         }
         if op != "profile" && TYPE_FILTERS.iter().any(|k| e.get(*k).is_some()) {
             // abilities.Turn.effect: the target's creature type, before spell

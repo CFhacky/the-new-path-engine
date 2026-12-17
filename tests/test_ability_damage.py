@@ -5,7 +5,9 @@ by that many points (``drain``: ability drain) for the encounter, capped at
 the score left; the loss accumulates as one untyped modifier per score and
 kind, and every derived value follows it. ``{op: "ability_heal"}`` heals it.
 A score at 0 (ABILITY_ZERO): Constitution 0 kills, any other score at 0
-leaves the creature helpless (D35E conditions "Ability Drained").
+leaves the creature helpless (D35E conditions "Ability Drained"). A target
+that takes no loss (ABILITY_IMMUNE: a construct, an undead, a nonability, a
+listed immunity) rolls nothing and logs why.
 
 Each scene plays two D35E bestiary Owlbears through ``roster.step`` and the
 kernel turn on one retained tape and compares logs and states.
@@ -31,6 +33,33 @@ WITHER = {"time": "main", "effects": [
      "save": "fort", "dc": 18, "half": True, "drain": True}]}
 MEND = {"time": "main", "effects": [
     {"op": "ability_heal", "ability": "all", "drain": True}]}
+# One rule, four losses: Strength damage, Wisdom damage, Wisdom drain and
+# Constitution drain behind a save.
+LEECH = {"time": "main", "effects": [
+    {"op": "ability_damage", "ability": "str", "value": "1d4", "target": "other"},
+    {"op": "ability_damage", "ability": "wis", "value": 1, "target": "other"},
+    {"op": "ability_damage", "ability": "wis", "value": 1, "target": "other", "drain": True},
+    {"op": "ability_damage", "ability": "con", "value": "1d4", "target": "other",
+     "save": "fort", "dc": 30, "drain": True}]}
+
+
+def typed(kind):
+    def change(card):
+        rename(card)
+        card["type"] = {"type": kind, "subtypes": []}
+    return change
+
+
+def mindless(card):
+    """No Constitution score, as the importers list a nonability."""
+    rename(card)
+    del card["attributes"]["con"]
+    card["omitted"] = list(card.get("omitted", [])) + ["no Con score (nonability)"]
+
+
+def warded(card):
+    rename(card)
+    card["effect_immunities"] = ["ability_drain"]
 
 
 def touching(card):
@@ -73,6 +102,30 @@ class Shape(unittest.TestCase):
         self.assertFalse(turn.helpless(1))
         turn.ability_loss(0, 1, {"op": "ability_heal", "ability": "all"}, 0)
         self.assertFalse([m for m in turn.u[1]["mods"] if m["group"].startswith("ability_")])
+
+    def test_immunity(self):
+        living = {"attributes": {}}
+        self.assertIsNone(a.loss_immunity(living, "str", False))
+        construct = {"type": {"type": "construct", "subtypes": []}}
+        undead = {"type": {"type": "undead", "subtypes": []}}
+        for k in a.ABILITIES:
+            for drain in (False, True):
+                self.assertEqual(a.loss_immunity(construct, k, drain), "construct")
+            self.assertEqual(a.loss_immunity(undead, k, True), "undead")
+            self.assertEqual(a.loss_immunity(undead, k, False),
+                             "undead" if k in ("str", "dex", "con") else None)
+        card = {"omitted": ["no Con score (nonability)"], "effect_immunities": ["ability_drain"]}
+        self.assertEqual(a.loss_immunity(card, "con", False), "nonability")
+        self.assertEqual(a.loss_immunity(card, "wis", True), "immune")
+        self.assertIsNone(a.loss_immunity(card, "wis", False))
+
+    def test_a_penalty_alone_never_leaves_a_score_at_zero(self):
+        state = scene(0, owlbear(), owlbear(change=rename))
+        turn = r.Turn(copy.deepcopy(state))
+        turn.u[1]["mods"].append(dict(stat="str", value=-99, group="curse.str", until="encounter",
+                                      expiry=0))
+        self.assertEqual(a.zero_scores(turn.c[1], turn.u[1]["mods"]), [])
+        self.assertFalse(turn.helpless(1))
 
     def test_constitution_zero_kills(self):
         state = scene(0, owlbear(), owlbear(change=rename))
@@ -131,6 +184,28 @@ class KernelAbilityDamage(unittest.TestCase):
                     dead += sum(1 for e in log["events"] if e.get("ability_zero") == "con")
         self.assertTrue(healed)
         self.assertTrue(dead)
+
+    def test_immune_targets_roll_nothing(self):
+        want = {
+            "construct": [("str", "construct"), ("wis", "construct"), ("wis", "construct"),
+                          ("con", "construct")],
+            "undead": [("str", "undead"), ("wis", None), ("wis", "undead"), ("con", "undead")],
+            "nonability": [("str", None), ("wis", None), ("wis", None), ("con", "nonability")],
+            "warded": [("str", None), ("wis", None), ("wis", "immune"), ("con", "immune")],
+            "animal": [("str", None), ("wis", None), ("wis", None), ("con", None)],
+        }
+        changes = {"construct": typed("construct"), "undead": typed("undead"),
+                   "nonability": mindless, "warded": warded, "animal": typed("animal")}
+        for name, change in changes.items():
+            with self.subTest(target=name):
+                plans = [{"main": "Leech"}, {}]
+                state = taped(scene(1, owlbear({"Leech": LEECH}), owlbear(change=change)), plans)
+                (_, log), _ = self.parity(state, plans)
+                seen = [(e["ability"], e.get("immune")) for e in log["events"]
+                        if e.get("effect") == "ability_damage"]
+                self.assertEqual(seen, want[name])
+                saves = [e for e in log["events"] if "save" in e]
+                self.assertEqual(len(saves), 1 if want[name][-1][1] is None else 0, log["events"])
 
     def test_on_hit_dexterity_damage(self):
         seen = []
