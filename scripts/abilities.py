@@ -839,7 +839,9 @@ def dex_ac_delta(card, mods, denied):
 # conditions.db:13): "Strength 0 falls to the ground and is helpless",
 # Dexterity 0 is paralyzed, Intelligence, Wisdom or Charisma 0 unconscious,
 # so each of those leaves the creature helpless (Turn.helpless); Constitution
-# 0 "is dead" (its HP drop to 0, Turn.sync_scores). A penalty alone (a
+# 0 "is dead" (its HP drop to 0, Turn.sync_scores). The log names the score
+# in the event's "stat" (an event's "ability" is the rule a unit used) and
+# marks the fall to 0 with an "ability_zero" event. A penalty alone (a
 # negative ``mod``) never does this: the 3.5 spells that impose one say the
 # score cannot drop below 1 (ray of enfeeblement, touch of idiocy, bestow
 # curse). A save halves the points rolled ("half"), rounding down.
@@ -888,6 +890,14 @@ def validate_ability_loss(e):
 
 def loss_group(k, drain):
     return ("ability_drain." if drain else "ability_damage.") + k
+
+
+def heals_loss(e, mods):
+    """Whether an ability_heal effect has a loss record to heal in ``mods``."""
+    names = ABILITIES if e["ability"] == "all" else (e["ability"],)
+    groups = {loss_group(k, drain) for k in names
+              for drain in ((False, True) if e.get("drain") else (False,))}
+    return any(m["group"] in groups for m in mods)
 
 
 def zero_scores(card, mods):
@@ -3735,7 +3745,10 @@ class Turn:
     def sync_scores(self, i):
         sync_con_hp(self.c[i], self.u[i], self.d[i])
         sync_tb_dr(self.c[i], self.u[i], self.d[i])
-        # ABILITY_ZERO: Constitution 0 kills.
+        self.constitution_zero(i)
+
+    def constitution_zero(self, i):
+        """ABILITY_ZERO: Constitution 0 kills."""
         if self.d[i].hp > 0 and "con" in zero_scores(self.c[i], self.u[i]["mods"]):
             self.d[i].hp = 0
             self.events.append(dict(actor=i, ability_zero="con", dead=True))
@@ -3758,12 +3771,21 @@ class Turn:
                                           expiry=expiry))
                 else:
                     record["value"] -= lost
-            event = dict(actor=i, target=j, effect="ability_damage", ability=k, value=lost,
-                         score=effective_score(self.c[j], u["mods"], k))
+            now = effective_score(self.c[j], u["mods"], k)
+            event = dict(actor=i, target=j, effect="ability_damage", stat=k, value=lost, score=now)
             if e.get("drain"):
                 event["drain"] = True
+            # Constitution moves hit points before the event, which shows them.
+            hp = self.d[j].hp
+            sync_con_hp(self.c[j], u, self.d[j])
+            sync_tb_dr(self.c[j], u, self.d[j])
+            if self.d[j].hp != hp:
+                event["hp"] = self.d[j].hp
             self.events.append(event)
-            self.sync_scores(j)
+            if lost and now <= 0 and k != "con":
+                # ABILITY_ZERO: helpless (Constitution 0 is constitution_zero's).
+                self.events.append(dict(actor=j, ability_zero=k, helpless=True))
+            self.constitution_zero(j)
             return
         left = value if "value" in e else None
         require(left is None or left >= 0, "negative ability healing")
@@ -3781,7 +3803,7 @@ class Turn:
                     left -= take
                 if record["value"] == 0:
                     u["mods"] = [m for m in u["mods"] if m is not record]
-        self.events.append(dict(actor=i, target=j, effect="ability_heal", ability=e["ability"],
+        self.events.append(dict(actor=i, target=j, effect="ability_heal", stat=e["ability"],
                                 value=healed))
         self.sync_scores(j)
 
@@ -4142,6 +4164,13 @@ class Turn:
             return self.reject("nothing spent")
         if when == "would_hit" and not self.window.get("would_hit"):
             return self.reject("no incoming hit")
+        if (not self.window.get("manual") and a["effects"]
+                and all(e["op"] == "ability_heal" for e in a["effects"])
+                and not any(heals_loss(e, u["mods"]) for e in a["effects"]
+                            if e.get("target", "self") == "self")):
+            # A rule that only heals ability damage, left to the fighter's
+            # own choice (an adaptive use), waits for damage it can heal.
+            return self.reject("no ability damage to heal")
         return True
 
     def begin_effects(self, i, name):
@@ -4529,8 +4558,11 @@ class Turn:
             # ABILITY_IMMUNE, before spell resistance and the save.
             why = loss_immunity(self.c[j], e["ability"], e.get("drain"))
             if why:
-                self.events.append(dict(actor=i, target=j, effect="ability_damage",
-                                        ability=e["ability"], immune=why))
+                event = dict(actor=i, target=j, effect="ability_damage", stat=e["ability"],
+                             immune=why)
+                if e.get("drain"):
+                    event["drain"] = True
+                self.events.append(event)
                 return
         if op != "profile" and ("only" in e or "except" in e or "by_type" in e):
             # The target's creature type, before spell resistance and the

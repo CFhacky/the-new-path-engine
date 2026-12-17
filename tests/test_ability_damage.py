@@ -43,6 +43,16 @@ LEECH = {"time": "main", "effects": [
      "save": "fort", "dc": 30, "drain": True}]}
 
 
+# A charged healing item as the item converter writes it: the fighter's own
+# choice (adaptive use), never without ability damage to heal.
+RESTORE = {"time": "main", "manual": True, "adaptive_use": True, "effects": [
+    {"op": "ability_heal", "ability": "str", "value": 4}]}
+
+
+def restoring(card):
+    card["abilities"] = {"Restore": RESTORE, **card["abilities"]}
+
+
 def typed(kind):
     def change(card):
         rename(card)
@@ -95,7 +105,8 @@ class Shape(unittest.TestCase):
         self.assertFalse(turn.helpless(1))
         turn.ability_loss(0, 1, {"op": "ability_damage", "ability": "str"}, 99)
         self.assertEqual(a.effective_score(turn.c[1], turn.u[1]["mods"], "str"), 0)
-        self.assertEqual(turn.events[-1]["value"], base - 7)
+        self.assertEqual(turn.events[-2]["value"], base - 7)
+        self.assertEqual(turn.events[-1], dict(actor=1, ability_zero="str", helpless=True))
         self.assertTrue(turn.helpless(1))
         turn.ability_loss(0, 1, {"op": "ability_heal", "ability": "str", "value": 5}, 5)
         self.assertEqual(a.effective_score(turn.c[1], turn.u[1]["mods"], "str"), 5)
@@ -201,11 +212,22 @@ class KernelAbilityDamage(unittest.TestCase):
                 plans = [{"main": "Leech"}, {}]
                 state = taped(scene(1, owlbear({"Leech": LEECH}), owlbear(change=change)), plans)
                 (_, log), _ = self.parity(state, plans)
-                seen = [(e["ability"], e.get("immune")) for e in log["events"]
+                seen = [(e["stat"], e.get("immune")) for e in log["events"]
                         if e.get("effect") == "ability_damage"]
                 self.assertEqual(seen, want[name])
                 saves = [e for e in log["events"] if "save" in e]
                 self.assertEqual(len(saves), 1 if want[name][-1][1] is None else 0, log["events"])
+
+    def test_a_fighter_heals_only_damage_it_has(self):
+        plans = [{}, {"main": "Sap"}, {}, {}]
+        state = scene(1, owlbear(change=restoring), owlbear({"Sap": SAP}, change=rename))
+        state["adaptive"] = [0]
+        logs = [log for _, log in self.parity(taped(state, plans), plans)]
+        used = [[e["ability"] for e in log["events"] if "ability" in e] for log in logs]
+        self.assertNotIn("Restore", used[0])
+        self.assertEqual(used[2], ["Restore"])
+        healed = [e["value"] for e in logs[2]["events"] if e.get("effect") == "ability_heal"]
+        self.assertEqual(healed, [4])
 
     def test_on_hit_dexterity_damage(self):
         seen = []
@@ -215,7 +237,7 @@ class KernelAbilityDamage(unittest.TestCase):
                 state = taped(scene(seed, owlbear(), owlbear(change=touching)), plans)
                 for _, log in self.parity(state, plans):
                     seen += [e for e in log["events"]
-                             if e.get("effect") == "ability_damage" and e["ability"] == "dex"]
+                             if e.get("effect") == "ability_damage" and e["stat"] == "dex"]
         self.assertTrue(seen)
         self.assertTrue(all(1 <= e["value"] <= 4 or e["score"] == 0 for e in seen), seen)
 

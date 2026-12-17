@@ -824,6 +824,19 @@ fn zero_scores(card: &Value, mods: &Value) -> Vec<&'static str> {
         .filter(|k| lost(k) && effective_score(card, mods, k).is_ok_and(|x| x <= 0))
         .collect()
 }
+/// abilities.heals_loss: whether an ability_heal effect has a loss record
+/// to heal in these modifiers.
+fn heals_loss(e: &Value, mods: &Value) -> bool {
+    let ability = e.get("ability").and_then(Value::as_str).unwrap_or("");
+    let drain = e.get("drain").is_some_and(truthy);
+    let names: Vec<&str> = if ability == "all" { ABILITIES.to_vec() } else { vec![ability] };
+    names.iter().any(|k| {
+        [false, true].iter().filter(|d| drain || !**d).any(|d| {
+            let group = loss_group(k, *d);
+            mods.as_array().is_some_and(|ms| ms.iter().any(|m| m["group"] == json!(group)))
+        })
+    })
+}
 /// abilities.loss_immunity (ABILITY_IMMUNE): why this card takes no damage
 /// (or drain) to score k, if it takes none.
 fn loss_immunity(card: &Value, k: &str, drain: bool) -> Option<&'static str> {
@@ -4604,12 +4617,15 @@ impl Turn {
     fn sync_scores(&mut self, k: usize) -> R<()> {
         self.sync_con_hp(k)?;
         self.sync_tb_dr(k)?;
-        // ABILITY_ZERO: Constitution 0 kills.
+        self.constitution_zero(k);
+        Ok(())
+    }
+    /// abilities.Turn.constitution_zero (ABILITY_ZERO): Constitution 0 kills.
+    fn constitution_zero(&mut self, k: usize) {
         if self.ni(k, "hp") > 0 && zero_scores(&self.sheets[k]["card"], &self.s["units"][k]["mods"]).contains(&"con") {
             self.set_nat(k, "hp", json!(0));
             self.event(json!({"actor": k, "ability_zero": "con", "dead": true}));
         }
-        Ok(())
     }
     /// abilities.Turn.ability_loss (ABILITY_DAMAGE): j loses value points of
     /// one score, at most the score left, or heals them.
@@ -4651,13 +4667,25 @@ impl Turn {
                 }
             }
             let now = effective_score(&self.sheets[j]["card"], &self.s["units"][j]["mods"], &ability)?;
-            let mut event = json!({"actor": i, "target": j, "effect": "ability_damage", "ability": ability,
+            let mut event = json!({"actor": i, "target": j, "effect": "ability_damage", "stat": ability,
                                    "value": lost, "score": now});
             if drain {
                 event["drain"] = json!(true);
             }
+            // Constitution moves hit points before the event, which shows them.
+            let hp = self.ni(j, "hp");
+            self.sync_con_hp(j)?;
+            self.sync_tb_dr(j)?;
+            if self.ni(j, "hp") != hp {
+                event["hp"] = json!(self.ni(j, "hp"));
+            }
             self.event(event);
-            return self.sync_scores(j);
+            if lost != 0 && now <= 0 && ability != "con" {
+                // ABILITY_ZERO: helpless (Constitution 0 is constitution_zero's).
+                self.event(json!({"actor": j, "ability_zero": ability, "helpless": true}));
+            }
+            self.constitution_zero(j);
+            return Ok(());
         }
         let all = ability == "all";
         if !all && !ABILITIES.contains(&ability.as_str()) {
@@ -4699,7 +4727,7 @@ impl Turn {
                 }
             }
         }
-        self.event(json!({"actor": i, "target": j, "effect": "ability_heal", "ability": ability, "value": healed}));
+        self.event(json!({"actor": i, "target": j, "effect": "ability_heal", "stat": ability, "value": healed}));
         self.sync_scores(j)
     }
     /// abilities.sync_tb_dr: a Toughness Bonus change moves DR.
@@ -8152,13 +8180,25 @@ impl Turn {
             return no("health threshold");
         }
         match rule.get("when").and_then(Value::as_str) {
-            Some("critical_hp") if self.ni(k, "hp") * 4 > self.ni(k, "max_hp") => no("above critical health"),
-            Some("first_turn") if self.s["units"][k]["turns"] != json!(1) => no("opening turn passed"),
-            Some("injured") if self.ni(k, "hp") >= self.ni(k, "max_hp") => no("uninjured"),
-            Some("spent") if self.s["units"][k]["spent"].as_array().is_some_and(Vec::is_empty) => no("nothing spent"),
-            Some("would_hit") if !wflag(self, "would_hit") => no("no incoming hit"),
-            _ => Ok(None),
+            Some("critical_hp") if self.ni(k, "hp") * 4 > self.ni(k, "max_hp") => return no("above critical health"),
+            Some("first_turn") if self.s["units"][k]["turns"] != json!(1) => return no("opening turn passed"),
+            Some("injured") if self.ni(k, "hp") >= self.ni(k, "max_hp") => return no("uninjured"),
+            Some("spent") if self.s["units"][k]["spent"].as_array().is_some_and(Vec::is_empty) => return no("nothing spent"),
+            Some("would_hit") if !wflag(self, "would_hit") => return no("no incoming hit"),
+            _ => {}
         }
+        // abilities.Turn.eligible: a rule that only heals ability damage,
+        // left to the fighter's own choice, waits for damage it can heal.
+        let rule = self.rule(k, name);
+        let effects: &[Value] = rule["effects"].as_array().map_or(&[], Vec::as_slice);
+        if !manual && !effects.is_empty() && effects.iter().all(|e| e["op"] == "ability_heal") {
+            let mods = &self.s["units"][k]["mods"];
+            let own = |e: &&Value| e.get("target").and_then(Value::as_str).unwrap_or("self") == "self";
+            if !effects.iter().filter(own).any(|e| heals_loss(e, mods)) {
+                return no("no ability damage to heal");
+            }
+        }
+        Ok(None)
     }
 
     /// tactics.select: deterministic priorities from the actor's state and
@@ -9671,8 +9711,12 @@ impl Turn {
             let ability = e.get("ability").and_then(Value::as_str).unwrap_or("");
             let drain = e.get("drain").is_some_and(truthy);
             if let Some(why) = loss_immunity(&self.sheets[j]["card"], ability, drain) {
-                self.event(json!({"actor": i, "target": j, "effect": "ability_damage", "ability": ability,
-                                  "immune": why}));
+                let mut event = json!({"actor": i, "target": j, "effect": "ability_damage", "stat": ability,
+                                       "immune": why});
+                if drain {
+                    event["drain"] = json!(true);
+                }
+                self.event(event);
                 return Ok(());
             }
         }
