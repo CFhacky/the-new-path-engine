@@ -2194,6 +2194,35 @@
   },
   "sha256": "c0df5e008ae06dc032904018bb98e275faeb2beb2a802b56679325221c601384"
  },
+ "mystery|Tome of Magic (Shadow Magic)|Bolster": {
+  "omits": [
+   "creature touched: the rule bolsters the caster"
+  ],
+  "params": [
+   "hd",
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "mystery": 1
+   },
+   "effects": [
+    {
+     "group": "bolster.temp_hp",
+     "op": "mod",
+     "stat": "temp_hp",
+     "turns": "{100*level}",
+     "until": "end",
+     "value": "{min(5*hd,75)}"
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "3ef2f2a51717122bd13c065a766aec7005058ce07277ea620d4c9c35c629494a",
+  "spell_level": 4
+ },
  "mystery|Tome of Magic (Shadow Magic)|Caul of Shadow": {
   "params": [
    "level"
@@ -4795,6 +4824,34 @@
    "psychokinesis"
   ]
  },
+ "power|Expanded Psionics Handbook|Vigor": {
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "vigor.temp_hp",
+     "op": "mod",
+     "stat": "temp_hp",
+     "turns": "{10*level}",
+     "until": "end",
+     "value": 5
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "bf9ca6f33b8c4c6ffc6a53187a02d951610ad8fb8d2d9e4d438fd307756d11d4",
+  "spell_level": 1,
+  "tags": [
+   "psychometabolism"
+  ]
+ },
  "soulmeld|Magic of Incarnum|Armguards of Disruption": {
   "params": [
    "essentia"
@@ -5121,6 +5178,41 @@
   },
   "sha256": "4fcc6650b14b4d49ef01e17d765f60ea591e96d7706e53c09d9fa9d2c71906e4",
   "spell_level": 3
+ },
+ "utterance|Tome of Magic (Truename Magic)|Magic Contraction": {
+  "omits": [
+   "spoken on another creature: the rule protects the speaker",
+   "reverse: Empower Spell on the target's spells for 5 rounds"
+  ],
+  "params": [
+   "level",
+   "truespeak"
+  ],
+  "rule": {
+   "cooldown": 5,
+   "effects": [
+    {
+     "dc": "{15+2*level}",
+     "effects": [
+      {
+       "group": "magic_contraction.sr",
+       "op": "mod",
+       "stat": "sr",
+       "turns": 5,
+       "until": "end",
+       "value": "{11+level}"
+      }
+     ],
+     "modifier": "{truespeak}",
+     "op": "check"
+    }
+   ],
+   "manual": true,
+   "provokes": "use spell-like ability",
+   "time": "main"
+  },
+  "sha256": "120c8f0e54baa3854b490177459d160d923ebcfad4e757519be6b43aab73a926",
+  "spell_level": 4
  },
  "utterance|Tome of Magic (Truename Magic)|Mystic Rampart": {
   "omits": [

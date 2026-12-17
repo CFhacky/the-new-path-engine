@@ -64,7 +64,7 @@ fn extra(op: &str) -> &'static [&'static str] {
             "damage_kind", "cutting_wound", "nonlethal_packets", "point_blank", "shoot_into_melee", "precise_shot", "deflectable",
             "ranged", "paid_slot", "extra_slots", "deceptive", "check_bonus", "nightmare", "scale", "fury",
             "on_hit", "touch", "confirm", "once", "requires_limb", "pen", "primitive", "primitive_pen_only", "drop_lowest", "proven", "stun_test", "snare", "overcomes",
-            "enhancement", "armor_divisor", "aligned_dice", "extra_dice",
+            "enhancement", "armor_divisor", "aligned_dice", "extra_dice", "drain_temp_hp",
         ],
         "check" => &["modifier", "effects"],
         "test" => &["stat", "modifier", "kind", "dos", "effects", "fail", "degrees", "fail_degrees", "opposed", "fail_on"],
@@ -828,6 +828,21 @@ fn profile(e: &J, pools: &J, depth: usize) -> R<()> {
         require(matches!(cutting, J::Bool(true)) && !e.has("damage_kind") && !e.has("ray_cl"),
             "cutting wounds require a physical weapon packet")?;
     }
+    if let Some(drain) = e.get("drain_temp_hp") {
+        // abilities DRAIN_TEMP_HP.
+        let J::Obj(pairs) = drain else {
+            return Err(Stop::Error("invalid temporary hit point drain".into()));
+        };
+        require(
+            pairs.iter().all(|(k, _)| matches!(k.as_str(), "turns" | "group" | "over"))
+                && drain.get("group").and_then(J::as_str).is_some_and(|g| !g.trim().is_empty()),
+            "invalid temporary hit point drain",
+        )?;
+        integer(idx(drain, "turns")?, 1, BIG)?;
+        if let Some(over) = drain.get("over") {
+            integer(over, 0, BIG)?;
+        }
+    }
     if let Some(v) = e.get("ray_cl") {
         integer(v, 1, BIG)?;
         require(truthy(e, "touch") && !truthy(e, "deflectable"), "a spell's SR check needs a touch attack")?;
@@ -1153,8 +1168,13 @@ pub(super) fn validate_effect(e: &J, pools: &J, depth: usize) -> R<()> {
             integer(idx(e, "value")?, 0, BIG)?;
             require(!truthy(e, "half"), "a score replacement cannot be halved")?;
         }
-        if stat == "dr" || stat == "sr" {
+        if stat == "dr" {
             integer(idx(e, "value")?, 0, BIG)?;
+        }
+        if stat == "sr" {
+            let v = idx(e, "value")?;
+            integer(v, -BIG, BIG)?;
+            require(v.py_int() != Some(0), "a spell resistance modifier grants or lowers SR")?;
         }
         if stat == "temp_hp" {
             let v = idx(e, "value")?;

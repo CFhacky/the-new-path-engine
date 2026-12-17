@@ -28,7 +28,6 @@ G_INFO = "needs primitive: divination or information"
 G_FEAR = "needs primitive: fear (frightened, panicked, fleeing)"
 G_CONTINUING = "needs primitive: damage over time on every creature in an area"
 G_ENERGY_RES = "needs primitive: energy resistance or immunity as an effect"
-G_TEMP_HP = "needs primitive: temporary hit points"
 G_INCOMPLETE = "source: the row's text is incomplete for the mechanic"
 G_STAT = "needs primitive: ability score change"
 G_HD = "needs primitive: Hit Dice limit on the target"
@@ -389,7 +388,7 @@ P = {
     "Stygian Disruption": gap("needs primitive: destroying undead struck by the weapon on a failed Will save (as disruption)"),
     "Stygian Dominion": gap("needs primitive: possessing a mindless undead creature's body"),
     "Stygian Ray": gap("needs primitive: negative levels (1d4 for 1 round on a ranged touch attack, stunned 1 round if they equal its Hit Dice)"),
-    "Stygian Touch": gap("needs primitive: negative levels (one per touch, Fortitude negates) and temporary hit points"),
+    "Stygian Touch": gap("needs primitive: negative levels (one per touch, Fortitude negates; 5 temporary hit points to the manifester for each one bestowed)"),
     "Stygian Veil": gap("needs primitive: immunities as an effect (undead traits: mind-affecting effects, poison, paralysis, stunning, critical hits, Fortitude effects)"),
     "Stygian Weapon": gap("needs primitive: negative levels (a stygian ray on the next melee hit this round)"),
     "Suggestion, Implanted": gap("needs primitive: a suggestion with a delayed trigger (as suggestion, Will negates)"),
@@ -424,7 +423,8 @@ P = {
     "Ubiquitous Vision": gap(G_SENSES),
     "Urban Strider": gap(G_SENSES),
     "Urge Extermination": gap(G_DEATH),
-    "Vigor": gap(G_TEMP_HP),
+    # abilities TEMP_HP: one pool; a second manifestation replaces the first.
+    "Vigor": pw(1, mod("temp_hp", 5, turns=ML, until="end", group="vigor.temp_hp")),
     "Wall of Ectoplasm": gap(G_TRAMPLE),
     "Zone Of Alertness": gap(G_ALLY),
     "Adrenaline Boost": gap(G_STAT),

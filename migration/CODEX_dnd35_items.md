@@ -28,6 +28,16 @@ sha256 of each row's full text. It does not hold the text itself.
   converters already compile is cast at the staff's caster level. It uses
   that level's DC and pays from a 50-charge pool.
 
+- **Spell resistance and temporary hit points**: a worn item that grants
+  spell resistance (Mantle of Spell Resistance, SR 21) is an `sr` modifier
+  from the start of the encounter; a creature's highest spell resistance
+  applies. A Shattermantle weapon lowers the struck creature's spell
+  resistance by 2 for a round, and repeated hits add up. Items that give
+  temporary hit points (Amulet of Tears, Heartening armor, Elixir of
+  Adamantine Blood) create a `temp_hp` pool that damage comes off first; two
+  pools do not add. Try
+  `python scripts/importers/codex_dnd35_items.py fight hobgoblin --item "Amulet Of Tears" vs owlbear --seed 3`.
+
 Each item's receipt lists the parts the engine cannot run yet. Examples are
 bane, holy and unholy, conditions inflicted on a critical hit, materials, and attacks of
 opportunity from staff casting. These parts are left out and are never
@@ -98,16 +108,16 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 459 | 74 | 916 |
-| epic_item | 130 | 9 | 12 | 109 |
+| magic_item | 1449 | 466 | 74 | 909 |
+| epic_item | 130 | 10 | 12 | 108 |
 
 | Rule kind | Rows |
 |---|---:|
 | weapon | 219 |
-| worn | 96 |
-| activated | 78 |
-| property | 31 |
-| spell | 26 |
+| worn | 98 |
+| activated | 82 |
+| property | 32 |
+| spell | 27 |
 | metamagic | 18 |
 | staff | 17 |
 
@@ -122,7 +132,6 @@ be identical on the Python reference and the Rust kernel. With
 | needs primitive: damage to a creature that strikes the wearer | 18 |
 | source: full text unreadable (OCR) | 17 |
 | needs review: line wording (keyword triage) | 14 |
-| needs primitive: spell resistance modifier | 13 |
 | no combat effect: utility | 10 |
 | needs primitive: ability score modifier | 9 |
 | needs primitive: modifier limited by target type or alignment | 8 |
@@ -132,6 +141,7 @@ be identical on the Python reference and the Rust kernel. With
 | needs primitive: wall (persistent area of effect) | 5 |
 | needs primitive: caster level modifier | 5 |
 | needs primitive: essentia investment | 5 |
+| source: the Codex scan and the alternate ELH scans garble the row | 4 |
 | no combat effect: divination | 4 |
 | no combat effect: a vehicle's movement | 4 |
 | source: staff caster level unreadable | 4 |

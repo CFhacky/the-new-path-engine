@@ -385,7 +385,7 @@ const PROFILE_KEYS: &[&str] = &[
     "best_pair", "deceptive", "bypass_electric", "check_bonus", "close_range", "confirm", "contact", "declare",
     "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "precision_when", "primary",
     "requires_limb", "riders", "crit_riders", "aligned_dice", "extra_dice", "scale", "paid_slot", "on_hit", "once", "deflectable",
-    "only", "except", "by_type", "spell",
+    "only", "except", "by_type", "spell", "drain_temp_hp",
     "op",
     "accuracy",
     "dice",
@@ -2377,6 +2377,9 @@ struct Turn {
     entered_areas: Vec<(usize, usize)>,
     /// HP lost by a caster while a summoning is under way (roster Body.watch).
     watch: Vec<Option<Vec<i64>>>,
+    /// What temporary hit points took of the packet being applied to a
+    /// watched caster (roster Body "carry").
+    carry: Vec<i64>,
     /// The `summons` keys in the reference's mapping order (key_order
     /// "summons"; roster.start's actor order when the caller names none).
     summon_keys: Vec<String>,
@@ -3083,6 +3086,7 @@ impl Turn {
             purge_selection: None,
             flanking_pair: None,
             watch,
+            carry: vec![0; n],
             summon_keys,
             summon_rules,
             senses,
@@ -3779,6 +3783,17 @@ impl Turn {
             if let Some(k) = e.keys().find(|k| !PROFILE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("profile key {k} on {name}"));
             }
+            // abilities.validate DRAIN_TEMP_HP.
+            if !e.get("drain_temp_hp").map_or(true, |d| {
+                d.as_object().is_some_and(|m| {
+                    m.keys().all(|k| matches!(k.as_str(), "turns" | "group" | "over"))
+                        && m.get("group").and_then(Value::as_str).is_some_and(|g| !g.trim().is_empty())
+                        && m.get("turns").is_some_and(|v| is_int(v) && v.as_i64().is_some_and(|v| v >= 1))
+                        && m.get("over").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| v >= 0))
+                })
+            }) {
+                return unsupported(format!("temporary hit point drain on {name}"));
+            }
             // abilities.validate DR_BYPASS profile fields.
             if !e.get("overcomes").map_or(true, |o| {
                 o.as_array().is_some_and(|l| {
@@ -4254,9 +4269,10 @@ impl Turn {
     fn set_nat(&mut self, k: usize, f: &str, v: Value) {
         if f == "hp" {
             let (old, new) = (self.ni(k, "hp"), v.as_i64().unwrap_or(0));
+            let carried = std::mem::take(&mut self.carry[k]);
             if let Some(w) = self.watch[k].as_mut() {
-                if new < old {
-                    w.push(old - new);
+                if old - new + carried > 0 {
+                    w.push(old - new + carried);
                 }
             }
         }
@@ -4448,26 +4464,30 @@ impl Turn {
             .filter_map(|m| m["value"].as_i64())
             .max().unwrap_or(0)
     }
-    /// abilities.Turn.sr (SR_MOD): k's spell resistance, its card's raised
-    /// to its highest "sr" modifier.
+    /// abilities.Turn.sr (SR_MOD): k's spell resistance, the highest of its
+    /// card's and its positive "sr" modifiers, less its negative ones, never
+    /// below 0.
     fn sr(&self, k: usize) -> Value {
         let card = self.sheets[k]["card"].get("sr").cloned().unwrap_or(json!(0));
-        let best = self.s["units"][k]["mods"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .filter(|m| m["stat"] == "sr")
-            .filter_map(|m| m["value"].as_i64())
-            .max();
-        match (card.as_i64(), best) {
-            (Some(c), Some(b)) => json!(c.max(b)),
-            _ => card,
+        let Some(mut best) = card.as_i64() else {
+            return card;
+        };
+        let mut lowered = 0;
+        for m in self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == "sr") {
+            let value = m["value"].as_i64().unwrap_or(0);
+            if value > 0 {
+                best = best.max(value);
+            } else {
+                lowered += value;
+            }
         }
+        json!(0.max(best + lowered))
     }
     /// abilities.Turn.absorb (TEMP_HP): lethal damage to j less what its
     /// temporary hit points take: up to its highest "temp_hp" pool, taken off
     /// every pool; a spent pool is removed and the points absorbed are an
-    /// event.
+    /// event. A casting under way, and a watched caster's next hit point
+    /// change (roster.Turn.absorb), count them as damage dealt.
     fn absorb(&mut self, j: usize, amount: i64) -> i64 {
         let Some(mods) = self.s["units"][j]["mods"].as_array_mut() else {
             return amount;
@@ -4481,6 +4501,12 @@ impl Turn {
         if absorbed != 0 {
             mods.retain(|m| m["stat"] != "temp_hp" || m["value"].as_i64().unwrap_or(0) > 0);
             self.event(json!({"actor": j, "temp_hp_absorbed": absorbed}));
+            if let Some(hp) = self.s["units"][j].get("casting").and_then(|c| c["hp"].as_i64()) {
+                self.s["units"][j]["casting"]["hp"] = json!(hp + absorbed);
+            }
+            if self.watch[j].is_some() {
+                self.carry[j] = absorbed;
+            }
         }
         amount - absorbed
     }
@@ -9587,7 +9613,7 @@ impl Turn {
                 let known = json!({
                     "resistance": card.get("resistance").cloned().unwrap_or_else(|| json!({})),
                     "immunities": card.get("effect_immunities").cloned().unwrap_or_else(|| json!([])),
-                    "sr": card.get("sr").cloned().unwrap_or(json!(0)),
+                    "sr": self.sr(j),
                     "critical": self.nb(j, "critical_immune") || truthy(&self.form(j)["critical_immune"]),
                     "sovereignty": self.mod_sum(j, "sovereignty") != 0,
                 });
@@ -10036,7 +10062,10 @@ impl Turn {
                 }
                 if !e.get("stack").is_some_and(truthy) {
                     let mods = self.s["units"][j]["mods"].as_array().cloned().unwrap_or_default();
-                    let kept: Vec<Value> = mods.into_iter().filter(|m| m["group"] != group).collect();
+                    // TEMP_HP: pools overlap, so a larger pool of the group stays.
+                    let pool = (op == "mod" && stat == "temp_hp").then_some(value);
+                    let larger = |m: &Value| pool.is_some_and(|v| m["stat"] == "temp_hp" && m["value"].as_i64().is_some_and(|x| x > v));
+                    let kept: Vec<Value> = mods.into_iter().filter(|m| m["group"] != group || larger(m)).collect();
                     self.s["units"][j]["mods"] = Value::Array(kept);
                 }
                 if op == "mod" {
@@ -10877,6 +10906,7 @@ impl Turn {
     #[allow(clippy::too_many_arguments)]
     fn swing(&mut self, i: usize, j: usize, e: &Value, slot: usize, delta: i64, opportunity: bool, applied: &mut bool) -> R<bool> {
         let truthy = |v: Option<&Value>| v.is_some_and(crate::turn::truthy);
+        let hp_before = self.ni(j, "hp");
         let ranged = e.get("ranged") == Some(&json!(true));
         let amount = match e.get("_cleave_exchange") {
             Some(x) => x.as_i64().unwrap_or(0),
@@ -11787,6 +11817,7 @@ impl Turn {
             let damage = x["damage_dealt"].as_i64().unwrap_or(0) + fury_damage;
             self.necrotic_boon_maximum(j, damage, &mut x);
         }
+        let hp_lost = hp_before - self.ni(j, "hp");
         self.survive(j)?;
         for (field, old, now) in was {
             if old != now {
@@ -11854,6 +11885,18 @@ impl Turn {
         if damaging {
             let score = self.s["score"][i].as_i64().unwrap_or(0);
             self.s["score"][i] = json!(score + 1);
+            // abilities DRAIN_TEMP_HP: the hit points this strike took.
+            if let Some(drain) = e.get("drain_temp_hp") {
+                let gained = match drain.get("over").and_then(Value::as_i64) {
+                    Some(over) => hp_lost.min(hp_before + over),
+                    None => hp_lost,
+                };
+                if gained > 0 {
+                    let pool = json!({"op": "mod", "stat": "temp_hp", "value": gained, "group": drain["group"],
+                                      "until": "end", "turns": drain["turns"]});
+                    self.effect(i, &pool)?;
+                }
+            }
             if self.ni(j, "hp") <= 0 && !self.done() && self.after_drop(i, j, e, bonus, exchange, opportunity)? {
                 set_reason(self, json!("target dropped before save"));
                 return Ok(false);

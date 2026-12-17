@@ -165,6 +165,16 @@ Active Almanac weapon boons carry typed damage, bounded duration, the source act
 | `check_effects` | `weapon boon effect` | 1 | no |
 | `check_unit` | `weapon boon record` | 1 | no |
 
+### temporary-hit-point-drain
+
+Scope: **input guard**.
+
+abilities.validate checks a profile's drain_temp_hp record (DRAIN_TEMP_HP: turns, group and optional over) when the sheet compiles (tests/test_sr_temp_hp.py); the kernel refuses a record the reference never accepts.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `temporary hit point drain on {name}` | 1 | no |
+
 ### permanent-hit-point-loss
 
 Scope: **input guard**.
@@ -886,9 +896,9 @@ The translated weapon blast validator requires a target-centered positive radius
 
 ## Totals
 
-Sites: 333.
+Sites: 334.
 
 - M2 explicit refusal: 16
-- input guard: 301
+- input guard: 302
 - per value: 5
 - reference failure: 11

@@ -215,6 +215,15 @@ that applies only to ranged attacks, one that applies only against a
 designated foe or condition (flanking, charging, favored enemy), hit point and
 initiative modifiers, damage reduction, and a psionic focus state.
 
+### Temporary hit points
+
+Divine Vigor (a turn or rebuke undead attempt as a standard action: +10 feet
+of speed and 2 temporary hit points per character level for Charisma modifier
+minutes) and Azure Toughness (once a day, 3 temporary hit points per point of
+essentia invested, for 24 hours) are `temp_hp` pools (abilities.py
+`TEMP_HP`): damage comes off the pool first and two pools do not add.
+Improved Spell Resistance has no text in the export and stays a source gap.
+
 ## Using a feat
 
 Feats are never bound automatically. A sheet opts in:

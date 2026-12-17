@@ -95,6 +95,12 @@
    "reference": "Active Almanac weapon boons carry typed damage, bounded duration, the source action, and a resolved physical weapon identity. Both engines constrain the effect and validate the saved state. The source action must cast the boon directly."
   },
   {
+   "id": "temporary-hit-point-drain",
+   "match": "^temporary hit point drain on \\{name\\}$",
+   "scope": "input guard",
+   "reference": "abilities.validate checks a profile's drain_temp_hp record (DRAIN_TEMP_HP: turns, group and optional over) when the sheet compiles (tests/test_sr_temp_hp.py); the kernel refuses a record the reference never accepts."
+  },
+  {
    "id": "permanent-hit-point-loss",
    "match": "^invalid permanent HP loss$",
    "scope": "input guard",

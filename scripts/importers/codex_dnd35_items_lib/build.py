@@ -324,7 +324,7 @@ TRIAGE = [
     (r"against (?:any )?(?:evil|good|lawful|chaotic|undead|living|outsider|dragon|aberration|giant|elf|orc|plant)", "needs primitive: modifier limited by target type or alignment"),
     (r"enhancement bonus to (?:your )?(?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)", "needs primitive: ability score modifier"),
     (r"damage reduction|DR \d", "needs primitive: damage reduction modifier"),
-    (r"spell resistance|\bSR \d", "needs primitive: spell resistance modifier"),
+    (r"spell resistance|\bSR \d", "needs review: spell resistance wording (keyword triage)"),
     (r"resistance to (?:acid|cold|electricity|fire|sonic)|energy resistance|resist energy", "needs primitive: energy resistance modifier"),
     (r"strikes you|struck by|that hits you|hit by an? ", "needs primitive: damage to a creature that strikes the wearer"),
     (r"\bline\b", "needs review: line wording (keyword triage)"),

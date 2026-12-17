@@ -83,15 +83,34 @@ A mass buff whose row only says it "functions like" a single-target spell
 the base spell's own row and applies them to the caster, one of its subjects;
 the other subjects are listed under `omitted`.
 
+Spell resistance and temporary hit points (abilities.py `SR_MOD`, `TEMP_HP`,
+`DRAIN_TEMP_HP`): a spell that grants spell resistance (Spell Resistance and
+its mass version) is an `sr` modifier, and the highest spell resistance a
+creature has applies. Spell Vulnerability is a negative `sr` modifier on the
+target. A melee touch spell that allows spell resistance (Shocking Grasp,
+Combust, Vampiric Touch) rolls the caster level check after the touch hits.
+Temporary hit points (False Life, Aid, Mass, Righteous Fury) are a `temp_hp`
+pool: damage comes off the pool first, and two pools do not add (the larger
+one holds). Vampiric Touch gives the caster a pool equal to the hit points
+its touch took, at most the target's hit points + 10, for 1 hour. Try it:
+
+    python fight.py codex-spell-shocking-grasp vs codex-spell-spell-resistance --seed 1
+    python fight.py codex-spell-vampiric-touch vs owlbear --seed 1
+
+Still gaps: spell resistance against one alignment's spells only (the Mantle
+of Chaos, Evil, Good and Law), a bonus on the caster level check against
+spell resistance (True Casting, Assay Spell Resistance), and spells whose
+several effects share one spell resistance roll.
+
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1753 | 160 | 1593 |
+| spell | 1753 | 170 | 1583 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
-| buff | 139 |
+| buff | 153 |
 | summon | 32 |
 | area | 10 |
 | ray | 7 |
@@ -100,7 +119,8 @@ the other subjects are listed under `omitted`.
 | heal | 6 |
 | energy burst | 6 |
 | energy line | 5 |
-| debuff | 4 |
+| debuff | 5 |
+| melee touch | 3 |
 | cancel | 1 |
 | dot | 1 |
 
@@ -114,7 +134,6 @@ the other subjects are listed under `omitted`.
 | needs primitive: teleport | 37 |
 | needs primitive: dispel magic | 34 |
 | needs primitive: ability damage | 32 |
-| needs primitive: spell resistance grant | 28 |
 | needs primitive: death effect | 26 |
 | needs primitive: blinded condition | 25 |
 | needs primitive: polymorph | 24 |
@@ -127,8 +146,9 @@ the other subjects are listed under `omitted`.
 | needs primitive: fear conditions | 16 |
 | needs primitive: healing another creature | 15 |
 | no combat effect: skill or ability check modifier | 15 |
-| needs primitive: spell resistance on a melee touch attack | 15 |
 | needs primitive: negative energy damage (heals undead) | 13 |
 | needs primitive: conjured force effect attacking separately | 12 |
 | needs primitive: poison and disease | 12 |
+| needs primitive: paralyzed condition | 12 |
+| source: casting time missing | 12 |
 <!-- end generated -->

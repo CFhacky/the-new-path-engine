@@ -22,8 +22,12 @@ class Body(a.f.Defender):
         return super().__getattribute__(k)
 
     def __setattr__(self, k, v):
-        if k == "hp" and "watch" in vars(self) and v < self.hp:
-            self.watch.append(self.hp - v)
+        if k == "hp" and "watch" in vars(self):
+            # "carry": what temporary hit points took of this packet
+            # (Turn.absorb); it is damage dealt all the same.
+            lost = self.hp - v + vars(self).pop("carry", 0)
+            if lost > 0:
+                self.watch.append(lost)
         if k in ("hp", "nonlethal") and "track" in vars(self):
             self.track[int(k == "nonlethal")] = v
         else:
@@ -518,6 +522,14 @@ class Turn(a.Turn):
             self.round = self.timeline["round"]
             self.i = self.ids.index(self.timeline["pending"][0])
         self.watch_castings()
+
+    def absorb(self, j, amount):
+        """abilities.Turn.absorb; what the temporary hit points take rides
+        with the packet's hit point loss into a watched caster's damage."""
+        left = super().absorb(j, amount)
+        if left != amount and "watch" in vars(self.d[j]):
+            self.d[j].carry = amount - left
+        return left
 
     def watch_castings(self):
         for key, record in self.s.get("summons", {}).items():

@@ -157,7 +157,7 @@
  "epic_spell|Epic Level Handbook|Greater Spell Resistance": {
   "sha256": "cde8a3914638377f35079ed02b8bbbe8d333735a06e22dba1cd70fabce200eab",
   "spell_level": 10,
-  "gap": "needs primitive: epic spellcasting (Spellcraft DC 45); ritual casting; spell resistance 35 granted"
+  "gap": "needs primitive: epic spellcasting (Spellcraft DC 45); ritual casting"
  },
  "epic_spell|Epic Level Handbook|Hellball": {
   "sha256": "b1610fece70c3aeedeb62fa8913c268b92357e61b91f4c7cdc79c70f3e480dfb",
@@ -964,7 +964,7 @@
  "spell|Complete Mage|Aspect Of The Icy Hunter": {
   "sha256": "2f4d2e29fe7d748f53a73e434a8682eedf098cb7f00188fa46ea5438a0c444b8",
   "spell_level": 4,
-  "gap": "needs primitive: polymorph into a winter wolf; temporary hit points",
+  "gap": "needs primitive: polymorph into a winter wolf",
   "tags": [
    "transmutation"
   ]
@@ -1529,7 +1529,7 @@
  "spell|Complete Mage|Heart Of Earth": {
   "sha256": "da330ae74f5651f3419d0ad82cdee54c424c67369a66e34da529a1bdf9494d30",
   "spell_level": 4,
-  "gap": "needs primitive: temporary hit points; stoneskin DR that ends after absorbing a damage total",
+  "gap": "needs primitive: stoneskin DR that ends after absorbing a damage total (activated as a swift action; with temporary hit points and +8 against bull rush, overrun and trip)",
   "tags": [
    "transmutation",
    "earth"
@@ -2322,7 +2322,7 @@
  "spell|Complete Mage|Transcend Mortality": {
   "sha256": "e170d69d86fef6ed10a6795b8c51adf7ad8e7eac911972eebc4c292fa00b1740",
   "spell_level": 9,
-  "gap": "needs primitive: death when the spell ends (with SR grant and immunities)",
+  "gap": "needs primitive: death when the spell ends (with DR 30/epic, SR, energy resistance 50 and immunities)",
   "tags": [
    "transmutation"
   ]
@@ -2663,7 +2663,7 @@
  "spell|Dragon Magic|Aspect Of The Chromatic Dragon": {
   "sha256": "725977c5d2138fc6480b2a5e1a439c8be4a4d80e7054c6c21f1278ded6d6ffb7",
   "spell_level": 8,
-  "gap": "needs primitive: polymorph into an aspect of Tiamat; temporary hit points",
+  "gap": "needs primitive: polymorph into an aspect of Tiamat",
   "tags": [
    "transmutation",
    "evil"
@@ -2672,7 +2672,7 @@
  "spell|Dragon Magic|Aspect Of The Platinum Dragon": {
   "sha256": "fd393bc4ca5fc331054a1cd55b306294d60727097c3717c30effd1a3ce5608f6",
   "spell_level": 7,
-  "gap": "needs primitive: polymorph into an aspect of Bahamut; temporary hit points",
+  "gap": "needs primitive: polymorph into an aspect of Bahamut",
   "tags": [
    "transmutation",
    "good"
@@ -9824,9 +9824,51 @@
  "spell|SRD 3.5|Vampiric Touch": {
   "sha256": "15942d1c0d74eae430bc9a666417a87c7075eff3851e4f79801e335fcafa7691",
   "spell_level": 3,
-  "gap": "needs primitive: temporary hit points equal to the damage dealt",
   "tags": [
    "necromancy"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 2,
+         "max": 10
+        }
+       },
+       "d": 6
+      }
+     },
+     "fury": false,
+     "touch": true,
+     "ray_cl": "$level",
+     "except": {
+      "types": [
+       "construct",
+       "undead"
+      ]
+     },
+     "drain_temp_hp": {
+      "turns": 600,
+      "over": 10,
+      "group": "codex.vampiric_touch.temp_hp"
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "attack"
   ]
  },
  "spell|SRD 3.5|Veil": {
@@ -10200,11 +10242,68 @@
  "spell|Spell Compendium|Aid, Mass": {
   "sha256": "e2ddf1b49ef3871a2628c5350ae23101ad3e16cbeb26263a0f75e8ac753693a6",
   "spell_level": 3,
-  "gap": "source: the text defers to aid (PH 196) for its other effects and duration",
   "tags": [
    "enchantment",
    "compulsion",
    "mind_affecting"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "accuracy",
+     "value": 1,
+     "group": "codex.aid.accuracy",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "bonus": "morale"
+    },
+    {
+     "op": "mod",
+     "stat": "temp_hp",
+     "value": {
+      "$dice": {
+       "n": 1,
+       "d": 8,
+       "plus": {
+        "$per": {
+         "per": 1,
+         "every": 1,
+         "max": 15
+        }
+       }
+      }
+     },
+     "group": "codex.aid.temp_hp",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "casting time, components and duration are aid's (the text defers to it: PH 196, SRD 3.5 Aid)",
+   "+1 morale bonus on saves against fear effects",
+   "one or more creatures: the rule aids the caster"
   ]
  },
  "spell|Spell Compendium|Aiming At The Target": {
@@ -18357,13 +18456,7 @@
      },
      "group": "codex.righteous_fury.hp",
      "until": "end",
-     "turns": {
-      "$turns": {
-       "per": 1,
-       "every": 1,
-       "unit": 10
-      }
-     }
+     "turns": 600
     },
     {
      "op": "mod",
@@ -18472,7 +18565,7 @@
  "spell|Spell Compendium|Ruin Delver’S Fortune": {
   "sha256": "1dc31759065154d3aa812074ec2c42a5f955b9abee8baf697d4c8cc21fbc00e5",
   "spell_level": 4,
-  "gap": "needs primitive: save bonus equal to the caster's Charisma modifier; temporary hit points",
+  "gap": "needs primitive: a cast parameter for the caster's Charisma modifier (luck bonus on one save, or 4d8 + Cha temporary hit points), one benefit chosen per casting; a 1d4-round duration; an immediate action casting",
   "tags": [
    "transmutation"
   ]
@@ -19637,9 +19730,48 @@
  "spell|Spell Compendium|Spell Vulnerability": {
   "sha256": "517160ad0b4ffa5193a0138821444622d5e7e0c604232483bb93a529767b2abf",
   "spell_level": 3,
-  "gap": "needs primitive: spell resistance penalty",
   "tags": [
    "transmutation"
+  ],
+  "cast_rounds": 1,
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "sr",
+     "value": {
+      "$per": {
+       "per": -1,
+       "every": 1,
+       "min": -15
+      }
+     },
+     "group": "codex.spell_vulnerability.sr",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "target": "other",
+     "save": "fort",
+     "dc": "$dc"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
+  "omitted": [
+   "close range (25 ft. + 5 ft./2 levels): the rule reaches its target at any distance"
   ]
  },
  "spell|Spell Compendium|Sphere Of Ultimate Destruction": {
@@ -21146,7 +21278,7 @@
  "spell|Spell Compendium|Visage Of The Deity": {
   "sha256": "7a63e8db28edf5ec053877451b3a5f2ce997e052eb6cb779cf94302157fc8f3d",
   "spell_level": 6,
-  "gap": "source: DR and SR values unreadable (encoded glyphs); needs primitive: spell resistance grant",
+  "gap": "source: DR and SR values unreadable (encoded glyphs)",
   "tags": [
    "transmutation",
    "evil",
