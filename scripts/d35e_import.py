@@ -1507,6 +1507,43 @@ def full_attack(creature, item):
 DICE_TEXT = re.compile(r"(\d+d\d+)([+-]\d+)?")
 
 
+def rsrd_natural_attacks(creature):
+    """Attack and full-attack items for a D35E creature whose record has
+    none, from the same monster's NATURALATTACKS line in the vendored PCGen
+    RSRD races file (vendor/pcgen-rsrd/monsters/rsrd_races.lst): each melee
+    natural attack with dice, the first listed primary (Monster Manual), in
+    the shape of the pack's own attack items so attack_profile reads them."""
+    if __package__:
+        from . import pcgen_lst
+    else:
+        import pcgen_lst
+    races = {pcgen_lst.key(n): t for n, t in
+             pcgen_lst.parse([pcgen_lst._read("monsters/rsrd_races.lst")]).items()}
+    tokens = races.get(pcgen_lst.key(creature["name"]))
+    line = next((v for k, v in tokens or [] if k == "NATURALATTACKS"), None)
+    if not line:
+        return []
+    finesse = any(i["type"] == "feat" and i["name"] == "Weapon Finesse" for i in creature["items"])
+    attacks, slots = [], {}
+    for n, part in enumerate(line.split("|")):
+        name, kinds, count, dice = [x.strip() for x in part.split(",")]
+        kinds = kinds.split(".")
+        if "Melee" not in kinds or not DICE_TEXT.fullmatch(dice) or "Touch" in kinds:
+            continue
+        ident = f"rsrd-{rule_key(creature['name'])}-{n}"
+        attacks.append({"_id": ident, "name": name, "type": "attack", "data": {
+            "actionType": "mwak", "attackType": "natural", "proficient": True, "attackParts": [],
+            "primaryAttack": not attacks, "damage": {"parts": [[dice, None, ""]]},
+            "ability": {"attack": "dex" if finesse and "Finesseable" in kinds else "str",
+                        "damage": "str", "damageMult": -1, "critRange": 20, "critMult": 2}}})
+        slots[f"attack{len(attacks)}"] = {"id": ident, "count": int(count.lstrip("*") or 1),
+                                          "name": name, "primary": len(attacks) == 1}
+    if not attacks:
+        return []
+    return attacks + [{"_id": f"rsrd-{rule_key(creature['name'])}-full", "name": "Full Attack",
+                       "type": "full-attack", "data": {"attacks": slots}}]
+
+
 TERNARY = re.compile(r"\(?\s*(\d+)\s*(<=|>=|<|>)\s*(\d+)\s*\?\s*(\d+)\s*:\s*(\d+)\s*\)?")
 
 
@@ -1561,6 +1598,11 @@ def creature_card(name, *, defense, pack_name="bestiary"):
             have = {i["name"] for i in items}
             items = items + [i for i in base["items"] if i["name"] not in have
                              and i["type"] in ("attack", "full-attack", "feat")]
+            creature = dict(creature, items=items)
+    if not any(i["type"] == "attack" for i in items):
+        extra = rsrd_natural_attacks(creature)
+        if extra:
+            items = items + extra
             creature = dict(creature, items=items)
     for item in items:
         if item["type"] == "attack":
@@ -1730,6 +1772,31 @@ def creature_card(name, *, defense, pack_name="bestiary"):
         card["resistance"] = resistance
     if immunities:
         card["effect_immunities"] = sorted(set(immunities))
+    # Paralysis (ghoul, ghast): "Those hit by a ghoul's bite or claw attack
+    # must succeed on a DC 12 Fortitude save or be paralyzed for 1d4+1
+    # rounds." A hit's rider on every melee natural attack; the engine takes
+    # a fixed number of turns, so the dice's average (rounded down) is used.
+    for item in items:
+        text = re.sub(r"<[^>]+>|\[\[/r |\]\]", "", str((item["data"].get("description") or {}).get("value") or ""))
+        m = item["name"] == "Paralysis" and re.search(
+            r"DC (\d+) Fortitude save or be paralyzed for (\d+)d(\d+)(?:\s*\+\s*(\d+))? rounds", text)
+        if m:
+            turns = (int(m[2]) * (int(m[3]) + 1)) // 2 + int(m[4] or 0)
+            dc = int(m[1])
+            if "Charisma-based" in text:
+                # The pack shares one Paralysis item between ghoul and ghast:
+                # the DC is worked out as the text says (10 + half Hit Dice +
+                # Charisma modifier: ghoul 12, ghast 15).
+                dc = 10 + int((attrs.get("hd") or {}).get("total") or 0) // 2 + _mod(data, "cha")
+            rider = dict(op="mod", target="other", stat="skip", value=1, turns=turns,
+                         save="fort", dc=dc)
+            for rule in abilities.values():
+                for e in rule["effects"]:
+                    if e.get("op") == "profile" and e.get("power_category") == "natural" \
+                            and not e.get("ranged"):
+                        e.setdefault("on_hit", []).append(dict(rider))
+            if "lves have immunity" in text:
+                omitted.append("Paralysis: elves' immunity is not applied")
     # Smite Evil / Smite Good (Monster Manual, celestial and fiendish
     # templates): once a day one normal melee attack deals extra damage equal
     # to the creature's Hit Dice (at most +20) against a foe of that alignment.

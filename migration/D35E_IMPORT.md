@@ -202,7 +202,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | Pack | Entries | Converted | Source gap | Engine gap |
 |---|---:|---:|---:|---:|
 | armors-and-shields | 18 | 1 | 0 | 17 |
-| bestiary | 645 | 598 | 29 | 18 |
+| bestiary | 645 | 600 | 27 | 18 |
 | class-abilities | 136 | 1 | 105 | 30 |
 | classes | 33 | 0 | 31 | 2 |
 | commonauras | 11 | 4 | 5 | 2 |
@@ -396,7 +396,7 @@ Features left out of converted creatures (each creature counted once per feature
 
 Converted armors-and-shields: Tower Shield.
 
-Converted bestiary: 598 creatures (see `--json`).
+Converted bestiary: 600 creatures (see `--json`).
 
 Converted class-abilities: Nature Sense.
 

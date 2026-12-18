@@ -360,6 +360,23 @@ class TemplatedSummons(unittest.TestCase):
         self.assertEqual([d.ternary(f"({n} < 4 ? 0 : ({n} < 12 ? 5 : 10))") for n in (3, 8, 14)], [0, 5, 10])
 
 
+class RecordsWithoutAttacks(unittest.TestCase):
+    def test_ghoul_attacks_come_from_the_rsrd_and_paralyse(self):
+        """The pack's Ghoul has no attack items: the bite and two claws are
+        the PCGen RSRD's NATURALATTACKS, and each carries the Paralysis
+        feat's Fortitude save (10 + half Hit Dice + Charisma: ghoul 12,
+        ghast 15) for 1d4+1 rounds (3, the average)."""
+        card, _ = d.creature_card("Ghoul", defense=10)
+        bite = card["abilities"]["Bite"]["effects"][0]
+        self.assertEqual((bite["accuracy"], bite["dice"], bite["bonus"]), (2, "1d6", 1))
+        self.assertEqual(card["abilities"]["Claw"]["effects"][0]["dice"], "1d3")
+        self.assertEqual(len(card["abilities"]["Full Attack"]["effects"]), 2)
+        rider = dict(op="mod", target="other", stat="skip", value=1, turns=3, save="fort", dc=12)
+        self.assertEqual(bite["on_hit"], [rider])
+        ghast, _ = d.creature_card("Ghast", defense=10)
+        self.assertEqual(ghast["abilities"]["Bite"]["effects"][0]["on_hit"], [dict(rider, dc=15)])
+
+
 class Modifiers(unittest.TestCase):
     def test_feat_changes_become_encounter_modifiers(self):
         rule, receipt = d.compile_modifier("feats", "Epic Reflexes")
