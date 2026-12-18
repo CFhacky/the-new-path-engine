@@ -371,10 +371,15 @@ class RecordsWithoutAttacks(unittest.TestCase):
         self.assertEqual((bite["accuracy"], bite["dice"], bite["bonus"]), (2, "1d6", 1))
         self.assertEqual(card["abilities"]["Claw"]["effects"][0]["dice"], "1d3")
         self.assertEqual(len(card["abilities"]["Full Attack"]["effects"]), 2)
-        rider = dict(op="mod", target="other", stat="skip", value=1, turns=3, save="fort", dc=12)
+        rider = dict(op="mod", target="other", stat="skip", value=1, turns=3, save="fort", dc=12,
+                     condition="ghoul_paralysis")
         self.assertEqual(bite["on_hit"], [rider])
         ghast, _ = d.creature_card("Ghast", defense=10)
-        self.assertEqual(ghast["abilities"]["Bite"]["effects"][0]["on_hit"], [dict(rider, dc=15)])
+        ghast_rider = ghast["abilities"]["Bite"]["effects"][0]["on_hit"]
+        self.assertEqual([dict(x, condition="ghoul_paralysis") for x in ghast_rider], [dict(rider, dc=15)])
+        # "Elves have immunity to this paralysis": the rider's condition is
+        # what an elf card's effect_immunities blocks (abilities.Turn.effect).
+        self.assertEqual(bite["on_hit"][0]["condition"], "ghoul_paralysis")
 
 
 class IncorporealTouch(unittest.TestCase):
@@ -388,7 +393,7 @@ class IncorporealTouch(unittest.TestCase):
             self.assertEqual((e["accuracy"], e["dice"], e["touch"]), (5, "1d4", True))
             self.assertEqual(e["on_hit"], [
                 dict(op="ability_damage", target="other", ability="con", value="1d6", drain=True,
-                     save="fort", dc=14),
+                     save="fort", dc=14, living=True),
                 dict(op="mod", target="self", stat="temp_hp", value=5, turns=600,
                      group="d35e.constitution drain")])
         dread, _ = d.creature_card("Dread Wraith", defense=10)

@@ -269,6 +269,24 @@ class KernelAbilityDamage(unittest.TestCase):
                 saves = [e for e in log["events"] if "save" in e]
                 self.assertEqual(len(saves), 1 if want[name][-1][1] is None else 0, log["events"])
 
+    def test_living_only_loss_spares_the_unliving(self):
+        """"living": only a living target (SRD wraith, "Living creatures hit
+        by a wraith's incorporeal touch ... Constitution drain"); an undead
+        takes none, a card with no type is living. The score's own immunity
+        is reported first, as for any loss."""
+        touch = {"time": "main", "effects": [
+            {"op": "ability_damage", "ability": "wis", "value": 1, "target": "other", "living": True}]}
+        want = {"undead": "not living", "construct": "construct", "animal": None, "untyped": None}
+        changes = {"undead": typed("undead"), "construct": typed("construct"),
+                   "animal": typed("animal"), "untyped": rename}
+        for name, change in changes.items():
+            with self.subTest(target=name):
+                plans = [{"main": "Touch"}, {}]
+                state = taped(scene(1, owlbear({"Touch": touch}), owlbear(change=change)), plans)
+                (_, log), _ = self.parity(state, plans)
+                seen = [e.get("immune") for e in log["events"] if e.get("effect") == "ability_damage"]
+                self.assertEqual(seen, [want[name]])
+
     def test_constitution_loss_leaves_one_hit_point_per_hit_die(self):
         plans = [{"main": "Sicken"}, {}, {"main": "Sicken"}, {}]
         state = taped(scene(2, owlbear({"Sicken": SICKEN}), owlbear(change=frail)), plans)
