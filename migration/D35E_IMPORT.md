@@ -233,7 +233,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | spellItems | 7 | 0 | 2 | 5 |
 | spells | 674 | 50 | 387 | 237 |
 | srd-rules | 4 | 0 | 4 | 0 |
-| summon | 224 | 198 | 26 | 0 |
+| summon | 224 | 222 | 2 | 0 |
 | summoning-roll-tables | 46 | 0 | 46 | 0 |
 | templates | 11 | 0 | 0 | 11 |
 | traps | 1 | 0 | 1 | 0 |
@@ -365,23 +365,23 @@ Features left out of converted creatures (each creature counted once per feature
 
 | Rank | Missing primitive | Creatures |
 |---:|---|---:|
-| 1 | movement mode fly | 269 |
-| 2 | save-based special attack | 258 |
-| 3 | movement mode swim | 161 |
+| 1 | movement mode fly | 275 |
+| 2 | save-based special attack | 261 |
+| 3 | movement mode swim | 166 |
 | 4 | spells and spell-like abilities | 121 |
 | 5 | energy vulnerability | 105 |
-| 6 | carried weapon item | 86 |
-| 7 | damage reduction | 86 |
-| 8 | movement mode climb | 83 |
-| 9 | fast healing | 48 |
-| 10 | full attack: ranged weapon attack | 41 |
-| 11 | ranged weapon attack | 41 |
-| 12 | attack type misc | 29 |
-| 13 | attack action other | 20 |
+| 6 | movement mode climb | 88 |
+| 7 | carried weapon item | 86 |
+| 8 | fast healing | 48 |
+| 9 | full attack: ranged weapon attack | 41 |
+| 10 | ranged weapon attack | 41 |
+| 11 | attack type misc | 31 |
+| 12 | damage reduction | 25 |
+| 13 | attack action other | 21 |
 | 14 | regeneration | 16 |
 | 15 | ranged touch special attack | 5 |
 | 16 | full attack: ranged touch special attack | 4 |
-| 17 | full attack: attack type misc | 2 |
+| 17 | full attack: attack type misc | 3 |
 | 18 | attack type racialAbility | 1 |
 | 19 | creature subtype Augmented Magical Beast | 1 |
 | 20 | creature subtype Evil Chaotic or Lawful | 1 |
@@ -462,7 +462,7 @@ Converted spells: Acid Splash, Aid, Alter Self, Armor Of Darkness, Barkskin, Bea
 
 Converted srd-rules: none.
 
-Converted summon: 198 creatures (see `--json`).
+Converted summon: 222 creatures (see `--json`).
 
 Converted summoning-roll-tables: none.
 

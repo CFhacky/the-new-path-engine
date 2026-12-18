@@ -1507,6 +1507,28 @@ def full_attack(creature, item):
 DICE_TEXT = re.compile(r"(\d+d\d+)([+-]\d+)?")
 
 
+TERNARY = re.compile(r"\(?\s*(\d+)\s*(<=|>=|<|>)\s*(\d+)\s*\?\s*(\d+)\s*:\s*(\d+)\s*\)?")
+
+
+def ternary(text):
+    """The integer a D35E template formula of nested number comparisons
+    ("3 < 4 ? 0 : (3 < 12 ? 5 : 10)") works out to, else None. The innermost
+    comparison is settled first."""
+    import operator
+    ops = {"<": operator.lt, ">": operator.gt, "<=": operator.le, ">=": operator.ge}
+    text = text.strip()
+    for _ in range(8):
+        if re.fullmatch(r"\(?\s*\d+\s*\)?", text):
+            return int(text.strip("() "))
+        found = list(TERNARY.finditer(text))
+        if not found:
+            return None
+        m = found[-1]
+        value = m[4] if ops[m[2]](int(m[1]), int(m[3])) else m[5]
+        text = text[:m.start()] + value + text[m.end():]
+    return None
+
+
 # D35E damageReduction bypass ids that differ from abilities DR_BYPASS labels.
 DR_LABELS = {"any": "—", "coldiron": "cold iron"}
 
@@ -1527,7 +1549,20 @@ def creature_card(name, *, defense, pack_name="bestiary"):
     attrs = data["attributes"]
     abilities, omitted, gaps, attack_gaps = {}, [], Counter(), Counter()
     full_rules = {}
-    for item in creature["items"]:
+    items = creature["items"]
+    template = re.match(r"(Celestial|Fiendish) (.+)", creature["name"])
+    if template and not any(i["type"] == "attack" for i in items):
+        # The summon packs list a celestial or fiendish animal with its
+        # template items only; the template (Monster Manual) keeps the base
+        # creature's attacks, so they are read from the base creature.
+        base = next((creatures(p)[rule_key(template[2])] for p in CREATURE_PACKS
+                     if rule_key(template[2]) in creatures(p)), None)
+        if base is not None:
+            have = {i["name"] for i in items}
+            items = items + [i for i in base["items"] if i["name"] not in have
+                             and i["type"] in ("attack", "full-attack", "feat")]
+            creature = dict(creature, items=items)
+    for item in items:
         if item["type"] == "attack":
             try:
                 effect = attack_profile(creature, item)
@@ -1589,11 +1624,22 @@ def creature_card(name, *, defense, pack_name="bestiary"):
             omitted.append(kind + " vulnerability")
         elif res.get("value"):
             resistance[kind] = int(res["value"])
+    def dr_amount(item, text):
+        """A DR amount; a template's formula ("@levels < 4 ? 0 : ...") is
+        worked out at the item's levels, else the creature's Hit Dice."""
+        text = str(text).strip()
+        if text.isdigit() or "@" not in text:
+            return text
+        levels = item["data"].get("levels") or (attrs.get("hd") or {}).get("total") or 1
+        value = ternary(text.replace("@levels", str(int(levels))))
+        return text if value is None else str(value)
+
     entries = sorted({
-        (str(entry[0]).strip(), str(entry[1] or "-").strip())
-        for item in creature["items"]
+        (amount, str(entry[1] or "-").strip())
+        for item in items
         for entry in (item["data"].get("damageReduction") or [])
-        if str(entry[0]).strip() not in ("", "0")
+        for amount in [dr_amount(item, entry[0])]
+        if amount not in ("", "0")
     })
     card_dr = None
     if len(entries) == 1 and entries[0][0].isdigit():
@@ -1684,6 +1730,20 @@ def creature_card(name, *, defense, pack_name="bestiary"):
         card["resistance"] = resistance
     if immunities:
         card["effect_immunities"] = sorted(set(immunities))
+    # Smite Evil / Smite Good (Monster Manual, celestial and fiendish
+    # templates): once a day one normal melee attack deals extra damage equal
+    # to the creature's Hit Dice (at most +20) against a foe of that alignment.
+    for item in items:
+        m = re.fullmatch(r"Smite (Evil|Good)", item["name"])
+        first = next((k for k, r in abilities.items() if not r.get("full_round")
+                      and r["effects"] and r["effects"][0].get("op") == "profile"
+                      and not r["effects"][0].get("ranged")), None)
+        if m and first and item["name"] not in abilities:
+            dice = int(min(20, max(1, (attrs.get("hd") or {}).get("total") or 1)))
+            effect = dict(abilities[first]["effects"][0])
+            effect["aligned_dice"] = [dict(alignments=[m[1].lower()], value=f"{dice}d1")]
+            abilities[item["name"]] = dict(time="main", cost={item["name"]: 1}, effects=[effect])
+            card.setdefault("pools", {})[item["name"]] = {"max": 1, "reset": "day"}
     return card, gaps
 
 

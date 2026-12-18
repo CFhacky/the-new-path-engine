@@ -342,6 +342,24 @@ class Report(unittest.TestCase):
         self.assertEqual(body.rstrip("\n"), expected)
 
 
+class TemplatedSummons(unittest.TestCase):
+    def test_celestial_animal_takes_the_base_creatures_attacks(self):
+        """The summon pack lists a celestial animal with its template items
+        only: the attacks are the base creature's, the DR formula is worked
+        out at its Hit Dice, and Smite Evil adds its Hit Dice against evil."""
+        card, _ = d.creature_card("Celestial Bear, Black", defense=10, pack_name="summon")
+        base, _ = d.creature_card("Bear, Black", defense=10)
+        self.assertEqual(card["abilities"]["Bite"], base["abilities"]["Bite"])
+        self.assertIn("Full Attack", card["abilities"])
+        smite = card["abilities"]["Smite Evil"]
+        self.assertEqual(smite["cost"], {"Smite Evil": 1})
+        self.assertEqual(smite["effects"][0]["aligned_dice"], [dict(alignments=["evil"], value="3d1")])
+        self.assertEqual(card["pools"]["Smite Evil"], {"max": 1, "reset": "day"})
+        big, _ = d.creature_card("Celestial Elephant", defense=10, pack_name="summon")
+        self.assertEqual((big["dr"], big["dr_bypass"]), (5, "magic"))
+        self.assertEqual([d.ternary(f"({n} < 4 ? 0 : ({n} < 12 ? 5 : 10))") for n in (3, 8, 14)], [0, 5, 10])
+
+
 class Modifiers(unittest.TestCase):
     def test_feat_changes_become_encounter_modifiers(self):
         rule, receipt = d.compile_modifier("feats", "Epic Reflexes")
