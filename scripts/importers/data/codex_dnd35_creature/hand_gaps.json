@@ -11,6 +11,10 @@
   "sha256": "68b0fd95d34eddf2fe6054809889bf993bbbd9fd4044b32b862b100c758c756d",
   "gap": "needs primitive: vorpal weapon (severs the head, killing the target, on a confirmed critical hit)"
  },
+ "creature|Book of Exalted Deeds|Winged Mastodon Form": {
+  "sha256": "5fcc710257dafe59a5981ef8bf855c0a8eb7e8c8cd7a7bfad048bdec1ae47c31",
+  "gap": "source: book misprint: the page prints an AC total three above what its own components and flat-footed value give; needs an owner ruling on which stands"
+ },
  "creature|Book of Exalted Deeds|Zaphkiel, The Watcher": {
   "sha256": "aef78db3ce2ae4f56762456853af64e4e4307b9828048d684fa57cf232ca163d",
   "gap": "needs primitive: holy damage type (the melee touch's only damage is 3d6 holy) and ranged-touch emanations whose effect is in text"
@@ -19,9 +23,49 @@
   "sha256": "771e22c934f37a825a1f42c1a83bb4b9954ea7e9eac0d6d5a1da9c1fb83f7090",
   "gap": "needs primitive: random number of damage rolls per hit (Huge +5 triple flail: 1d12+24 for each of 1d3 heads)"
  },
+ "creature|Deities and Demigods|Outsider": {
+  "sha256": "16893de05c71c8fbde1d6acc0fb70e6a5a25981ad47aa2184144cbb53763677a",
+  "gap": "source: deity block (Osiris): a 3.0 block prints no base attack for its outsider dice plus class levels, and its saves carry the divine rank bonus; needs a ruled base attack"
+ },
+ "creature|Deities and Demigods|Outsider#2": {
+  "sha256": "28d28fd2f37840ec956a502cf71b08c4c944029518b238f3adac531133fda689",
+  "gap": "source: deity block (Dennari): a 3.0 block prints no base attack for its outsider dice plus cleric levels; needs a ruled base attack"
+ },
+ "creature|Draconomicon|Dragonnel": {
+  "sha256": "0d3a73c5fbb84fe6e09a39efb95f220c1eb2d4008084b53c7882584fe243acee",
+  "gap": "source: book misprint: the page prints a base attack one above the creature's Hit Dice; needs an owner ruling"
+ },
+ "creature|Draconomicon|Dragons": {
+  "sha256": "99bbadf40661e008614c781702705e0e1e8cd0a85f96542e72ef8d58539fbc62",
+  "gap": "source: short-form sample dragon block (Munwithurix): it prints the bite attack bonus on the Base Atk line and no plain base attack anywhere"
+ },
+ "creature|Draconomicon|Escapes Through Water-Filled Passages The City Authorities": {
+  "sha256": "2c9f158b2eb89cd21ad89617281545d2a7b842743c310a309eab99aead95bb55",
+  "gap": "source: short-form sample dragon block (Iyriddelmirev): it prints the bite attack bonus on the Base Atk line and no plain base attack anywhere"
+ },
+ "creature|Draconomicon|Her Scholarly Pretension, However, Nothing Survives For": {
+  "sha256": "0c33274901c2b92b4cc448c8625d2fbd533d456e249f4ffb59fc639fbe095be7",
+  "gap": "source: short-form sample dragon block (Renveshalhiarisv): it prints the bite attack bonus on the Base Atk line and no plain base attack anywhere"
+ },
+ "creature|Draconomicon|Hoard Scarab Swarm": {
+  "sha256": "0434f44c6a4141bc507d85eb9fa130700c1b1e9673882cd47d01da145ff1381b",
+  "gap": "needs primitive: swarm attack (automatic damage to every creature sharing the swarm's squares, no attack roll)"
+ },
  "creature|Epic_Level_Handbook|(See The Section On Level": {
   "sha256": "43531ce8b1e5b6dd2c8ec23018a065536fb1124e899ccfecccbfbee730e14436",
   "gap": "needs primitive: negative touch AC (Mu Spore: AC 27, -3 Dex, -8 size, +28 natural: touch -1)"
+ },
+ "creature|Epic_Level_Handbook|Bla": {
+  "sha256": "5235d814befcd4903303558f1ff5f90347b7075387f480ac154162b37a4e5950",
+  "gap": "source damaged: the row is the Uvuudaum block, whose first half is washed out in the only scan on this machine (hit points, AC total, attack bonus and damage dice cannot be read)"
+ },
+ "creature|Epic_Level_Handbook|Control Of Them By Attempting To Control": {
+  "sha256": "e48013704063d1222f5635753c8f79a6ac3440b3fc71930b8c85a26a56673414",
+  "gap": "source damaged: the row is the one-paragraph advanced mummy under the mummy dust spell; its slam damage bonus cannot be read with certainty in the only scan on this machine"
+ },
+ "creature|Epic_Level_Handbook|Is Career As": {
+  "sha256": "78bef114084078c63c0d273a97535632e14e1143302414669966131d39755ae4",
+  "gap": "source damaged: the row is a fragment of Robilar's metal destrier, whose page is smeared past reading in the only scan on this machine (Hit Dice, AC, attack bonuses and damage dice)"
  },
  "creature|Epic_Level_Handbook|Lal": {
   "sha256": "3cf1decec41cf3b4e7565c79447a9c13785198e13f185e26c40a8ca463f8b597",
@@ -30,6 +74,10 @@
  "creature|Epic_Level_Handbook|Naxim": {
   "sha256": "2f967e457b629c0f47b1583b1618d7e69e06373197a1afdd3399b4426ec5b8df",
   "gap": "source damaged: Anaxim's slam attack bonus and electricity ray damage are cut off at the binding in the PDF and every scan"
+ },
+ "creature|Epic_Level_Handbook|Phane": {
+  "sha256": "39bc828b0376e923c3dec0190db7c896885ba4a3b6f17f313e80a130c165f5c0",
+  "gap": "source damaged: the Charisma score is hidden at the binding in the only scan on this machine"
  },
  "creature|Epic_Level_Handbook|Red Great Wyrm, Advanced": {
   "sha256": "b30b06fa7713d0b462d0b57598a2101e5e736f0eb4e223284f95bf0af4d2b728",
@@ -63,6 +111,22 @@
   "sha256": "ddcc53a45c709838c449d695ecc1029ef29b346453b0ffb94db658ed7bb231bb",
   "gap": "needs primitive: symbiont grafted onto a host (no attacks and no speed of its own; its benefits are to the host's spellcasting)"
  },
+ "creature|Fiend_Folio|Ghostly Visage": {
+  "sha256": "41c54e91e1d2dc2efef23c3886f49b8a39ef7f3a1b8dad698501ec874b9a1090",
+  "gap": "source: no damaging attack (a symbiont: its incorporeal touch melds it into a host; its harm is a gaze, which a creature card does not carry)"
+ },
+ "creature|Fiend_Folio|Gutworm": {
+  "sha256": "26789ea119a0f92d4f9ca667e53ed1bd8a7186ecb0a1e5a754c43d93f2d6764a",
+  "gap": "source: no attack (a symbiont: the book prints a dash for every attack line)"
+ },
+ "creature|Fiend_Folio|Mind Leech": {
+  "sha256": "9a4cc2854a04d936f60584599765a5b528b6b5267e93ce1988dee861471c4f17",
+  "gap": "needs primitive: attach (a symbiont: its bite deals no damage, it attaches the leech to a host)"
+ },
+ "creature|Fiend_Folio|Psionic Sinew": {
+  "sha256": "e19fc2e276a02c7a696d185377680b272e0c94a1d924c5d02ac5fcb22e9a2d65",
+  "gap": "source: no attack (a symbiont: the book prints a dash for Attack, Full Attack and Damage)"
+ },
  "creature|Fiend_Folio|Soul Tick": {
   "sha256": "a7d53a9622573ec98f3ca65c4be449616ecb8728121ef6b3e8332d668dd70af6",
   "gap": "needs primitive: attach (latches on after a bite hit) with blood drain (Constitution damage each round attached); the bite itself deals no damage"
@@ -75,6 +139,10 @@
   "sha256": "226e0e892258a696b656d467a7107d968881d46fd6d98b82dd418be49ad34e98",
   "gap": "source: no attack (fights with mind thrust and psionics; a creature card carries no powers)"
  },
+ "creature|Libris_Mortis|Ghost Brute Hound": {
+  "sha256": "87f1cc8f5743462dbe4b66a166a9148190236d8b1565bf812e32e21b9da971c7",
+  "gap": "source: no attack (this is the block against Material Plane opponents, which prints Attack: None; the block against ethereal opponents is the other row of this name, which converts)"
+ },
  "creature|Lords_of_Madness|Silthilar": {
   "sha256": "df48eb32e5cf8e06d776a7cf3aadb10e3bb3cab94659e8743628a93f45c5f047",
   "gap": "needs primitive: swarm attack (automatic damage to every creature sharing the swarm's squares, no attack roll); coalesced kukri form is an alternate shape the card cannot switch to"
@@ -83,9 +151,25 @@
   "sha256": "925e4048e89c54e8f666048a5c9a6fa84d395dddd43f64f4ecd677ea2b9a4964",
   "gap": "needs primitive: negative touch AC"
  },
+ "creature|MM1|Bat": {
+  "sha256": "90cd46466f3a10f000746a7689cff24cda8c5cf4ef010e0ebbb5a4c525f36e11",
+  "gap": "source: no attack (the book prints a dash for Attack and Full Attack); also needs primitive: 0-ft reach"
+ },
+ "creature|MM1|Cryohydra": {
+  "sha256": "c4b795249ef280b0a8a77ae8137a0e18437936d504f89f6276ac18ab22518f9e",
+  "gap": "source: no stat block (the book prints the cryohydra as a paragraph that changes the hydra blocks; it has no numbers of its own)"
+ },
+ "creature|MM1|Formian Queen": {
+  "sha256": "6fe7c177e6588a0c66e4623393655cc0fd9f05827b2a1b50fd01fbc42f7bbb0b",
+  "gap": "source: no attack (the queen cannot move or attack: the book prints a dash for her attack lines and a speed of 0 ft.)"
+ },
  "creature|MM1|Stirge": {
   "sha256": "c74356911574b22c4a4eee34c2eb2a4964984b65b82f0e272ccab02a61917c62",
   "gap": "needs primitive: attach (latches on as a grapple after a touch hit) with blood drain (1d4 Constitution damage each round attached); the touch itself deals no damage"
+ },
+ "creature|MM1|Toad": {
+  "sha256": "199aec99d8215816e1a8aea6bf3c02fcc875302a9ea58c6df047a84dde655cf3",
+  "gap": "source: no attack (the book prints a dash for Attack and Full Attack); also needs primitive: 0-ft reach"
  },
  "creature|MM1|Ture’S Statistics And Special Abilities": {
   "sha256": "a88f775d7ed40f02d2216b6347bfd1f00514f82eba055f122fba9d814d2ebf3f",
@@ -99,6 +183,10 @@
   "sha256": "ed8c23b3781547e6a5b2e76c31ac365436ddc1caff8c941766f8a236284ccab5",
   "gap": "needs primitive: creature template applied to a base creature (the row is template text, not a stat block)"
  },
+ "creature|MM2|Construct": {
+  "sha256": "deb8e17b59248b5703d41af53034e2ffab9a3cc486738574aa47e362e5ae4099",
+  "gap": "needs primitive: two hit point pools that share damage (the captured bugbear and the raggamoffyn wearing it each print their own Hit Dice and total)"
+ },
  "creature|MM2|Creatures Attributes And Special": {
   "sha256": "dafceb6d3a797f47e504dec0b171879968a39e8aedc054353e0a4e33586ebd9e",
   "gap": "needs primitive: creature template applied to a base creature (row is template text)"
@@ -106,6 +194,14 @@
  "creature|MM2|Death": {
   "sha256": "a09760ac778b50d0e3558cdc07a91f02f120f27afe593687bd8ad7a4f08795b2",
   "gap": "needs primitive: natural attack that deals ability damage and no hit point damage (blood drain: Constitution damage on an incorporeal touch)"
+ },
+ "creature|MM2|Following Exceptions": {
+  "sha256": "0aa2a708086eb5a5e9fd1976d463eead736d8d5d4c0411becc3d78b64e3159f6",
+  "gap": "needs primitive: creature template applied to a base creature (the row is the half-golem template text, not a stat block)"
+ },
+ "creature|MM2|Glimmerskin": {
+  "sha256": "6bb9b0d6fa449587c87ffa55d9467489b702f9b40eef4dc0fc9b481dc440d8b2",
+  "gap": "source: no damaging attack (the energy touch prints no damage dice: it heals or overloads its target)"
  },
  "creature|MM2|Sidered Toa": {
   "sha256": "3ec66efbfd354b2ba22f8fbe09538d5935c1fed85119222c1a4fd56e0f1a7373",
@@ -131,6 +227,30 @@
   "sha256": "55ead25750722f437848f173ec5e5acca700a06d8e81769c19f0f28e79f41d64",
   "gap": "source: label column of the multi-column clockwork horror table with every value lost; the row names no single variant's numbers"
  },
+ "creature|MM3|4Th-Level Ranger": {
+  "sha256": "1c375e403f7eb5e4a176a9c509e04956633039d39d18502896a20768aec0946f",
+  "gap": "source: book misprint: the block prints no initiative (the Hit Dice are printed a second time on that line); needs an owner ruling"
+ },
+ "creature|MM3|Anycaloth Commander Normally Attacks Using Its Power": {
+  "sha256": "675f48e6ca497e12b9dce6040a524eaee9cc8b2ea5517231b46451cd8e331946",
+  "gap": "source: a sentence of prose and the bare label column of the yugoloth table; both creatures of that table have rows of their own, which convert"
+ },
+ "creature|MM3|Low-Light Vision": {
+  "sha256": "9c360d887cbd43b1f1f57df36f5ae322516c6687551d624e840a19382cf93252",
+  "gap": "source: the label column and half of the rage drake table; the creature is the row Rage Drake, which converts"
+ },
+ "creature|MM3|Needletooth Swarm": {
+  "sha256": "f2685d3d99926e6ccefd27a285965e7970b98d995d1bbba4f3164404f6ab3fc0",
+  "gap": "needs primitive: swarm attack (automatic damage to every creature sharing the swarm's squares, no attack roll)"
+ },
+ "creature|MM3|Prismatic Golem": {
+  "sha256": "2e2ad02421a761d30d4c1d7cb739170d01aaf845f2e96920a4424898a575e1bd",
+  "gap": "needs primitive: random-effect touch (prismatic touch: the damage type and dice are rolled on a table; the stat block prints no damage)"
+ },
+ "creature|MM3|Sand Blaster, Spell-Like Abilities": {
+  "sha256": "347e84faab4256f6eed8303fe39271cb56fa8e0ccdcb6f158595bdfa355b60f0",
+  "gap": "source: the label column and half of the sand giant table; the creature is the row Sand Giant, which converts"
+ },
  "creature|MM3|Shimmerling Swarm Combat": {
   "sha256": "b04a0371c05fcbe606cdd617c3ac3169c319fbbbdd52226206d9133caf74824e",
   "gap": "needs primitive: swarm attack (automatic damage to every creature sharing the swarm's squares, no attack roll)"
@@ -147,6 +267,30 @@
   "sha256": "1c04f5bb1b1819ce5e32bb1dce5cfbb36fb6b9d3af03d66a07a2e99d2a0cf987",
   "gap": "needs primitive: swarm attack (automatic damage to every creature sharing the swarm's squares, no attack roll)"
  },
+ "creature|MM4|Skiurid": {
+  "sha256": "f352cb8368b8f1249fe8249dbaba5af5fb8962e9132b6aed142ce9560977e69f",
+  "gap": "needs primitive: 0-ft reach (entering a foe's square); the later-format hp line with half a Hit Die is also not read yet"
+ },
+ "creature|Monsters of the Planes (3pp)|Crawling Mist Serpent": {
+  "sha256": "a39c7101975f1dd0316897b3e127d6f2691ecaabb078e3ba4b72ae129a0184cf",
+  "gap": "source: no attack roll (its only action is a breath weapon with a Constitution save, which the 5e reader does not take)"
+ },
+ "creature|Monsters of the Planes (3pp)|J'Kaa'Laa": {
+  "sha256": "9be48b742abfee06574118191e0b43aa698dd93d889d95b73210e9bb79b8f927",
+  "gap": "needs primitive: attack damage type psychic (all three of its attacks deal psychic damage)"
+ },
+ "creature|Monsters of the Planes (3pp)|Odem": {
+  "sha256": "d31f4064baf40accc383cc91f489722461c9ea8bbac39f95953b1f8170143716",
+  "gap": "source: no attack (its only actions are Etherealness and Possession)"
+ },
+ "creature|Monsters of the Planes (3pp)|Pooka": {
+  "sha256": "bdd048e0947803b0eced1cdd21d699f2123fe746961671d92d288b12e7cebf64",
+  "gap": "needs primitive: attack damage type psychic (its only attack is a ranged spell attack that deals psychic damage)"
+ },
+ "creature|Monsters of the Planes (3pp)|Sand Specter": {
+  "sha256": "2aecdf2c95e522dc707013d4a0c721a4514f8544cf9855d3801c7f086c1a8c17",
+  "gap": "needs primitive: attack damage type necrotic (both of its attacks are spell attacks that deal necrotic damage)"
+ },
  "creature|Monsters of the Planes (3pp)|Thought Eater": {
   "sha256": "237dbff62717790446c9a1a48da8fecf57578ba8379633f39f9e0ac346146b43",
   "gap": "needs primitive: ability score reduction attack (Intelligence reduced by 1d4 on a hit, death at 0); its only attack deals no hit point damage"
@@ -154,6 +298,46 @@
  "epic_monster|Epic Level Handbook|Advanced Red Great Wyrm (sample advanced dragon)": {
   "sha256": "b01c18dd909f71b1d2bd76be3449067ed633814e13a38282e4f9e86231a47109",
   "gap": "source damaged: the advanced red great wyrm's wing attack bonus is cut off at the binding in the PDF and every scan"
+ },
+ "epic_monster|Epic Level Handbook|Atropal": {
+  "sha256": "8d2aa61286a8975a352887a069b1cafb057c3420099283f6ca8ea5f633186a36",
+  "gap": "source damaged: one character of the Damage line is lost in the only scan on this machine: the page does not settle whether the touch deals damage plus Constitution drain or the drain alone"
+ },
+ "epic_monster|Epic Level Handbook|Black Slaad": {
+  "sha256": "8c0529ede3f8d5270ed3bdba5b1c30feb9df8a22fd8ee929adea6b26341aba5b",
+  "gap": "source damaged: the Charisma score and the ends of the tongue attack and damage entries are hidden at the binding in the only scan on this machine"
+ },
+ "epic_monster|Epic Level Handbook|Demilich": {
+  "sha256": "6c459d5651275dafeb3f99e2e2abd1ae45f5e6b9314acf9cd8f6368e67a59b02",
+  "gap": "needs primitive: 0-ft reach (entering a foe's square); also the last AC component is too faint in the only scan on this machine to tell whether the components reach the printed total"
+ },
+ "epic_monster|Epic Level Handbook|Gloom": {
+  "sha256": "e3a50566a848e227f5fbee8fb9b86c0025cf88af6fa203bde29588fbbfaca1ee",
+  "gap": "source damaged: the Charisma score and the end of the attack line are hidden at the binding in the only scan on this machine"
+ },
+ "epic_monster|Epic Level Handbook|Neh-thalggu (Brain Collector)": {
+  "sha256": "30d24679dbccf96bb13275e0fb09cc9ddb64d52062426fd1fd4526bdf80402ff",
+  "gap": "source damaged: the Charisma score and the ends of the Attacks, Damage and Special Qualities lines are hidden at the binding in the only scan on this machine"
+ },
+ "epic_monster|Epic Level Handbook|Paragon Mind Flayer": {
+  "sha256": "5374448cab01696aa26ba7a57b421bccacfcbc5e2eaedcc6f4877acb90ece687",
+  "gap": "source damaged: the Charisma score is hidden at the binding in the only scan on this machine"
+ },
+ "epic_monster|Epic Level Handbook|Phaethon": {
+  "sha256": "5ed3f3ba5de2fe81b48a6e4a6a1f88d32ccd0e995804237512a3bb29bf0a2f1d",
+  "gap": "source damaged: the start of every stat-block line is hidden at the binding in the only scan on this machine (Hit Dice count, hit points, AC total and Fortitude save cut off)"
+ },
+ "epic_monster|Epic Level Handbook|Ruin Swarm": {
+  "sha256": "32f90633ff123e5f435c7064ba1c88b10889f9f2529529c96a60994612a96601",
+  "gap": "needs primitive: swarm engulf (the block prints a dash for Attacks and Damage and a 0-ft reach; its only offence is the Engulf special attack)"
+ },
+ "epic_monster|Epic Level Handbook|Thorciasid": {
+  "sha256": "ba02271c45d1b5cee5d43e39d18b87febca02ee6bd61af4f31b4e07c0bd7ee2a",
+  "gap": "source damaged: the Charisma score is hidden at the binding in the only scan on this machine"
+ },
+ "epic_monster|Epic Level Handbook|Uvuudaum": {
+  "sha256": "be5ced7e87e455992d849e47bbc72d5343e6790938b0e61fb86a1c09b275a580",
+  "gap": "source damaged: the first half of the block is washed out in the only scan on this machine (hit points, AC total, attack bonus and damage dice cannot be read)"
  },
  "epic_monster|Epic Level Handbook|Worm That Walks": {
   "sha256": "83ffc8114ff1fe93dd507063e5527a945edaf3458ae26384139551378af37f85",

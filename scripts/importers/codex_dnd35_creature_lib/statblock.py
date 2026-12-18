@@ -84,6 +84,22 @@ NATURAL = {"bite", "claw", "slam", "gore", "sting", "tail", "tail slap", "tentac
            "stinger", "beak", "crush", "tail sweep", "punch", "headbutt", "tail lash", "lash",
            "feeler", "barb", "fin", "fang", "web", "whip"}
 SCORES = ("str", "dex", "con", "int", "wis", "cha")
+# Words after the dice that name hit point damage of no engine type: Book of
+# Vile Darkness "vile" damage (ordinary damage that heals only by magic cast
+# in a consecrated place) and the "corruption" of a ghost's corrupting touch
+# (Draconomicon ghostly dragon). The dice are dealt as printed; what the word
+# adds is listed under omitted.
+PLAIN_DAMAGE = {
+    "vile": "vile damage is dealt as ordinary damage (its limit on healing is not modelled)",
+    "corruption": "corrupting touch damage is dealt as ordinary damage",
+}
+# Plausibility guards a hand-read page can answer (codex_dnd35_creature.py
+# passes the names a private hand correction confirms): the printed value
+# stands, and the card says so.
+CONFIRMABLE = {
+    "bab": "base attack above the Hit Dice",
+    "saves": "save total above the usual ceiling for the Hit Dice",
+}
 
 OLD_LABELS = (
     "Hit Dice", "Initiative", "Speed", "Armor Class", "AC", "Base Attack/Grapple",
@@ -167,6 +183,10 @@ def split_top(text, seps):
                 # ") Name +5" with no connector: a new size variant or option.
                 rest = text[i + 1:]
                 m = re.match(r"\*?\s+(?=(?:\d+\s+)?[A-Z+][^()]*?[+-]\d+)", rest)
+                # "longbow (+1 Str bonus) +22/+17/+12 ranged": the parenthesis
+                # is part of the weapon's name and its attack bonuses follow.
+                if re.match(r"\s+[+-]\d+(?:\s*/\s*[+-]\d+)*\s+(?:melee|ranged)\b", rest):
+                    m = None
                 if m and "\n" not in m.group(0) and None in seps:
                     cur.append(ch)
                     parts.append((prev, "".join(cur)))
@@ -296,6 +316,8 @@ def parse_damage(text, omitted, label):
             raise Unsupported("needs primitive: attack damage type negative/positive energy")
         elif low in ("points", "damage", "pts.", "points of damage"):
             pass
+        elif low in PLAIN_DAMAGE:
+            omitted.append(f"{label}: {PLAIN_DAMAGE[low]}")
         else:
             raise Unsupported("attack damage type " + low.split()[0])
     riders, aligned, overcomes = [], [], []
@@ -557,6 +579,28 @@ def special_list(text):
             if len(p) <= 45 and len(p.split()) <= 6 and ". " not in p]
 
 
+def bare_armor_class(ac_text, kind):
+    """(AC, touch AC) for a 3.0 "AC: 35 (-2 size, +4 Dex, +3 deflection, +20
+    insight)" line, which prints the total and its components and no touch or
+    flat-footed value (Epic Level Handbook, Deities and Demigods). Touch AC
+    is the total less the armor, shield and natural armor components
+    (columns.touch_of, the rule the column splitter checks printed touch
+    values with). Read only when every component is signed and they sum to
+    the total, so a misread digit cannot pass."""
+    from . import columns
+    m = re.match(r"(\d+)\s*\(([^)]*)\)\s*$", ac_text)
+    if not m or kind != "old" or re.search(r"touch|flat", ac_text, re.I):
+        raise Unsupported("source: armor class not in stat-block form")
+    comps = [c.strip() for c in m[2].split(",") if c.strip()]
+    values = [re.match(r"^([+-]\d+)\s+\S", c) for c in comps]
+    touch = columns.touch_of(m[2])
+    if not comps or not all(values) or touch is None:
+        raise Unsupported("source: armor class not in stat-block form")
+    if 10 + sum(int(v[1]) for v in values) != int(m[1]):
+        raise Unsupported("source: AC components disagree with the total (OCR)")
+    return int(m[1]), touch
+
+
 # --------------------------------------------------------------------------
 # The card
 # --------------------------------------------------------------------------
@@ -593,23 +637,45 @@ def block_alignment(text, f, kind):
     return found.pop() if len(found) == 1 else None
 
 
-def parse(text, name, dnd5e=None, ranges=None):
+def parse(text, name, dnd5e=None, ranges=None, confirmed=(), base_attack=None):
     """(card, actor settings, gap counter) for one Codex creature row. A
     5e-format block converts only when the 5e import module is passed. A
     block refused for a source defect is read once more with the checked
-    sign-misread fixes of ocr.py."""
+    sign-misread fixes of ocr.py. ``confirmed`` names the plausibility
+    guards (CONFIRMABLE) a hand reading of the printed page has answered for
+    this text: the printed value is kept and listed under omitted.
+    ``base_attack`` is the base attack a hand reading works out from the
+    page for a 3.0 block that prints none and whose Hit Dice are class
+    levels, which the type table does not cover (MM2's sample half-golems
+    are 1st-level fighters, Hit Dice and attacks "same as character": +1,
+    where the table gives a 1 HD construct +0)."""
+    unknown = set(confirmed) - set(CONFIRMABLE)
+    if unknown:
+        raise ValueError("unknown confirmed guard: " + ", ".join(sorted(unknown)))
+    if base_attack is not None and (isinstance(base_attack, bool)
+                                    or not isinstance(base_attack, int) or base_attack < 0):
+        raise ValueError("base_attack must be a whole number from 0 up")
     try:
-        return _parse(text, name, dnd5e, ranges, False)
+        return _parse(text, name, dnd5e, ranges, False, confirmed, base_attack)
     except Unsupported as exc:
         if not exc.tag.startswith("source:"):
             raise
         try:
-            return _parse(text, name, dnd5e, ranges, True)
+            return _parse(text, name, dnd5e, ranges, True, confirmed, base_attack)
         except Unsupported:
             raise exc from None
 
 
-def _parse(text, name, dnd5e, ranges, fix_ocr):
+def hit_dice(text):
+    """The Hit Dice a "Hit Dice:" value counts: every dice group before the
+    hit point total, so racial dice and class levels add up ("3d8+3 plus
+    6d8+6 (49 hp)" is 9 HD, "6d8+6d8+72 (126 hp)" is 12). A fraction
+    ("1/2 d8") counts as 1."""
+    groups = re.findall(r"(\d+(?:/\d+)?)\s*d\s*\d+", text)
+    return sum(1 if "/" in g else int(g) for g in groups)
+
+
+def _parse(text, name, dnd5e, ranges, fix_ocr, confirmed=(), base_attack=None):
     if not text or not text.strip():
         raise Unsupported("source: no full text")
     text = normalise(text)
@@ -617,6 +683,10 @@ def _parse(text, name, dnd5e, ranges, fix_ocr):
     if stated:
         ranges = dict(ranges or {}, **stated)
     kind = layout(text)
+    if base_attack is not None and kind in ("5e", "new"):
+        # Those layouts print their own base attack or need none.
+        raise Unsupported("source: a hand reading states a base attack that the block "
+                          "prints itself")
     if kind == "5e":
         if dnd5e is None:
             raise Unsupported("source: 5e-format stat block in a 3.5 book")
@@ -650,8 +720,7 @@ def _parse(text, name, dnd5e, ranges, fix_ocr):
         if len(re.findall(r"\bhp\b", f["Hit Dice"])) > 1 or len(
                 re.findall(r"\btouch\b", f.get("Armor Class", f.get("AC", "")))) > 1:
             raise Unsupported("source: side-by-side variant columns")
-        hd = hd_m[1]
-        hd = 1 if "/" in hd else int(hd)
+        hd = hit_dice(hd_m[0])
         hp = int(hd_m[3] or hd_m[4])
         init_text = _flat(f.get("Initiative", ""))
         if fix_ocr:
@@ -660,7 +729,22 @@ def _parse(text, name, dnd5e, ranges, fix_ocr):
         ac_text = _flat(f.get("Armor Class", f.get("AC", "")))
         base = (f.get("Base Attack/Grapple") or f.get("Base Attack/Crapple")
                 or f.get("Base Attack"))
-        if base is None:
+        if base is not None and base_attack is not None:
+            raise Unsupported("source: a hand reading states a base attack that the block "
+                              "prints itself")
+        if base is None and base_attack is not None:
+            # The page, not its block, gives the base attack: the Hit Dice
+            # are class levels (hand reading; see parse).
+            bab = base_attack
+            omitted.append("base attack +%d stated by the hand reading of the page (3.0 block "
+                           "prints none; its %d HD are class levels, which the type table does "
+                           "not cover)" % (bab, hd))
+        elif base is None:
+            if len(re.findall(r"\d\s*d\s*\d", hd_m[0])) > 1:
+                # Racial dice plus class levels: the type table covers only the
+                # first, and a 3.0 block does not name a base attack.
+                raise Unsupported("source: no base attack printed for a 3.0 block with class "
+                                  "Hit Dice (the type table gives racial Hit Dice only)")
             bab = derived_bab(text, hd)
             omitted.append("base attack +%d derived from %d HD and the creature type (3.0 block "
                            "prints none)" % (bab, hd))
@@ -723,9 +807,12 @@ def _parse(text, name, dnd5e, ranges, fix_ocr):
     # which the engine cannot hold yet: such a block is a named gap.
     ac_m = re.match(r"(\d+)\b.*?touch\s+([-–—]?\d+).*?flat-?\s?footed\s+(\d+)",
                     ac_text, re.I)
-    if not ac_m:
-        raise Unsupported("source: armor class not in stat-block form")
-    ac, touch = int(ac_m[1]), int(re.sub("[–—]", "-", ac_m[2]))
+    if ac_m:
+        ac, touch = int(ac_m[1]), int(re.sub("[–—]", "-", ac_m[2]))
+    else:
+        ac, touch = bare_armor_class(ac_text, kind)
+        omitted.append("touch AC %d worked from the printed AC components (a 3.0 block "
+                       "prints no touch AC)" % touch)
     if touch < 0:
         # The engine's sheet validation takes AC totals from 0 up.
         raise Unsupported("needs primitive: negative touch AC")
@@ -748,9 +835,15 @@ def _parse(text, name, dnd5e, ranges, fix_ocr):
     # that is a scanned digit ("+4" read as "41"), not a printed total.
     top_mod = max([(v - 10) // 2 for v in scores.values()] or [0])
     if max(fort, ref, will) > 2 + hd // 2 + top_mod + 12:
-        raise Unsupported("source: implausible save total (OCR)")
+        if "saves" not in confirmed:
+            raise Unsupported("source: implausible save total (OCR)")
+        omitted.append("saves Fort %+d, Ref %+d, Will %+d at %d HD are as the page prints them "
+                       "(hand-checked)" % (fort, ref, will, hd))
     if bab > hd:
-        raise Unsupported("source: base attack exceeds the Hit Dice (OCR or misprint)")
+        if "bab" not in confirmed:
+            raise Unsupported("source: base attack exceeds the Hit Dice (OCR or misprint)")
+        omitted.append("base attack %+d at %d HD is as the page prints it (hand-checked)"
+                       % (bab, hd))
     # Base attack, the best ability modifier and a generous allowance for
     # size, enhancement and feats; a total above it is a scanned digit.
     limit = bab + top_mod + 15
