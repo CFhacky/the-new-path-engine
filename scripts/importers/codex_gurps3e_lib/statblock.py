@@ -17,6 +17,18 @@ the OCR destroyed is reported missing, never guessed.
 parse(full, fields) returns a dict of numbers and attack dice, plus the
 fields it could not read. ``fields`` is the codex build's own pre-split
 stat dict (row["f"]), used only where the text pattern finds nothing.
+
+Forms the books print that the first passes do not read are tried only where
+those passes find nothing, so a block that already reads is not read
+differently: the Fantasy Bestiary's "Sp/Dodge:" label, a Damage cell that
+ends its line (the Bestiary's dinosaur blocks print no Origin cell), a Speed
+printed as a dash (the Space Bestiary's vacuum dwellers: "Speed/Dodge: -/0"),
+flat damage ("Damage: 1 hit*", "2 hits", "1 cr") and damage by ST
+("Thrust-1 imp").
+
+parse(text, printed=True) reads a block transcribed by hand from the page
+image (codex_gurps3e.HAND): the plausibility limits that guard against OCR
+digit runs do not apply to it (the Space Bestiary prints DR 120 and DR 400).
 """
 
 import re
@@ -75,6 +87,40 @@ def damage_list(text):
         kind = DAMAGE_TYPES.get((m[4] or "").casefold())
         out.append((n, adds, kind))
     return out[:3]
+
+
+# Flat damage, as the books print it: "1 hit*", "2 hits", "1 point per turn",
+# "1 cr#". A rate longer than a turn ("1 hit per 4 seconds", "per minute") is
+# not a strike and is left unread.
+FLAT = re.compile(
+    r"^\s*(\d{1,2})\s*(?:(?:hits?|points?|pts?)\b\.?(?!\s+per\s+(?:\d|second|minute|hour|day))"
+    r"|(cutting|crushing|impaling|cut|cr|imp)\b)",
+    re.I,
+)
+# Damage by ST: "Thrust-1 imp", "Swing+2 cr" (the Basic Set's damage table).
+BASIC = re.compile(
+    r"^\s*(thrust|swing|thr|sw)\s*(?:([+-])\s*(\d{1,2}))?\s*"
+    r"(cutting|crushing|impaling|cut|cr|imp)?\b",
+    re.I,
+)
+
+
+def flat_damage(text):
+    """[(0, points, type or None)] for a flat Damage value; dice 0 marks it."""
+    m = FLAT.match(text or "")
+    if not m or int(m[1]) < 1:
+        return []
+    return [(0, int(m[1]), DAMAGE_TYPES.get((m[2] or "").casefold()))]
+
+
+def basic_damage(text):
+    """(mode, adds, type or None) for a Damage value given by ST, or None."""
+    m = BASIC.match(text or "")
+    if not m:
+        return None
+    adds = int(m[3]) if m[3] else 0
+    return (m[1][:2].casefold().replace("th", "thr"), -adds if m[2] == "-" else adds,
+            DAMAGE_TYPES.get((m[4] or "").casefold()))
 
 
 # Damage the prose states when the block prints "*" or "see text":
@@ -172,21 +218,27 @@ def _repaired(text):
     return _STAT_VALUE.sub(lambda m: m[1] + _ones(m[2]), text)
 
 
-def parse(full, fields=None):
+def parse(full, fields=None, printed=False):
     """The block's numbers; a block with unreadable values is read once more
     with the label and digit misreads of _repaired undone, and that reading
-    is kept when it reads more values."""
-    first = _parse(full, fields)
-    if not first["missing"]:
+    is kept when it reads more values. ``printed`` marks a block transcribed
+    by hand from the page: it is read once, as written, without the OCR
+    plausibility limits."""
+    first = _parse(full, fields, printed)
+    if not first["missing"] or printed:
         return first
     second = _parse(_repaired(full[:1800]) + full[1800:], fields)
     return second if len(second["missing"]) < len(first["missing"]) else first
 
 
-def _parse(full, fields=None):
+DASH = "\u2014\u2013-"
+
+
+def _parse(full, fields=None, printed=False):
     fields = fields or {}
     head = full[:1800]
     out, missing = {}, []
+    dr_max = 100000 if printed else 100
 
     st = _grab(rf"\bST:?\s*({RANGE})", head)
     out["st"] = _first_int(st) if st else _first_int(fields.get("ST"))
@@ -202,10 +254,18 @@ def _parse(full, fields=None):
     out["hp_from"] = "printed hit points" if hits is not None else "HT (3e: hit points equal HT)"
 
     md = pair(_value(r"(?:M[aov]{0,2}v?e?|Speed)\s*[/lIJ1|]?\s*D\w*[:?]?", head), 99, 15)
+    if md is None:
+        # The Fantasy Bestiary's "Sp/Dodge:" (Arctic Mole).
+        md = pair(_value(r"\bSp\s*/\s*Dodge:?", head), 99, 15)
+    if md is None:
+        # A Speed printed as a dash (Space Bestiary, vacuum dwellers): no Move.
+        dodge = _grab(rf"\bSpeed\s*/\s*Dodge:?\s*[{DASH}]\s*/\s*(\d{{1,2}})(?!\d)", head)
+        if dodge is not None and int(dodge) <= 15:
+            md = (None, int(dodge))
     if md is None and fields.get("Dodge"):
         md = (_first_int(fields.get("Move") or fields.get("Speed")), _first_int(fields["Dodge"]))
     out["move"], out["dodge"] = md or (None, None)
-    pd = pair(_value(r"PD\s*[/lIJ1|V]{0,2}\s*DR:?", head), 10, 100)
+    pd = pair(_value(r"PD\s*[/lIJ1|V]{0,2}\s*DR:?", head), 10, dr_max)
     if pd is None and fields.get("PD") and fields.get("DR"):
         pd = (_first_int(fields["PD"]), _first_int(fields["DR"]))
     out["pd"], out["dr"] = pd or (None, None)
@@ -217,16 +277,26 @@ def _parse(full, fields=None):
     out["damage_from"] = "stat block"
     if not attacks and fields.get("Damage"):
         attacks = damage_list(fields["Damage"])
+    # The cell as far as the end of its own line, where the passes above read
+    # nothing: a cell with no Origin, Reach or Weight after it, flat damage,
+    # damage by ST.
+    cell = _grab(r"D[ae]m?\w{0,2}ge[:?]?[ \t]*([^\n]*)", head) or ""
+    cell = re.split(r"\s+(?:Origin|Reach|Habitats?|Weight|Wt)\b", cell)[0]
     if not attacks:
+        attacks = damage_list(cell) or flat_damage(cell)
+    basic = None if attacks else basic_damage(cell)
+    if not attacks and not basic:
         attacks = text_damage(full)
         out["damage_from"] = "description"
     out["attacks"] = [dict(dice=n, adds=a, type=k) for n, a, k in attacks]
+    if basic:
+        out["basic"] = dict(zip(("mode", "adds", "type"), basic))
     reach = _grab(r"Reach:?\s*([CR0-9][CR0-9 ,\-]*)", head) or fields.get("Reach") or ""
     out["reach"] = " ".join(str(reach).split())
     for k in ("st", "dx", "ht", "hp", "dodge", "pd", "dr"):
         if out.get(k) is None:
             missing.append(k)
-    if not out["attacks"]:
+    if not out["attacks"] and not basic:
         missing.append("damage")
     out["missing"] = missing
     return out

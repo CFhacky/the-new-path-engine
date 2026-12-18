@@ -10,9 +10,11 @@ import json
 import os
 import re
 import sys
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests"), str(ROOT)]
@@ -52,6 +54,13 @@ class Tables(unittest.TestCase):
         for k, e in creatures.items():
             self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$", k)
             self.assertLessEqual(set(e), allowed, k)
+            if "repair" in e:
+                # A receipt: the hash of the private repair text and where it
+                # was read, never the text.
+                self.assertEqual(set(e["repair"]), {"sha256", "source"}, k)
+                self.assertRegex(e["repair"]["sha256"], r"^[0-9a-f]{64}$", k)
+                self.assertRegex(e["repair"]["source"],
+                                 r"\.pdf (page \d+ \(Creature Table\)|pdf index \d+(-\d+)?)$", k)
         for k, e in rules.items():
             self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$", k)
             self.assertLessEqual(set(e), {"sha256", "gap", "spell", "weapon", "casts", "defense",
@@ -80,8 +89,180 @@ class Tables(unittest.TestCase):
             self.assertEqual(json.loads(json.dumps(build(*args))), table[k], k)
 
 
+HAND_BLOCK = ("Test Beast\nST: 20-26 Move/Dodge: 8/6 Size: 3\nDX: 13 PD/DR: 2/3 Weight: 400 lbs.\n"
+              "IQ: 4 Damage: 1d+2 cut Origin: R\nHT: 14/18-22 Reach: C, 1 Habitats: F\n")
+# A damaged row: the label of Move/Dodge is lost, and the Codex's own fields
+# hold a wrong ST and another creature's damage that read without complaint.
+DAMAGED_ROW = dict(fam="gurps3e_creature", book="Test Book (3e)", name="Test Beast", page="9",
+                   f={"ST": "12", "Damage": "3d imp"},
+                   full="Test Beast\nST: 12 8/6 Size: 3\nDX: 13 PD/DR: 2/3\n1Q: 4 Demage? "
+                        "Origin: R\nBT: 14/18-22 Reach: C, 1\n")
+
+
+class HandRepairs(unittest.TestCase):
+    """Stat blocks read by hand from the page image (g.HAND): the private
+    reading replaces a damaged row's text; the table keeps numbers, receipts
+    and hand-reviewed gap reasons only."""
+
+    def test_committed_hand_readings(self):
+        creatures, _ = g.tables()
+        hand = {k: e for k, e in creatures.items() if g.is_hand(e.get("repair"))}
+        fighters = [k for k, e in hand.items() if "gap" not in e]
+        self.assertEqual(len(fighters), 85)
+        self.assertEqual(sum("gap" not in e for e in creatures.values()), 758)
+        self.assertEqual(len(g.creature_names()), 758)
+        get = lambda book, name: creatures[g.key("gurps3e_creature", f"GURPS {book} (3e)", name)]  # noqa: E731
+        # The Codex fields read ST 12; the page prints 1-2.
+        self.assertEqual((get("Bestiary", "Beaver")["st"], get("Bestiary", "Beaver")["hp"]), (1, 3))
+        # Printed DR above the OCR plausibility limit, and a Speed printed as a dash.
+        hound = get("Space Bestiary", "Warp Hound")
+        self.assertEqual((hound["move"], hound["dodge"], hound["pd"], hound["dr"], hound["hp"]),
+                         (None, 8, 6, 400, 400))
+        self.assertEqual(get("Space Bestiary", "Core Crawler")["dr"], 120)
+        # Flat damage, damage by ST, damage from the creature's own paragraph.
+        self.assertEqual(get("Fantasy Bestiary", "Hirudo")["attacks"], [dict(dice=0, adds=2, type=None)])
+        self.assertEqual(get("Fantasy Bestiary", "Taltos Horse")["attacks"],
+                         [dict(dice=0, adds=1, type="cr")])
+        snagger = get("Space Bestiary", "Snagger")
+        self.assertEqual(snagger["attacks"], [dict(dice=1, adds=0, type="imp")])
+        self.assertEqual(snagger["damage_from"], "thrust-1 at ST 15 (Basic Set damage table)")
+        scorpion = get("Bestiary", "Scorpion, Giant")
+        self.assertEqual(([a["type"] for a in scorpion["attacks"]], scorpion["damage_from"]),
+                         (["cr", "imp", "cut"], "description"))
+
+    def test_hand_gaps_name_what_the_page_gives(self):
+        creatures, _ = g.tables()
+        gaps = g.hand_gaps()
+        self.assertEqual(len(gaps), 95)
+        for k, item in gaps.items():
+            self.assertEqual(set(item), {"sha256", "gap"}, k)
+            self.assertEqual(creatures[k]["sha256"], item["sha256"], k)
+            self.assertEqual(creatures[k].get("gap"), item["gap"], k)
+            self.assertRegex(item["gap"], r"^(source|needs primitive): [^\n]{10,200}$", k)
+        # Every creature gap is a reviewed one; the OCR gaps are gone.
+        left = {k for k, e in creatures.items() if "gap" in e}
+        self.assertEqual(left, set(gaps))
+        # A reading that is in the store but gives no fighter keeps its receipt.
+        self.assertEqual(sum("repair" in creatures[k] for k in gaps), 16)
+        self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_creature", "GURPS Fantasy Bestiary (3e)",
+                                     "Catoblepas"),
+                         "needs primitive: untyped damage armor does not stop (a Dehydrate gaze "
+                         "resisted by HT, 2d-2 or 3d-3; no physical attack)")
+        self.assertTrue(g.codex_gap("gurps 3e", "gurps3e_creature", "GURPS Bestiary (3e)",
+                                    "Llama").startswith("source: no attack"))
+
+    def test_fighter_names_that_stood_before_keep_their_creature(self):
+        names = g.creature_names()
+        for name in ("Leopard", "Hippopotamus", "Dinohyus"):
+            self.assertEqual(names[g.slug(name) + "-g3"][1], "GURPS Dinosaurs (3e)")
+            self.assertEqual(names[g.slug(name) + "-b-g3"], (name, "GURPS Bestiary (3e)"))
+        self.assertEqual(names["rat-giant-g3"][1], "GURPS Fantasy Bestiary (3e)")
+        self.assertEqual(names["rat-giant-b-g3"][1], "GURPS Bestiary (3e)")
+
+    def test_a_hand_reading_replaces_the_row_and_its_fields(self):
+        row = DAMAGED_ROW
+        self.assertIn("gap", g.creature_entry(row))
+        item = g._source_repair.entry(row["full"], HAND_BLOCK, g.HAND + ": test.pdf pdf index 9")
+        e = g.creature_entry(row, item)
+        self.assertNotIn("gap", e)
+        self.assertEqual((e["st"], e["dx"], e["iq"], e["ht"], e["hp"], e["move"], e["dodge"],
+                          e["pd"], e["dr"]), (20, 13, 4, 14, 18, 8, 6, 2, 3))
+        self.assertEqual(e["attacks"], [dict(dice=1, adds=2, type="cut")])
+        self.assertEqual(e["repair"], dict(sha256=g.digest(HAND_BLOCK), source=item["source"]))
+        self.assertEqual(e["sha256"], g.digest(row["full"]))
+        self.assertNotIn("Test Beast", json.dumps(e))
+        # The reading applies only to the row text it was made for.
+        stale = g.creature_entry(dict(row, full=row["full"] + " "), item)
+        self.assertNotIn("repair", stale)
+        self.assertIn("gap", stale)
+        # A stored line that is not a hand reading is still a Creature Table line.
+        table = g._source_repair.entry(row["full"], HAND_BLOCK, "test.pdf page 9 (Creature Table)")
+        self.assertIn("gap", g.creature_entry(row, table))
+
+    def test_a_hand_reading_is_taken_as_printed(self):
+        row = dict(DAMAGED_ROW, name="Test Hound")
+        block = ("Test Hound\nST: 150  Speed/Dodge: \u2014/7  Size: 900\nDX: 16  PD/DR: 5/250\n"
+                 "IQ: 4  Damage: 10d imp  Habitat: V\nHT: 17/350  Reach: C, 1-20\n")
+        e = g.creature_entry(row, g._source_repair.entry(row["full"], block, g.HAND + ": t"))
+        self.assertEqual((e["move"], e["dodge"], e["dr"], e["hp"]), (None, 7, 250, 350))
+        # The same block as row text keeps the OCR plausibility limit.
+        self.assertIn("gap", g.creature_entry(dict(row, full=block, f=None)))
+        # Damage by ST resolves at the block's ST.
+        thrust = block.replace("10d imp", "Thrust-1 imp").replace("ST: 150", "ST: 15-30")
+        e = g.creature_entry(row, g._source_repair.entry(row["full"], thrust, g.HAND + ": t"))
+        self.assertEqual(e["attacks"], [dict(dice=1, adds=0, type="imp")])
+
+    def test_a_reviewed_gap_wins(self):
+        row = DAMAGED_ROW
+        item = g._source_repair.entry(row["full"], HAND_BLOCK, g.HAND + ": test")
+        k = g.key(row["fam"], row["book"], row["name"])
+        reviewed = {k: dict(sha256=g.digest(row["full"]), gap="needs primitive: test")}
+        with mock.patch.object(g, "hand_gaps", lambda: reviewed):
+            e = g.creature_entry(row, item)
+            self.assertEqual(e["gap"], "needs primitive: test")
+            self.assertEqual(set(e), {"sha256", "page", "repair", "gap"})
+            # A reviewed reason for other row text does not apply.
+            other = dict(row, full=row["full"] + "x")
+            self.assertNotEqual(g.creature_entry(other).get("gap"), "needs primitive: test")
+
+    def test_loading_staged_readings_keeps_the_rest_of_the_store(self):
+        row = DAMAGED_ROW
+        k = g.key(row["fam"], row["book"], row["name"])
+        staged = {"0": dict(family=row["fam"], book=row["book"], name=row["name"],
+                            status="recovered", text=HAND_BLOCK,
+                            source="I:/Sourcebooks/GURPS/GURPS 3E/test.pdf page 9, pdf index 8"),
+                  "1": dict(family=row["fam"], book=row["book"], name="Harmless", status="not_in_book",
+                            text="...", source="x.pdf page 1, pdf index 1")}
+        with tempfile.TemporaryDirectory() as folder:
+            export, file = Path(folder) / "export.json", Path(folder) / "staged.json"
+            export.write_text(json.dumps([dict(row, sys="GURPS 3e")]), encoding="utf8")
+            file.write_text(json.dumps(staged), encoding="utf8")
+            with mock.patch.dict(os.environ, {"NEW_PATH_SOURCE_REPAIRS": folder}):
+                kept = dict(row_sha256="0" * 64, text="1\n2", source="x.pdf page 1 (Creature Table)")
+                g._source_repair.save(g.NAME, {"other|row|key": kept})
+                self.assertEqual(g.hand_repairs(export, [file]), [k])
+                store = g._source_repair.load(g.NAME)
+                self.assertEqual(set(store), {"other|row|key", k})
+                self.assertEqual(store["other|row|key"], kept)
+                self.assertTrue(g.is_hand(store[k]))
+                self.assertRegex(store[k]["source"], r"test\.pdf pdf index 8$")
+                self.assertNotIn("gap", g.creature_entry(row, store[k]))
+                # The Creature Table command keeps the hand reading too.
+                with mock.patch.object(g, "TABLE_PDF", Path(folder) / "none.pdf"):
+                    g.repair(export)
+                self.assertEqual(set(g._source_repair.load(g.NAME)), {"other|row|key", k})
+
+
 class StatBlock(unittest.TestCase):
     """The parser on constructed blocks in the two printed layouts."""
+
+    def test_forms_the_books_print(self):
+        block = "ST: 50 %s Size: 4\nDX: 8 PD/DR: 3/2\nIQ: 3 Damage: %s\nHT: 15/30 Reach: C\n"
+        # "Sp/Dodge:" (Fantasy Bestiary) and a Damage cell that ends its line
+        # (Bestiary dinosaur blocks print no Origin cell).
+        p = statblock.parse(block % ("Sp/Dodge: 3/4", "3d-1 imp#"))
+        self.assertEqual((p["move"], p["dodge"], p["attacks"], p["damage_from"], p["missing"]),
+                         (3, 4, [dict(dice=3, adds=-1, type="imp")], "stat block", []))
+        # A Speed printed as a dash (Space Bestiary vacuum dwellers).
+        p = statblock.parse(block % ("Speed/Dodge: \u2014/0", "4d cr"))
+        self.assertEqual((p["move"], p["dodge"], p["missing"]), (None, 0, []))
+        # Flat damage; a rate longer than a turn is not a strike.
+        for cell, want in (("1 hit*", [dict(dice=0, adds=1, type=None)]),
+                           ("2 hits*", [dict(dice=0, adds=2, type=None)]),
+                           ("1 cr#", [dict(dice=0, adds=1, type="cr")]),
+                           ("1 point per turn for 2 to 4 turns", [dict(dice=0, adds=1, type=None)]),
+                           ("1 hit per 4 seconds (2 hits maximum)*", []),
+                           ("2 points per 30 seconds", []), ("*", []), ("0", []), ("none", [])):
+            p = statblock.parse(block % ("Move/Dodge: 3/4", cell))
+            self.assertEqual((p["attacks"], "damage" in p["missing"]), (want, not want), cell)
+        # Damage by ST is left for the converter to resolve at the block's ST.
+        p = statblock.parse(block % ("Move/Dodge: 3/4", "Thrust-1 imp"))
+        self.assertEqual((p["basic"], p["attacks"], p["missing"]),
+                         (dict(mode="thr", adds=-1, type="imp"), [], []))
+        # DR above 100 reads only in a block transcribed by hand.
+        big = block.replace("3/2", "6/120") % ("Move/Dodge: 1/0", "8d cr")
+        self.assertEqual(statblock.parse(big)["missing"], ["pd", "dr"])
+        self.assertEqual(statblock.parse(big, printed=True)["dr"], 120)
 
     def test_horizontal_layout(self):
         p = statblock.parse("Test Beast\n\nST: 20-26 Move/Dodge: 8/6 Size: 3\n\n"
@@ -525,6 +706,66 @@ class KernelParity(unittest.TestCase):
         finally:
             tmp.unlink(missing_ok=True)
         self.assertGreater(turns, 200)
+
+    def test_hand_read_cards_match_on_the_kernel(self):
+        """Flat damage, damage by ST, DR above 100 and a Speed printed as a
+        dash: the attack, and the control hobgoblin's longsword back."""
+        hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+        tmp = ROOT / "tests" / "_g3_hand.json"
+        try:
+            for fighter, label, dice in (("hirudo-g3", "Attack (2 points)", "2d1"),
+                                         ("taltos-horse-g3", "Attack (1 point cr)", "1d1"),
+                                         ("snagger-g3", "Attack (1d imp)", "1d6"),
+                                         ("warp-hound-g3", "Attack (12d imp)", "12d6"),
+                                         ("core-crawler-g3", "Attack (8d cr)", "8d6")):
+                name, book = g.creature_names()[fighter]
+                card = g.creature_card(name, fused=g.FIXTURE, book=book)
+                self.assertEqual(card["abilities"][label]["effects"][0]["dice"], dice)
+                card["reviewed"] = True
+                tmp.write_text(json.dumps(card), encoding="utf8")
+                report = characters.compile_files([tmp])
+                self.assertTrue(report["ready"], (fighter, report["errors"]))
+                for order, plan in (([0, 1], {"main": label}), ([1, 0], {"main": "Longsword"})):
+                    with self.subTest(fighter=fighter, first=order[0]):
+                        state = r.start(
+                            [report, copy.deepcopy(hob)],
+                            [dict(id="Beast", team="a", position=[0, 0, 0], speed=30),
+                             dict(id="Hob", team="b", position=[5, 0, 0], speed=30,
+                                  standard=["Longsword"])],
+                            0, scoped=True,
+                        )
+                        state["order"] = order
+                        state["units"][1]["native"]["hp"] = 200
+                        log = same_turn(self, self.exe, state, plan)
+                        self.assertTrue(any(e.get("ability") == plan["main"] for e in log["events"]))
+                if not dice.endswith("d1"):
+                    continue
+                # Flat points stay flat: one-sided dice always show their
+                # maximum, so the card switches the Fury bonus die off. A hit
+                # does the printed points (twice on a confirmed critical).
+                points = int(dice[:-2])
+                self.assertIs(card["abilities"][label]["effects"][0]["fury"], False)
+                hits = []
+                for seed in range(12):
+                    state = r.start(
+                        [report, copy.deepcopy(hob)],
+                        [dict(id="Beast", team="a", position=[0, 0, 0], speed=30),
+                         dict(id="Hob", team="b", position=[5, 0, 0], speed=30,
+                              standard=["Longsword"])],
+                        seed, scoped=True,
+                    )
+                    state["order"] = [0, 1]
+                    state["units"][1]["native"]["hp"] = 200
+                    log = same_turn(self, self.exe, state, {"main": label})
+                    hits += [e for e in log["events"] if e.get("dmg_rolls")]
+                self.assertGreaterEqual(len(hits), 2, fighter)
+                for e in hits:
+                    self.assertNotIn("fury", e, fighter)
+                    self.assertEqual(e["dmg_rolls"], [1] * points, fighter)
+                    self.assertEqual(e["damage_dealt"],
+                                     points * (2 if e.get("confirmed_crit") else 1), fighter)
+        finally:
+            tmp.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

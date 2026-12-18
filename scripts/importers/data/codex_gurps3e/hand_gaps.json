@@ -1,0 +1,382 @@
+{
+ "gurps3e_creature|GURPS Bestiary (3e)|Dog": {
+  "sha256": "d8669397648045ef237f1a062b3b4bf34095cd77059683b413ece87b774b7862",
+  "gap": "needs primitive: bite damage from the creature's ST (the entry prints no dice, only a pointer to the Basic Set table)"
+ },
+ "gurps3e_creature|GURPS Bestiary (3e)|Llama": {
+  "sha256": "ae6077d198b39352b2448d3af1401a8ad311141056073e826a64344eb354f7b3",
+  "gap": "source: no attack (the block prints a dash for Damage; its bite and kick are described as ineffectual)"
+ },
+ "gurps3e_creature|GURPS Bestiary (3e)|Moray Eel": {
+  "sha256": "8815aba850afebf7b560463b58b62edb0226144001ccc86e403287ee118d40b9",
+  "gap": "needs primitive: bite damage from the creature's ST (the entry prints no dice, only a pointer to the Basic Set table)"
+ },
+ "gurps3e_creature|GURPS Bestiary (3e)|Poisonous Fish": {
+  "sha256": "eb91a175042616578dc4a279d79f40890f272f5b3a584404dba6007b687a1dfa",
+  "gap": "source: no attack printed (spines envenom whoever brushes them; the venom is a range, 1d to 3d, of a random type)"
+ },
+ "gurps3e_creature|GURPS Bestiary (3e)|Shagamaw": {
+  "sha256": "fd3e82821da2970c1b1409f50f9b7ae1ec2b246b45c731897b50d18587d83b1d",
+  "gap": "source: no attack (the block prints a dash for Damage; described as harmless)"
+ },
+ "gurps3e_creature|GURPS Bestiary (3e)|Strong Toad": {
+  "sha256": "a568e92275d903c66edd843302bd834e0df5b36ba6609cb4919c0f8128a4ab19",
+  "gap": "source: no damaging attack (its only power is a Lesser Geas spell)"
+ },
+ "gurps3e_creature|GURPS Bestiary (3e)|Whale": {
+  "sha256": "1012d4e702089f30fef86f7192ed0a68eff9d800d9faeb27234bcde99bbf743b",
+  "gap": "source: no attack or damage printed in the entry (Damage is *)"
+ },
+ "gurps3e_creature|GURPS Dinosaurs (3e)|Ammonite": {
+  "sha256": "b91ea5ed7b34b76dc3f25a3cceee761f19299fab86fdf3e406208fbb6791f649",
+  "gap": "source: no damage printed (a poisoned bite whose effect is left to the GM)"
+ },
+ "gurps3e_creature|GURPS Dinosaurs (3e)|Othnielia": {
+  "sha256": "877ba3fab82e30dbead45f0af988102be51ff423861441f2008eb8abe5723f82",
+  "gap": "source: no attack (the block prints a dash for Damage; it has no attack)"
+ },
+ "gurps3e_creature|GURPS Dinosaurs (3e)|Pterodaustro": {
+  "sha256": "3e40c7ecc08891bc707ddf0df55698ab7d6a06b4965201f8f3571ba814c4bc3c",
+  "gap": "source: no attack (the block prints a dash for Damage; a filter feeder)"
+ },
+ "gurps3e_creature|GURPS Dinosaurs (3e)|Trilobite": {
+  "sha256": "71cee81c275500f0f14595872f29ea114636549d01b28ca2399156c00e73c71f",
+  "gap": "needs primitive: swarm damage (no attack for one animal; a swarm does from 1 point to 1 die a turn)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|AMPHISBAENA": {
+  "sha256": "c259cbfafbdb383d418deb06e351ca88687a83d200f47e5eff66a3821b767509",
+  "gap": "needs primitive: poison (HT roll against damage over time): venom only (1d+1), the bite has no damage of its own"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Bombardier Beetle, Giant": {
+  "sha256": "1d8dbdb520e98c7ff7e0de470ff2d9771801fc71a10a4f73bd1b3e0d284340e1",
+  "gap": "needs primitive: poison gas cloud (1d+1 a turn on a failed HT roll in an area); it never attacks"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Catoblepas": {
+  "sha256": "8d43a34461cd409ceae03d52f799242b0aa61022d5e450a73be2d2926217544e",
+  "gap": "needs primitive: untyped damage armor does not stop (a Dehydrate gaze resisted by HT, 2d-2 or 3d-3; no physical attack)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Caustigus": {
+  "sha256": "c7f174f16c350b3d8508c3109a7edfcf8869bcbb614420780b79be61d2c665ad",
+  "gap": "needs primitive: grapple and drowning (no strike; the acid damage is left to the GM)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Ccoa": {
+  "sha256": "587001ffaacd16515f88ccf9d2c8aafde4aadad35f5b9beebc44f5cc69df1853",
+  "gap": "needs primitive: creature spellcasting (it attacks only with spells; no physical attack is printed)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Charadrius": {
+  "sha256": "3d4e09f2145f9bf1072d09aa6d82f63a4dd3c42df0d09808aca2f6afa1a6ef02",
+  "gap": "source: no attack (the block prints a dash for Damage; it never attacks)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Devilbush": {
+  "sha256": "b38b5641d42888de5fd0d8a34043799e730a36884de4b28bb1a9dc1ec61ccc82",
+  "gap": "needs primitive: grapple, then HT loss every five minutes from a Sickness spell (no strike)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Fideal": {
+  "sha256": "f3b5a57ba5522cd081f8a60879c4410ab739fbb7f767c3557aca97acd58b2044",
+  "gap": "needs primitive: grapple and drowning (no damage printed)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Fury Beast": {
+  "sha256": "883aabc68969ce6dad34b23aac58ffaaa294c56c28b1cb7c9fc31fcc00b74143",
+  "gap": "source: no damaging attack (its only power is a defensive Madness spell); the Codex row also holds the next entry's block, whose damage is not this creature's"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|HEMORRHOSIS": {
+  "sha256": "556b5479011027a39a1a609d100a5e4a04b1c3b2d1816e42168d89dc76db7f78",
+  "gap": "needs primitive: poison (HT roll against damage over time): venom only (1d+1, or 2d+2 on a failed HT-4 roll), the fangs do no damage"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Herecine": {
+  "sha256": "d8cd950496b09eaadea945a6e0bff0d461f8a43c4c9a61ac83ecd401ba6a96c4",
+  "gap": "source: no DX and no Dodge printed (a plant: both are dashes)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Hide": {
+  "sha256": "7393883776312f054569159bf33610d829209309539207d7d326dd21d6e4db86",
+  "gap": "needs primitive: engulfing grapple with acid damage each turn (1d-1; no strike)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Jaculus": {
+  "sha256": "8f54dd22206d54e1471cce533756486118dd9c5d0710c830d3f97bea6f4507af",
+  "gap": "needs primitive: poison (HT roll against damage over time): venom only (2d-1), the bite has no damage of its own"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Kekeko": {
+  "sha256": "4d2c08b3cc991bd29d3ee81cbc37105729324fc836e23bb4bc39022f9b94b76a",
+  "gap": "source: no attack (the block prints a dash for Damage; it only casts healing and calming spells)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Kraken": {
+  "sha256": "752aa801e849ea822c5695cff8ddc32e224c761503cbd082ff163facfe980c6f",
+  "gap": "needs primitive: damage equal to a contest margin, and bite damage from ST (no dice printed)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Leontophontes": {
+  "sha256": "8d6be1c68bcff776aab5269ee727eb298949b87e0e6b24930138858b2249fa46",
+  "gap": "source: no attack (the block prints a dash for Damage; it has no attack)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Nemean Lion": {
+  "sha256": "c6ec82ce145a9d2511ee8e5d97e1d3e6c97436e543b9c67d365be11a4c9cdf6b",
+  "gap": "needs primitive: invulnerability (DR is printed as *: no weapon harms it)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Nhang": {
+  "sha256": "afeb5229189aa3d0ff06dd598a235817780870a02c667fb39c231dbfa5b38c5e",
+  "gap": "source: Dodge is printed as * and the entry states none"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Pegasus": {
+  "sha256": "65eb027bb1ce9bde33b724edab1c7f60d7cb06da75d39832ad2ccf4eb4160250",
+  "gap": "source: no attack (the block prints a dash for Damage; it never attacks)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Pretkin": {
+  "sha256": "3cc4ec9dca23a784059b13025cc9f9805eab8e7a4bf6b9ad335d18d2c5b82a6a",
+  "gap": "needs primitive: blood drain over time (1 hit every 4 seconds, 2 at most; no strike)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Remora": {
+  "sha256": "08046dbf3ebb0db545c9edda0caece2589bd81870d4a8aedf56e8ea429c8c769",
+  "gap": "source: no attack on creatures (Damage is *: its power stops ships)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Rumtifusel": {
+  "sha256": "6b6f5677cc5d004950d16e6906effd2a16e1df6523acfb7fb539d686b75ddaca",
+  "gap": "needs primitive: grapple and choking (no damage figure printed; a Basic Set rule)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Salamander": {
+  "sha256": "3c009d43e1cee7d86c48ca655a8f233d1d4e310551fa2dcade48c39ed241bf0f",
+  "gap": "needs primitive: grapple with cold damage each turn after an armor delay (no strike); the first digit of the figure (1d-1) is damaged on the scan"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Scitalis": {
+  "sha256": "e90fc3d0d8b6035363f8fd20a690892affae93d25036cf19ce5faa65a7fe22ec",
+  "gap": "needs primitive: poison (HT roll against damage over time): venom only (1d+1), the bite has no damage of its own"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Spiders, Giant": {
+  "sha256": "0a5bdc33d668b41671bdca7af684ca9333d49333d3f565321f31272b670f9164",
+  "gap": "source: the entry runs onto printed p. 72, which the scan lacks; the part on p. 71 gives bite damage only by ST (Basic Set table)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Taddarita": {
+  "sha256": "4de648d88397d857f1b7eb5a7e8b3407df5dcd548d4869cc53b12194b606395f",
+  "gap": "needs primitive: creature spellcasting (it never attacks physically)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Tangle Weeds": {
+  "sha256": "eaa141ced22cee10dd4e50b1387491ab725bbfb16d321e5555db298cffa4a24c",
+  "gap": "needs primitive: swarm damage and venom (the plant only grapples; its ant swarm does 2 points a turn plus a paralysing venom)"
+ },
+ "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Vodyanye": {
+  "sha256": "4273a8098bcf73ab80c8388ec63263d8c1519a12a1a38d8dac5e9de010c6ff1b",
+  "gap": "needs primitive: grapple and drowning (no damage printed)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Air Raid Worm": {
+  "sha256": "1ad818491c0c8913e5186c43cb0a23dffac820933c4de835ad31b64cb59b59a9",
+  "gap": "needs primitive: fright check (its howl; no damage in the entry)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Aldo Bush": {
+  "sha256": "e880c65656af4825cca89f734af03cfb29596655310f72f7358967d0bfc39233",
+  "gap": "source: no DX and no damage (a plant whose dust causes hallucinations)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Anchor Weed": {
+  "sha256": "f08dd9ab178f8c4713d4425d6a3ca66078a31709e86a11380f600872145fe322",
+  "gap": "source: no damage (Damage is *: it grabs boats in a contest of ST)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Antimatter Swarm": {
+  "sha256": "4970c5e40112376b633b62c029d3b125a48d1ccb86e0a034a2826fb1a4de27aa",
+  "gap": "source: no damage dice (Damage is *: contact annihilates)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Asphyxer": {
+  "sha256": "ad7002dc94d61196d0e2a756cb47ae6bde476756ff9c9effe95d279880057d58",
+  "gap": "needs primitive: swarm and suffocation (no damage dice in the entry)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Aspirin Fish": {
+  "sha256": "1d8dd3738b63929b11e73ba4e1d8e817dd476271faf245e08286b63b33b4ab53",
+  "gap": "source: no attack (the block prints a dash for Damage)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Blindball": {
+  "sha256": "3e0cb25c194d9b481661f8139f30efb5414c3427bc6bf015ea74cb8a1c7183b7",
+  "gap": "source: no damage figure (it fights only with psionics)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Blue Plate": {
+  "sha256": "46d698d0e819e42bc1e774c15b436532ed20204dcc107b714e0d340b6ff25212",
+  "gap": "source: no attack (Damage is printed as none)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Blue Tikittit (Brain)": {
+  "sha256": "19abd15620e53dbc348733bba53c9818f6298036b684bd0be16de81e657fdb3e",
+  "gap": "source: no attack (the block prints a dash for Damage; the brain caste has no attack)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Blue Tikittit (Warrior - \"Ripper\")": {
+  "sha256": "10b6a206a333c8186de8ca0133cf042174788320505e3c9d84ffb38c95c71488",
+  "gap": "needs primitive: damage equal to a contest margin (a grapple, then 1 point per point the ST contest is won by)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Breakfast Tree": {
+  "sha256": "43a1c0fe907f48ab1c88269d22754fd7a6daf24e3d97a67993d21d980aab0925",
+  "gap": "source: no attack (the block prints a dash for Damage; a tree)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Brok": {
+  "sha256": "33b5c544a1b6f6c4edf86ae9098945f03984c512e0306b52e40cf2e11fe4a722",
+  "gap": "source: no damage figure (the entry says damage depends on the attack and the creature's size)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Catapult": {
+  "sha256": "aa38210578789b243a4e7cf8be4b44c3b98aa62410b45b4a80ce15cb128405dd",
+  "gap": "source: no damage figure (telekinetic throws; fall and boulder damage are not printed)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Cave Flap": {
+  "sha256": "9e9668690226fde50c4706a73d6e48c97516ba02462fd93d7ffdfd440335330f",
+  "gap": "source: no attack (the block prints a dash for Damage; the swarm slows and blinds and does no damage)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Clerthick": {
+  "sha256": "11970017f4760c21cceee77279ba19c285cfc4996b8b87b775fe084e18eb25cb",
+  "gap": "source: no attack and no DX (an immobile plant: both are dashes)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Crystal Lemur": {
+  "sha256": "f45fc1b3437874943732b015e8c2cf028913b62ac2a5a5cf28aee32913565b2c",
+  "gap": "source: no attack (the block prints a dash for Damage; it only runs away)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Dart Fish": {
+  "sha256": "6cd31206fd2dc77ed75f81433830051e04abff75a71ef15ce5611d882341bf69",
+  "gap": "needs primitive: poison (HT roll against damage over time): venom only (2d, 1d on a made HT roll, after 1 to 2 minutes)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Doomsday Roach": {
+  "sha256": "ed8ace8001b0ec6b6cec4f1938ac9a1fb25e9038d94789e483c82687549b1e10",
+  "gap": "source: no attack (the block prints a dash for Damage; they scatter)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Echo Bird": {
+  "sha256": "a95fc71c913d4aed58e3ccb8e08fffafe0f293f347eddfb7dc99bd1027c662f7",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Fferrel's Worm": {
+  "sha256": "948065f66af75fc458db5e39121e4986c3f1ae6beae999fb66b1086697e0c0f1",
+  "gap": "needs primitive: poison (HT roll against damage over time): a contact poison (2d+2, then 1 hit an hour); no attack in the block"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Finger Ape": {
+  "sha256": "302195d54ce5241d46d71ab62bde3d2f27282b5c7950c19cee4caa4a818f46db",
+  "gap": "source: no attack (the block prints a dash for Damage)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Fire Tortoise": {
+  "sha256": "2cd93b24356683427f67c61c14a24351b5628c86913de2af30de2dff5e622755",
+  "gap": "source: no Dodge and no damage dice printed (its attack is psionic pyrokinesis)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Gas Grazer": {
+  "sha256": "6be568b597a5fa0eb7d6ced7ecc332f69a650ce2702df265a08b35ab7b74fb05",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Gas Worm": {
+  "sha256": "e57f357fd6808133f78d5d9cd914ffd995bad1ac73476115396eb02b47a75664",
+  "gap": "source: no attack (the block prints a dash for Damage; no effective attack)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Glider Sail": {
+  "sha256": "4951c937e40f0bdf137e84837fbe9fa898f8fd9efa394f17dca75802e11af118",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Glow Float": {
+  "sha256": "0b79bcac85cad92439ce410c38c3fd3beb61550b66b1b9c05710c049289eecd3",
+  "gap": "source: no attack (the block prints a dash for Damage)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Green Tikittit": {
+  "sha256": "a2772737c8b2d1d2ea032ea50679c9b591d760b8e59e777d6b48ccd36f2a48d8",
+  "gap": "source: no attack (the block prints a dash for Damage; a herd animal)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Haldon": {
+  "sha256": "9faf2b897fa903b437c2f745fd82be894292ac1b24687ab3e68bae34b2b7878d",
+  "gap": "needs primitive: grapple and encasement with acid damage over time (1 point every 30 seconds; no strike)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Hyperactivator": {
+  "sha256": "bed2fda0a0fd7f9dfe398da8c02eba4042e233e76bbeb2341a00447090e9b408",
+  "gap": "source: no damage (Damage is *: an internal parasite)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Jammer": {
+  "sha256": "d2135458a000bbcae9544849d617f960ec419633c69f1ed42e8800b6cb39a9ee",
+  "gap": "source: no damage (Damage is *: it jams transmissions)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Light Mine": {
+  "sha256": "b994dd6a61d7d77125413156ca6220812b2daa3eb52b7e0562ece19c9562d3cb",
+  "gap": "source: no damage (Damage is *: a blinding flash, HT roll)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Mansion Tree": {
+  "sha256": "fe757b961e850adf79884c29090070099f4ebf89040669dc3edcf9d1b57fd69a",
+  "gap": "source: no attack (the block prints a dash for Damage; a tree)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Miasma": {
+  "sha256": "5aab8abc3126484fbc48cdc73df376f0673a4dfd68f3165b81671d7da6ffaa9c",
+  "gap": "source: no damage (Damage is *: an odor, HT roll each turn or collapse)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Na'sing": {
+  "sha256": "b8a67392e7d79750113ea4ed8ba4ac50bb12ab2b07912d62785d7b14efecabd3",
+  "gap": "source: no attack (Damage is printed as 0)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Ore Grabber": {
+  "sha256": "00806debfdf100f673a3c371553e93d101c558b75fd89b9ef19c16f9dbd2fbfa",
+  "gap": "source: no damage (Damage is *: it grabs metal objects)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Phase Ape": {
+  "sha256": "b66902e16d4795da24dc66295eba0f864c4432b01227364008367696ea9c3013",
+  "gap": "source: no damage figure (it teleports attackers away; the fall is given no value)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Phlebotomouse": {
+  "sha256": "ce8f7cc02c73f1f4be156d049e41005c22cd8c67c2a755b8f2097f8cb630fd9c",
+  "gap": "needs primitive: blood drain over time on a sleeping victim (1 point every 2 seconds; no strike)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Pining Pigeon": {
+  "sha256": "20ce4c47f5801b4c526bed8fce39cf7cd45665b82aeddc1f003918e81a632d10",
+  "gap": "source: no attack (the block prints a dash for Damage)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Popper": {
+  "sha256": "b440952b6ca0b425d91cca722fca354ac38283f9f56005675a92c3eba873afea",
+  "gap": "needs primitive: poison (HT roll against damage over time): a toxin spray (1d-1 HT on a failed HT roll); no strike"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Psider": {
+  "sha256": "a6334652c0919fefd7339c8aa529ca497d75675a3ad1ecd974417c01125f8762",
+  "gap": "source: the bite's own damage is not printed (a paralytic venom follows it)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Rock Dropper": {
+  "sha256": "d35254f75f4c9239cf04100934d7c994cc7cfbaa72b0e4067febd3a3f3b36af7",
+  "gap": "source: no damage figure (it drops stones; their damage is not printed)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Romantic Tree": {
+  "sha256": "fe4c27414f3908b3a57c42bf7a6ac6fab0176db63961d9edd76cab94bf626f89",
+  "gap": "source: no damage (Damage is *: it grabs and holds and never harms the victim)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Sandwich": {
+  "sha256": "de047724e804d01a77787ac063b5c0c6bd52fba9485fe93074e7dfd751ac0861",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Screenmouse": {
+  "sha256": "284a0a36b68337313ed97b3e789ea3c55b2aa3873f9349463d1673a5cd6b49db",
+  "gap": "source: no attack (Damage is printed as 0)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Siryn Toad": {
+  "sha256": "679528e2006ccb01aca7430454efa5dcd0be4adb79bc4c730d20ab6c56c9d547",
+  "gap": "source: no damage (Damage is *: a song that puts hearers to sleep)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Sleepy Willow": {
+  "sha256": "03615f7d652f705518cabb9572ab014ed37af25e18bdbde9a00459b3614afc3f",
+  "gap": "needs primitive: blood drain over time on a sleeping victim (1d+2 a minute; no strike)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Smother Frond": {
+  "sha256": "4b0be43aafeef35e38c77288f91e6d839af40d6ecead93b1cc05a6aca7f38867",
+  "gap": "needs primitive: grapple and suffocation (no damage dice; digestion by the hour)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Snow Snake": {
+  "sha256": "a061ac66ea07e9ca1d96c63300e29d980390adce42e1dfd4cb1dfd2a04a84a68",
+  "gap": "needs primitive: poison (HT roll against damage over time): venom only (3d on a failed HT-6 roll), the bite has no damage of its own"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Solar Dome": {
+  "sha256": "b5955f014754a36a7889780d52ab9fc644a54a5a322cb6313e61f9ea9615ed3c",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Spectre": {
+  "sha256": "aa009599f6c6da1acbb6567705b0f228fce8ec6708625b767b7162f6c5c22be9",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Spritzer": {
+  "sha256": "a9edd593804b83586500f4985fff24e5b9f39e7431e7e2b7b5975bd6a2a82f1d",
+  "gap": "source: no damage (Damage is *: a musk spray, no other attack)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Tootle Bird": {
+  "sha256": "d974043527bd7c42586260430f58ae4ec01fdecc8eac15d684115b7e72a53a4b",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Vacuum Cetacean": {
+  "sha256": "583801697b9307c075b181a0a9d7f8ec5eaa0f520562562b4f446711e55c594b",
+  "gap": "source: no damage figure (Damage is *: it crushes and rams craft)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Vortex": {
+  "sha256": "26f13d7c3ad8dfb6886b46b413a77f0ead21cf44589dae036e0caec5f377d0c0",
+  "gap": "source: no DX printed (a dash); its damage is acid each turn to a swallowed victim"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Wake Rider": {
+  "sha256": "4208101b1416cc3e1cc2df4a6b2332af293736dd6aac94eff84ae46664d0f9fe",
+  "gap": "source: no attack (the block prints a dash for Damage)"
+ },
+ "gurps3e_creature|GURPS Space Bestiary (3e)|Wrong Way": {
+  "sha256": "3f6bd1262a598a275d04e4b314e1fa0ddf8e41c67c9409cf1f6f80114ff80fa8",
+  "gap": "source: no damage (Damage is *: a psionic defence that reverses left and right)"
+ }
+}
