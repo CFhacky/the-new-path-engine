@@ -11259,7 +11259,7 @@
   },
   "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Soul Grinder": {
    "actor": {
-    "speed": 30
+    "speed": 50
    },
    "edition": "whfb",
    "fields_sha256": "ea95fc51be0fe8295c28766b4d142312584ae17161f2d33ff464d532c7a50629",
@@ -11543,6 +11543,7 @@
      "tier 3 by the WFB calibration anchors",
      "special rules from the model's entry at line 4834 of the book's text",
      "Implacable Advance (it may move and shoot): a deployment, formation, terrain or shooting rule, no effect in a one-on-one fight",
+     "profile M 8: the scan lost it; read from the army book's summary page (PDF page 96)",
      "equipment from the army list entry at line 7351 of the book's text",
      "armour save 4+ (natural save 4+): AC +6",
      "ward save 5+",
@@ -11551,9 +11552,7 @@
      "Caught by the Iron Claw (an Initiative test, or its other attacks hit automatically) interpreted as a Reflex save, DC 10 + half HD + Dex, or -20 AC against it for the rest of its turn",
      "Large Target: too large for a Killing Blow or a Stomp; it claims no cover, and the engine gives none"
     ],
-    "omitted": [
-     "profile M unreadable: neutral value used"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (4 attacks)",
      "Hand Weapon",
@@ -15714,10 +15713,11 @@
       "time": "swift"
      }
     },
-    "ac": 20,
+    "ac": 22,
     "armor_bonus": 6,
     "attributes": {
      "cha": 17,
+     "dex": 15,
      "str": 17,
      "wis": 17
     },
@@ -15731,19 +15731,18 @@
     ],
     "hd": 9,
     "hp": 160,
-    "initiative": 0,
+    "initiative": 2,
     "name": "Krell",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
      "tier 3 by the WFB calibration anchors",
      "special rules from the model's entry at line 5746 of the book's text",
+     "profile I 5: the scan lost it; read from the army book's summary page (PDF page 99)",
      "equipment from the army list entry at line 5763 of the book's text",
      "armour save 4+ (armour of the barrows (4+)): AC +6",
      "Killing Blow: threat range 19-20, and a confirmed natural 20 that deals damage slays; not against monsters, monstrous troops, chariots or swarms"
     ],
-    "omitted": [
-     "profile I unreadable: neutral value used"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (3 attacks)",
      "Hand Weapon",
@@ -15752,20 +15751,21 @@
     "reviewed": true,
     "saves": {
      "fort": 3,
-     "ref": 3,
+     "ref": 5,
      "will": 9
     },
     "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
-    "touch": 10,
+    "touch": 12,
     "type": {
      "subtypes": [],
      "type": "undead"
     },
     "wfb_profile": {
      "a": 3,
+     "i": 5,
      "ld": 9,
      "s": 4,
      "t": 5,

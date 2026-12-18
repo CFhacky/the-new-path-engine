@@ -30472,7 +30472,7 @@
  },
  "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Soul Grinder": {
   "actor": {
-   "speed": 30
+   "speed": 50
   },
   "fighter": "soul-grinder-whfb",
   "omitted": {},
@@ -30758,6 +30758,7 @@
     "tier 3 by the WFB calibration anchors",
     "special rules from the model's entry at line 4834 of the book's text",
     "Implacable Advance (it may move and shoot): a deployment, formation, terrain or shooting rule, no effect in a one-on-one fight",
+    "profile M 8: the scan lost it; read from the army book's summary page (PDF page 96)",
     "equipment from the army list entry at line 7351 of the book's text",
     "armour save 4+ (natural save 4+): AC +6",
     "ward save 5+",
@@ -30766,9 +30767,7 @@
     "Caught by the Iron Claw (an Initiative test, or its other attacks hit automatically) interpreted as a Reflex save, DC 10 + half HD + Dex, or -20 AC against it for the rest of its turn",
     "Large Target: too large for a Killing Blow or a Stomp; it claims no cover, and the engine gives none"
    ],
-   "omitted": [
-    "profile M unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Hand Weapon (4 attacks)",
     "Hand Weapon",
@@ -32792,9 +32791,11 @@
    "ac": 17,
    "armor_bonus": 6,
    "attributes": {
+    "cha": 17,
     "con": 15,
     "dex": 9,
-    "str": 17
+    "str": 17,
+    "wis": 17
    },
    "bab": 7,
    "defense": 9,
@@ -32807,16 +32808,14 @@
     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
     "tier 4 by the WFB calibration anchors",
     "Relentless (marching near the enemy needs no Leadership test): a deployment, formation, terrain or shooting rule, no effect in a one-on-one fight",
+    "profile Ld 9: the scan lost it; read from the army book's summary page (PDF page 99)",
     "equipment from the army list entry at line 7340 of the book's text",
     "armour save 4+ (heavy armour, shield): AC +6",
     "Resolute interpreted as +1 Strength in the opening round (the charge)",
     "Ancestral Grudge interpreted as its D6 roll at the first turn: on 5-6, Hatred of every enemy model (the engine does not tell an Orc, Goblin, Skaven or character from another foe)",
-    "Shieldwall (+1 to its Parry save when charged) interpreted as +1 parry in the opening round",
-    "Stubborn (always steadfast) interpreted as the good Will save progression whatever its Leadership"
+    "Shieldwall (+1 to its Parry save when charged) interpreted as +1 parry in the opening round"
    ],
-   "omitted": [
-    "profile Ld unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Charge",
     "Hand Weapon (2 attacks)",
@@ -32838,7 +32837,7 @@
    "saves": {
     "fort": 4,
     "ref": 1,
-    "will": 5
+    "will": 8
    },
    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
    "source": "Codex whfb_wargame Armybook_8ed - Dwarfs - 2014 p.Armybook_8ed - Dwarfs - 2014 [PDF page 44]; profile sha256 49b4817b6acece8c8a8cd6f81ce7d1a97593b93def8bd2e6ef6630c3a3bd2ecc; text sha256 e4afd219d4d555b835f7c68e1b38ba5d8150c8e7cc26e136def797b6311901e1",
@@ -32849,6 +32848,7 @@
    "wfb_profile": {
     "a": 2,
     "i": 2,
+    "ld": 9,
     "s": 4,
     "t": 4,
     "troop": "infantry",
@@ -33725,9 +33725,11 @@
    "ac": 15,
    "armor_bonus": 4,
    "attributes": {
+    "cha": 17,
     "con": 15,
     "dex": 9,
-    "str": 17
+    "str": 17,
+    "wis": 17
    },
    "bab": 7,
    "defense": 9,
@@ -33740,16 +33742,14 @@
     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
     "tier 4 by the WFB calibration anchors",
     "Relentless (marching near the enemy needs no Leadership test): a deployment, formation, terrain or shooting rule, no effect in a one-on-one fight",
+    "profile Ld 9: the scan lost it; read from the army book's summary page (PDF page 99)",
     "equipment from the army list entry at line 7344 of the book's text",
     "armour save 5+ (heavy armour): AC +4",
     "Shieldwall: no shield in its listed equipment, so no Parry save to raise",
     "Resolute interpreted as +1 Strength in the opening round (the charge)",
-    "Ancestral Grudge interpreted as its D6 roll at the first turn: on 5-6, Hatred of every enemy model (the engine does not tell an Orc, Goblin, Skaven or character from another foe)",
-    "Stubborn (always steadfast) interpreted as the good Will save progression whatever its Leadership"
+    "Ancestral Grudge interpreted as its D6 roll at the first turn: on 5-6, Hatred of every enemy model (the engine does not tell an Orc, Goblin, Skaven or character from another foe)"
    ],
-   "omitted": [
-    "profile Ld unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Charge",
     "Hand Weapon (3 attacks)",
@@ -33770,7 +33770,7 @@
    "saves": {
     "fort": 4,
     "ref": 1,
-    "will": 5
+    "will": 8
    },
    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
    "source": "Codex whfb_wargame Armybook_8ed - Dwarfs - 2014 p.Armybook_8ed - Dwarfs - 2014 [PDF page 44]; profile sha256 f580e13f900ab2c28e7d29524941370f86301d25076d08c06034caf50d243570; text sha256 e4afd219d4d555b835f7c68e1b38ba5d8150c8e7cc26e136def797b6311901e1",
@@ -33781,6 +33781,7 @@
    "wfb_profile": {
     "a": 3,
     "i": 2,
+    "ld": 9,
     "s": 4,
     "t": 4,
     "troop": "infantry",
@@ -47585,10 +47586,11 @@
      "time": "swift"
     }
    },
-   "ac": 20,
+   "ac": 22,
    "armor_bonus": 6,
    "attributes": {
     "cha": 17,
+    "dex": 15,
     "str": 17,
     "wis": 17
    },
@@ -47602,19 +47604,18 @@
    ],
    "hd": 9,
    "hp": 160,
-   "initiative": 0,
+   "initiative": 2,
    "name": "Krell",
    "notes": [
     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
     "tier 3 by the WFB calibration anchors",
     "special rules from the model's entry at line 5746 of the book's text",
+    "profile I 5: the scan lost it; read from the army book's summary page (PDF page 99)",
     "equipment from the army list entry at line 5763 of the book's text",
     "armour save 4+ (armour of the barrows (4+)): AC +6",
     "Killing Blow: threat range 19-20, and a confirmed natural 20 that deals damage slays; not against monsters, monstrous troops, chariots or swarms"
    ],
-   "omitted": [
-    "profile I unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Hand Weapon (3 attacks)",
     "Hand Weapon",
@@ -47623,7 +47624,7 @@
    "reviewed": false,
    "saves": {
     "fort": 3,
-    "ref": 3,
+    "ref": 5,
     "will": 9
    },
    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
@@ -47631,13 +47632,14 @@
    "sr": 0,
    "status": "WHFB 8th profile conversion",
    "system": "35",
-   "touch": 10,
+   "touch": 12,
    "type": {
     "subtypes": [],
     "type": "undead"
    },
    "wfb_profile": {
     "a": 3,
+    "i": 5,
     "ld": 9,
     "s": 4,
     "t": 5,
@@ -48258,10 +48260,11 @@
      "time": "initial"
     }
    },
-   "ac": 10,
+   "ac": 8,
    "armor_bonus": 0,
    "attributes": {
     "cha": 6,
+    "dex": 6,
     "str": 10,
     "wis": 6
    },
@@ -48276,18 +48279,17 @@
    ],
    "hd": 4,
    "hp": 26,
-   "initiative": 0,
+   "initiative": -2,
    "name": "Spirit Host",
    "notes": [
     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
     "tier 6 by the WFB calibration anchors",
+    "profile I 1: the scan lost it; read from the army book's summary page (PDF page 99)",
     "equipment from the army list entry at line 7323 of the book's text",
     "no worn armour: its army list entry gives it none",
     "Ethereal interpreted as incorporeal from the first turn: a 50% miss chance, DR 1000/magic (nonmagical attacks do nothing) and magical attacks of its own"
    ],
-   "omitted": [
-    "profile I unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Hand Weapon (4 attacks)",
     "Hand Weapon",
@@ -48296,7 +48298,7 @@
    "reviewed": false,
    "saves": {
     "fort": 1,
-    "ref": 1,
+    "ref": -1,
     "will": -1
    },
    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
@@ -48304,7 +48306,7 @@
    "sr": 0,
    "status": "WHFB 8th profile conversion",
    "system": "35",
-   "touch": 10,
+   "touch": 8,
    "type": {
     "subtypes": [
      "incorporeal"
@@ -48313,6 +48315,7 @@
    },
    "wfb_profile": {
     "a": 4,
+    "i": 1,
     "ld": 4,
     "s": 3,
     "t": 3,

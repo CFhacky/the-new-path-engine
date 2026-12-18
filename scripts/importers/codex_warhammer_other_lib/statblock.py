@@ -1005,7 +1005,9 @@ WFB_LISTED = {
 #           "touch" when no armour saves are allowed against it;
 #   bow     (name, range in inches, Strength, Armour Piercing) of a missile
 #           weapon in its equipment entry;
-#   crew    (count, WS, S, A) of the Howdah Crew that ride it.
+#   crew    (count, WS, S, A) of the Howdah Crew that ride it;
+#   summary (PDF page, {column: value}) for profile values the scanned row
+#           lost, read from the army book's own summary page image.
 WFB_HAND = {
     "daemonsofchaos": {
         "keeperofsecrets": dict(line=6053, troop="monster", armour=(),
@@ -1028,7 +1030,7 @@ WFB_HAND = {
                            rules="Daemon of Tzeentch, Daemonic, Skirmishers, Warpflame"),
         "bloodthirster": dict(line=5982, armour=("heavy armour",)),
         "skarbrand": dict(line=5866, armour=("heavy armour",)),
-        "soulgrinder": dict(line=7351, troop="monster", armour=(), rules=(
+        "soulgrinder": dict(line=7351, summary=(96, {"M": 8}), troop="monster", armour=(), rules=(
             "Caught by the Iron Claw, Daemonic, Implacable Advance, Large Target, "
             "Natural Armour (4+), Terror"),
                             add="Caught by the Iron Claw, Implacable Advance, Natural Armour (4+)"),
@@ -1038,6 +1040,8 @@ WFB_HAND = {
     },
     "dwarfs": {
         "thane": dict(line=7163, armour=("gromril armour",)),
+        "hammerer": dict(summary=(99, {"Ld": 9})),
+        "keeperofthegate": dict(summary=(99, {"Ld": 9})),
         # The Slayers' shared list (line 4381) and each one's own rule.
         "dragonslayer": dict(line=4392, troop="infantry", add="Dragon Slayer"),
         "daemonslayer": dict(line=4389, troop="infantry", add="Daemon Slayer"),
@@ -1049,8 +1053,9 @@ WFB_HAND = {
                                      armour=("armour of skaldour (4+)", "throne of power (+2)")),
     },
     "vampirecounts": {
-        "krell": dict(line=5763, troop="infantry", armour=("armour of the barrows (4+)",)),
+        "krell": dict(line=5763, troop="infantry", summary=(99, {"I": 5}), armour=("armour of the barrows (4+)",)),
         "heinrichkemmler": dict(line=6766, armour=()),
+        "spirithost": dict(summary=(99, {"I": 1})),
         "masternecromancer": dict(line=6831, armour=()),
         "vargheist": dict(line=7338, armour=()),
         "vargoyle": dict(line=7338, armour=()),
@@ -1549,6 +1554,12 @@ def tabletop_card(row, system, equipment=None):
         spec = wfb_dice(rules["random movement"])
         if spec and spec[1]:
             extra["M"] = (spec[0] * (spec[1] + 1) + 1) // 2 + spec[2]
+    page, summary = hand.get("summary") or (None, {})
+    for k, v in summary.items():
+        if extra[k] is None:
+            extra[k] = v
+            notes.append(f"profile {k} {v}: the scan lost it; read from the army book's "
+                         f"summary page (PDF page {page})")
     for k in ("M", "BS", "I", "Ld"):
         if extra[k] is None and k in dashed:
             notes.append(f"profile {k}: the book prints '-' (no value); the neutral value is used")
