@@ -74,6 +74,43 @@ RATE = dict(
     sorcerer=2,
 )
 FLOOR = dict(established=0, veteran=80, master=90, exceptional=100)
+# Quarters per level for a base attack kind, as RATE gives the base classes.
+KIND_QUARTERS = dict(good=4, avg=3, poor=2)
+_PRESTIGE = None
+
+
+def _prestige_rules():
+    """{lower-case name: [distinct committed progression rules]} for every
+    converted prestige class (scripts/importers/codex_recovered_other.py).
+    Loaded on first use; empty where the table module cannot load."""
+    global _PRESTIGE
+    if _PRESTIGE is None:
+        try:
+            try:
+                from .importers import codex_recovered_other as table
+            except ImportError:
+                from importers import codex_recovered_other as table
+            found = {}
+            for key, entry in sorted(table.table_cache().items()):
+                family, _, name = key.split("#")[0].split("|", 2)
+                if (family == "prestige_class" and entry.get("kind") == "class_progression"
+                        and table.valid(key)):
+                    rule = {k: entry["rule"][k] for k in ("bab", "fort", "ref", "will", "levels")}
+                    rules = found.setdefault(name.strip().lower(), [])
+                    if rule not in rules:
+                        rules.append(rule)
+            _PRESTIGE = found
+        except Exception:
+            _PRESTIGE = {}
+    return _PRESTIGE
+
+
+def prestige_class(name):
+    """The committed progression rule (bab, fort, ref and will kinds and the
+    class's levels) for a converted prestige class named exactly, any case,
+    or None when the name is unknown or ambiguous."""
+    rules = _prestige_rules().get(str(name).strip().lower())
+    return rules[0] if rules and len(rules) == 1 else None
 FIVE = {
     "acrobatics": "Tumble / Balance",
     "animal handling": "Handle Animal / Ride",
@@ -462,14 +499,29 @@ def compile_sheet(source, overlay=None, *, catalog=None):
         )
     if system in ("5e", "5e24") and "proficiency" in card:
         suggest["source.proficiency"] = card.pop("proficiency")
+    prestige = {}
     if card.get("classes"):
         classes = card["classes"]
         level = sum(integer(x, 1) for x in classes.values())
         if "level" in card and card["level"] != level:
             errors.append("class levels disagree with level")
         card.setdefault("level", level)
-        if set(classes) <= RATE.keys() and level <= 20:
-            q = sum(RATE[k] * n for k, n in classes.items())
+        # A class that is not a base class may be a converted prestige class:
+        # it adds quarters by its base attack kind like a base class with that
+        # progression, and its levels are high for each good save.
+        for k in classes:
+            if k not in RATE:
+                rule = prestige_class(k)
+                if rule is not None:
+                    prestige[k] = rule
+        too_many = [k for k, r in prestige.items() if integer(classes[k], 1) > r["levels"]]
+        for k in too_many:
+            errors.append(f"{k} has {prestige[k]['levels']} levels; the sheet gives {classes[k]}")
+        rate = dict(RATE, **{k: KIND_QUARTERS[r["bab"]] for k, r in prestige.items()})
+        if too_many:
+            prestige = {}
+        elif set(classes) <= rate.keys() and level <= 20:
+            q = sum(rate[k] * n for k, n in classes.items())
             tier = card.get("mastery", "established")
             if tier not in FLOOR:
                 raise ValueError("unknown mastery")
@@ -497,6 +549,8 @@ def compile_sheet(source, overlay=None, *, catalog=None):
             "bard": "rw",
             "sorcerer": "w",
         }
+        good.update({k: "".join(ch for ch, s in (("f", "fort"), ("r", "ref"), ("w", "will"))
+                                if r[s] == "good") for k, r in prestige.items()})
         if set(card["classes"]) <= good.keys() and card["level"] <= 20:
             derived["base_saves"] = {}
             for key, ch in [("fort", "f"), ("ref", "r"), ("will", "w")]:
@@ -504,6 +558,20 @@ def compile_sheet(source, overlay=None, *, catalog=None):
                 derived["base_saves"][key] = (2 if high else 0) + (
                     high * 3 + (card["level"] - high) * 2
                 ) // 6
+            if prestige:
+                # The fight reads card saves as totals. A sheet with a prestige
+                # class takes base save plus ability modifier for any save it
+                # leaves out.
+                mods = {k: (v - 10) // 2 for k, v in attrs.items()
+                        if k in ("con", "dex", "wis") and type(v) is int}
+                totals = {k: v + mods.get(a, 0) for (k, v), a
+                          in zip(derived["base_saves"].items(), ("con", "dex", "wis"))}
+                saves = card.setdefault("saves", {})
+                if isinstance(saves, dict):
+                    if any(saves.get(k, v) != v for k, v in totals.items()):
+                        notes.append("Explicit saves override calculated progression")
+                    for k, v in totals.items():
+                        saves.setdefault(k, v)
     if system in ("5e", "5e24") and "stat_mod" in card:
         for key in ("spell_level", "hd", "class_level"):
             if key in card:
