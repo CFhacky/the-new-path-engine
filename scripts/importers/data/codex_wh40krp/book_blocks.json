@@ -1,0 +1,224 @@
+{
+ "wh40krp_adversary|deathwatch core rulebook|termagant": {
+  "name": "Termagant",
+  "book": "Deathwatch: Core Rulebook",
+  "page": 372,
+  "sha256": "67095f892ae2a0f179f552c9392faeace02758e2d251d45e7780b951f5041b37",
+  "stats": {
+   "characteristics": {
+    "ws": 30,
+    "bs": 33,
+    "s": 32,
+    "t": 30,
+    "ag": 40,
+    "int": 10,
+    "per": 40,
+    "wp": 30,
+    "fel": null
+   },
+   "split_cells": [],
+   "wounds": 9,
+   "move": [
+    4.0,
+    8.0
+   ],
+   "unnatural": {
+    "s": null,
+    "t": null,
+    "ag": null
+   },
+   "total_tb": null,
+   "armour": 3,
+   "armour_locations": null,
+   "weapons": [
+    {
+     "name": "Fleshborer",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 3,
+     "range": 20.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "other quality",
+      "tearing"
+     ]
+    },
+    {
+     "name": "Teeth and Claws",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 3,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    }
+   ],
+   "dodge": 0,
+   "parry": null,
+   "swift_attack": false,
+   "lightning_attack": false,
+   "natural_armour": true
+  },
+  "repair": {
+   "sha256": "67095f892ae2a0f179f552c9392faeace02758e2d251d45e7780b951f5041b37",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Core Rulebook.pdf page 373 (text layer, profile box (85, 180, 325, 415)); hand correction: Movement: 4/8/12/24 read from the rendered page (not in its text layer)"
+  }
+ },
+ "wh40krp_adversary|only war core rulebook|servitor": {
+  "name": "Servitor",
+  "book": "Only War: Core Rulebook",
+  "page": 372,
+  "sha256": "dd3834689fe3d4baccde89831e59b09a9223d9a1976828c6cb61f3514e41b3f2",
+  "stats": {
+   "characteristics": {
+    "ws": 15,
+    "bs": 15,
+    "s": 50,
+    "t": 40,
+    "ag": 20,
+    "int": 10,
+    "per": 20,
+    "wp": 30,
+    "fel": 5
+   },
+   "split_cells": [],
+   "wounds": 10,
+   "move": [
+    2.0,
+    4.0
+   ],
+   "unnatural": {
+    "s": [
+     "+",
+     2
+    ],
+    "t": null,
+    "ag": null
+   },
+   "total_tb": 4,
+   "armour": 4,
+   "armour_locations": null,
+   "weapons": [
+    {
+     "name": "Servo fist",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 6,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    }
+   ],
+   "dodge": null,
+   "parry": null,
+   "swift_attack": false,
+   "lightning_attack": false,
+   "natural_armour": false
+  },
+  "repair": {
+   "sha256": "dd3834689fe3d4baccde89831e59b09a9223d9a1976828c6cb61f3514e41b3f2",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Core Rulebook.pdf page 373 (text layer, profile box (338, 415, 576, 590))"
+  }
+ },
+ "wh40krp_adversary|rogue trader the navis primer|eldar farseer": {
+  "name": "Eldar Farseer",
+  "book": "Rogue Trader: The Navis Primer",
+  "page": 126,
+  "sha256": "a945724832fcda7587a793e7805fb63e9b078bac7ff988592a92fd0cc7a33dad",
+  "stats": {
+   "characteristics": {
+    "ws": 60,
+    "bs": 45,
+    "s": 32,
+    "t": 30,
+    "ag": 57,
+    "int": 64,
+    "per": 59,
+    "wp": 59,
+    "fel": 41
+   },
+   "split_cells": [],
+   "wounds": 30,
+   "move": [
+    5.0,
+    10.0
+   ],
+   "unnatural": {
+    "s": null,
+    "t": null,
+    "ag": [
+     "x",
+     2
+    ]
+   },
+   "total_tb": 3,
+   "armour": 6,
+   "armour_locations": null,
+   "weapons": [
+    {
+     "name": "Shuriken pistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 4,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    },
+    {
+     "name": "witchblade",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 14,
+     "kind": null,
+     "pen": 6,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "other quality",
+      "power field"
+     ]
+    },
+    {
+     "name": "singing spear",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 14,
+     "kind": null,
+     "pen": 11,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality",
+      "power field"
+     ]
+    }
+   ],
+   "dodge": 10,
+   "parry": null,
+   "swift_attack": true,
+   "lightning_attack": false,
+   "natural_armour": false
+  },
+  "repair": {
+   "sha256": "a945724832fcda7587a793e7805fb63e9b078bac7ff988592a92fd0cc7a33dad",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Navis Primer.pdf page 126 (text layer, profile box (290, 178, 530, 615))"
+  }
+ }
+}
