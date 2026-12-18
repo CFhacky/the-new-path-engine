@@ -293,6 +293,11 @@ def gurps_damage(label, effect, strength, steps):
         halves = 0  # no Strength on a ranged attack's damage
     bonus = modifier(strength)
     effect["dice"] = dice if _DIE.fullmatch(dice) else "1d1"  # a flat 1 (or 0) point
+    # One-sided dice always show their maximum, so the Fury bonus die is off
+    # for them (codex_gurps3e flat damage); real dice take it as usual.
+    effect.pop("fury", None)
+    if effect["dice"].endswith("d1"):
+        effect["fury"] = False
     effect["bonus"] = bonus if bonus < 0 or not halves else bonus * halves // 2
     if not halves:
         effect["bonus"] = 0

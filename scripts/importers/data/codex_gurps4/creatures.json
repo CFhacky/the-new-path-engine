@@ -17905,6 +17905,7 @@
        "accuracy": 6,
        "dice": "1d1",
        "bonus": -2,
+       "fury": false,
        "ability_terms": {
         "attack": "str",
         "damage": "str",
@@ -18010,6 +18011,7 @@
        "accuracy": 6,
        "dice": "1d1",
        "bonus": -2,
+       "fury": false,
        "ability_terms": {
         "attack": "str",
         "damage": "str",
@@ -26985,6 +26987,7 @@
        "accuracy": 2,
        "dice": "1d1",
        "bonus": -5,
+       "fury": false,
        "ability_terms": {
         "attack": "str",
         "damage": "str",
@@ -27381,7 +27384,8 @@
        "dice": "1d1",
        "bonus": 0,
        "ranged": true,
-       "max_range": 30
+       "max_range": 30,
+       "fury": false
       }
      ]
     }
@@ -27449,6 +27453,7 @@
        "accuracy": 10,
        "dice": "1d1",
        "bonus": 3,
+       "fury": false,
        "ability_terms": {
         "attack": "str",
         "damage": "str",
@@ -27520,6 +27525,7 @@
        "accuracy": 1,
        "dice": "1d1",
        "bonus": -3,
+       "fury": false,
        "ability_terms": {
         "attack": "str",
         "damage": "str",

@@ -713,11 +713,14 @@ class KernelParity(unittest.TestCase):
         hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
         tmp = ROOT / "tests" / "_g3_hand.json"
         try:
-            for fighter, label, dice in (("hirudo-g3", "Attack (2 points)", "2d1"),
-                                         ("taltos-horse-g3", "Attack (1 point cr)", "1d1"),
+            # The dice are 3.5e natural attacks for the creature's size (owner
+            # ruling, 17 December 2026): a Medium bite 1d6, a Colossal bite
+            # 4d6, a Colossal slam 2d8; the label keeps the printed GURPS damage.
+            for fighter, label, dice in (("hirudo-g3", "Attack (2 points)", "1d6"),
+                                         ("taltos-horse-g3", "Attack (1 point cr)", "1d6"),
                                          ("snagger-g3", "Attack (1d imp)", "1d6"),
-                                         ("warp-hound-g3", "Attack (12d imp)", "12d6"),
-                                         ("core-crawler-g3", "Attack (8d cr)", "8d6")):
+                                         ("warp-hound-g3", "Attack (12d imp)", "4d6"),
+                                         ("core-crawler-g3", "Attack (8d cr)", "2d8")):
                 name, book = g.creature_names()[fighter]
                 card = g.creature_card(name, fused=g.FIXTURE, book=book)
                 self.assertEqual(card["abilities"][label]["effects"][0]["dice"], dice)
