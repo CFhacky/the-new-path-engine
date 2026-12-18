@@ -377,6 +377,24 @@ class RecordsWithoutAttacks(unittest.TestCase):
         self.assertEqual(ghast["abilities"]["Bite"]["effects"][0]["on_hit"], [dict(rider, dc=15)])
 
 
+class IncorporealTouch(unittest.TestCase):
+    def test_wraith_touch_drains_constitution(self):
+        """Monster Manual wraith: incorporeal touch +5 melee (1d4 plus 1d6
+        Constitution drain, Fortitude DC 14), against touch AC, and 5
+        temporary hit points for the wraith on each such hit."""
+        card, _ = d.creature_card("Wraith", defense=10)
+        for label in ("Incorporeal Touch", "Full Attack"):
+            e = card["abilities"][label]["effects"][0]
+            self.assertEqual((e["accuracy"], e["dice"], e["touch"]), (5, "1d4", True))
+            self.assertEqual(e["on_hit"], [
+                dict(op="ability_damage", target="other", ability="con", value="1d6", drain=True,
+                     save="fort", dc=14),
+                dict(op="mod", target="self", stat="temp_hp", value=5, turns=600,
+                     group="d35e.constitution drain")])
+        dread, _ = d.creature_card("Dread Wraith", defense=10)
+        self.assertEqual(dread["abilities"]["Incorporeal Touch"]["effects"][0]["on_hit"][0]["dc"], 25)
+
+
 class Modifiers(unittest.TestCase):
     def test_feat_changes_become_encounter_modifiers(self):
         rule, receipt = d.compile_modifier("feats", "Epic Reflexes")
@@ -533,6 +551,10 @@ class BestiaryParity(unittest.TestCase):
     def test_converted_creatures_match_on_the_kernel(self):
         exe = kernel()
         hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+        # The control's Monster Manual scores, as fight.py gives them, so an
+        # ability-draining touch has a score to drain.
+        import translator_scores
+        translator_scores.apply(hob)
         tmp = ROOT / "tests" / "_d35e_creature.json"
         turns = 0
         try:

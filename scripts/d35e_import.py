@@ -1460,7 +1460,9 @@ def attack_profile(creature, item, *, primary=None, offsets=None):
     label = (parts[0][2] if len(parts[0]) > 2 and parts[0][2] else "") or (parts[0][1] or "")
     if label in ENERGY_IDS:
         effect["damage_kind"] = ENERGY_IDS[label]
-    elif not PHYSICAL.match(label or "damage-"):
+    elif label != "Touch" and not PHYSICAL.match(label or "damage-"):
+        # "Touch": an incorporeal touch's own damage, untyped (Monster Manual
+        # wraith "incorporeal touch +5 melee (1d4 plus 1d6 Constitution drain)").
         raise Unsupported("attack damage type " + label)
     riders = []
     for extra in parts[1:]:
@@ -1470,7 +1472,7 @@ def attack_profile(creature, item, *, primary=None, offsets=None):
         riders.append(dict(kind=kind, value=value))
     if riders:
         effect["riders"] = riders
-    if x.get("vsTouchAc"):
+    if x.get("vsTouchAc") or ability.get("vsTouchAc"):
         effect["touch"] = True
     if kind_of_attack == "natural":
         effect["power_category"] = "natural"
@@ -1797,6 +1799,33 @@ def creature_card(name, *, defense, pack_name="bestiary"):
                         e.setdefault("on_hit", []).append(dict(rider))
             if "lves have immunity" in text:
                 omitted.append("Paralysis: elves' immunity is not applied")
+    # Ability drain or damage on a hit (wraith, spectre, shadow...): "Living
+    # creatures hit by a wraith's incorporeal touch attack must succeed on a
+    # DC 14 Fortitude save or take 1d6 points of Constitution drain ... the
+    # wraith gains 5 temporary hit points." The pack lists every variant's
+    # item on each record; the one naming this creature is used.
+    scores = {"strength": "str", "dexterity": "dex", "constitution": "con",
+              "intelligence": "int", "wisdom": "wis", "charisma": "cha"}
+    for item in items:
+        text = re.sub(r"<[^>]+>|\[\[/r |\]\]", "", str((item["data"].get("description") or {}).get("value") or ""))
+        m = item["type"] == "feat" and re.search(
+            r"hit by an? ([^.]*?)'s? ([\w -]+?) attack must succeed on a DC (\d+) Fortitude save or take "
+            r"(\d+d\d+) points? of (\w+) (drain|damage)", text)
+        if not m or m[5].lower() not in scores or m[1].casefold() != creature["name"].casefold():
+            continue
+        subs = [dict(op="ability_damage", target="other", ability=scores[m[5].lower()], value=m[4],
+                     drain=m[6] == "drain", save="fort", dc=int(m[3]))]
+        gain = re.search(r"gains (\d+) temporary hit points", text)
+        if gain:
+            subs.append(dict(op="mod", target="self", stat="temp_hp", value=int(gain[1]), turns=600,
+                             group="d35e." + rule_key(item["name"])))
+        for label, rule in abilities.items():
+            for e in rule["effects"]:
+                if e.get("op") == "profile" and (m[2].casefold() in label.casefold()
+                                                 or rule.get("full_round")):
+                    e.setdefault("on_hit", []).extend(dict(x) for x in subs)
+        if text.lstrip().startswith("Living") or "Living creatures" in text:
+            omitted.append(item["name"] + ": applies to living creatures only (not tested)")
     # Smite Evil / Smite Good (Monster Manual, celestial and fiendish
     # templates): once a day one normal melee attack deals extra damage equal
     # to the creature's Hit Dice (at most +20) against a foe of that alignment.
