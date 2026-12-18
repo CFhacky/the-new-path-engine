@@ -444,4 +444,4 @@ def creature_card(row, *, slug_name, hand=None):
         card["notes"].append(hp_note)
     if parry is None:
         card["notes"].append("no Parry: hybrid defense set to the statblock Dodge")
-    return g.d20(card)
+    return g.d20(card, number(f.get("SM")) if type(number(f.get("SM"))) is int else None)

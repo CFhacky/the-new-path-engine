@@ -157,11 +157,13 @@ class Contract(unittest.TestCase):
                          [("Bite", 14, "1d-2 cutting. Reach C.", False)])
 
     def test_hand_written_attack_lines(self):
-        """translations.CREATURES: the rows' own attack lines, compiled."""
-        for fighter, dice, bonus, ranged in (("clatternorn-g4", "5d6", 0, False),
-                                             ("rat-corpse-g4", "1d1", 0, False),
-                                             ("salamander-g4", "1d6", -4, False),
-                                             ("sylph-g4", "1d6", -5, True)):
+        """translations.CREATURES: the rows' own attack lines, compiled; the
+        damage is the 3.5e natural die for the creature's size + Strength
+        (owner ruling, 17 December 2026)."""
+        for fighter, dice, bonus, ranged in (("clatternorn-g4", "2d6", 14, False),
+                                             ("rat-corpse-g4", "1d2", -5, False),
+                                             ("salamander-g4", "1d3", -3, False),
+                                             ("sylph-g4", "1d1", 0, True)):
             with self.subTest(fighter=fighter):
                 card = c.creature_card(fighter)
                 profile = next(iter(card["abilities"].values()))["effects"][0]
@@ -170,7 +172,8 @@ class Contract(unittest.TestCase):
                 report = c.creature_report(fighter, reviewed=True)
                 self.assertTrue(report["ready"], report["errors"])
         self.assertEqual(c.creature_card("clatternorn-g4")["dr"], 5)
-        self.assertEqual(c.creature_card("sylph-g4")["hp"], 10)
+        sylph = c.creature_card("sylph-g4")  # 4 Hit Dice x (d8 + 2 Constitution)
+        self.assertEqual((sylph["hp"], sylph["hd"], sylph["native_hp"]), (26, 4, 10))
         self.assertGreaterEqual(len(c.creature_card("hellsharks-g4")["abilities"]), 2)
         salamander = c.creature_card("salamander-g4")
         self.assertTrue(any("Flaming Aura" in o for o in salamander["omitted"]))

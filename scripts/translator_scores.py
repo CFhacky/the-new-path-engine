@@ -155,22 +155,192 @@ def d20(card, found):
     return card
 
 
-def gurps_d20(card):
+# ---------------------------------------------------------------------------
+# GURPS creatures in 3.5e combat (owner ruling, 17 December 2026): hit points
+# are Hit Dice x d8 + the Constitution modifier a die, and damage is the
+# 3.5e die of the weapon or natural attack + the Strength modifier.
+# ---------------------------------------------------------------------------
+
+# "MONSTER ABILITY SCORE ARRAYS BY CR" (system-translator exchange-rates.md),
+# the Primary column read backwards: (score low, score high, CR low, CR high).
+PRIMARY_CR = ((10, 17, 1, 4), (18, 20, 5, 5), (21, 26, 6, 10), (27, 34, 11, 15), (35, 42, 16, 20))
+
+# GURPS Size Modifier as 3.5e size steps from Medium, by length (Basic Set
+# p.19 against the Monster Manual's size table).
+SM_STEPS = {-6: -3, -5: -3, -4: -2, -3: -2, -2: -1, -1: -1, 0: 0, 1: 1, 2: 2, 3: 2, 4: 3, 5: 3}
+
+# Natural attacks: the row of d35e_import.NATURAL_DAMAGE (the Monster
+# Manual's natural weapon damage by size) each kind of attack reads.
+NATURAL = (
+    (1, ("bite", "teeth", "fang", "beak", "mandible", "horn", "antler", "tusk", "gore", "jaws", "maw")),
+    (2, ("claw", "talon", "pincer", "sting", "tentacle", "hoof", "hooves", "nail")),
+    (0, ("slam", "striker", "tail", "bash", "trample", "swing", "wing", "fist", "stomp", "ram", "butt")),
+)
+UNARMED = ("punch", "kick", "brass knuckles", "unarmed", "karate", "boxing", "brawling")
+# GURPS weapon names that the 3.5e weapon list calls something else.
+WEAPON_ALIASES = {
+    "broadsword": "longsword", "thrusting broadsword": "longsword", "shortsword": "sword, short",
+    "short sword": "sword, short", "large knife": "dagger", "small knife": "dagger", "knife": "dagger",
+    "long knife": "sword, short", "shamshir": "scimitar", "saber": "scimitar", "sabre": "scimitar",
+    "cavalry saber": "scimitar", "axe": "battleaxe", "hatchet": "handaxe", "throwing axe": "axe, throwing",
+    "great axe": "greataxe", "regular bow": "shortbow", "short bow": "shortbow", "long bow": "longbow",
+    "composite bow": "longbow, composite", "knobbed club": "club", "light club": "club", "baton": "club",
+    "maul": "greatclub", "naginata": "glaive", "mace": "mace, heavy", "small mace": "mace, light",
+    "staff": "quarterstaff", "bastard sword": "sword, bastard", "katana": "sword, bastard",
+    "two-handed sword": "greatsword", "greatsword": "greatsword", "thrusting greatsword": "greatsword",
+    "smallsword": "rapier", "main-gauche": "dagger", "pick": "pick, heavy", "warhammer": "warhammer",
+    "pollaxe": "halberd", "poleaxe": "halberd", "dueling halberd": "halberd", "bowie knife": "dagger",
+    "crossbow": "crossbow, light", "pistol crossbow": "crossbow, hand", "medium shield": "shield, heavy",
+    "large shield": "shield, heavy", "small shield": "shield, light", "light shield": "shield, light",
+    "lance": "lance", "whip": "whip", "flail": "flail", "morningstar": "morningstar", "sling": "sling",
+    "blowpipe": "blowgun", "net": "net", "trident": "trident", "sickle": "sickle", "scythe": "scythe",
+    "chain": "chain, spiked", "kusari": "chain, spiked", "cutlass": "scimitar", "tulwar": "scimitar",
+}
+
+
+def _weapons():
+    """{lowercase name: (dice, critical, multiplier, two-handed, ranged)} from
+    the vendored D35E weapons pack (vendor/d35e/packs/weapons-and-ammo.db)."""
+    global _WEAPONS
+    if _WEAPONS is None:
+        import json
+        from pathlib import Path
+        _WEAPONS = {}
+        pack = Path(__file__).resolve().parents[1] / "vendor" / "d35e" / "packs" / "weapons-and-ammo.db"
+        for line in pack.read_text(encoding="utf8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            data = row.get("data") or row.get("system") or {}
+            w = data.get("weaponData") or {}
+            dice = str(w.get("damageRoll") or "").split("/")[0].strip()
+            if row.get("type") != "weapon" or not _DIE.fullmatch(dice):
+                continue
+            _WEAPONS[row["name"].casefold()] = (
+                dice, int(w.get("critRange") or 20), int(w.get("critMult") or 2),
+                data.get("weaponSubtype") == "2h", data.get("weaponSubtype") == "ranged")
+    return _WEAPONS
+
+
+_WEAPONS = None
+
+
+def _d35e():
+    """scripts/d35e_import.py, whatever the caller's import path."""
+    import importlib
+    import sys
+    from pathlib import Path
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    return importlib.import_module("d35e_import")
+_DIE = __import__("re").compile(r"(\d+)d(\d+)")
+
+
+def _sized(dice, steps):
+    """A Medium die at another size (d35e_import.size_die, the D35E system's
+    own size scaling)."""
+    if not steps:
+        return dice
+    d35e_import = _d35e()
+    n, sides = map(int, _DIE.fullmatch(dice).groups())
+    return d35e_import.size_die(n, sides, steps)
+
+
+def gurps_weapon(label):
+    """The 3.5e weapon a GURPS attack line names, else None: the longest
+    alias or 3.5e weapon name the label contains as whole words."""
+    import re
+    text = re.sub(r"[^a-z' -]+", " ", label.casefold())
+    names = _weapons()
+    found = [(len(k), names[v]) for k, v in WEAPON_ALIASES.items()
+             if v in names and re.search(rf"\b{re.escape(k)}\b", text)]
+    for name, w in names.items():
+        plain = " ".join(reversed(name.split(", ")))  # "sword, short" -> "short sword"
+        if re.search(rf"\b{re.escape(plain)}\b", text) or re.search(rf"\b{re.escape(name)}\b", text):
+            found.append((len(plain), w))
+    return max(found)[1] if found else None
+
+
+def gurps_damage(label, effect, strength, steps):
+    """Rewrite one GURPS attack's damage as 3.5e (the ruling above); returns
+    a note when the attack's kind had to be read rather than matched."""
+    import re
+    d35e_import = _d35e()
+    low = label.casefold()
+    note = None
+    weapon = gurps_weapon(label)
+    size = d35e_import._target_size(steps)
+    halves, critical = 2, (20, 2)
+    if weapon and not any(k in low for k in UNARMED):
+        dice, crit, mult, two_hand, ranged = weapon
+        dice, critical = _sized(dice, steps), (crit, mult)
+        halves = 0 if effect.get("ranged") or ranged else 3 if two_hand else 2
+    elif any(k in low for k in UNARMED):
+        dice = _sized("1d3", steps)  # Player's Handbook: unarmed strike 1d3
+    else:
+        row = next((r for r, words in NATURAL if any(w in low for w in words)), None)
+        if row is None:
+            # An attack the block gives only a damage type for (GURPS 3e
+            # Bestiary "Damage" column): crushing is a slam, cutting and
+            # impaling a bite.
+            row = 0 if re.search(r"\bcr\b|crush", low) else 1
+            note = f"{label}: unnamed in the source, read as a {'slam' if row == 0 else 'bite'}"
+        dice = d35e_import.NATURAL_DAMAGE[row][size]
+        if "trample" in low:
+            halves = 3  # Monster Manual: trample adds 1.5 x Strength
+    if effect.get("ranged"):
+        halves = 0  # no Strength on a ranged attack's damage
+    bonus = modifier(strength)
+    effect["dice"] = dice if _DIE.fullmatch(dice) else "1d1"  # a flat 1 (or 0) point
+    effect["bonus"] = bonus if bonus < 0 or not halves else bonus * halves // 2
+    if not halves:
+        effect["bonus"] = 0
+    if critical != (20, 2):
+        effect["critical"], effect["multiplier"] = critical
+    if not effect.get("ranged"):
+        effect["ability_terms"] = (dict(attack="str", damage="str", halves=halves) if halves
+                                   else dict(attack="str", damage=None))
+    return note
+
+
+def gurps_steps(sm, st):
+    """3.5e size steps from Medium: from the printed Size Modifier, else from
+    GURPS ST (a rat's 2 is Tiny, a horse's 20 Large, an elephant's 45 Huge)."""
+    if type(sm) is int:
+        return 4 if sm > 5 else SM_STEPS[max(-6, sm)]
+    return next(step for top, step in ((3, -2), (7, -1), (19, 0), (39, 1), (79, 2), (159, 3),
+                                       (10 ** 9, 4)) if st <= top)
+
+
+def gurps_d20(card, sm=None):
     """d20() for a GURPS creature card carrying native_attributes. Its attacks
     arrive at their base attack bonus (gurps_attack): each takes the Strength
-    modifier in melee and the Dexterity modifier at range (3.5e), and the
-    creature has one Hit Die a point of base attack."""
+    modifier in melee and the Dexterity modifier at range (3.5e). Hit Dice
+    are the higher of the base attack bonus and the CR its best score gives
+    (PRIMARY_CR); hit points and damage follow the ruling above. An attack
+    with its own damage kind (an innate energy attack) keeps its dice."""
     found = from_gurps(card.get("native_attributes") or {})
     base = card["bab"]
-    for rule in (card.get("abilities") or {}).values():
+    steps = gurps_steps(sm, (card.get("native_attributes") or {}).get("st", 10))
+    strength = found.get("str", 10)
+    for label, rule in (card.get("abilities") or {}).items():
         for e in rule.get("effects", []) if isinstance(rule, dict) else []:
             if e.get("op") == "profile" and type(e.get("accuracy")) is int:
                 score = found.get("dex" if e.get("ranged") else "str")
                 e["accuracy"] += modifier(score) if type(score) is int else 0
+                if "damage_kind" not in e:
+                    note = gurps_damage(label, e, strength, steps)
+                    if note and note not in card.setdefault("notes", []):
+                        card["notes"].append(note)
     if type(card.get("hd")) is not int:
-        card["hd"] = max(1, base)
+        best = max(found.values())
+        rating = 1 if best < 10 else int(band(PRIMARY_CR, best))
+        card["hd"] = max(1, base, rating)
+    con = modifier(found["con"]) if "con" in found else 0
+    card["native_hp"] = card["hp"]
+    card["hp"] = max(card["hd"], int(card["hd"] * (4.5 + con)))
     return d20(card, found)
-
 
 def from_gurps(c):
     """GURPS ST, DX, IQ, HT (and Will or Per where the block prints them)."""
