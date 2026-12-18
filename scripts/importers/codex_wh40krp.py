@@ -18,6 +18,12 @@ Four Codex families become executable here:
   of the same unit (codex_wh40krp_lib/tabletop.py). ``python fight.py "Ork"
   hobgoblin`` runs ork-boy-40k; a unit no FFG book states stops with where
   it was looked for.
+* 40K vehicles (codex_wh40krp_lib/vehicles.py): the FFG vehicle and walker
+  profiles (Rites of Battle ch. IV, First Founding, The Soul Reaver) read
+  from the owner's PDFs (read_vehicle_pages: page text private, the parsed
+  numbers with page and sha256 in data/codex_wh40krp/vehicles.json), crewed
+  by the Space Marine with the front Armour as DR (owner ruling 2026-12-18).
+  ``python fight.py "Land Raider" hobgoblin`` runs land-raider-40k.
 * ``wh40krp_weapon``: armoury rows read from the tracked
   reference/wh40krp_weapon_index.json table cells (damage, Pen, range, RoF,
   qualities). A weapon compiles to an attack profile for a wielder whose WS or
@@ -36,6 +42,8 @@ Usage:
     python scripts/importers/codex_wh40krp.py --check EXPORT  # verify receipts
     python scripts/importers/codex_wh40krp.py --books         # read the book-only blocks
                                                               # from the owner's PDFs
+    python scripts/importers/codex_wh40krp.py --vehicles      # check the vehicle profiles
+                                                              # against the owner's PDFs
 """
 
 import argparse
@@ -52,11 +60,11 @@ import tempfile
 
 if __package__:
     from . import _source_repair
-    from .codex_wh40krp_lib import hand, idioms, statblock, tabletop
+    from .codex_wh40krp_lib import hand, idioms, statblock, tabletop, vehicles
 else:  # pragma: no cover - script use
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import _source_repair
-    from codex_wh40krp_lib import hand, idioms, statblock, tabletop
+    from codex_wh40krp_lib import hand, idioms, statblock, tabletop, vehicles
 
 NAME = "codex_wh40krp"
 EDITION = "wh40k roleplay"
@@ -64,6 +72,9 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data" / "codex_wh40krp"
 ADVERSARIES = DATA / "adversaries.json"
 BOOK_BLOCKS = DATA / "book_blocks.json"
+VEHICLE_DATA = DATA / "vehicles.json"
+# The private store (_source_repair) of the vehicle pages' text.
+VEHICLE_PAGES = NAME + "_vehicles"
 # The private store (_source_repair) of the book-only blocks' text.
 BOOKS = NAME + "_books"
 RULES = DATA / "rules.json"
@@ -115,6 +126,16 @@ NO_ENGINE_EFFECT = {"reliable", "inaccurate", "innacurate", "accurate", "ogryn p
 # Qualities a profile carries (abilities.py "primitive": the target's Armour
 # Points doubled unless its armour is Primitive too).
 APPLIED_QUALITIES = {"primitive"}
+# Qualities a stat-block weapon carries into its card (creature_card,
+# weapon_terms): Tearing as dropped dice, Twin-linked and Storm as extra hits
+# (abilities EXTRA_HITS), Unwieldy as a weapon the creature cannot parry with.
+CARD_QUALITIES = {"tearing", "twin linked", "storm", "unwieldy"}
+# DEATHWATCH core: Twin-linked +20 to hit; a Semi-Auto Burst +10 and an
+# extra hit every two Degrees of Success, a Full Auto Burst +20 and one every
+# Degree, each capped by the Rate of Fire. A Degree is 10 per cent: two d20
+# points (idioms.D20_PER_10).
+TWIN_LINKED_BONUS = 10 * 2
+BURSTS = {"semi": (10, 2), "full": (20, 1)}
 # (Parry %, attack %) a melee weapon's quality gives its wielder's d100 tests
 # (Dark Heresy core, weapon special qualities); the same table as
 # codex_recovered_warhammer.PARRY_QUALITY["wh40krp_weapon"].
@@ -398,6 +419,7 @@ def creature_card(entry):
     melee_offsets = [0, 0, 0] if s.get("lightning_attack") else [0, 0] if s.get("swift_attack") else [0]
     has_melee = False
     weapon_parry = {}
+    unwieldy = set()
     for w in s["weapons"]:
         label = w["name"][:1].upper() + w["name"][1:]
         ranged = not w["melee"]
@@ -405,7 +427,8 @@ def creature_card(entry):
         if stat is None:
             omitted.append(f"{label}: no {'BS' if ranged else 'WS'} in the block")
             continue
-        if ranged and w.get("single") is False:
+        rof = w.get("rof")
+        if ranged and w.get("single") is False and not rof:
             omitted.append(f"{label}: full-auto only (needs primitive: automatic fire)")
             continue
         d, b = idioms.damage(w["dice"], w["faces"], w["bonus"])
@@ -418,7 +441,9 @@ def creature_card(entry):
                 pct = PARRY_QUALITY.get(q)
                 if pct:
                     parry_pct, attack_pct = parry_pct + pct[0], attack_pct + pct[1]
-        effect = dict(op="profile", accuracy=idioms.attack(stat + attack_pct), dice=d, bonus=b)
+        extra, mode_pct, burst = weapon_terms(w)
+        effect = dict(op="profile", accuracy=idioms.attack(stat + attack_pct + mode_pct), dice=d,
+                      bonus=b, **extra)
         if ranged:
             if w.get("range"):
                 effect.update(ranged=True, max_range=idioms.feet(w["range"]))
@@ -427,7 +452,10 @@ def creature_card(entry):
                 continue
         else:
             has_melee = True
-            if len(melee_offsets) > 1:
+            if w.get("offsets"):
+                # Two weapons in one action (a walker's Two-Weapon Wielder).
+                effect["offsets"] = list(w["offsets"])
+            elif len(melee_offsets) > 1:
                 effect["offsets"] = list(melee_offsets)
         qualities = list(w.get("qualities", []))
         if "primitive" in qualities and not ap_primitive:
@@ -438,11 +466,16 @@ def creature_card(entry):
         for q in qualities:
             if not ranged and q in PARRY_QUALITY:
                 continue
-            if q not in NO_ENGINE_EFFECT and q not in APPLIED_QUALITIES:
+            if q not in NO_ENGINE_EFFECT and q not in APPLIED_QUALITIES and q not in CARD_QUALITIES:
                 omitted.append(f"{label}: {q} not applied")
         while label in abilities:
             label += " (again)"
         abilities[label] = dict(time="main", effects=[effect])
+        if burst:
+            # A Semi-Auto or Full Auto Burst is a Full Action.
+            abilities[label]["full_round"] = True
+        if not ranged and "unwieldy" in qualities:
+            unwieldy.add(label)
         if parry_pct:
             weapon_parry[label] = parry_pct
     if not abilities and not s.get("unarmed_only"):
@@ -476,10 +509,12 @@ def creature_card(entry):
     if ch.get("ag") is not None:
         dodge = ch["ag"] + s["dodge"] if s.get("dodge") is not None else ch["ag"] // 2
     parry = None
-    if has_melee and ch.get("ws") is not None:
+    # The creature parries with its first (strongest) melee weapon that is
+    # not Unwieldy ("Unwieldy weapons cannot be used to Parry").
+    first = next((k for k, r in abilities.items()
+                  if not r["effects"][0].get("ranged") and k not in unwieldy), None)
+    if has_melee and ch.get("ws") is not None and first is not None:
         parry = ch["ws"] + (s.get("parry") or 0)
-        # The creature parries with its first (strongest) melee weapon.
-        first = next((k for k, r in abilities.items() if not r["effects"][0].get("ranged")), None)
         if weapon_parry.get(first):
             parry += weapon_parry[first]
             omitted.append(f"{first}: {weapon_parry[first]:+d} on the Parry test "
@@ -549,6 +584,35 @@ def creature_card(entry):
     return card, dict(speed=move)
 
 
+def weapon_terms(w):
+    """(profile keys, d100 attack modifier, burst) for a stat-block weapon's
+    qualities and firing mode: Tearing rolls one more die per source die and
+    drops the lowest (the idiom table doubles the dice, so a 1d10 Tearing
+    weapon rolls 3d10 and keeps 2); Twin-linked and Storm add hits
+    (abilities EXTRA_HITS). A weapon with a printed Rate of Fire (``rof``:
+    single shot allowed, Semi-Auto RoF, Full Auto RoF) fires its fullest
+    burst; one without fires a single shot."""
+    qualities = set(w.get("qualities", []))
+    extra = {}
+    if "tearing" in qualities:
+        extra["drop_lowest"] = int(w["dice"])
+    pct, per, cap, burst = 0, 0, 0, None
+    rof = w.get("rof")
+    if rof and not w.get("melee"):
+        for mode, rate in (("full", rof[2]), ("semi", rof[1])):
+            if rate:
+                bonus, degrees = BURSTS[mode]
+                pct, per, cap, burst = bonus, degrees * idioms.D20_PER_10, int(rate), mode
+                break
+    twin = "twin linked" in qualities
+    storm = "storm" in qualities
+    if twin:
+        pct += TWIN_LINKED_BONUS
+    if per or twin or storm:
+        extra["extra_hits"] = dict(per=per, max=cap, twin=twin, storm=storm)
+    return extra, pct, burst
+
+
 def creature_report(key, *, reviewed=False):
     characters = _scripts("characters")
     card, actor = creature_card(blocks()[key])
@@ -579,17 +643,27 @@ def creature_names():
 
 def fight_sheet(name):
     """(compiled report, actor settings, notes) for a ``-40k`` fighter or a
-    40K tabletop unit name that an FFG stat block states, or None."""
+    40K tabletop unit name that an FFG stat block or vehicle profile states,
+    or None."""
     notes = []
-    if name not in creature_names():
+    if name not in creature_names() and name not in vehicle_names():
         unit = tabletop_names().get(name)
         if unit is None:
             return None
         name = unit["fighter"]
-        notes.append(f"40K tabletop unit {unit['unit']} fights as {name}: the FFG roleplay stat "
-                     f"block {unit['block']} ({unit['book']})"
+        what = "vehicle profile" if unit.get("vehicle") else "stat block"
+        notes.append(f"40K tabletop unit {unit['unit']} fights as {name}: the FFG roleplay {what} "
+                     f"{unit['block']} ({unit['book']})"
                      + (f"; {unit['why']}" if unit["why"] else "")
                      + ". The tabletop profile is not a conversion source.")
+    if name in vehicle_names():
+        key = vehicle_names()[name]
+        report, actor = vehicle_report(key, reviewed=True)
+        if not report["ready"]:
+            raise SystemExit(f"40K {name}: {report['errors']}")
+        notes = ([x for x in vehicle_lines(key) if x] + notes
+                 + ["left out: " + x for x in report["card"].get("omitted", [])])
+        return report, actor, notes
     report, actor = creature_report(creature_names()[name], reviewed=True)
     if not report["ready"]:
         raise SystemExit(f"40K {name}: {report['errors']}")
@@ -603,7 +677,7 @@ def fight_sheet(name):
 
 
 # Every spelling of every tabletop unit name (no card is built to know it).
-TABLETOP_FORMS = frozenset(form for unit in (*tabletop.UNITS, *tabletop.NOT_FOUND)
+TABLETOP_FORMS = frozenset(form for unit in (*tabletop.UNITS, *vehicles.UNITS, *tabletop.NOT_FOUND)
                            for form in tabletop.forms(unit))
 
 
@@ -633,6 +707,16 @@ def tabletop_units():
         except Unsupported as exc:
             reason = str(exc)
         out[unit] = dict(unit=unit, gap=f"the FFG stat block {block} ({book}) does not convert: {reason}")
+    vehicle_fighters = {key: fighter for fighter, key in vehicle_names().items()}
+    for unit, (key, why) in vehicles.UNITS.items():
+        if key in vehicle_fighters:
+            v = vehicle_profiles()[key]
+            out[unit] = dict(unit=unit, fighter=vehicle_fighters[key], block=v["name"], book=v["book"],
+                             why=why, vehicle=True)
+        else:
+            out[unit] = dict(unit=unit, gap=f"the FFG vehicle profile {vehicles.VEHICLES[key]['name']} "
+                                            "is not in data/codex_wh40krp/vehicles.json (python "
+                                            "scripts/importers/codex_wh40krp.py --vehicles)")
     for unit, why in tabletop.NOT_FOUND.items():
         out[unit] = dict(unit=unit, gap=why)
     return out
@@ -768,6 +852,198 @@ def build_book_blocks(store=None):
                         sha256=digest(item["text"]), stats=stats,
                         repair=_source_repair.receipt(item))
     return dict(sorted(out.items()))
+
+
+# ---------------------------------------------------------------------------
+# Vehicles: the FFG vehicle profile, crewed by the Space Marine
+# ---------------------------------------------------------------------------
+
+
+def _squeeze(text):
+    """Page text for a check: no whitespace, one kind of dash, the fi and fl
+    ligatures as two letters."""
+    text = text.replace("\ufb01", "fi").replace("\ufb02", "fl")
+    return re.sub(r"[\u2013\u2014\u2212]", "-", re.sub(r"\s+", "", text))
+
+
+def vehicle_pages(spec):
+    """[(book, PDF page, checks)] a vehicle's numbers are read from."""
+    out = [(spec["book"], page, spec["checks"].get(page, [])) for page in spec["pages"]]
+    for w in spec["weapons"]:
+        book = w.get("book", spec["book"])
+        if (book, w["page"]) not in {(b, p) for b, p, _ in out}:
+            out.append((book, w["page"], [f"{w['dice']}d{w['faces']}+{w['bonus']}"]
+                        if w.get("melee") is False and book != spec["book"] else []))
+    return out
+
+
+def read_vehicle_pages():
+    """Store the text layer of every page a vehicles.VEHICLES profile is read
+    from in the private store (never git) and return {key: store entry}. A
+    page whose text lacks one of the profile's checks stops the read: the
+    numbers read from the rendered page must be the book's."""
+    import fitz  # PyMuPDF, only when reading the owner's sourcebooks
+
+    found, docs = {}, {}
+    for key, spec in vehicles.VEHICLES.items():
+        parts, where = [], []
+        for book, page, checks in vehicle_pages(spec):
+            pdf = _book_pdf(book)
+            if pdf is None:
+                raise SystemExit(f"no PDF of {book} under {PDF_FOLDER}")
+            if pdf not in docs:
+                docs[pdf] = fitz.open(str(pdf))
+            text = docs[pdf][page - 1].get_text()
+            missing = [c for c in checks if c not in _squeeze(text)]
+            if missing:
+                raise SystemExit(f"{spec['name']}: {book} PDF page {page} text lacks {missing}")
+            parts.append(text)
+            where.append(f"{_source_repair.relative(pdf)} page {page}")
+        source = ("; ".join(where) + " (text layer; numbers read from the rendered pages, "
+                  "codex_wh40krp_lib/vehicles.py)")
+        found[key] = _source_repair.entry("", "\n".join(parts), source)
+    _source_repair.save(VEHICLE_PAGES, found)
+    return found
+
+
+def build_vehicles(store=None):
+    """{key: vehicle profile} with the sha256 and pages of the private text
+    its numbers were checked against."""
+    if store is None:
+        store = _source_repair.load(VEHICLE_PAGES)
+    out = {}
+    for key, spec in vehicles.VEHICLES.items():
+        item = store.get(key)
+        if not item:
+            continue
+        stats = {k: copy.deepcopy(spec[k]) for k in ("kind", "si", "armour", "speed", "manoeuvrability",
+                                                     "size", "weapons")}
+        for k in ("walker", "rider", "flickerfield"):
+            if k in spec:
+                stats[k] = copy.deepcopy(spec[k])
+        stats["armour"] = dict(zip(("front", "side", "rear"), spec["armour"]))
+        out[key] = dict(name=spec["name"], book=spec["book"], pages=list(spec["pages"]),
+                        sha256=digest(item["text"]), stats=stats, calls=list(spec["calls"]),
+                        repair=_source_repair.receipt(item))
+    return dict(sorted(out.items()))
+
+
+@lru_cache(maxsize=1)
+def vehicle_profiles():
+    """{key: vehicle profile} as committed (data/codex_wh40krp/vehicles.json)."""
+    if not VEHICLE_DATA.exists():
+        return {}
+    return json.loads(VEHICLE_DATA.read_text(encoding="utf8"))
+
+
+def _pilot():
+    return blocks()[row_key("wh40krp_adversary", *vehicles.PILOT)]
+
+
+def vehicle_block(entry):
+    """The vehicle as a parsed stat block (the creature_card form): the
+    Space Marine's characteristics for the crew, a walker's own Strength and
+    Agility, Structural Integrity in place of Wounds and the front Armour as
+    its Armour Points with no Toughness Bonus (owner ruling 2026-12-18)."""
+    v = entry["stats"]
+    pilot = _pilot()["stats"]
+    ch = dict(pilot["characteristics"])
+    unnatural = dict(s=None, t=None, ag=None)
+    walker = v.get("walker")
+    if walker:
+        ch.update(s=walker["s"], ag=walker["ag"])
+        if walker["s_bonus"] != walker["s"] // 10:
+            unnatural["s"] = ["x", walker["s_bonus"] // (walker["s"] // 10)]
+    elif not v.get("rider"):
+        # A tank or skimmer has no Strength; a bike's rider keeps his.
+        ch["s"] = None
+    elif pilot["unnatural"].get("s"):
+        unnatural["s"] = list(pilot["unnatural"]["s"])
+    if not walker and v["manoeuvrability"] is None:
+        # A landed Drop Pod does not move: no Agility to Dodge with.
+        ch["ag"] = None
+    weapons = []
+    for w in v["weapons"]:
+        weapon = {k: w[k] for k in ("name", "dice", "faces", "bonus", "kind", "pen", "range", "melee",
+                                    "qualities")}
+        weapon.update(single=None if w["melee"] else bool(w["rof"][0]),
+                      **{k: w[k] for k in ("rof", "offsets") if w.get(k)})
+        weapons.append(weapon)
+    if v.get("rider"):
+        # The rider's own weapons; the Astartes Bolter needs both hands.
+        weapons += [copy.deepcopy(w) for w in pilot["weapons"] if w["name"] != "Astartes Bolter"]
+    dodge = None if ch.get("ag") is None else (0 if walker else v["manoeuvrability"])
+    return dict(name=entry["name"], book=entry["book"], page=entry["pages"][0], sha256=entry["sha256"],
+                stats=dict(characteristics=ch, split_cells=[], wounds=v["si"],
+                           move=[v["speed"], v["speed"]], unnatural=unnatural, total_tb=0,
+                           armour=v["armour"]["front"], armour_locations=None, weapons=weapons,
+                           dodge=dodge, parry=0, swift_attack=False, lightning_attack=False,
+                           natural_armour=False))
+
+
+def vehicle_card(entry):
+    """(card, actor) for one committed vehicle profile."""
+    v = entry["stats"]
+    card, actor = creature_card(vehicle_block(entry))
+    size = 0 if v.get("flickerfield") else vehicles.SIZE_TO_HIT[v["size"]]
+    card["ac"] -= idioms.test_modifier(size)
+    card["touch"] = card["ac"]
+    # Tactical Speed is the distance a vehicle moves in a turn.
+    actor["speed"] = 0 if v["speed"] == 0 else idioms.speed(v["speed"])
+    pages = ", ".join(f"p. {p}" for p in entry["pages"])
+    pilot = _pilot()
+    card.update(
+        status="40K Roleplay vehicle-profile conversion",
+        source=(f"{entry['book']} PDF {pages} text sha256 {entry['sha256']}; crew: {pilot['book']} "
+                f"p.{pilot['page']} {pilot['name']}"),
+        scope=("Structural Integrity, front Armour, the walker's own characteristics, the crew's "
+               "(the Space Marine's) characteristics and the vehicle's weapons through the 40K "
+               "idiom table; everything else is listed under omitted."),
+    )
+    ch = card["characteristics"]
+    card["notes"] = [FIXTURE_LABEL.replace("HP 5 x Wounds", "HP 5 x Structural Integrity")
+                     .replace("DR = body AP + TB", "DR = front Armour (owner ruling 2026-12-18)"),
+                     f"40K vehicle: Structural Integrity {v['si']}, Armour front {v['armour']['front']} "
+                     f"side {v['armour']['side']} rear {v['armour']['rear']}, Tactical Speed "
+                     f"{v['speed']} m, Size {v['size']}" + (
+                         f", Manoeuvrability {v['manoeuvrability']:+d}"
+                         if v["manoeuvrability"] is not None else "")
+                     + "; crew " + ", ".join(f"{k.upper()} {x}" for k, x in ch.items())]
+    card["omitted"] = [x for x in card["omitted"] if not x.startswith("movement:")]
+    return card, actor
+
+
+def vehicle_report(key, *, reviewed=False):
+    characters = _scripts("characters")
+    card, actor = vehicle_card(vehicle_profiles()[key])
+    card["reviewed"] = reviewed
+    with tempfile.TemporaryDirectory() as folder:
+        p = Path(folder) / "wh40krp-vehicle.json"
+        p.write_text(json.dumps(card), encoding="utf8")
+        return characters.compile_files([p]), actor
+
+
+@lru_cache(maxsize=1)
+def vehicle_names():
+    """{fighter name: vehicle key}: ``<slug>-40k`` for every committed
+    vehicle profile (a name a stat block already holds is not taken)."""
+    taken = creature_names()
+    return {slug(v["name"]) + "-40k": key for key, v in vehicle_profiles().items()
+            if slug(v["name"]) + "-40k" not in taken}
+
+
+def fighter_names():
+    """{fighter name: key} of every 40K fighter: the stat blocks and the
+    vehicle profiles."""
+    return {**creature_names(), **vehicle_names()}
+
+
+def vehicle_lines(key):
+    """The lines a vehicle fighter's notes start with: the pilot ruling and
+    every engineering call, one line each."""
+    return [vehicles.PILOT_LINE, vehicles.FRONT_CALL, vehicles.SIZE_CALL
+            if not vehicle_profiles()[key]["stats"].get("flickerfield") else None,
+            vehicles.MOUNTED_CALL, *vehicle_profiles()[key]["calls"]]
 
 
 # ---------------------------------------------------------------------------
@@ -1213,6 +1489,9 @@ def main(argv=None):
     p.add_argument("--books", action="store_true",
                    help="read the blocks the Codex has no row for from the owner's PDFs "
                         "and rewrite book_blocks.json")
+    p.add_argument("--vehicles", action="store_true",
+                   help="check the vehicle profiles against the owner's PDFs and rewrite "
+                        "vehicles.json")
     args = p.parse_args(argv)
     rule_sources = _scripts("rule_sources")
     if args.repair:
@@ -1226,6 +1505,14 @@ def main(argv=None):
             cached.cache_clear()
         print(f"read {len(found)} of {len(tabletop.BOOK_BLOCKS)} book blocks "
               f"(store {_source_repair.path(BOOKS)})")
+    if args.vehicles:
+        found = read_vehicle_pages()
+        VEHICLE_DATA.write_text(json.dumps(build_vehicles(found), indent=1, ensure_ascii=False) + "\n",
+                                encoding="utf8")
+        for cached in (vehicle_profiles, vehicle_names, tabletop_units, tabletop_names, tabletop_gaps):
+            cached.cache_clear()
+        print(f"read {len(found)} of {len(vehicles.VEHICLES)} vehicle profiles "
+              f"(store {_source_repair.path(VEHICLE_PAGES)})")
     if args.build:
         rows = list(rule_sources.exported(args.build))
         ADVERSARIES.write_text(json.dumps(build_adversaries(rows), indent=1, ensure_ascii=False)

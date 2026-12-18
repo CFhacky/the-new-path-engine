@@ -1644,6 +1644,13 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             let dropped: Vec<String> = e["dropped_dice"].as_array().into_iter().flatten().map(py_str).collect();
             bits.push(format!("dropped die {}", dropped.join(", ")));
         }
+        if !defended && truthy(get("extra_hits")) {
+            // combat_log.line: more hits of the same weapon (abilities
+            // EXTRA_HITS), each after DR.
+            let hits: Vec<String> = e["extra_hits"].as_array().into_iter().flatten().map(|h| py_str(&h["damage"])).collect();
+            let plural = if hits.len() > 1 { "s" } else { "" };
+            bits.push(format!("{} extra hit{plural} ({} after DR)", hits.len(), hits.join(", ")));
+        }
         if !defended && get("result").and_then(Value::as_str) == Some("negated after defense") {
             // combat_log.line: the strike hit and was then negated (a ray's
             // spell resistance held); the event has no HP after it.
@@ -3142,7 +3149,8 @@ fn notes(out: &mut String, opening: &Opening) {
         out.push_str(&format!("GM applies at the table: {note}\n"));
     }
     for (name, notes) in &opening.notes {
-        let prefix = if name.starts_with("Codex ") { "" } else { "D35E " };
+        // fight.OWN_SOURCE_NOTES: a Codex or 40K card names its own source.
+        let prefix = if name.starts_with("Codex ") || name.starts_with("40K ") { "" } else { "D35E " };
         out.push_str(&format!("{prefix}{name}: {}\n", notes.join("; ")));
     }
     for note in once(&opening.left_out) {

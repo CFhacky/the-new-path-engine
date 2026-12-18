@@ -419,6 +419,11 @@ def line(trace, entry, bound=None):
             bits.append("Deathblow as it falls")
         if not e.get("defended") and e.get("dropped_dice"):
             bits.append("dropped die " + ", ".join(map(str, e["dropped_dice"])))
+        if not e.get("defended") and e.get("extra_hits"):
+            # More hits of the same weapon (abilities EXTRA_HITS), each after DR.
+            n = len(e["extra_hits"])
+            bits.append(f"{n} extra hit{'s' if n > 1 else ''} ("
+                        + ", ".join(str(h["damage"]) for h in e["extra_hits"]) + " after DR)")
         if not e.get("defended") and e.get("result") == "negated after defense":
             # The strike hit and was then negated (a ray's spell resistance
             # held, abilities.Turn.profile after_defense): nothing lands, so

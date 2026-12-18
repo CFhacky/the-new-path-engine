@@ -25,7 +25,7 @@ import roster as r  # noqa: E402
 from native_gate import NATIVE, kernel  # noqa: E402
 
 from scripts.importers import codex_wh40krp as c  # noqa: E402
-from scripts.importers.codex_wh40krp_lib import hand, idioms, statblock, tabletop, translate  # noqa: E402
+from scripts.importers.codex_wh40krp_lib import hand, idioms, statblock, tabletop, translate, vehicles  # noqa: E402
 
 CONTROLS = ROOT / "examples" / "characters" / "controls"
 EXPORT = Path(os.environ.get("CODEX_EXPORT", ROOT.parent / "private" / "codex-build" / "engine_data.json"))
@@ -489,23 +489,26 @@ class TabletopUnits(unittest.TestCase):
 
     def test_every_tabletop_name_is_listed_once(self):
         self.assertEqual(len(self.names), 106)
-        self.assertEqual(set(tabletop.UNITS) | set(tabletop.NOT_FOUND), self.names)
+        self.assertEqual(set(tabletop.UNITS) | set(vehicles.UNITS) | set(tabletop.NOT_FOUND), self.names)
         self.assertFalse(set(tabletop.UNITS) & set(tabletop.NOT_FOUND))
-        self.assertEqual(len(tabletop.NOT_FOUND), 89)
-        # 25 of the 89 have an FFG vehicle profile that is not converted yet
-        # (unfinished work); the other 64 have no FFG stat block.
-        self.assertEqual(len(tabletop.VEHICLE_PROFILES), 25)
-        self.assertTrue({"Rhino", "Dreadnought", "Furioso", "Attack Bike", "Venom", "Predator"}
-                        <= tabletop.VEHICLE_PROFILES)
-        self.assertFalse({"Harlequin Jetbike", "Lord Dante", "Hybrid"} & tabletop.VEHICLE_PROFILES)
+        self.assertFalse(set(vehicles.UNITS) & (set(tabletop.UNITS) | set(tabletop.NOT_FOUND)))
+        # 28 names fight as an FFG vehicle profile crewed by the Space Marine
+        # (owner ruling 2026-12-18); 61 have no FFG stat block or profile.
+        self.assertEqual(len(vehicles.UNITS), 28)
+        self.assertEqual(len(tabletop.NOT_FOUND), 61)
+        self.assertTrue({"Rhino", "Dreadnought", "Furioso", "Attack Bike", "Venom", "Predator",
+                         "Harlequin Jetbike"} <= set(vehicles.UNITS))
+        self.assertFalse(any("vehicle profile" in why or "walker chassis" in why
+                             for why in tabletop.NOT_FOUND.values()))
 
     def test_units_with_an_ffg_block_name_its_fighter(self):
         units = c.tabletop_units()
-        self.assertEqual({k: v["fighter"] for k, v in units.items() if "fighter" in v}, TABLETOP_FIGHTERS)
+        self.assertEqual({k: v["fighter"] for k, v in units.items() if "fighter" in v and not v.get("vehicle")},
+                         TABLETOP_FIGHTERS)
         for unit, (book, block, _why) in tabletop.UNITS.items():
             entry = c.blocks()[c.row_key("wh40krp_adversary", book, block)]
             self.assertEqual((entry["book"], entry["name"].casefold()), (book, block.casefold()), unit)
-        names = c.creature_names()
+        names = c.fighter_names()
         for form, fighter in c.tabletop_aliases().items():
             self.assertIn(fighter, names)
             self.assertNotIn(form, names)
@@ -531,9 +534,9 @@ class TabletopUnits(unittest.TestCase):
     def test_a_unit_without_an_ffg_block_has_a_reason_and_no_card(self):
         import fight
         from scripts.importers.codex_warhammer_other_lib import statblock as tabletop_profile
-        for name, said in (("lord dante", "named Chapter character"), ("rhino", "vehicle profile"),
-                           ("dreadnought", "Uses Pilot Stats"), ("damned-legionnaire", "template"),
-                           ("predator", "battle tank"), ("hybrid-wh40k", "Genestealer Hybrid")):
+        for name, said in (("lord dante", "named Chapter character"), ("terminator", "Space Marine rank"),
+                           ("solitaire", "Solitaire"), ("damned-legionnaire", "template"),
+                           ("hybrid-wh40k", "Genestealer Hybrid")):
             self.assertTrue(c.is_tabletop_name(name), name)
             self.assertIsNone(c.fight_sheet(name), name)
             self.assertIn(said, c.tabletop_gap(name))
@@ -544,9 +547,11 @@ class TabletopUnits(unittest.TestCase):
         self.assertIsNone(c.tabletop_gap("ork"))
         self.assertIsNone(c.tabletop_gap("hobgoblin"))
         self.assertFalse(c.is_tabletop_name("hobgoblin"))
-        # The bestiary's beast keeps its name; the tabletop converter still
-        # refuses every 40K profile.
+        # The bestiary's beast keeps its name (the tabletop Predator is the
+        # tank, predator-tank-40k); the tabletop converter still refuses
+        # every 40K profile.
         self.assertIn("predator-40k", c.creature_names())
+        self.assertEqual(c.tabletop_aliases()["predator"], "predator-tank-40k")
         row = dict(f=dict(profile="WS 4 BS 4 S 4 T 4 W 1 I 4 A 1 Ld 8 Sv 3+"), full="")
         with self.assertRaises(tabletop_profile.Unsupported):
             tabletop_profile.tabletop_card(row, "wh40k")

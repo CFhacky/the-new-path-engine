@@ -9,11 +9,13 @@ exactly once:
 * ``UNITS``: the name fights as the FFG stat block of the same unit
   (``<block name>-40k``, built by codex_wh40krp from the block's own
   characteristics, Wounds, armour and weapons).
-* ``NOT_FOUND``: no FFG book states the unit as a stat block. The tabletop
-  profile is never used instead; fight.py stops with the reason. The names
-  in ``VEHICLE_PROFILES`` are printed by FFG as vehicle profiles (Structural
-  Integrity, facing armour, crew or pilot characteristics): unfinished work
-  (the engine has no 40K vehicle rules), not a missing source.
+* ``vehicles.UNITS`` (codex_wh40krp_lib/vehicles.py): FFG prints the unit as
+  a vehicle or walker profile (Structural Integrity, facing Armour, crew
+  characteristics); it fights as that profile crewed by the Space Marine
+  (owner ruling 2026-12-18), ``<profile name>-40k``.
+* ``NOT_FOUND``: no FFG book states the unit as a stat block or vehicle
+  profile. The tabletop profile is never used instead; fight.py stops with
+  the reason.
 
 A block is "the same unit" only when the FFG book names that unit. A Watch
 Captain is not a Company Captain, a Chaos Terminator is not a Terminator, and
@@ -96,15 +98,6 @@ _NAMED = ("a named Chapter character: no FFG book prints a stat block for him ("
 _RANK = ("no FFG stat block of this Space Marine rank or squad: the FFG lines print one Space "
          "Marine adversary (Black Crusade core, 'Space Marine') and build the rest as Deathwatch "
          "player characters (" + _SEARCHED + ")")
-_VEHICLE = ("FFG prints this as a vehicle profile only ({where}): Structural Integrity and "
-            "facing armour, no characteristics or Wounds, and the weapons fire on the crew's "
-            "Ballistic Skill, which the profile does not print. Needs the 40K vehicle rules "
-            "and an owner ruling on the crew")
-_DREAD = ("FFG prints the Dreadnought as a walker chassis ({where}): Strength, Toughness, "
-          "Structural Integrity and facing armour, with Weapon Skill, Ballistic Skill and the "
-          "rest marked 'Uses Pilot Stats'. Needs the 40K vehicle rules and an owner ruling on "
-          "the interred pilot")
-_RITES = "Deathwatch: Rites of Battle, chapter IV"
 
 # Reason -> the tabletop names it covers.
 _NOT_FOUND_GROUPS = [
@@ -123,26 +116,6 @@ _NOT_FOUND_GROUPS = [
     ("the Legion of the Damned Battle-Brother of Deathwatch: Honour the Chapter (PDF p. 121) is a "
      "template added to a fallen player character's own profile (+2d10 WS, Wounds +10), not a "
      "stat block: it has no characteristics of its own", ["Damned Legionnaire", "Damned Sergeant"]),
-    (_DREAD.format(where=_RITES + ", PDF pp. 181-182"),
-     ["Dreadnought", "Venerable Dreadnought", "Ironclad Dreadnought", "Ironclad"]),
-    (_DREAD.format(where="Deathwatch: First Founding, PDF p. 42, on the Rites of Battle rules"),
-     ["Furioso Dreadnought", "Furioso"]),
-    (_VEHICLE.format(where=_RITES), [
-        "Drop Pod", "Land Raider", "Land Raider Crusader", "Land Raider Redeemer", "Land Speeder",
-        "Land Speeder Storm", "Predator/Baal Predator", "Razorback", "Rhino", "Vindicator",
-        "Whirlwind"]),
-    ("the tabletop Predator is the battle tank. " + _VEHICLE.format(where=_RITES) + ". The "
-     "fighter predator-40k is another thing: the Koronus Bestiary's generic predatory beast",
-     ["Predator"]),
-    ("a Space Marine on a bike: FFG prints the Space Marine Bike and its Attack Bike upgrade as "
-     "a vehicle profile (" + _RITES + ", PDF p. 176) ridden by a player character, and no stat "
-     "block of the rider", ["Biker", "Biker Sergeant", "Space Marine Biker", "Scout Biker",
-                   "Scout Biker Sergeant", "Attack Bike"]),
-    ("no FFG Harlequin jetbike: the only Eldar jetbike profile is the Dark Eldar Reaver "
-     "Jetbike, a vehicle (Rogue Trader: The Soul Reaver, PDF p. 140)",
-     ["Harlequin Jetbike", "Harl. Jetbike", "Harl. Jetbike Ld"]),
-    (_VEHICLE.format(where="the Dark Eldar Venom, Rogue Trader: The Soul Reaver, PDF p. 140"),
-     ["Venom"]),
     ("no FFG stat block: the Harlequin blocks are the Harlequin, Shadowseer (Black Crusade "
      "core), Death Jester and Troupe Master (Tome of Excess); the Troupe Master is the Great "
      "Harlequin, and no book prints the squad leader or the Solitaire (" + _SEARCHED + ")",
@@ -163,10 +136,6 @@ _NOT_FOUND_GROUPS = [
      "Genestealer and Broodlord only (" + _SEARCHED + ")", ["Hybrid"]),
 ]
 NOT_FOUND = {name: why for why, names in _NOT_FOUND_GROUPS for name in names}
-# The NOT_FOUND names an FFG book prints as a vehicle or walker profile: the
-# source exists and is not converted yet.
-VEHICLE_PROFILES = frozenset(name for name, why in NOT_FOUND.items()
-                             if "vehicle profile" in why or "walker chassis" in why)
 
 
 def forms(name):
