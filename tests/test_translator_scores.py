@@ -75,5 +75,33 @@ class Fights(unittest.TestCase):
         self.assertEqual(report["card"]["attributes"]["int"], 16)
 
 
+class GurpsCombat(unittest.TestCase):
+    """Owner ruling, 17 December 2026: a GURPS creature fights with 3.5e hit
+    points (Hit Dice x d8 + Constitution) and 3.5e damage (the weapon's or
+    natural attack's die + Strength)."""
+
+    def card(self, label, **effect):
+        return {"bab": 8, "hp": 12, "native_attributes": dict(st=14, dx=12, iq=10, ht=12),
+                "abilities": {label: dict(time="main", effects=[dict(op="profile", accuracy=8, dice="2d6",
+                                                                     bonus=1, **effect)])}}
+
+    def test_hit_points_and_weapon_damage(self):
+        card = ts.gurps_d20(self.card("Broadsword (Swung)"))
+        e = card["abilities"]["Broadsword (Swung)"]["effects"][0]
+        # ST 14 is Strength 18 (+4), HT 12 Constitution 14 (+2): 8 x (4.5 + 2).
+        self.assertEqual((card["hd"], card["hp"], card["native_hp"]), (8, 52, 12))
+        # A broadsword is the Player's Handbook longsword: 1d8, 19-20/x2.
+        self.assertEqual((e["accuracy"], e["dice"], e["bonus"], e["critical"]), (12, "1d8", 4, 19))
+
+    def test_natural_attacks_scale_with_size(self):
+        for sm, dice in ((0, "1d6"), (1, "1d8"), (2, "2d6"), (-2, "1d4")):
+            card = ts.gurps_d20(self.card("Bite"), sm)
+            self.assertEqual(card["abilities"]["Bite"]["effects"][0]["dice"], dice, sm)
+
+    def test_energy_attacks_keep_their_dice(self):
+        card = ts.gurps_d20(self.card("Innate Attack (Burn)", damage_kind="fire"))
+        self.assertEqual(card["abilities"]["Innate Attack (Burn)"]["effects"][0]["dice"], "2d6")
+
+
 if __name__ == "__main__":
     unittest.main()

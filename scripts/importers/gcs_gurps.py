@@ -822,10 +822,10 @@ def martial_band(skill):
     return _scripts("translator_scores").gurps_attack(skill)
 
 
-def d20(card):
-    """The card's 3.5e scores, AC, initiative, Hit Dice and saves from its
-    GURPS attributes, by the translator's tables."""
-    return _scripts("translator_scores").gurps_d20(card)
+def d20(card, sm=None):
+    """The card's 3.5e scores, AC, initiative, Hit Dice, hit points, damage
+    and saves from its GURPS attributes, by the translator's tables."""
+    return _scripts("translator_scores").gurps_d20(card, sm)
 
 
 def _attr(sheet, key):
@@ -973,7 +973,8 @@ def creature_card(name, *, fused, book=None, strict_book=False):
         card["dodge"] = int(dodge)
     if parry is None:
         card["notes"].append("no parrying weapon: hybrid defense set to the GCS Dodge")
-    return d20(card), gaps
+    sm = (sheet.get("profile") or {}).get("SM")
+    return d20(card, sm if type(sm) is int else None), gaps
 
 
 def creature_report(name, *, fused, reviewed=False, book=None):

@@ -313,9 +313,12 @@ class Conversion(unittest.TestCase):
 
     def test_creature_card(self):
         card = g.creature_card("Wolf", fused=g.FIXTURE, book="GURPS Bestiary (3e)")
-        self.assertEqual((card["hp"], card["dr"], card["defense"], card["dodge"]), (11, 1, 8, 8))
+        self.assertEqual((card["hp"], card["dr"], card["defense"], card["dodge"]), (38, 1, 8, 8))
         (rule,) = card["abilities"].values()
-        self.assertEqual(rule["effects"], [dict(op="profile", accuracy=6, dice="1d6", bonus=-2)])
+        self.assertEqual(rule["effects"], [dict(op="profile", accuracy=6, dice="1d6", bonus=-1,
+                                                ability_terms=dict(attack="str", damage="str", halves=2))])
+        # 7 Hit Dice x (d8 + 1 Constitution); a Medium bite is 1d6, Strength 8 is -1.
+        self.assertEqual(card["native_hp"], 11)
         # Skill 14 is BAB +5 to +7 (hybrid-35e-conversion), less 1 for
         # Strength 8; DX 14 is Dex 18-19, so AC 14.
         self.assertEqual((card["bab"], card["hd"]), (7, 7))
@@ -710,11 +713,14 @@ class KernelParity(unittest.TestCase):
         hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
         tmp = ROOT / "tests" / "_g3_hand.json"
         try:
-            for fighter, label, dice in (("hirudo-g3", "Attack (2 points)", "2d1"),
-                                         ("taltos-horse-g3", "Attack (1 point cr)", "1d1"),
+            # The dice are 3.5e natural attacks for the creature's size (owner
+            # ruling, 17 December 2026): a Medium bite 1d6, a Colossal bite
+            # 4d6, a Colossal slam 2d8; the label keeps the printed GURPS damage.
+            for fighter, label, dice in (("hirudo-g3", "Attack (2 points)", "1d6"),
+                                         ("taltos-horse-g3", "Attack (1 point cr)", "1d6"),
                                          ("snagger-g3", "Attack (1d imp)", "1d6"),
-                                         ("warp-hound-g3", "Attack (12d imp)", "12d6"),
-                                         ("core-crawler-g3", "Attack (8d cr)", "8d6")):
+                                         ("warp-hound-g3", "Attack (12d imp)", "4d6"),
+                                         ("core-crawler-g3", "Attack (8d cr)", "2d8")):
                 name, book = g.creature_names()[fighter]
                 card = g.creature_card(name, fused=g.FIXTURE, book=book)
                 self.assertEqual(card["abilities"][label]["effects"][0]["dice"], dice)

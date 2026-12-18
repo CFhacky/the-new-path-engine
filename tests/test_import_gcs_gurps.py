@@ -179,10 +179,13 @@ class Creatures(unittest.TestCase):
         card, _ = g.creature_card("Bugbear", fused=g.FIXTURE,
                                   book="GURPS Dungeon Fantasy Monsters 1", strict_book=True)
         self.assertIn("Dungeon Fantasy Monsters 1/Bugbear.gcs", card["source"])
-        self.assertEqual((card["hp"], card["dodge"]), (14, 9))
+        # 10 Hit Dice x (d8 + 2 Constitution); the GCS sheet's 14 is kept beside it.
+        self.assertEqual((card["hp"], card["native_hp"], card["dodge"]), (65, 14, 9))
         self.assertEqual(card["defense"], 11)
         bite = card["abilities"]["Bite"]["effects"][0]
-        self.assertEqual((bite["dice"], bite["bonus"], bite["accuracy"]), ("1d6", 0, 14))  # skill 16: BAB +10, Strength 18
+        self.assertEqual((bite["dice"], bite["bonus"], bite["accuracy"]), ("1d6", 4, 14))  # skill 16: BAB +10, Strength 18
+        club = card["abilities"]["Knobbed Club (Swung)"]["effects"][0]
+        self.assertEqual((club["dice"], club["bonus"]), ("1d6", 4))  # Player's Handbook club
         self.assertEqual((card["attributes"]["str"], card["ac"]), (18, 14))
         self.assertFalse(card["reviewed"])
         with self.assertRaises(ValueError):
