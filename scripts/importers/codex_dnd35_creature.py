@@ -61,15 +61,18 @@ HAND_GAPS = DATA / "hand_gaps.json"
 # the row's other scans and the book's PDF) live in the private repair store
 # beside the found scans; their source names begins with this.
 HAND = "hand correction"
-# A hand correction may carry three more things (private store fields):
+# A hand correction may carry four more things (private store fields):
 # "creature", the name the page prints for a row the Codex named by a stray
 # line ("(Fire, Extraplanar)" is the Large fire elemental): the card and the
 # fighter take that name; "confirmed", plausibility guards the reader checked
-# on the page (statblock.CONFIRMABLE); and "row", on an entry keyed by its own
-# "<family>|<book>|<name>": another creature printed in the same table as
-# that row, which the Codex gave no row of its own (MM2 prints the Gray
-# Linnorm beside the Dread Linnorm). Such an entry becomes a card of its own,
-# tied to the row's text by the row's sha256.
+# on the page (statblock.CONFIRMABLE); "base_attack", the base attack the
+# reader worked out from the page for a 3.0 block that prints none and whose
+# Hit Dice are class levels (MM2's sample half-golems are 1st-level fighters:
+# +1; the type table would give a 1 HD construct +0); and "row", on an entry keyed
+# by its own "<family>|<book>|<name>": another creature printed in the same
+# table as that row, which the Codex gave no row of its own (MM2 prints the
+# Gray Linnorm beside the Dread Linnorm). Such an entry becomes a card of its
+# own, tied to the row's text by the row's sha256.
 SOURCE = "private Codex export (private/codex-build/engine_data.json)"
 DEFENSE = 0
 Unsupported = lib.Unsupported
@@ -265,10 +268,11 @@ def weapon_ranges():
     return out
 
 
-def _parse_text(text, name, confirmed=()):
+def _parse_text(text, name, confirmed=(), base_attack=None):
     try:
         sheet, actor, _ = lib.statblock.parse(text, name, dnd5e=_scripts("importers.dnd5e"),
-                                              ranges=weapon_ranges(), confirmed=confirmed)
+                                              ranges=weapon_ranges(), confirmed=confirmed,
+                                              base_attack=base_attack)
         _validate(sheet)
     except Unsupported as exc:
         return None, exc.tag
@@ -294,14 +298,13 @@ def convert_row(row, repair=None):
     if (hand or parsed is None and gap.startswith("source:")
             or parsed is not None and _damaged(parsed[0])) and _source_repair.applies(repair, full):
         # A hand correction may also confirm a printed value that a
-        # plausibility guard takes for a misread (statblock.CONFIRMABLE).
-        confirmed = tuple(repair.get("confirmed", ())) if hand else ()
+        # plausibility guard takes for a misread (statblock.CONFIRMABLE), or
+        # state the base attack of a 3.0 block of class Hit Dice.
+        confirmed, base_attack = _hand_answers(repair) if hand else ((), None)
         name = hand and repair.get("creature") or row["name"]
-        fixed, why = _parse_text(repair["text"], name, confirmed)
+        fixed, why = _parse_text(repair["text"], name, confirmed, base_attack)
         if fixed is not None and not _damaged(fixed[0]):
-            parsed, receipt = fixed, _source_repair.receipt(repair)
-            if confirmed:
-                receipt["confirmed"] = sorted(confirmed)
+            parsed, receipt = fixed, _hand_receipt(repair, confirmed, base_attack)
         elif fixed is None and hand and parsed is None:
             gap = why  # what stops the clean reading, not what the damage hid
     if parsed is None:
@@ -318,6 +321,21 @@ def convert_row(row, repair=None):
 # --------------------------------------------------------------------------
 
 DAMAGED = ("OCR sign misread fixed", "stat-block labels restored by position")
+
+
+def _hand_answers(item):
+    """(confirmed guards, stated base attack) of a hand correction."""
+    return tuple(item.get("confirmed", ())), item.get("base_attack")
+
+
+def _hand_receipt(item, confirmed, base_attack):
+    """The committed receipt of a repair, with what the reader answered."""
+    receipt = _source_repair.receipt(item)
+    if confirmed:
+        receipt["confirmed"] = sorted(confirmed)
+    if base_attack is not None:
+        receipt["base_attack"] = base_attack
+    return receipt
 
 
 def _damaged(sheet):
@@ -475,12 +493,13 @@ def _extras(rows, repairs, taken):
         name = key.split("|", 2)[2]
         if key in taken or slug(name) in names or slug(name) in _d35e_slugs():
             continue
-        parsed, _ = _parse_text(item["text"], name, tuple(item.get("confirmed", ())))
+        confirmed, base_attack = _hand_answers(item)
+        parsed, _ = _parse_text(item["text"], name, confirmed, base_attack)
         if parsed is None:
             continue
         sheet, actor = parsed
         out[key] = dict(sha256=digest(full), rule=sheet, actor=actor, params=[],
-                        repair=_source_repair.receipt(item), row=item["row"])
+                        repair=_hand_receipt(item, confirmed, base_attack), row=item["row"])
     return out
 
 

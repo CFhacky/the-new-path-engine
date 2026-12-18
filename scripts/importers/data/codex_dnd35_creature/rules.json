@@ -45333,7 +45333,7 @@
    "sr": 0,
    "defense": 0,
    "initiative": 0,
-   "bab": 0,
+   "bab": 1,
    "saves": {
     "fort": 4,
     "ref": 0,
@@ -45366,7 +45366,7 @@
     }
    },
    "omitted": [
-    "base attack +0 derived from 1 HD and the creature type (3.0 block prints none)",
+    "base attack +1 stated by the hand reading of the page (3.0 block prints none; its 1 HD are class levels, which the type table does not cover)",
     "special attack: Maze",
     "special quality: Construct traits",
     "special quality: darkvision 60 ft.",
@@ -45383,7 +45383,8 @@
   "params": [],
   "repair": {
    "sha256": "a434b5a4f122c45979d486220583b339a5eb8015b2baedd816b0463fb032923e",
-   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 236"
+   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 236",
+   "base_attack": 1
   }
  },
  "creature|MM2|Breathdrinker": {
@@ -45799,7 +45800,7 @@
    "sr": 0,
    "defense": 0,
    "initiative": 0,
-   "bab": 0,
+   "bab": 1,
    "saves": {
     "fort": 4,
     "ref": 0,
@@ -45832,7 +45833,7 @@
     }
    },
    "omitted": [
-    "base attack +0 derived from 1 HD and the creature type (3.0 block prints none)",
+    "base attack +1 stated by the hand reading of the page (3.0 block prints none; its 1 HD are class levels, which the type table does not cover)",
     "special attack: Wound",
     "special quality: Berserk",
     "special quality: construct traits",
@@ -45850,7 +45851,8 @@
   "params": [],
   "repair": {
    "sha256": "60b049ab42689db6d31c40c05c926a9d134172e3c9ebe2554e88adfaa5866468",
-   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 210"
+   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 210",
+   "base_attack": 1
   }
  },
  "creature|MM2|Common Raggamoffyn": {
@@ -47267,7 +47269,7 @@
    "sr": 0,
    "defense": 0,
    "initiative": 0,
-   "bab": 0,
+   "bab": 1,
    "saves": {
     "fort": 4,
     "ref": 0,
@@ -47300,7 +47302,7 @@
     }
    },
    "omitted": [
-    "base attack +0 derived from 1 HD and the creature type (3.0 block prints none)",
+    "base attack +1 stated by the hand reading of the page (3.0 block prints none; its 1 HD are class levels, which the type table does not cover)",
     "fly speed 120 ft.",
     "alternative full attack: claw +6 melee",
     "special attack: Frightful presence",
@@ -47319,7 +47321,8 @@
   "params": [],
   "repair": {
    "sha256": "86d20e7544d26f06cbf2ea2e2eeda2d23259a78e76a8f484dfcee15968a37160",
-   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 235"
+   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 235",
+   "base_attack": 1
   }
  },
  "creature|MM2|Dread Linnorm": {
@@ -48117,7 +48120,7 @@
    "sr": 0,
    "defense": 0,
    "initiative": 0,
-   "bab": 0,
+   "bab": 1,
    "saves": {
     "fort": 4,
     "ref": 0,
@@ -48150,7 +48153,7 @@
     }
    },
    "omitted": [
-    "base attack +0 derived from 1 HD and the creature type (3.0 block prints none)",
+    "base attack +1 stated by the hand reading of the page (3.0 block prints none; its 1 HD are class levels, which the type table does not cover)",
     "special quality: Berserk",
     "special quality: construct traits",
     "special quality: magic immunity",
@@ -48165,7 +48168,8 @@
   "params": [],
   "repair": {
    "sha256": "f34c239c5a207a746d97dcb300c60d635d3e825dce7be6ce950a26722c86babb",
-   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 210"
+   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 210",
+   "base_attack": 1
   },
   "row": "creature|MM2|Clay Half-Golem"
  },
@@ -49697,7 +49701,7 @@
    "sr": 0,
    "defense": 0,
    "initiative": -1,
-   "bab": 0,
+   "bab": 1,
    "saves": {
     "fort": 4,
     "ref": 0,
@@ -49730,7 +49734,7 @@
     }
    },
    "omitted": [
-    "base attack +0 derived from 1 HD and the creature type (3.0 block prints none)",
+    "base attack +1 stated by the hand reading of the page (3.0 block prints none; its 1 HD are class levels, which the type table does not cover)",
     "special attack: Breath weapon",
     "special quality: Construct traits",
     "special quality: magic immunity",
@@ -49746,7 +49750,8 @@
   "params": [],
   "repair": {
    "sha256": "82f524da9d52a65be295bde5edebf68c492e3713bb8a92ff963154b62e34bef1",
-   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 210"
+   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 210",
+   "base_attack": 1
   }
  },
  "creature|MM2|Is The Equivalent Of A": {
@@ -50206,7 +50211,7 @@
   "params": [],
   "repair": {
    "sha256": "314756450f0a664b455e492c026e51c8ecce2668bea8f9bd772a0ef933dca9a1",
-   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 56"
+   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 57"
   },
   "row": "creature|MM2|Abyssal Ravager"
  },
@@ -52942,7 +52947,7 @@
   "params": [],
   "repair": {
    "sha256": "d4fe67171bc8b8ea293bc50bb3d09d8e1a39d9f84388b06db4f2ebbb7b1a264a",
-   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 56"
+   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 57"
   },
   "row": "creature|MM2|Abyssal Ravager"
  },
@@ -54331,7 +54336,7 @@
    "sr": 0,
    "defense": 0,
    "initiative": 0,
-   "bab": 0,
+   "bab": 1,
    "saves": {
     "fort": 4,
     "ref": 0,
@@ -54364,7 +54369,7 @@
     }
    },
    "omitted": [
-    "base attack +0 derived from 1 HD and the creature type (3.0 block prints none)",
+    "base attack +1 stated by the hand reading of the page (3.0 block prints none; its 1 HD are class levels, which the type table does not cover)",
     "alternative full attack: claw +4 melee",
     "special quality: Construct traits",
     "special quality: darkvision 60 ft.",
@@ -54381,7 +54386,8 @@
   "params": [],
   "repair": {
    "sha256": "71946fdea6c869864f98873e5987a01a81fcfdac4174d6a5192f3f35833078be",
-   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 236"
+   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 236",
+   "base_attack": 1
   },
   "row": "creature|MM2|Brass Half-Golem"
  },
@@ -54397,7 +54403,7 @@
    "sr": 0,
    "defense": 0,
    "initiative": 0,
-   "bab": 0,
+   "bab": 1,
    "saves": {
     "fort": 4,
     "ref": 0,
@@ -54430,7 +54436,7 @@
     }
    },
    "omitted": [
-    "base attack +0 derived from 1 HD and the creature type (3.0 block prints none)",
+    "base attack +1 stated by the hand reading of the page (3.0 block prints none; its 1 HD are class levels, which the type table does not cover)",
     "special attack: Slow",
     "special quality: Construct traits",
     "special quality: magic immunity",
@@ -54445,7 +54451,8 @@
   "params": [],
   "repair": {
    "sha256": "5e961ff6a96f6b460a99103845d20bb5c22ad6ad515a0b92f5815f909e7d5a05",
-   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 210"
+   "source": "hand correction read from the printed page: D&D 3.5e/Core/Monster Manual II.pdf pdf index 210",
+   "base_attack": 1
   },
   "row": "creature|MM2|Iron Half-Golem"
  },

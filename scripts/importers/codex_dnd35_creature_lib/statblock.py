@@ -637,23 +637,31 @@ def block_alignment(text, f, kind):
     return found.pop() if len(found) == 1 else None
 
 
-def parse(text, name, dnd5e=None, ranges=None, confirmed=()):
+def parse(text, name, dnd5e=None, ranges=None, confirmed=(), base_attack=None):
     """(card, actor settings, gap counter) for one Codex creature row. A
     5e-format block converts only when the 5e import module is passed. A
     block refused for a source defect is read once more with the checked
     sign-misread fixes of ocr.py. ``confirmed`` names the plausibility
     guards (CONFIRMABLE) a hand reading of the printed page has answered for
-    this text: the printed value is kept and listed under omitted."""
+    this text: the printed value is kept and listed under omitted.
+    ``base_attack`` is the base attack a hand reading works out from the
+    page for a 3.0 block that prints none and whose Hit Dice are class
+    levels, which the type table does not cover (MM2's sample half-golems
+    are 1st-level fighters, Hit Dice and attacks "same as character": +1,
+    where the table gives a 1 HD construct +0)."""
     unknown = set(confirmed) - set(CONFIRMABLE)
     if unknown:
         raise ValueError("unknown confirmed guard: " + ", ".join(sorted(unknown)))
+    if base_attack is not None and (isinstance(base_attack, bool)
+                                    or not isinstance(base_attack, int) or base_attack < 0):
+        raise ValueError("base_attack must be a whole number from 0 up")
     try:
-        return _parse(text, name, dnd5e, ranges, False, confirmed)
+        return _parse(text, name, dnd5e, ranges, False, confirmed, base_attack)
     except Unsupported as exc:
         if not exc.tag.startswith("source:"):
             raise
         try:
-            return _parse(text, name, dnd5e, ranges, True, confirmed)
+            return _parse(text, name, dnd5e, ranges, True, confirmed, base_attack)
         except Unsupported:
             raise exc from None
 
@@ -667,7 +675,7 @@ def hit_dice(text):
     return sum(1 if "/" in g else int(g) for g in groups)
 
 
-def _parse(text, name, dnd5e, ranges, fix_ocr, confirmed=()):
+def _parse(text, name, dnd5e, ranges, fix_ocr, confirmed=(), base_attack=None):
     if not text or not text.strip():
         raise Unsupported("source: no full text")
     text = normalise(text)
@@ -675,6 +683,10 @@ def _parse(text, name, dnd5e, ranges, fix_ocr, confirmed=()):
     if stated:
         ranges = dict(ranges or {}, **stated)
     kind = layout(text)
+    if base_attack is not None and kind in ("5e", "new"):
+        # Those layouts print their own base attack or need none.
+        raise Unsupported("source: a hand reading states a base attack that the block "
+                          "prints itself")
     if kind == "5e":
         if dnd5e is None:
             raise Unsupported("source: 5e-format stat block in a 3.5 book")
@@ -717,7 +729,17 @@ def _parse(text, name, dnd5e, ranges, fix_ocr, confirmed=()):
         ac_text = _flat(f.get("Armor Class", f.get("AC", "")))
         base = (f.get("Base Attack/Grapple") or f.get("Base Attack/Crapple")
                 or f.get("Base Attack"))
-        if base is None:
+        if base is not None and base_attack is not None:
+            raise Unsupported("source: a hand reading states a base attack that the block "
+                              "prints itself")
+        if base is None and base_attack is not None:
+            # The page, not its block, gives the base attack: the Hit Dice
+            # are class levels (hand reading; see parse).
+            bab = base_attack
+            omitted.append("base attack +%d stated by the hand reading of the page (3.0 block "
+                           "prints none; its %d HD are class levels, which the type table does "
+                           "not cover)" % (bab, hd))
+        elif base is None:
             if len(re.findall(r"\d\s*d\s*\d", hd_m[0])) > 1:
                 # Racial dice plus class levels: the type table covers only the
                 # first, and a 3.0 block does not name a base attack.

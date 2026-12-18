@@ -115,6 +115,14 @@ to the value it was made for.
     the usual ceiling). The printed value is kept, the card says so, and the
     receipt lists the guard. MM5's slinger scorpion (1 HD, printed with the
     base attack of the construct that launches it) is the one use so far;
+  * `base_attack`: the base attack the reader worked out from the page for a
+    3.0 block that prints none and whose Hit Dice are class levels, which the
+    type table does not cover. The card says the value was stated by the
+    reading and the receipt carries it. MM2's seven sample half-golems are
+    the use so far: 1st-level fighters (Hit Dice and attacks "same as
+    character", battleaxe bonus = +1 base, Strength, Weapon Focus), so +1
+    where a 1 HD construct would get +0. A block that prints its own base
+    attack refuses a stated one;
   * `row`, on an entry keyed by its own `<family>|<book>|<name>`: another
     creature printed in the same table as that row, for which the Codex has
     no row (MM2 prints the Gray Linnorm beside the Dread Linnorm, the

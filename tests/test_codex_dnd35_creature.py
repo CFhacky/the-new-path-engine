@@ -80,11 +80,19 @@ class Table(unittest.TestCase):
                 if "repair" in entry:
                     # A clean scan's receipt: its hash and file/line (or, for a
                     # reading of the printed page, the PDF page), never its text.
-                    self.assertLessEqual(set(entry["repair"]), {"sha256", "source", "confirmed"})
+                    self.assertLessEqual(set(entry["repair"]),
+                                         {"sha256", "source", "confirmed", "base_attack"})
                     self.assertRegex(entry["repair"]["sha256"], r"^[0-9a-f]{64}$")
                     self.assertRegex(entry["repair"]["source"], r" (line|pdf index) \d+(-\d+)?$")
                     self.assertLessEqual(set(entry["repair"].get("confirmed", [])),
                                          set(statblock.CONFIRMABLE))
+                    if "base_attack" in entry["repair"]:
+                        # Stated by a hand reading for a 3.0 block of class
+                        # Hit Dice: the card carries it and says so.
+                        self.assertTrue(entry["repair"]["source"].startswith(cx.HAND))
+                        self.assertEqual(entry["rule"]["bab"], entry["repair"]["base_attack"])
+                        self.assertTrue(any("stated by the hand reading" in x
+                                            for x in entry["rule"]["omitted"]))
                 if "row" in entry:
                     # Another creature of a row's printed table: a hand reading,
                     # tied to that row, under a name no row has.
@@ -179,6 +187,12 @@ class Table(unittest.TestCase):
         entry = cx.table()[names["slinger-scorpion-cx"]]
         self.assertEqual(entry["repair"]["confirmed"], ["bab"])
         self.assertGreater(entry["rule"]["bab"], entry["rule"]["hd"])
+        # MM2's sample half-golems are 1st-level fighters: base attack +1,
+        # not the +0 of a 1 HD construct (a row and a table mate).
+        for name in ("iron-half-golem-cx", "stone-half-golem-cx"):
+            entry = cx.table()[names[name]]
+            self.assertEqual((entry["rule"]["hd"], entry["rule"]["bab"]), (1, 1), name)
+            self.assertEqual(entry["repair"]["base_attack"], 1)
         for name in ("gray-linnorm-cx", "fire-elemental-large-cx", "slinger-scorpion-cx"):
             report, actor, notes = cx.fight_sheet(name)
             self.assertTrue(report["ready"], name)
@@ -359,6 +373,36 @@ class Parser(unittest.TestCase):
         with self.assertRaises(ValueError):
             statblock.parse(text, "Test Beast", confirmed=("armor",))
 
+    def test_a_hand_reading_states_the_base_attack_of_class_dice(self):
+        """A 3.0 block prints no base attack; when its Hit Dice are class
+        levels the type table is wrong, and a hand reading states the value."""
+        lines = [x for x in self.OLD.split("\n") if not x.startswith("Base Attack")]
+        text = "\n".join(lines)
+        card, _, _ = statblock.parse(text, "Test Beast")
+        self.assertEqual(card["bab"], 6)
+        self.assertTrue(any("derived from 6 HD" in x for x in card["omitted"]))
+        card, _, _ = statblock.parse(text, "Test Beast", base_attack=4)
+        self.assertEqual(card["bab"], 4)
+        self.assertIn("base attack +4 stated by the hand reading of the page (3.0 block prints "
+                      "none; its 6 HD are class levels, which the type table does not cover)",
+                      card["omitted"])
+        self.assertFalse(any("derived from" in x for x in card["omitted"]))
+        # Racial plus class dice are no longer refused once the value is stated.
+        lines[2] = "Hit Dice: 6d10+18 plus 4d8+12 (81 hp)"
+        card, _, _ = statblock.parse("\n".join(lines), "Test Beast", base_attack=9)
+        self.assertEqual((card["hd"], card["bab"]), (10, 9))
+        # A stated value is still held to the Hit Dice, and a block that
+        # prints its own base attack refuses one.
+        with self.assertRaises(statblock.Unsupported) as ctx:
+            statblock.parse(text, "Test Beast", base_attack=7)
+        self.assertIn("base attack exceeds the Hit Dice", ctx.exception.tag)
+        with self.assertRaises(statblock.Unsupported) as ctx:
+            statblock.parse(self.OLD, "Test Beast", base_attack=6)
+        self.assertIn("states a base attack that the block prints itself", ctx.exception.tag)
+        for bad in (-1, "1", True, 1.0):
+            with self.assertRaises(ValueError):
+                statblock.parse(text, "Test Beast", base_attack=bad)
+
     def test_vile_damage_is_hit_point_damage(self):
         text = self.old_block(**{
             "Attack": "Attack: Claw +10 melee (1d6 vile)",
@@ -435,6 +479,25 @@ class HandReadings(unittest.TestCase):
         # Only a hand reading can confirm: a found scan cannot.
         found = dict(self.entry(text, confirmed=["bab"]), source="_text/Test.md line 4")
         self.assertIsNone(cx.convert_row(self.row, found)[0])
+
+    def test_a_stated_base_attack_is_in_the_receipt(self):
+        text = "\n".join(x for x in self.clean.split("\n") if not x.startswith("Base Attack"))
+        entry, gap = cx.convert_row(self.row, self.entry(text))
+        self.assertEqual(entry["rule"]["bab"], 6)  # the type table
+        self.assertEqual(set(entry["repair"]), {"sha256", "source"})
+        entry, gap = cx.convert_row(self.row, self.entry(text, base_attack=4))
+        self.assertEqual(entry["rule"]["bab"], 4)
+        self.assertEqual(entry["repair"]["base_attack"], 4)
+        # Only a hand reading can state it: a found scan keeps the type table.
+        found = dict(self.entry(text, base_attack=4), source="_text/Test.md line 4")
+        entry, gap = cx.convert_row(self.row, found)
+        self.assertEqual(entry["rule"]["bab"], 6)
+        self.assertNotIn("base_attack", entry["repair"])
+        # A table mate carries it too.
+        mate = self.entry(text, base_attack=4, row="creature|Test Book|(Fire, Test)")
+        extra = cx._extras([self.row], {"creature|Test Book|Test Beast, Huge": mate},
+                           set())["creature|Test Book|Test Beast, Huge"]
+        self.assertEqual((extra["rule"]["bab"], extra["repair"]["base_attack"]), (4, 4))
 
     def test_a_clean_reading_that_needs_a_primitive_says_so(self):
         text = self.clean.replace("Space/Reach: 10 ft./10 ft.", "Space/Reach: 2.5 ft./0 ft.")
