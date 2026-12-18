@@ -10,7 +10,14 @@ Four Codex families become executable here:
   a labelled fixture awaiting owner ruling) turns them into a fight card.
   The parsed numbers (no text) are committed in data/codex_wh40krp/
   adversaries.json with the sha256 of each row's full text; fight.py runs
-  them as ``<slug>-40k``.
+  them as ``<slug>-40k``. An FFG block the Codex has no row for is read from
+  the owner's PDF of the book the same way (read_book_blocks: the text stays
+  private, the parsed numbers are in data/codex_wh40krp/book_blocks.json).
+* 40K tabletop unit names (the Codex ``wh40k_wargame`` rows): a codex profile
+  is not a conversion source, so a tabletop name fights as the FFG stat block
+  of the same unit (codex_wh40krp_lib/tabletop.py). ``python fight.py "Ork"
+  hobgoblin`` runs ork-boy-40k; a unit no FFG book states stops with where
+  it was looked for.
 * ``wh40krp_weapon``: armoury rows read from the tracked
   reference/wh40krp_weapon_index.json table cells (damage, Pen, range, RoF,
   qualities). A weapon compiles to an attack profile for a wielder whose WS or
@@ -27,6 +34,8 @@ Usage:
     python scripts/importers/codex_wh40krp.py                 # counts and gaps
     python scripts/importers/codex_wh40krp.py --build EXPORT  # refresh adversaries.json
     python scripts/importers/codex_wh40krp.py --check EXPORT  # verify receipts
+    python scripts/importers/codex_wh40krp.py --books         # read the book-only blocks
+                                                              # from the owner's PDFs
 """
 
 import argparse
@@ -43,17 +52,20 @@ import tempfile
 
 if __package__:
     from . import _source_repair
-    from .codex_wh40krp_lib import hand, idioms, statblock
+    from .codex_wh40krp_lib import hand, idioms, statblock, tabletop
 else:  # pragma: no cover - script use
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import _source_repair
-    from codex_wh40krp_lib import hand, idioms, statblock
+    from codex_wh40krp_lib import hand, idioms, statblock, tabletop
 
 NAME = "codex_wh40krp"
 EDITION = "wh40k roleplay"
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data" / "codex_wh40krp"
 ADVERSARIES = DATA / "adversaries.json"
+BOOK_BLOCKS = DATA / "book_blocks.json"
+# The private store (_source_repair) of the book-only blocks' text.
+BOOKS = NAME + "_books"
 RULES = DATA / "rules.json"
 WEAPON_INDEX = ROOT / "reference" / "wh40krp_weapon_index.json"
 FAMILIES = ("wh40krp_adversary", "wh40krp_weapon", "wh40krp_talent", "wh40krp_psychic")
@@ -331,6 +343,21 @@ def adversaries():
     return json.loads(ADVERSARIES.read_text(encoding="utf8"))
 
 
+@lru_cache(maxsize=1)
+def book_blocks():
+    """{key: parsed stat block} of the FFG blocks the Codex has no row for
+    (tabletop.BOOK_BLOCKS), in the adversaries() form."""
+    if not BOOK_BLOCKS.exists():
+        return {}
+    return json.loads(BOOK_BLOCKS.read_text(encoding="utf8"))
+
+
+def blocks():
+    """Every parsed stat block: the Codex rows, and the blocks read from the
+    books for the units the Codex has no row for (a Codex row wins)."""
+    return {**book_blocks(), **adversaries()}
+
+
 def _chance(stats, key, unnatural=None):
     return stats["characteristics"].get(key)
 
@@ -524,7 +551,7 @@ def creature_card(entry):
 
 def creature_report(key, *, reviewed=False):
     characters = _scripts("characters")
-    card, actor = creature_card(adversaries()[key])
+    card, actor = creature_card(blocks()[key])
     card["reviewed"] = reviewed
     with tempfile.TemporaryDirectory() as folder:
         p = Path(folder) / "wh40krp-creature.json"
@@ -536,13 +563,13 @@ def creature_report(key, *, reviewed=False):
 def creature_names():
     """{fighter name: adversary key} for every adversary that converts:
     ``<slug>-40k``, with a numeric suffix for a repeated name."""
-    out = {}
-    for key in sorted(adversaries(), key=lambda k: (adversaries()[k]["name"], k)):
+    out, every = {}, blocks()
+    for key in sorted(every, key=lambda k: (every[k]["name"], k)):
         try:
-            creature_card(adversaries()[key])
+            creature_card(every[key])
         except Unsupported:
             continue
-        base = slug(adversaries()[key]["name"])
+        base = slug(every[key]["name"])
         name, n = base + "-40k", 2
         while name in out:
             name, n = f"{base}-{n}-40k", n + 1
@@ -551,15 +578,93 @@ def creature_names():
 
 
 def fight_sheet(name):
-    """(compiled report, actor settings, notes) for a ``-40k`` fighter, or None."""
-    key = creature_names().get(name)
-    if key is None:
-        return None
-    report, actor = creature_report(key, reviewed=True)
+    """(compiled report, actor settings, notes) for a ``-40k`` fighter or a
+    40K tabletop unit name that an FFG stat block states, or None."""
+    notes = []
+    if name not in creature_names():
+        unit = tabletop_names().get(name)
+        if unit is None:
+            return None
+        name = unit["fighter"]
+        notes.append(f"40K tabletop unit {unit['unit']} fights as {name}: the FFG roleplay stat "
+                     f"block {unit['block']} ({unit['book']})"
+                     + (f"; {unit['why']}" if unit["why"] else "")
+                     + ". The tabletop profile is not a conversion source.")
+    report, actor = creature_report(creature_names()[name], reviewed=True)
     if not report["ready"]:
         raise SystemExit(f"40K {name}: {report['errors']}")
-    notes = [FIXTURE_LABEL] + ["left out: " + x for x in report["card"].get("omitted", [])]
+    notes = [FIXTURE_LABEL] + notes + ["left out: " + x for x in report["card"].get("omitted", [])]
     return report, actor, notes
+
+
+# ---------------------------------------------------------------------------
+# 40K tabletop unit names -> the FFG stat block of the same unit
+# ---------------------------------------------------------------------------
+
+
+# Every spelling of every tabletop unit name (no card is built to know it).
+TABLETOP_FORMS = frozenset(form for unit in (*tabletop.UNITS, *tabletop.NOT_FOUND)
+                           for form in tabletop.forms(unit))
+
+
+def is_tabletop_name(name):
+    """True for a 40K tabletop unit name in any spelling fight.py takes."""
+    return name in TABLETOP_FORMS
+
+
+@lru_cache(maxsize=1)
+def tabletop_units():
+    """{tabletop unit name: {"fighter", "block", "book", "why"} or {"gap"}}
+    for every name in tabletop.UNITS and tabletop.NOT_FOUND. A unit whose
+    FFG block does not convert carries the converter's reason as its gap."""
+    fighters = {key: fighter for fighter, key in creature_names().items()}
+    out = {}
+    for unit, (book, block, why) in tabletop.UNITS.items():
+        key = row_key("wh40krp_adversary", book, block)
+        if key in fighters:
+            out[unit] = dict(unit=unit, fighter=fighters[key], block=block, book=book, why=why)
+            continue
+        try:
+            creature_card(blocks()[key])
+            reason = "not listed"
+        except KeyError:
+            reason = ("its text has not been read from the book yet (python "
+                      "scripts/importers/codex_wh40krp.py --books)")
+        except Unsupported as exc:
+            reason = str(exc)
+        out[unit] = dict(unit=unit, gap=f"the FFG stat block {block} ({book}) does not convert: {reason}")
+    for unit, why in tabletop.NOT_FOUND.items():
+        out[unit] = dict(unit=unit, gap=why)
+    return out
+
+
+@lru_cache(maxsize=1)
+def tabletop_names():
+    """{name fight.py takes: unit entry} for the tabletop units an FFG stat
+    block states: the unit name, its slug and ``<slug>-wh40k``."""
+    return {form: unit for unit in tabletop_units().values() if "fighter" in unit
+            for form in tabletop.forms(unit["unit"])}
+
+
+@lru_cache(maxsize=1)
+def tabletop_gaps():
+    """{name fight.py takes: reason} for the tabletop units no FFG stat block
+    states. A form that is also a converted unit's name is that unit's."""
+    taken = tabletop_names()
+    return {form: f"40K tabletop unit {unit['unit']}: {unit['gap']}. The tabletop profile is not "
+                  "a conversion source (system-translator source-protocols.md: FFG sourcebooks only)"
+            for unit in tabletop_units().values() if "gap" in unit
+            for form in tabletop.forms(unit["unit"]) if form not in taken}
+
+
+def tabletop_gap(name):
+    """Why a 40K tabletop unit name has no fighter, or None for any other name."""
+    return tabletop_gaps().get(name)
+
+
+def tabletop_aliases():
+    """{name fight.py takes: the ``-40k`` fighter that is the same unit}."""
+    return {form: unit["fighter"] for form, unit in tabletop_names().items()}
 
 
 def build_adversaries(rows, repairs=None):
@@ -591,6 +696,77 @@ def build_adversaries(rows, repairs=None):
             entry["stats"] = dict(entry["stats"], **copy.deepcopy(correction["stats"]))
             entry["hand"] = dict(source=correction["source"], omitted=list(correction["omitted"]))
         out[k] = entry
+    return dict(sorted(out.items()))
+
+
+# ---------------------------------------------------------------------------
+# Blocks the Codex has no row for: the profile box on the book's PDF page
+# ---------------------------------------------------------------------------
+
+
+def _box_text(page, rect):
+    """The text of a profile box: the page's text blocks inside ``rect``, top
+    to bottom. A block lying inside a longer block is an overlay copy of part
+    of it (the PDFs draw a clipped duplicate over artwork) and is dropped.
+    The fi and fl ligatures are written as two letters."""
+    import fitz
+    found = [(fitz.Rect(b[:4]), b[4]) for b in page.get_text("blocks", clip=fitz.Rect(*rect))
+             if b[6] == 0 and b[4].strip()]
+
+    def copy_of_another(box, text):
+        return any(other is not box and len(words) > len(text)
+                   and other.x0 - 2 <= box.x0 and other.y0 - 2 <= box.y0
+                   and other.x1 + 2 >= box.x1 and other.y1 + 2 >= box.y1
+                   for other, words in found)
+    kept = [(box, text) for box, text in found if not copy_of_another(box, text)]
+    kept.sort(key=lambda item: (round(item[0].y0), item[0].x0))
+    text = "\n".join(text.strip() for _box, text in kept)
+    return text.replace("\ufb01", "fi").replace("\ufb02", "fl")
+
+
+def read_book_blocks():
+    """Read every tabletop.BOOK_BLOCKS profile box from the owner's PDF into
+    the private store (never git) and return {key: store entry}. A line the
+    page prints as artwork (``hand``) is appended and named in the source."""
+    import fitz  # PyMuPDF, only when reading the owner's sourcebooks
+
+    found = {}
+    for key, spec in tabletop.BOOK_BLOCKS.items():
+        pdf = _book_pdf(spec["book"])
+        if pdf is None:
+            continue
+        text = _box_text(fitz.open(str(pdf))[spec["pdf_page"] - 1], spec["clip"])
+        if tabletop.characteristic_row(text) is None or not re.search(r"\bWounds\s*:?\s*\d+", text):
+            continue
+        source = (f"{_source_repair.relative(pdf)} page {spec['pdf_page']} (text layer, "
+                  f"profile box {tuple(spec['clip'])})")
+        if spec["hand"]:
+            text += "\n" + "\n".join(spec["hand"])
+            source += ("; hand correction: " + "; ".join(spec["hand"])
+                       + " read from the rendered page (not in its text layer)")
+        found[key] = _source_repair.entry("", text, source)
+    _source_repair.save(BOOKS, found)
+    return found
+
+
+def build_book_blocks(store=None):
+    """{key: parsed stat block} from the private store of book-only blocks:
+    the adversaries() form, with the sha256 and location of the text read."""
+    if store is None:
+        store = _source_repair.load(BOOKS)
+    out = {}
+    for key, spec in tabletop.BOOK_BLOCKS.items():
+        item = store.get(key)
+        if not item:
+            continue
+        fields = tabletop.characteristic_row(item["text"])
+        if fields is None:
+            continue
+        stats = statblock.parse(fields, item["text"],
+                                black_crusade=fold(spec["book"]).startswith("black crusade "))
+        out[key] = dict(name=spec["name"], book=spec["book"], page=spec["page"],
+                        sha256=digest(item["text"]), stats=stats,
+                        repair=_source_repair.receipt(item))
     return dict(sorted(out.items()))
 
 
@@ -1034,11 +1210,22 @@ def main(argv=None):
     p.add_argument("--build", type=Path, help="rewrite adversaries.json from the private export")
     p.add_argument("--check", type=Path, help="verify committed sha256 receipts against the export")
     p.add_argument("--repair", type=Path, help="find PDF-text repairs for blocks that lost Wounds")
+    p.add_argument("--books", action="store_true",
+                   help="read the blocks the Codex has no row for from the owner's PDFs "
+                        "and rewrite book_blocks.json")
     args = p.parse_args(argv)
     rule_sources = _scripts("rule_sources")
     if args.repair:
         found = repair(args.repair)
         print(f"repaired {len(found)} (store {_source_repair.path(NAME)})")
+    if args.books:
+        found = read_book_blocks()
+        BOOK_BLOCKS.write_text(json.dumps(build_book_blocks(found), indent=1, ensure_ascii=False)
+                               + "\n", encoding="utf8")
+        for cached in (book_blocks, creature_names, tabletop_units, tabletop_names, tabletop_gaps):
+            cached.cache_clear()
+        print(f"read {len(found)} of {len(tabletop.BOOK_BLOCKS)} book blocks "
+              f"(store {_source_repair.path(BOOKS)})")
     if args.build:
         rows = list(rule_sources.exported(args.build))
         ADVERSARIES.write_text(json.dumps(build_adversaries(rows), indent=1, ensure_ascii=False)

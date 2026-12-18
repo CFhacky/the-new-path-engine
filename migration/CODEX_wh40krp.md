@@ -1085,3 +1085,65 @@ an OCR column shift).
 | wh40krp_weapon: source: weapon quality shock | 1 | Toxic Shock Blaster |
 | wh40krp_weapon: source: weapon quality smoke | 1 | Blind Grenade |
 | wh40krp_weapon: source: weapon quality varies with loaded toxins | 1 | Æthéme Blade |
+
+## 40K tabletop unit names
+
+A 40K codex profile is not a conversion source (system-translator
+`source-protocols.md`: FFG sourcebooks only), so the 106 unit names of the
+Codex `wh40k_wargame` rows never become fighters from their tabletop numbers.
+`scripts/importers/codex_wh40krp_lib/tabletop.py` lists every name once: 17
+fight as the FFG roleplay stat block of the same unit, 89 have no FFG stat
+block and stop with the reason.
+
+`python fight.py "Great Harlequin" hobgoblin` (or `great-harlequin`, or
+`great-harlequin-wh40k`) runs `troupe-master-40k` and says so in its notes.
+
+| Tabletop name | Fighter | FFG stat block |
+|---|---|---|
+| Space Marine | `space-marine-40k` | Space Marine, Black Crusade: Core Rulebook |
+| Servitor | `servitor-40k` | Servitor, Only War: Core Rulebook |
+| Ork | `ork-boy-40k` | Ork Boy, Dark Heresy: Creatures Anathema |
+| N0b | `nob-40k` | Nob, Only War: Enemies of the Imperium |
+| Warboss | `warboss-40k` | Warboss, Only War: Enemies of the Imperium |
+| Runtherd | `runtherd-40k` | Runtherd, Rogue Trader: The Koronus Bestiary |
+| Dire Avenger | `dire-avenger-40k` | Dire Avenger, Dark Heresy: Creatures Anathema |
+| SwoopingHwk | `swooping-hawk-40k` | Swooping Hawk, Rogue Trader: The Koronus Bestiary |
+| Dark Reaper | `dark-reaper-40k` | Dark Reaper, Rogue Trader: The Koronus Bestiary |
+| Farseers | `eldar-farseer-40k` | Eldar Farseer, Rogue Trader: The Navis Primer |
+| Termagant | `termagant-40k` | Termagant, Deathwatch: Core Rulebook |
+| Harlequ~n | `harlequin-40k` | Harlequin, Black Crusade: Core Rulebook |
+| Harlequin | `harlequin-40k` | Harlequin, Black Crusade: Core Rulebook |
+| Shadowseer | `shadowseer-40k` | Shadowseer, Black Crusade: Core Rulebook |
+| Death Jester | `death-jester-40k` | Death Jester, Black Crusade: Tome of Excess |
+| Great Harlequin | `troupe-master-40k` | Troupe Master, Black Crusade: Tome of Excess |
+| Gt Harlequin | `troupe-master-40k` | Troupe Master, Black Crusade: Tome of Excess |
+
+Three of those blocks have no Codex row and are read from the owner's PDF of
+the book (`python scripts/importers/codex_wh40krp.py --books`): Termagant
+(Deathwatch core p. 372), Servitor (Only War core p. 372) and Eldar Farseer
+(The Navis Primer p. 126). The profile-box text stays in
+`private/source-repairs/codex_wh40krp_books.json`;
+`data/codex_wh40krp/book_blocks.json` holds the parsed numbers with the
+text's sha256 and page.
+
+No FFG stat block (the tabletop profile is not used instead):
+
+| Names | Why |
+|---|---|
+| Lord Dante, Dante, Brother-Captain Tycho, Cpt. Tycho, Tycho, Mephiston, Brother Corbulo, Corbulo, Chaplain Lemartes, Lemartes, Marneus Calgar, Marneus Calqar, Cato Sicarius, Varro Tigurius, Ortan Cassius, Sergeant Telion, Antaro Chronus, Chronus, Pedro Kantor, Darnath Lysander, Kayvaan Shrike, Vulkan He'stan, Kor'sarro Khan | A named Chapter character: no FFG book prints a stat block for him (searched the Codex wh40krp_adversary rows and the text of every Dark Heresy, Rogue Trader, Deathwatch, Black Crusade and Only War book under I:/Sourcebooks/_text/Warhammer/40K Roleplay) |
+| Death Company, Company, Honor Guard, Honour Guard, Veteran, Veteran Sgt, Chaplain, Librarian, Captain, Company Captain, Terminator, Terminator Sergeant, Techmarine, Scout, Scout Sergeant, Chapter Master, Chapter Champion, Company Champion, Apothecary, Space Marine Sergeant, Space Marine Sgt, Master of the Forge | No FFG stat block of this Space Marine rank or squad: the FFG lines print one Space Marine adversary (Black Crusade core, 'Space Marine') and build the rest as Deathwatch player characters (searched the Codex wh40krp_adversary rows and the text of every Dark Heresy, Rogue Trader, Deathwatch, Black Crusade and Only War book under I:/Sourcebooks/_text/Warhammer/40K Roleplay) |
+| Damned Legionnaire, Damned Sergeant | The Legion of the Damned Battle-Brother of Deathwatch: Honour the Chapter (PDF p. 121) is a template added to a fallen player character's own profile (+2d10 WS, Wounds +10), not a stat block: it has no characteristics of its own |
+| Dreadnought, Venerable Dreadnought, Ironclad Dreadnought, Ironclad | FFG prints the Dreadnought as a walker chassis (Deathwatch: Rites of Battle, chapter IV, PDF pp. 181-182): Strength, Toughness, Structural Integrity and facing armour, with Weapon Skill, Ballistic Skill and the rest marked 'Uses Pilot Stats'. Needs the 40K vehicle rules and an owner ruling on the interred pilot |
+| Furioso Dreadnought, Furioso | FFG prints the Dreadnought as a walker chassis (Deathwatch: First Founding, PDF p. 42, on the Rites of Battle rules): Strength, Toughness, Structural Integrity and facing armour, with Weapon Skill, Ballistic Skill and the rest marked 'Uses Pilot Stats'. Needs the 40K vehicle rules and an owner ruling on the interred pilot |
+| Drop Pod, Land Raider, Land Raider Crusader, Land Raider Redeemer, Land Speeder, Land Speeder Storm, Predator/Baal Predator, Razorback, Rhino, Vindicator, Whirlwind | FFG prints this as a vehicle profile only (Deathwatch: Rites of Battle, chapter IV): Structural Integrity and facing armour, no characteristics or Wounds, and the weapons fire on the crew's Ballistic Skill, which the profile does not print. Needs the 40K vehicle rules and an owner ruling on the crew |
+| Predator | The tabletop Predator is the battle tank. FFG prints this as a vehicle profile only (Deathwatch: Rites of Battle, chapter IV): Structural Integrity and facing armour, no characteristics or Wounds, and the weapons fire on the crew's Ballistic Skill, which the profile does not print. Needs the 40K vehicle rules and an owner ruling on the crew. The fighter predator-40k is another thing: the Koronus Bestiary's generic predatory beast |
+| Biker, Biker Sergeant, Space Marine Biker, Scout Biker, Scout Biker Sergeant, Attack Bike | A Space Marine on a bike: FFG prints the Space Marine Bike and its Attack Bike upgrade as a vehicle profile (Deathwatch: Rites of Battle, chapter IV, PDF p. 176) ridden by a player character, and no stat block of the rider |
+| Harlequin Jetbike, Harl. Jetbike, Harl. Jetbike Ld | No FFG Harlequin jetbike: the only Eldar jetbike profile is the Dark Eldar Reaver Jetbike, a vehicle (Rogue Trader: The Soul Reaver, PDF p. 140) |
+| Venom | FFG prints this as a vehicle profile only (the Dark Eldar Venom, Rogue Trader: The Soul Reaver, PDF p. 140): Structural Integrity and facing armour, no characteristics or Wounds, and the weapons fire on the crew's Ballistic Skill, which the profile does not print. Needs the 40K vehicle rules and an owner ruling on the crew |
+| Troupe leader, Troupe Ld, Solitaire | No FFG stat block: the Harlequin blocks are the Harlequin, Shadowseer (Black Crusade core), Death Jester and Troupe Master (Tome of Excess); the Troupe Master is the Great Harlequin, and no book prints the squad leader or the Solitaire (searched the Codex wh40krp_adversary rows and the text of every Dark Heresy, Rogue Trader, Deathwatch, Black Crusade and Only War book under I:/Sourcebooks/_text/Warhammer/40K Roleplay) |
+| Bigboss, Madboy | No FFG stat block: the Ork blocks (Boy, Nob, Meganob, Warboss, Runtherd, Mekboy, Weirdboy and others) include no second-edition Bigboss, and Madboyz are an Insanity rule for Ork player characters (Rogue Trader: Into the Storm, The Navis Primer), not a block (searched the Codex wh40krp_adversary rows and the text of every Dark Heresy, Rogue Trader, Deathwatch, Black Crusade and Only War book under I:/Sourcebooks/_text/Warhammer/40K Roleplay) |
+| Electro Priests | No FFG stat block: Dark Heresy: The Lathe Worlds gives the Electro-Priest as a player background and career ranks only (PDF p. 12) (searched the Codex wh40krp_adversary rows and the text of every Dark Heresy, Rogue Trader, Deathwatch, Black Crusade and Only War book under I:/Sourcebooks/_text/Warhammer/40K Roleplay) |
+| Champion, Hero, MightyHero, MlghtyHero | A second-edition generic character tier (Champion, Hero, Mighty Hero) of the Codex Imperialis army lists, not a unit: no FFG block corresponds |
+| Lord | The Squat Ancestor Lord: no FFG book prints a Squat stat block (searched the Codex wh40krp_adversary rows and the text of every Dark Heresy, Rogue Trader, Deathwatch, Black Crusade and Only War book under I:/Sourcebooks/_text/Warhammer/40K Roleplay) |
+| Beastman, Hound | No FFG stat block of the Chaos Beastman or the Hound of Chaos (the Flesh Hound of Khorne is a daemon, another creature) (searched the Codex wh40krp_adversary rows and the text of every Dark Heresy, Rogue Trader, Deathwatch, Black Crusade and Only War book under I:/Sourcebooks/_text/Warhammer/40K Roleplay) |
+| Hybrid | No FFG stat block of the Genestealer Hybrid: the books state the Genestealer, Purestrain Genestealer and Broodlord only (searched the Codex wh40krp_adversary rows and the text of every Dark Heresy, Rogue Trader, Deathwatch, Black Crusade and Only War book under I:/Sourcebooks/_text/Warhammer/40K Roleplay) |

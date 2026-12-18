@@ -6,7 +6,9 @@ text. When the export is present (CODEX_EXPORT or the default private path),
 the receipts and the stat-block parse are checked against it.
 """
 
+import contextlib
 import copy
+import io
 import json
 import os
 import sys
@@ -23,7 +25,7 @@ import roster as r  # noqa: E402
 from native_gate import NATIVE, kernel  # noqa: E402
 
 from scripts.importers import codex_wh40krp as c  # noqa: E402
-from scripts.importers.codex_wh40krp_lib import hand, idioms, statblock, translate  # noqa: E402
+from scripts.importers.codex_wh40krp_lib import hand, idioms, statblock, tabletop, translate  # noqa: E402
 
 CONTROLS = ROOT / "examples" / "characters" / "controls"
 EXPORT = Path(os.environ.get("CODEX_EXPORT", ROOT.parent / "private" / "codex-build" / "engine_data.json"))
@@ -462,6 +464,150 @@ class PrivateExport(unittest.TestCase):
     def test_committed_rules_match_the_translator(self):
         table = translate.build(self.rows, c.digest)
         self.assertEqual(json.loads(json.dumps(table)), json.loads(c.RULES.read_text(encoding="utf8")))
+
+
+# Tabletop unit name -> the FFG roleplay fighter of the same unit.
+TABLETOP_FIGHTERS = {
+    "Space Marine": "space-marine-40k", "Servitor": "servitor-40k", "Ork": "ork-boy-40k",
+    "N0b": "nob-40k", "Warboss": "warboss-40k", "Runtherd": "runtherd-40k",
+    "Dire Avenger": "dire-avenger-40k", "SwoopingHwk": "swooping-hawk-40k",
+    "Dark Reaper": "dark-reaper-40k", "Farseers": "eldar-farseer-40k",
+    "Termagant": "termagant-40k", "Harlequ~n": "harlequin-40k", "Harlequin": "harlequin-40k",
+    "Shadowseer": "shadowseer-40k", "Death Jester": "death-jester-40k",
+    "Great Harlequin": "troupe-master-40k", "Gt Harlequin": "troupe-master-40k",
+}
+
+
+class TabletopUnits(unittest.TestCase):
+    """A 40K tabletop unit name fights as the FFG stat block of the same unit;
+    the tabletop profile itself is never converted."""
+
+    @classmethod
+    def setUpClass(cls):
+        index = json.loads((ROOT / "reference" / "wh40k_wargame_index.json").read_text(encoding="utf8"))
+        cls.names = {row["name"] for row in index["rows"]}
+
+    def test_every_tabletop_name_is_listed_once(self):
+        self.assertEqual(len(self.names), 106)
+        self.assertEqual(set(tabletop.UNITS) | set(tabletop.NOT_FOUND), self.names)
+        self.assertFalse(set(tabletop.UNITS) & set(tabletop.NOT_FOUND))
+        self.assertEqual(len(tabletop.NOT_FOUND), 89)
+
+    def test_units_with_an_ffg_block_name_its_fighter(self):
+        units = c.tabletop_units()
+        self.assertEqual({k: v["fighter"] for k, v in units.items() if "fighter" in v}, TABLETOP_FIGHTERS)
+        for unit, (book, block, _why) in tabletop.UNITS.items():
+            entry = c.blocks()[c.row_key("wh40krp_adversary", book, block)]
+            self.assertEqual((entry["book"], entry["name"].casefold()), (book, block.casefold()), unit)
+        names = c.creature_names()
+        for form, fighter in c.tabletop_aliases().items():
+            self.assertIn(fighter, names)
+            self.assertNotIn(form, names)
+        # The name as typed (fight.py lower-cases it), its slug, and the
+        # tabletop rows' own -wh40k name.
+        for form in ("great harlequin", "great-harlequin", "great-harlequin-wh40k"):
+            self.assertEqual(c.tabletop_aliases()[form], "troupe-master-40k")
+        self.assertEqual(c.tabletop_aliases()["n0b"], "nob-40k")
+
+    def test_a_tabletop_name_builds_the_ffg_card(self):
+        report, actor, notes = c.fight_sheet("ork")
+        self.assertTrue(report["ready"], report["errors"])
+        direct = c.fight_sheet("ork-boy-40k")
+        self.assertEqual(dumps(report["card"]), dumps(direct[0]["card"]))
+        self.assertEqual(actor, direct[1])
+        said = [n for n in notes if "tabletop unit Ork fights as ork-boy-40k" in n]
+        self.assertEqual(len(said), 1)
+        self.assertIn("Dark Heresy: Creatures Anathema", said[0])
+        self.assertIn("not a conversion source", said[0])
+        self.assertEqual(set(notes) - set(direct[2]), set(said))
+        self.assertIsNone(c.fight_sheet("no-such-unit"))
+
+    def test_a_unit_without_an_ffg_block_has_a_reason_and_no_card(self):
+        import fight
+        from scripts.importers.codex_warhammer_other_lib import statblock as tabletop_profile
+        for name, said in (("lord dante", "named Chapter character"), ("rhino", "vehicle profile"),
+                           ("dreadnought", "Uses Pilot Stats"), ("damned-legionnaire", "template"),
+                           ("predator", "battle tank"), ("hybrid-wh40k", "Genestealer Hybrid")):
+            self.assertTrue(c.is_tabletop_name(name), name)
+            self.assertIsNone(c.fight_sheet(name), name)
+            self.assertIn(said, c.tabletop_gap(name))
+            with self.assertRaises(SystemExit) as stopped:
+                fight.sheet(name, {})
+            self.assertIn(said, str(stopped.exception))
+            self.assertIn("not a conversion source", str(stopped.exception))
+        self.assertIsNone(c.tabletop_gap("ork"))
+        self.assertIsNone(c.tabletop_gap("hobgoblin"))
+        self.assertFalse(c.is_tabletop_name("hobgoblin"))
+        # The bestiary's beast keeps its name; the tabletop converter still
+        # refuses every 40K profile.
+        self.assertIn("predator-40k", c.creature_names())
+        row = dict(f=dict(profile="WS 4 BS 4 S 4 T 4 W 1 I 4 A 1 Ld 8 Sv 3+"), full="")
+        with self.assertRaises(tabletop_profile.Unsupported):
+            tabletop_profile.tabletop_card(row, "wh40k")
+
+    def test_profile_box_characteristic_row(self):
+        row = tabletop.characteristic_row
+        self.assertEqual(row("Name (Troop)\nWS\nBS\nS\nT\nAg\nInt\nPer\nWP\nFel\n7\n15\n15\n50\n40\n"
+                             "20\n10\n20\n30\n05\nMovement: 2/4/6/12\nWounds: 10"),
+                         dict(ws="15", bs="15", s="50", t="40", ag="20", int="10", per="20", wp="30", fel="05"))
+        got = row("S\nT\nag int Per WP fel\n(10)\n(10)\n30 33 32 30 40 10 40 30 \u2013\u2013\n\nWounds: 9")
+        self.assertEqual((got["ws"], got["wp"], statblock.number(got["fel"])), ("30", "30", None))
+        self.assertIsNone(row("WS BS S T Ag Int Per WP Fel\n30 33 32 30 40 10 40\nWounds: 9"))
+        self.assertIsNone(row("Wounds: 9"))
+
+    def test_blocks_read_from_the_books(self):
+        blocks = c.book_blocks()
+        self.assertEqual(set(blocks), set(tabletop.BOOK_BLOCKS))
+        want = {
+            "Termagant": (dict(ws=30, bs=33, s=32, t=30, ag=40, int=10, per=40, wp=30, fel=None),
+                          9, [4.0, 8.0], 3, None, ["Fleshborer", "Teeth and Claws"]),
+            "Servitor": (dict(ws=15, bs=15, s=50, t=40, ag=20, int=10, per=20, wp=30, fel=5),
+                         10, [2.0, 4.0], 4, 4, ["Servo fist"]),
+            "Eldar Farseer": (dict(ws=60, bs=45, s=32, t=30, ag=57, int=64, per=59, wp=59, fel=41),
+                              30, [5.0, 10.0], 6, 3, ["Shuriken pistol", "witchblade", "singing spear"]),
+        }
+        for key, entry in blocks.items():
+            spec = tabletop.BOOK_BLOCKS[key]
+            s = entry["stats"]
+            self.assertEqual((s["characteristics"], s["wounds"], s["move"], s["armour"], s["total_tb"],
+                              [w["name"] for w in s["weapons"]]), want[entry["name"]], key)
+            self.assertEqual((entry["name"], entry["book"], entry["page"]),
+                             (spec["name"], spec["book"], spec["page"]))
+            # Receipts only: the sha256 and page of the private text, no text.
+            self.assertEqual(set(entry), {"name", "book", "page", "sha256", "stats", "repair"})
+            self.assertRegex(entry["sha256"], r"^[0-9a-f]{64}$")
+            self.assertEqual(entry["repair"]["sha256"], entry["sha256"])
+            self.assertIn(f"page {spec['pdf_page']} (text layer, profile box", entry["repair"]["source"])
+            self.assertNotIn(key, c.adversaries())
+            card, actor = c.creature_card(entry)
+            self.assertEqual(card["hp"], 5 * s["wounds"])
+            self.assertEqual(card["dr"], s["armour"] + (s["total_tb"] or s["characteristics"]["t"] // 10))
+            self.assertEqual(actor["speed"], idioms.speed(s["move"][1]))
+        self.assertIn("hand correction: Movement: 4/8/12/24",
+                      blocks[tabletop.key("Deathwatch: Core Rulebook", "Termagant")]["repair"]["source"])
+        # The Farseer's Unnatural Agility (x2) and Swift Attack are read.
+        farseer = blocks[tabletop.key("Rogue Trader: The Navis Primer", "Eldar Farseer")]["stats"]
+        self.assertEqual((farseer["unnatural"]["ag"], farseer["swift_attack"], farseer["dodge"]),
+                         (["x", 2], True, 10))
+
+    @unittest.skipUnless(c._source_repair.load(c.BOOKS), "private book-block text not present")
+    def test_committed_book_blocks_match_the_private_text(self):
+        self.assertEqual(json.loads(json.dumps(c.build_book_blocks())), c.book_blocks())
+
+    @unittest.skipUnless(NATIVE, "Rust unavailable")
+    def test_tabletop_names_fight_on_the_kernel(self):
+        import fight
+        kernel()
+        for name, fighter in (("Ork", "Ork Boy"), ("Termagant", "Termagant"), ("Farseers", "Eldar Farseer"),
+                              ("Servitor", "Servitor"), ("great-harlequin-wh40k", "Troupe Master")):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                fight.main([name, "hobgoblin", "--seed", "2"])
+            text = out.getvalue()
+            with self.subTest(name=name):
+                self.assertIn("on the Rust kernel", text)
+                self.assertRegex(text, r"\nWinner: (Hobgoblin Warrior|" + fighter + r")\n")
+                self.assertIn(f"fights as {c.tabletop_aliases()[name.casefold()]}", text)
 
 
 def sheet_with(rule, label):
