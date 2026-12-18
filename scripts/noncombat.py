@@ -26,6 +26,11 @@ what the row's text or structured fields state:
 * ``text``: a pointer to the row's text in the private export (sha256), as
   scripts/importers/inert_items.py does. No book text is written anywhere.
 
+``verdict`` lists each converter's finding that the row holds no fight rule
+and, for a row whose text names a combat word in passing, the line of the
+readers who re-read it in full ("re-read: ...",
+scripts/importers/data/noncombat_reviewed.json).
+
 A row whose text states none of these is still a record (``effects`` empty):
 name, source, fields and digest, the inert record of #246 widened to spells,
 traits and talents.

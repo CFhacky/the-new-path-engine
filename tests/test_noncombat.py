@@ -9,6 +9,10 @@ records under ``noncombat``; the reference and kernel turns run the same fight
 with and without them, the kernel refuses the same malformed records the
 reference refuses, and the card comes back from the kernel unchanged.
 
+A row the keyword screen holds may have been re-read in full by two readers
+(scripts/importers/data/noncombat_reviewed.json): while its text is the text
+they read, their verdict replaces the screen.
+
 The unit and parity tests use invented rows (no book text). The export-backed
 tests skip when the private export is absent (CI); nothing read from it is
 written.
@@ -20,7 +24,9 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import types
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
@@ -32,6 +38,7 @@ import noncombat as nc  # noqa: E402
 import rule_sources  # noqa: E402
 import skill_check  # noqa: E402
 from importers import noncombat as m  # noqa: E402
+from importers import table_resolved  # noqa: E402
 from native_gate import NATIVE, kernel  # noqa: E402
 
 CONTROLS = ROOT / "examples" / "characters" / "controls"
@@ -140,6 +147,205 @@ class Record(unittest.TestCase):
     def test_row_without_text_has_no_record(self):
         with self.assertRaisesRegex(ValueError, "needs the row's text"):
             m.record(dict(PLAIN, full=""), VERDICT)
+
+
+# Invented rows the keyword screen holds ("damag", "attack"), and the re-read
+# table two readers would have written for them.
+MENDER = dict(PLAIN, name="Test Mending Thimble",
+              full="Test Mending Thimble It repairs damage to cloth and leather goods.")
+STINGER = dict(PLAIN, name="Test Wasp Thimble",
+               full="Test Wasp Thimble The wearer's unarmed attack also stings for 1 point.")
+REVISED = dict(PLAIN, name="Test Revised Thimble",
+               full="Test Revised Thimble It repairs damage to cloth. New sentence.")
+UNREAD = dict(PLAIN, name="Test Unread Thimble", full="Test Unread Thimble It repairs damage.")
+ITEM_VERDICT = "source: no combat rule in the text (utility or plot item)"
+
+
+def reread_table():
+    def entry(row, verdict, why, primitive="", full=None):
+        return (row["fam"], m.fold(row["book"]), m.fold(row["name"])), dict(
+            sha256=[m.digest(full or row["full"])], verdict=verdict, why=why, primitive=primitive)
+
+    return dict([
+        entry(MENDER, "no_fight_effect", "Repairs cloth and leather goods only."),
+        entry(STINGER, "fight_effect", "Unarmed attacks deal 1 extra point.", "unarmed damage bonus"),
+        entry(REVISED, "no_fight_effect", "Repairs cloth only.",
+              full="Test Revised Thimble It repairs damage to cloth.")])
+
+
+class Reread(unittest.TestCase):
+    """The readers' verdict replaces the keyword screen while the text is theirs."""
+
+    def setUp(self):
+        rows = (MENDER, STINGER, REVISED, UNREAD)
+        index = {(r["fam"], m.fold(r["book"]), m.fold(r["name"])): [r] for r in rows}
+        fight = types.SimpleNamespace(
+            NAME="codex_test", codex_converted=lambda *a: False, codex_gap=lambda *a: ITEM_VERDICT)
+        caches = (m.verdict, m._records, table_resolved.verdict, table_resolved._records)
+        for patch in (mock.patch.object(m, "reviewed_table", reread_table),
+                      mock.patch.object(m, "index", lambda: index),
+                      mock.patch.object(importers, "converters", lambda: [fight, m, table_resolved])):
+            patch.start()
+            self.addCleanup(patch.stop)
+        for cache in caches:
+            cache.cache_clear()
+            self.addCleanup(cache.cache_clear)
+
+    def where(self, row):
+        return "gurps 3e", row["fam"], row["book"], row["name"]
+
+    def test_screen_reads_the_reviewed_table(self):
+        def screen(row, **changed):
+            return m.screen(row["fam"], row["book"], row["name"], [dict(row, **changed)])
+
+        self.assertEqual(screen(PLAIN), (None, None))  # no combat word: no lookup
+        self.assertEqual(screen(MENDER), ("re-read: Repairs cloth and leather goods only.", None))
+        self.assertEqual(screen(STINGER), (None, "noncombat: re-read: fight effect: Unarmed attacks "
+                                                 "deal 1 extra point. (needs primitive: unarmed damage bonus)"))
+        keyword = (None, "noncombat: text states a combat effect (damag): re-check as a combat rule")
+        self.assertEqual(screen(REVISED), keyword)  # the text changed since the re-read
+        self.assertEqual(screen(MENDER, full=MENDER["full"] + " Now it also bites."), keyword)
+        self.assertEqual(screen(UNREAD), keyword)  # never re-read
+        # Every export copy must be the text the readers read.
+        self.assertEqual(m.screen(MENDER["fam"], MENDER["book"], MENDER["name"], [MENDER, UNREAD]),
+                         keyword)
+
+    def test_reviewed_no_fight_row_is_a_noncombat_record(self):
+        where = self.where(MENDER)
+        self.assertEqual(m.verdict(*where), (
+            ["codex_test: " + ITEM_VERDICT, "re-read: Repairs cloth and leather goods only."],
+            "codex_test", None))
+        self.assertTrue(m.codex_converted(*where))
+        self.assertIsNone(m.codex_gap(*where))
+        record, = m.records(*where)
+        nc.validate_record(record, "x")
+        self.assertEqual(record["category"], "item")  # the converter's call, not the readers' line
+        self.assertEqual(record["verdict"][-1], "re-read: Repairs cloth and leather goods only.")
+        self.assertEqual(record["text"]["sha256"], m.digest(MENDER["full"]))
+        self.assertFalse(table_resolved.codex_converted(*where))
+        self.assertEqual(importers.status(*where), ("codex_test_noncombat", None))
+
+    def test_reviewed_fight_effect_row_names_the_mechanic(self):
+        where = self.where(STINGER)
+        gap = ("noncombat: re-read: fight effect: Unarmed attacks deal 1 extra point. "
+               "(needs primitive: unarmed damage bonus)")
+        self.assertEqual(m.verdict(*where), (None, None, gap))
+        self.assertFalse(m.codex_converted(*where))
+        self.assertEqual(m.codex_gap(*where), gap)
+        self.assertEqual(importers.status(*where), ("codex_test_table", None))
+        record, = table_resolved.records(*where)
+        nc.validate_record(record, "x")
+        self.assertEqual(record["verdict"], ["codex_test: " + ITEM_VERDICT, "noncombat: " + gap])
+
+    def test_fight_lists_what_the_gm_applies(self):
+        sys.path.insert(0, str(ROOT))
+        import fight
+
+        _, note = fight.table_entries("test-wasp-thimble")["test-wasp-thimble"]
+        self.assertTrue(note.endswith(
+            "Engine cannot apply it: fight effect: Unarmed attacks deal 1 extra point. "
+            "(needs primitive: unarmed damage bonus)"), note)
+        _, note = fight.table_entries("test-unread-thimble")["test-unread-thimble"]
+        self.assertIn("text states a combat effect (damag)", note)
+
+    def test_changed_text_falls_back_to_the_keyword_screen(self):
+        for row in (REVISED, UNREAD):
+            where = self.where(row)
+            gap = "noncombat: text states a combat effect (damag): re-check as a combat rule"
+            self.assertEqual(m.verdict(*where), (None, None, gap))
+            self.assertEqual(m.codex_gap(*where), gap)
+            self.assertEqual(importers.status(*where), ("codex_test_table", None))
+            record, = table_resolved.records(*where)
+            self.assertEqual(record["verdict"][-1], "noncombat: " + gap)
+
+
+class ReviewedTable(unittest.TestCase):
+    """The committed table: digests and the readers' own lines, no book text."""
+
+    def test_entries_are_well_formed(self):
+        table = json.loads(m.REVIEWED.read_text(encoding="utf8"))
+        self.assertEqual(len(m.reviewed_table()), len(table))  # no two keys fold together
+        self.assertEqual(list(table), sorted(table))
+        for key, entry in table.items():
+            with self.subTest(key=key):
+                self.assertEqual(len(key.split("|", 2)), 3)
+                self.assertEqual(set(entry), {"sha256", "verdict", "why", "primitive"})
+                self.assertIn(entry["verdict"], m.REVIEWED_VERDICTS)
+                self.assertTrue(entry["sha256"])
+                self.assertEqual(entry["sha256"], sorted(entry["sha256"]))
+                for value in entry["sha256"]:
+                    self.assertRegex(value, r"^[0-9a-f]{64}$")
+                # Gap strings are split on "; " and a verdict line holds 400 characters.
+                self.assertNotIn(";", entry["why"] + entry["primitive"])
+                self.assertTrue(entry["why"].strip())
+                self.assertLessEqual(len(m.REVIEWED_GAP.format(entry["why"], entry["primitive"])),
+                                     m.GAP_LIMIT)
+                self.assertEqual(bool(entry["primitive"]), entry["verdict"] == "fight_effect")
+
+
+class BuildReviewed(unittest.TestCase):
+    """--reviewed writes digests and the readers' lines, and refuses a line
+    the table-resolved record could not hold whole."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+        twin = dict(STINGER, full=STINGER["full"] + " Second printing.")
+        index = {(r["fam"], m.fold(r["book"]), m.fold(r["name"])): rows
+                 for r, rows in ((MENDER, [MENDER]), (STINGER, [twin, STINGER]))}
+        for patch in (mock.patch.object(m, "REVIEWED", self.folder / "table.json"),
+                      mock.patch.object(m, "index", lambda: index)):
+            patch.start()
+            self.addCleanup(patch.stop)
+        m.reviewed_table.cache_clear()
+        self.addCleanup(m.reviewed_table.cache_clear)
+
+    def verified(self, *items):
+        path = self.folder / "verified.json"
+        path.write_text(json.dumps([dict(family=row["fam"], book=row["book"], name=row["name"], **said)
+                                    for row, said in items]), encoding="utf8")
+        return [path]
+
+    def test_table_holds_digests_and_the_readers_lines(self):
+        paths = self.verified(
+            (MENDER, dict(verdict="no_fight_effect", why="Repairs cloth; nothing else.", primitive="")),
+            (STINGER, dict(verdict="fight_effect", why="Unarmed attacks deal 1 extra point.",
+                           primitive="unarmed damage bonus")))
+        self.assertEqual(m.build_reviewed(paths), {"no_fight_effect": 1, "fight_effect": 1})
+        first = m.REVIEWED.read_bytes()
+        table = json.loads(first)
+        self.assertEqual(list(table), sorted(table))
+        mender = table["|".join((MENDER["fam"], MENDER["book"], MENDER["name"]))]
+        self.assertEqual(mender, dict(sha256=[m.digest(MENDER["full"])], verdict="no_fight_effect",
+                                      why="Repairs cloth, nothing else.", primitive=""))
+        stinger = table["|".join((STINGER["fam"], STINGER["book"], STINGER["name"]))]
+        self.assertEqual(stinger["sha256"], sorted(
+            m.digest(full) for full in (STINGER["full"], STINGER["full"] + " Second printing.")))
+        self.assertNotIn(MENDER["full"], first.decode("utf8"))
+        # The table is what screen() reads, and writing it again changes nothing.
+        self.assertEqual(m.screen(MENDER["fam"], MENDER["book"], MENDER["name"], [MENDER]),
+                         ("re-read: Repairs cloth, nothing else.", None))
+        m.build_reviewed(paths)
+        self.assertEqual(m.REVIEWED.read_bytes(), first)
+        # A later verdict for the same row replaces the earlier one.
+        m.build_reviewed(self.verified((MENDER, dict(
+            verdict="fight_effect", why="Also mends a golem.", primitive="construct repair"))))
+        self.assertEqual(len(json.loads(m.REVIEWED.read_bytes())), 2)
+        self.assertEqual(m.screen(MENDER["fam"], MENDER["book"], MENDER["name"], [MENDER]), (
+            None, "noncombat: re-read: fight effect: Also mends a golem. (needs primitive: construct repair)"))
+
+    def test_lines_the_record_cannot_hold_are_refused(self):
+        for said in (dict(verdict="fight_effect", why="Stings.", primitive=""),
+                     dict(verdict="no_fight_effect", why="Mends.", primitive="mending"),
+                     dict(verdict="no_fight_effect", why="", primitive=""),
+                     dict(verdict="maybe", why="Mends.", primitive=""),
+                     dict(verdict="fight_effect", why="x" * 290, primitive="y" * 80)):
+            with self.subTest(said=said), self.assertRaises(SystemExit):
+                m.build_reviewed(self.verified((MENDER, said)))
+        with self.assertRaises(SystemExit):  # a row the export does not hold
+            m.build_reviewed(self.verified((UNREAD, dict(verdict="no_fight_effect", why="x", primitive=""))))
+        self.assertFalse(m.REVIEWED.exists())
 
 
 def malformed():
@@ -278,7 +484,7 @@ class Export(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.converted, cls.screened = {}, 0
+        cls.converted, cls.screened, cls.fight = {}, 0, {}
         for (family, _, _), rows in m.index().items():
             row = rows[0]
             edition = rule_sources.edition(row["sys"])
@@ -286,6 +492,8 @@ class Export(unittest.TestCase):
                 cls.converted.setdefault(family, []).append((edition, row))
             elif m.codex_gap(edition, family, row.get("book"), row["name"]):
                 cls.screened += 1
+                if m.reviewed(family, row.get("book"), row["name"], rows):
+                    cls.fight[family, row.get("book"), row["name"]] = edition
 
     def test_counts(self):
         self.assertGreaterEqual(sum(len(v) for v in self.converted.values()), 1000)
@@ -303,10 +511,39 @@ class Export(unittest.TestCase):
                         same = [r for r in m.index()[family, m.fold(row.get("book")), m.fold(row["name"])]
                                 if m.digest(r["full"]) == record["text"]["sha256"]]
                         self.assertTrue(same)
-                        self.assertEqual(m.screened(same[0]["full"]), set())
+                        # Only a re-read row passes with a combat word in its text.
+                        if not any(v.startswith(m.REREAD) for v in record["verdict"]):
+                            self.assertEqual(m.screened(same[0]["full"]), set())
                     status, gap = importers.status(edition, family, row.get("book"), row["name"])
                     self.assertTrue(status.endswith("_noncombat"), status)
                     self.assertIsNone(gap)
+
+    def test_re_read_rows(self):
+        """Rows two readers re-read: a no-fight row is a non-combat record, a
+        fight-effect row a table-resolved record naming the mechanic."""
+        passed = [(edition, row) for rows in self.converted.values() for edition, row in rows
+                  if m.reviewed(row["fam"], row.get("book"), row["name"],
+                                m.index()[row["fam"], m.fold(row.get("book")), m.fold(row["name"])])]
+        self.assertGreaterEqual(len(passed), 300)
+        for edition, row in passed:
+            entry = m.reviewed_table()[row["fam"], m.fold(row.get("book")), m.fold(row["name"])]
+            self.assertEqual(entry["verdict"], "no_fight_effect", row["name"])
+            for record in m.records(edition, row["fam"], row.get("book"), row["name"]):
+                self.assertIn(m.REREAD + entry["why"], record["verdict"])
+        self.assertGreaterEqual(len(self.fight), 300)
+        for (family, book, name), edition in self.fight.items():
+            entry = m.reviewed_table()[family, m.fold(book), m.fold(name)]
+            self.assertEqual(entry["verdict"], "fight_effect", name)
+            status, gap = importers.status(edition, family, book, name)
+            self.assertTrue(status.endswith("_table"), (name, status))
+            reasons = table_resolved.verdict(edition, family, book, name)[0]
+            self.assertIn("noncombat: " + m.REVIEWED_GAP.format(entry["why"], entry["primitive"]),
+                          reasons)
+        # Every re-read row whose text is still the text the readers read is
+        # one or the other: none is lost between the two records.
+        current = [key for key, entry in m.reviewed_table().items()
+                   if key in m.index() and m.reviewed(*key, m.index()[key])]
+        self.assertEqual(len(passed) + len(self.fight), len(current))
 
     def test_converted_rows_of_each_family_fight_on_both_engines(self):
         if not NATIVE:

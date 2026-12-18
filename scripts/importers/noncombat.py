@@ -23,6 +23,19 @@ an item that deals damage is a fight rule a primitive may express. Such rows
 stay gaps, tagged "noncombat: text states a combat effect (...)" for a
 combat re-check, never recorded as non-combat (a dropped rule is silent).
 
+The re-read. The screen is deliberately wide, so most rows it holds name a
+combat word only in passing. data/noncombat_reviewed.json holds the verdict
+of two readers who re-read such rows in full: keyed "family|book|name", with
+the sha256 of every export copy they read, "no_fight_effect" or
+"fight_effect", their one-line reason and, for a fight effect, the primitive
+it needs. While the row's export copies still have those digests the re-read
+replaces the keyword screen: a no-fight row becomes a non-combat record whose
+verdict also carries "re-read: <reason>"; a fight-effect row stays a gap,
+tagged "noncombat: re-read: fight effect: <reason> (needs primitive: ...)",
+so its table-resolved record names the mechanic. A row whose text has changed
+since the re-read is screened by keyword again. ``--reviewed`` writes the
+readers' files into the table; it holds digests and their summaries only.
+
 Status. A converted row reports "<module>_noncombat" (the converter whose
 verdict found it free of combat rules), so corpus_coverage counts fight-ready
 ("_converted") and non-combat rows apart.
@@ -33,11 +46,13 @@ export at run time, and the record points at the text by digest.
 Usage:
     python scripts/importers/noncombat.py            # counts and screened terms
     python scripts/importers/noncombat.py --show "Peer" --check Fellowship --dc 35 --system d100
+    python scripts/importers/noncombat.py --reviewed verified_chunk_*.json   # record the readers' verdicts
 """
 
 import argparse
 from collections import Counter, defaultdict
 from functools import lru_cache
+import glob
 import hashlib
 import json
 import os
@@ -108,6 +123,15 @@ COMBAT = re.compile(
     r"|\bwalls? of (?:stone|fire|force|ice|iron)",
     re.I)
 SCREEN_GAP = "noncombat: text states a combat effect ({}): re-check as a combat rule"
+# The re-read of screened rows (module docstring).
+REVIEWED = Path(__file__).resolve().parent / "data" / "noncombat_reviewed.json"
+REVIEWED_VERDICTS = ("no_fight_effect", "fight_effect")
+REREAD = "re-read: "
+REVIEWED_GAP = "noncombat: re-read: fight effect: {} (needs primitive: {})"
+GAPS = ("noncombat: text states", "noncombat: re-read: fight effect")
+# table_resolved keeps 400 characters of "noncombat: <gap>": a longer line
+# would lose the primitive at its end.
+GAP_LIMIT = 370
 
 # Header cells of 3.5 spells and powers, GURPS spells and 3.5 items.
 HEADER = re.compile(
@@ -356,6 +380,85 @@ def available():
 
 
 # --------------------------------------------------------------------------
+# The re-read of screened rows
+# --------------------------------------------------------------------------
+
+
+def _where(key):
+    family, book, name = key.split("|", 2)
+    return family, fold(book), fold(name)
+
+
+@lru_cache(maxsize=None)
+def reviewed_table():
+    """{(family, folded book, folded name): entry} of the re-read rows."""
+    if not REVIEWED.is_file():
+        return {}
+    return {_where(key): entry
+            for key, entry in json.loads(REVIEWED.read_text(encoding="utf8")).items()}
+
+
+def reviewed(family, book, name, rows):
+    """The readers' entry for a row, while its export copies are the text
+    they read (same digests); else None, and the keyword screen applies."""
+    entry = reviewed_table().get((family, fold(book), fold(name)))
+    if entry and sorted(digest(r["full"]) for r in rows) == entry["sha256"]:
+        return entry
+    return None
+
+
+def screen(family, book, name, rows):
+    """(extra verdict, gap) of a no-combat row's text: (None, None) when it
+    names no combat effect; the readers' verdict when they re-read this text;
+    else the keyword gap."""
+    terms = set()
+    for r in rows:
+        terms |= screened(r["full"])
+    if not terms:
+        return None, None
+    entry = reviewed(family, book, name, rows)
+    if entry is None:
+        return None, SCREEN_GAP.format(", ".join(sorted(terms)[:4]))
+    if entry["verdict"] != "no_fight_effect":
+        return None, REVIEWED_GAP.format(entry["why"], entry["primitive"])
+    return REREAD + entry["why"], None
+
+
+def build_reviewed(paths):
+    """Write data/noncombat_reviewed.json from the readers' verified files
+    (JSON lists of {family, book, name, verdict, why, primitive}) and the
+    private export. Entries already in the table are kept unless re-read."""
+    table = json.loads(REVIEWED.read_text(encoding="utf8")) if REVIEWED.is_file() else {}
+    keys = {_where(key): key for key in table}
+    for path in paths:
+        for item in json.loads(Path(path).read_text(encoding="utf8")):
+            family, book, name = item["family"], item["book"] or "", item["name"]
+            where = (family, fold(book), fold(name))
+            rows = index().get(where, [])
+            if not rows or not all(r.get("full") for r in rows):
+                raise SystemExit(f"{path}: no text in the export for {family} / {book} / {name}")
+            if item["verdict"] not in REVIEWED_VERDICTS or "|" in family + book:
+                raise SystemExit(f"{path}: cannot record {family} / {book} / {name}")
+            # Gap strings are split on "; ": the readers' lines must not hold it.
+            why, primitive = (" ".join(str(item.get(k) or "").replace(";", ",").split())
+                              for k in ("why", "primitive"))
+            if not why or len(why) > 300 or (item["verdict"] == "fight_effect") != bool(primitive):
+                raise SystemExit(f"{path}: needs a reason (and a primitive only for a fight "
+                                 f"effect): {family} / {book} / {name}")
+            if len(REVIEWED_GAP.format(why, primitive)) > GAP_LIMIT:
+                raise SystemExit(f"{path}: reason and primitive too long together "
+                                 f"({GAP_LIMIT} characters): {family} / {book} / {name}")
+            table.pop(keys.get(where), None)
+            keys[where] = f"{family}|{book}|{name}"
+            table[keys[where]] = dict(sha256=sorted(digest(r["full"]) for r in rows),
+                                      verdict=item["verdict"], why=why, primitive=primitive)
+    REVIEWED.write_text(json.dumps(dict(sorted(table.items())), indent=1, ensure_ascii=False) + "\n",
+                        encoding="utf8", newline="\n")
+    reviewed_table.cache_clear()
+    return Counter(e["verdict"] for e in table.values())
+
+
+# --------------------------------------------------------------------------
 # Verdict and record
 # --------------------------------------------------------------------------
 
@@ -411,12 +514,10 @@ def verdict(edition, family, book, name):
     rows = (index() or {}).get((family, fold(book), fold(name)), [])
     if not rows or not all(r.get("full") for r in rows):
         return None, None, "noncombat: no text in the export"
-    terms = set()
-    for r in rows:
-        terms |= screened(r["full"])
-    if terms:
-        return None, None, SCREEN_GAP.format(", ".join(sorted(terms)[:4]))
-    return found, home, None
+    reread, gap = screen(family, book, name, rows)
+    if gap:
+        return None, None, gap
+    return found + ([reread] if reread else []), home, None
 
 
 def record(row, verdicts):
@@ -433,7 +534,9 @@ def record(row, verdicts):
         key = TIMING_FIELD.get(k)
         if key and isinstance(v, str) and v.strip():
             timing[key] = v[:160]
-    cat = category(row["fam"], verdicts, f)
+    # The category is the converters' call; the readers' line only says why
+    # the row passed the screen.
+    cat = category(row["fam"], [v for v in verdicts if not v.startswith(REREAD)], f)
     page = row.get("page")
     return dict(
         name=row["name"], family=row["fam"], edition=rule_sources.edition(row["sys"]),
@@ -481,11 +584,12 @@ def codex_status(edition, family, book, name):
 
 
 def codex_gap(edition, family, book, name):
-    """The screen's tag for a no-combat row whose text names a combat effect."""
+    """The screen's tag for a no-combat row whose text names a combat effect,
+    or the readers' fight effect for a row they re-read."""
     if not available():
         return None
     _, _, why = verdict(edition, family, book, name)
-    return why if why and why.startswith("noncombat: text states") else None
+    return why if why and why.startswith(GAPS) else None
 
 
 def records(edition, family, book, name):
@@ -512,12 +616,16 @@ def report():
         if codex_converted(edition, family, row.get("book"), row["name"]):
             counts[family]["noncombat"] += len(rows)
             for item in records(edition, family, row.get("book"), row["name"]):
+                if any(v.startswith(REREAD) for v in item["verdict"]):
+                    counts[family]["reread_noncombat"] += 1
                 cats[item["category"]] += 1
                 ops.update(e["op"] for e in item["effects"])
                 ops["(no effect: inert)"] += not item["effects"]
         else:
             gap = codex_gap(edition, family, row.get("book"), row["name"])
-            if gap:
+            if gap and gap.startswith(GAPS[1]):
+                counts[family]["reread_fight_effect"] += len(rows)
+            elif gap:
                 counts[family]["screened"] += len(rows)
                 screened.update(re.search(r"\((.*?)\)", gap)[1].split(", "))
     return counts, ops, cats, screened
@@ -562,10 +670,17 @@ def main(argv=None):
     parser.add_argument("--dc", type=int, default=15, help="DC, effective skill (GURPS) or target number (d100)")
     parser.add_argument("--system", default="3.5e", choices=("3.5e", "5e", "GURPS", "d100"),
                         help="the roll: d20, 3d6 or d100; only that system's records count")
+    parser.add_argument("--reviewed", metavar="FILE", nargs="+", help="write the readers' verified "
+                        "files into the re-read table (data/noncombat_reviewed.json)")
     args = parser.parse_args(argv)
     if not available():
         print(f"no rows: private export missing at {export_path()}")
         return 1
+    if args.reviewed:
+        # PowerShell and cmd pass "verified_chunk_*.json" unexpanded.
+        paths = [p for named in args.reviewed for p in (sorted(glob.glob(named)) or [named])]
+        print(json.dumps(dict(build_reviewed(paths))))
+        return 0
     if args.show:
         return show(args)
     counts, ops, cats, screened = report()
