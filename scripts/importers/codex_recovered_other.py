@@ -683,6 +683,32 @@ def skill_points(text):
     return next((m for m in (p.search(text or "") for p in SKILL_LINES) if m), None)
 
 
+def owned_text(name, full, names):
+    """The lines of a recovered text that sit under this class's own heading
+    (no other prestige class heading since), as owned_table_lines decides."""
+    heads = sorted(names, key=len, reverse=True)
+    owner, out = None, []
+    for line in (full or "").splitlines():
+        found = next((n for n in heads if n.upper() in line and n.upper() != n), None)
+        if found or name.upper() in line:
+            owner = found if found else name
+        if owner == name:
+            out.append(line)
+    return "\n".join(out)
+
+
+def class_skill_points(name, full, names):
+    """The class's own skill-point match, or None. A recovered text can carry
+    a neighbouring class's skill line ahead of this class's own, so the line
+    under this class's heading wins; the whole text is read only when it holds
+    a single skill line."""
+    own = skill_points(owned_text(name, full, names))
+    if own:
+        return own
+    lines = [m for p in SKILL_LINES for m in p.finditer(full or "")]
+    return lines[0] if len(lines) == 1 else None
+
+
 def prestige_progression(name, f, full, names):
     """The class chassis read from the recovered level table, or Unsupported."""
     hd = re.fullmatch(r"d(\d+)", (f.get("hit_die") or "").strip())
@@ -714,7 +740,7 @@ def prestige_progression(name, f, full, names):
     stated = [level for level, words in lines
               if not words or words[0][:1] in "+#-~0123456789"]
     levels = max(stated + [level for level, _ in rows])
-    skill = skill_points(full)
+    skill = class_skill_points(name, full, names)
     omitted = list(PRESTIGE_OMITTED)
     if not skill:
         omitted.append("skill points per level (unreadable in the recovered text)")

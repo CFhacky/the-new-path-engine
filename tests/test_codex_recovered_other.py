@@ -497,6 +497,22 @@ class HandReadings(unittest.TestCase):
         self.assertEqual(c.skill_points(both)[1], "2")  # the first wording wins
         self.assertIsNone(c.skill_points("no skill line"))
 
+    def test_skill_line_of_a_neighbouring_class_is_not_taken(self):
+        # A recovered text that opens with another class's skill line.
+        names = ("Lantern Warden", "Ember Path")
+        table = READING.split("\n", 3)[3]
+        full = ("Skill Points per Level: 2 + Int modifier\nEMBER PATH Advancement\n"
+                "LANTERN WARDEN Advancement\n" + table
+                + "Skill Points per Level: 4 + Int modifier\n")
+        rule = c.prestige_progression("Lantern Warden", dict(hit_die="d8"), full, names)
+        self.assertEqual(rule["skill_points"], 4)
+        # With no line under its own heading, a lone line elsewhere is still read,
+        # but of two such lines neither is taken.
+        lone = "Skill Points per Level: 6 + Int\nLANTERN WARDEN\n" + table
+        self.assertEqual(c.class_skill_points("Lantern Warden", lone, names)[1], "6")
+        two = "Skill Points per Level: 6 + Int\nSkill Points per Level: 2 + Int\nLANTERN WARDEN\n"
+        self.assertIsNone(c.class_skill_points("Lantern Warden", two + table, names))
+
     def test_reviewed_gap_wins(self):
         row = invented_row()
         key = c.row_key("prestige_class", INVENTED_BOOK, "Lantern Warden")
