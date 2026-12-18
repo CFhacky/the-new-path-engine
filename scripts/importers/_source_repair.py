@@ -17,6 +17,11 @@ text it was parsed from.
 
 Store format: {row key: {"row_sha256", "text", "source"}}. An entry applies
 only while the row's text still hashes to ``row_sha256``.
+
+Where no clean copy exists (every scan of the page is damaged the same way),
+the block is read by hand from the rendered page image and stored the same
+way under a source that begins "hand correction" (codex_dnd35_creature.HAND,
+codex_gurps3e.HAND). A converter's ``repair`` command keeps those entries.
 """
 
 from functools import lru_cache

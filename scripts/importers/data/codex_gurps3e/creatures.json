@@ -1,8 +1,30 @@
 {
  "gurps3e_creature|GURPS Bestiary (3e)|Alligator": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 4,
+  "dx": 12,
+  "hp": 20,
+  "hp_from": "printed hit points",
+  "ht": 12,
+  "iq": 3,
+  "move": 7,
   "page": "7",
-  "sha256": "05481a6117a8362adfb5eb337c1540c3c43951da4e66961529f2bf715a055d54"
+  "pd": 3,
+  "reach": "C",
+  "repair": {
+   "sha256": "63fd15af52605712fe5fef4180fe3009a08f28cde7d662284e630e46f7e96af6",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 6"
+  },
+  "sha256": "05481a6117a8362adfb5eb337c1540c3c43951da4e66961529f2bf715a055d54",
+  "st": 18
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Allosaurus (Carnosaur)": {
   "attacks": [
@@ -125,9 +147,31 @@
   "st": 5
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Barracuda, Great": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 1,
+  "dx": 15,
+  "hp": 16,
+  "hp_from": "printed hit points",
+  "ht": 12,
+  "iq": 3,
+  "move": 12,
   "page": "9",
-  "sha256": "efb3ed57f0097ce06a9b797e2ad225ee182373202e1beb0ebd04523946793431"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "46ba7c46d66f8217e2ac051d00290eaba90b19d64d34d2ba7e32a77be77a9f27",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 8"
+  },
+  "sha256": "efb3ed57f0097ce06a9b797e2ad225ee182373202e1beb0ebd04523946793431",
+  "st": 16
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Bat": {
   "attacks": [
@@ -291,9 +335,31 @@
   "st": 45
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Beaver": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -2,
+    "dice": 1,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 1,
+  "dx": 12,
+  "hp": 3,
+  "hp_from": "printed hit points",
+  "ht": 12,
+  "iq": 4,
+  "move": 6,
   "page": "10",
-  "sha256": "e574d6906040bd369a5eef30c2041c4503c998d3c46f5fd9885e13f60e0d26b2"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "56edf8544eb2637a56260af3fdd31378c0366039355c567ba036189f71629b72",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 9"
+  },
+  "sha256": "e574d6906040bd369a5eef30c2041c4503c998d3c46f5fd9885e13f60e0d26b2",
+  "st": 1
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Bison": {
   "attacks": [
@@ -411,14 +477,58 @@
   "st": 34
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Centipede, Giant": {
-  "gap": "source: dx, damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "description",
+  "dodge": 5,
+  "dr": 2,
+  "dx": 14,
+  "hp": 25,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 2,
+  "move": 6,
   "page": "12",
-  "sha256": "665483130e9ff4722df1aff801be6bbf8aeaafd2168d233c4b2feb645216dd29"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "824aaf77d5c6e18a59f8f0cbb424dfa8cecd9ea8f8cecf054a546f7ac44bc411",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 11"
+  },
+  "sha256": "665483130e9ff4722df1aff801be6bbf8aeaafd2168d233c4b2feb645216dd29",
+  "st": 40
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Ceratosaurus (Carnosaur)": {
-  "gap": "source: dx, dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -1,
+    "dice": 3,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 2,
+  "dx": 14,
+  "hp": 32,
+  "hp_from": "printed hit points",
+  "ht": 13,
+  "iq": 3,
+  "move": 6,
   "page": "43",
-  "sha256": "86c37cedda04d1c93db7b31327547007a36b63bebffb4fde41f4bc976f33845a"
+  "pd": 2,
+  "reach": "C, 1",
+  "repair": {
+   "sha256": "a54f28be196b9baa342237f71876a174bde75aa827cac71b9084fb588203421a",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 42"
+  },
+  "sha256": "86c37cedda04d1c93db7b31327547007a36b63bebffb4fde41f4bc976f33845a",
+  "st": 50
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Cheetah": {
   "attacks": [
@@ -444,9 +554,31 @@
   "st": 16
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Chicken": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -5,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 0,
+  "dx": 13,
+  "hp": 1,
+  "hp_from": "printed hit points",
+  "ht": 12,
+  "iq": 4,
+  "move": 7,
   "page": "47",
-  "sha256": "aeb943c54c8ececd7f6153b978bf392b470f579b06f0626a6e18745d7649a3ff"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "060715028a15bffb78873d67940d7d47e8ffc4b4af71d1823425eb55eaef0123",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 46"
+  },
+  "sha256": "aeb943c54c8ececd7f6153b978bf392b470f579b06f0626a6e18745d7649a3ff",
+  "st": 1
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Chimpanzee": {
   "attacks": [
@@ -523,19 +655,85 @@
   "st": 18
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Crocodile": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 2,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 4,
+  "dx": 14,
+  "hp": 24,
+  "hp_from": "printed hit points",
+  "ht": 13,
+  "iq": 3,
+  "move": 8,
   "page": "12",
-  "sha256": "4b06a0ebfffdaaa1a5ccf991ea56ac6376b59bb1795395f68ad8d3ed6dac4b8a"
+  "pd": 3,
+  "reach": "C",
+  "repair": {
+   "sha256": "d1d9550ff3017eca1b5b316a256bfb1f03c4cee390d5cd0a3dd7c8af9e084a33",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 11"
+  },
+  "sha256": "4b06a0ebfffdaaa1a5ccf991ea56ac6376b59bb1795395f68ad8d3ed6dac4b8a",
+  "st": 20
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Crocodile, Giant": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -2,
+    "dice": 3,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 4,
+  "dx": 13,
+  "hp": 40,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 3,
+  "move": 8,
   "page": "13",
-  "sha256": "734f4997322fd99cb6ef4d6450e5817d9db0113f50d32c1b78be9f4ee6c416a4"
+  "pd": 3,
+  "reach": "C",
+  "repair": {
+   "sha256": "850c02ebdca794855830f0ca8b9b2abd9d387f50ae39bc31364e59914133e5f1",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 12"
+  },
+  "sha256": "734f4997322fd99cb6ef4d6450e5817d9db0113f50d32c1b78be9f4ee6c416a4",
+  "st": 48
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Deer": {
-  "gap": "source: pd, dr not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 0,
+  "dx": 15,
+  "hp": 6,
+  "hp_from": "printed hit points",
+  "ht": 13,
+  "iq": 4,
+  "move": 9,
   "page": "13",
-  "sha256": "4bc7bcfb8bfeac79967b7738ccd9dd0ce1c198ec909fea16690ac80915719f32"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "ac47b70d907a5dc1823b95823e5ac87a31d09536f9223048066580a042b920b9",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 12"
+  },
+  "sha256": "4bc7bcfb8bfeac79967b7738ccd9dd0ce1c198ec909fea16690ac80915719f32",
+  "st": 5
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Deinonychus (Coelurosaur)": {
   "attacks": [
@@ -584,9 +782,31 @@
   "st": 4
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Diatryma": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 2,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 1,
+  "dx": 14,
+  "hp": 24,
+  "hp_from": "printed hit points",
+  "ht": 16,
+  "iq": 3,
+  "move": 14,
   "page": "13",
-  "sha256": "473276bc9bf5fce948a8da297223fdabdf5af1b6980c29f54cc9c72ab927d10f"
+  "pd": 1,
+  "reach": "C, 1",
+  "repair": {
+   "sha256": "50762a9de9254e327ad12e94aa147083a5d58fcc0465ef8f7316e46fa57e10bd",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 12"
+  },
+  "sha256": "473276bc9bf5fce948a8da297223fdabdf5af1b6980c29f54cc9c72ab927d10f",
+  "st": 30
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Didi": {
   "attacks": [
@@ -612,14 +832,58 @@
   "st": 16
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Dingo": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -3,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 1,
+  "dx": 13,
+  "hp": 10,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 10,
+  "iq": 5,
+  "move": 10,
   "page": "14",
-  "sha256": "d414bd7a4910124dcb8d8f8afda7d7fb2b354d8604f7c26bc19fd908a936fd80"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "1301da4e401ad85680bff1b3e8519c584c8cdab4856a690117fc6e883c2daaa4",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 13"
+  },
+  "sha256": "d414bd7a4910124dcb8d8f8afda7d7fb2b354d8604f7c26bc19fd908a936fd80",
+  "st": 7
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Dinohyus": {
-  "gap": "source: ht, hp, dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 2,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 3,
+  "dx": 12,
+  "hp": 44,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 3,
+  "move": 8,
   "page": "14",
-  "sha256": "7dce296980dba0d34abdd344c9b34202ac4eaa76f861132c26858cdc00f21116"
+  "pd": 2,
+  "reach": "C",
+  "repair": {
+   "sha256": "69cfae5eb463208f24976e6469e2e731c7ee5998170fceacc20130bbb9d46d34",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 13"
+  },
+  "sha256": "7dce296980dba0d34abdd344c9b34202ac4eaa76f861132c26858cdc00f21116",
+  "st": 40
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Dire Wolf": {
   "attacks": [
@@ -645,7 +909,7 @@
   "st": 13
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Dog": {
-  "gap": "source: pd, dr, damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: bite damage from the creature's ST (the entry prints no dice, only a pointer to the Basic Set table)",
   "page": "46",
   "sha256": "d8669397648045ef237f1a062b3b4bf34095cd77059683b413ece87b774b7862"
  },
@@ -696,14 +960,58 @@
   "st": 16
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Duck": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -5,
+    "dice": 1,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 0,
+  "dx": 14,
+  "hp": 1,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 4,
+  "move": 4,
   "page": "47",
-  "sha256": "384e06210d427a87fb619576a225f8ff05515a380b9e9ceb009db536a435f625"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "e44fa2c63def1e98c3a0fa6a7e363a5df2b2d95d7d77df2c95b0cc9bae2c24e7",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 46"
+  },
+  "sha256": "384e06210d427a87fb619576a225f8ff05515a380b9e9ceb009db536a435f625",
+  "st": 1
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Eagle": {
-  "gap": "source: ht, hp not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 9,
+  "dr": 0,
+  "dx": 12,
+  "hp": 4,
+  "hp_from": "printed hit points",
+  "ht": 13,
+  "iq": 4,
+  "move": 18,
   "page": "15",
-  "sha256": "69985ef4dcdfe912ad203de29d918e6b2a9adfa2517aab06d0a4d05b1eebef0c"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "55b2631eaee56a6cf82709aca977d2f8efc8a65f12da0bd93e204df80a007c2d",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 14"
+  },
+  "sha256": "69985ef4dcdfe912ad203de29d918e6b2a9adfa2517aab06d0a4d05b1eebef0c",
+  "st": 4
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Eland": {
   "attacks": [
@@ -895,9 +1203,31 @@
   "st": 12
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Glyptodont": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -2,
+    "dice": 2,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 4,
+  "dr": 7,
+  "dx": 9,
+  "hp": 25,
+  "hp_from": "printed hit points",
+  "ht": 17,
+  "iq": 3,
+  "move": 3,
   "page": "18",
-  "sha256": "c7aff309c7acae52566e24993040c8c6ed195768eaab1431a083956b5de6e563"
+  "pd": 4,
+  "reach": "1",
+  "repair": {
+   "sha256": "badb1bce7533cba68dd25c1cf8e8546161cb97c3b1a5f99a895673d071e911f4",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 17"
+  },
+  "sha256": "c7aff309c7acae52566e24993040c8c6ed195768eaab1431a083956b5de6e563",
+  "st": 25
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Goat": {
   "attacks": [
@@ -992,9 +1322,31 @@
   "st": 38
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Hippopotamus": {
-  "gap": "source: hit points 3240 implausible for ST 100 (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 5,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 4,
+  "dr": 3,
+  "dx": 8,
+  "hp": 32,
+  "hp_from": "printed hit points",
+  "ht": 16,
+  "iq": 4,
+  "move": 4,
   "page": "19",
-  "sha256": "09ed48b9f02a4fb18586f0a1f6791098cdbd0f742b90ee7fd0dd289c23fa063d"
+  "pd": 2,
+  "reach": "C",
+  "repair": {
+   "sha256": "3a09991797357f0ddbf2172c2f203d1c126134728d4899a13376d0534f2fc4d3",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 18"
+  },
+  "sha256": "09ed48b9f02a4fb18586f0a1f6791098cdbd0f742b90ee7fd0dd289c23fa063d",
+  "st": 100
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Horse, Cavalry": {
   "attacks": [
@@ -1250,14 +1602,58 @@
   "st": 16
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Larva (Water Tiger)": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 8,
+  "dr": 2,
+  "dx": 16,
+  "hp": 10,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 10,
+  "iq": 2,
+  "move": 6,
   "page": "14",
-  "sha256": "fb1629298f1cc7b299dffd88e42975d7a383b9d0946f45f4492b3856eab4a12d"
+  "pd": 1,
+  "reach": "C, 1",
+  "repair": {
+   "sha256": "8fefc2aa4d4f415dbdf02d3f7b45111bf909d0be2ae94ed7fa9f52b8345ccc54",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 13"
+  },
+  "sha256": "fb1629298f1cc7b299dffd88e42975d7a383b9d0946f45f4492b3856eab4a12d",
+  "st": 12
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Leopard": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 1,
+  "dx": 14,
+  "hp": 14,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 5,
+  "move": 9,
   "page": "21",
-  "sha256": "6d4c4b07b97b67f21db9615a6c63a0d203202a2f07045fb85e544a6c7d06f01a"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "31aeea6e14bc0853138c49b613fbd4769f23c33dfedd07000f1ea27740c92f72",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 20"
+  },
+  "sha256": "6d4c4b07b97b67f21db9615a6c63a0d203202a2f07045fb85e544a6c7d06f01a",
+  "st": 20
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Lion": {
   "attacks": [
@@ -1283,7 +1679,7 @@
   "st": 24
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Llama": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; its bite and kick are described as ineffectual)",
   "page": "48",
   "sha256": "ae6077d198b39352b2448d3af1401a8ad311141056073e826a64344eb354f7b3"
  },
@@ -1357,9 +1753,31 @@
   "st": 175
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Megatherium": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 3,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 4,
+  "dr": 1,
+  "dx": 9,
+  "hp": 50,
+  "hp_from": "printed hit points",
+  "ht": 16,
+  "iq": 3,
+  "move": 3,
   "page": "23",
-  "sha256": "38967c9c8d729db42a1a09e12e623edbf3e2f5b523b49bd82889a20ebc3cf8a6"
+  "pd": 1,
+  "reach": "C, 1, 2",
+  "repair": {
+   "sha256": "a2cd9c628d62c5cd030e782f0235bc0da3fd270dee9861b9debd15f343464600",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 22"
+  },
+  "sha256": "38967c9c8d729db42a1a09e12e623edbf3e2f5b523b49bd82889a20ebc3cf8a6",
+  "st": 80
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Mngwa": {
   "attacks": [
@@ -1454,12 +1872,34 @@
   "st": 3
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Moose": {
-  "gap": "source: dodge, pd, dr not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 2,
+    "dice": 1,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 2,
+  "dx": 13,
+  "hp": 16,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 4,
+  "move": 12,
   "page": "25",
-  "sha256": "e5857990ea7f3498a05b920c7d0f5e876decb862e0462f54fabe61cf14ff2cb2"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "8b42cf414b4c1cbc157d73710b858a6cb71919abf0314b2985595818b642a9ad",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 24"
+  },
+  "sha256": "e5857990ea7f3498a05b920c7d0f5e876decb862e0462f54fabe61cf14ff2cb2",
+  "st": 40
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Moray Eel": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: bite damage from the creature's ST (the entry prints no dice, only a pointer to the Basic Set table)",
   "page": "25",
   "sha256": "8815aba850afebf7b560463b58b62edb0226144001ccc86e403287ee118d40b9"
  },
@@ -1538,9 +1978,31 @@
   "st": 8
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Octopus, Giant": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 2,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 1,
+  "dx": 14,
+  "hp": 12,
+  "hp_from": "printed hit points",
+  "ht": 12,
+  "iq": 3,
+  "move": 9,
   "page": "26",
-  "sha256": "85baa8472dceaa06dfa8bdd9ceb9f1ed71a3ad061a756c46add925df517863cf"
+  "pd": 1,
+  "reach": "C, 1, 2",
+  "repair": {
+   "sha256": "44788f41c76ae6453e334a84f953e00b5fb0a4960b0c87e7855d08832140ca60",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 25"
+  },
+  "sha256": "85baa8472dceaa06dfa8bdd9ceb9f1ed71a3ad061a756c46add925df517863cf",
+  "st": 6
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Ostrich": {
   "attacks": [
@@ -1589,14 +2051,58 @@
   "st": 34
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Owl": {
-  "gap": "source: ht, hp not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -3,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 10,
+  "dr": 0,
+  "dx": 14,
+  "hp": 5,
+  "hp_from": "printed hit points",
+  "ht": 12,
+  "iq": 4,
+  "move": 17,
   "page": "27",
-  "sha256": "591f4a8d11acc50f061e1b8ebb8c21e80450413e391948c15e517c901b5ae0cf"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "5dc80fc84032e711801042849eb7bfcc7b86fef0bd5bf289b24d0c36b160c275",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 26"
+  },
+  "sha256": "591f4a8d11acc50f061e1b8ebb8c21e80450413e391948c15e517c901b5ae0cf",
+  "st": 2
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Pangolin": {
-  "gap": "source: ht, hp, damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -4,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 3,
+  "dx": 12,
+  "hp": 3,
+  "hp_from": "printed hit points",
+  "ht": 12,
+  "iq": 3,
+  "move": 3,
   "page": "27",
-  "sha256": "ff5a7666f5ab43a2f00df3b16271391926d3f6cc55c9e8bc67d0fdcbabeed11e"
+  "pd": 2,
+  "reach": "C, 1",
+  "repair": {
+   "sha256": "f94a6947dac9dac9818c348bdf7d91d835796a6e2b09ee62efcad0f49e199a0e",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 26"
+  },
+  "sha256": "ff5a7666f5ab43a2f00df3b16271391926d3f6cc55c9e8bc67d0fdcbabeed11e",
+  "st": 3
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Peccary": {
   "attacks": [
@@ -1668,7 +2174,7 @@
   "st": 1
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Poisonous Fish": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack printed (spines envenom whoever brushes them; the venom is a range, 1d to 3d, of a random type)",
   "page": "28",
   "sha256": "eb91a175042616578dc4a279d79f40890f272f5b3a584404dba6007b687a1dfa"
  },
@@ -1701,9 +2207,31 @@
   "st": 27
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Pony": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -2,
+    "dice": 1,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 0,
+  "dx": 10,
+  "hp": 11,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 11,
+  "iq": 4,
+  "move": 13,
   "page": "47",
-  "sha256": "77e0af1b3057ddd41bd3c8583fcdcb3b6a26ea7580be2a8c564ffabcf54a1309"
+  "pd": 0,
+  "reach": "C, 1",
+  "repair": {
+   "sha256": "1f2ec00ab353d5cf49d7237e8ddae21150ba65e05ea377f53462d62da42a12a1",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 46"
+  },
+  "sha256": "77e0af1b3057ddd41bd3c8583fcdcb3b6a26ea7580be2a8c564ffabcf54a1309",
+  "st": 24
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Porpoise": {
   "attacks": [
@@ -1729,9 +2257,31 @@
   "st": 16
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Pteranodon (Pterosaur)": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -3,
+    "dice": 1,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 0,
+  "dx": 14,
+  "hp": 5,
+  "hp_from": "printed hit points",
+  "ht": 13,
+  "iq": 4,
+  "move": 14,
   "page": "43",
-  "sha256": "d80a0b81d2bfd9a255b0e86292481c0f33a6eba424b5545848ad03de84a6d050"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "10e7d4a88badd33fedcfbd07ebbc485dd0a8dd064d2eb12158a244ccafe5288a",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 42"
+  },
+  "sha256": "d80a0b81d2bfd9a255b0e86292481c0f33a6eba424b5545848ad03de84a6d050",
+  "st": 3
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Puffin": {
   "attacks": [
@@ -1757,9 +2307,31 @@
   "st": 1
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Puma": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 1,
+  "dx": 14,
+  "hp": 13,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 5,
+  "move": 10,
   "page": "29",
-  "sha256": "6d569c8b2ff346d3acf2f23e9ea4982c676278dc30187aa9e70bb4c026686c13"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "63d2675dee0c8a7dd8da9c88c48a1b1ebd6142a13ab00b925f5e9d0d266cf4e6",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 28"
+  },
+  "sha256": "6d569c8b2ff346d3acf2f23e9ea4982c676278dc30187aa9e70bb4c026686c13",
+  "st": 8
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Quetzalcoatlus (Pterosaur)": {
   "attacks": [
@@ -1785,14 +2357,58 @@
   "st": 7
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Rabbit": {
-  "gap": "source: ht, hp not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -5,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 0,
+  "dx": 14,
+  "hp": 2,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 3,
+  "move": 14,
   "page": "30",
-  "sha256": "4fd17103c470b0ffdab364ab411fdaa39fe205666a230e8ce960c137cef592e7"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "b67289c55b24e2b20a3853d174ec098cc983331169dfa00c12efc0883a9a6bae",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 29"
+  },
+  "sha256": "4fd17103c470b0ffdab364ab411fdaa39fe205666a230e8ce960c137cef592e7",
+  "st": 1
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Rat, Giant": {
-  "gap": "source: ht, hp, dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -2,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 1,
+  "dx": 13,
+  "hp": 8,
+  "hp_from": "printed hit points",
+  "ht": 17,
+  "iq": 4,
+  "move": 7,
   "page": "30",
-  "sha256": "21f444c39b5c9c15054415d16f21dd0e6daed8317387f1bbc1f3510e57f7451e"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "d2d6031a01de1ee4a4923ce6c3d40518a9246600110c05572149ed59ab051647",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 29"
+  },
+  "sha256": "21f444c39b5c9c15054415d16f21dd0e6daed8317387f1bbc1f3510e57f7451e",
+  "st": 6
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Rhinoceros": {
   "attacks": [
@@ -1864,9 +2480,41 @@
   "st": 22
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Scorpion, Giant": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -1,
+    "dice": 1,
+    "type": "cr"
+   },
+   {
+    "adds": -1,
+    "dice": 1,
+    "type": "imp"
+   },
+   {
+    "adds": -1,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "description",
+  "dodge": 7,
+  "dr": 4,
+  "dx": 15,
+  "hp": 13,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 13,
+  "iq": 2,
+  "move": 8,
   "page": "31",
-  "sha256": "392a80766917746f0d7335f6285b65264622fdf32e2cf87ac34fd30195a714b0"
+  "pd": 3,
+  "reach": "C, 1",
+  "repair": {
+   "sha256": "6389f1b307d3d4135bc3254c84a6b93e023c8f51160605847ee6d48ae4b325d1",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 30"
+  },
+  "sha256": "392a80766917746f0d7335f6285b65264622fdf32e2cf87ac34fd30195a714b0",
+  "st": 12
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Seal": {
   "attacks": [
@@ -1892,7 +2540,7 @@
   "st": 8
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Shagamaw": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; described as harmless)",
   "page": "32",
   "sha256": "fd3e82821da2970c1b1409f50f9b7ae1ec2b246b45c731897b50d18587d83b1d"
  },
@@ -1920,9 +2568,31 @@
   "st": 40
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Snolligoster": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 2,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 2,
+  "dx": 13,
+  "hp": 14,
+  "hp_from": "printed hit points",
+  "ht": 13,
+  "iq": 3,
+  "move": 4,
   "page": "34",
-  "sha256": "72e0b0da8c2a08b08493f2f9f6e18fcfd219f12b6214be22e87360de653582dd"
+  "pd": 2,
+  "reach": "C",
+  "repair": {
+   "sha256": "ed41108775a2b6679f183bef2b0e9a64b4080bd3c86f2cd316a22abaa07e7dc7",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 33"
+  },
+  "sha256": "72e0b0da8c2a08b08493f2f9f6e18fcfd219f12b6214be22e87360de653582dd",
+  "st": 14
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Stegosaurus (Stegosaur)": {
   "attacks": [
@@ -1948,7 +2618,7 @@
   "st": 75
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Strong Toad": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damaging attack (its only power is a Lesser Geas spell)",
   "page": "36",
   "sha256": "a568e92275d903c66edd843302bd834e0df5b36ba6609cb4919c0f8128a4ab19"
  },
@@ -2022,9 +2692,31 @@
   "st": 35
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Triceratops (Ceratopsian)": {
-  "gap": "source: dx, pd, dr not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 5,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 2,
+  "dx": 12,
+  "hp": 50,
+  "hp_from": "printed hit points",
+  "ht": 17,
+  "iq": 3,
+  "move": 10,
   "page": "44",
-  "sha256": "f4c5dadb87bbc3a4ac3d9c9cee94019c1fbb77bbafd633a7eed79fff71c3973b"
+  "pd": 2,
+  "reach": "C",
+  "repair": {
+   "sha256": "099291e00a63b929a11fa4a71e04176ff48eed7e3d3fe45734785206638a293e",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 43"
+  },
+  "sha256": "f4c5dadb87bbc3a4ac3d9c9cee94019c1fbb77bbafd633a7eed79fff71c3973b",
+  "st": 200
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Tyrannosaurus (Carnosaur)": {
   "attacks": [
@@ -2073,24 +2765,90 @@
   "st": 55
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Whale": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack or damage printed in the entry (Damage is *)",
   "page": "38",
   "sha256": "1012d4e702089f30fef86f7192ed0a68eff9d800d9faeb27234bcde99bbf743b"
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Whirling Whimpus": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 3,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 0,
+  "dr": 1,
+  "dx": 14,
+  "hp": 12,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 12,
+  "iq": 3,
+  "move": 1,
   "page": "38",
-  "sha256": "0a727cbc4d585e2e82c03994d5a57eab266e645dbce05c87efbc8040e2363225"
+  "pd": 7,
+  "reach": "C, 1",
+  "repair": {
+   "sha256": "e246886c690b675ba74231213e4c9b1d889c5b67fb1676cffa8520ffcf2b86df",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 37"
+  },
+  "sha256": "0a727cbc4d585e2e82c03994d5a57eab266e645dbce05c87efbc8040e2363225",
+  "st": 15
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Wild Boar": {
-  "gap": "source: ht, hp, dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 2,
+  "dx": 14,
+  "hp": 20,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 6,
+  "move": 8,
   "page": "39",
-  "sha256": "6758e983c7b8b2efa30207f3c25f172a517f50586d8658d8b97b640461c6485d"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "6fcc10946e6d94df1b7835409a50789bf68984d5ae4494ee37abf02dec7461fb",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 38"
+  },
+  "sha256": "6758e983c7b8b2efa30207f3c25f172a517f50586d8658d8b97b640461c6485d",
+  "st": 20
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Wisent": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 2,
+  "dx": 10,
+  "hp": 20,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 4,
+  "move": 13,
   "page": "39",
-  "sha256": "2ce64cb26744c5a8507aa8ee31161ae29aa4c8eeccc5cb8690395e44edfdc91e"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "34d3ba0c19a31f883282855847d62f2504a3befb74d6c50d4f51bd1540f60f55",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 38"
+  },
+  "sha256": "2ce64cb26744c5a8507aa8ee31161ae29aa4c8eeccc5cb8690395e44edfdc91e",
+  "st": 48
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Wolf": {
   "attacks": [
@@ -2185,9 +2943,31 @@
   "st": 120
  },
  "gurps3e_creature|GURPS Bestiary (3e)|Yeti": {
-  "gap": "source: ht, hp not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 3,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 3,
+  "dx": 12,
+  "hp": 20,
+  "hp_from": "printed hit points",
+  "ht": 10,
+  "iq": 8,
+  "move": 7,
   "page": "40",
-  "sha256": "8db9fa71f1b01c27c8db0218395cbeb3bd7c0338c4b268dfaa7b30dc63ac48cd"
+  "pd": 2,
+  "reach": "C",
+  "repair": {
+   "sha256": "605721c6ed3232ccbc33b6dbb39daeeb54311350327167a9d6f3d6a653891628",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - bestiary.pdf pdf index 39"
+  },
+  "sha256": "8db9fa71f1b01c27c8db0218395cbeb3bd7c0338c4b268dfaa7b30dc63ac48cd",
+  "st": 18
  },
  "gurps3e_creature|GURPS Dinosaurs (3e)|AEPYCAMELUS (ALTICAMELUS)": {
   "attacks": [
@@ -2420,7 +3200,7 @@
   "st": 175
  },
  "gurps3e_creature|GURPS Dinosaurs (3e)|Ammonite": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage printed (a poisoned bite whose effect is left to the GM)",
   "page": "16",
   "sha256": "b91ea5ed7b34b76dc3f25a3cceee761f19299fab86fdf3e406208fbb6791f649"
  },
@@ -5834,7 +6614,7 @@
   "st": 9
  },
  "gurps3e_creature|GURPS Dinosaurs (3e)|Othnielia": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; it has no attack)",
   "page": "38",
   "sha256": "877ba3fab82e30dbead45f0af988102be51ff423861441f2008eb8abe5723f82"
  },
@@ -6184,7 +6964,7 @@
   "st": 4
  },
  "gurps3e_creature|GURPS Dinosaurs (3e)|Pterodaustro": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; a filter feeder)",
   "page": "60",
   "sha256": "3e40c7ecc08891bc707ddf0df55698ab7d6a06b4965201f8f3571ba814c4bc3c"
  },
@@ -7339,7 +8119,7 @@
   "st": 200
  },
  "gurps3e_creature|GURPS Dinosaurs (3e)|Trilobite": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: swarm damage (no attack for one animal; a swarm does from 1 point to 1 die a turn)",
   "page": "17",
   "sha256": "71cee81c275500f0f14595872f29ea114636549d01b28ca2399156c00e73c71f"
  },
@@ -7620,8 +8400,12 @@
   "st": 40
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|AMPHISBAENA": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: poison (HT roll against damage over time): venom only (1d+1), the bite has no damage of its own",
   "page": "103",
+  "repair": {
+   "sha256": "184f57b4b85bf51e4b33fdc10ec1f99ecfd920611e6499529e5ac6d486f992e9",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 102"
+  },
   "sha256": "c259cbfafbdb383d418deb06e351ca88687a83d200f47e5eff66a3821b767509"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Ahuizotl": {
@@ -7671,9 +8455,31 @@
   "st": 40
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Aitvaras": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -4,
+    "dice": 1,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 8,
+  "dr": 1,
+  "dx": 16,
+  "hp": 5,
+  "hp_from": "printed hit points",
+  "ht": 12,
+  "iq": 9,
+  "move": 16,
   "page": "86",
-  "sha256": "cd37581722d9dd8524d8e20fdbef3918c393756e2189b3826bcb758a98b5a212"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "ffcfec45aae2a58f7e005b034d143691a4a84b8f85077486987ade56926f181d",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 85"
+  },
+  "sha256": "cd37581722d9dd8524d8e20fdbef3918c393756e2189b3826bcb758a98b5a212",
+  "st": 4
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Ajatar": {
   "attacks": [
@@ -7837,9 +8643,31 @@
   "st": 12
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Arctic Mole": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 2,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 4,
+  "dr": 2,
+  "dx": 8,
+  "hp": 30,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 3,
+  "move": 3,
   "page": "11",
-  "sha256": "a8df1c057733156359ca80462126bae3f75905b6ec8b377d2df5a0e6ecf3bce8"
+  "pd": 3,
+  "reach": "C",
+  "repair": {
+   "sha256": "584a65ec8a85fbae8f3746c0ca957d9b60dbe3aef9260fdb07e67c4fb8780b37",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 10"
+  },
+  "sha256": "a8df1c057733156359ca80462126bae3f75905b6ec8b377d2df5a0e6ecf3bce8",
+  "st": 50
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Aspidochelone": {
   "attacks": [
@@ -7865,9 +8693,31 @@
   "st": 300
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Assassin Bug, Giant": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "description",
+  "dodge": 7,
+  "dr": 2,
+  "dx": 14,
+  "hp": 12,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 12,
+  "iq": 3,
+  "move": 9,
   "page": "11",
-  "sha256": "8fede7f3c22d4d230ce3c357a899ffecc8308e92f0b7d7b06b392c3e6f1ec39c"
+  "pd": 2,
+  "reach": "C",
+  "repair": {
+   "sha256": "1d797c352de2485d60510298ccbe5e2dc17faa21a01682c6ae7fca0a8ce11643",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 10"
+  },
+  "sha256": "8fede7f3c22d4d230ce3c357a899ffecc8308e92f0b7d7b06b392c3e6f1ec39c",
+  "st": 16
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Atdlit": {
   "attacks": [
@@ -8008,9 +8858,31 @@
   "st": 33
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Bloodvines": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 0,
+  "dr": 1,
+  "dx": 11,
+  "hp": 15,
+  "hp_from": "printed hit points",
+  "ht": 13,
+  "iq": 1,
+  "move": 0,
   "page": "95",
-  "sha256": "090ad4074522bc06a8ce825a99f8a924213a4795ab11df5f321f6ad1c91195aa"
+  "pd": 0,
+  "reach": "C,1",
+  "repair": {
+   "sha256": "077ec0b2f87494d8fc75b8af8f93e712d47d389e0fe27396294b0e1d306ba18d",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 94"
+  },
+  "sha256": "090ad4074522bc06a8ce825a99f8a924213a4795ab11df5f321f6ad1c91195aa",
+  "st": 13
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Boar, War": {
   "attacks": [
@@ -8036,8 +8908,12 @@
   "st": 30
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Bombardier Beetle, Giant": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: poison gas cloud (1d+1 a turn on a failed HT roll in an area); it never attacks",
   "page": "14",
+  "repair": {
+   "sha256": "361ad8a91c85b01b1fa9f0d74ae4756051934dfba2775d55e44f8171f269485b",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 13"
+  },
   "sha256": "1d8dbdb520e98c7ff7e0de470ff2d9771801fc71a10a4f73bd1b3e0d284340e1"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Boobrie": {
@@ -8133,22 +9009,48 @@
   "st": 12
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Campchurch": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 2,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 0,
+  "dx": 9,
+  "hp": 13,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 13,
+  "iq": 6,
+  "move": 12,
   "page": "16",
-  "sha256": "921684f475056402b2d994775024fa44d81cefca6441ef2bd826ee2e22ecf699"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "f1d3cb3ee47e8a24745782f5c7650b699c141251f06b76aae1bf92c24050fe7e",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 15"
+  },
+  "sha256": "921684f475056402b2d994775024fa44d81cefca6441ef2bd826ee2e22ecf699",
+  "st": 32
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Catoblepas": {
-  "gap": "source: dx, damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: untyped damage armor does not stop (a Dehydrate gaze resisted by HT, 2d-2 or 3d-3; no physical attack)",
   "page": "16",
+  "repair": {
+   "sha256": "dd4e82e0efd671b3ed015d7df4a9d96993e9a1d3a9350ce12dc79391f4628fc8",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 15"
+  },
   "sha256": "8d43a34461cd409ceae03d52f799242b0aa61022d5e450a73be2d2926217544e"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Caustigus": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: grapple and drowning (no strike; the acid damage is left to the GM)",
   "page": "16",
   "sha256": "c7f174f16c350b3d8508c3109a7edfcf8869bcbb614420780b79be61d2c665ad"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Ccoa": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: creature spellcasting (it attacks only with spells; no physical attack is printed)",
   "page": "17",
   "sha256": "587001ffaacd16515f88ccf9d2c8aafde4aadad35f5b9beebc44f5cc69df1853"
  },
@@ -8199,7 +9101,7 @@
   "st": 26
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Charadrius": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; it never attacks)",
   "page": "18",
   "sha256": "3d4e09f2145f9bf1072d09aa6d82f63a4dd3c42df0d09808aca2f6afa1a6ef02"
  },
@@ -8273,9 +9175,31 @@
   "st": 40
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Chnoubis": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -1,
+    "dice": 2,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 8,
+  "dr": 2,
+  "dx": 14,
+  "hp": 25,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 5,
+  "move": 4,
   "page": "19",
-  "sha256": "4b17d1bc12be49e73e9b7bad90f350cd09960495e62f813a34e1340110a6a424"
+  "pd": 2,
+  "reach": "C",
+  "repair": {
+   "sha256": "28046a8bed4bd5d6919bec95e63e54c98cd03d8ba76438b849b71c4063fe2aa6",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 18"
+  },
+  "sha256": "4b17d1bc12be49e73e9b7bad90f350cd09960495e62f813a34e1340110a6a424",
+  "st": 30
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Chonchon": {
   "attacks": [
@@ -8462,7 +9386,7 @@
   "st": 36
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Devilbush": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: grapple, then HT loss every five minutes from a Sickness spell (no strike)",
   "page": "96",
   "sha256": "b38b5641d42888de5fd0d8a34043799e730a36884de4b28bb1a9dc1ec61ccc82"
  },
@@ -8628,9 +9552,31 @@
   "st": 13
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Fairy Thorn": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 0,
+    "type": null
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 0,
+  "dr": 3,
+  "dx": 14,
+  "hp": 30,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 7,
+  "move": 0,
   "page": "97",
-  "sha256": "942937f49896e9641d87d0d1d6c7e9031b38c7ffd44d7098b6929444f8bf3f08"
+  "pd": 2,
+  "reach": "R",
+  "repair": {
+   "sha256": "a610675876cfd2329b4c0d3b0d599d3b227b40ddfb9b79aaaf8531c9065539e7",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 96"
+  },
+  "sha256": "942937f49896e9641d87d0d1d6c7e9031b38c7ffd44d7098b6929444f8bf3f08",
+  "st": 15
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Fartalis": {
   "attacks": [
@@ -8656,7 +9602,7 @@
   "st": 18
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Fideal": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: grapple and drowning (no damage printed)",
   "page": "25",
   "sha256": "f3b5a57ba5522cd081f8a60879c4410ab739fbb7f767c3557aca97acd58b2044"
  },
@@ -8707,7 +9653,7 @@
   "st": 16
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Fury Beast": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "gap": "source: no damaging attack (its only power is a defensive Madness spell); the Codex row also holds the next entry's block, whose damage is not this creature's",
   "page": "26",
   "sha256": "883aabc68969ce6dad34b23aac58ffaaa294c56c28b1cb7c9fc31fcc00b74143"
  },
@@ -8735,9 +9681,31 @@
   "st": 26
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Gam": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 5,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 3,
+  "dx": 14,
+  "hp": 50,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 4,
+  "move": 8,
   "page": "26",
-  "sha256": "e07afe9ad79856281362a0ea162a601a74b0ededf64e76639498d5dbdee599e6"
+  "pd": 2,
+  "reach": "C-6",
+  "repair": {
+   "sha256": "2604d0f2944d50959ab497ecd202d15a5c785db8c8cc744493dfa20321375024",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 25"
+  },
+  "sha256": "e07afe9ad79856281362a0ea162a601a74b0ededf64e76639498d5dbdee599e6",
+  "st": 100
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Gandarewa": {
   "attacks": [
@@ -8786,9 +9754,41 @@
   "st": 35
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Girtab": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 2,
+    "type": "cr"
+   },
+   {
+    "adds": -1,
+    "dice": 1,
+    "type": "imp"
+   },
+   {
+    "adds": -1,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 8,
+  "dr": 6,
+  "dx": 15,
+  "hp": 40,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 9,
+  "move": 9,
   "page": "27",
-  "sha256": "24bf68fe85d60613fe3c593d63dec8b16172d3d23edf1999c0f65b1359e5a038"
+  "pd": 5,
+  "reach": "C-2",
+  "repair": {
+   "sha256": "f18c57dba219ab61aeaa74b95b9a18d964b4496c358fb94a94ff27577ff3d026",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 26"
+  },
+  "sha256": "24bf68fe85d60613fe3c593d63dec8b16172d3d23edf1999c0f65b1359e5a038",
+  "st": 40
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Girtab’s Children": {
   "attacks": [
@@ -8847,14 +9847,58 @@
   "st": 30
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Goin": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 4,
+  "dx": 12,
+  "hp": 15,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 15,
+  "iq": 4,
+  "move": 12,
   "page": "28",
-  "sha256": "3143c62bc9ddfb81246a649e665656983ad41d0c714076ce9680b7fa0208cade"
+  "pd": 3,
+  "reach": "C,1",
+  "repair": {
+   "sha256": "1ab855c9bf2280f2e8a39d81582ed5f9e37b8fe13a1b0e79588b931d625ec564",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 27"
+  },
+  "sha256": "3143c62bc9ddfb81246a649e665656983ad41d0c714076ce9680b7fa0208cade",
+  "st": 15
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Gryllus": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 2,
+    "type": null
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 2,
+  "dx": 13,
+  "hp": 20,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 4,
+  "move": 7,
   "page": "28",
-  "sha256": "60c05f700061d404f2fa391a3ae1b6f07f313a32e3481922865335a199754f1b"
+  "pd": 2,
+  "reach": "C",
+  "repair": {
+   "sha256": "31ef63ab5701164227ca99963d19e4cf3d90f9c8f0a19fa2285cd21f96692452",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 27"
+  },
+  "sha256": "60c05f700061d404f2fa391a3ae1b6f07f313a32e3481922865335a199754f1b",
+  "st": 15
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Gryphon": {
   "attacks": [
@@ -8908,8 +9952,12 @@
   "st": 4
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|HEMORRHOSIS": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: poison (HT roll against damage over time): venom only (1d+1, or 2d+2 on a failed HT-4 roll), the fangs do no damage",
   "page": "103",
+  "repair": {
+   "sha256": "f9d94e54c6b4ae3b750b858bbf4033bbae777bbf968d4e13e5a99d04245a8f43",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 102"
+  },
   "sha256": "556b5479011027a39a1a609d100a5e4a04b1c3b2d1816e42168d89dc76db7f78"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Halulu": {
@@ -9028,7 +10076,7 @@
   "st": 3
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Herecine": {
-  "gap": "source: dx, dodge not legible in the stat block (OCR)",
+  "gap": "source: no DX and no Dodge printed (a plant: both are dashes)",
   "page": "98",
   "sha256": "d8cd950496b09eaadea945a6e0bff0d461f8a43c4c9a61ac83ecd401ba6a96c4"
  },
@@ -9056,8 +10104,12 @@
   "st": 45
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Hide": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: engulfing grapple with acid damage each turn (1d-1; no strike)",
   "page": "31",
+  "repair": {
+   "sha256": "3dce3eb336c568f9bdf56829f34dd9bc0520e4aa295573579c85bb5ca533e52f",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 30"
+  },
   "sha256": "7393883776312f054569159bf33610d829209309539207d7d326dd21d6e4db86"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Hippogriff": {
@@ -9084,9 +10136,31 @@
   "st": 32
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Hirudo": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 2,
+    "dice": 0,
+    "type": null
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 4,
+  "dr": 1,
+  "dx": 10,
+  "hp": 10,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 2,
+  "move": 3,
   "page": "32",
-  "sha256": "5e55273c4af756f1ba01eaaf9535200f08f0e9f01abc64edd20d240ff7a17a37"
+  "pd": 1,
+  "reach": "C,1",
+  "repair": {
+   "sha256": "9d6934c3bb454d9c2c6bc9d8c396c837fc5ad2f75cc23d6ca9190e845c4d775a",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 31"
+  },
+  "sha256": "5e55273c4af756f1ba01eaaf9535200f08f0e9f01abc64edd20d240ff7a17a37",
+  "st": 12
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Hodag": {
   "attacks": [
@@ -9135,9 +10209,31 @@
   "st": 16
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Hoop Snake": {
-  "gap": "source: dx, dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 4,
+    "type": null
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 8,
+  "dr": 0,
+  "dx": 14,
+  "hp": 18,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 3,
+  "move": 30,
   "page": "33",
-  "sha256": "142b0a7adbd7df7558ed3d2dca96cc7e5f7279b6bf64ebe4c84787bbd7961831"
+  "pd": 0,
+  "reach": "C,1",
+  "repair": {
+   "sha256": "e9a08de8b39d8737f4600a5bf447257efda690f72c8eb341a8885aab27bd7975",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 32"
+  },
+  "sha256": "142b0a7adbd7df7558ed3d2dca96cc7e5f7279b6bf64ebe4c84787bbd7961831",
+  "st": 15
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Horses, Flesh-Eating": {
   "attacks": [
@@ -9393,8 +10489,12 @@
   "st": 25
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Jaculus": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: poison (HT roll against damage over time): venom only (2d-1), the bite has no damage of its own",
   "page": "37",
+  "repair": {
+   "sha256": "262b6623593bb45dd287fc4acd2151bbb6524de2485692bfb8faa844fd01471a",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 36"
+  },
   "sha256": "8f54dd22206d54e1471cce533756486118dd9c5d0710c830d3f97bea6f4507af"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Jezenky": {
@@ -9490,7 +10590,7 @@
   "st": 26
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Kekeko": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; it only casts healing and calming spells)",
   "page": "38",
   "sha256": "4d2c08b3cc991bd29d3ee81cbc37105729324fc836e23bb4bc39022f9b94b76a"
  },
@@ -9592,7 +10692,7 @@
   "st": 24
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Kraken": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: damage equal to a contest margin, and bite damage from ST (no dice printed)",
   "page": "39",
   "sha256": "752aa801e849ea822c5695cff8ddc32e224c761503cbd082ff163facfe980c6f"
  },
@@ -9689,9 +10789,31 @@
   "st": 80
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Ladon": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 2,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 3,
+  "dx": 12,
+  "hp": 40,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 12,
+  "move": 5,
   "page": "88",
-  "sha256": "e79ec0e96fa66a611fb99f02f3eb44ad949f1d99b0daca576ee4c5d608fe1520"
+  "pd": 2,
+  "reach": "R,C,1",
+  "repair": {
+   "sha256": "8380cc9fdbb16da730961f1b49e4bcfc828ebd1b2086dc0a4bb68698cd6903c8",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 87"
+  },
+  "sha256": "e79ec0e96fa66a611fb99f02f3eb44ad949f1d99b0daca576ee4c5d608fe1520",
+  "st": 40
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Lamia": {
   "attacks": [
@@ -9740,7 +10862,7 @@
   "st": 21
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Leontophontes": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; it has no attack)",
   "page": "42",
   "sha256": "8d6be1c68bcff776aab5269ee727eb298949b87e0e6b24930138858b2249fa46"
  },
@@ -9975,9 +11097,31 @@
   "st": 26
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Manticore": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 2,
+  "dx": 15,
+  "hp": 16,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 10,
+  "move": 7,
   "page": "45",
-  "sha256": "e1a089270c748d121a77a8cc8aaa411976e6bcd29c848118ee0b315ae158683c"
+  "pd": 0,
+  "reach": "C,1",
+  "repair": {
+   "sha256": "a29b1e46248ed71561fc2e569cf8dcda0521455981755c13a207fcdd2a5bc03e",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 44"
+  },
+  "sha256": "e1a089270c748d121a77a8cc8aaa411976e6bcd29c848118ee0b315ae158683c",
+  "st": 20
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Mantis, Giant": {
   "attacks": [
@@ -10210,17 +11354,39 @@
   "st": 36
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Nashlah": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 5,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 0,
+  "dr": 7,
+  "dx": 11,
+  "hp": 70,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 4,
+  "move": 3,
   "page": "47",
-  "sha256": "a59ef9c43eb76f6c9777a855cca52f4370e5cca30eb35c6e59f3753b0e829767"
+  "pd": 3,
+  "reach": "C,1",
+  "repair": {
+   "sha256": "f654798f12be84231a97e5f6ba8f0523491f0aa78412909551565a23a25fba21",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 46"
+  },
+  "sha256": "a59ef9c43eb76f6c9777a855cca52f4370e5cca30eb35c6e59f3753b0e829767",
+  "st": 110
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Nemean Lion": {
-  "gap": "source: pd, dr not legible in the stat block (OCR)",
+  "gap": "needs primitive: invulnerability (DR is printed as *: no weapon harms it)",
   "page": "48",
   "sha256": "c6ec82ce145a9d2511ee8e5d97e1d3e6c97436e543b9c67d365be11a4c9cdf6b"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Nhang": {
-  "gap": "source: dx, dodge not legible in the stat block (OCR)",
+  "gap": "source: Dodge is printed as * and the entry states none",
   "page": "48",
   "sha256": "afeb5229189aa3d0ff06dd598a235817780870a02c667fb39c231dbfa5b38c5e"
  },
@@ -10294,9 +11460,31 @@
   "st": 12
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Nuye": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 1,
+  "dx": 13,
+  "hp": 16,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 16,
+  "iq": 4,
+  "move": 12,
   "page": "49",
-  "sha256": "80335cc267cd8357b01e7960a81d6ef833ae741f46fed191dd191e5a218f7c5e"
+  "pd": 1,
+  "reach": "C,1",
+  "repair": {
+   "sha256": "aaec2a6c7e5ea689a4e88f478c324fd6671850c98e9534387c34371958b537b1",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 48"
+  },
+  "sha256": "80335cc267cd8357b01e7960a81d6ef833ae741f46fed191dd191e5a218f7c5e",
+  "st": 20
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Nyah-gwaheh": {
   "attacks": [
@@ -10529,7 +11717,7 @@
   "st": 65
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Pegasus": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; it never attacks)",
   "page": "53",
   "sha256": "65eb027bb1ce9bde33b724edab1c7f60d7cb06da75d39832ad2ccf4eb4160250"
  },
@@ -10700,9 +11888,31 @@
   "st": 45
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Poh": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 3,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 8,
+  "dr": 1,
+  "dx": 13,
+  "hp": 25,
+  "hp_from": "printed hit points",
+  "ht": 16,
+  "iq": 5,
+  "move": 15,
   "page": "55",
-  "sha256": "dc7462aa652cf7e63368e08da1e9659b448a1fbeb255de2a3624df404c91e5fa"
+  "pd": 1,
+  "reach": "C,1",
+  "repair": {
+   "sha256": "cee3a80c9222a7db355827b4d73d9a0814e34d1d8afc9171edbae99868c182e0",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 54"
+  },
+  "sha256": "dc7462aa652cf7e63368e08da1e9659b448a1fbeb255de2a3624df404c91e5fa",
+  "st": 50
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Pohutukawa": {
   "attacks": [
@@ -10797,8 +12007,12 @@
   "st": 12
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Pretkin": {
-  "gap": "source: dodge, damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: blood drain over time (1 hit every 4 seconds, 2 at most; no strike)",
   "page": "57",
+  "repair": {
+   "sha256": "f5a0b8c556e26bd2c07a0387bde33439be4850c89789e7248dd195912744220b",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 56"
+  },
   "sha256": "3cc4ec9dca23a784059b13025cc9f9805eab8e7a4bf6b9ad335d18d2c5b82a6a"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|P’an Ying Lung (Cloud Dragon)": {
@@ -10963,7 +12177,7 @@
   "st": 30
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Remora": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack on creatures (Damage is *: its power stops ships)",
   "page": "60",
   "sha256": "08046dbf3ebb0db545c9edda0caece2589bd81870d4a8aedf56e8ea429c8c769"
  },
@@ -11037,7 +12251,7 @@
   "st": 20
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Rumtifusel": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: grapple and choking (no damage figure printed; a Basic Set rule)",
   "page": "62",
   "sha256": "6b6f5677cc5d004950d16e6906effd2a16e1df6523acfb7fb539d686b75ddaca"
  },
@@ -11065,8 +12279,12 @@
   "st": 24
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Salamander": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: grapple with cold damage each turn after an armor delay (no strike); the first digit of the figure (1d-1) is damaged on the scan",
   "page": "62",
+  "repair": {
+   "sha256": "1bf2d85c85799d33f86c8529a22eb7226f6b2ee78c87199693719bb2685e66e6",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 61-62"
+  },
   "sha256": "3c009d43e1cee7d86c48ca655a8f233d1d4e310551fa2dcade48c39ed241bf0f"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Samhainach": {
@@ -11139,8 +12357,12 @@
   "st": 30
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Scitalis": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: poison (HT roll against damage over time): venom only (1d+1), the bite has no damage of its own",
   "page": "64",
+  "repair": {
+   "sha256": "aa2b98d9839ef51264160464e39fe6a5a497138f7223a998135525ca0dec478d",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 63"
+  },
   "sha256": "e90fc3d0d8b6035363f8fd20a690892affae93d25036cf19ce5faa65a7fe22ec"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Scylla": {
@@ -11328,9 +12550,31 @@
   "st": 80
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Siren": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 1,
+  "dx": 12,
+  "hp": 16,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 16,
+  "iq": 5,
+  "move": 10,
   "page": "68",
-  "sha256": "19c99fc2457accea8feb852ae4e09e1869e0f77f203f759b499aecde8941aaf5"
+  "pd": 1,
+  "reach": "1",
+  "repair": {
+   "sha256": "e6a5cda6670b0317a3696dd66f5063017a5af398e9bfb075f559d61cfe42e49a",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 67"
+  },
+  "sha256": "19c99fc2457accea8feb852ae4e09e1869e0f77f203f759b499aecde8941aaf5",
+  "st": 15
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Sirrush": {
   "attacks": [
@@ -11517,14 +12761,36 @@
   "st": 26
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Spiders, Giant": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: the entry runs onto printed p. 72, which the scan lacks; the part on p. 71 gives bite damage only by ST (Basic Set table)",
   "page": "72",
   "sha256": "0a5bdc33d668b41671bdca7af684ca9333d49333d3f565321f31272b670f9164"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Stymphalids": {
-  "gap": "source: dx, dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -3,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 0,
+  "dr": 3,
+  "dx": 13,
+  "hp": 5,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 5,
+  "move": 12,
   "page": "73",
-  "sha256": "339f4bb5ec772081cc8e00958b6f0bf0479471d55411185f3b6e41bda8226ba6"
+  "pd": 2,
+  "reach": "R,C",
+  "repair": {
+   "sha256": "b3863769c0fceb58698b0bc39fb967e097afd828d22a05101f5c307f3d2eb818",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 72"
+  },
+  "sha256": "339f4bb5ec772081cc8e00958b6f0bf0479471d55411185f3b6e41bda8226ba6",
+  "st": 6
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Su": {
   "attacks": [
@@ -11550,18 +12816,44 @@
   "st": 20
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Taddarita": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: creature spellcasting (it never attacks physically)",
   "page": "73",
   "sha256": "4de648d88397d857f1b7eb5a7e8b3407df5dcd548d4869cc53b12194b606395f"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Taltos Horse": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 0,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 0,
+  "dx": 9,
+  "hp": 14,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 14,
+  "iq": 15,
+  "move": 12,
   "page": "74",
-  "sha256": "8f7d8d5b167619a22df270aec739fa21fba7aae5ec495058ecfa61c4ab6023ce"
+  "pd": 0,
+  "reach": "C,1",
+  "repair": {
+   "sha256": "8679d169fce20c09b823b2e4828d130cf0e013668a00db5e1a6469d1149b8383",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 73"
+  },
+  "sha256": "8f7d8d5b167619a22df270aec739fa21fba7aae5ec495058ecfa61c4ab6023ce",
+  "st": 30
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Tangle Weeds": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: swarm damage and venom (the plant only grapples; its ant swarm does 2 points a turn plus a paralysing venom)",
   "page": "101",
+  "repair": {
+   "sha256": "3caf961d7dd55eb9ee5ea6554335395c032eca87c4891a89e7c065b9528e6458",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 100"
+  },
   "sha256": "eaa141ced22cee10dd4e50b1387491ab725bbfb16d321e5555db298cffa4a24c"
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Taniwha": {
@@ -11588,9 +12880,31 @@
   "st": 50
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Tarantula": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 0,
+    "type": null
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 0,
+  "dx": 12,
+  "hp": 1,
+  "hp_from": "printed hit points",
+  "ht": 13,
+  "iq": 2,
+  "move": 3,
   "page": "75",
-  "sha256": "1507c5399b5a6b827f79953f5d84b199207dc4400e5f8fbd367ce2154ae48cf2"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "6336a48cdce730aad7d54c974bda18b475fc5537063b08d0bf871ac391c9f552",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 74"
+  },
+  "sha256": "1507c5399b5a6b827f79953f5d84b199207dc4400e5f8fbd367ce2154ae48cf2",
+  "st": 1
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Tarasque": {
   "attacks": [
@@ -11782,7 +13096,7 @@
   "st": 95
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Vodyanye": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: grapple and drowning (no damage printed)",
   "page": "79",
   "sha256": "4273a8098bcf73ab80c8388ec63263d8c1519a12a1a38d8dac5e9de010c6ff1b"
  },
@@ -11833,9 +13147,36 @@
   "st": 20
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Wasp, Giant": {
-  "gap": "source: dx not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -1,
+    "dice": 1,
+    "type": "cr"
+   },
+   {
+    "adds": -3,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 3,
+  "dx": 14,
+  "hp": 10,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 10,
+  "iq": 2,
+  "move": 14,
   "page": "80",
-  "sha256": "430aae87ec7af95c1041eb91b51b20f84bc138697835102e10d511e2c59a1593"
+  "pd": 3,
+  "reach": "C",
+  "repair": {
+   "sha256": "ebfeee8947f259b14dc182fb3cee54ddb53a6db665266ec4957f4cdfdbc81ad5",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 79"
+  },
+  "sha256": "430aae87ec7af95c1041eb91b51b20f84bc138697835102e10d511e2c59a1593",
+  "st": 12
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Water Bug, Giant": {
   "attacks": [
@@ -11976,9 +13317,31 @@
   "st": 6
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Wu Kung Ching": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 2,
+  "dx": 13,
+  "hp": 25,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 7,
+  "move": 8,
   "page": "82",
-  "sha256": "b7d607821c8f07860982345d5867235046b943f6c4e01445e506c6a2869db9fe"
+  "pd": 2,
+  "reach": "R,C",
+  "repair": {
+   "sha256": "f762967745371509ec7d6c700096fc80fad5f4e09710531d9e8a614639100d7e",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - fantasy bestiary [missing p. 72].pdf pdf index 81"
+  },
+  "sha256": "b7d607821c8f07860982345d5867235046b943f6c4e01445e506c6a2869db9fe",
+  "st": 25
  },
  "gurps3e_creature|GURPS Fantasy Bestiary (3e)|Wyvern": {
   "attacks": [
@@ -12108,12 +13471,12 @@
   "st": 9
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Air Raid Worm": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: fright check (its howl; no damage in the entry)",
   "page": "25",
   "sha256": "1ad818491c0c8913e5186c43cb0a23dffac820933c4de835ad31b64cb59b59a9"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Aldo Bush": {
-  "gap": "source: dx, damage not legible in the stat block (OCR)",
+  "gap": "source: no DX and no damage (a plant whose dust causes hallucinations)",
   "page": "98",
   "sha256": "e880c65656af4825cca89f734af03cfb29596655310f72f7358967d0bfc39233"
  },
@@ -12141,7 +13504,7 @@
   "st": 18
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Anchor Weed": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage (Damage is *: it grabs boats in a contest of ST)",
   "page": "6",
   "sha256": "f08dd9ab178f8c4713d4425d6a3ca66078a31709e86a11380f600872145fe322"
  },
@@ -12215,14 +13578,36 @@
   "st": 11
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Antimatter Swarm": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage dice (Damage is *: contact annihilates)",
   "page": "86",
   "sha256": "4970c5e40112376b633b62c029d3b125a48d1ccb86e0a034a2826fb1a4de27aa"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Arm Fish": {
-  "gap": "source: ht, hp not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -3,
+    "dice": 1,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 4,
+  "dr": 2,
+  "dx": 9,
+  "hp": 8,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 8,
+  "iq": 7,
+  "move": 8,
   "page": "32",
-  "sha256": "0aa62962c67fadd9c6c8e8d10893cf027aa3e75d280d9450d1756c3994900653"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "7cc95b6769f486d11524ea3f8d2eef3ef63156d4b0b8425e44a59ae888e6cee1",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 31"
+  },
+  "sha256": "0aa62962c67fadd9c6c8e8d10893cf027aa3e75d280d9450d1756c3994900653",
+  "st": 11
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Armorsaur (Pseudosaurus Loricata)": {
   "attacks": [
@@ -12248,12 +13633,12 @@
   "st": 80
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Asphyxer": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: swarm and suffocation (no damage dice in the entry)",
   "page": "41",
   "sha256": "ad7002dc94d61196d0e2a756cb47ae6bde476756ff9c9effe95d279880057d58"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Aspirin Fish": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage)",
   "page": "12",
   "sha256": "1d8dd3738b63929b11e73ba4e1d8e817dd476271faf245e08286b63b33b4ab53"
  },
@@ -12304,9 +13689,31 @@
   "st": 450
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Bio-Ship": {
-  "gap": "source: ht, hp, dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 25,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 0,
+  "dr": 30,
+  "dx": 25,
+  "hp": 500,
+  "hp_from": "printed hit points",
+  "ht": 25,
+  "iq": 5,
+  "move": null,
   "page": "86",
-  "sha256": "e059dc5221003df5d24a5767bfb5986483f8c900a32b75a670ee44a7f97d6101"
+  "pd": 6,
+  "reach": "C",
+  "repair": {
+   "sha256": "8dcd58f2ebde991935fb64e83b8a2384374b3d9cecd9e3da144745a13a6b6111",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 85"
+  },
+  "sha256": "e059dc5221003df5d24a5767bfb5986483f8c900a32b75a670ee44a7f97d6101",
+  "st": 2000
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Blaze Cat": {
   "attacks": [
@@ -12378,17 +13785,17 @@
   "st": 3
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Blindball": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage figure (it fights only with psionics)",
   "page": "81",
   "sha256": "3e0cb25c194d9b481661f8139f30efb5414c3427bc6bf015ea74cb8a1c7183b7"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Blue Plate": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (Damage is printed as none)",
   "page": "6",
   "sha256": "46d698d0e819e42bc1e774c15b436532ed20204dcc107b714e0d340b6ff25212"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Blue Tikittit (Brain)": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; the brain caste has no attack)",
   "page": "30",
   "sha256": "19abd15620e53dbc348733bba53c9818f6298036b684bd0be16de81e657fdb3e"
  },
@@ -12439,7 +13846,7 @@
   "st": 30
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Blue Tikittit (Warrior - \"Ripper\")": {
-  "gap": "source: dodge, damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: damage equal to a contest margin (a grapple, then 1 point per point the ST contest is won by)",
   "page": "31",
   "sha256": "10b6a206a333c8186de8ca0133cf042174788320505e3c9d84ffb38c95c71488"
  },
@@ -12513,7 +13920,7 @@
   "st": 12
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Breakfast Tree": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; a tree)",
   "page": "42",
   "sha256": "43a1c0fe907f48ab1c88269d22754fd7a6daf24e3d97a67993d21d980aab0925"
  },
@@ -12541,7 +13948,7 @@
   "st": 30
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Brok": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage figure (the entry says damage depends on the attack and the creature's size)",
   "page": "12",
   "sha256": "33b5c544a1b6f6c4edf86ae9098945f03984c512e0306b52e40cf2e11fe4a722"
  },
@@ -12592,12 +13999,12 @@
   "st": 30
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Catapult": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage figure (telekinetic throws; fall and boulder damage are not printed)",
   "page": "59",
   "sha256": "aa38210578789b243a4e7cf8be4b44c3b98aa62410b45b4a80ce15cb128405dd"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Cave Flap": {
-  "gap": "source: pd, dr, damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; the swarm slows and blinds and does no damage)",
   "page": "81",
   "sha256": "9e9668690226fde50c4706a73d6e48c97516ba02462fd93d7ffdfd440335330f"
  },
@@ -12796,7 +14203,7 @@
   "st": 25
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Clerthick": {
-  "gap": "source: dx, damage not legible in the stat block (OCR)",
+  "gap": "source: no attack and no DX (an immobile plant: both are dashes)",
   "page": "66",
   "sha256": "11970017f4760c21cceee77279ba19c285cfc4996b8b87b775fe084e18eb25cb"
  },
@@ -12870,9 +14277,31 @@
   "st": 18
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Colony Pod": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 4,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 0,
+  "dr": 15,
+  "dx": 15,
+  "hp": 60,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 2,
+  "move": null,
   "page": "87",
-  "sha256": "8aba00257800d289ca50399bb1d60de513105e45bc16059a9f3e917340ad6ab6"
+  "pd": 4,
+  "reach": "C",
+  "repair": {
+   "sha256": "d764a3d501ce3a2c96c45bf3e8faf417d5bbbb39a134ceb4dafb125ff2e6e6d3",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 86"
+  },
+  "sha256": "8aba00257800d289ca50399bb1d60de513105e45bc16059a9f3e917340ad6ab6",
+  "st": 30
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Colony Tree": {
   "attacks": [
@@ -12898,9 +14327,31 @@
   "st": 20
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Comet Beast": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 2,
+    "dice": 2,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 0,
+  "dr": 12,
+  "dx": 13,
+  "hp": 50,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 4,
+  "move": null,
   "page": "87",
-  "sha256": "36be9e968e693c8c05b02e11a41f19893500e4435ac683f14f2b8e2805d03a31"
+  "pd": 3,
+  "reach": "C",
+  "repair": {
+   "sha256": "bf3583fcc9d97cd863922fb23c026a67c5163cc5256a5757d7cfe83f667b8e30",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 86"
+  },
+  "sha256": "36be9e968e693c8c05b02e11a41f19893500e4435ac683f14f2b8e2805d03a31",
+  "st": 40
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Constrictor Ape": {
   "attacks": [
@@ -12926,9 +14377,31 @@
   "st": 18
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Core Crawler": {
-  "gap": "source: pd, dr not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 8,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 0,
+  "dr": 120,
+  "dx": 2,
+  "hp": 300,
+  "hp_from": "printed hit points",
+  "ht": 20,
+  "iq": 3,
+  "move": 1,
   "page": "98",
-  "sha256": "f43d8cfff1e3e7ef69e8d6e79392add07142b31b901f97fb8cc1b323edc75d62"
+  "pd": 6,
+  "reach": "C",
+  "repair": {
+   "sha256": "e481a0361af1c69b0cfb9ac746d8d6edd52651cb5e7b4d283fb9bec994a5d225",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 97"
+  },
+  "sha256": "f43d8cfff1e3e7ef69e8d6e79392add07142b31b901f97fb8cc1b323edc75d62",
+  "st": 200
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Cougar Lily": {
   "attacks": [
@@ -13023,7 +14496,7 @@
   "st": 24
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Crystal Lemur": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; it only runs away)",
   "page": "18",
   "sha256": "f45fc1b3437874943732b015e8c2cf028913b62ac2a5a5cf28aee32913565b2c"
  },
@@ -13102,8 +14575,12 @@
   "st": 1
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Dart Fish": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: poison (HT roll against damage over time): venom only (2d, 1d on a made HT roll, after 1 to 2 minutes)",
   "page": "13",
+  "repair": {
+   "sha256": "6e1299c9e4072734260a8ae93a6e6951feccb2a10eeca124f2da911e0c7ae6e5",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 12"
+  },
   "sha256": "6cd31206fd2dc77ed75f81433830051e04abff75a71ef15ce5611d882341bf69"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Dervish Bird": {
@@ -13199,7 +14676,7 @@
   "st": 30
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Doomsday Roach": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; they scatter)",
   "page": "93",
   "sha256": "ed8ace8001b0ec6b6cec4f1938ac9a1fb25e9038d94789e483c82687549b1e10"
  },
@@ -13296,7 +14773,7 @@
   "st": 30
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Echo Bird": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)",
   "page": "51",
   "sha256": "a95fc71c913d4aed58e3ccb8e08fffafe0f293f347eddfb7dc99bd1027c662f7"
  },
@@ -13362,22 +14839,44 @@
   "st": 25
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Fferrel's Worm": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: poison (HT roll against damage over time): a contact poison (2d+2, then 1 hit an hour); no attack in the block",
   "page": "82",
   "sha256": "948065f66af75fc458db5e39121e4986c3f1ae6beae999fb66b1086697e0c0f1"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Finger Ape": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage)",
   "page": "34",
   "sha256": "302195d54ce5241d46d71ab62bde3d2f27282b5c7950c19cee4caa4a818f46db"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Fire Flier": {
-  "gap": "source: ht, hp, dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 1,
+    "type": "burn"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 0,
+  "dx": 12,
+  "hp": 4,
+  "hp_from": "printed hit points",
+  "ht": 11,
+  "iq": 3,
+  "move": 9,
   "page": "68",
-  "sha256": "e7544ac713fdfb9140742a14d99ac97adc642f03e6b2c0d7b4df7e925c785fa1"
+  "pd": 0,
+  "reach": "R",
+  "repair": {
+   "sha256": "0a2a81e6aa7ea9503860bff8a303844155399a3e2f7636a74f2f91556b3661ab",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 67"
+  },
+  "sha256": "e7544ac713fdfb9140742a14d99ac97adc642f03e6b2c0d7b4df7e925c785fa1",
+  "st": 2
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Fire Tortoise": {
-  "gap": "source: dodge, damage not legible in the stat block (OCR)",
+  "gap": "source: no Dodge and no damage dice printed (its attack is psionic pyrokinesis)",
   "page": "74",
   "sha256": "2cd93b24356683427f67c61c14a24351b5628c86913de2af30de2dff5e622755"
  },
@@ -13474,9 +14973,31 @@
   "st": 11
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Frisky Bull": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 5,
+  "dr": 5,
+  "dx": 11,
+  "hp": 35,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 4,
+  "move": 11,
   "page": "68",
-  "sha256": "53e8e9858216d94dc475ead9dcbb28cc648826721909d74f0878f499e250072c"
+  "pd": 3,
+  "reach": "C",
+  "repair": {
+   "sha256": "32ea4fccb9527105c1ed769922e7f33905f15949359d494cf49068f5433c1594",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 67"
+  },
+  "sha256": "53e8e9858216d94dc475ead9dcbb28cc648826721909d74f0878f499e250072c",
+  "st": 40
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Fuzz Ball": {
   "attacks": [
@@ -13525,7 +15046,7 @@
   "st": 90
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Gas Grazer": {
-  "gap": "source: pd, dr, damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)",
   "page": "99",
   "sha256": "6be568b597a5fa0eb7d6ced7ecc332f69a650ce2702df265a08b35ab7b74fb05"
  },
@@ -13553,14 +15074,36 @@
   "st": 90
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Gas Worm": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; no effective attack)",
   "page": "100",
   "sha256": "e57f357fd6808133f78d5d9cd914ffd995bad1ac73476115396eb02b47a75664"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Gasser": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 2,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 8,
+  "dr": 1,
+  "dx": 16,
+  "hp": 25,
+  "hp_from": "printed hit points",
+  "ht": 12,
+  "iq": 3,
+  "move": 2,
   "page": "44",
-  "sha256": "a797dfe69f7e3466a89bd0f0a2653ef8f96f2f578f052e91d4657c71e421ba08"
+  "pd": 2,
+  "reach": "C, 1",
+  "repair": {
+   "sha256": "0f9adfed9d3fd849b0b75674a0250ba0fdf45bf670c05231c01f029dde85a1d3",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 43"
+  },
+  "sha256": "a797dfe69f7e3466a89bd0f0a2653ef8f96f2f578f052e91d4657c71e421ba08",
+  "st": 12
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Gatherer": {
   "attacks": [
@@ -13655,7 +15198,7 @@
   "st": 40
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Glider Sail": {
-  "gap": "source: dodge, damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)",
   "page": "87",
   "sha256": "4951c937e40f0bdf137e84837fbe9fa898f8fd9efa394f17dca75802e11af118"
  },
@@ -13729,14 +15272,36 @@
   "st": 22
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Glow Float": {
-  "gap": "source: ht, hp, damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage)",
   "page": "35",
   "sha256": "0b79bcac85cad92439ce410c38c3fd3beb61550b66b1b9c05710c049289eecd3"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Grabber Plant": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -4,
+    "dice": 1,
+    "type": null
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 3,
+  "dx": 14,
+  "hp": 25,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 2,
+  "move": 0,
   "page": "45",
-  "sha256": "9c3de2a0f0bd66c4c9e6abe3820546bb141cdccc579b597d0f4ed741e173ad0f"
+  "pd": 1,
+  "reach": "C, 1",
+  "repair": {
+   "sha256": "82a47b00b040dc91a471c1f71935773f776923de56fadbb62392a021d3270311",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 44"
+  },
+  "sha256": "9c3de2a0f0bd66c4c9e6abe3820546bb141cdccc579b597d0f4ed741e173ad0f",
+  "st": 18
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Grapple Bird": {
   "attacks": [
@@ -13785,7 +15350,7 @@
   "st": 40
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Green Tikittit": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; a herd animal)",
   "page": "30",
   "sha256": "a2772737c8b2d1d2ea032ea50679c9b591d760b8e59e777d6b48ccd36f2a48d8"
  },
@@ -13813,8 +15378,12 @@
   "st": 4
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Haldon": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: grapple and encasement with acid damage over time (1 point every 30 seconds; no strike)",
   "page": "52",
+  "repair": {
+   "sha256": "b00fe6539be9e9d4314846be5918f5e71cd6ff039e2f6dfeb4d8678767a153df",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 51"
+  },
   "sha256": "9faf2b897fa903b437c2f745fd82be894292ac1b24687ab3e68bae34b2b7878d"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Harpooner": {
@@ -13979,7 +15548,7 @@
   "st": 2
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Hyperactivator": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage (Damage is *: an internal parasite)",
   "page": "75",
   "sha256": "bed2fda0a0fd7f9dfe398da8c02eba4042e233e76bbeb2341a00447090e9b408"
  },
@@ -14076,19 +15645,63 @@
   "st": 100
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Invader Swarm": {
-  "gap": "source: ht, hp not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 5,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 0,
+  "dr": 30,
+  "dx": 14,
+  "hp": 120,
+  "hp_from": "printed hit points",
+  "ht": 20,
+  "iq": 6,
+  "move": 16,
   "page": "88",
-  "sha256": "3a00fe0ca65d0bbf73bddbcbdfdeaa23e697d1299930b70375e42c6bb47fe1e3"
+  "pd": 6,
+  "reach": "C, 1-6",
+  "repair": {
+   "sha256": "bb7af1f9891472627c3a43dc62d3877fa074d076d6a3fcb84a9f75abcd2753cb",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 87"
+  },
+  "sha256": "3a00fe0ca65d0bbf73bddbcbdfdeaa23e697d1299930b70375e42c6bb47fe1e3",
+  "st": 80
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Jammer": {
-  "gap": "source: dodge, damage not legible in the stat block (OCR)",
+  "gap": "source: no damage (Damage is *: it jams transmissions)",
   "page": "88",
   "sha256": "d2135458a000bbcae9544849d617f960ec419633c69f1ed42e8800b6cb39a9ee"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Jewel Lizard": {
-  "gap": "source: ht, hp not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -4,
+    "dice": 1,
+    "type": null
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 0,
+  "dx": 14,
+  "hp": 6,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 3,
+  "move": 5,
   "page": "60",
-  "sha256": "d77391513d35b54c31a45ff803fceb571b375ca7f7b2dbfd003513a2854424c9"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "7c967403a32b52046f073f21908e3e94dd47a40e4e4240ece43221e01cf61ee1",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 59"
+  },
+  "sha256": "d77391513d35b54c31a45ff803fceb571b375ca7f7b2dbfd003513a2854424c9",
+  "st": 3
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Kalithex": {
   "attacks": [
@@ -14114,9 +15727,36 @@
   "st": 50
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Korreath": {
-  "gap": "source: ht, hp, damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 1,
+    "type": "cut"
+   },
+   {
+    "adds": -1,
+    "dice": 1,
+    "type": "burn"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 8,
+  "dr": 4,
+  "dx": 15,
+  "hp": 20,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 3,
+  "move": 25,
   "page": "61",
-  "sha256": "4bcb68b0fbe4f955b2dbcf6e2d53ce6bb30fe4815ae340e35fb04f4262efa33a"
+  "pd": 4,
+  "reach": "C, 1",
+  "repair": {
+   "sha256": "d6a48a1805abfa9d078a3b09693048e537043c05ad039cc234b6e8a646d5b513",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 60"
+  },
+  "sha256": "4bcb68b0fbe4f955b2dbcf6e2d53ce6bb30fe4815ae340e35fb04f4262efa33a",
+  "st": 10
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Laser Eel": {
   "attacks": [
@@ -14188,9 +15828,31 @@
   "st": 13
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Leper Bug": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 0,
+    "type": null
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 1,
+  "dx": 12,
+  "hp": 2,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 2,
+  "move": 3,
   "page": "94",
-  "sha256": "d22447576ceda17682e6348cd525e8a6a21ccca50bc91d480d1969b1755cf735"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "82ab29c69603e2640dd5feeccd82ddcf51fd8542b19e3207ac20fe386cfba7d0",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 93"
+  },
+  "sha256": "d22447576ceda17682e6348cd525e8a6a21ccca50bc91d480d1969b1755cf735",
+  "st": 1
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Leviathan": {
   "attacks": [
@@ -14216,7 +15878,7 @@
   "st": 1000
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Light Mine": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage (Damage is *: a blinding flash, HT roll)",
   "page": "82",
   "sha256": "b994dd6a61d7d77125413156ca6220812b2daa3eb52b7e0562ece19c9562d3cb"
  },
@@ -14313,7 +15975,7 @@
   "st": 6
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Mansion Tree": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; a tree)",
   "page": "53",
   "sha256": "fe757b961e850adf79884c29090070099f4ebf89040669dc3edcf9d1b57fd69a"
  },
@@ -14364,7 +16026,7 @@
   "st": 16
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Miasma": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage (Damage is *: an odor, HT roll each turn or collapse)",
   "page": "69",
   "sha256": "5aab8abc3126484fbc48cdc73df376f0673a4dfd68f3165b81671d7da6ffaa9c"
  },
@@ -14553,7 +16215,7 @@
   "st": 3
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Na'sing": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (Damage is printed as 0)",
   "page": "89",
   "sha256": "b8a67392e7d79750113ea4ed8ba4ac50bb12ab2b07912d62785d7b14efecabd3"
  },
@@ -14650,7 +16312,7 @@
   "st": 4
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Ore Grabber": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage (Damage is *: it grabs metal objects)",
   "page": "83",
   "sha256": "00806debfdf100f673a3c371553e93d101c558b75fd89b9ef19c16f9dbd2fbfa"
  },
@@ -14724,17 +16386,21 @@
   "st": 4
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Phase Ape": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage figure (it teleports attackers away; the fall is given no value)",
   "page": "54",
   "sha256": "b66902e16d4795da24dc66295eba0f864c4432b01227364008367696ea9c3013"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Phlebotomouse": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: blood drain over time on a sleeping victim (1 point every 2 seconds; no strike)",
   "page": "45",
+  "repair": {
+   "sha256": "832cb1d4debe9485b57ad436072aca9ec7aa900d522f7c98018a172728db6a32",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 44"
+  },
   "sha256": "ce8f7cc02c73f1f4be156d049e41005c22cd8c67c2a755b8f2097f8cb630fd9c"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Pining Pigeon": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage)",
   "page": "37",
   "sha256": "20ce4c47f5801b4c526bed8fce39cf7cd45665b82aeddc1f003918e81a632d10"
  },
@@ -14808,8 +16474,12 @@
   "st": 7
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Popper": {
-  "gap": "source: ht, hp, damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: poison (HT roll against damage over time): a toxin spray (1d-1 HT on a failed HT roll); no strike",
   "page": "70",
+  "repair": {
+   "sha256": "394541fbe26b754e4a387b295cfdb78e9cba734df83997b0c8fa7c5d56c0b701",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 69"
+  },
   "sha256": "b440952b6ca0b425d91cca722fca354ac38283f9f56005675a92c3eba873afea"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Porolimot": {
@@ -14859,9 +16529,36 @@
   "st": 13
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Pressure-Scorp (Adult)": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -2,
+    "dice": 4,
+    "type": "cr"
+   },
+   {
+    "adds": 0,
+    "dice": 4,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 7,
+  "dr": 15,
+  "dx": 12,
+  "hp": 65,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 3,
+  "move": 15,
   "page": "28",
-  "sha256": "9aac32d687a3c84bdb2c65f663cddf648ff54ca666adb1cfc1617c859605ae27"
+  "pd": 6,
+  "reach": "1-4",
+  "repair": {
+   "sha256": "f7f02fb172d2d4cceef5fd9a8058fc6dd30e3ee6f9c576ed56476ded2c324ddb",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 27"
+  },
+  "sha256": "9aac32d687a3c84bdb2c65f663cddf648ff54ca666adb1cfc1617c859605ae27",
+  "st": 120
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Pressure-Scorp (Hatchling)": {
   "attacks": [
@@ -14938,7 +16635,7 @@
   "st": 3
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Psider": {
-  "gap": "source: ht, hp, damage not legible in the stat block (OCR)",
+  "gap": "source: the bite's own damage is not printed (a paralytic venom follows it)",
   "page": "83",
   "sha256": "a6334652c0919fefd7339c8aa529ca497d75675a3ad1ecd974417c01125f8762"
  },
@@ -15196,7 +16893,7 @@
   "st": 25
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Rock Dropper": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage figure (it drops stones; their damage is not printed)",
   "page": "63",
   "sha256": "d35254f75f4c9239cf04100934d7c994cc7cfbaa72b0e4067febd3a3f3b36af7"
  },
@@ -15247,7 +16944,7 @@
   "st": 12
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Romantic Tree": {
-  "gap": "source: ht, hp, damage not legible in the stat block (OCR)",
+  "gap": "source: no damage (Damage is *: it grabs and holds and never harms the victim)",
   "page": "46",
   "sha256": "fe4c27414f3908b3a57c42bf7a6ac6fab0176db63961d9edd76cab94bf626f89"
  },
@@ -15306,17 +17003,39 @@
   "st": 13
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Sandwich": {
-  "gap": "source: dodge, damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)",
   "page": "29",
   "sha256": "de047724e804d01a77787ac063b5c0c6bd52fba9485fe93074e7dfd751ac0861"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Savant Bird": {
-  "gap": "source: ht, hp not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -4,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 0,
+  "dx": 12,
+  "hp": 6,
+  "hp_from": "printed hit points",
+  "ht": 11,
+  "iq": 3,
+  "move": 11,
   "page": "37",
-  "sha256": "b3e90bc816e5daf48f3cf04857551748455436b396e02222081ee0cfe2e1c007"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "9498b32476e51436c49ebfe1a646f34a531ce21032d76adfc9c6a3779e25916b",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 36"
+  },
+  "sha256": "b3e90bc816e5daf48f3cf04857551748455436b396e02222081ee0cfe2e1c007",
+  "st": 4
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Screenmouse": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (Damage is printed as 0)",
   "page": "71",
   "sha256": "284a0a36b68337313ed97b3e789ea3c55b2aa3873f9349463d1673a5cd6b49db"
  },
@@ -15436,14 +17155,41 @@
   "st": 5
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Siryn Toad": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage (Damage is *: a song that puts hearers to sleep)",
   "page": "57",
   "sha256": "679528e2006ccb01aca7430454efa5dcd0be4adb79bc4c730d20ab6c56c9d547"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Sith": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "cr"
+   },
+   {
+    "adds": 2,
+    "dice": 1,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 5,
+  "dr": 3,
+  "dx": 11,
+  "hp": 20,
+  "hp_from": "printed hit points",
+  "ht": 14,
+  "iq": 3,
+  "move": 6,
   "page": "71",
-  "sha256": "ee725c1debf48d82761881e2b94bc8ffabe72410b10c57b0df26095454bdc8d7"
+  "pd": 2,
+  "reach": "C",
+  "repair": {
+   "sha256": "f9832489294d5b66af7d85dc79be7d5d95e555eabfc0478920ac12722dac2aa9",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 70"
+  },
+  "sha256": "ee725c1debf48d82761881e2b94bc8ffabe72410b10c57b0df26095454bdc8d7",
+  "st": 30
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Slasher Fish": {
   "attacks": [
@@ -15469,8 +17215,12 @@
   "st": 2
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Sleepy Willow": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: blood drain over time on a sleeping victim (1d+2 a minute; no strike)",
   "page": "47",
+  "repair": {
+   "sha256": "d950131b72f831a62890c34ec3f64929bdb765e89397330f9e1fb7b63b24ad5c",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 46"
+  },
   "sha256": "03615f7d652f705518cabb9572ab014ed37af25e18bdbde9a00459b3614afc3f"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Slicer Snake": {
@@ -15543,19 +17293,63 @@
   "st": 14
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Smother Frond": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: grapple and suffocation (no damage dice; digestion by the hour)",
   "page": "101",
   "sha256": "4b0be43aafeef35e38c77288f91e6d839af40d6ecead93b1cc05a6aca7f38867"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Snagger": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "thrust-1 at ST 15 (Basic Set damage table)",
+  "dodge": 0,
+  "dr": 1,
+  "dx": 12,
+  "hp": 20,
+  "hp_from": "printed hit points",
+  "ht": 12,
+  "iq": 3,
+  "move": 0,
   "page": "47",
-  "sha256": "b2d249ac94362c093ffc7e07e94a76767823653badab6812544ee299e3d05d25"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "31bf094cd7af0438fc29cce3203337d8c8a6298298738989f372a37fbfb06cf3",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 46"
+  },
+  "sha256": "b2d249ac94362c093ffc7e07e94a76767823653badab6812544ee299e3d05d25",
+  "st": 15
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Snail House": {
-  "gap": "source: pd, dr not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 3,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 0,
+  "dr": 12,
+  "dx": 2,
+  "hp": 120,
+  "hp_from": "printed hit points",
+  "ht": 10,
+  "iq": 2,
+  "move": 3,
   "page": "38",
-  "sha256": "ae33956ac803de761b56b6ae4d1c1f364a940ed811e245cbcf52fab1dbedcc49"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "21ee307a72f5fbc2477c3dfff61bbb8fba5fe677b9ea847d19a59926bcaedfb0",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 37"
+  },
+  "sha256": "ae33956ac803de761b56b6ae4d1c1f364a940ed811e245cbcf52fab1dbedcc49",
+  "st": 100
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Snatcher Bird": {
   "attacks": [
@@ -15604,8 +17398,12 @@
   "st": 11
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Snow Snake": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "needs primitive: poison (HT roll against damage over time): venom only (3d on a failed HT-6 roll), the bite has no damage of its own",
   "page": "23",
+  "repair": {
+   "sha256": "91a62b60a2eb8e8327799f5fd676b236c0c3f30d2a28f8b7d6efd0bb605a6dd8",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 22"
+  },
   "sha256": "a061ac66ea07e9ca1d96c63300e29d980390adce42e1dfd4cb1dfd2a04a84a68"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Snowshoe Beast": {
@@ -15632,12 +17430,12 @@
   "st": 22
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Solar Dome": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)",
   "page": "101",
   "sha256": "b5955f014754a36a7889780d52ab9fc644a54a5a322cb6313e61f9ea9615ed3c"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Spectre": {
-  "gap": "source: dodge, damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)",
   "page": "89",
   "sha256": "aa009599f6c6da1acbb6567705b0f228fce8ec6708625b767b7162f6c5c22be9"
  },
@@ -15734,7 +17532,7 @@
   "st": 5
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Spritzer": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage (Damage is *: a musk spray, no other attack)",
   "page": "57",
   "sha256": "a9edd593804b83586500f4985fff24e5b9f39e7431e7e2b7b5975bd6a2a82f1d"
  },
@@ -15785,14 +17583,58 @@
   "st": 45
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Star Dragon": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 2,
+    "type": "cr"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 15,
+  "dr": 0,
+  "dx": 30,
+  "hp": 40,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 6,
+  "move": null,
   "page": "90",
-  "sha256": "dcfa6e61fb5b214eda8389146471d75801d176e9a5c6d686fcc6c498df1ac069"
+  "pd": 6,
+  "reach": "C",
+  "repair": {
+   "sha256": "a162e5cc1585e4bcc02502aa1ffe11e34fc1680453784684cfea06c5910af5b5",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 89"
+  },
+  "sha256": "dcfa6e61fb5b214eda8389146471d75801d176e9a5c6d686fcc6c498df1ac069",
+  "st": 60
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Stickler": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -3,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 4,
+  "dr": 1,
+  "dx": 13,
+  "hp": 10,
+  "hp_from": "HT (3e: hit points equal HT)",
+  "ht": 10,
+  "iq": 3,
+  "move": 8,
   "page": "16",
-  "sha256": "8600d5d6ea9228ff09e007282d9409b3aae89c756f9cb134c179e0dcc9326f20"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "0b02b9f04e94204a09556aea7c472970877505c847958d634b7cfb5c7977acf6",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 15"
+  },
+  "sha256": "8600d5d6ea9228ff09e007282d9409b3aae89c756f9cb134c179e0dcc9326f20",
+  "st": 4
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Stilter": {
   "attacks": [
@@ -15864,9 +17706,31 @@
   "st": 55
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Subsider": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 2,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 0,
+  "dr": 10,
+  "dx": 6,
+  "hp": 30,
+  "hp_from": "printed hit points",
+  "ht": 17,
+  "iq": 4,
+  "move": 3,
   "page": "84",
-  "sha256": "a3a68bc6d8cdd34b933b527d00cb5987bc9fbd4207eb92158c750157e3087344"
+  "pd": 6,
+  "reach": "C",
+  "repair": {
+   "sha256": "3eaa22376b10cae32383370238923d3c9b490882bf3f0514cae0023af1ff983b",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 83"
+  },
+  "sha256": "a3a68bc6d8cdd34b933b527d00cb5987bc9fbd4207eb92158c750157e3087344",
+  "st": 35
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Sword-Billed Razorwing": {
   "attacks": [
@@ -15961,7 +17825,7 @@
   "st": 28
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Tootle Bird": {
-  "gap": "source: ht, hp, damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage; harmless)",
   "page": "78",
   "sha256": "d974043527bd7c42586260430f58ae4ec01fdecc8eac15d684115b7e72a53a4b"
  },
@@ -16035,9 +17899,36 @@
   "st": 16
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Tunnel Maker": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 1,
+    "type": "cr"
+   },
+   {
+    "adds": 0,
+    "dice": 6,
+    "type": "burn"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 4,
+  "dr": 10,
+  "dx": 6,
+  "hp": 25,
+  "hp_from": "printed hit points",
+  "ht": 15,
+  "iq": 8,
+  "move": 6,
   "page": "84",
-  "sha256": "f8ce13da414a1aa5f5b5de8082f879723909795960a8973ad45f1be0e22fafce"
+  "pd": 4,
+  "reach": "C, 1-2",
+  "repair": {
+   "sha256": "d343fac658a1925100fb5cc1cb1dfdb2b169b629fd5dcff3fa3d062ee82fd3da",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 83"
+  },
+  "sha256": "f8ce13da414a1aa5f5b5de8082f879723909795960a8973ad45f1be0e22fafce",
+  "st": 19
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Tupec": {
   "attacks": [
@@ -16109,7 +18000,7 @@
   "st": 5
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Vacuum Cetacean": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "gap": "source: no damage figure (Damage is *: it crushes and rams craft)",
   "page": "90",
   "sha256": "583801697b9307c075b181a0a9d7f8ec5eaa0f520562562b4f446711e55c594b"
  },
@@ -16160,12 +18051,12 @@
   "st": 13
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Vortex": {
-  "gap": "source: dx, pd, dr, damage not legible in the stat block (OCR)",
+  "gap": "source: no DX printed (a dash); its damage is acid each turn to a swallowed victim",
   "page": "11",
   "sha256": "26f13d7c3ad8dfb6886b46b413a77f0ead21cf44589dae036e0caec5f377d0c0"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Wake Rider": {
-  "gap": "source: dodge, damage not legible in the stat block (OCR)",
+  "gap": "source: no attack (the block prints a dash for Damage)",
   "page": "91",
   "sha256": "4208101b1416cc3e1cc2df4a6b2332af293736dd6aac94eff84ae46664d0f9fe"
  },
@@ -16285,9 +18176,31 @@
   "st": 8
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Warp Hound": {
-  "gap": "source: dodge, pd, dr not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 12,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 8,
+  "dr": 400,
+  "dx": 17,
+  "hp": 400,
+  "hp_from": "printed hit points",
+  "ht": 18,
+  "iq": 5,
+  "move": null,
   "page": "91",
-  "sha256": "44c2ff75ffd77076731d71d53c4bca592e2a8a0c715ab79692e9a8f00bc9d129"
+  "pd": 6,
+  "reach": "C, 1-30",
+  "repair": {
+   "sha256": "a18251bf63effd034060b0b3fb602fef091ddb61816ab5ba3d9a77f13d0f87a8",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 90"
+  },
+  "sha256": "44c2ff75ffd77076731d71d53c4bca592e2a8a0c715ab79692e9a8f00bc9d129",
+  "st": 200
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Water Cat": {
   "attacks": [
@@ -16359,9 +18272,31 @@
   "st": 4
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Wing Mouth": {
-  "gap": "source: damage not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 1,
+    "dice": 0,
+    "type": null
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 6,
+  "dr": 0,
+  "dx": 13,
+  "hp": 5,
+  "hp_from": "printed hit points",
+  "ht": 13,
+  "iq": 4,
+  "move": 12,
   "page": "24",
-  "sha256": "3ce48ded085fc5a96f102858e7f78ed8fbeb99f997db27594189187ed049a55d"
+  "pd": 0,
+  "reach": "C",
+  "repair": {
+   "sha256": "51d5bc7eab9d0188a6cbffd0a3d599affc0601d13d891dcd4cc6b67dd7883ee8",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 23"
+  },
+  "sha256": "3ce48ded085fc5a96f102858e7f78ed8fbeb99f997db27594189187ed049a55d",
+  "st": 1
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Wing Wyrm": {
   "attacks": [
@@ -16410,9 +18345,31 @@
   "st": 6
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Wogroach": {
-  "gap": "source: dodge not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": -3,
+    "dice": 1,
+    "type": "cut"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 8,
+  "dr": 1,
+  "dx": 10,
+  "hp": 8,
+  "hp_from": "printed hit points",
+  "ht": 18,
+  "iq": 5,
+  "move": 9,
   "page": "72",
-  "sha256": "4f9b22ef3b94cda1a215f193e957f96b07d9ffcc483f09fdfff55dde95d84c34"
+  "pd": 1,
+  "reach": "C",
+  "repair": {
+   "sha256": "918cf02afa018a29b3d8033880b176a4fde078de0549857935cec1842cc4461a",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 71"
+  },
+  "sha256": "4f9b22ef3b94cda1a215f193e957f96b07d9ffcc483f09fdfff55dde95d84c34",
+  "st": 2
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Wood Nymph": {
   "attacks": [
@@ -16461,14 +18418,36 @@
   "st": 125
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Wrong Way": {
-  "gap": "source: ht, hp, damage not legible in the stat block (OCR)",
+  "gap": "source: no damage (Damage is *: a psionic defence that reverses left and right)",
   "page": "64",
   "sha256": "3f6bd1262a598a275d04e4b314e1fa0ddf8e41c67c9409cf1f6f80114ff80fa8"
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Xyke": {
-  "gap": "source: ht, hp not legible in the stat block (OCR)",
+  "attacks": [
+   {
+    "adds": 0,
+    "dice": 1,
+    "type": "imp"
+   }
+  ],
+  "damage_from": "stat block",
+  "dodge": 8,
+  "dr": 2,
+  "dx": 16,
+  "hp": 21,
+  "hp_from": "printed hit points",
+  "ht": 11,
+  "iq": 4,
+  "move": 8,
   "page": "79",
-  "sha256": "563feb9385f9d52201dbfe16df69f5c318bd704cae9f37154cda13e3af99a2f5"
+  "pd": 3,
+  "reach": "C",
+  "repair": {
+   "sha256": "9321416210c9904b77a7f96b70e5c5fda7ad2912f34b134b3b1098f1494f58bd",
+   "source": "hand correction: stat block read from the page image, GURPS/GURPS 3E/gurps 3e - space bestiary.pdf pdf index 78"
+  },
+  "sha256": "563feb9385f9d52201dbfe16df69f5c318bd704cae9f37154cda13e3af99a2f5",
+  "st": 19
  },
  "gurps3e_creature|GURPS Space Bestiary (3e)|Zymurgicanth": {
   "attacks": [
