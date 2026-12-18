@@ -23399,14 +23399,13 @@
    "notes": [
     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
     "tier 3 by the WFB calibration anchors",
+    "profile BS: the book prints '-' (no value); the neutral value is used",
+    "profile Ld: the book prints '-' (no value); the neutral value is used",
     "no worn armour: the Daemons of Chaos army list gives armour to no model but the Bloodthirster and Skarbrand",
     "ward save 5+",
     "Daemon of Khorne interpreted as +1 Strength in the opening round (the charge); its Hatred of Daemons of Slaanesh needs a foe the engine does not identify"
    ],
-   "omitted": [
-    "profile BS unreadable: neutral value used",
-    "profile Ld unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Charge",
     "Hand Weapon (3 attacks)",
@@ -25285,13 +25284,12 @@
     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
     "tier 4 by the WFB calibration anchors",
     "special rules from the model's entry at line 3929 of the book's text",
+    "profile M: the book prints '-' (no value); the neutral value is used",
     "no worn armour: the Daemons of Chaos army list gives armour to no model but the Bloodthirster and Skarbrand",
     "ward save 5+",
     "Daemon of Nurgle (-1 to hit it in close combat) interpreted as +3 AC, one D6 step on a d20"
    ],
-   "omitted": [
-    "profile M unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Hand Weapon (3 attacks)",
     "Hand Weapon",
@@ -30972,13 +30970,12 @@
    "notes": [
     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
     "tier 6 by the WFB calibration anchors",
+    "profile M: the book prints '-' (no value); the neutral value is used",
     "no worn armour: the Daemons of Chaos army list gives armour to no model but the Bloodthirster and Skarbrand",
     "ward save 5+",
     "Daemon of Tzeentch (re-roll ward saves of 1) interpreted as DR 6 for its 5+ ward: 7/18 of wounds stopped, between the 5+ and 4+ rows"
    ],
-   "omitted": [
-    "profile M unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Hand Weapon (2 attacks)",
     "Hand Weapon"
@@ -46294,9 +46291,7 @@
     "equipment from the army list entry at line 7393 of the book's text",
     "armour save 2+ (heavy armour, shield, barding, mounted +1): AC +10"
    ],
-   "omitted": [
-    "profile M unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Hand Weapon (3 attacks)",
     "Hand Weapon"
@@ -46838,9 +46833,7 @@
     "equipment from the army list entry at line 6766 of the book's text",
     "no worn armour: its army list entry gives it none"
    ],
-   "omitted": [
-    "profile M unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Hand Weapon"
    ],
@@ -48131,9 +48124,7 @@
     "equipment from the army list entry at line 7184 of the book's text",
     "armour save 5+ (light armour, shield): AC +4"
    ],
-   "omitted": [
-    "profile M unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Hand Weapon"
    ],
@@ -48341,7 +48332,7 @@
   "actor": {
    "fly": 60,
    "regeneration": 10,
-   "speed": 30
+   "speed": 40
   },
   "fighter": "terrorgheist-whfb",
   "omitted": {},
@@ -48605,9 +48596,7 @@
     "Large Target: too large for a Killing Blow or a Stomp; it claims no cover, and the engine gives none",
     "Regeneration interpreted as fast healing by tier at the start of its turn, none on a turn after fire damage"
    ],
-   "omitted": [
-    "profile M unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Hand Weapon (4 attacks)",
     "Hand Weapon",
@@ -49457,9 +49446,7 @@
     "no worn armour: its army list entry gives it none",
     "Stomp: one automatic hit at its Strength after its attacks, against infantry, war beasts and swarms"
    ],
-   "omitted": [
-    "profile BS unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
     "Hand Weapon (4 attacks)",
     "Hand Weapon"

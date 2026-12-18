@@ -1504,16 +1504,22 @@ def tabletop_card(row, system, equipment=None):
     breath = re.search(r"Strength (\d+) Breath Weapon", flat)
     if not breath and hand.get("breath"):
         breath = [None, str(hand["breath"][0])]
-    extra = {}
+    extra, dashed = {}, []
     for k in ("M", "BS", "I", "Ld"):
-        m = CLEAN.match(p.get(k, "") or "")
+        v = (p.get(k, "") or "").strip()
+        if v == "-":
+            dashed.append(k)  # the book prints no value: a crew, rider or mount's line
+        # "-4": the scan read the table's rule as a dash (no WFB value is negative).
+        m = CLEAN.match(re.sub(r"^-(?=\d)", "", v))
         extra[k] = int(m[1]) if m else None
     if extra["M"] is None and rules.get("random movement"):
         spec = wfb_dice(rules["random movement"])
         if spec and spec[1]:
             extra["M"] = (spec[0] * (spec[1] + 1) + 1) // 2 + spec[2]
     for k in ("M", "BS", "I", "Ld"):
-        if extra[k] is None:
+        if extra[k] is None and k in dashed:
+            notes.append(f"profile {k}: the book prints '-' (no value); the neutral value is used")
+        elif extra[k] is None:
             omitted.append(f"profile {k} unreadable: neutral value used")
     attacks = vals["A"]
     frenzy = "frenzy" in rules
