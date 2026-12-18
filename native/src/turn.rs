@@ -289,6 +289,8 @@ const CARD_KEYS: &[&str] = &[
     "noncombat",
     // abilities.D100_TEST: Fate (or Infamy) points that re-roll failed tests.
     "fate",
+    // abilities VULNERABLE and REGENERATION_BYPASS (Turn.typed).
+    "vulnerable", "regeneration_bypass",
 ];
 const UNIT_KEYS: &[&str] = &[
     "weapon_boon",
@@ -349,6 +351,8 @@ const UNIT_KEYS: &[&str] = &[
     // abilities RETEST: failed tests the tester rolls again each turn.
     "cleave_used",
     "miss_reroll_used",
+    // abilities REGENERATION_BYPASS: the listed kinds that hurt since the last turn.
+    "hurt_kinds",
     "retests",
 ];
 const NATIVE_KEYS: [&str; 25] = [
@@ -386,6 +390,8 @@ const PROFILE_KEYS: &[&str] = &[
     "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "precision_when", "primary",
     "requires_limb", "riders", "crit_riders", "aligned_dice", "extra_dice", "scale", "paid_slot", "on_hit", "once", "deflectable",
     "only", "except", "by_type", "spell", "drain_temp_hp",
+    // abilities KILLING_BLOW and ARMOUR_PIERCING.
+    "killing_blow", "armour_piercing",
     "op",
     "accuracy",
     "dice",
@@ -452,6 +458,8 @@ const MOD_STATS: &[&str] = &[
     "sealed_toxin_disease_ht", "olfactory_fright_will",
     "night_visual_percentile", "photon_flash_immune",
     "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage", "reroll_miss_per_round",
+    // abilities.MODS REROLL_MISSES.
+    "reroll_misses", "reroll_misses_faster",
     // abilities.MODS SR_MOD and TEMP_HP: spell resistance and temporary hit points.
     "sr", "temp_hp",
     // abilities.MODS DR_BYPASS: the wielder's enhancement against DR.
@@ -3848,6 +3856,11 @@ impl Turn {
             {
                 return unsupported(format!("ranged profile numbers on {name}"));
             }
+            if !e.get("killing_blow").map_or(true, |k| k == &json!(true) || k == &json!("heroic"))
+                || !e.get("armour_piercing").map_or(true, |n| n.as_u64().is_some_and(|n| n >= 1))
+            {
+                return unsupported(format!("killing blow or armour piercing on {name}"));
+            }
             if let Some(k) = e.keys().find(|k| !PROFILE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("profile key {k} on {name}"));
             }
@@ -4229,6 +4242,9 @@ impl Turn {
         }
         if u.get("miss_reroll_used").is_some_and(|c| c != &json!(true)) {
             return unsupported("miss reroll flag");
+        }
+        if !u.get("hurt_kinds").map_or(true, |k| k.as_array().is_some_and(|k| k.iter().all(Value::is_string))) {
+            return unsupported("hurt kinds record");
         }
         if !u.get("incoming").map_or(true, |x| x.as_u64().is_some())
             || !["pressure", "saw_idle"].iter().all(|k| u.get(*k).map_or(true, Value::is_boolean))
@@ -5796,11 +5812,18 @@ impl Turn {
         // body's own maximum.
         let regen = self.s["actors"][i].get("regeneration").and_then(Value::as_i64).unwrap_or(0);
         let start = self.s["actors"][i].get("regen_start").and_then(Value::as_i64).unwrap_or(1);
+        // abilities REGENERATION_BYPASS: the kinds that hurt since the last turn.
+        let stopped = self.s["units"][i].as_object_mut().and_then(|u| u.remove("hurt_kinds"));
         if regen != 0 && self.present(i) && self.round >= start {
-            let amount = regen.min(self.ni(i, "max_hp") - self.ni(i, "hp"));
-            let hp = self.ni(i, "hp") + amount;
-            self.set_nat(i, "hp", json!(hp));
-            self.event(json!({"actor": i, "regeneration": amount}));
+            if let Some(kinds) = stopped.filter(|k| k.as_array().is_some_and(|k| !k.is_empty())) {
+                let kinds: Vec<&str> = kinds.as_array().into_iter().flatten().filter_map(Value::as_str).collect();
+                self.event(json!({"actor": i, "regeneration": 0, "stopped": kinds.join(", ")}));
+            } else {
+                let amount = regen.min(self.ni(i, "max_hp") - self.ni(i, "hp"));
+                let hp = self.ni(i, "hp") + amount;
+                self.set_nat(i, "hp", json!(hp));
+                self.event(json!({"actor": i, "regeneration": amount}));
+            }
         }
         // roster.Turn.run: note_scent, then notice and listen.
         let note_scent = plan.remove("note_scent").unwrap_or(json!(false));
@@ -10094,7 +10117,7 @@ impl Turn {
                 if self.mod_sum(j, "sovereignty") != 0 && !matches!(kind, "radiant" | "force" | "divine") {
                     resistance = json!("immune");
                 }
-                value = self.typed(value, &resistance)?;
+                value = self.typed(j, kind, value, &resistance)?;
                 let taken = self.absorb(j, value);
                 let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": taken}))?;
                 self.set_nat(j, "hp", hp);
@@ -11284,7 +11307,17 @@ impl Turn {
             0
         };
         let dex_ac = dex_ac_delta(card, &json!(mods), loses_dodge)?;
-        let ac = base + self.mod_sum(j, "ac") + dex_ac + dodge_bonus - denied + prone;
+        let mut ac = base + self.mod_sum(j, "ac") + dex_ac + dodge_bonus - denied + prone;
+        if let Some(pierce) = e.get("armour_piercing").and_then(Value::as_i64) {
+            // abilities ARMOUR_PIERCING: off the target's armour, never its touch AC.
+            if e.get("touch") != Some(&json!(true)) {
+                let whole = card.get("ac").and_then(Value::as_i64).unwrap_or(0);
+                let armour = card.get("armor_bonus").and_then(Value::as_i64).unwrap_or_else(|| {
+                    whole - card.get("touch").and_then(Value::as_i64).unwrap_or(whole)
+                });
+                ac -= pierce.min(armour).max(0);
+            }
+        }
         let old_window = std::mem::replace(&mut self.window, Map::new());
         let dex_denied = self.dex_denied(j, loses_dodge);
         self.window.insert("ac".into(), json!(ac));
@@ -11411,12 +11444,18 @@ impl Turn {
             }
         };
         let mut would_hit = roll_would_hit(raw);
-        if !would_hit
-            && !ranged
-            && self.mod_sum(i, "reroll_miss_per_round") > 0
-            && self.s["units"][i].get("miss_reroll_used") != Some(&json!(true))
-        {
-            self.s["units"][i]["miss_reroll_used"] = json!(true);
+        let once = self.mod_sum(i, "reroll_miss_per_round") > 0
+            && self.s["units"][i].get("miss_reroll_used") != Some(&json!(true));
+        // abilities.Turn.rerolls_misses (REROLL_MISSES).
+        let every = self.mod_sum(i, "reroll_misses") > 0
+            || (self.mod_sum(i, "reroll_misses_faster") > 0
+                && self.mod_sum(j, "reroll_misses_faster") <= 0
+                && self.sheets[i]["card"]["initiative"].as_i64().unwrap_or(0)
+                    >= self.sheets[j]["card"]["initiative"].as_i64().unwrap_or(0));
+        if !would_hit && !ranged && (once || every) {
+            if once {
+                self.s["units"][i]["miss_reroll_used"] = json!(true);
+            }
             let reroll = self.die(20)?;
             self.event(json!({"actor": i, "reroll_miss": true, "old_d20": raw, "d20": reroll}));
             raw = reroll;
@@ -11837,7 +11876,7 @@ impl Turn {
                 } else {
                     self.resistance(j, kind)
                 };
-                let applied = self.typed(packet, &resistance)?;
+                let applied = self.typed(j, kind, packet, &resistance)?;
                 x.insert("base_packet".into(), json!({"kind": kind, "raw": packet, "applied": applied}));
                 packet = applied;
             } else if e.get("cutting_wound") == Some(&json!(true)) {
@@ -11913,7 +11952,7 @@ impl Turn {
                     if self.mod_sum(j, "sovereignty") != 0 && !matches!(kind.as_str(), "radiant" | "force" | "divine") {
                         resistance = json!("immune");
                     }
-                    let applied = self.typed(raw, &resistance)?;
+                    let applied = self.typed(j, &kind, raw, &resistance)?;
                     let mut rider = json!({"kind": kind, "raw": raw, "applied": applied});
                     if part.get("critical") == Some(&json!(true)) {
                         rider["critical"] = json!(true);
@@ -12046,6 +12085,23 @@ impl Turn {
         if boon_hit == Some("max_hp_loss") {
             let damage = x["damage_dealt"].as_i64().unwrap_or(0) + fury_damage;
             self.necrotic_boon_maximum(j, damage, &mut x);
+        }
+        if let Some(blow) = e.get("killing_blow").filter(|b| crate::turn::truthy(b)) {
+            // abilities KILLING_BLOW: a confirmed natural 20 that deals damage slays.
+            let spared = blow != &json!("heroic")
+                && self.sheets[j]["card"].get("effect_immunities").and_then(Value::as_array)
+                    .is_some_and(|tags| tags.contains(&json!("killing_blow")));
+            if !ranged
+                && x.get("d20_raw") == Some(&json!(20))
+                && x.get("confirmed_crit") == Some(&json!(true))
+                && x.get("damage_dealt").and_then(Value::as_i64).unwrap_or(0) > 0
+                && self.ni(j, "hp") > 0
+                && !spared
+            {
+                self.set_nat(j, "hp", json!(0));
+                x.insert("killing_blow".into(), json!(true));
+                x.insert("target_hp_after".into(), json!(0));
+            }
         }
         let hp_lost = hp_before - self.ni(j, "hp");
         self.survive(j)?;
@@ -12288,7 +12344,30 @@ impl Turn {
     }
 
     /// fused_round.typed_damage: flat reduction before halving. Immunity blocks the packet.
-    fn typed(&mut self, raw: i64, resistance: &Value) -> R<i64> {
+    fn typed(&mut self, j: usize, kind: &str, raw: i64, resistance: &Value) -> R<i64> {
+        let mut applied = self.typed_damage(raw, resistance)?;
+        // abilities.Turn.typed: VULNERABLE doubles, REGENERATION_BYPASS notes the kind.
+        let listed = |card: &Value, key: &str| {
+            card.get(key).and_then(Value::as_array).is_some_and(|l| l.iter().any(|k| k.as_str() == Some(kind)))
+        };
+        if listed(&self.sheets[j]["card"], "vulnerable") {
+            applied *= 2;
+        }
+        if applied > 0 && listed(&self.sheets[j]["card"], "regeneration_bypass") {
+            let u = &mut self.s["units"][j];
+            if u.get("hurt_kinds").is_none() {
+                u["hurt_kinds"] = json!([]);
+            }
+            if let Some(kinds) = u["hurt_kinds"].as_array_mut() {
+                if !kinds.iter().any(|k| k.as_str() == Some(kind)) {
+                    kinds.push(json!(kind));
+                }
+            }
+        }
+        Ok(applied)
+    }
+
+    fn typed_damage(&mut self, raw: i64, resistance: &Value) -> R<i64> {
         let immune = resistance == &json!("immune");
         let half = resistance["half"] == json!(true);
         let r = if half { resistance["flat"].as_i64().unwrap_or(0) } else { resistance.as_i64().unwrap_or(0) };

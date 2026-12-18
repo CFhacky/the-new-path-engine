@@ -574,10 +574,18 @@ class KernelParity(unittest.TestCase):
         """Every ability of every converted creature against the control
         hobgoblin, for two seeds."""
         hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+        # MM hobgoblin scores: a poison damages a score the target must have.
+        hob["card"]["attributes"] = dict(str=13, dex=13, con=14, int=10, wis=9, cha=8)
+        hob["card"]["hd"] = 1
         turns = Counter()
         for key, _ in converted("creature"):
             report, actor = c.creature_report(key)
-            for label in report["card"]["abilities"]:
+            for label, rule in report["card"]["abilities"].items():
+                # Standing rules are in place before the first turn (time
+                # "initial"); Fear and Terror are swift actions.
+                slot = rule.get("time", "main")
+                if slot == "initial":
+                    continue
                 for seed in range(2):
                     with self.subTest(creature=key, ability=label, seed=seed):
                         state = r.start(
@@ -590,7 +598,7 @@ class KernelParity(unittest.TestCase):
                         )
                         state["order"] = [0, 1]
                         state["units"][1]["native"]["hp"] = 200
-                        log = same_turn(self, self.exe, state, {"main": label})
+                        log = same_turn(self, self.exe, state, {slot: label})
                         self.assertTrue(any(e.get("ability") == label for e in log["events"]))
                 turns[key.split("|")[0]] += 1
         self.assertEqual(set(turns), {"ad2e_monster", "whfb_wargame"})

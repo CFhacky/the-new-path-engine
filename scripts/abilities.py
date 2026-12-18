@@ -397,6 +397,9 @@ MODS = {
     "frenzied_no_parry",
     "battle_rage",
     "reroll_miss_per_round",
+    # REROLL_MISSES (note below).
+    "reroll_misses",
+    "reroll_misses_faster",
     # d100 points (D100_TEST): Fate points to spend on re-rolls, and the
     # Insanity and Corruption points a fight hands out.
     "fate",
@@ -500,6 +503,43 @@ MODS = {
 # divides the DR the strike meets, rounded down, minimum 0; a fractional
 # divisor (0.5, 0.2, 0.1) multiplies it by 2, 5 or 10 and treats DR 0 as 1
 # (Basic Set p. B378). No exchange between the two systems.
+# REROLL_MISSES: {op: "mod", stat: "reroll_misses", value: 1} re-rolls each of
+# its holder's missed melee attack rolls once, for the modifier's duration
+# (Warhammer Fantasy Battle 8th edition, Hatred: "re-rolls all misses during
+# the first round of combat"). "reroll_misses_faster" does the same only
+# while the holder's card initiative is the target's or better and the target
+# holds no "reroll_misses_faster" of its own (Always Strikes First: "if the
+# model's Initiative is equal to or higher than his enemy's, he can re-roll
+# failed misses ... fighting an enemy with the same ability ... neither
+# model benefits"). The one re-roll a round of "reroll_miss_per_round" is
+# spent first. Each re-roll is a "reroll_miss" event.
+# KILLING_BLOW: a profile's "killing_blow" (true, or "heroic") slays the
+# target of a melee strike whose attack roll is a natural 20, is confirmed
+# as a critical hit and deals damage: its hit points go to 0 (3.5 vorpal:
+# "upon a roll of natural 20 (followed by a successful roll to confirm the
+# critical hit), the weapon severs the opponent's head"; Warhammer Fantasy
+# Battle 8th edition, Killing Blow: "automatically slays his opponent -
+# regardless of the number of wounds"). A creature immune to critical hits
+# has no critical confirmed against it. A card whose "effect_immunities"
+# list "killing_blow" is too large or too many for it ("only effective
+# against infantry, cavalry and war beasts"); "heroic" ignores that
+# ("works on any creature, regardless of size"). A blow whose damage a ward
+# (DR, temporary hit points) stops entirely slays no one ("if passed, the
+# ward save prevents all damage from the Killing Blow"). The strike event
+# carries "killing_blow": true.
+# ARMOUR_PIERCING: a profile's "armour_piercing": N lowers the AC its strike
+# meets by N, at most the target card's "armor_bonus" (without one, its AC
+# less its touch AC: armour, shield and natural armour): Warhammer Fantasy Battle 8th edition, Armour
+# Piercing, "a further -1 armour save modifier". Not on a touch attack.
+# VULNERABLE: a card's "vulnerable" lists damage kinds whose typed damage
+# it takes doubled, after resistance (Warhammer Fantasy Battle 8th edition,
+# Flammable: "each unsaved wound is doubled"). REGENERATION_BYPASS: a card's
+# "regeneration_bypass" lists damage kinds that stop its actor's
+# regeneration: typed damage of such a kind since its last turn began
+# (the unit's "hurt_kinds") and it regains nothing at the start of its turn
+# (the translator's "Fast healing ... bypassed by fire"; the same book's
+# Regeneration: "if a unit is wounded by a Flaming Attack it loses the
+# Regeneration rule for the remainder of the phase"). Turn.typed.
 # CONCEALMENT_MOD: {op: "mod", stat: "concealment", value: N} gives its holder
 # an N% miss chance (1..100) against every strike, rolled per attack after the
 # hit like any concealment (Blur 20, Displacement 50). Several do not stack:
@@ -1459,6 +1499,8 @@ EXTRA = {
         "overcomes",
         "enhancement",
         "armor_divisor",
+        "killing_blow",
+        "armour_piercing",
     },
     "replace_ac": {"value"},
     "dodge_ac": {"value"},
@@ -2358,7 +2400,7 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
                          "sealed_toxin_disease_ht", "olfactory_fright_will",
                          "night_visual_vision", "night_visual_percentile", "photon_flash_immune",
                          "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage",
-                         "reroll_miss_per_round"):
+                         "reroll_miss_per_round", "reroll_misses", "reroll_misses_faster"):
             integer(e["value"], 1)
         if e["stat"] in ("force_field", "field_overload", "field_ranged_only"):
             require(isinstance(e.get("group"), str) and bool(e["group"].strip()),
@@ -2506,6 +2548,11 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
             integer(e["enhancement"], 0, 10)
         if "aligned_dice" in e:
             validate_aligned_dice(e)
+        if "killing_blow" in e:
+            require(e["killing_blow"] is True or e["killing_blow"] == "heroic",
+                    "invalid killing blow")
+        if "armour_piercing" in e:
+            integer(e["armour_piercing"], 1)
         if "extra_dice" in e:
             validate_extra_dice(e)
         if "armor_divisor" in e:
@@ -3740,6 +3787,19 @@ class Turn:
         flat = max([card] + [m["value"] for m in self.u[j]["mods"] if m["stat"] == "resist." + kind])
         return {"flat": flat, "half": True} if kind in self.c[j].get("half_damage", ()) else flat
 
+    def typed(self, j, kind, raw, resistance):
+        """Typed damage to j after its resistance: doubled for a kind the
+        card is VULNERABLE to, and noted when it stops j's regeneration
+        (REGENERATION_BYPASS)."""
+        applied = f.typed_damage(raw, resistance)
+        if kind in self.c[j].get("vulnerable", ()):
+            applied *= 2
+        if applied > 0 and kind in self.c[j].get("regeneration_bypass", ()):
+            kinds = self.u[j].setdefault("hurt_kinds", [])
+            if kind not in kinds:
+                kinds.append(kind)
+        return applied
+
     def focus_hit_soak(self, i, j, value, effect):
         """Keep AP separate from the target's non-armour DR on a Focus hit."""
         hit = effect["ffg_hit"]
@@ -3954,6 +4014,14 @@ class Turn:
 
     def struck(self, i, j, event, effect):
         """Hook after a strike resolves. The pair engine has no sensing."""
+
+    def rerolls_misses(self, i, j):
+        """REROLL_MISSES: whether i re-rolls a missed melee attack on j."""
+        if self.mod(i, "reroll_misses") > 0:
+            return True
+        return (self.mod(i, "reroll_misses_faster") > 0
+                and self.mod(j, "reroll_misses_faster") <= 0
+                and self.c[i]["initiative"] >= self.c[j]["initiative"])
 
     def declares_unaware(self, observer, attacker):
         """The pair engine has no directional perception declaration."""
@@ -4839,7 +4907,7 @@ class Turn:
                 resistance = 0
             if self.mod(j, "sovereignty") and e["kind"] not in ("radiant", "force", "divine"):
                 resistance = "immune"
-            value = f.typed_damage(value, resistance)
+            value = self.typed(j, e["kind"], value, resistance)
             d.take_packet(self.absorb(j, value))
             self.survive(j)
             if value and j != i:
@@ -5565,6 +5633,10 @@ class Turn:
                 - denied
                 + ((4 if e.get("ranged") else -4) if u.get("prone") else 0)
             )
+            if e.get("armour_piercing") and not e.get("touch"):
+                # ARMOUR_PIERCING: off the target's armour, never its touch AC.
+                ac -= max(0, min(e["armour_piercing"],
+                                 c.get("armor_bonus", c["ac"] - c.get("touch", c["ac"]))))
             focus_penalty = 0
             focus_multiplier = 1
             focus_extra = None
@@ -5645,13 +5717,11 @@ class Turn:
                     return hit
 
                 would_hit = roll_would_hit(x)
-                if (
-                    not would_hit
-                    and not e.get("ranged")
-                    and self.mod(i, "reroll_miss_per_round") > 0
-                    and not self.u[i].get("miss_reroll_used")
-                ):
-                    self.u[i]["miss_reroll_used"] = True
+                once = (self.mod(i, "reroll_miss_per_round") > 0
+                        and not self.u[i].get("miss_reroll_used"))
+                if not would_hit and not e.get("ranged") and (once or self.rerolls_misses(i, j)):
+                    if once:
+                        self.u[i]["miss_reroll_used"] = True
                     reroll = f.roll_d20()
                     self.events.append(dict(actor=i, reroll_miss=True, old_d20=x, d20=reroll))
                     x = reroll
@@ -5820,7 +5890,7 @@ class Turn:
                         resistance = 0
                     if self.mod(j, "sovereignty") and kind not in ("radiant", "force", "divine"):
                         resistance = "immune"
-                    packet = dict(kind=kind, raw=raw, applied=f.typed_damage(raw, resistance))
+                    packet = dict(kind=kind, raw=raw, applied=self.typed(j, kind, raw, resistance))
                     if part.get("critical"):
                         packet["critical"] = True
                     packets.append(packet)
@@ -5987,7 +6057,7 @@ class Turn:
                     resistance = "immune"
                 hooks.base_packet = lambda raw: dict(
                     kind=kind, raw=raw,
-                    applied=f.typed_damage(raw, resistance),
+                    applied=self.typed(j, kind, raw, resistance),
                 )
                 hooks.immune_base = False
             elif e.get("cutting_wound"):
@@ -6068,6 +6138,20 @@ class Turn:
             boon_hit = e.get("_boon_rider", {}).get("hit_effect") if "dmg_rolls" in event else None
             if boon_hit == "max_hp_loss":
                 self.weapon_boon_maximum(j, event)
+            if (
+                e.get("killing_blow")
+                and not e.get("ranged")
+                and event.get("d20_raw") == 20
+                and event.get("confirmed_crit")
+                and event.get("damage_dealt", 0) > 0
+                and t.hp > 0
+                and (e["killing_blow"] == "heroic"
+                     or "killing_blow" not in c.get("effect_immunities", ()))
+            ):
+                # KILLING_BLOW: a confirmed natural 20 that deals damage slays.
+                t.hp = 0
+                event["killing_blow"] = True
+                event["target_hp_after"] = 0
             hp_lost = hp_before - t.hp
             self.survive(j)
             t.all_out = was

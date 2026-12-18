@@ -369,7 +369,7 @@ def parse_profile(text):
     return {tokens[i]: tokens[i + 1] for i in range(0, len(tokens) - 1, 2)}
 
 
-def tabletop_card(f, system):
+def tabletop_card(f, system, name=None, book=None):
     """(card, actor) for a recovered Warhammer Fantasy Battle profile row, by
     the one converter that applies the translator's WFB tables
     (codex_warhammer_other_lib.statblock.tabletop_card). A 40K tabletop
@@ -379,7 +379,8 @@ def tabletop_card(f, system):
         sys.path.insert(0, here)
     shared = importlib.import_module("codex_warhammer_other_lib.statblock")
     try:
-        card, _gaps, actor = shared.tabletop_card(dict(f=f, full=f.get("full")), system)
+        card, _gaps, actor = shared.tabletop_card(
+            dict(f=f, full=f.get("full"), name=name, book=book), system)
     except shared.Unsupported as exc:
         raise Unsupported(str(exc)) from None
     card["reviewed"] = True
@@ -840,7 +841,7 @@ def convert(row, prestige_names=(), repair=None):
                                   + "; ".join(map(str, report["errors"]))[:200])
             entry.update(kind="creature", rule=overlay, actor=actor, intake=intake)
         elif family in ("whfb_wargame", "wh40k_wargame"):
-            card, actor = tabletop_card(f, SUFFIX[family])
+            card, actor = tabletop_card(f, SUFFIX[family], row["name"], row.get("book"))
             card["name"] = row["name"]
             report = compile_card(card)
             if not report["ready"] or report["errors"]:

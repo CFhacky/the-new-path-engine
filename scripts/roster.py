@@ -2531,10 +2531,15 @@ class Turn(a.Turn):
                     precision=False,
                 )
         regen = self.people[i].get("regeneration", 0)
+        # abilities REGENERATION_BYPASS: the kinds that hurt since the last turn.
+        stopped = self.u[i].pop("hurt_kinds", None)
         if regen and self.present(i) and self.round >= self.people[i].get("regen_start", 1):
-            amount = min(regen, self.d[i].max_hp - self.d[i].hp)
-            self.d[i].hp += amount
-            self.events.append(dict(actor=i, regeneration=amount))
+            if stopped:
+                self.events.append(dict(actor=i, regeneration=0, stopped=", ".join(stopped)))
+            else:
+                amount = min(regen, self.d[i].max_hp - self.d[i].hp)
+                self.d[i].hp += amount
+                self.events.append(dict(actor=i, regeneration=amount))
         note_scent = plan.pop("note_scent", False)
         if note_scent:
             require(note_scent is True and "scent" in self.senses(i), "no scent to note")

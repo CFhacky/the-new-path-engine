@@ -93,7 +93,7 @@ All 29 supported `op` values:
 ### `profile` — Weapon / Natural / Ray Attack Profile (57 keys)
 
 - **Core attack & range**: `accuracy`, `dice`, `bonus`, `critical`, `multiplier`, `offsets`, `enhancement`, `ranged`, `max_range`, `close_range`, `touch`, `contact`, `confirm`, `once`, `declare`, `primary`
-- **Damage, DR, & weapon qualities**: `damage_kind`, `overcomes`, `pen`, `armor_divisor`, `primitive`, `primitive_pen_only`, `drop_lowest`, `proven`, `stun_test`, `snare`, `cutting_wound`, `nonlethal_packets`, `aligned_dice`, `extra_dice`, `riders`, `crit_riders`, `bypass_electric`, `sb_damage`, `ability_terms`, `fury`, `scale`
+- **Damage, DR, & weapon qualities**: `damage_kind`, `overcomes`, `pen`, `armor_divisor`, `armour_piercing` (lowers the AC the strike is rolled against by N), `killing_blow` (`true` or `"heroic"`: a confirmed natural 20 that deals damage slays; ordinary Killing Blow not against monsters, swarms or Large Targets), `primitive`, `primitive_pen_only`, `drop_lowest`, `proven`, `stun_test`, `snare`, `cutting_wound`, `nonlethal_packets`, `aligned_dice`, `extra_dice`, `riders`, `crit_riders`, `bypass_electric`, `sb_damage`, `ability_terms`, `fury`, `scale`
 - **Special, ranged feats, & attack slots**: `precision`, `precision_when`, `point_blank`, `shoot_into_melee`, `precise_shot`, `deflectable`, `deceptive`, `nightmare`, `ray_cl`, `flurry_slots`, `paid_slot`, `extra_slots`, `power_category`, `best_pair`, `check_bonus`, `fatigue_exempt`, `requires_limb`, `on_hit`, `drain_temp_hp`
 
 Notes on touch spells:
@@ -162,7 +162,7 @@ Note on `ability_damage` / `ability_heal` (D&D 3.5 "Ability Score Loss"):
 ### Static `MODS` (67 keys)
 
 - **Defenses, saves, & HP**: `ac`, `defense`, `dodge`, `dr`, `sr`, `temp_hp`, `evasion`, `improved_evasion`, `fort`, `ref`, `will`, `max_hp`, `natural_healing_rate`, `gurps_regeneration_interval`, `force_field`, `field_overload`, `field_ranged_only`, `catfall`, `sealed_toxin_disease_ht`
-- **Attacks, combat states, & actions**: `accuracy`, `bonus`, `enhancement`, `confirm`, `extra`, `charge_accuracy`, `ambush`, `blind_fighting`, `cannot_be_flanked`, `frenzied_no_parry`, `battle_rage`, `reroll_miss_per_round`, `stun_resist`, `ffg_stunned`, `forgo_turn`, `skip`, `dazed`, `silence_reactions`, `initiative`, `initiative_roll_twice`, `flight`, `phase`, `fate`, `sovereignty`
+- **Attacks, combat states, & actions**: `reroll_misses` and `reroll_misses_faster` (re-roll a missed attack roll; Hatred, Always Strikes First), `accuracy`, `bonus`, `enhancement`, `confirm`, `extra`, `charge_accuracy`, `ambush`, `blind_fighting`, `cannot_be_flanked`, `frenzied_no_parry`, `battle_rage`, `reroll_miss_per_round`, `stun_resist`, `ffg_stunned`, `forgo_turn`, `skip`, `dazed`, `silence_reactions`, `initiative`, `initiative_roll_twice`, `flight`, `phase`, `fate`, `sovereignty`
 - **Ability scores & setters**: `str`, `dex`, `con`, `int`, `wis`, `cha`, `str_set`, `dex_set`, `con_set`, `int_set`, `wis_set`, `cha_set`
 - **Stealth, senses, & mental states**: `concealment`, `invisible`, `trackless`, `optical_darkvision`, `optical_infravision`, `night_visual_percentile`, `night_visual_spot`, `night_visual_vision`, `olfactory_fright_will`, `photon_flash_immune`, `frightened_source`, `corruption`, `insanity`
 
