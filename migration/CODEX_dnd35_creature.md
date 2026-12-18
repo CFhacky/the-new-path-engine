@@ -23,7 +23,10 @@ Each converted creature fights under its slug plus `-cx`:
 When two rows share a slug, the book goes before `-cx`
 (`demogorgon-prince-of-demons-fc1-cx`, `sylph-mm2-cx`); rows sharing a whole name are numbered (`...-fc2-2-cx`). Rows named by their alignment
 line in MM4, MM5 and the Fiendish Codices keep that name
-(`ce-large-giant-cx`): the creature's own name is not in the row.
+(`ce-large-giant-cx`): the creature's own name is not in the row. A row that
+was read by hand from the printed page (below) fights under the name the page
+prints: the MM1 row the Codex called `(Fire, Extraplanar)` is
+`fire-elemental-large-cx`, the MM2 row `Humanoid` is `boggle-cx`.
 
 A card has the printed hit points, AC, touch AC, initiative, base attack,
 saves, ability scores, spell resistance, energy resistance and immunity, land
@@ -72,6 +75,60 @@ to its total, a save is far above 2 + HD/2 plus the best modifier, the base
 attack exceeds the Hit Dice, or two stat columns are printed side by side. An
 attack bonus far above base attack plus the best modifier drops that attack.
 
+Hit Dice are every dice group before the hit point total: `3d8+9 plus 6d8+18
+(67 hp)` (racial dice plus class levels) is 9 HD, `6d8+6d8+72` is 12. A 3.0
+block with class dice and no printed base attack is refused, because the type
+table gives the base attack of racial Hit Dice only.
+
+The Epic Level Handbook and Deities and Demigods print an AC line of the form `AC: 20 (-1 size, +2
+Dex, +6 natural, +3 deflection)` with no touch or flat-footed value. Touch AC
+is then the total less the armor, shield and natural armor components, read
+only when every component is signed and they add up to the total; the card
+says the touch AC was worked out. A touch AC below 0 (Colossal, low Dexterity)
+is still the gap `needs primitive: negative touch AC`.
+
+Damage printed as `1d6 vile` (Book of Vile Darkness) or `1d4 corruption` (a
+ghost's corrupting touch) is ordinary hit point damage; the card lists what the
+word would add. `longbow (+4 Str bonus) +11/+6 ranged` is one attack entry.
+
+## Damaged rows: clean scans and hand readings
+
+Many rows carry damaged text: the scan lost a label column, two or three
+creatures printed side by side were interleaved, a digit was misread. The
+private repair store (`private/source-repairs/codex_dnd35_creature.json`,
+`scripts/importers/_source_repair.py`) holds a clean copy of such a row's stat
+block. It is book text and is never committed; a card parsed from it records
+the sha256 of the clean copy and where it came from, next to the sha256 of the
+row's own text. A store entry applies only while the row's text still hashes
+to the value it was made for.
+
+* `repair --export PATH` finds a clean scan of the same block in the OCR text
+  under `I:/Sourcebooks` (same name, Hit Dice and hit points, AC total). It is
+  used only when the row's own text fails on a source defect.
+* A hand correction (source text beginning `hand correction`) is a reading of
+  the printed page, checked against the PDF. It replaces the row's text
+  whenever it was made for that text. It may also carry:
+  * `creature`: the name the page prints, for a row the Codex named by a stray
+    line. The card and the fighter take that name;
+  * `confirmed`: plausibility guards the reader answered from the page
+    (`bab`: a printed base attack above the Hit Dice; `saves`: a save above
+    the usual ceiling). The printed value is kept, the card says so, and the
+    receipt lists the guard. MM5's slinger scorpion (1 HD, printed with the
+    base attack of the construct that launches it) is the one use so far;
+  * `row`, on an entry keyed by its own `<family>|<book>|<name>`: another
+    creature printed in the same table as that row, for which the Codex has
+    no row (MM2 prints the Gray Linnorm beside the Dread Linnorm, the
+    Allosaurus beside the Ankylosaurus). It becomes a card of its own, tied to
+    the row by the row's sha256 and marked `"row"` in `rules.json`. One whose
+    name the Codex or the D35E import already has is left to them.
+* When a hand reading is clean but the engine cannot run it, the gap is what
+  stops the clean reading (`needs primitive: 0-ft reach`), not what the damage
+  hid.
+* `data/codex_dnd35_creature/hand_gaps.json` records the reader's verdict for a
+  row that no reading can convert: what the page lacks (a value hidden at the
+  binding, a book misprint that needs an owner ruling, a block with no attack)
+  or the engine primitive it needs. The entry is keyed to the row's sha256.
+
 Rows that the D35E import already makes executable stay with it
 (`d35e_import.codex_converted`): they are not in either table and
 `codex_converted` returns false for them. The export has rows that share a
@@ -90,49 +147,47 @@ validates, the cards compile, nothing long enough to be rules text is
 committed, D35E rows are not claimed, and synthetic stat blocks in both
 layouts parse. With the export present (or `CODEX_EXPORT` set) it also checks
 every committed sha256 and that every committed card is the parser's output.
-With `NATIVE_REQUIRED=1` and cargo on PATH it runs every rule of 76 converted
+With `NATIVE_REQUIRED=1` and cargo on PATH it runs every rule of 75 converted
 creatures, spread across effect kinds (melee and full attacks, riders,
 threat ranges, multipliers, ranged profiles, breath cones, resistance, SR),
 against the control hobgoblin on the Python reference and the Rust kernel
 with the same dice tape and requires identical results.
 
-## Counts (export of 5 December 2026)
+## Counts (export of 5 December 2026, tables of 17 December 2026)
 
-| Family | Rows | Converted before | Converted after |
-|---|---:|---:|---:|
-| creature | 1,499 | 291 (D35E) | 1,073 (291 D35E + 782 here) |
-| epic_monster | 64 | 33 (D35E) | 33 (D35E) |
+| Family | Rows | Through D35E | Converted here | Not converted |
+|---|---:|---:|---:|---:|
+| creature | 1,499 | 291 | 1,081 | 127 |
+| epic_monster | 64 | 33 | 17 | 14 |
 
-`scripts/corpus_coverage.py` counts 782 rows as `codex_dnd35_creature_converted`.
-The table holds 784 converted rows: two more share their family, book and
-name with a row that does not convert, so their Codex identity is not
-claimed. By book: Fiend Folio 130,
-Monsters of the Planes 102, MM4 99, MM5 92, Libris Mortis 67, MM3 65, MM2 62,
-MM1 38, Lords of Madness 32, Draconomicon 31, FC2 27, Book of Exalted Deeds 19,
-Book of Vile Darkness 12, FC1 8. All 31 remaining `epic_monster` rows are ELH
-scans whose labels the OCR lost.
+`scripts/harvest/corpus_coverage.py` counts 1,098 rows as
+`codex_dnd35_creature_converted`. The table holds 1,122 cards: 1,099 rows
+(one shares its family, book and name with a row that does not convert, so
+that Codex identity is not claimed) and 23 creatures printed in a row's table
+with no row of their own. 294 cards were parsed from a clean copy, 278 of
+them a hand reading of the page. By book: MM2 170, MM3 152, Fiend Folio 143,
+Monsters of the Planes 107, MM4 103, MM5 93, MM1 77, Libris Mortis 74, Book of
+Exalted Deeds 35, Lords of Madness 34, Draconomicon 33, Epic Level Handbook 33,
+FC2 28, Book of Vile Darkness 23, FC1 10, Deities and Demigods 7.
 
 ## Gaps
 
-The 455 rows that do not convert, by reason (`gaps.json`):
+The 140 rows that do not convert, by reason (`gaps.json`); 86 of them carry a
+reader's verdict from the printed page (`hand_gaps.json`):
 
 | Reason | Rows |
 |---|---:|
-| source: stat-block labels unreadable (OCR or layout) | 127 |
-| source: side-by-side variant columns | 66 |
-| source: hit dice not in stat-block form (templates, scans) | 50 |
-| source: ability scores not in stat-block form | 31 |
-| needs primitive: 0-ft reach (entering a foe's square; mostly swarms) | 29 |
-| source: initiative not in stat-block form | 24 |
-| source: armor class not in stat-block form | 23 |
-| source: saves not in stat-block form | 13 |
-| source: attack without damage | 9 |
-| source: AC components disagree with the total (OCR) | 7 |
-| needs primitive: natural attack that deals ability damage and no hit point damage | 6 |
-| swarm damage | 6 |
-| needs primitive: attack damage type necrotic | 5 |
-| needs primitive: immobile creature | 5 |
-| other (24 reasons, 5 rows or fewer each) | 54 |
+| needs primitive: 0-ft reach (entering a foe's square; swarms and Tiny creatures) | 34 |
+| source damaged: a value cannot be read in the only scan on the machine (mostly the Epic Level Handbook, hidden at the binding) | 19 |
+| source: no attack, no damaging attack, no stat block of its own, or only the label column of a table | 18 |
+| needs primitive: natural attack that deals ability damage and no hit point damage | 11 |
+| needs primitive: creature template applied to a base creature | 10 |
+| needs primitive: swarm attack or swarm damage (no attack roll) | 9 |
+| needs primitive: attack damage type necrotic, psychic or poison | 10 |
+| source: book misprint, short-form sample dragon or deity block (needs an owner ruling) | 8 |
+| needs primitive: negative touch AC | 5 |
+| needs primitive: attach, flat attack damage | 6 |
+| other engine primitives, one row each | 10 |
 
 Inside converted cards the largest omissions are special attacks and
 qualities (named, not modelled), DR (3.5 DR is bypassed by material or

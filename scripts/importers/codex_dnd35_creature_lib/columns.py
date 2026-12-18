@@ -87,7 +87,9 @@ def _by_line(lines, k):
     return None
 
 
-def _touch_of(comps):
+def touch_of(comps):
+    """Touch AC from a printed component list: 10 plus every component that is
+    not armor, shield or natural armor; None when a component has no sign."""
     total = 10
     for c in comps.split(","):
         m = re.match(r"\s*([+-]\d+)\s+(.*)", c.strip())
@@ -107,7 +109,7 @@ def _armor(lines, k):
         return None
     out, free = [], list(touches)
     for total, comps in totals:
-        want = _touch_of(comps)
+        want = touch_of(comps)
         pick = next((t for t in free if want is not None and int(t[0]) == want), None)
         if pick is None:
             if len(set(free)) != 1:
