@@ -8040,11 +8040,10 @@
     "name": "Bloodhunter",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 4 by the WFB calibration anchors"
+     "tier 4 by the WFB calibration anchors",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (2 attacks)",
      "Hand Weapon"
@@ -8140,11 +8139,10 @@
     "name": "Bloodreaper",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 4 by the WFB calibration anchors"
+     "tier 4 by the WFB calibration anchors",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (2 attacks)",
      "Hand Weapon"
@@ -8174,6 +8172,7 @@
   },
   "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Chaos Fury": {
    "actor": {
+    "fly": 60,
     "speed": 30
    },
    "edition": "whfb",
@@ -8194,6 +8193,9 @@
         "bonus": 3,
         "dice": "1d8",
         "op": "profile",
+        "overcomes": [
+         "magic"
+        ],
         "power_category": "one_hand"
        }
       ],
@@ -8211,18 +8213,19 @@
     },
     "bab": 1,
     "defense": 7,
-    "dr": 0,
+    "dr": 5,
     "hd": 2,
     "hp": 9,
     "initiative": 1,
     "name": "Chaos Fury",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 6 by the WFB calibration anchors"
+     "tier 6 by the WFB calibration anchors",
+     "special rules from the model's entry at line 4767 of the book's text",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry",
+     "ward save 5+"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon"
     ],
@@ -8271,6 +8274,9 @@
         "bonus": 7,
         "dice": "1d8",
         "op": "profile",
+        "overcomes": [
+         "magic"
+        ],
         "power_category": "one_hand"
        }
       ],
@@ -8295,11 +8301,26 @@
          0
         ],
         "op": "profile",
+        "overcomes": [
+         "magic"
+        ],
         "power_category": "one_hand"
        }
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Terror": {
+      "effects": [
+       {
+        "dc": 24,
+        "op": "frighten",
+        "radius": 30,
+        "save": "will",
+        "target": "other"
+       }
+      ],
+      "time": "swift"
      }
     },
     "ac": 20,
@@ -8313,21 +8334,29 @@
     },
     "bab": 21,
     "defense": 13,
-    "dr": 0,
+    "dr": 5,
+    "effect_immunities": [
+     "fear",
+     "killing_blow",
+     "stomp"
+    ],
     "hd": 22,
     "hp": 366,
     "initiative": 6,
     "name": "Daemon Prince",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 1 by the WFB calibration anchors"
+     "tier 1 by the WFB calibration anchors",
+     "special rules from the model's entry at line 4726 of the book's text",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry",
+     "ward save 5+",
+     "Large Target: too large for a Killing Blow or a Stomp; it claims no cover, and the engine gives none"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (5 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Terror"
     ],
     "reviewed": true,
     "saves": {
@@ -8428,11 +8457,10 @@
     "name": "Fiend of Slaanesh",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 5 by the WFB calibration anchors"
+     "tier 5 by the WFB calibration anchors",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (3 attacks)",
      "Hand Weapon"
@@ -8528,11 +8556,10 @@
     "name": "Flamer",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 6 by the WFB calibration anchors"
+     "tier 6 by the WFB calibration anchors",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (2 attacks)",
      "Hand Weapon"
@@ -8629,11 +8656,10 @@
     "name": "Herald of Khorne",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 2 by the WFB calibration anchors"
+     "tier 2 by the WFB calibration anchors",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (3 attacks)",
      "Hand Weapon"
@@ -8680,9 +8706,13 @@
          "halves": 2
         },
         "accuracy": 18,
+        "armour_piercing": 2,
         "bonus": 3,
         "dice": "1d8",
         "op": "profile",
+        "overcomes": [
+         "magic"
+        ],
         "power_category": "one_hand"
        }
       ],
@@ -8697,6 +8727,7 @@
          "halves": 2
         },
         "accuracy": 18,
+        "armour_piercing": 2,
         "bonus": 3,
         "dice": "1d8",
         "offsets": [
@@ -8706,6 +8737,9 @@
          0
         ],
         "op": "profile",
+        "overcomes": [
+         "magic"
+        ],
         "power_category": "one_hand"
        }
       ],
@@ -8724,18 +8758,20 @@
     },
     "bab": 15,
     "defense": 11,
-    "dr": 0,
+    "dr": 5,
     "hd": 14,
     "hp": 213,
     "initiative": 4,
     "name": "Herald of Slaanesh",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 2 by the WFB calibration anchors"
+     "tier 2 by the WFB calibration anchors",
+     "special rules from the model's entry at line 4239 of the book's text",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry",
+     "ward save 5+",
+     "Daemon of Slaanesh: Armour Piercing"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (4 attacks)",
      "Hand Weapon"
@@ -8831,11 +8867,10 @@
     "name": "Herald of Tzeentch",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 6 by the WFB calibration anchors"
+     "tier 6 by the WFB calibration anchors",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (2 attacks)",
      "Hand Weapon"
@@ -8932,11 +8967,10 @@
     "name": "Juggernaut",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 4 by the WFB calibration anchors"
+     "tier 4 by the WFB calibration anchors",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (3 attacks)",
      "Hand Weapon"
@@ -8986,6 +9020,9 @@
         "bonus": 0,
         "dice": "1d8",
         "op": "profile",
+        "overcomes": [
+         "magic"
+        ],
         "power_category": "one_hand"
        }
       ],
@@ -9009,11 +9046,27 @@
          0
         ],
         "op": "profile",
+        "overcomes": [
+         "magic"
+        ],
         "power_category": "one_hand"
        }
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.nurgle",
+        "op": "mod",
+        "stat": "ac",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
      }
     },
     "ac": 10,
@@ -9027,21 +9080,25 @@
     },
     "bab": 4,
     "defense": 7,
-    "dr": 0,
+    "dr": 5,
     "hd": 4,
     "hp": 18,
     "initiative": 0,
     "name": "Nurglings",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 6 by the WFB calibration anchors"
+     "tier 6 by the WFB calibration anchors",
+     "special rules from the model's entry at line 3839 of the book's text",
+     "Scouts: deploys after the armies, outside the deployment zone; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry",
+     "ward save 5+",
+     "Daemon of Nurgle (-1 to hit it in close combat) interpreted as +3 AC, one D6 step on a d20"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (4 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -9134,11 +9191,10 @@
     "name": "Pyrocaster",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 6 by the WFB calibration anchors"
+     "tier 6 by the WFB calibration anchors",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (2 attacks)",
      "Hand Weapon"
@@ -9236,11 +9292,11 @@
     "name": "Soul Grinder",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 3 by the WFB calibration anchors"
+     "tier 3 by the WFB calibration anchors",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry"
     ],
     "omitted": [
-     "profile M unreadable: neutral value used",
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
+     "profile M unreadable: neutral value used"
     ],
     "policy": [
      "Hand Weapon (4 attacks)",
@@ -9340,11 +9396,10 @@
     "name": "The Masque",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 2 by the WFB calibration anchors"
+     "tier 2 by the WFB calibration anchors",
+     "no worn armour: the Daemons of Chaos army list gives no model an equipment entry"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (5 attacks)",
      "Hand Weapon"
@@ -9389,6 +9444,55 @@
    "kind": "creature",
    "rule": {
     "abilities": {
+     "Ancestral Grudge": {
+      "cost": {
+       "grudge": 1
+      },
+      "effects": [
+       {
+        "dice": "1d6",
+        "effects": [
+         {
+          "group": "wfb.hatred",
+          "op": "mod",
+          "stat": "reroll_misses",
+          "until": "end",
+          "value": 1
+         }
+        ],
+        "op": "power_roll",
+        "threshold": 5
+       }
+      ],
+      "time": "swift"
+     },
+     "Charge": {
+      "cost": {
+       "charge": 1
+      },
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 20,
+        "bonus": 5,
+        "dice": "1d8",
+        "offsets": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     },
      "Hand Weapon": {
       "effects": [
        {
@@ -9443,6 +9547,9 @@
     "bab": 15,
     "defense": 11,
     "dr": 0,
+    "effect_immunities": [
+     "fear"
+    ],
     "hd": 15,
     "hp": 230,
     "initiative": 2,
@@ -9450,13 +9557,34 @@
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
      "tier 2 by the WFB calibration anchors",
-     "equipment from the army list entry at line 7098 of the book's text"
+     "special rules from the model's entry at line 4381 of the book's text",
+     "Relentless: marching near the enemy needs no Leadership test; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "equipment from the army list entry at line 7098 of the book's text",
+     "Resolute interpreted as +1 Strength in the opening round (the charge)",
+     "Ancestral Grudge interpreted as its D6 roll at the first turn: on 5-6, Hatred of every enemy model (the engine does not tell an Orc, Goblin, Skaven or character from another foe)"
     ],
-    "omitted": [],
+    "omitted": [
+     "special rule Deathblow: this unit's own rule, not yet ported",
+     "special rule Slayer: this unit's own rule, not yet ported",
+     "special rule Slayer Axes: this unit's own rule, not yet ported",
+     "special rule Slayer Cult: this unit's own rule, not yet ported"
+    ],
     "policy": [
+     "Charge",
      "Hand Weapon (4 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Ancestral Grudge"
     ],
+    "pools": {
+     "charge": {
+      "max": 1,
+      "reset": "encounter"
+     },
+     "grudge": {
+      "max": 1,
+      "reset": "encounter"
+     }
+    },
     "reviewed": true,
     "saves": {
      "fort": 9,
@@ -9490,6 +9618,54 @@
    "kind": "creature",
    "rule": {
     "abilities": {
+     "Ancestral Grudge": {
+      "cost": {
+       "grudge": 1
+      },
+      "effects": [
+       {
+        "dice": "1d6",
+        "effects": [
+         {
+          "group": "wfb.hatred",
+          "op": "mod",
+          "stat": "reroll_misses",
+          "until": "end",
+          "value": 1
+         }
+        ],
+        "op": "power_roll",
+        "threshold": 5
+       }
+      ],
+      "time": "swift"
+     },
+     "Charge": {
+      "cost": {
+       "charge": 1
+      },
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 16,
+        "bonus": 5,
+        "dice": "1d8",
+        "offsets": [
+         0,
+         0,
+         0
+        ],
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     },
      "Hand Weapon": {
       "effects": [
        {
@@ -9543,6 +9719,9 @@
     "bab": 11,
     "defense": 10,
     "dr": 0,
+    "effect_immunities": [
+     "fear"
+    ],
     "hd": 11,
     "hp": 140,
     "initiative": 1,
@@ -9550,13 +9729,34 @@
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
      "tier 3 by the WFB calibration anchors",
-     "equipment from the army list entry at line 7216 of the book's text"
+     "special rules from the model's entry at line 4381 of the book's text",
+     "Relentless: marching near the enemy needs no Leadership test; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "equipment from the army list entry at line 7216 of the book's text",
+     "Resolute interpreted as +1 Strength in the opening round (the charge)",
+     "Ancestral Grudge interpreted as its D6 roll at the first turn: on 5-6, Hatred of every enemy model (the engine does not tell an Orc, Goblin, Skaven or character from another foe)"
     ],
-    "omitted": [],
+    "omitted": [
+     "special rule Deathblow: this unit's own rule, not yet ported",
+     "special rule Slayer: this unit's own rule, not yet ported",
+     "special rule Slayer Axes: this unit's own rule, not yet ported",
+     "special rule Slayer Cult: this unit's own rule, not yet ported"
+    ],
     "policy": [
+     "Charge",
      "Hand Weapon (3 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Ancestral Grudge"
     ],
+    "pools": {
+     "charge": {
+      "max": 1,
+      "reset": "encounter"
+     },
+     "grudge": {
+      "max": 1,
+      "reset": "encounter"
+     }
+    },
     "reviewed": true,
     "saves": {
      "fort": 7,
@@ -9590,6 +9790,52 @@
    "kind": "creature",
    "rule": {
     "abilities": {
+     "Ancestral Grudge": {
+      "cost": {
+       "grudge": 1
+      },
+      "effects": [
+       {
+        "dice": "1d6",
+        "effects": [
+         {
+          "group": "wfb.hatred",
+          "op": "mod",
+          "stat": "reroll_misses",
+          "until": "end",
+          "value": 1
+         }
+        ],
+        "op": "power_roll",
+        "threshold": 5
+       }
+      ],
+      "time": "swift"
+     },
+     "Charge": {
+      "cost": {
+       "charge": 1
+      },
+      "effects": [
+       {
+        "ability_terms": {
+         "attack": "str",
+         "damage": "str",
+         "halves": 2
+        },
+        "accuracy": 10,
+        "bonus": 3,
+        "dice": "1d8",
+        "offsets": [
+         0
+        ],
+        "op": "profile",
+        "power_category": "one_hand"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     },
      "Hand Weapon": {
       "effects": [
        {
@@ -9627,13 +9873,30 @@
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
      "tier 5 by the WFB calibration anchors",
+     "special rules from the model's entry at line 3691 of the book's text",
+     "Relentless: marching near the enemy needs no Leadership test; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
      "equipment from the army list entry at line 7286 of the book's text",
-     "armour save 5+ (heavy armour): AC +4"
+     "armour save 5+ (heavy armour): AC +4",
+     "Shieldwall: no shield in its listed equipment, so no Parry save to raise",
+     "Resolute interpreted as +1 Strength in the opening round (the charge)",
+     "Ancestral Grudge interpreted as its D6 roll at the first turn: on 5-6, Hatred of every enemy model (the engine does not tell an Orc, Goblin, Skaven or character from another foe)"
     ],
     "omitted": [],
     "policy": [
-     "Hand Weapon"
+     "Charge",
+     "Hand Weapon",
+     "Ancestral Grudge"
     ],
+    "pools": {
+     "charge": {
+      "max": 1,
+      "reset": "encounter"
+     },
+     "grudge": {
+      "max": 1,
+      "reset": "encounter"
+     }
+    },
     "reviewed": true,
     "saves": {
      "fort": 3,
@@ -9815,10 +10078,43 @@
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.asl",
+        "op": "mod",
+        "stat": "initiative",
+        "turns": 1,
+        "until": "encounter",
+        "value": -20
+       },
+       {
+        "group": "wfb.cold",
+        "op": "mod",
+        "stat": "will",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
+     },
+     "Terror": {
+      "effects": [
+       {
+        "dc": 12,
+        "op": "frighten",
+        "radius": 30,
+        "save": "will",
+        "target": "other"
+       }
+      ],
+      "time": "swift"
      }
     },
-    "ac": 12,
-    "armor_bonus": 0,
+    "ac": 22,
+    "armor_bonus": 10,
     "attributes": {
      "cha": 10,
      "con": 19,
@@ -9829,20 +10125,33 @@
     "bab": 1,
     "defense": 7,
     "dr": 0,
+    "effect_immunities": [
+     "fear",
+     "killing_blow",
+     "stomp"
+    ],
     "hd": 4,
     "hp": 160,
     "initiative": -2,
     "name": "Bastiladon",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 3 by the WFB calibration anchors"
+     "tier 3 by the WFB calibration anchors",
+     "special rules from the model's entry at line 4923 of the book's text",
+     "armour save 2+ (natural save 2+): AC +10",
+     "Always Strikes Last interpreted as -20 initiative; with Always Strikes First the two cancel and neither applies",
+     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20",
+     "Large Target: too large for a Killing Blow or a Stomp; it claims no cover, and the engine gives none"
     ],
     "omitted": [
+     "special rule Howdah Crew: this unit's own rule, not yet ported",
      "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Terror",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -9888,6 +10197,27 @@
         "accuracy": 10,
         "bonus": 5,
         "dice": "1d8",
+        "on_hit": [
+         {
+          "dice": "1d6",
+          "effects": [
+           {
+            "ability_terms": {
+             "attack": "str",
+             "damage": "str",
+             "halves": 2
+            },
+            "accuracy": 10,
+            "bonus": 5,
+            "dice": "1d8",
+            "op": "profile",
+            "power_category": "one_hand"
+           }
+          ],
+          "op": "power_roll",
+          "threshold": 6
+         }
+        ],
         "op": "profile",
         "power_category": "one_hand"
        }
@@ -9911,16 +10241,50 @@
          0,
          0
         ],
+        "on_hit": [
+         {
+          "dice": "1d6",
+          "effects": [
+           {
+            "ability_terms": {
+             "attack": "str",
+             "damage": "str",
+             "halves": 2
+            },
+            "accuracy": 10,
+            "bonus": 5,
+            "dice": "1d8",
+            "op": "profile",
+            "power_category": "one_hand"
+           }
+          ],
+          "op": "power_roll",
+          "threshold": 6
+         }
+        ],
         "op": "profile",
         "power_category": "one_hand"
        }
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.cold",
+        "op": "mod",
+        "stat": "will",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
      }
     },
-    "ac": 16,
-    "armor_bonus": 2,
+    "ac": 20,
+    "armor_bonus": 6,
     "attributes": {
      "cha": 14,
      "con": 19,
@@ -9938,13 +10302,19 @@
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
      "tier 4 by the WFB calibration anchors",
+     "special rules from the model's entry at line 5611 of the book's text",
      "equipment from the army list entry at line 7066 of the book's text",
-     "armour save 6+ (light armour): AC +2"
+     "armour save 4+ (natural save 5+, light armour): AC +6",
+     "Predatory Fighter (a 6 to hit makes another attack) interpreted as a D6 on each hit: on a 6 one more attack, which makes none",
+     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20"
     ],
-    "omitted": [],
+    "omitted": [
+     "special rule Guardians: this unit's own rule, not yet ported"
+    ],
     "policy": [
      "Hand Weapon (4 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -9995,10 +10365,23 @@
        }
       ],
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.cold",
+        "op": "mod",
+        "stat": "will",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
      }
     },
-    "ac": 11,
-    "armor_bonus": 0,
+    "ac": 13,
+    "armor_bonus": 2,
     "attributes": {
      "cha": 9,
      "con": 9,
@@ -10016,11 +10399,18 @@
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
      "tier 6 by the WFB calibration anchors",
-     "equipment from the army list entry at line 7387 of the book's text"
+     "special rules from the model's entry at line 3894 of the book's text",
+     "Aquatic: Marshland and River Strider; harder to shoot while in water; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "Scouts: deploys after the armies, outside the deployment zone; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "Skirmishers: loose formation; -1 to be hit by shooting; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "equipment from the army list entry at line 7387 of the book's text",
+     "armour save 6+ (natural save 6+): AC +2",
+     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20"
     ],
     "omitted": [],
     "policy": [
-     "Hand Weapon"
+     "Hand Weapon",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -10066,6 +10456,27 @@
         "accuracy": 10,
         "bonus": 5,
         "dice": "1d8",
+        "on_hit": [
+         {
+          "dice": "1d6",
+          "effects": [
+           {
+            "ability_terms": {
+             "attack": "str",
+             "damage": "str",
+             "halves": 2
+            },
+            "accuracy": 10,
+            "bonus": 5,
+            "dice": "1d8",
+            "op": "profile",
+            "power_category": "one_hand"
+           }
+          ],
+          "op": "power_roll",
+          "threshold": 6
+         }
+        ],
         "op": "profile",
         "power_category": "one_hand"
        }
@@ -10089,16 +10500,50 @@
          0,
          0
         ],
+        "on_hit": [
+         {
+          "dice": "1d6",
+          "effects": [
+           {
+            "ability_terms": {
+             "attack": "str",
+             "damage": "str",
+             "halves": 2
+            },
+            "accuracy": 10,
+            "bonus": 5,
+            "dice": "1d8",
+            "op": "profile",
+            "power_category": "one_hand"
+           }
+          ],
+          "op": "power_roll",
+          "threshold": 6
+         }
+        ],
         "op": "profile",
         "power_category": "one_hand"
        }
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.cold",
+        "op": "mod",
+        "stat": "will",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
      }
     },
-    "ac": 16,
-    "armor_bonus": 0,
+    "ac": 22,
+    "armor_bonus": 6,
     "attributes": {
      "cha": 14,
      "con": 23,
@@ -10109,20 +10554,28 @@
     "bab": 5,
     "defense": 9,
     "dr": 5,
+    "effect_immunities": [
+     "fear"
+    ],
     "hd": 8,
     "hp": 84,
     "initiative": 0,
     "name": "Gor-Rok",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 4 by the WFB calibration anchors"
+     "tier 4 by the WFB calibration anchors",
+     "special rules from the model's entry at line 5534 of the book's text",
+     "armour save 4+ (natural save 4+): AC +6",
+     "Predatory Fighter (a 6 to hit makes another attack) interpreted as a D6 on each hit: on a 6 one more attack, which makes none",
+     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20"
     ],
     "omitted": [
      "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (4 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -10271,6 +10724,17 @@
         "accuracy": 4,
         "bonus": -2,
         "dice": "1d8",
+        "on_hit": [
+         {
+          "ability": "str",
+          "condition": "poison",
+          "dc": 11,
+          "op": "ability_damage",
+          "save": "fort",
+          "target": "other",
+          "value": "1d4"
+         }
+        ],
         "op": "profile",
         "power_category": "one_hand"
        }
@@ -10295,12 +10759,36 @@
          0,
          0
         ],
+        "on_hit": [
+         {
+          "ability": "str",
+          "condition": "poison",
+          "dc": 11,
+          "op": "ability_damage",
+          "save": "fort",
+          "target": "other",
+          "value": "1d4"
+         }
+        ],
         "op": "profile",
         "power_category": "one_hand"
        }
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.cold",
+        "op": "mod",
+        "stat": "will",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
      }
     },
     "ac": 8,
@@ -10321,14 +10809,19 @@
     "name": "Jungle Swarm",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 6 by the WFB calibration anchors"
+     "tier 6 by the WFB calibration anchors",
+     "special rules from the model's entry at line 4116 of the book's text",
+     "Aquatic: Marshland and River Strider; harder to shoot while in water; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "Poisoned Attacks interpreted as a Fortitude save on each damaging hit or ability damage by tier (SRD venoms: 1d4 Str, 1d6 Str, 1d6 Con, 2d6 Con)",
+     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20"
     ],
     "omitted": [
      "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (5 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -10363,6 +10856,18 @@
    "kind": "creature",
    "rule": {
     "abilities": {
+     "Fear": {
+      "effects": [
+       {
+        "dc": 14,
+        "op": "frighten",
+        "radius": 30,
+        "save": "will",
+        "target": "other"
+       }
+      ],
+      "time": "swift"
+     },
      "Hand Weapon": {
       "effects": [
        {
@@ -10379,6 +10884,19 @@
        }
       ],
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.cold",
+        "op": "mod",
+        "stat": "will",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
      }
     },
     "ac": 12,
@@ -10393,6 +10911,9 @@
     "bab": 1,
     "defense": 5,
     "dr": 0,
+    "effect_immunities": [
+     "fear"
+    ],
     "hd": 2,
     "hp": 180,
     "initiative": -2,
@@ -10400,11 +10921,19 @@
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
      "tier 3 by the WFB calibration anchors",
-     "equipment from the army list entry at line 6945 of the book's text"
+     "special rules from the model's entry at line 5279 of the book's text",
+     "equipment from the army list entry at line 6945 of the book's text",
+     "Fear interpreted as frightened on a failed save (the engine has no shaken)",
+     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20",
+     "Flammable (wounds from Flaming Attacks doubled) interpreted as fire damage doubled"
     ],
-    "omitted": [],
+    "omitted": [
+     "special rule Mage-Priest Palanquin: this unit's own rule, not yet ported"
+    ],
     "policy": [
-     "Hand Weapon"
+     "Hand Weapon",
+     "Fear",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -10417,6 +10946,9 @@
     "status": "WHFB 8th profile conversion",
     "system": "35",
     "touch": 8,
+    "vulnerable": [
+     "fire"
+    ],
     "wfb_profile": {
      "a": 1,
      "i": 1,
@@ -10478,10 +11010,23 @@
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.cold",
+        "op": "mod",
+        "stat": "will",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
      }
     },
-    "ac": 13,
-    "armor_bonus": 0,
+    "ac": 15,
+    "armor_bonus": 2,
     "attributes": {
      "cha": 12,
      "con": 11,
@@ -10499,12 +11044,21 @@
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
      "tier 5 by the WFB calibration anchors",
-     "equipment from the army list entry at line 7216 of the book's text"
+     "special rules from the model's entry at line 6048 of the book's text",
+     "Aquatic: Marshland and River Strider; harder to shoot while in water; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "Scouts: deploys after the armies, outside the deployment zone; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "Sniper: may pick out its own target at -1 to hit; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "equipment from the army list entry at line 7216 of the book's text",
+     "armour save 6+ (natural save 6+): AC +2",
+     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20"
     ],
-    "omitted": [],
+    "omitted": [
+     "special rule Chameleon: this unit's own rule, not yet ported"
+    ],
     "policy": [
      "Hand Weapon (3 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -10616,6 +11170,18 @@
    "kind": "creature",
    "rule": {
     "abilities": {
+     "Fear": {
+      "effects": [
+       {
+        "dc": 10,
+        "op": "frighten",
+        "radius": 30,
+        "save": "will",
+        "target": "other"
+       }
+      ],
+      "time": "swift"
+     },
      "Hand Weapon": {
       "effects": [
        {
@@ -10654,10 +11220,23 @@
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.cold",
+        "op": "mod",
+        "stat": "will",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
      }
     },
-    "ac": 13,
-    "armor_bonus": 0,
+    "ac": 17,
+    "armor_bonus": 4,
     "attributes": {
      "cha": 6,
      "con": 15,
@@ -10668,20 +11247,32 @@
     "bab": -1,
     "defense": 7,
     "dr": 0,
+    "effect_immunities": [
+     "fear"
+    ],
     "hd": 4,
     "hp": 26,
     "initiative": 1,
     "name": "Razordon",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 6 by the WFB calibration anchors"
+     "tier 6 by the WFB calibration anchors",
+     "special rules from the model's entry at line 4779 of the book's text",
+     "Aquatic: Marshland and River Strider; harder to shoot while in water; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "Skirmishers: loose formation; -1 to be hit by shooting; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "armour save 5+ (natural save 5+): AC +4",
+     "Fear interpreted as frightened on a failed save (the engine has no shaken)",
+     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20"
     ],
     "omitted": [
+     "special rule Hunting Pack: this unit's own rule, not yet ported",
      "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Fear",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -11219,10 +11810,23 @@
        }
       ],
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.cold",
+        "op": "mod",
+        "stat": "will",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
      }
     },
-    "ac": 11,
-    "armor_bonus": 0,
+    "ac": 13,
+    "armor_bonus": 2,
     "attributes": {
      "cha": 9,
      "con": 9,
@@ -11239,13 +11843,20 @@
     "name": "Stalker",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 6 by the WFB calibration anchors"
+     "tier 6 by the WFB calibration anchors",
+     "special rules from the model's entry at line 3894 of the book's text",
+     "Aquatic: Marshland and River Strider; harder to shoot while in water; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "Scouts: deploys after the armies, outside the deployment zone; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "Skirmishers: loose formation; -1 to be hit by shooting; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "armour save 6+ (natural save 6+): AC +2",
+     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20"
     ],
     "omitted": [
      "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
-     "Hand Weapon"
+     "Hand Weapon",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -11319,10 +11930,31 @@
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.hatred",
+        "op": "mod",
+        "stat": "reroll_misses",
+        "turns": 1,
+        "until": "end",
+        "value": 1
+       },
+       {
+        "group": "wfb.cold",
+        "op": "mod",
+        "stat": "will",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
      }
     },
-    "ac": 13,
-    "armor_bonus": 0,
+    "ac": 17,
+    "armor_bonus": 4,
     "attributes": {
      "cha": 14,
      "con": 11,
@@ -11339,14 +11971,21 @@
     "name": "Tehenhauin",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 3 by the WFB calibration anchors"
+     "tier 3 by the WFB calibration anchors",
+     "special rules from the model's entry at line 5728 of the book's text",
+     "Aquatic: Marshland and River Strider; harder to shoot while in water; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "armour save 5+ (natural save 5+): AC +4",
+     "Hatred interpreted as every missed melee attack re-rolled in its first turn",
+     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20"
     ],
     "omitted": [
+     "special rule Arcane Vassal: this unit's own rule, not yet ported",
      "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -11392,6 +12031,27 @@
         "accuracy": 7,
         "bonus": 3,
         "dice": "1d8",
+        "on_hit": [
+         {
+          "dice": "1d6",
+          "effects": [
+           {
+            "ability_terms": {
+             "attack": "str",
+             "damage": "str",
+             "halves": 2
+            },
+            "accuracy": 7,
+            "bonus": 3,
+            "dice": "1d8",
+            "op": "profile",
+            "power_category": "one_hand"
+           }
+          ],
+          "op": "power_roll",
+          "threshold": 6
+         }
+        ],
         "op": "profile",
         "power_category": "one_hand"
        }
@@ -11413,16 +12073,50 @@
          0,
          0
         ],
+        "on_hit": [
+         {
+          "dice": "1d6",
+          "effects": [
+           {
+            "ability_terms": {
+             "attack": "str",
+             "damage": "str",
+             "halves": 2
+            },
+            "accuracy": 7,
+            "bonus": 3,
+            "dice": "1d8",
+            "op": "profile",
+            "power_category": "one_hand"
+           }
+          ],
+          "op": "power_roll",
+          "threshold": 6
+         }
+        ],
         "op": "profile",
         "power_category": "one_hand"
        }
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.cold",
+        "op": "mod",
+        "stat": "will",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
      }
     },
-    "ac": 13,
-    "armor_bonus": 2,
+    "ac": 17,
+    "armor_bonus": 6,
     "attributes": {
      "cha": 14,
      "con": 15,
@@ -11440,13 +12134,17 @@
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
      "tier 5 by the WFB calibration anchors",
+     "special rules from the model's entry at line 3481 of the book's text",
      "equipment from the army list entry at line 7369 of the book's text",
-     "armour save 6+ (light armour): AC +2"
+     "armour save 4+ (natural save 5+, light armour): AC +6",
+     "Predatory Fighter (a 6 to hit makes another attack) interpreted as a D6 on each hit: on a 6 one more attack, which makes none",
+     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20"
     ],
     "omitted": [],
     "policy": [
      "Hand Weapon (2 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -11549,6 +12247,7 @@
   },
   "whfb_wargame|Armybook_8ed - Lizardmen|Tiktaq'to": {
    "actor": {
+    "fly": 60,
     "speed": 40
    },
    "edition": "whfb",
@@ -11557,6 +12256,18 @@
    "kind": "creature",
    "rule": {
     "abilities": {
+     "Fear": {
+      "effects": [
+       {
+        "dc": 14,
+        "op": "frighten",
+        "radius": 30,
+        "save": "will",
+        "target": "other"
+       }
+      ],
+      "time": "swift"
+     },
      "Hand Weapon": {
       "effects": [
        {
@@ -11596,10 +12307,23 @@
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.cold",
+        "op": "mod",
+        "stat": "will",
+        "turns": 1,
+        "until": "encounter",
+        "value": 3
+       }
+      ],
+      "time": "initial"
      }
     },
-    "ac": 13,
-    "armor_bonus": 0,
+    "ac": 15,
+    "armor_bonus": 2,
     "attributes": {
      "cha": 12,
      "con": 11,
@@ -11610,20 +12334,32 @@
     "bab": 4,
     "defense": 8,
     "dr": 0,
+    "effect_immunities": [
+     "fear"
+    ],
     "hd": 6,
     "hp": 27,
     "initiative": 3,
     "name": "Tiktaq'to",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 5 by the WFB calibration anchors"
+     "tier 5 by the WFB calibration anchors",
+     "special rules from the model's entry at line 5931 of the book's text",
+     "Ambushers: arrives from a table edge from turn 2; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "Forest Strider: no Dangerous Terrain tests in forests; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "armour save 6+ (natural save 6+): AC +2",
+     "Fear interpreted as frightened on a failed save (the engine has no shaken)",
+     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20"
     ],
     "omitted": [
+     "special rule Drop Rocks: this unit's own rule, not yet ported",
      "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Fear",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -11952,7 +12688,8 @@
     "name": "Chaos Marauder",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 5 by the WFB calibration anchors"
+     "tier 5 by the WFB calibration anchors",
+     "special rules from the model's entry at line 2728 of the book's text"
     ],
     "omitted": [
      "armour: no equipment entry read for this model in its army list; no worn armour carded"
@@ -12033,8 +12770,8 @@
       "time": "main"
      }
     },
-    "ac": 14,
-    "armor_bonus": 0,
+    "ac": 20,
+    "armor_bonus": 6,
     "attributes": {
      "cha": 14,
      "con": 15,
@@ -12051,11 +12788,13 @@
     "name": "Chaos Sorcerer",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 4 by the WFB calibration anchors"
+     "tier 4 by the WFB calibration anchors",
+     "special rules from the model's entry at line 2319 of the book's text",
+     "Eye of the Gods: must issue and accept challenges; a reward roll for a kill in one; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "equipment from the army list entry at line 6407 of the book's text",
+     "armour save 4+ (chaos armour): AC +6"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (2 attacks)",
      "Hand Weapon"
@@ -12085,6 +12824,7 @@
   },
   "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Troll": {
    "actor": {
+    "regeneration": 5,
     "speed": 40
    },
    "edition": "whfb",
@@ -12093,6 +12833,18 @@
    "kind": "creature",
    "rule": {
     "abilities": {
+     "Fear": {
+      "effects": [
+       {
+        "dc": 10,
+        "op": "frighten",
+        "radius": 30,
+        "save": "will",
+        "target": "other"
+       }
+      ],
+      "time": "swift"
+     },
      "Hand Weapon": {
       "effects": [
        {
@@ -12146,6 +12898,9 @@
     "bab": -1,
     "defense": 7,
     "dr": 0,
+    "effect_immunities": [
+     "fear"
+    ],
     "hd": 4,
     "hp": 26,
     "initiative": -2,
@@ -12153,12 +12908,20 @@
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
      "tier 6 by the WFB calibration anchors",
-     "equipment from the army list entry at line 7150 of the book's text"
+     "special rules from the model's entry at line 3502 of the book's text",
+     "equipment from the army list entry at line 7150 of the book's text",
+     "Fear interpreted as frightened on a failed save (the engine has no shaken)",
+     "Stupidity: Immune to Psychology; its Leadership test applies only out of combat, and the engine starts in contact",
+     "Regeneration interpreted as fast healing by tier at the start of its turn, none on a turn after fire damage"
     ],
     "omitted": [],
     "policy": [
      "Hand Weapon (3 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Fear"
+    ],
+    "regeneration_bypass": [
+     "fire"
     ],
     "reviewed": true,
     "saves": {
@@ -12355,11 +13118,10 @@
     "name": "Festus the Leechlord",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 5 by the WFB calibration anchors"
+     "tier 5 by the WFB calibration anchors",
+     "equipment from the army list entry at line 6318 of the book's text"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (2 attacks)",
      "Hand Weapon"
@@ -12455,7 +13217,8 @@
     "name": "Marauder Chieftain",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 5 by the WFB calibration anchors"
+     "tier 5 by the WFB calibration anchors",
+     "special rules from the model's entry at line 2728 of the book's text"
     ],
     "omitted": [
      "armour: no equipment entry read for this model in its army list; no worn armour carded"
@@ -12511,6 +13274,18 @@
    "kind": "creature",
    "rule": {
     "abilities": {
+     "Fear": {
+      "effects": [
+       {
+        "dc": 19,
+        "op": "frighten",
+        "radius": 30,
+        "save": "will",
+        "target": "other"
+       }
+      ],
+      "time": "swift"
+     },
      "Hand Weapon": {
       "effects": [
        {
@@ -12519,8 +13294,8 @@
          "damage": "str",
          "halves": 2
         },
-        "accuracy": 7,
-        "bonus": 5,
+        "accuracy": 9,
+        "bonus": 7,
         "dice": "1d8",
         "op": "profile",
         "power_category": "one_hand"
@@ -12528,7 +13303,7 @@
       ],
       "time": "main"
      },
-     "Hand Weapon (2 attacks)": {
+     "Hand Weapon (3 attacks)": {
       "effects": [
        {
         "ability_terms": {
@@ -12536,10 +13311,11 @@
          "damage": "str",
          "halves": 2
         },
-        "accuracy": 7,
-        "bonus": 5,
+        "accuracy": 9,
+        "bonus": 7,
         "dice": "1d8",
         "offsets": [
+         0,
          0,
          0
         ],
@@ -12549,10 +13325,23 @@
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.hatred",
+        "op": "mod",
+        "stat": "reroll_misses",
+        "turns": 1,
+        "until": "end",
+        "value": 1
+       }
+      ],
+      "time": "initial"
      }
     },
-    "ac": 14,
-    "armor_bonus": 0,
+    "ac": 16,
+    "armor_bonus": 4,
     "attributes": {
      "cha": 22,
      "con": 19,
@@ -12562,21 +13351,30 @@
     "bab": 2,
     "defense": 8,
     "dr": 0,
+    "effect_immunities": [
+     "fear"
+    ],
     "hd": 7,
     "hp": 160,
     "initiative": 0,
     "name": "Scyla Anfingrimm",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 3 by the WFB calibration anchors"
+     "tier 3 by the WFB calibration anchors",
+     "special rules from the model's entry at line 4798 of the book's text",
+     "armour save 5+ (natural save 5+): AC +4",
+     "Fear interpreted as frightened on a failed save (the engine has no shaken)",
+     "Hatred interpreted as every missed melee attack re-rolled in its first turn"
     ],
     "omitted": [
      "profile I unreadable: neutral value used",
      "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
-     "Hand Weapon (2 attacks)",
-     "Hand Weapon"
+     "Hand Weapon (3 attacks)",
+     "Hand Weapon",
+     "Fear",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -12650,8 +13448,8 @@
       "time": "main"
      }
     },
-    "ac": 14,
-    "armor_bonus": 0,
+    "ac": 22,
+    "armor_bonus": 8,
     "attributes": {
      "cha": 14,
      "con": 15,
@@ -12668,11 +13466,11 @@
     "name": "Skullcrusher",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 4 by the WFB calibration anchors"
+     "tier 4 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7431 of the book's text",
+     "armour save 3+ (chaos armour, shield): AC +8"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (2 attacks)",
      "Hand Weapon"
@@ -12751,8 +13549,8 @@
       "time": "main"
      }
     },
-    "ac": 14,
-    "armor_bonus": 0,
+    "ac": 22,
+    "armor_bonus": 8,
     "attributes": {
      "cha": 14,
      "con": 15,
@@ -12769,11 +13567,11 @@
     "name": "Skullhunter",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 4 by the WFB calibration anchors"
+     "tier 4 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7431 of the book's text",
+     "armour save 3+ (chaos armour, shield): AC +8"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (3 attacks)",
      "Hand Weapon"
@@ -13076,7 +13874,9 @@
     "name": "Wulfrik the Wanderer",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 2 by the WFB calibration anchors"
+     "tier 2 by the WFB calibration anchors",
+     "special rules from the model's entry at line 4330 of the book's text",
+     "Eye of the Gods: must issue and accept challenges; a reward roll for a kill in one; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground"
     ],
     "omitted": [
      "armour: no equipment entry read for this model in its army list; no worn armour carded"
@@ -13159,8 +13959,8 @@
       "time": "main"
      }
     },
-    "ac": 14,
-    "armor_bonus": 0,
+    "ac": 16,
+    "armor_bonus": 2,
     "attributes": {
      "cha": 17,
      "con": 11,
@@ -13177,11 +13977,11 @@
     "name": "Arahan",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 3 by the WFB calibration anchors"
+     "tier 3 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7570 of the book's text",
+     "armour save 6+ (light armour): AC +2"
     ],
-    "omitted": [
-     "armour: no equipment entry read for this model in its army list; no worn armour carded"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (3 attacks)",
      "Hand Weapon"
@@ -13328,16 +14128,19 @@
          "damage": "str",
          "halves": 2
         },
-        "accuracy": 18,
-        "bonus": 7,
+        "accuracy": 20,
+        "bonus": 9,
         "dice": "1d8",
         "op": "profile",
+        "overcomes": [
+         "magic"
+        ],
         "power_category": "one_hand"
        }
       ],
       "time": "main"
      },
-     "Hand Weapon (6 attacks)": {
+     "Hand Weapon (7 attacks)": {
       "effects": [
        {
         "ability_terms": {
@@ -13345,10 +14148,11 @@
          "damage": "str",
          "halves": 2
         },
-        "accuracy": 18,
-        "bonus": 7,
+        "accuracy": 20,
+        "bonus": 9,
         "dice": "1d8",
         "offsets": [
+         0,
          0,
          0,
          0,
@@ -13357,15 +14161,57 @@
          0
         ],
         "op": "profile",
+        "overcomes": [
+         "magic"
+        ],
         "power_category": "one_hand"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.hatred",
+        "op": "mod",
+        "stat": "reroll_misses",
+        "turns": 1,
+        "until": "end",
+        "value": 1
+       }
+      ],
+      "time": "initial"
+     },
+     "Terror": {
+      "effects": [
+       {
+        "dc": 24,
+        "op": "frighten",
+        "radius": 30,
+        "save": "will",
+        "target": "other"
+       }
+      ],
+      "time": "swift"
+     },
+     "Tree Whack": {
+      "effects": [
+       {
+        "dc": 25,
+        "kind": "physical",
+        "op": "energy",
+        "save": "ref",
+        "target": "other",
+        "value": "4d8+28"
        }
       ],
       "full_round": true,
       "time": "main"
      }
     },
-    "ac": 15,
-    "armor_bonus": 0,
+    "ac": 21,
+    "armor_bonus": 8,
     "attributes": {
      "cha": 22,
      "con": 23,
@@ -13376,6 +14222,11 @@
     "bab": 11,
     "defense": 11,
     "dr": 5,
+    "effect_immunities": [
+     "fear",
+     "killing_blow",
+     "stomp"
+    ],
     "hd": 16,
     "hp": 280,
     "initiative": -1,
@@ -13383,12 +14234,24 @@
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
      "tier 2 by the WFB calibration anchors",
-     "equipment from the army list entry at line 7340 of the book's text"
+     "special rules from the model's entry at line 5835 of the book's text",
+     "Blessings of the Ancients: +1 to cast spells while in a forest; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "equipment from the army list entry at line 7340 of the book's text",
+     "armour save 3+ (natural save 3+): AC +8",
+     "ward save 6+",
+     "Forest Spirit: magical attacks, a 6+ ward save, Immune to Psychology",
+     "Tree Whack (an Initiative test or D6 wounds, no armour save) interpreted as a Reflex save, DC 10 + half HD + Str, or one blow's damage times the D6's mean; after its attacks in the policy",
+     "Hatred interpreted as every missed melee attack re-rolled in its first turn",
+     "Large Target: too large for a Killing Blow or a Stomp; it claims no cover, and the engine gives none",
+     "Flammable (wounds from Flaming Attacks doubled) interpreted as fire damage doubled"
     ],
     "omitted": [],
     "policy": [
-     "Hand Weapon (6 attacks)",
-     "Hand Weapon"
+     "Hand Weapon (7 attacks)",
+     "Hand Weapon",
+     "Tree Whack",
+     "Terror",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {
@@ -13401,6 +14264,9 @@
     "status": "WHFB 8th profile conversion",
     "system": "35",
     "touch": 9,
+    "vulnerable": [
+     "fire"
+    ],
     "wfb_profile": {
      "a": 6,
      "i": 2,
@@ -13415,6 +14281,7 @@
   },
   "whfb_wargame|Armybook_8ed - Wood Elves|Forest Dragon": {
    "actor": {
+    "fly": 60,
     "speed": 40
    },
    "edition": "whfb",
@@ -13435,6 +14302,9 @@
         "bonus": 7,
         "dice": "1d8",
         "op": "profile",
+        "overcomes": [
+         "magic"
+        ],
         "power_category": "one_hand"
        }
       ],
@@ -13459,15 +14329,30 @@
          0
         ],
         "op": "profile",
+        "overcomes": [
+         "magic"
+        ],
         "power_category": "one_hand"
        }
       ],
       "full_round": true,
       "time": "main"
+     },
+     "Terror": {
+      "effects": [
+       {
+        "dc": 18,
+        "op": "frighten",
+        "radius": 30,
+        "save": "will",
+        "target": "other"
+       }
+      ],
+      "time": "swift"
      }
     },
-    "ac": 16,
-    "armor_bonus": 0,
+    "ac": 24,
+    "armor_bonus": 8,
     "attributes": {
      "cha": 14,
      "con": 23,
@@ -13478,20 +14363,31 @@
     "bab": 7,
     "defense": 10,
     "dr": 5,
+    "effect_immunities": [
+     "fear",
+     "killing_blow",
+     "stomp"
+    ],
     "hd": 13,
     "hp": 180,
     "initiative": 0,
     "name": "Forest Dragon",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 3 by the WFB calibration anchors"
+     "tier 3 by the WFB calibration anchors",
+     "special rules from the model's entry at line 5724 of the book's text",
+     "armour save 3+ (natural save 3+): AC +8",
+     "ward save 6+",
+     "Forest Spirit: magical attacks, a 6+ ward save, Immune to Psychology",
+     "Large Target: too large for a Killing Blow or a Stomp; it claims no cover, and the engine gives none"
     ],
     "omitted": [
      "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (5 attacks)",
-     "Hand Weapon"
+     "Hand Weapon",
+     "Terror"
     ],
     "reviewed": true,
     "saves": {
@@ -13623,6 +14519,27 @@
        }
       ],
       "time": "main"
+     },
+     "Standing rules": {
+      "effects": [
+       {
+        "group": "wfb.asf",
+        "op": "mod",
+        "stat": "initiative",
+        "turns": 1,
+        "until": "encounter",
+        "value": 20
+       },
+       {
+        "group": "wfb.asf.reroll",
+        "op": "mod",
+        "stat": "reroll_misses_faster",
+        "turns": 1,
+        "until": "encounter",
+        "value": 1
+       }
+      ],
+      "time": "initial"
      }
     },
     "ac": 12,
@@ -13644,11 +14561,16 @@
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
      "tier 5 by the WFB calibration anchors",
-     "equipment from the army list entry at line 7488 of the book's text"
+     "special rules from the model's entry at line 4369 of the book's text",
+     "Blessings of the Ancients: +1 to cast spells while in a forest; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "Forest Stalker: Forest Strider; in a forest one more rank shoots and 1s to wound are re-rolled; a regiment, deployment or terrain rule: nothing to change in a single combat on open ground",
+     "equipment from the army list entry at line 7488 of the book's text",
+     "Always Strikes First interpreted as +20 initiative, and missed melee attacks re-rolled while its initiative is the enemy's or better and the enemy has not the same rule"
     ],
     "omitted": [],
     "policy": [
-     "Hand Weapon"
+     "Hand Weapon",
+     "Standing rules"
     ],
     "reviewed": true,
     "saves": {

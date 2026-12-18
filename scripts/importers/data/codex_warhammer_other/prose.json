@@ -241,31 +241,13 @@
   "sha256": "ae04ec30fae038a7f9f00d8ce84b3bb85b7ce48086757d6f897eb4cde60725b1"
  },
  "whfb_wargame|Armybook_8ed - Vampire Counts|Hellwraith": {
-  "gaps": [
-   "magical attacks"
-  ],
   "melee_kind": "fire",
   "melee_touch": true,
   "sha256": "ff63ddde5aa9e1f151977502d90111f29d9751a085e582064005521c617ea10b"
  },
  "whfb_wargame|Armybook_8ed - Vampire Counts|Hexwraith": {
-  "gaps": [
-   "magical attacks"
-  ],
   "melee_kind": "fire",
   "melee_touch": true,
   "sha256": "ff63ddde5aa9e1f151977502d90111f29d9751a085e582064005521c617ea10b"
- },
- "whfb_wargame|Armybook_8ed - Wood Elves|Unicorn": {
-  "gaps": [
-   "needs primitive: charge-only weapon bonus"
-  ],
-  "sha256": "77240e246b569164b8710aed0bf6987be9fdc01eaed826c2a0c9f8ed8ac4044f"
- },
- "whfb_wargame|Armybook_8ed - Wood Elves|Warhawk": {
-  "gaps": [
-   "needs primitive: charge-only Killing Blow"
-  ],
-  "sha256": "251a6e2d40d8dae28f75e4ab623a32d8b9ae047a5ba2d945c1a842b2d6679139"
  }
 }

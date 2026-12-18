@@ -756,17 +756,24 @@ WFB_RULEBOOK = {
     "randommovement": "random movement", "stomp": "stomp", "thunderstomp": "thunderstomp",
     "flamingattacks": "flaming attacks", "talismanictattoos": "ward 6",
     "scalyskin": "scaly skin", "randomattacks": "random attacks",
+    "brassbehemoth": "brass behemoth", "stormrage": "storm rage",
+    "armouredcopter": "armoured copter", "treewhack": "tree whack",
+    "alwaysstrikeslast": "always strikes last",
+    # Warriors of Chaos, Marks of Chaos.
+    "markofkhorne": "frenzy", "markofnurgle": "mark of nurgle",
+    "markoftzeentch": "mark of tzeentch", "markofslaanesh": "immune",
 }
 # Misreadings of a rule name in the scans.
-WFB_MISREAD = {"kiuingblow": "killingblow", "daemonoftzeenteh": "daemonoftzeentch"}
+WFB_MISREAD = {"kiuingblow": "killingblow", "daemonoftzeenteh": "daemonoftzeentch",
+               "sealyskin": "scalyskin"}
 # Rules that govern the regiment, the deployment or the terrain: what each
 # does, for the card's notes. Nothing in a single combat on open ground.
 WFB_UNIT_LEVEL = {
     "relentless": "marching near the enemy needs no Leadership test",
     "martialprowess": "one more rank fights and shoots",
     "valourofages": "re-rolls failed Panic, Fear and Terror tests against a Dark Elf army",
-    "foreststalker": "Forest Strider, and one more rank shoots and 1s to wound are re-rolled "
-                     "while the unit stands in a forest",
+    "foreststalker": "Forest Strider; in a forest one more rank shoots and 1s to wound are "
+                     "re-rolled",
     "foreststrider": "no Dangerous Terrain tests in forests",
     "aquatic": "Marshland and River Strider; harder to shoot while in water",
     "fastcavalry": "Vanguard move, free reforms, feigned flight",
@@ -780,7 +787,8 @@ WFB_UNIT_LEVEL = {
     "spectralsteeds": "the rider moves through terrain as an Ethereal model",
     "loremaster": "knows every spell of its lore",
     "sniper": "may pick out its own target at -1 to hit",
-    "markoftzeentch": "a Mark of Chaos bought in the army list",
+    "masterofthedead": "its spell may raise Skeleton Warriors past their starting size",
+    "entrenchment": "one war machine of the army may be entrenched before the battle",
 }
 WFB_NOTES = {
     "killing blow": "Killing Blow: threat range 19-20, and a confirmed natural 20 that deals "
@@ -842,6 +850,64 @@ WFB_NOTES = {
     "breath weapon": "Breath Weapon interpreted as its close-combat form, once a fight: 2D6 "
                      "automatic hits at the stated Strength",
     "fear": "Fear interpreted as frightened on a failed save (the engine has no shaken)",
+    "brass behemoth": "Brass Behemoth: the mount adds 2 to its rider's armour save, not the "
+                      "usual 1 of a mounted model",
+    "storm rage": "Storm Rage (a 2+ ward save against lightning) interpreted as electricity "
+                  "resistance 20: the ward rows' 5 a step, two steps past the 4+ row's 10",
+    "armoured copter": "Armoured Copter: a 4+ armour save",
+    "tree whack": "Tree Whack (an Initiative test or D6 wounds, no armour save) interpreted "
+                  "as a Reflex save, DC 10 + half HD + Str, or one blow's damage times the "
+                  "D6's mean; after its attacks in the policy",
+    "always strikes last": "Always Strikes Last interpreted as -20 initiative; with Always "
+                           "Strikes First the two cancel and neither applies",
+    "mark of nurgle": "Mark of Nurgle (-1 to hit it in close combat) interpreted as +3 AC, one "
+                      "D6 step on a d20",
+    "mark of tzeentch": "Mark of Tzeentch: a 6+ ward save, or a ward save it already has "
+                        "improved by 1, to 3+ at best",
+    "impale": "its close-combat attacks gain Strength on a turn in which it charges: the "
+              "opening round (the charge)",
+    "charge killing blow": "it has Killing Blow on a turn in which it charges: threat range "
+                           "19-20 and the slaying natural 20 in the opening round (the charge)",
+}
+# Armour the army lists give a model whose scanned entry army_list_equipment
+# cannot join to its name (the scan sets a page's profiles apart from its
+# "Equipment:" blocks): the armour words of the entry and the line of the
+# book's text they stand on, read from the list by hand.
+WFB_LISTED = {
+    "warriorsofchaos": {
+        "chaoswarrior": (("chaos armour",), 6640), "aspiringchampion": (("chaos armour",), 6640),
+        "chosen": (("chaos armour",), 6949), "chosenchampion": (("chaos armour",), 6949),
+        "chaosknight": (("chaos armour", "shield", "barding"), 6974),
+        "doomknight": (("chaos armour", "shield", "barding"), 6974),
+        "chaosogre": (("heavy armour",), 7056), "ogremutant": (("heavy armour",), 7056),
+        "skullcrusher": (("chaos armour", "shield"), 7431),
+        "skullhunter": (("chaos armour", "shield"), 7431),
+        "exaltedhero": (("chaos armour",), 6300),
+        "marauderhorseman": ((), 6843), "marauderhorsemaster": ((), 6843),
+        "chaostroll": ((), 7150), "chaossorcerer": (("chaos armour",), 6407),
+        "festustheleechlord": ((), 6318), "dragonogre": ((), 7130),
+    },
+    "dwarfs": {
+        "hammerer": (("heavy armour",), 7344), "keeperofthegate": (("heavy armour",), 7344),
+        "ironbreaker": (("gromril armour", "shield"), 7353),
+        "ironbeard": (("gromril armour", "shield"), 7353),
+        "ranger": (("heavy armour",), 7587), "oldeadeye": (("heavy armour",), 7587),
+        "irondrake": (("gromril armour",), 7606), "ironwarden": (("gromril armour",), 7606),
+        "dwarfcrew": (("light armour",), 7569), "lord": (("gromril armour",), 7060),
+        "quarreller": (("heavy armour",), 7303), "oldguard": (("heavy armour",), 7328),
+        "daemonslayer": ((), 7098), "dragonslayer": ((), 7216),
+    },
+    "vampirecounts": {
+        "skeletonwarrior": (("light armour", "shield"), 7184),
+        "skeletonwarrio": (("light armour", "shield"), 7184),
+        "vampire": ((), 7040), "vampires": ((), 7040),
+    },
+    "lizardmen": {
+        "sauruswarrior": (("shield",), 7311), "skink": (("shield",), 7328),
+        "skinkbrave": (("shield",), 7328),
+    },
+    "woodelves": {"gladeguard": ((), 7784), "naestra": (("light armour",), 7570),
+                  "arahan": (("light armour",), 7570)},
 }
 # Warhammer Fantasy Battle 8th edition troop types (rulebook, Troop Types).
 WFB_TROOPS = ("monstrousinfantry", "monstrouscavalry", "monstrousbeast", "warbeast", "warmachine",
@@ -931,6 +997,56 @@ def _army_book(book):
         return tuple(path.read_text(encoding="utf8", errors="replace").splitlines())
     except OSError:
         return None
+
+
+def listed_armour(book, name):
+    """(armour items, line number) from WFB_LISTED for a model of this army
+    book, or None."""
+    army = _letters(re.sub(r"\(.*?\)", "", str(book).split(" - ", 1)[-1]))
+    entry = WFB_LISTED.get(army, {}).get(_letters(name))
+    return (list(entry[0]), entry[1]) if entry else None
+
+
+RULES_LINE = re.compile(r"^\W{0,3}S\s*P\s*E\s*C\s*I\s*A\s*L\s+R\s*U\s*L\s*E\s*S\s*:\s*(.*)$")
+
+
+def army_book_rules(book, name, unit=None):
+    """(rule names text, line number) of the "SPECIAL RULES:" line of the
+    model's own entry in its army book, or None when none is read: the first
+    such line with the model's name (or its unit's) alone on one of the 45
+    lines above it, within the nearest profile table (back to its "M WS BS"
+    heading), and no other entry's list between.
+    For a row whose own text carries no list (the summary pages)."""
+    lines = _army_book(book)
+    if lines is None:
+        return None
+    for key in (_letters(name), _letters(unit)):
+        if len(key) < 4 or key in LIST_HEADS:
+            continue
+        for i, line in enumerate(lines):
+            m = RULES_LINE.match(line)
+            if not m:
+                continue
+            for back in range(1, 46):
+                if i - back < 0 or RULES_LINE.match(lines[i - back]):
+                    break
+                head = _letters(re.split(r"\d", lines[i - back])[0])
+                if head.startswith("mws"):
+                    break  # the table's heading: an earlier table is another entry's
+                if head in (key, key + "s"):
+                    text = m[1].strip()
+                    # The list runs on to its full stop, over the scan's
+                    # blank lines, and never into a rule's description.
+                    for more in lines[i + 1:i + 9]:
+                        if re.search(r"\.\s*$", text) or re.match(
+                                r"^[^,.]{3,40}:\s", more.strip()) or more.startswith("## [PDF"):
+                            break
+                        text += " " + more.strip()
+                    # A list the scan set letter by letter.
+                    text = re.sub(r"\b(\w) (?=\w\b)", r"\1", text)
+                    text = re.split(r"\.(?:\s|$)", text)[0]
+                    return " ".join(text.split()), i + 1
+    return None
 
 
 LIST_STOP = re.compile(r"^\W{0,3}(Magic Items|Special Rules|Options|Magic|Mount|Upgrades)\s*:?\s*$")
@@ -1053,15 +1169,22 @@ def tabletop_card(row, system, equipment=None):
         raise Unsupported("source: profile without attacks or wounds")
     omitted, gaps, notes = [], {}, []
     listed, theirs = wfb_rules(full, name)
+    if not listed and not theirs and row.get("book"):
+        # The row's own text lists no rules (a summary page's profile): the
+        # list of the model's entry in the same book.
+        found = army_book_rules(row["book"], name, f.get("unit_context"))
+        if found:
+            listed, theirs = wfb_rules("SPECIAL RULES: " + found[0] + ".", name)
+            notes.append(f"special rules from the model's entry at line {found[1]} of the "
+                         "book's text")
     rules = {}  # rule -> its bracketed argument
     for key, arg, printed in listed:
         rule = WFB_PORTED.get(key) or WFB_RULEBOOK.get(key)
         if rule:
             rules.setdefault(rule, arg)
         elif key in WFB_UNIT_LEVEL:
-            notes.append(f"{printed}: {WFB_UNIT_LEVEL[key]}; a rule of the regiment, its "
-                         "deployment or the terrain, with nothing to change in a single combat "
-                         "on open ground")
+            notes.append(f"{printed}: {WFB_UNIT_LEVEL[key]}; a regiment, deployment or "
+                         "terrain rule: nothing to change in a single combat on open ground")
             gaps["regiment rule: " + WFB_UNIT_LEVEL[key]] = 1
         else:
             # A rule of this one unit, described in its own army book entry.
@@ -1105,6 +1228,8 @@ def tabletop_card(row, system, equipment=None):
     ward, natural_save = wfb_saves(full, name)
     if "ward 6" in rules or "forest spirit" in rules:
         ward = min(ward or 7, 6)
+    if "armoured copter" in rules:
+        natural_save = min(natural_save or 7, 4)
     if rules.get("scaly skin"):
         sc = re.match(r"\s*(\d)\s*\+", rules["scaly skin"])
         if sc:
@@ -1114,7 +1239,8 @@ def tabletop_card(row, system, equipment=None):
     sv = re.match(r"^(\d)\+$", p.get("Sv", "") or "")
     chariot = re.search(r"armour\s*save\s*(\d)\s*\+", f.get("troop_type") or "", re.I)
     if equipment is None and row.get("book"):
-        found = army_list_equipment(row["book"], name, f.get("unit_context"))
+        found = (army_list_equipment(row["book"], name, f.get("unit_context"))
+                 or listed_armour(row["book"], name))
         if found is not None:
             equipment = found[0]
             notes.append(f"equipment from the army list entry at line {found[1]} of the book's text")
@@ -1135,7 +1261,7 @@ def tabletop_card(row, system, equipment=None):
             worn.append(item)
         if troop in ("cavalry", "monstrouscavalry") and not mount and (
                 equipment is not None or natural_save):
-            thick = 2 if "thick-skinned" in low_text else 1
+            thick = 2 if "thick-skinned" in low_text or "brass behemoth" in rules else 1
             points += thick
             worn.append("mounted +%d" % thick)
     points = min(points, 6)  # no save is better than 1+
@@ -1144,7 +1270,14 @@ def tabletop_card(row, system, equipment=None):
         notes.append(f"armour save {7 - points}+ ({', '.join(worn)}): AC +{armour}")
     if p.get("Sv") and not sv:
         omitted.append(f"save {p['Sv']}: no armour save carded")
-    if equipment is None and not (sv or chariot):
+    beast = troop in ("monster", "swarm") or (
+        troop in ("warbeast", "monstrousbeast") and not mount)
+    bare = beast or "daemons of chaos" in str(row.get("book")).casefold()
+    if equipment is None and not (sv or chariot) and bare:
+        notes.append("no worn armour: " + (
+            f"a {troop} has no equipment entry in the army lists" if beast else
+            "the Daemons of Chaos army list gives no model an equipment entry"))
+    elif equipment is None and not (sv or chariot):
         omitted.append("armour: no equipment entry read for this model in its army list; "
                        "no worn armour carded")
     t = _tables()
@@ -1235,6 +1368,15 @@ def tabletop_card(row, system, equipment=None):
     # The opening round, which the engine starts in contact, is the charge.
     charge_strength = int(has("resolute")) + int(has("daemon of khorne"))
     charge_attacks = int(has("devastating charge"))
+    impale = re.search(r"close combat attacks have a \+(\d) Strength bonus on a turn in "
+                       r"which it charges", flat)
+    if impale:
+        charge_strength += int(impale[1])
+        used.append("impale")
+    swoop = re.search(r"on a turn in which an? ([\w' -]{1,30}) charges, it has the Killing "
+                      r"Blow special rule", flat, re.I)
+    charge_blow = bool(swoop) and "killing_blow" not in effect and (
+        _letters(swoop[1]).rstrip("s") == _letters(name).rstrip("s"))
     impact = wfb_dice(rules["impact hits"]) if has("impact hits") else None
     puff = None
     if breath:
@@ -1244,10 +1386,13 @@ def tabletop_card(row, system, equipment=None):
         puff = _hits((2, 6, 0), dict(op="energy", kind="physical", target="other",
                                      value=_blow(bmod)))
         used.append("breath weapon")
-    if charge_strength or charge_attacks or impact:
+    if charge_strength or charge_attacks or impact or charge_blow:
         up = t.modifier(t.from_wfb({"s": vals["S"] + charge_strength})["str"]) - smod
         charged = dict(effect, accuracy=effect["accuracy"] + up, bonus=effect["bonus"] + up,
                        offsets=[0] * (attacks + charge_attacks))
+        if charge_blow:
+            charged.update(critical=19, killing_blow=True)
+            used.append("charge killing blow")
         opening = ([_hits(impact, hit)] if impact else []) + ([puff] if puff else [])
         abilities["Charge"] = dict(time="main", full_round=True, cost={"charge": 1},
                                    effects=opening + [charged] + tail)
@@ -1261,11 +1406,19 @@ def tabletop_card(row, system, equipment=None):
         abilities[f"Hand Weapon ({attacks} attacks)"] = dict(
             time="main", full_round=True, effects=[dict(effect, offsets=[0] * attacks)] + tail)
     abilities["Hand Weapon"] = dict(time="main", effects=[effect] + tail)
+    if has("tree whack"):
+        n, sides = dice_for(0).split("d")
+        abilities["Tree Whack"] = dict(time="main", full_round=True, effects=[dict(
+            op="energy", kind="physical", target="other", save="ref",
+            dc=10 + hd // 2 + smod,
+            value=f"{4 * int(n)}d{sides}" + (f"+{4 * smod}" if smod > 0 else ""))])
     natural, dr = WFB_TOUGHNESS.get(min(vals["T"], 8), (0, 0))
     if vals["T"] == 5 and not (undead or "daemonic" in rules):
         dr = 0  # "consider DR 5/magic on undead/daemons"
     if "daemonic" in rules:
         ward = min(ward or 7, 5)  # Daemonic is a 5+ ward save
+    if has("mark of tzeentch"):
+        ward = max(3, ward - 1) if ward else 6
     if ward:
         # "Ward Save 6+/5+/4+ -> DR x/-; 4+ ward = DR 10/-": 5 a step.
         dr = max(dr, {6: 2, 5: 5, 4: 10}.get(ward, 10 if ward < 4 else 0))
@@ -1292,7 +1445,10 @@ def tabletop_card(row, system, equipment=None):
                          group="wfb.ethereal"),
                     dict(op="mod", stat="dr", value=1000, dr_bypass="magic", until="encounter",
                          turns=1, group="wfb.ethereal.dr")]
-    if has("always strikes first"):
+    if has("always strikes last") and "always strikes first" not in rules:
+        initial.append(dict(op="mod", stat="initiative", value=-20, until="encounter", turns=1,
+                            group="wfb.asl"))
+    if has("always strikes first") and "always strikes last" not in rules:
         initial += [dict(op="mod", stat="initiative", value=20, until="encounter", turns=1,
                          group="wfb.asf"),
                     dict(op="mod", stat="reroll_misses_faster", value=1, until="encounter",
@@ -1303,7 +1459,7 @@ def tabletop_card(row, system, equipment=None):
     if has("cold-blooded"):
         initial.append(dict(op="mod", stat="will", value=3, until="encounter", turns=1,
                             group="wfb.cold"))
-    if has("daemon of nurgle"):
+    if any([has("daemon of nurgle"), has("mark of nurgle")]):
         initial.append(dict(op="mod", stat="ac", value=3, until="encounter", turns=1,
                             group="wfb.nurgle"))
     if "shieldwall" in rules:
@@ -1317,7 +1473,8 @@ def tabletop_card(row, system, equipment=None):
         abilities["Standing rules"] = dict(time="initial", effects=initial)
     resist = "magic resistance" in rules
     good_will = (extra["Ld"] or 7) >= 8 or has("stubborn")
-    for rule in ("large target", "flammable", "stupidity", "regeneration", "random movement"):
+    for rule in ("large target", "flammable", "stupidity", "regeneration", "random movement",
+                 "brass behemoth", "storm rage", "armoured copter"):
         has(rule)
     card = {
         "system": "35",
@@ -1377,6 +1534,8 @@ def tabletop_card(row, system, equipment=None):
         card["effect_immunities"] = immunities
     if "flammable" in rules:
         card["vulnerable"] = ["fire"]
+    if "storm rage" in rules:
+        card["resistance"] = {"electricity": 20}
     if "regeneration" in rules:
         # "Fast healing 5-15 by tier; bypassed by fire".
         actor["regeneration"] = 15 if tier <= 2 else 10 if tier == 3 else 5

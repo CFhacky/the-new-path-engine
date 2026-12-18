@@ -304,6 +304,125 @@ class Fixture(unittest.TestCase):
         self.assertEqual(sb.wfb_saves(text, "Chaos Dwarf Handlers"), (None, None))
         self.assertEqual(sb.wfb_saves("It has a 5+ ward save against shooting.", "x"), (None, None))
 
+    def test_rules_and_armour_read_from_the_army_book(self):
+        """A summary-page row lists no rules: they come from the model's own
+        entry in its army book, and never from another entry's list. The
+        armour of an entry the scan cannot join comes from WFB_LISTED."""
+        import os
+        import tempfile
+        book = "Armybook_8ed - Test Host"
+        text = "\n".join([
+            "M WS BS S T W I A Ld", "Brass Rider", "4 5 3 4 4 1 5 2 8", "Brass Champion",
+            "Great Brass Beast", "TROOP TYPE: Monstrous Cavalry.", "M WS BS S T W I A Ld",
+            "Great Brass Beast", "7 5 0 5 4 3 2 3 7",
+            "SPECIAL RULES: Fear, Poisoned Attacks.",
+            "Thick Hide: an invented description line.",
+            "SPECIAL RULES: Hatred, Mark of Tzeentch,", "", "Always Strikes Last.",
+            "M WS BS S T W I A Ld", "Mist Dancer", "5 6 4 3 3 1 6 2 8",
+            "SPECIAL RULES:", "", "E t h e r e a l , U n d e a d ."])
+        with tempfile.TemporaryDirectory() as root:
+            folder = Path(root) / "_text" / "Warhammer" / "Fantasy" / "Armybooks" / "8 ed"
+            folder.mkdir(parents=True)
+            (folder / (book + ".md")).write_text(text, encoding="utf8")
+            before = os.environ.get("NEW_PATH_SOURCEBOOKS")
+            os.environ["NEW_PATH_SOURCEBOOKS"] = root
+            try:
+                self.assertEqual(sb.army_book_rules(book, "Great Brass Beast"),
+                                 ("Fear, Poisoned Attacks", 10))
+                # The riders' names stand in an earlier table: not their list,
+                # and the second list has another list above it.
+                self.assertIsNone(sb.army_book_rules(book, "Brass Rider"))
+                self.assertEqual(sb.army_book_rules(book, "Mist Dancer"), ("Ethereal , Undead", 18))
+                man = "M 5 WS 6 BS 4 S 3 T 3 W 1 I 6 A 2 Ld 8"
+                ghost, _, _ = sb.tabletop_card(dict(f=dict(profile=man), name="Mist Dancer",
+                                                    book=book, full=None), "whfb")
+                self.assertIn("Standing rules", ghost["abilities"])
+                self.assertEqual(ghost["type"]["subtypes"], ["incorporeal"])
+                self.assertIn("special rules from the model's entry at line 18 of the book's text",
+                              ghost["notes"])
+                # A row with its own list keeps it.
+                own, _, _ = sb.tabletop_card(dict(f=dict(profile=man), name="Mist Dancer",
+                                                  book=book, full="SPECIAL RULES: Fear."), "whfb")
+                self.assertNotIn("Standing rules", own["abilities"])
+            finally:
+                if before is None:
+                    del os.environ["NEW_PATH_SOURCEBOOKS"]
+                else:
+                    os.environ["NEW_PATH_SOURCEBOOKS"] = before
+                sb._army_book.cache_clear()
+        # The table's own Tier 4 anchor wears its Chaos armour (4+): AC +6.
+        self.assertEqual(sb.listed_armour("Armybook_8ed - Warriors of Chaos 2012", "Chaos Warrior"),
+                         (["chaos armour"], 6640))
+        self.assertEqual(sb.listed_armour("Armybook_8ed - Dwarfs - 2014", "Ironbreaker")[0],
+                         ["gromril armour", "shield"])
+        self.assertIsNone(sb.listed_armour("Armybook_8ed - Dwarfs - 2014", "Chaos Warrior"))
+        for items, _ in (e for army in sb.WFB_LISTED.values() for e in army.values()):
+            self.assertLessEqual(set(items), set(dict(sb.WFB_ARMOUR)))
+        warrior = cx.table_cache()["whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Warrior"]
+        self.assertEqual(warrior["rule"]["armor_bonus"], 6)
+        self.assertIn("armour save 4+ (chaos armour): AC +6", warrior["rule"]["notes"])
+        self.assertFalse([o for o in warrior["rule"]["omitted"] if o.startswith("armour")])
+        # A monster has no equipment entry: said in the notes, nothing left out.
+        beast, _, _ = sb.tabletop_card(dict(f=dict(
+            profile="M 6 WS 3 BS 0 S 6 T 6 W 5 I 2 A 4 Ld 6", troop_type="Monster"),
+            full=None), "whfb")
+        self.assertEqual(beast["omitted"], [])
+        self.assertIn("no worn armour: a monster has no equipment entry in the army lists",
+                      beast["notes"])
+
+    def test_army_book_rules_of_one_unit(self):
+        """Marks of Chaos, Always Strikes Last, Brass Behemoth, Storm Rage,
+        Armoured Copter, Tree Whack and the two charge-only rules."""
+        man = "M 4 WS 4 BS 3 S 4 T 4 W 1 I 4 A 2 Ld 7"
+
+        def card(rules, text="", troop="Infantry", equipment=(), name="Model"):
+            return sb.tabletop_card(dict(f=dict(profile=man, troop_type=troop), name=name,
+                                         full=f"SPECIAL RULES: {rules}.{text}"),
+                                    "whfb", equipment=equipment)[0]
+
+        plain = card("Fear")
+        marked = card("Mark of Khorne, Mark of Nurgle, Mark of Tzeentch, Always Strikes Last")
+        self.assertEqual(marked["omitted"], [])
+        # Khorne: Frenzy, one more attack. Nurgle: -1 to hit it. Tzeentch: 6+ ward.
+        self.assertIn("Hand Weapon (3 attacks)", marked["abilities"])
+        mods = {e["stat"]: e["value"] for e in marked["abilities"]["Standing rules"]["effects"]}
+        self.assertEqual(mods, dict(initiative=-20, ac=3))
+        self.assertEqual(marked["dr"], 2)
+        self.assertIn("ward save 6+", marked["notes"])
+        # An existing ward improves by one; first and last strikes cancel.
+        better = card("Mark of Tzeentch, Daemonic, Always Strikes First, Always Strikes Last")
+        self.assertIn("ward save 4+", better["notes"])
+        self.assertNotIn("Standing rules", better["abilities"])
+        self.assertIn("fear", card("Mark of Slaanesh")["effect_immunities"])
+        # Brass Behemoth: +2 to the rider's save, not the cavalry +1.
+        rider = card("Brass Behemoth", troop="Monstrous Cavalry", equipment=["chaos armour"])
+        self.assertIn("armour save 2+ (chaos armour, mounted +2): AC +10", rider["notes"])
+        self.assertEqual(card("Storm Rage")["resistance"], {"electricity": 20})
+        self.assertIn("armour save 4+ (natural save 4+): AC +6", card("Armoured Copter")["notes"])
+        tree = card("Tree Whack")
+        whack = tree["abilities"]["Tree Whack"]["effects"][0]
+        smod = (tree["attributes"]["str"] - 10) // 2
+        self.assertEqual((whack["save"], whack["dc"], whack["value"]),
+                         ("ref", 10 + tree["hd"] // 2 + smod, f"4d8+{4 * smod}"))
+        self.assertEqual(tree["policy"][-1], "Tree Whack")
+        for c in (marked, rider, tree, card("Storm Rage")):
+            for rule in c["abilities"].values():
+                for e in rule["effects"]:
+                    abilities.validate_effect(e, set(c.get("pools", {})))
+        # Charge-only Strength and Killing Blow live in the opening Charge.
+        horn = card("Fear", "\n\nGore: Its close combat attacks have a +2 Strength bonus on a "
+                    "turn in which it charges.")
+        charged = horn["abilities"]["Charge"]["effects"][0]
+        self.assertGreater(charged["bonus"], horn["abilities"]["Hand Weapon"]["effects"][0]["bonus"])
+        self.assertEqual(horn["omitted"], plain["omitted"])
+        hawk = card("Fly", "\n\nDive: On a turn in which a Hawk charges, it has the Killing Blow "
+                    "special rule.", name="Hawk")
+        self.assertEqual(hawk["abilities"]["Charge"]["effects"][0]["killing_blow"], True)
+        self.assertNotIn("killing_blow", hawk["abilities"]["Hand Weapon"]["effects"][0])
+        rider = card("Fly", "\n\nDive: On a turn in which a Hawk charges, it has the Killing Blow "
+                     "special rule.", name="Hawk Rider")
+        self.assertNotIn("Charge", rider["abilities"])
+
     def test_weapon_splitting(self):
         parts = sb.split_weapons("Hand Weapon (Sword) (1d10+4; CV +1), Dagger or Bow; "
                                  "Claws and Great Weapon, Best Crafted Shield")
@@ -365,10 +484,11 @@ class KernelParity(unittest.TestCase):
             for key in converted():
                 card = cx.table_cache()[key]["rule"]
                 report = cx.compile_card(card, reviewed=True)
-                # The attacks: the routine and the single attack (Fear, Terror
-                # and Ethereal are swift).
+                # Every main action: the charge, the routine, the single
+                # attack, a breath or a Tree Whack (Fear and Terror are swift;
+                # the standing rules are in place before the first turn).
                 labels = [k for k in card.get("policy", card["abilities"])
-                          if card["abilities"][k].get("time") == "main"][:2]
+                          if card["abilities"][k].get("time") == "main"]
                 for label in labels:
                     e = card["abilities"][label]["effects"][0]
                     with self.subTest(key=key, attack=label):
