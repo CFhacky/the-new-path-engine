@@ -39,7 +39,13 @@ reads, are carded here too (texted_rows), from their Markdown level table.
   at least three rows fit one PH progression per column (progression() gives
   the values at a level). Class features and spellcasting are not carded.
   A texted compendium row's Markdown table ("| 1st | +1 | +2 | +0 | +0 |")
-  is read the same way (markdown_progression).
+  is read the same way (markdown_progression). Where every scan of a level
+  table is damaged, or the export holds no text for the class at all
+  (blank_rows), the table is read by hand from the rendered page and loaded
+  into the private repair store with ``--hand EXPORT FILE...`` (HAND); a
+  class a person read and found off the PH progressions, or split into
+  variants, keeps that person's reason (data/codex_recovered_other/
+  hand_gaps.json, committed: short wording and the row's sha256 only).
 * ``teatd_realm``: no row compiles; each gets its gap.
 
 The Codex text is private. The committed table (data/codex_recovered_other/
@@ -75,6 +81,11 @@ NAME = "codex_recovered_other"
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data" / "codex_recovered_other"
 TABLE = DATA / "rules.json"
+HAND_GAPS = DATA / "hand_gaps.json"
+# A level table read by hand from the page image lives in the private repair
+# store (_source_repair) under a source that begins with HAND.
+HAND = "hand correction"
+DRAGON_PDF = "Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf"
 EXPORT = Path(os.environ.get("CODEX_EXPORT",
                              ROOT.parent / "private" / "codex-build" / "engine_data.json"))
 FAMILIES = ("ad2e_monster", "prestige_class", "terms_and_affixes", "teatd_realm",
@@ -660,6 +671,18 @@ def owned_table_lines(name, full, names):
     return out
 
 
+# The skill line as most tables print it; then the wordings some pages print
+# instead ("Skill Points per Level", "... at Each Additional Level"), read
+# only where the first reads nothing.
+SKILL_LINES = (re.compile(r"Skill Points at Each Level:\s*(\d+)\s*\+\s*Int"),
+               re.compile(r"Skill Points (?:at Each Additional Level|per Level):\s*(\d+)\s*\+\s*Int"))
+
+
+def skill_points(text):
+    """The skill-point match of a level table's text, or None."""
+    return next((m for m in (p.search(text or "") for p in SKILL_LINES) if m), None)
+
+
 def prestige_progression(name, f, full, names):
     """The class chassis read from the recovered level table, or Unsupported."""
     hd = re.fullmatch(r"d(\d+)", (f.get("hit_die") or "").strip())
@@ -691,7 +714,7 @@ def prestige_progression(name, f, full, names):
     stated = [level for level, words in lines
               if not words or words[0][:1] in "+#-~0123456789"]
     levels = max(stated + [level for level, _ in rows])
-    skill = re.search(r"Skill Points at Each Level:\s*(\d+)\s*\+\s*Int", full or "")
+    skill = skill_points(full)
     omitted = list(PRESTIGE_OMITTED)
     if not skill:
         omitted.append("skill points per level (unreadable in the recovered text)")
@@ -776,6 +799,11 @@ def convert(row, prestige_names=(), repair=None):
     family, f, full = row["fam"], row.get("f") or {}, row.get("full")
     edition = _scripts("rule_sources").edition(row["sys"])
     entry = dict(edition=edition, sha256=sha(full), fields_sha256=fields_sha(f))
+    reviewed = hand_gaps().get(row_key(family, row.get("book"), row["name"]))
+    if reviewed and reviewed["sha256"] == entry["sha256"]:
+        # A person read the page: their reason stands for this row text.
+        entry.update(rule=None, gap=reviewed["gap"])
+        return entry
     try:
         if family == "ad2e_monster":
             overlay, actor = adnd2_overlay(f)
@@ -800,7 +828,7 @@ def convert(row, prestige_names=(), repair=None):
                 entry.update(kind=kind, rule=patch)
             else:
                 raise Unsupported(gurps_modifier_gap(row["name"], f))
-        elif family == "prestige_class" and row.get("text_source") != "recovered":
+        elif family == "prestige_class" and row.get("text_source") != "recovered" and full:
             rule = markdown_progression(row["name"], f, full)
             validate_progression(rule)
             entry.update(kind="class_progression", rule=rule)
@@ -809,12 +837,16 @@ def convert(row, prestige_names=(), repair=None):
             try:
                 rule = prestige_progression(row["name"], f, full, names)
             except Unsupported as exc:
-                if not (exc.tag.startswith("source:") and _source_repair.applies(repair, full)):
+                if not (exc.tag.startswith("source:") and repair_applies(repair, row)):
                     raise
                 try:
                     rule = prestige_progression(row["name"], f, repair["text"], names)
                 except Unsupported:
                     raise exc from None
+                if is_hand(repair):
+                    hand_hit_die(f, repair["text"])
+                    if rule["skill_points"] is None:
+                        rule["omitted"][-1] = "skill points per level (not in the hand reading)"
                 entry["repair"] = _source_repair.receipt(repair)
             validate_progression(rule)
             entry.update(kind="class_progression", rule=rule)
@@ -824,6 +856,44 @@ def convert(row, prestige_names=(), repair=None):
     except Unsupported as exc:
         entry.update(rule=None, gap=exc.tag)
     return entry
+
+
+def is_hand(repair):
+    """True for a private repair entry that is a hand reading of the page."""
+    return bool(repair) and repair.get("source", "").startswith(HAND)
+
+
+@lru_cache(maxsize=1)
+def hand_gaps():
+    """{row key: {"sha256", "gap"}}: reasons a person gave after reading the
+    page, for the row text whose sha256 is given (null: a row with no text)."""
+    if not HAND_GAPS.exists():
+        return {}
+    return json.loads(HAND_GAPS.read_text(encoding="utf8"))
+
+
+def repair_applies(repair, row):
+    """True when a stored repair was made for this row. It applies while the
+    row's text hashes to the entry's row_sha256. Every row with no export text
+    hashes the same (the empty string), so a reading for such a row also
+    records the sha256 of the row's Codex fields and applies only while they
+    still match: a reading cannot pass to another empty row, and stops
+    applying once the export gains text or new fields for the row."""
+    full = row.get("full") or ""
+    if not _source_repair.applies(repair, full):
+        return False
+    return bool(full) or repair.get("fields_sha256") == fields_sha(row.get("f") or {})
+
+
+HAND_HIT_DIE = re.compile(r"^Hit Die:\s*d(\d+)\s*$", re.M | re.I)
+
+
+def hand_hit_die(f, text):
+    """A hand reading that prints a hit die must agree with the export's (the
+    chassis takes the hit die from the export's fields)."""
+    printed = HAND_HIT_DIE.search(text)
+    if printed and f"d{printed[1]}" != (f.get("hit_die") or "").strip():
+        raise Unsupported("source: hit die read from the page differs from the export's field")
 
 
 def compile_card(card):
@@ -859,6 +929,22 @@ def recovered_rows(path):
         seen[base] += 1
         out.append((base if seen[base] == 1 else f"{base}#{seen[base]}", r))
     return out, shared
+
+
+def blank_rows(path):
+    """(table key, row) for every prestige_class row of the Dragon Magazine
+    compendium that has no text in the export at all (neither its own nor
+    recovered). Such a row converts only from a hand reading of its page."""
+    rule_sources = _scripts("rule_sources")
+    seen, out = Counter(), []
+    for r in rule_sources.exported(path):
+        if (r.get("fam") != "prestige_class" or r.get("text_source") == "recovered"
+                or r.get("book") != DRAGON_BOOK or r.get("full")):
+            continue
+        base = row_key(r["fam"], r.get("book"), r["name"])
+        seen[base] += 1
+        out.append((base if seen[base] == 1 else f"{base}#{seen[base]}", r))
+    return out
 
 
 def texted_rows(path):
@@ -915,8 +1001,48 @@ def repair(path):
                 break
         if hit:
             found[key] = hit
-    _source_repair.save(NAME, found)
+    # Entries this command did not make (hand readings) are kept; another
+    # scan never replaces a hand reading.
+    store = _source_repair.load(NAME)
+    store.update({k: v for k, v in found.items() if not is_hand(store.get(k))})
+    _source_repair.save(NAME, store)
     return found
+
+
+def hand_repairs(export, files):
+    """Load hand-read level tables into the private repair store. Each file is
+    a JSON list (or object) of {"family", "book", "name", "status",
+    "pdf_index", "text"}; an item with status "recovered" is stored against
+    the export row of that (family, book, name) under a HAND source naming
+    the compendium PDF and the page indexes read. A row with no export text
+    also gets the sha256 of its fields (repair_applies). Every other entry of
+    the store is kept. Returns the keys stored."""
+    rows = dict(recovered_rows(export)[0] + blank_rows(export) + texted_rows(export))
+    store = _source_repair.load(NAME)
+    done = []
+    for file in files:
+        items = json.loads(Path(file).read_text(encoding="utf8"))
+        for item in (items.values() if isinstance(items, dict) else items):
+            if item.get("status") != "recovered":
+                continue
+            k = row_key(item["family"], item["book"], item["name"])
+            if k not in rows:
+                raise KeyError("no export row " + k)
+            if f"{k}#2" in rows:
+                raise KeyError("more than one export row " + k)
+            pages = ",".join(str(int(i)) for i in item["pdf_index"])
+            if not pages:
+                raise ValueError("no pdf index: " + k)
+            row = rows[k]
+            e = _source_repair.entry(row.get("full") or "", item["text"],
+                                     f"{HAND}: level table read from the page image, "
+                                     f"{DRAGON_PDF} pdf index {pages}")
+            if not row.get("full"):
+                e["fields_sha256"] = fields_sha(row.get("f") or {})
+            store[k] = e
+            done.append(k)
+    _source_repair.save(NAME, store)
+    return done
 
 
 def build(path):
@@ -925,6 +1051,7 @@ def build(path):
     repairs = _source_repair.load(NAME)
     table = {key: convert(row, names, repairs.get(key)) for key, row in rows}
     table.update((key, convert(row, names)) for key, row in texted_rows(path))
+    table.update((key, convert(row, names, repairs.get(key))) for key, row in blank_rows(path))
     taken = set()
     for key, entry in table.items():
         if entry.get("kind") == "creature":
@@ -941,6 +1068,7 @@ def build(path):
                                 indent=1, sort_keys=True, ensure_ascii=False) + "\n",
                      encoding="utf8")
     _table.cache_clear()
+    hand_gaps.cache_clear()
     valid.cache_clear()
     creature_names.cache_clear()
     return table
@@ -950,7 +1078,7 @@ def check(path):
     """[(key, problem)] where the export and the committed table disagree."""
     problems = []
     rows, _ = recovered_rows(path)
-    rows += texted_rows(path)
+    rows += texted_rows(path) + blank_rows(path)
     table = table_cache()
     seen = set()
     for key, row in rows:
@@ -1133,7 +1261,14 @@ def main(argv=None):
     p.add_argument("--markdown", action="store_true")
     p.add_argument("--repair", action="store_true",
                    help="find other scans of damaged level tables (private store)")
+    p.add_argument("--hand", nargs="+", type=Path, metavar=("EXPORT", "FILE"),
+                   help="load hand-read level tables (staged JSON files) into the private store")
     args = p.parse_args(argv)
+    if args.hand:
+        if len(args.hand) < 2:
+            p.error("--hand needs the export and at least one staged file")
+        done = hand_repairs(args.hand[0], args.hand[1:])
+        print(f"{len(done)} hand readings stored (store {_source_repair.path(NAME)})")
     if args.repair:
         print(f"repaired {len(repair(args.export or EXPORT))}")
     if args.build:
@@ -1144,7 +1279,7 @@ def main(argv=None):
             print(f"{key}: {problem}")
         if problems:
             return 1
-    if args.markdown or not (args.build or args.check):
+    if args.markdown or not (args.build or args.check or args.hand):
         print(markdown())
     return 0
 
