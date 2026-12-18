@@ -235,7 +235,8 @@ class Fixture(unittest.TestCase):
         again = plain["on_hit"][0]
         self.assertEqual((again["op"], again["dice"], again["threshold"]), ("power_roll", "1d6", 6))
         self.assertNotIn("on_hit", again["effects"][0])  # the extra attack makes none
-        self.assertTrue(any(n.startswith("Relentless:") for n in card["notes"]))
+        self.assertTrue(any(n.startswith("Relentless (") and n.endswith(
+            "no effect in a one-on-one fight") for n in card["notes"]))
         for rule in ("always strikes first", "hatred", "stubborn", "armour piercing",
                      "devastating charge", "impact hits", "resolute", "cold-blooded",
                      "predatory fighter", "daemon of nurgle"):
@@ -293,10 +294,10 @@ class Fixture(unittest.TestCase):
                                             name="Elven Steed", full=None),
                                        "whfb", equipment=["heavy armour", "barding"])
         self.assertEqual(steed["ac"] - bare["ac"], 2)
-        # No entry read: said on the card, never a guess.
+        # No army book named: said on the card, never a guess.
         unread, _, _ = sb.tabletop_card(dict(f=dict(profile=man), full=None), "whfb")
-        self.assertEqual(len(unread["omitted"]), 1)
-        self.assertTrue(unread["omitted"][0].startswith("armour: no equipment entry read"))
+        self.assertEqual(unread["omitted"], ["armour: no army book named for this row; no worn "
+                                             "armour carded"])
         # The Hellcannon's saves are not its handlers'.
         text = ("SPECIAL RULES: Unbreakable.\n\nThe Hellcannon has a natural armour save of 4+ "
                 "and a 5+ ward save.")
@@ -335,15 +336,26 @@ class Fixture(unittest.TestCase):
                 self.assertEqual(sb.army_book_rules(book, "Mist Dancer"), ("Ethereal , Undead", 18))
                 man = "M 5 WS 6 BS 4 S 3 T 3 W 1 I 6 A 2 Ld 8"
                 ghost, _, _ = sb.tabletop_card(dict(f=dict(profile=man), name="Mist Dancer",
-                                                    book=book, full=None), "whfb")
+                                                    book=book, full=None), "whfb", equipment=())
                 self.assertIn("Standing rules", ghost["abilities"])
                 self.assertEqual(ghost["type"]["subtypes"], ["incorporeal"])
                 self.assertIn("special rules from the model's entry at line 18 of the book's text",
                               ghost["notes"])
                 # A row with its own list keeps it.
                 own, _, _ = sb.tabletop_card(dict(f=dict(profile=man), name="Mist Dancer",
-                                                  book=book, full="SPECIAL RULES: Fear."), "whfb")
+                                                  book=book, full="SPECIAL RULES: Fear."), "whfb",
+                                             equipment=())
                 self.assertNotIn("Standing rules", own["abilities"])
+                # A model of a named book whose equipment entry is not read
+                # is refused, not carded without armour.
+                with self.assertRaises(sb.Unsupported):
+                    sb.tabletop_card(dict(f=dict(profile=man), name="Brass Rider", book=book,
+                                          full=None), "whfb")
+                # So is a rule no table ports.
+                with self.assertRaises(sb.Unsupported):
+                    sb.tabletop_card(dict(f=dict(profile=man), name="Brass Rider", book=book,
+                                          full="SPECIAL RULES: Invented Rule."), "whfb",
+                                     equipment=())
             finally:
                 if before is None:
                     del os.environ["NEW_PATH_SOURCEBOOKS"]
@@ -358,6 +370,79 @@ class Fixture(unittest.TestCase):
         self.assertIsNone(sb.listed_armour("Armybook_8ed - Dwarfs - 2014", "Chaos Warrior"))
         for items, _ in (e for army in sb.WFB_LISTED.values() for e in army.values()):
             self.assertLessEqual(set(items), set(dict(sb.WFB_ARMOUR)))
+        # The hand-read entries: every armour item has its save points.
+        for army in sb.WFB_HAND.values():
+            for entry in army.values():
+                for item in entry.get("armour", ()):
+                    self.assertGreater(sb.armour_points(item), 0, item)
+        self.assertEqual(sb.armour_points("throne of power (+2)"), 2)
+        self.assertEqual(sb.armour_points("armour of skaldour (4+)"), 3)
+        # A summary page's Type column.
+        self.assertEqual(sb.summary_troop(
+            "M WS BS s T w I A Ld Type Pg Throgg 6 5 2 6 5 4 2 5 8 MI(SC) 54", "Throgg"),
+            "monstrousinfantry")
+
+    def test_army_book_unit_rules(self):
+        """Each army book rule of one unit is carded as an engine effect."""
+        man = "M 5 WS 5 BS 3 S 4 T 4 W 2 I 4 A 2 Ld 9"
+
+        def card(rules, profile=man, troop="Infantry"):
+            return sb.tabletop_card(dict(f=dict(profile=profile, troop_type=troop), name="X",
+                                         full="SPECIAL RULES: " + rules + "."), "whfb",
+                                    equipment=())[0]
+        slayer = card("Slayer, Daemon Slayer, Dragon Slayer, Deathblow, Slayer Axes, Slayer Cult")
+        hit = slayer["abilities"]["Hand Weapon"]["effects"][0]
+        self.assertEqual((hit["armor_divisor"], hit["scale_vs"]),
+                         (3, dict(immunity="killing_blow", scale=2)))
+        self.assertEqual(slayer["deathblow"], "Hand Weapon")
+        self.assertIn("Hand Weapon (3 attacks)", slayer["abilities"])  # a pair of axes
+        self.assertTrue(any(n.startswith("Slayer Cult (") for n in slayer["notes"]))
+        self.assertEqual(card("Hellblade")["abilities"]["Hand Weapon"]["effects"][0]["killing_blow"],
+                         True)
+        self.assertEqual(card("Unnatural Reflexes")["dr"], 10)  # 3+ ward
+        self.assertEqual(card("Daughters of Eternity")["dr"], 10)  # 4+ ward
+        armoured = card("Natural Armour (4+)")
+        self.assertEqual(armoured["armor_bonus"], 6)
+        dancer = card("Shadow Dances of Loec")
+        self.assertEqual(dancer["policy"][:2], ["Whirling Death", "Storm of Blades"])
+        whirl = dancer["abilities"]["Whirling Death"]
+        self.assertEqual((whirl["cooldown"], whirl["effects"][0]["killing_blow"],
+                          whirl["effects"][0]["armour_piercing"]), (1, True, 2))
+        self.assertEqual(dancer["abilities"]["Storm of Blades"]["effects"][0]["offsets"], [0] * 3)
+        musk = card("Soporific Musk")["abilities"]["Standing rules"]["effects"]
+        self.assertEqual([(m["stat"], m["value"]) for m in musk], [("ac", 3), ("initiative", 1)])
+        claw = card("Caught by the Iron Claw")["abilities"]["Hand Weapon"]["effects"][0]
+        self.assertEqual((claw["stat"], claw["value"], claw["save"]), ("ac", -20, "ref"))
+        dance = card("The Eternal Dance")["abilities"]["Hand Weapon"]["effects"][0]
+        self.assertEqual((dance["target"], dance["stat"], dance["value"]), ("other", "str", -4))
+        flame = card("Warpflame")["abilities"]["Hand Weapon"]["effects"][0]["on_hit"][0]
+        self.assertEqual((flame["op"], flame["save"]), ("energy", "fort"))
+        self.assertIn("Vomit", card("Troll Vomit")["abilities"])
+        tail = card("Fiend Tail")["abilities"]["Hand Weapon (2 attacks)"]["effects"][-1]
+        self.assertEqual((tail["op"], tail["dice"]), ("power_roll", "1d3"))
+        self.assertEqual(card("Unbound")["abilities"]["Hand Weapon (3 attacks)"]["effects"][0][
+            "offsets"], [0] * 3)  # Frenzy
+        magic = card("Arcane Vassal")
+        self.assertTrue(any("magic phase" in n for n in magic["notes"]))
+        # Random Attacks: the attacks rolled on its dice, Frenzy's one added.
+        rolled = card("Random Attacks (D6+2), Frenzy")["abilities"]["Hand Weapon (Random Attacks)"]
+        roll = rolled["effects"][0]
+        self.assertEqual((roll["op"], roll["dice"], roll["threshold"]), ("power_roll", "1d6", 1))
+        self.assertEqual([len(d["effects"][0]["offsets"]) for d in roll["degrees"]],
+                         [4, 5, 6, 7, 8, 9])
+        cache = cx.table_cache()
+        # The scan's "I 1 A 06" is I 10 and A 6; "I 3D6 A 2" is I 3, Random Attacks (D6+2).
+        keeper = cache["whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Keeper of Secrets"]["rule"]
+        self.assertEqual((keeper["wfb_profile"]["i"], keeper["wfb_profile"]["a"]), (10, 6))
+        scyla = cache["whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Scyla Anfingrimm#2"]["rule"]
+        self.assertEqual((scyla["wfb_profile"]["i"], scyla["omitted"]), (3, []))
+        self.assertIn("Hand Weapon (Random Attacks)", scyla["abilities"])
+        # A "©" bullet opens the Temple Guard's Shield line.
+        guard = cache["whfb_wargame|Armybook_8ed - Lizardmen|Temple Guard"]["rule"]
+        self.assertIn("armour save 3+ (natural save 5+, light armour, shield): AC +8", guard["notes"])
+        # The Warhounds' row carries the Chaos Spawn's rules: none are its own.
+        hound = cache["whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Warhound"]["rule"]
+        self.assertEqual(list(hound["abilities"]), ["Hand Weapon"])
         warrior = cx.table_cache()["whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Warrior"]
         self.assertEqual(warrior["rule"]["armor_bonus"], 6)
         self.assertIn("armour save 4+ (chaos armour): AC +6", warrior["rule"]["notes"])
@@ -629,6 +714,62 @@ class RulePrimitives(unittest.TestCase):
                             if e.get("reroll_miss"))
         self.assertGreater(faster, 0)
         self.assertEqual(same, 0)  # the rule cancels against the same rule
+
+    def test_deathblow_strikes_once_as_it_falls(self):
+        brute = self.sheet("Brute", "", profile="M 6 WS 3 BS 2 S 6 T 3 W 1 I 4 A 4 Ld 8")
+        slayer = self.sheet("Slayer", "Deathblow", profile="M 3 WS 3 BS 3 S 6 T 3 W 1 I 3 A 2 Ld 10")
+        self.assertEqual(slayer[1]["deathblow"], "Hand Weapon")
+        struck = draws = 0
+        with bridge.native(kernel(), "replay"):
+            for seed in range(40):
+                events, state = self.rounds(brute, slayer, seed, turns=1)
+                blows = [e for e in events if e.get("deathblow")]
+                self.assertLessEqual(len(blows), 1, seed)
+                if blows:
+                    struck += 1
+                    self.assertLessEqual(state["units"][1]["native"]["hp"], 0)
+                    self.assertTrue(state["units"][1].get("deathblow_used"))
+                    draws += state.get("winner") == "draw"
+        self.assertGreater(struck, 0)
+        self.assertGreater(draws, 0)  # both fall: a draw
+
+    def test_deathblow_answers_a_stomp(self):
+        # "reduced to 0 Wounds by close combat Attacks or Stomps": an ogre
+        # that cannot hit (WS 1, -20 to hit) slays only with its Stomp.
+        ogre = self.sheet("Ogre", "", profile="M 6 WS 1 BS 2 S 7 T 3 W 1 I 4 A 1 Ld 8",
+                          troop="Monstrous Infantry")
+        hit = ogre[1]["abilities"]["Hand Weapon"]["effects"][0]
+        hit["accuracy"] -= 40
+        self.assertEqual(ogre[1]["abilities"]["Hand Weapon"]["effects"][-1]["condition"], "stomp")
+        ogre = (cx.compile_card(ogre[1], reviewed=True), ogre[1], ogre[2])
+        slayer = self.sheet("Slayer", "Deathblow", profile="M 3 WS 3 BS 3 S 6 T 3 W 1 I 3 A 2 Ld 10")
+        struck = 0
+        with bridge.native(kernel(), "replay"):
+            for seed in range(40):
+                events, state = self.rounds(ogre, slayer, seed, turns=1)
+                if state["units"][1]["native"]["hp"] > 0:
+                    continue
+                stomp = next(k for k, e in enumerate(events) if e.get("effect") == "energy")
+                blows = [k for k, e in enumerate(events) if e.get("deathblow")]
+                self.assertEqual(len(blows), 1, seed)
+                self.assertGreater(blows[0], stomp)
+                struck += 1
+        self.assertGreater(struck, 0)
+
+    def test_dragon_slayer_doubles_damage_on_a_monster_only(self):
+        slayer = self.sheet("Slayer", "Dragon Slayer", profile="M 3 WS 6 BS 3 S 4 T 4 W 1 I 3 A 1 Ld 10")
+        ogre = self.sheet("Ogre", "", profile="M 6 WS 1 BS 2 S 4 T 4 W 30 I 2 A 3 Ld 7",
+                          troop="Monster")
+        man = self.sheet("Man", "", profile="M 4 WS 1 BS 3 S 4 T 4 W 30 I 4 A 2 Ld 8")
+        dealt = {"Ogre": set(), "Man": set()}
+        with bridge.native(kernel(), "replay"):
+            for seed in range(30):
+                for target in (ogre, man):
+                    events, _ = self.rounds(slayer, target, seed, turns=1)
+                    dealt[target[1]["name"]] |= {e["damage_dealt"] for e in events
+                                                 if e.get("damage_dealt") and "d20_raw" in e}
+        self.assertTrue(dealt["Ogre"] and all(x % 2 == 0 for x in dealt["Ogre"]), dealt)
+        self.assertTrue(any(x % 2 for x in dealt["Man"]), dealt)
 
     def test_fire_stops_regeneration_and_doubles_on_the_flammable(self):
         torch = self.sheet("Torch", "Flaming Attacks", profile="M 4 WS 6 BS 3 S 4 T 4 W 1 I 4 A 2 Ld 8")

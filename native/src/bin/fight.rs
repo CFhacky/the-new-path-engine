@@ -1637,6 +1637,9 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
         if truthy(get("killing_blow")) {
             bits.push("Killing Blow: slain".to_string());
         }
+        if truthy(get("deathblow")) {
+            bits.push("Deathblow as it falls".to_string());
+        }
         if !defended && truthy(get("dropped_dice")) {
             let dropped: Vec<String> = e["dropped_dice"].as_array().into_iter().flatten().map(py_str).collect();
             bits.push(format!("dropped die {}", dropped.join(", ")));

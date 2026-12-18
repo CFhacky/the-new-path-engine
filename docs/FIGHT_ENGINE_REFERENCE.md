@@ -90,11 +90,13 @@ Every effect dict in `rule["effects"]` may use these common keys alongside its `
 
 All 29 supported `op` values:
 
-### `profile` — Weapon / Natural / Ray Attack Profile (57 keys)
+### `profile` — Weapon / Natural / Ray Attack Profile (58 keys)
 
 - **Core attack & range**: `accuracy`, `dice`, `bonus`, `critical`, `multiplier`, `offsets`, `enhancement`, `ranged`, `max_range`, `close_range`, `touch`, `contact`, `confirm`, `once`, `declare`, `primary`
-- **Damage, DR, & weapon qualities**: `damage_kind`, `overcomes`, `pen`, `armor_divisor`, `armour_piercing` (lowers the AC the strike is rolled against by N), `killing_blow` (`true` or `"heroic"`: a confirmed natural 20 that deals damage slays; ordinary Killing Blow not against monsters, swarms or Large Targets), `primitive`, `primitive_pen_only`, `drop_lowest`, `proven`, `stun_test`, `snare`, `cutting_wound`, `nonlethal_packets`, `aligned_dice`, `extra_dice`, `riders`, `crit_riders`, `bypass_electric`, `sb_damage`, `ability_terms`, `fury`, `scale`
+- **Damage, DR, & weapon qualities**: `damage_kind`, `overcomes`, `pen`, `armor_divisor`, `armour_piercing` (lowers the AC the strike is rolled against by N), `killing_blow` (`true` or `"heroic"`: a confirmed natural 20 that deals damage slays; ordinary Killing Blow not against monsters, swarms or Large Targets), `primitive`, `primitive_pen_only`, `drop_lowest`, `proven`, `stun_test`, `snare`, `cutting_wound`, `nonlethal_packets`, `aligned_dice`, `extra_dice`, `riders`, `crit_riders`, `bypass_electric`, `sb_damage`, `ability_terms`, `fury`, `scale`, `scale_vs` (`{"immunity": tag, "scale": N}`: damage x N, as `scale`, against a target whose card lists the tag under `effect_immunities`; Dragon Slayer's Multiple Wounds against monsters uses `"killing_blow"`)
 - **Special, ranged feats, & attack slots**: `precision`, `precision_when`, `point_blank`, `shoot_into_melee`, `precise_shot`, `deflectable`, `deceptive`, `nightmare`, `ray_cl`, `flurry_slots`, `paid_slot`, `extra_slots`, `power_category`, `best_pair`, `check_bonus`, `fatigue_exempt`, `requires_limb`, `on_hit`, `drain_temp_hp`
+
+Card key `deathblow` (Warhammer Fantasy Deathblow): names one of the card's abilities. Reduced to 0 hit points by a melee strike, or by an `energy` effect whose `condition` is `"stomp"` (not Impact Hits), the creature at once makes that ability's first melee `profile` strike, as a single attack, against the creature that struck it, before it falls; once a fight (the unit's `deathblow_used`). The strike's log line ends "Deathblow as it falls"; if both fall, the fight is a draw.
 
 Notes on touch spells:
 - `ray_cl`: a touch spell's caster level, checked against the target's spell resistance after the attack lands: a ray (`ranged` touch) or a melee touch spell (Shocking Grasp). The check reads the target's current SR (see the `sr` modifier).

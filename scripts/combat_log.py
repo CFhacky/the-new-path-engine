@@ -414,6 +414,9 @@ def line(trace, entry, bound=None):
         if e.get("killing_blow"):
             # abilities KILLING_BLOW: a confirmed natural 20 slays outright.
             bits.append("Killing Blow: slain")
+        if e.get("deathblow"):
+            # abilities DEATHBLOW: struck as the creature falls.
+            bits.append("Deathblow as it falls")
         if not e.get("defended") and e.get("dropped_dice"):
             bits.append("dropped die " + ", ".join(map(str, e["dropped_dice"])))
         if not e.get("defended") and e.get("result") == "negated after defense":

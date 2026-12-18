@@ -531,6 +531,20 @@ MODS = {
 # meets by N, at most the target card's "armor_bonus" (without one, its AC
 # less its touch AC: armour, shield and natural armour): Warhammer Fantasy Battle 8th edition, Armour
 # Piercing, "a further -1 armour save modifier". Not on a touch attack.
+# SCALE_VS: a profile's "scale_vs": {"immunity": tag, "scale": N} multiplies
+# its damage by N (as "scale") against a target whose card's
+# "effect_immunities" list the tag: Warhammer Fantasy Battle 8th edition,
+# Dragon Slayer, "when attacking monsters, the Slayer's attacks have the
+# Multiple Wounds (D3) special rule", with "killing_blow" the tag the
+# converter gives every model too large for a Killing Blow.
+# DEATHBLOW: a card's "deathblow" names one of its abilities. Reduced to 0
+# hit points by a melee strike, or by an "energy" effect whose condition is
+# "stomp", the creature at once makes that ability's first profile strike,
+# as a single attack, against the creature that struck it, before it falls
+# (Warhammer Fantasy Battle 8th edition, Dwarfs, Deathblow: "reduced to 0
+# Wounds by close combat Attacks or Stomps (but not Impact Hits) ... he can
+# immediately make a single Deathblow attack before he is removed as a
+# casualty"). Once a fight; its strike events carry "deathblow": true.
 # VULNERABLE: a card's "vulnerable" lists damage kinds whose typed damage
 # it takes doubled, after resistance (Warhammer Fantasy Battle 8th edition,
 # Flammable: "each unsaved wound is doubled"). REGENERATION_BYPASS: a card's
@@ -1501,6 +1515,7 @@ EXTRA = {
         "armor_divisor",
         "killing_blow",
         "armour_piercing",
+        "scale_vs",
     },
     "replace_ac": {"value"},
     "dodge_ac": {"value"},
@@ -2553,6 +2568,12 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
                     "invalid killing blow")
         if "armour_piercing" in e:
             integer(e["armour_piercing"], 1)
+        if "scale_vs" in e:
+            sv = e["scale_vs"]
+            require(isinstance(sv, dict) and set(sv) == {"immunity", "scale"}
+                    and isinstance(sv["immunity"], str) and sv["immunity"],
+                    "invalid scale against an immunity")
+            integer(sv["scale"], 1, 10)
         if "extra_dice" in e:
             validate_extra_dice(e)
         if "armor_divisor" in e:
@@ -3078,6 +3099,12 @@ def validate(report):
         integer(value, 0)
     integer(c.get("dex_denial_loss", 0), 0)
     require(isinstance(c.get("effect_immunities", []), list), "invalid effect immunities")
+    if "deathblow" in c:
+        # DEATHBLOW: an ability of the card with a melee profile strike.
+        blow = c.get("abilities", {}).get(c["deathblow"]) if isinstance(c["deathblow"], str) else None
+        require(isinstance(blow, dict) and any(
+            x.get("op") == "profile" and not x.get("ranged") for x in blow.get("effects", [])),
+                "deathblow names no melee strike of the card")
     if "type" in c:
         validate_creature_type(c["type"])
     if "armour" in c:
@@ -5027,6 +5054,10 @@ class Turn:
                 self.snare(i, j, hit["snare"])
             if "stun_test" in hit:
                 self.ffg_stun(i, j, hit["stun_test"], value)
+        if (op == "energy" and e.get("condition") == "stomp" and d.hp <= 0
+                and "deathblow" in self.c[j] and not u.get("deathblow_used")):
+            # DEATHBLOW: a Stomp that slays it lets it strike back too.
+            self.deathblow(j)
 
     def afflict(self, i, j, e, saved):
         """Damage over time on j. A successful save negates it, or leaves
@@ -5462,6 +5493,20 @@ class Turn:
         for sub in chosen["effects"] if chosen else ():
             self.effect(i, sub)
 
+    def deathblow(self, j):
+        """DEATHBLOW: creature j, just slain by a melee strike or a Stomp,
+        strikes once with its card's deathblow ability before it falls."""
+        self.u[j]["deathblow_used"] = True
+        rule = self.c[j]["abilities"][self.c[j]["deathblow"]]
+        strike = next(x for x in rule["effects"] if x.get("op") == "profile" and not x.get("ranged"))
+        strike = {k: v for k, v in strike.items() if k not in ("offsets", "paid_slot")}
+        old_window, old_blow = self.window, getattr(self, "last_blow", False)
+        self.last_blow = True
+        try:
+            self.profile(j, strike)
+        finally:
+            self.window, self.last_blow = old_window, old_blow
+
     def creature_type_gate(self, j, e):
         """only / except / by_type against creature j: (go on, replacement).
         A card is refused when a filter tests what it does not record: its
@@ -5487,6 +5532,12 @@ class Turn:
 
     def profile(self, i, e):
         j = self.other(i)
+        if "scale_vs" in e:
+            # SCALE_VS: the multiplier against a target listing the immunity.
+            sv = e["scale_vs"]
+            e = {k: v for k, v in e.items() if k != "scale_vs"}
+            if sv["immunity"] in self.c[j].get("effect_immunities", ()):
+                e["scale"] = sv["scale"]
         if "only" in e or "except" in e or "by_type" in e:
             # Disrupt Undead tests the type before its touch attack
             # (TemplePlus Spell135); Searing Light picks its dice by type
@@ -5515,7 +5566,9 @@ class Turn:
                 break
             if self.form(i).get("unbalanced"):
                 self.u[i]["committed"] = True
-            if self.done() or self.disabled(i) or not self.present(j):
+            # DEATHBLOW: the falling creature strikes whatever has befallen it.
+            if ((self.done() or self.disabled(i)) and not getattr(self, "last_blow", False)
+                    or not self.present(j)):
                 break
             hp_before = self.d[j].hp
             pool_before, soaked_before = self.temp_hp(j), self.soaked[j]
@@ -6152,6 +6205,8 @@ class Turn:
                 t.hp = 0
                 event["killing_blow"] = True
                 event["target_hp_after"] = 0
+            if getattr(self, "last_blow", False):
+                event["deathblow"] = True
             hp_lost = hp_before - t.hp
             self.survive(j)
             t.all_out = was
@@ -6205,6 +6260,9 @@ class Turn:
                     if gained > 0:
                         self.effect(i, dict(op="mod", stat="temp_hp", value=gained, group=drain["group"],
                                             until="end", turns=drain["turns"]))
+                if (t.hp <= 0 and not e.get("ranged") and "deathblow" in c
+                        and not u.get("deathblow_used")):
+                    self.deathblow(j)
                 if (
                     t.hp <= 0
                     and not self.done()

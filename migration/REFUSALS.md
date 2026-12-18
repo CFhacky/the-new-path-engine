@@ -925,11 +925,41 @@ A unit's hurt_kinds that is not a list of damage-kind strings (abilities REGENER
 | --- | --- | --- | --- |
 | `check_unit` | `hurt kinds record` | 1 | no |
 
+### scale-vs-shape
+
+Scope: **input guard**.
+
+A profile whose scale_vs is not {immunity: a non-empty tag, scale: an integer 1-10} (abilities SCALE_VS). The reference validator rejects the same shapes (validate_effect: invalid scale against an immunity).
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `scale against an immunity on {name}` | 1 | no |
+
+### deathblow-flag
+
+Scope: **input guard**.
+
+A unit's deathblow_used that is not true (abilities DEATHBLOW; Turn.deathblow writes only true). The reference never writes another shape.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_unit` | `deathblow flag` | 1 | no |
+
+### deathblow-no-strike
+
+Scope: **input guard**.
+
+A card whose deathblow names no ability with a melee profile strike (abilities DEATHBLOW). The card check refuses it first; the reference validator rejects the same card (validate_card: deathblow names no melee strike of the card).
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `deathblow` | `deathblow names no melee strike of the card` | 1 | no |
+
 ## Totals
 
-Sites: 338.
+Sites: 341.
 
 - M2 explicit refusal: 16
-- input guard: 306
+- input guard: 309
 - per value: 5
 - reference failure: 11

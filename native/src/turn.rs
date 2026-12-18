@@ -291,6 +291,8 @@ const CARD_KEYS: &[&str] = &[
     "fate",
     // abilities VULNERABLE and REGENERATION_BYPASS (Turn.typed).
     "vulnerable", "regeneration_bypass",
+    // abilities DEATHBLOW: the ability a slain creature strikes with.
+    "deathblow",
 ];
 const UNIT_KEYS: &[&str] = &[
     "weapon_boon",
@@ -353,6 +355,8 @@ const UNIT_KEYS: &[&str] = &[
     "miss_reroll_used",
     // abilities REGENERATION_BYPASS: the listed kinds that hurt since the last turn.
     "hurt_kinds",
+    // abilities DEATHBLOW: the creature's one Deathblow is spent.
+    "deathblow_used",
     "retests",
 ];
 const NATIVE_KEYS: [&str; 25] = [
@@ -392,6 +396,8 @@ const PROFILE_KEYS: &[&str] = &[
     "only", "except", "by_type", "spell", "drain_temp_hp",
     // abilities KILLING_BLOW and ARMOUR_PIERCING.
     "killing_blow", "armour_piercing",
+    // abilities SCALE_VS.
+    "scale_vs",
     "op",
     "accuracy",
     "dice",
@@ -2412,6 +2418,8 @@ struct Turn {
     /// profile, and the offsets still to come after the current slot.
     saw_parry: bool,
     later_offsets: Vec<i64>,
+    /// abilities.Turn.last_blow: a Deathblow strike is being resolved.
+    last_blow: bool,
     ops: Map<String, Value>,
     /// A Ready declared this turn (roster.Turn.declaration).
     declaration: Option<Value>,
@@ -3188,6 +3196,7 @@ impl Turn {
             trace,
             saw_parry: false,
             later_offsets: Vec::new(),
+            last_blow: false,
             ops: Map::new(),
             declaration: None,
             moved: false,
@@ -3342,6 +3351,12 @@ impl Turn {
             && card.get("classes").map_or(true, ints)
             && card.get("warblade_features").map_or(true, strings)
             && card.get("effect_immunities").map_or(true, strings)
+            // abilities DEATHBLOW: an ability of the card with a melee profile strike.
+            && card.get("deathblow").map_or(true, |d| {
+                d.as_str().and_then(|d| card.get("abilities")?.get(d)).and_then(|a| a["effects"].as_array()).is_some_and(|fx| {
+                    fx.iter().any(|x| x["op"] == json!("profile") && x.get("ranged") != Some(&json!(true)))
+                })
+            })
             && card.get("type").map_or(true, creature_type)
             && card.get("alignment").map_or(true, alignment_name)
             && card.get("dr_bypass").map_or(true, |l| {
@@ -3861,6 +3876,16 @@ impl Turn {
             {
                 return unsupported(format!("killing blow or armour piercing on {name}"));
             }
+            if !e.get("scale_vs").map_or(true, |s| {
+                s.as_object().is_some_and(|o| {
+                    o.len() == 2
+                        && o.get("immunity").and_then(Value::as_str).is_some_and(|t| !t.is_empty())
+                        && o.get("scale").and_then(Value::as_i64).is_some_and(|n| (1..=10).contains(&n))
+                        && is_int(&o["scale"])
+                })
+            }) {
+                return unsupported(format!("scale against an immunity on {name}"));
+            }
             if let Some(k) = e.keys().find(|k| !PROFILE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("profile key {k} on {name}"));
             }
@@ -4239,6 +4264,9 @@ impl Turn {
         }
         if u.get("cleave_used").is_some_and(|c| c != &json!(true)) {
             return unsupported("cleave flag");
+        }
+        if u.get("deathblow_used").is_some_and(|c| c != &json!(true)) {
+            return unsupported("deathblow flag");
         }
         if u.get("miss_reroll_used").is_some_and(|c| c != &json!(true)) {
             return unsupported("miss reroll flag");
@@ -10356,6 +10384,15 @@ impl Turn {
                 }
             }
         }
+        // abilities DEATHBLOW: a Stomp that slays it lets it strike back too.
+        if op == "energy"
+            && e.get("condition").and_then(Value::as_str) == Some("stomp")
+            && self.ni(j, "hp") <= 0
+            && self.sheets[j]["card"].get("deathblow").is_some()
+            && self.s["units"][j].get("deathblow_used") != Some(&json!(true))
+        {
+            self.deathblow(j)?;
+        }
         Ok(())
     }
 
@@ -11097,6 +11134,17 @@ impl Turn {
         let Some(j) = self.other(i) else {
             return unsupported("profile without a target");
         };
+        if let Some(sv) = e.get("scale_vs").cloned() {
+            // abilities SCALE_VS: the multiplier against a target listing the immunity.
+            let mut e = e.clone();
+            e.as_object_mut().map(|o| o.remove("scale_vs"));
+            let immune = self.sheets[j]["card"].get("effect_immunities").and_then(Value::as_array)
+                .is_some_and(|tags| tags.contains(&sv["immunity"]));
+            if immune {
+                e["scale"] = sv["scale"].clone();
+            }
+            return self.profile(i, &e, opportunity);
+        }
         self.end_ordinary_invisibility(i, "attack");
         if self.dream(i)["engaged"] != json!(true) && self.dream_rounds(i, j) >= 3 {
             self.set_dream(i, "active", json!(false));
@@ -11134,6 +11182,29 @@ impl Turn {
         result
     }
 
+    /// abilities.Turn.deathblow: creature j, just slain by a melee strike or
+    /// a Stomp, strikes once with its card's deathblow ability before it falls.
+    fn deathblow(&mut self, j: usize) -> R<()> {
+        self.s["units"][j]["deathblow_used"] = json!(true);
+        let card = &self.sheets[j]["card"];
+        let name = card["deathblow"].as_str().unwrap_or_default();
+        let Some(mut strike) = card["abilities"][name]["effects"].as_array().and_then(|fx| {
+            fx.iter().find(|x| x["op"] == json!("profile") && x.get("ranged") != Some(&json!(true))).cloned()
+        }) else {
+            return unsupported("deathblow names no melee strike of the card");
+        };
+        if let Some(o) = strike.as_object_mut() {
+            o.remove("offsets");
+            o.remove("paid_slot");
+        }
+        let old_window = self.window.clone();
+        let old_blow = std::mem::replace(&mut self.last_blow, true);
+        let result = self.profile(j, &strike, false);
+        self.window = old_window;
+        self.last_blow = old_blow;
+        result
+    }
+
     #[allow(clippy::too_many_arguments)]
     fn profile_slots(&mut self, i: usize, j: usize, e: &Value, offsets: &[i64], opportunity: bool, applied: &mut bool, original_form: &Value) -> R<()> {
         for (slot, delta) in offsets.iter().copied().enumerate() {
@@ -11143,7 +11214,8 @@ impl Turn {
             if self.form(i).get("unbalanced") == Some(&json!(true)) {
                 self.s["units"][i]["committed"] = json!(true);
             }
-            if self.done() || self.disabled(i) || !self.present(j) {
+            // abilities DEATHBLOW: the falling creature strikes whatever has befallen it.
+            if ((self.done() || self.disabled(i)) && !self.last_blow) || !self.present(j) {
                 break;
             }
             self.later_offsets = offsets[slot + 1..].to_vec();
@@ -12103,6 +12175,9 @@ impl Turn {
                 x.insert("target_hp_after".into(), json!(0));
             }
         }
+        if self.last_blow {
+            x.insert("deathblow".into(), json!(true));
+        }
         let hp_lost = hp_before - self.ni(j, "hp");
         self.survive(j)?;
         for (field, old, now) in was {
@@ -12184,6 +12259,13 @@ impl Turn {
                                       "until": "end", "turns": drain["turns"]});
                     self.effect(i, &pool)?;
                 }
+            }
+            if self.ni(j, "hp") <= 0
+                && !ranged
+                && self.sheets[j]["card"].get("deathblow").is_some()
+                && self.s["units"][j].get("deathblow_used") != Some(&json!(true))
+            {
+                self.deathblow(j)?;
             }
             if self.ni(j, "hp") <= 0 && !self.done() && self.after_drop(i, j, e, bonus, exchange, opportunity)? {
                 set_reason(self, json!("target dropped before save"));
