@@ -8,7 +8,11 @@ a table-resolved record: the non-combat record of scripts/noncombat.py with
 category "table_resolved". It carries what the row states and the engine can
 track (timing cells, uses, charges, stated check modifiers) and, as its
 verdict, each converter's reason it could not automate the row (the missing
-primitive). The effect itself is applied by the GM at the table: fight.py
+primitive). A row the non-combat keyword screen held and two readers then
+re-read in full (scripts/importers/data/noncombat_reviewed.json) carries
+their line instead of the keyword tag: "noncombat: re-read: fight effect:
+<what the text does> (needs primitive: <mechanic>)". The effect itself is
+applied by the GM at the table: fight.py
 lists a fighter's table-resolved records before the fight, and the turn
 engines (Python and Rust) validate and echo them without compiling a rule.
 

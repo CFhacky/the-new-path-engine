@@ -382,7 +382,11 @@ def table_entries(want=None):
         if not table_resolved.codex_converted(edition, family, row.get("book"), row["name"]):
             continue
         item = table_resolved.records(edition, family, row.get("book"), row["name"])[0]
-        why = "; ".join(item["verdict"])[:200]
+        # A row two readers re-read (importers/noncombat.py): their line says
+        # what the text does and the mechanic it needs, so show it whole.
+        reread = [v.split(nc_import.REREAD, 1)[1] for v in item["verdict"]
+                  if v.startswith("noncombat: " + nc_import.GAPS[1])]
+        why = reread[0] if reread else "; ".join(item["verdict"])[:200]
         timing = ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in item["timing"].items())
         out[key] = (item, f": {item['name']} ({item['edition']} {family}"
                     + (f"; {timing}" if timing else "") + f"). Engine cannot apply it: {why}")

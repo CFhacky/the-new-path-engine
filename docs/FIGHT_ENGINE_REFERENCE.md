@@ -208,6 +208,26 @@ Note on Sprint 2–3 conditions & talents:
   - `information`: `reveals`
   - `proficiency`: `grant`
 
+### Codex Rows With No Fight Rule (`scripts/importers/noncombat.py`)
+
+A Codex row ends as a fight rule, a non-combat record, or a table-resolved record the GM applies by hand (`scripts/importers/table_resolved.py`, category `table_resolved`).
+
+- **Non-combat record**: every converter that reads the row finds no fight rule in it, and the row's text names no combat effect.
+- **Keyword screen**: the text is checked against a deliberately wide list of combat words (damage, attack, heal, resist, poison, undead, ...). A row that names one stays table-resolved, tagged `noncombat: text states a combat effect (...)`, because a fight rule recorded as non-combat would be lost silently.
+- **Re-read**: `scripts/importers/data/noncombat_reviewed.json` holds the verdict of two readers who re-read screened rows in full. It is keyed `family|book|name` and holds the sha256 of each export copy they read, `no_fight_effect` or `fight_effect`, their one-line reason and (for a fight effect) the primitive the row needs. It holds no book text.
+  - `no_fight_effect`: the row passes the screen and becomes a non-combat record whose `verdict` also carries `re-read: <reason>`.
+  - `fight_effect`: the row stays table-resolved, and its record says what the text does: `noncombat: re-read: fight effect: <reason> (needs primitive: <mechanic>)`.
+  - If the row's text in the export no longer has the digests the readers read, the re-read is ignored and the keyword screen applies again.
+
+```
+python scripts/importers/noncombat.py --show "Efficient Item Creation"   # the record, or why the row is not one
+python -m scripts.importers.table_resolved --show "Augmented Alchemy"     # the table-resolved record and its reasons
+python scripts/importers/noncombat.py                                     # counts by family (re-read rows counted apart)
+python scripts/importers/noncombat.py --reviewed verified_chunk_*.json    # write the readers' verdict files into the re-read table
+```
+
+These commands read the private Codex export (`NEW_PATH_CODEX_EXPORT`, default `../private/codex-build/engine_data.json`).
+
 ---
 
 ## 6. Minimal Verified Authoring Examples
