@@ -141,6 +141,8 @@ MARKDOWN_PRIVATE = [
 # Names fight.py takes and --list does not print: a D35E creature under its
 # other name (an alias of the listed one), and one the import does not convert.
 ALIAS = ("owlbear-d35e", "owlbear")
+# A 40K tabletop unit name: the FFG roleplay stat block of the same unit.
+TABLETOP = "termagant hobgoblin"
 UNCONVERTED = "allip"
 SHEET = ROOT / "examples" / "characters" / "retsu.json"
 RESPIRATORY = "hobgoblin+tr-rebreather-from-only-war-core-rulebook-wh40krp-gear dire-rat"
@@ -187,7 +189,7 @@ class RustFight(unittest.TestCase):
         cls.dir = Path(cls.tmp.name)
         wanted = sorted({w for line in PUBLIC + PRIVATE + ADDED + STOPPED + MARKDOWN + MARKDOWN_PRIVATE + TRANSLATED
                          for w in line.split() if w != "vs"})
-        cls.index = fight.export_fighters(cls.dir, wanted + BROUGHT + [UNCONVERTED])
+        cls.index = fight.export_fighters(cls.dir, wanted + BROUGHT + [UNCONVERTED] + TABLETOP.split())
 
     @classmethod
     def tearDownClass(cls):
@@ -481,7 +483,15 @@ class RustFight(unittest.TestCase):
         self.assertEqual(self.compare(f"hobgoblin {alias}", (0,), ("--markdown",)), 1)
         # No alias names anything --list prints or another alias's target twice.
         self.assertFalse(set(aliases) & set(fight.every_name()))
+        tabletop = fight.codex_wh40krp.tabletop_aliases()
         self.assertTrue(set(aliases.values()) <= set(fight.d35e_names()))
+        # A 40K tabletop unit name is the FFG roleplay fighter of the same
+        # unit, exported under the tabletop name with its own note.
+        self.assertTrue({"termagant", "great-harlequin", "n0b-wh40k"} <= set(names))
+        self.assertNotIn("great harlequin", names)
+        self.assertNotIn("termagant", fight.every_name())
+        self.assertIn("fights as termagant-40k", python(TABLETOP.split(), 0))
+        self.assertEqual(self.compare(TABLETOP, (0, 1)), 2)
         # A D35E creature the import does not convert: fight.py's reason.
         self.assertIn(UNCONVERTED, names)
         with self.assertRaises(SystemExit) as stopped, contextlib.redirect_stdout(io.StringIO()):

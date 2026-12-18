@@ -156,7 +156,10 @@ def d35e_sheet(pack, name):
     speed = d35e_import.creatures(pack)[d35e_import.rule_key(name)]["data"]["attributes"]["speed"]
     land = int((speed.get("land") or {}).get("total") or 0)
     notes = ["no hybrid parry (3.5 creature: AC only)"]
-    notes += [f"left out: {item}" for item in report["card"].get("omitted", [])]
+    # A nonability ("no Con score") is the creature's own stat block, applied
+    # by the engine (abilities, ability-score state), not something left out.
+    notes += [item.replace(" (nonability)", "") if item.endswith("(nonability)") else f"left out: {item}"
+              for item in report["card"].get("omitted", [])]
     return report, dict(speed=land or 30), notes
 
 
@@ -706,6 +709,11 @@ def sheet(name, pit_cards):
         report, actor, notes = found
         D35E_NOTES[prefix + report["card"]["name"]] = notes
         return report, actor
+    # A 40K tabletop unit no FFG roleplay book states: its reason, never its
+    # tabletop profile.
+    why = codex_wh40krp.tabletop_gap(name) if codex_wh40krp.is_tabletop_name(name) else None
+    if why:
+        raise SystemExit(f"no fighter {name!r}: {why}")
     raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())}, "
                      "any creature from python fight.py --list, or a sheet .json file")
 
@@ -722,7 +730,10 @@ CONVERTED_FIGHTERS = [
     # vestige fights as codex-<name> on the hobgoblin warrior control.
     ("", codex_dnd35_subsystems.fight_sheet, "Codex 3.5 subsystems", codex_dnd35_subsystems.fighter_index),
     ("GURPS 3e ", codex_gurps3e.fight_sheet, "GURPS 3e creatures", codex_gurps3e.creature_names),
-    ("40K ", lambda name: codex_wh40krp.fight_sheet(name) if name.endswith("-40k") else None,
+    # A 40K tabletop unit name (Ork, Termagant, Great Harlequin) is the FFG
+    # stat block of the same unit: codex_wh40krp_lib/tabletop.py.
+    ("40K ", lambda name: codex_wh40krp.fight_sheet(name)
+     if name.endswith("-40k") or codex_wh40krp.is_tabletop_name(name) else None,
      "40K Roleplay adversaries", codex_wh40krp.creature_names),
     ("Codex ", codex_dnd35_creature.fight_sheet, "Codex 3.5 creatures", codex_dnd35_creature.creature_names),
     ("", codex_other_editions.fighter, "5e Codex creatures", codex_other_editions.fighter_names),
@@ -1091,7 +1102,9 @@ SHEETS = "sheets"
 
 def unlisted():
     """(names ``sheet`` accepts that ``--list`` does not print, {alias: the
-    listed name that is the same fighter}). ``d35e_lookup`` takes any D35E
+    listed name that is the same fighter}). A 40K tabletop unit name
+    (``termagant``, ``great-harlequin-wh40k``) is one of the names: the FFG
+    roleplay fighter of the same unit. ``d35e_lookup`` takes any D35E
     creature with or without ``-d35e`` (``--list`` prints one of the two), and
     looks through every D35E creature, converted or not: a creature the import
     does not convert stops fight.py with the reason, under both names."""
@@ -1112,6 +1125,13 @@ def unlisted():
                     aliases[name] = other
                 else:
                     names.append(name)
+    # A 40K tabletop unit name fights as the -40k fighter of the same unit and
+    # says so in its notes, so it is a fighter file of its own (a name with a
+    # space or a tilde is fight.py's only: it is no file name).
+    for name in codex_wh40krp.tabletop_aliases():
+        if re.fullmatch(r"[a-z0-9][a-z0-9._-]*", name) and not (
+                name in taken or name in listed or name in aliases or name in names):
+            names.append(name)
     return names, aliases
 
 

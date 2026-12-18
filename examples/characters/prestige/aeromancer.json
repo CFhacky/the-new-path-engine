@@ -1,0 +1,23 @@
+{
+  "name": "Storm Adept",
+  "system": "35",
+  "status": "prestige class control (constructed)",
+  "scope": "Constructed Wizard 7 / Aeromancer 5, not a campaign character. Only the quarterstaff is executable; BAB and saves come from the class progressions.",
+  "source": "Constructed. Wizard progression from the Player's Handbook; Aeromancer progression (poor BAB, good Fort and Will, poor Ref, 5 levels) from the converted Dragon Magazine Prestige Class Compendium table (scripts/importers/data/codex_recovered_other/rules.json). Str 10, Dex 14, Con 12, Wis 12.",
+  "reviewed": true,
+  "classes": {"wizard": 7, "Aeromancer": 5},
+  "attributes": {"str": 10, "dex": 14, "con": 12, "int": 18, "wis": 12, "cha": 10},
+  "hp": 52,
+  "ac": 14,
+  "touch": 12,
+  "dr": 0,
+  "sr": 0,
+  "defense": 10,
+  "initiative": 2,
+  "abilities": {
+    "Quarterstaff": {"time": "main", "effects": [
+      {"op": "profile", "accuracy": 6, "dice": "1d6", "bonus": 0, "critical": 20, "power_category": "two_hand"}
+    ]}
+  },
+  "omitted": ["Spellcasting", "Aeromancer class features", "Familiar", "Skills"]
+}

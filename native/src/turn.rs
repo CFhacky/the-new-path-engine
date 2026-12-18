@@ -9836,7 +9836,11 @@ impl Turn {
             // after the creature type gate (abilities.Turn.effect).
             let ability = e.get("ability").and_then(Value::as_str).unwrap_or("");
             let drain = e.get("drain").is_some_and(truthy);
-            if let Some(why) = loss_immunity(&self.sheets[j]["card"], ability, drain) {
+            let why = loss_immunity(&self.sheets[j]["card"], ability, drain).or_else(|| {
+                // "living": only a living target (abilities.Turn.effect).
+                (e.get("living").is_some_and(truthy) && !living(&self.sheets[j]["card"])).then_some("not living")
+            });
+            if let Some(why) = why {
                 let mut event = json!({"actor": i, "target": j, "effect": "ability_damage", "stat": ability,
                                        "immune": why});
                 if drain {

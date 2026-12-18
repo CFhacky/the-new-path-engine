@@ -4799,15 +4799,50 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Aeromancer": {
    "edition": "35",
    "fields_sha256": "9b96fdbd96ce141e356ee6bb2b6f3a442575e12a2d5619552add7d9047e3f8a8",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "ed6d16debbe34a8a3b991221d6155fa6bb3ca473393157365a7b7d2d27aae81a",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 193,194"
+   },
+   "rule": {
+    "bab": "poor",
+    "fort": "good",
+    "hit_die": 4,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "4f70e8581a2d1f4de19650abaef83a73fe01a0bbb2f9f79cc2eb0709f215e49e"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Anarchomancer": {
    "edition": "35",
    "fields_sha256": "d8d80588bbca0d75e1890f9b41706832e5825601eb86ffca2ea743a3b406e810",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "bcfa3cde590137b4ed62015eb2e1c663de9a941dab6d15b952b9f63e8f74efcc",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 73"
+   },
+   "rule": {
+    "bab": "poor",
+    "fort": "poor",
+    "hit_die": 4,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 4,
+    "will": "good"
+   },
    "sha256": "43c4e2aa2dc677ebf43fe25f534eb4bb71b7922570c9babec2ee805c082ec41e"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Ancestral Avenger": {
@@ -4861,44 +4896,179 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Artist's Vengeance": {
    "edition": "35",
    "fields_sha256": "00f49c1d0322f069433d54d525077bb089f5bc1235a43cb68692d7aff54fcd70",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
+   "gap": "needs primitive: nonstandard save progression (Fort prints +2 at 5th level where the PH poor save gives +1, read by hand from the page)",
    "rule": null,
    "sha256": "936fe950c4a7fddb9a2d97f44d8280b3492633a07086defc0d20bb42ad977d93"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Arvoreen's Keeper": {
    "edition": "35",
    "fields_sha256": "de4cffe882c8862a53653b00b9f6593104f38681275fbb6612d6913b89a21cf2",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "952ce5d341b0f369fa17decffbc54c8dbde6f7c5a3342d36e19b51b1724153e8",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 49"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 4,
+    "will": "good"
+   },
    "sha256": "ebc30feff82e8bba3061ce453ca08e2d6c1164c73ad22a732a1c31c67edfcfc3"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Arvoreen's Warder": {
    "edition": "35",
    "fields_sha256": "470c181027bb23f623336161366148771a7ffb5e0c0f3620212c5047b2a1455e",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "79dabff517ee7009949eff16593baa74ce2cd58d902e300d24e174d9af06a56f",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 50"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 4,
+    "will": "poor"
+   },
    "sha256": "411165da6bc0094c3ee273d999ea377805e18074832efaf9dd8736beca3cf90f"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Barber": {
    "edition": "35",
    "fields_sha256": "7fbd06e00667c5d494ae401ea742d096c0d18760d5b0a5bad980504786761c28",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "8c83bb07ef64ca475380c36691c4de16fea1a4130dbe162bd2f0ad610c7540a9",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 111"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 8,
+    "will": "good"
+   },
    "sha256": "255b42e5bc117d32cd2bb11a075e4bb8a2d42ee45bc3d6fe287f871f5ffe7707"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Battle Howler of Gruumsh": {
+   "edition": "35",
+   "fields_sha256": "61929446e1d56eb04c79e47d77959e66e415733b88de4d58afe062cba01986ca",
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "82071a77fa6ae333b1f53bfddeed6ccbe50152033c6139467fbdbd311193d7a4",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 251"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "poor"
+   },
+   "sha256": null
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Battleguard of Tempus": {
    "edition": "35",
    "fields_sha256": "e96fa10a87e05b83baf4431b57b0815374ded7fff234b403c5e21a71a1d69a36",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "4c5aac3507f7020f3564bfdefab59572cb498455830ee4411157c7b91c31c045",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 51,52,53"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "poor"
+   },
    "sha256": "75bcf3cc86ae11f05e11d9defe28f6a6713b8a9c92479cd4dbd8d81b38cd563e"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Battlepriest of Cormyr": {
    "edition": "35",
    "fields_sha256": "87d90e293588dfa71f054447ff982f3ab1bdf74fb1760d4fc223ea9972426cc6",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "5e9ee589d3c58f1f5f5bec0a87d42b4c513d80c676db1acc3dd5424e420e0457",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 86"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "ffcbcd90897a8afdeb800fd78cf130d2e8283f887d2139688e57f9a3eccb118b"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Blessed of Gruumsh": {
+   "edition": "35",
+   "fields_sha256": "c471f27cef5bb858900876fea53fb139c132216a682135c3020f21f3ca144d3b",
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "f04898bc7381504fff1d1f51daa0b5a0aae08c81bed9ad43aefaac0a1275221c",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 54"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "poor"
+   },
+   "sha256": null
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Bloodsister": {
    "edition": "35",
@@ -4983,29 +5153,100 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Cave Stalker": {
    "edition": "35",
    "fields_sha256": "442ec1850added01afaaa7e881ba83d4635ba1d8b1b8c526c3d3b27e89afb028",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "cabd1e0ddc4e1ad09ba91a500eb31d0d4aedc89be1818470349ea004e1c6cd80",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 178"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "37f5f0ce590e1717ddc1efe10d87ccf8f8b094dc0cd00cf9fa4aec79ed00e6d7"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Cerebrex": {
    "edition": "35",
    "fields_sha256": "0eb56fef7558291bccb5acc8de659cf53d3cf4b13e81cee4368dfefac314dfcb",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "e053ebee878601db5aff6b7b1644c5599f35fd4a93113097f98d234e53d24341",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 345"
+   },
+   "rule": {
+    "bab": "poor",
+    "fort": "poor",
+    "hit_die": 4,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "1c6c4b22d9f35b021840b75d3b7ca5a298ca16521ce3b2beb153da264ba51f88"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Charlatan": {
    "edition": "35",
    "fields_sha256": "10c0c558c0cbeaa76b883a64943e8444e853b799b5389496813390c5699955af",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "1afb5fced3a6e5fbc96581eaaa6cad79ee99674e5427373ea15d58a27c8de197",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 254"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "b57e525033c6dd8daaa9b153015dbd77a71d1ad5cd791a1ae91e051d44357f31"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Chimeric Champion of Garl Glittergold": {
    "edition": "35",
    "fields_sha256": "8b8407b19bd5d34783e66b1944802f8a01628f3bcadf5094bac65782831d9d28",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "a272627dde8e7ae18d71ceed859f692c08a3a5a589c792c151acc9202c2b0b57",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 11"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "24125e7faacc9d814338d282e9f125f579ca85ac3fbaaaa39245e312b2c5e9d1"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Companion of the Dead": {
@@ -5031,29 +5272,81 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Corsair": {
    "edition": "35",
    "fields_sha256": "42de3ea5ed819fcbe70b77561bf6d5a8b08910a3d4e8cdc1096c1715c436c877",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "80b277b2a148c28a51fbe793e12eecc70c85d9abc3281b24ae3c4a6d9b8c64f9",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 112"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "poor"
+   },
    "sha256": "b5282da96dba3c66cceaf15df3a69d442a1858a98cefb732d96bc6d196d6d9bc"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Council Mage of Cormyr": {
    "edition": "35",
    "fields_sha256": "50f3370ca0caaf2f14176d347717248a4ecc256c6739c6c779869f1f1a358298",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "15ed8e2e91712d316d23bd9b9da3965ee33e35f27a16900734e3649f4235b4d8",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 87"
+   },
+   "rule": {
+    "bab": "poor",
+    "fort": "poor",
+    "hit_die": 4,
+    "levels": 3,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "3824b576cb2dc13ec37415d55941907303a228b4fb5d9096de261c58c04f57de"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dancer of Sharess": {
    "edition": "35",
    "fields_sha256": "9a8d464b6374be1c2aa25a4b36e9ab140f1e7f3cc8600f5ccddc267922bb5995",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
+   "gap": "needs primitive: nonstandard save progression (Fort and Will print +2 at 2nd level where the PH good save gives +3, read by hand from the page)",
    "rule": null,
    "sha256": "161e1b4d3fe6b5412fdbc82dfef09be5287b0a5526460f3f496559edc2ce5f4e"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Darkwater Knight": {
    "edition": "35",
    "fields_sha256": "c351cdce39bd30c2a29ab057542d373f04cfd10bc6c1a694b90d43894f41f3f8",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "959af948eb738201522cee3d2b95f7fe1110bc3cb71f31a765ff1b4a1ebc732d",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 213,214,215"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "574d48fcafeb0329371d853942a014472cc85bc5abc7d3fbd767dc6d3c22c42b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Darkwood Stalker": {
@@ -5084,8 +5377,25 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Deathstalker of Bhaal": {
    "edition": "35",
    "fields_sha256": "156d6a40811ad86641ed2a910b6bb9886171bb57546e1d531afab4b8387ed228",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "3ea83c5695ef10b5edc4ce9358940e0926c20cc1f82b8844cfd201d828359528",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 59"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 4,
+    "will": "good"
+   },
    "sha256": "5a8be2399eebbc5882371560689d6a5331145aa96401fc1b138d35d9abf80de4"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Deep Avenger": {
@@ -5111,8 +5421,26 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Deep Thrall": {
    "edition": "35",
    "fields_sha256": "506e5af0ab8524ea57c8a44ac4f8cda99d3bc9c1d6707c6746bc080e476b089c",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "39c7385bc4ed3ecb39655f5902b55fa75b2bbc9342457bda90e67b77cce2f31e",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 313,314"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "aa957dc54e6e724e6defba28690015d4af3ca8256805aa7c1037ac5290279648"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dragon Warrior": {
@@ -5138,15 +5466,50 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dragonkith": {
    "edition": "35",
    "fields_sha256": "8d075b69e0c2cd4c4564a0be2caafe0c4c23383377fd5c0736c6b0c2ae46ea7b",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "6b199325b5c085f219047a9853dcdc16daa30cf1af69ff2d28b1246c4b1a8187",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 309,310"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "9a732f878a117a6e2ab89ccc184f425351bc931154628b60bf7ef45951485f2d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dragonmark Heir": {
    "edition": "35",
    "fields_sha256": "d5e221f0f39d558ccb7d9c48b7d8db8d55a7d0d81094b2b141bb7a354d4b5d17",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "61a618ce807ea8cd536f3407032fec4af2e71b06b2ec4e6b2575de9db20d9898",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 120"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 4,
+    "will": "good"
+   },
    "sha256": "19927e72ec83ed6b3be885e588c9f558ce8207cad636f7a4c8b651eec93e64e0"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dragonscribe": {
@@ -5172,57 +5535,200 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dreadmaster": {
    "edition": "35",
    "fields_sha256": "017e7e288683897a870320ed195415594cc302670d4971b0e9688510392269dc",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "991a04cda6eb7eddfa107214fdf1fdad30682dcfc9bd0786caa7c24b328fafb5",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 61"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "cad0fca1bfcd64ea71a4fa2a6f61d194a0ad46226e7047b039cc83c6f6e209ff"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Duelist": {
    "edition": "35",
    "fields_sha256": "50a9d20223826df9e8bbf82ee41100f4c6b2fbd6a97ba7c259836c795bff5c4a",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "d9d9e60982f8a90121426102ba02dbee6007c423105cbac5b3aa9df8876fae80",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 135"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "poor",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 4,
+    "will": "poor"
+   },
    "sha256": "b2257e72cabea7791d41dc2facf70000c09ca06c9bafe2f481f9c1976bc58ae0"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dwarven Thane": {
    "edition": "35",
    "fields_sha256": "35544570f183c9f61ac7e41be5cca1b4cdf97ea3694b62f979263e689b5ca6ae",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "af1ab2120cc9eb0001dcee1901397fa843953f443f91626c69b978a052f92281",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 348"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "e597eaf6204de3659326676868fc210d2d23c73e63417daf5cdb61e24ef0fd1d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Earthshaker": {
    "edition": "35",
    "fields_sha256": "33d386ca86ce36cd85c8abba28d20e77fc805ed8a37c549dc6fba1fcc0044590",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "a450a7771fcbc452b277753a430f19c5a0f0a3176638a879f93d4dcd3bc5314e",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 205"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "1a6aeef25e413a6ced3cfc6094eee16a8fa3eb3842bf76af4e06de6eb2a5cf7a"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Elder Druid": {
    "edition": "35",
    "fields_sha256": "9aec26bb3e15814d0ed0686a0b201bafb6eae2efee83be5500c16db137105255",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "5f0e96fcd88400e4049ddb6c75aa98926441f736f2588c5021c356c862bbe03f",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 185"
+   },
+   "rule": {
+    "bab": "poor",
+    "fort": "poor",
+    "hit_die": 4,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "cf7e756d58ae3f5c6d38aeb8ce63aa35f7977c356be10596cf3debc502178fd6"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Eldritch Master": {
    "edition": "35",
    "fields_sha256": "ac3dc9c0ac4a5b2c098875c705a0f3394a7da07b3a452c00c2cd9e11aca4fb1c",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "8212784b179136a886731ce0d1d65405e093dd7c042f7f7f86ab6cbbed54a1e3",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 195,196"
+   },
+   "rule": {
+    "bab": "poor",
+    "fort": "poor",
+    "hit_die": 4,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "4cc4614d2e88f578c82f0b02c107cc530b0af2f44c8e44139236ba8d1ad5aa2e"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Faceless One": {
    "edition": "35",
    "fields_sha256": "0c7292f1284902f8a82ad058bdb05d7b8e3e94f5f2e320dee262c77b650195f6",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "6f124b685119b557bd52de9cfcbf112176a86713d5707d224bd49f75d51ca915",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 311,312"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "d1137811d3bc933b286415a89a97aa85547b7ccb0fbe32fa3a5d07170a6b3b8d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Fiend Binder": {
    "edition": "35",
    "fields_sha256": "0dcdbbc2156ad242769d5286e3fd6a7b3761e90e2ffd688bc84593b7eff75de3",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "77e7cdc45d4d6dc4b81c59d1e8527c8b53de586604725dbbdb9ae308e96420fb",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 180"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "de3dd44ea83f63af4f1d8dd14a3efaebff48fff9c9fabe01a981cc00afad4f8a"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Fierce Grappler": {
@@ -5248,36 +5754,126 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Firestorm Berserker": {
    "edition": "35",
    "fields_sha256": "0c8664ab8f3d96107e24d4ad2c425ce14a1eb0dbe019d35427c05674450a7815",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "f20cbf0431cd786cf596095b864b1ce68dcd32145d0cfffd2a835ff9f78bd1c5",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 207"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 12,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "0229cec0d378405ede5428920ebad37d2d7c5698109693b670329fc738df9073"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Flame Steward": {
    "edition": "35",
    "fields_sha256": "5ad5d92c7185de27cff5525d895807116051241cdd6eaa00e6439b71ea1247eb",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "0059baa5071315f865fba034605a7462e4f91d7e68dcfa9546e6855890741333",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 210,211"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "a516fa1ab66aed98d50e1f38a09f925edc8fb894d6e7762f8fcf4c473df8d054"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Fleet Runner of Ehlonna": {
    "edition": "35",
    "fields_sha256": "13dc56798dd2fea22c12ea698816e39738a0bd44c1a017d0e85f9da054401725",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "a158e8294d28641480fcc5310a81dc7eb097741d95d36339f671cc039ee33a03",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 43"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "727516969dfb83ad71660ed72da0363f930a5bcb4435bfdede5c785aacc44895"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Flesheater": {
    "edition": "35",
    "fields_sha256": "453986a682d75582735ac5a4e79a5aef7c6772022e1fb5b4f19cf569bb136173",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "a087d48d5dc797c3be8b4846f60451cafaee08d8c5a91e8f791347090437a32b",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 327"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "49a3a0490ceb6b30e19968d342c15db2ad56f0c3b104d06814ffde2d534ee220"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Flux Adept": {
    "edition": "35",
    "fields_sha256": "90d0a7de395d66732767b47be027a3246fcb5629b2339be23ffc710808772c85",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "39098780d727688436a9805ace1f8554d2e906c2ce0ddaf7e08dd040745ddfa8",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 343"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "b2525389a9aac41e21b84fac20aa7a8a3522621ac4436cd8e25c92a39c335a64"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Follower of the Skyserpent": {
@@ -5292,14 +5888,37 @@
     "omitted": [
      "class features by level",
      "spellcasting or manifesting advancement",
-     "entry requirements",
-     "skill points per level (unreadable in the recovered text)"
+     "entry requirements"
     ],
     "ref": "good",
-    "skill_points": null,
+    "skill_points": 4,
     "will": "good"
    },
    "sha256": "46e5611a86c5110d2cbb343a8e620bed77eef960c947017c6089de3f6667e5a9"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Force Missile Mage": {
+   "edition": "35",
+   "fields_sha256": "4a5c2c6ffabf22c4e3249215faed29a672a1bb2cb417b8417561f7c0e394ad73",
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "813b1adbc240a5270f76a5148a2249061faabb0d5480ca5655286f4f8879e20b",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 201,202"
+   },
+   "rule": {
+    "bab": "poor",
+    "fort": "poor",
+    "hit_die": 4,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
+   "sha256": null
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Ghost-Faced Killer": {
    "edition": "35",
@@ -5392,36 +6011,123 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Green Hunter": {
    "edition": "35",
    "fields_sha256": "b52bf28f08f5662c5994e75a7ed1837761ed8f19d24616cab71174bcfec37128",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "a9c7671f1b9958da7d196c601ca66ec4de1fc035e0e810263659f2b06bd29a19",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 64"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 4,
+    "will": "poor"
+   },
    "sha256": "683b9875985f0150bf84be41f5800e246ce7911b61d42b0dc808089487720f95"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Green Whisperer": {
    "edition": "35",
    "fields_sha256": "55398aa54606259e161f4455decce07c525334b6e688eaace706b13b30be3d28",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "6ca62e5edb576cd0dd3e4acf1f47a985697a1a6d28ba725e780a3ebf5e033266",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 252"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 6,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "ba15383385783f33f8185503552e9232709aa5fdaf5a2a4226fefc8ffbbb5987"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Harmonium Peacekeeper": {
    "edition": "35",
    "fields_sha256": "e9d8bd2ba3204fced7ad355b3fca6020224331104bf6529d7838be05152867ed",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "cb90f6b6ab29fedb2b4b2ff21ed6d297c88b8f0d541c7d30086131e49d85de0f",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 71"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "402a93f56d365b3e50f1d2b420ef668798bdc3dcfec23efd119a68dd5d56f0b4"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Heartseeker": {
    "edition": "35",
    "fields_sha256": "7d151bf4ad089f29e5d200ec1c51784708abb90fc5e76e9033270e23259f1380",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "ebcd2309c4752a3c6feb01f0d5032cf9d59687fe6d061f64bf02ceeaa8e77f9b",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 301,302,303"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "30b71391e4c72607f73dcd862e5b83c9963d9765242d69313a3c7d0c16b9a0f6"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Holy Slayer": {
    "edition": "35",
    "fields_sha256": "5606b7d13b3756f8006e3512d9046859581b1c23e7fc0add58c29e655e30237b",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "76cada6de1dcad4fba634f4a849ec8a6c6facdb36b2234f7c76fd3e88ad29c54",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 114"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 4,
+    "will": "good"
+   },
    "sha256": "dd9b273fc3fef37adfc4faaaa6ee585e6e200b031ad213f3a9d5694d2b5b3515"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Hunter of the Dead": {
@@ -5451,15 +6157,51 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Icesinger": {
    "edition": "35",
    "fields_sha256": "1726922a678e942e1d6a29630362cc15e432fbe584bac832f067eec53d72d87c",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "f7c32d1e99bed2bfb3f25664681bd86fac1752fbb676a0454f30fef177eba661",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 206"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "7690367b25a494cc5f01c6b0fe8c479cc8255e71fe80777f32f6297363933dcd"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Illithidkin": {
    "edition": "35",
    "fields_sha256": "f2300cef8a3565ca5306e87d949b65a2b308ffc1277fe12f05fee84e7e05329a",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "4932645eb6992ec1791ddecd7ab5b0d4b807c83ae1d20e8285c27a0ec76ac142",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 322"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "1e6cf2593894efea870d8c9cbe7261ef6bc6086d824ad2deeb6e4438336805ce"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Invisible Blade": {
@@ -5489,22 +6231,75 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Itinerant Warder of Yondalla": {
    "edition": "35",
    "fields_sha256": "6b0ffddc34005631084797b4d96d2ff6b18775bcd8aa3233efc9f41c302fc43e",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "7b6e138f9927e36e7cae59f2bea80e73afe0404540208e874dfe1b77c5f1cffd",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 12,13"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 4,
+    "will": "good"
+   },
    "sha256": "b26968cc0c02432f621a58d2c20c6d11c42497d940ea0f22b286a3629ad7e4bf"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Jester": {
    "edition": "35",
    "fields_sha256": "0dadc6602e8e3a400849ec17bb29f75e377e55ba5fd8bb5106f534fd29cae575",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "0a26c4e24aa8e0ee162468e9bf6f953a59c6828fa83d83f6f2645788f921592a",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 259"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "ec79d05b12db3bd34fdddd940f1b4d025f571fe7df8e281e2b8af325d494d4b8"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Justicar": {
    "edition": "35",
    "fields_sha256": "77bf9901fa2d1c40780fba09fa126f9c452b180ad2f8162e27718948c6d5c56e",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "28b5e1afa6ac6b9f50caf5c9ba8d47ac0636131af1e10ee2aa58e6e623372c90",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 280,281"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "poor",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "3df117458f06ccf0cdf5de361f12acde8ced788a7b662ac2930c91c8b7dc2c53"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Justice Hammer of Moradin": {
@@ -5547,39 +6342,133 @@
    },
    "sha256": "b065c4ddf5d9a8110d7751ac9577bd4e161dacb090e29c41335da86df16d3074"
   },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Knight of the Chase": {
+   "edition": "35",
+   "fields_sha256": "d218f3e3c884626c57aec5be535b2209ac419ced0cf123f68941b5471bdceaf3",
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "19fbbf871a1710c796d568548a6ce9577d80c12380952b3ae7580434977205d1",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 104,105"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "poor"
+   },
+   "sha256": null
+  },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Knight of the Scale": {
    "edition": "35",
    "fields_sha256": "9d1b17f2a09945911abbde8e1096a0ba20ab82a42ba3e58df1363e254db74ce1",
-   "gap": "needs primitive: nonstandard base attack or save progression (the table fits no PH progression)",
+   "gap": "needs primitive: nonstandard save progression (Fort prints +2 at 1st and 2nd level, rising to +6, a column no PH save fits, read by hand from the page)",
    "rule": null,
    "sha256": "9f00cdc082745da187bef2a770c4957430a224bebecb88668fcf061f0818b03c"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Lifedrinker": {
    "edition": "35",
    "fields_sha256": "807385a85c0aaa16e2e47c91fe5215c789b21fc462aacb5f7e7193a8a87c6a78",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "e3d9a5bd0b98cc9fb2912455d7fef80ce4bb2330b77c286533a3c1ec757a1d2b",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 328"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 12,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "8f5dc06e2bc9a7c04bfbcdd8c692154b487604c0b1dbc429e3130c49b78beadc"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Lightbearer": {
    "edition": "35",
    "fields_sha256": "be12093ae063a222e3c9bf7a713778dcec94979a3742ddc47f3f227cc895798f",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "b35eab353516a91b1e01c6b52a14f39fe2bbdb8d3e6c597e47bf48ddc428d800",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 22,23"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "e892be29a1d3ae1c310321216fcefcf12de0937b982409defb6a1185d8828421"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Luminaire": {
    "edition": "35",
    "fields_sha256": "4c998d6b0c46e9fa468469e5518528abc98daca7a52f2c849dc081974710abc2",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "b50acab5b07c0a8b40f1a603bb35abb873c8beff6f7c512d0702a958ebd48a8e",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 297"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "b0458c3c6f8060d9ab17dd0feab2bb92903d534d13811f799dac9533bb4eca73"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Mamluk": {
    "edition": "35",
    "fields_sha256": "12972903e798144f6b8063bd18f237261afd8791753780147d80e4916343ddc9",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "3c0f5cd24eabeecf4222783f4eb394bb05f9eb20297566e4c9f610cf20ed19d5",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 116"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 12,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 4,
+    "will": "poor"
+   },
    "sha256": "9ceb269eb9590c025a007c81e925ee8c7a6033656315a879de76711aa53fdda5"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Mask of Johydee": {
@@ -5606,22 +6495,123 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Master Astrologer": {
    "edition": "35",
    "fields_sha256": "3027d12b4874391f6c387e488d6a6d5ba4a11aca63e0c73b1911b7fe201d8e45",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "dd0da993fd5e2358248e4bd827569aacb967993fafaf131ce41466321d8e5b4f",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 218,219,220"
+   },
+   "rule": {
+    "bab": "poor",
+    "fort": "poor",
+    "hit_die": 4,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "f50a6d9ed86e8e93636f1440d6afed4e0c3d8f8acb47b5424d34c75da8d6d855"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Master Siege Engineer": {
    "edition": "35",
    "fields_sha256": "e7625f55437773ef7163061cc408d9aa1ef29bca6f37980698e15170bb907233",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "4697c644e2cd81f98ecabe1e47821a7ee7e98fa4008cf1f6cd9c7abd7da733bb",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 134"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 4,
+    "will": "poor"
+   },
    "sha256": "96ed7fc84e35fc850d455ca922473e5c375538e9d4a8db58da7e7c2b4b743324"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Master of the Secret Sound": {
+   "edition": "35",
+   "fields_sha256": "65a95accfc991deac74b2bd6538636a78c9132f87f49bf4d1b88fd9728210ea4",
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "867c59db7a1fec825820341fce00f0cf44e5c09a4d5cb8515da9639fe697f9cc",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 245"
+   },
+   "rule": {
+    "bab": "poor",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
+   "sha256": null
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Memory Smith": {
+   "edition": "35",
+   "fields_sha256": "6a55185aa0402ca7800de9b05507fc439f73b9a7865d639e2848c98dcd9281de",
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "e167b47ef64beab5c367ade6761aa2d210dbd47d639ab5cf2f2b20e5e0dedba2",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 250"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
+   "sha256": null
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Mighty Contender of Kord": {
    "edition": "35",
    "fields_sha256": "86ee79c8ce5aa25f4df85eddce9c8f2b32ce19e2922574bed94a5a0bef65e9e6",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "803914153e7724be7903ab10b48c51b83b905d4c78df07a357d785b780c28acc",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 45,46"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "58352552f140be7829f6351e263467dda98ff4e2c86c6cb108cc09ebc7a809a9"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Monk of the Enabled Hand": {
@@ -5667,15 +6657,50 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Mourner": {
    "edition": "35",
    "fields_sha256": "ddda0749ce52e2b1105fc8efb7483b16e9853bbfd53901fd39dc8b673b95271a",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "a673113d4a08f2b103886589ad0a217156eb50173be33f542f164a54d7829540",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 249"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 6,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "99693084598422f9291b133db448fa36981aa4c80b5f16333892ceb63fe4287d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Mystic Keeper of Corellon Larethian": {
    "edition": "35",
    "fields_sha256": "98b6c7119ae35cbc547988e0a915b644210d4c1d8c31d0b299f39860bdc2051e",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "35d9a93c8a3b410da8903e152c5b45a1d1758445133d4ab4435984dc48231e2d",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 17"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "25857abf1cdff9ae425cf60a11cbc48ea7e0ffce983f1fc94157681354ef047f"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Nightcloak": {
@@ -5721,6 +6746,30 @@
     "will": "poor"
    },
    "sha256": "26c48163c034db002ee57aa1ce91412ed8eb278a6dadac89060c59557ce0cfad"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Nightsong Enforcer": {
+   "edition": "35",
+   "fields_sha256": "fcf90a27c8a728c645360cae0f7b5e2984ded8008be005ac72ed91b0b7d31a03",
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "6283c2e2d67f0380d5147b4dc3cbcaad46fb1ef600b0629a2f9da8136a2a0eee",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 158"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 4,
+    "will": "poor"
+   },
+   "sha256": null
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Nightsong Infiltrator": {
    "edition": "35",
@@ -5790,49 +6839,154 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Omatu Master": {
    "edition": "35",
    "fields_sha256": "61981319ab782b0db20184921b426a3902550a83f25a9d43faadc68a11f00704",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "b7df0295628c18528cd809c9093c998c540bc808fdbac77c1223ccc353c03f41",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 292"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "ac70da22e1019d1a7cfd8873ad2484cdde8a8ca167dfbe1e378b64e5e7288670"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Oppressor": {
    "edition": "35",
    "fields_sha256": "f7ab3522c2b6ce593e294ecf80bc7478dae786d41fafc1d10fb11bb3b15f346d",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "f666b86eb9c548ffb9a03214be75ad3b6b54a5e805430e9ce6ebc334e2c190dd",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 142"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "poor"
+   },
    "sha256": "62c2bee6c4ee730386781164b1eda04b14a1e3c859dbada8a8c6e5d960742d09"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Orc Blademaster": {
    "edition": "35",
    "fields_sha256": "4f2a477244af9497a43792b30327be6d9b19c7ec65c9ceb0f0f8a9ef4752ce9d",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "c675d7427711e232e64697a904640112f585300ebf22203a05c65c21ddd88105",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 349"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "1dc67e8e02e000a11ee6c8510ea77528c63c2124f439c832029381adf3830c8c"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Osteomancer": {
    "edition": "35",
    "fields_sha256": "2c344e95a60bd01f250eb659c572cb88852b8d1553014d2c2ce90745fc9a9568",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "094e2f1b46f1f1fb3e2ad741c13b9d17866cd8493125d2d75e886b8065849cd5",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 340"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "2f4067c6ba825235d8eb21aabc5c33c12e394a694b7235f8a7a9587369056be5"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Poison Fist": {
    "edition": "35",
    "fields_sha256": "842feff99a9d78a0d571c2265e8a78958e85459a0bc5922c14e4c62b8a035e3e",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "aea34abe745d7ccc9cc1a27c01dc008714984c03c7bb36c0b06f9f10956f0a2b",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 149"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "good"
+   },
    "sha256": "171abb0975e19a224450d8356ed9dd6b156e19ca9e7507298438b6e197486082"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Poisoner": {
    "edition": "35",
    "fields_sha256": "3b4913c7d3de1aacd147f3d7748e9ece510343b5e4eac2c70bff505927c97b5b",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "9b956aba81608cbc174fc2d7390aac6a85a7ab23d66b9be229adad03634ec625",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 143"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 8,
+    "will": "poor"
+   },
    "sha256": "71236e243d0350f3440a7a1f7abc70245c43dda170bb6c21a325424a0f912bd0"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Prairie Runner": {
    "edition": "35",
    "fields_sha256": "6b5bcbef98572b1b83edff13ff017c909efa918cda1d72c258aa801a15156455",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
+   "gap": "needs primitive: nonstandard save progression (Will prints +3 at 4th and 5th level where the PH good save gives +4, read by hand from the page)",
    "rule": null,
    "sha256": "210ee98d06f301a0f2374f2b9779bfacdf1db2053de66947354b54daa292dc3f"
   },
@@ -5859,15 +7013,51 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Psi-Hunter": {
    "edition": "35",
    "fields_sha256": "62c478354af166460b11d9cec7ec1995084da6216c2f9bc35d8ab2120ff401ac",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "d0141a33d3d832ce948cbce5197b23d599c7c6750430ecb7a86000af0673030f",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 225,226"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "bd436d62d3fbda8e8e99f35ada6b1d8915817cb23a699fc74765c5344a3915f5"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Purebreath Devotee": {
    "edition": "35",
    "fields_sha256": "01f38d085aa23d6b7fb786700f0551d845dbb7d704550dcceadc91804428ed0a",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "8c5464820b4b2d43b73a68e6addc17b0b01069e4eb4451cb96a77962740c4dc0",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 209"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "0f73f5b2bcdb1606e4e02d315f440e121513360273f59934386fc791f327fb57"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Radiant Servant of Pelor": {
@@ -5942,8 +7132,25 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Ranger of the Night's Watch": {
    "edition": "35",
    "fields_sha256": "3e48c4ce1539c6858c4e9af559d6537cfe634caeec56c2831b34b1fa9abc7971",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "c306a0baa7b7ff36607edf0c9543ee0c848a693a8c9404c1f45fc4d65c55c72e",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 126"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 6,
+    "will": "poor"
+   },
    "sha256": "f470564ae6d9149810282153f690fae25289abfbe4e8988ed8ef94d78156d038"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Reaper's Child": {
@@ -5969,15 +7176,49 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Reaping Mauler": {
    "edition": "35",
    "fields_sha256": "08191e79cf8ca3e5dd5ddca99d9fb3468aaf8d6fc40e674e13f598c440e18383",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "8c8355a135e095ffd9c09e00149816436723a09c99e9b4df2b27e722146bd369",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 133"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 2,
+    "will": "poor"
+   },
    "sha256": "87333f5c886c2a9e01a9c59b9ec0879928815e09da08577ac5ddf1032d65968a"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Replacement Killer": {
    "edition": "35",
    "fields_sha256": "95f108da5372b0a737e9588d94d5b79a921ffb3794de1c626fd98803b935a1ab",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "4842141b6d5d7920b88c2cfb7a707b8c08d6004f4c1c53061f1489b07d2d9c97",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 145"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 8,
+    "will": "poor"
+   },
    "sha256": "f64c73c37a8053bbab292985204f009ee3d2804c6b2b93ecd0901663ac97f638"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Royal Scout of Cormyr": {
@@ -6003,8 +7244,26 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shaper of Form": {
    "edition": "35",
    "fields_sha256": "ff71147564630d06f0e7c279c8cf5c3bfbfc5624aedc438a8e024cdde348dea6",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "906bd8acc9b3b6a32ac3e0391e765ffdf1105d89cba4ecc0ee027cfff0401f9e",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 197,198,199"
+   },
+   "rule": {
+    "bab": "poor",
+    "fort": "good",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "9238418352ad6fe8e1d3116d990a7b6de9e1559315b1a3fe4db9eda26f8377e7"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shark Cultist": {
@@ -6030,50 +7289,169 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Crane)": {
    "edition": "35",
    "fields_sha256": "5dcd56dff3dfc5e2850dfafd91cd2875a43b4bdca8f8fa13320612e7db37f837",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "a158bf79f67309ec066b300ce69c1c9d0dc11b4ad6507d304100556fa03b9cef",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 159,161"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "good"
+   },
    "sha256": "148f05c08ae184092d4c716542fc0c18b3029c18d8d6c0da6f8e8d3b695a4731"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Dragon)": {
    "edition": "35",
    "fields_sha256": "385c77cd5e4cf964433ee74a532156ab0f5e69d9ceaa07132d9c48d43cfdf964",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "2e65c5310c91a661849f242023825d63aef4739428f9e0aaa6d453ecb9a1ca4a",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 159,161,162"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "good"
+   },
    "sha256": "d8780c17d3c118d1918668ccc68b8fca88c87027f168cd4cf087b664d794eae7"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Mantis)": {
    "edition": "35",
    "fields_sha256": "59bf7e805a66fd6fe7edeb1454846877f6f5ba412a86c5507b6ea6650be0e6ed",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "164af7cd2e8b84c185ee30720ef8223d3a4fa16633c027341017f594d50e0342",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 159,162"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "good"
+   },
    "sha256": "a6e0052c90537be509d01ec1bb35e6a59c3cf799fbcc83acd2fbdba4092b2d0b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Monkey)": {
    "edition": "35",
    "fields_sha256": "e5200886ebaad1473c9972e68469d923c59c54f7df71a46cf1c925ca5f5419d4",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "97a1b2572dd78ed85a18725572226c3520aa0d72cc6bbe5086df1ce564dcc649",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 159,162"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "good"
+   },
    "sha256": "a6e0052c90537be509d01ec1bb35e6a59c3cf799fbcc83acd2fbdba4092b2d0b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Panther)": {
    "edition": "35",
    "fields_sha256": "3aff47009db10585ae98316d33383c54961a7a1745d551f07e9ad6ebe8ff5cc2",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "ae11ff9fa591e728bff542bba221c52ca35e83eed6cdecf20c8546986c0b683d",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 159,163"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "good"
+   },
    "sha256": "26739575014ac47e73bbb62b9beca3f821ebd40de0c25ff19c63faaa9b013d97"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Snake)": {
    "edition": "35",
    "fields_sha256": "d816e877da0fc271382ff5c53ab967b0086eed01424391ebe9f69b3fed63d033",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "6d2a0ef795fe7ac704b8048b05a9555d978b329218b1686b9bb87f3729213271",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 159,163"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "good"
+   },
    "sha256": "26739575014ac47e73bbb62b9beca3f821ebd40de0c25ff19c63faaa9b013d97"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Tiger)": {
    "edition": "35",
    "fields_sha256": "b29ee5ab3b78c9569f397bcfa6c8048b84327b0c801fc323ad29188a47009f3e",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "01a6587e7af8698974feeb5fa7516b2c4c9afe2ffccea288cf74ba5b34eb3b4f",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 159,164"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "good"
+   },
    "sha256": "b040cd038790c25c692339acc22dc50a38d7e6736f8e5085aa5ef1e295a92fad"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shining Blade of Heironeous": {
@@ -6099,36 +7477,108 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shoal Servant": {
    "edition": "35",
    "fields_sha256": "6b018459a9aa9883506fd99673c59b88e9db3644eff497decc30cbbeced7b0a9",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "bf66c32a6c364f7208d547b63094714cfb4fffbdf2aac79f73c621bc5565ccac",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 315,316"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "e522cc2a7c050c91fba403d21808e8d76ed3f5b3043179407192a98c6a32e9c3"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Silverstar": {
    "edition": "35",
    "fields_sha256": "49429597f360597811f95f402b502a11adbadd512aa508a5ee7f113e7350359f",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
+   "gap": "needs primitive: nonstandard save progression (Fort and Will print +2 at 2nd level where the PH good save gives +3, read by hand from the page)",
    "rule": null,
    "sha256": "ddfec580eb6ead37c726a4e5fd4b227a4c4e82696ec24655a6bc577aa5103cdf"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Snake Servant": {
    "edition": "35",
    "fields_sha256": "46bac7d2a623b0b611e91818885e2ffb1863b3eae5b4134d86b61c42b481f626",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "0f08374a6b9d8bfa613fde4c16e59a7741dfec000d28f71311153734899aaa70",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 323"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "7fbf8c630d20070919721a8a912e8ed06e56543708376396a9c4b4d1c37d0f3d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Sphere Minion": {
    "edition": "35",
    "fields_sha256": "da6ebd190d818dfe2052fa709b3c9e3803d248c4036b4caa25a369265a69a993",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "3a1dbc096e0520f116b0815c62ce2f8ab2871ae4c0e77c8d48bc3995bb6d04a4",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 321"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "ad4a7a97eaf315ff2f8b35a41c0379708ae806dc52dac8839593192950525d05"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Spirit Speaker": {
    "edition": "35",
    "fields_sha256": "4cb238dcde37988f23ae1bf38f0c4bd6572ab31ef167c96939c61ad7ba716a46",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "fa27671160f9ffc3337ad9aa0118d24d8d3f6bc23c4aa162647a872c0a5486bd",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 243"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "653de7d07e3eb3146c51ecf2f5e24fe2408027e44544a370de4a810e3f5ccf4d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Stonelord": {
@@ -6178,105 +7628,305 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Athar": {
    "edition": "35",
    "fields_sha256": "f6ea9792acadc3ade1e8d98a965e7a06bc8cbc254c2cfd13ceaea2dad8f41619",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "da2574fec027c45ddc38618b9cabafae416127c01b4eb0326a83bfc2a5b955d5",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 75,76"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "affbc44ff1c06e21812920b26bdaa6039bb78b1899ddf5de2c0cdd35a8fcdb9c"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Cipher": {
    "edition": "35",
    "fields_sha256": "8f8d6163bc037e01318efd3e9ed945ab15f7c9e2437298432780fcb15564e355",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "8eaf77ff3902e5f3682e3656e24258776e3e1a26323a2bc8f7f6da6fd047a077",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 76"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "1f223aa98dbbf270ba69f1328ffe069d7b12f1eb511d15fa6ac6bd0b0f7b71de"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Infused": {
    "edition": "35",
    "fields_sha256": "dc978e65206a82263efa1d7c1f902e6bc74633fe91be9c88e62a7833de3de23c",
-   "gap": "source: hit die depends on the character's base class",
+   "gap": "source: two variants with their own hit die (warrior d12, spellcaster d8) and level tables, the row needs splitting into one class per variant (read by hand from the page)",
    "rule": null,
    "sha256": "4ef3be71d7cdb11a67bd40c21a3f211849531e36ea93c05b30c663267cb5faea"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Mystic": {
+   "edition": "35",
+   "fields_sha256": "d30aa6ea537772dd95a23dffa8d12b80d61a78660845641b82ee74ea63298395",
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "ec8c08d1bd6626e68028443d7e8c4cc31fcf844bc986636b9f25107e38dbc5a5",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 187"
+   },
+   "rule": {
+    "bab": "poor",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
+   "sha256": null
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Sensate": {
    "edition": "35",
    "fields_sha256": "d124ff76fbfb31fa654d1cfa62f5111380a5cb810a4423365536e90772c299f4",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "565a265d831f82abd5663b43cbfec1102caefe1d4ac3f93f919159104a6bf9ea",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 78,79"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "8c1b18dc7b38abd553173c05887f647f0b892c42524565e2353094e4392224f6"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Sinker": {
    "edition": "35",
    "fields_sha256": "f9f501dba418894f91d499d8669b0b1977a975eb3e28d16c64f209ff7bc98111",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "4156ce08cdbbfaf2c6c80d8bbe79a06c32d10e8b4c0bd9878948de01fb5390af",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 79,80"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "poor"
+   },
    "sha256": "c02211b30d56f8a0a3215e5cba5131c8f783aee865dcead74c33c7c27999ab73"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Tainted": {
    "edition": "35",
    "fields_sha256": "8c6dbe28f56404ffe1fa6eba92ba5638fde3ba17560a11522e0947edc08936b0",
-   "gap": "source: hit die depends on the character's base class",
+   "gap": "source: two variants with their own hit die (warrior d10, spellcaster d6), the row needs splitting into one class per variant, and the spellcaster table was not found on the pages read (read by hand from the page)",
    "rule": null,
    "sha256": "67cc444db3f010151c741dfe7fe667a7a53594d8ab7d6c93df910214517b416b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Taker": {
    "edition": "35",
    "fields_sha256": "f70f3c2c7824e064c66ca0be80af76eb5862442cfe4a929b4eb9edfabcb18816",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "067b5a2c12c7a4a29a890e2614473a12bc6451546dba0b04cf68133367ed3614",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 81,82"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 4,
+    "will": "poor"
+   },
    "sha256": "4625bd967e76b97191bbb6b19f74b911e0b5bccbcbd1ba21a33040de5dbc7c87"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Xaositect": {
    "edition": "35",
    "fields_sha256": "c6c4e4339accd0b6bc77164355fd3d417789421b56122b3bf59f926e6cc372a8",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "4469386bf44b25fe8eabacf319ac66e4a8d4e23f13f958aa78061ea86e9180e2",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 82"
+   },
+   "rule": {
+    "bab": "poor",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "af8a0a06f4e44011bce62cb03e8598a295b018ffb7a32a38bf999af8d557549c"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Tiger Mask": {
    "edition": "35",
    "fields_sha256": "4589e2f604e8044434add12ec4110498245ec86bdc09597a199e64bc12e3d381",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "d92c798b0cd08f634e12b4ca7ee7ce822720b3807ccffaeea65c034e91f6f773",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 317"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "4b05c548148b8829c746610c8daf0c70349d97c5940cec32b92c1d3085a5098a"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Tree-Friend": {
    "edition": "35",
    "fields_sha256": "65d619224b0befef27eea6f898d70a493b591eaf21ff433b78f13c0243852f30",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
+   "gap": "needs primitive: nonstandard save progression (Fort prints +2 at 5th level where the PH poor save gives +1, read by hand from the page)",
    "rule": null,
    "sha256": "1fd9a5fd30c93554e680ce6d284c842a40017bc0ea30f4bff6ddce51ed9d1ac4"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Truth Seeker": {
    "edition": "35",
    "fields_sha256": "6a9dbd9c23ce44cabe6f3f587e5ea1ffe5451a2462d1b8a3ccb797eb36e93907",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "b66068aa4cb22fdf5da02d8dcc9a555b52865e46438c32bc9c1799935ed74fc0",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 229"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "3a48710346b04f1d83ad700ce38b1cde54a1c24cf3d0aced76023e9860f1d631"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Vengeance Sworn": {
    "edition": "35",
    "fields_sha256": "2af1234a560e3a75623d25d9a195a24c28d09d65bfd75b193ded61acb83ae254",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "1226e624b63a6200f794cdf435d30540570e2520a4adcbacc91adbff0260b33c",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 304"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "b9e2495eb6439d8705948a8e0b83cd50cf647eda17799d2acac9c0ab8d92d5da"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Waker of the Beast": {
    "edition": "35",
    "fields_sha256": "a3fdaf5b166029ff07b68515407a95e601a74786bded25909bc03bd81bec502c",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "f5db77fffda6fb715c60be438075a27979d1232227e50ea46bb1528c340d4861",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 324,325"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 12,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "e6c5b1bd61714d958b404f25c5f631d7414350968a85e4493acba5053dc46f55"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Weightless Foot": {
    "edition": "35",
    "fields_sha256": "8a7cdbc21445290b01cffa88986a310e53cbf8ffc6b6e183132db49339b6e942",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
+   "gap": "needs primitive: nonstandard save progression (Fort prints +3 at 8th level where the PH poor save gives +2, read by hand from the page)",
    "rule": null,
    "sha256": "4c3eebec99235f613b7aa7c05cc90e8f7416c67ab5ce1186eae2973e49f0a7a4"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Whitehorn": {
    "edition": "35",
    "fields_sha256": "99840131b25b903fae3d08d2839b17096253c0264d29df541091582e39026cd0",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
+   "gap": "needs primitive: nonstandard save progression (Will prints +2 at 5th level where the PH poor save gives +1, read by hand from the page)",
    "rule": null,
    "sha256": "225588ef05ddbe22cdd5255abbbd4465592dda48b432e37be4abe354f77fc014"
   },
@@ -6325,8 +7975,26 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Zerth Cenobite": {
    "edition": "35",
    "fields_sha256": "018454c46445ccdc09dd36d78371c9da28cd704ad5d116b186614698a848cdef",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "c223fe59929181691c7a07ecf8880d70ffcb11cbb3fc9a55f2509b4d545edcfa",
+    "source": "hand correction: level table read from the page image, Dragon Magazine/Dragon Magazine - Prestige Class Compendium Issues 274-353.pdf pdf index 237"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (not in the hand reading)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "3dc6d78037ef1d58b1b95f05300e87672bc74149d2ab84e53344c1c474e3a38f"
   },
   "teatd_realm|The End and the Death Volume III|Islets of exoplanar matter and archipelagoes of haunted warp stars": {

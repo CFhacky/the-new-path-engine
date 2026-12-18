@@ -342,6 +342,64 @@ class Report(unittest.TestCase):
         self.assertEqual(body.rstrip("\n"), expected)
 
 
+class TemplatedSummons(unittest.TestCase):
+    def test_celestial_animal_takes_the_base_creatures_attacks(self):
+        """The summon pack lists a celestial animal with its template items
+        only: the attacks are the base creature's, the DR formula is worked
+        out at its Hit Dice, and Smite Evil adds its Hit Dice against evil."""
+        card, _ = d.creature_card("Celestial Bear, Black", defense=10, pack_name="summon")
+        base, _ = d.creature_card("Bear, Black", defense=10)
+        self.assertEqual(card["abilities"]["Bite"], base["abilities"]["Bite"])
+        self.assertIn("Full Attack", card["abilities"])
+        smite = card["abilities"]["Smite Evil"]
+        self.assertEqual(smite["cost"], {"Smite Evil": 1})
+        self.assertEqual(smite["effects"][0]["aligned_dice"], [dict(alignments=["evil"], value="3d1")])
+        self.assertEqual(card["pools"]["Smite Evil"], {"max": 1, "reset": "day"})
+        big, _ = d.creature_card("Celestial Elephant", defense=10, pack_name="summon")
+        self.assertEqual((big["dr"], big["dr_bypass"]), (5, "magic"))
+        self.assertEqual([d.ternary(f"({n} < 4 ? 0 : ({n} < 12 ? 5 : 10))") for n in (3, 8, 14)], [0, 5, 10])
+
+
+class RecordsWithoutAttacks(unittest.TestCase):
+    def test_ghoul_attacks_come_from_the_rsrd_and_paralyse(self):
+        """The pack's Ghoul has no attack items: the bite and two claws are
+        the PCGen RSRD's NATURALATTACKS, and each carries the Paralysis
+        feat's Fortitude save (10 + half Hit Dice + Charisma: ghoul 12,
+        ghast 15) for 1d4+1 rounds (3, the average)."""
+        card, _ = d.creature_card("Ghoul", defense=10)
+        bite = card["abilities"]["Bite"]["effects"][0]
+        self.assertEqual((bite["accuracy"], bite["dice"], bite["bonus"]), (2, "1d6", 1))
+        self.assertEqual(card["abilities"]["Claw"]["effects"][0]["dice"], "1d3")
+        self.assertEqual(len(card["abilities"]["Full Attack"]["effects"]), 2)
+        rider = dict(op="mod", target="other", stat="skip", value=1, turns=3, save="fort", dc=12,
+                     condition="ghoul_paralysis")
+        self.assertEqual(bite["on_hit"], [rider])
+        ghast, _ = d.creature_card("Ghast", defense=10)
+        ghast_rider = ghast["abilities"]["Bite"]["effects"][0]["on_hit"]
+        self.assertEqual([dict(x, condition="ghoul_paralysis") for x in ghast_rider], [dict(rider, dc=15)])
+        # "Elves have immunity to this paralysis": the rider's condition is
+        # what an elf card's effect_immunities blocks (abilities.Turn.effect).
+        self.assertEqual(bite["on_hit"][0]["condition"], "ghoul_paralysis")
+
+
+class IncorporealTouch(unittest.TestCase):
+    def test_wraith_touch_drains_constitution(self):
+        """Monster Manual wraith: incorporeal touch +5 melee (1d4 plus 1d6
+        Constitution drain, Fortitude DC 14), against touch AC, and 5
+        temporary hit points for the wraith on each such hit."""
+        card, _ = d.creature_card("Wraith", defense=10)
+        for label in ("Incorporeal Touch", "Full Attack"):
+            e = card["abilities"][label]["effects"][0]
+            self.assertEqual((e["accuracy"], e["dice"], e["touch"]), (5, "1d4", True))
+            self.assertEqual(e["on_hit"], [
+                dict(op="ability_damage", target="other", ability="con", value="1d6", drain=True,
+                     save="fort", dc=14, living=True),
+                dict(op="mod", target="self", stat="temp_hp", value=5, turns=600,
+                     group="d35e.constitution drain")])
+        dread, _ = d.creature_card("Dread Wraith", defense=10)
+        self.assertEqual(dread["abilities"]["Incorporeal Touch"]["effects"][0]["on_hit"][0]["dc"], 25)
+
+
 class Modifiers(unittest.TestCase):
     def test_feat_changes_become_encounter_modifiers(self):
         rule, receipt = d.compile_modifier("feats", "Epic Reflexes")
@@ -498,6 +556,10 @@ class BestiaryParity(unittest.TestCase):
     def test_converted_creatures_match_on_the_kernel(self):
         exe = kernel()
         hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+        # The control's Monster Manual scores, as fight.py gives them, so an
+        # ability-draining touch has a score to drain.
+        import translator_scores
+        translator_scores.apply(hob)
         tmp = ROOT / "tests" / "_d35e_creature.json"
         turns = 0
         try:

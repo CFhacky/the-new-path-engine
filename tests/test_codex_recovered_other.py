@@ -10,7 +10,9 @@ import copy
 import json
 import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 from collections import Counter
 from pathlib import Path
 
@@ -46,7 +48,7 @@ class Table(unittest.TestCase):
     def test_counts(self):
         counts, _ = c.summary()
         rows = {f: counts[f]["rows"] for f in counts}
-        self.assertEqual(rows, {"ad2e_monster": 96, "prestige_class": 137,
+        self.assertEqual(rows, {"ad2e_monster": 96, "prestige_class": 145,
                                 "terms_and_affixes": 143, "teatd_realm": 55,
                                 "whfb_wargame": 73, "wh40k_wargame": 18})
         done = {f: counts[f]["converted"] for f in counts}
@@ -56,7 +58,7 @@ class Table(unittest.TestCase):
         # source-protocols.md: FFG sourcebooks only): none is carded.
         self.assertEqual(done.get("wh40k_wargame", 0), 0)
         self.assertGreaterEqual(done["terms_and_affixes"], 7)
-        self.assertGreaterEqual(done["prestige_class"], 40)
+        self.assertGreaterEqual(done["prestige_class"], 135)
         self.assertEqual(done.get("teatd_realm", 0), 0)
 
     def test_table_holds_engine_values_and_receipts_only(self):
@@ -64,11 +66,25 @@ class Table(unittest.TestCase):
                    "intake", "fighter", "repair"}
         for key, e in c.table_cache().items():
             self.assertLessEqual(set(e), allowed, key)
-            self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$", key)
+            if e["sha256"] is None:
+                # A row with no export text converts only from a hand reading
+                # bound to the row's fields (repair_applies).
+                self.assertTrue(key.startswith("prestige_class|"), key)
+                self.assertTrue(e.get("rule") is None or e["repair"]["source"].startswith(c.HAND),
+                                key)
+            else:
+                self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$", key)
+            if "repair" in e:
+                self.assertEqual(set(e["repair"]), {"sha256", "source"}, key)
+                self.assertRegex(e["repair"]["sha256"], r"^[0-9a-f]{64}$", key)
             self.assertTrue(e.get("rule") or e.get("gap"), key)
             if e.get("rule") is None:
                 self.assertTrue(e["gap"].startswith(("needs primitive:", "source:",
                                                      "setting lore:")), key)
+        # Reviewed reasons: tagged, and one reason each (table_resolved splits on ";").
+        for key, reviewed in c.hand_gaps().items():
+            self.assertTrue(reviewed["gap"].startswith(("needs primitive:", "source:")), key)
+            self.assertNotIn(";", reviewed["gap"], key)
         # The only free text a card carries is the fixture label and scope.
         for key, e in converted("creature"):
             for note in e["rule"]["notes"]:
@@ -87,7 +103,7 @@ class Table(unittest.TestCase):
     @unittest.skipUnless(HAVE_EXPORT, NO_EXPORT)
     def test_committed_table_is_the_converter_output(self):
         rows, _ = c.recovered_rows(EXPORT)
-        rows += c.texted_rows(EXPORT)
+        rows += c.texted_rows(EXPORT) + c.blank_rows(EXPORT)
         names = c.context(EXPORT)
         table = c.table_cache()
         from importers import _source_repair
@@ -350,18 +366,22 @@ class Rules(unittest.TestCase):
                          (None, None, "translated converts the row"))
         # A row this converter names a gap for and nothing translates is
         # table-resolved, homed here.
-        lightbearer = ("35", "prestige_class",
-                       "Dragon Magazine Prestige Class Compendium (Issues 274-353)", "Lightbearer")
-        status, gap = importers.status(*lightbearer)
-        reason = ("codex_recovered_other: source: recovered text has no heading "
-                  "for this class (text of another entry)")
+        dancer = ("35", "prestige_class",
+                  "Dragon Magazine Prestige Class Compendium (Issues 274-353)", "Dancer of Sharess")
+        status, gap = importers.status(*dancer)
+        reason = "codex_recovered_other: " + c.hand_gaps()[c.row_key(*dancer[1:])]["gap"]
+        self.assertIn("read by hand from the page", reason)
         if status is None:  # no private export: table_resolved cannot read the row
             self.assertIn(reason, gap)
         else:
             self.assertEqual(status, "codex_recovered_other_table")
-            reasons, home, _ = table_resolved.verdict(*lightbearer)
+            reasons, home, _ = table_resolved.verdict(*dancer)
             self.assertEqual(home, "codex_recovered_other")
             self.assertIn(reason, reasons)
+        # A class whose table a person read from the page converts.
+        lightbearer = ("35", "prestige_class",
+                       "Dragon Magazine Prestige Class Compendium (Issues 274-353)", "Lightbearer")
+        self.assertTrue(c.codex_converted(*lightbearer))
 
     def test_fight_sheet_hook(self):
         report, actor, notes = c.fight_sheet("guardinal-ursinal-ad2e")
@@ -381,6 +401,164 @@ def same_turn(test, exe, state, plan):
     test.assertEqual(dumps(la), dumps(lb))
     test.assertEqual(dumps(a), dumps(b))
     return la
+
+
+INVENTED_BOOK = "Invented Compendium"
+DAMAGED = "LANTERN WARDEN\nClass Base Fort Ref Will\n1st +1 +2 ~ ~ smudge\n"
+READING = ("LANTERN WARDEN\nHit Die: d8\nSkill Points per Level: 4 + Int modifier\n"
+           "1st +1 +2 +0 +0 -\n2nd +2 +3 +0 +0 -\n3rd +3 +3 +1 +1 -\n"
+           "4th +4 +4 +1 +1 -\n5th +5 +4 +1 +1 -\n")
+
+
+def invented_row(name="Lantern Warden", full=DAMAGED, hit_die="d8", **extra):
+    row = dict(fam="prestige_class", sys="D&D 3.5e", book=INVENTED_BOOK, name=name,
+               f=dict(hit_die=hit_die, **extra))
+    if full is not None:
+        row.update(full=full, text_source="recovered")
+    return row
+
+
+def hand_entry(row, text=READING):
+    from importers import _source_repair
+    e = _source_repair.entry(row.get("full") or "", text,
+                             f"{c.HAND}: level table read from the page image, x.pdf pdf index 7")
+    if not row.get("full"):
+        e["fields_sha256"] = c.fields_sha(row["f"])
+    return e
+
+
+class HandReadings(unittest.TestCase):
+    """Constructed classes (invented names and tables): no private store or export."""
+
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        patcher = mock.patch.dict(os.environ, {"NEW_PATH_SOURCE_REPAIRS": self.folder.name})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        gaps = mock.patch.object(c, "HAND_GAPS", Path(self.folder.name) / "hand_gaps.json")
+        gaps.start()
+        self.addCleanup(gaps.stop)
+        c.hand_gaps.cache_clear()
+        self.addCleanup(c.hand_gaps.cache_clear)
+
+    def test_reading_replaces_a_damaged_row(self):
+        row = invented_row()
+        self.assertTrue(c.convert(row, ())["gap"].startswith("source:"))
+        entry = c.convert(row, (), hand_entry(row))
+        self.assertEqual({k: entry["rule"][k] for k in ("hit_die", "bab", "fort", "ref", "will",
+                                                         "skill_points", "levels")},
+                         dict(hit_die=8, bab="good", fort="good", ref="poor", will="poor",
+                              skill_points=4, levels=5))
+        self.assertEqual(entry["repair"]["sha256"], c.sha(READING))
+        self.assertTrue(entry["repair"]["source"].endswith("pdf index 7"))
+        self.assertEqual(entry["sha256"], c.sha(DAMAGED))
+        self.assertNotIn(READING, json.dumps(entry))
+
+    def test_reading_applies_only_to_the_row_text_it_was_made_for(self):
+        row = invented_row()
+        e = hand_entry(row)
+        changed = invented_row(full=DAMAGED + "another scan\n")
+        self.assertFalse(c.repair_applies(e, changed))
+        self.assertTrue(c.convert(changed, (), e)["gap"].startswith("source:"))
+        self.assertNotIn("repair", c.convert(changed, (), e))
+        # A row that converts from its own text keeps its own reading.
+        own = invented_row(full=READING)
+        self.assertNotIn("repair", c.convert(own, (), hand_entry(own, READING.replace("+5", "+4"))))
+
+    def test_row_with_no_text_takes_a_reading_bound_to_its_fields(self):
+        blank = invented_row(full=None, requirements="invented")
+        self.assertIsNone(blank.get("full"))
+        e = hand_entry(blank)
+        entry = c.convert(blank, (), e)
+        self.assertIsNone(entry["sha256"])
+        self.assertEqual(entry["rule"]["bab"], "good")
+        self.assertEqual(entry["repair"]["sha256"], c.sha(READING))
+        # Every empty row hashes the same; the fields keep the reading on its row.
+        other = invented_row(name="Lantern Warden", full=None, requirements="other")
+        self.assertFalse(c.repair_applies(e, other))
+        self.assertIn("gap", c.convert(other, (), e))
+        unbound = {k: v for k, v in e.items() if k != "fields_sha256"}
+        self.assertFalse(c.repair_applies(unbound, blank))
+        # Once the export gains text the reading no longer applies to it.
+        self.assertFalse(c.repair_applies(e, invented_row(full=DAMAGED, requirements="invented")))
+
+    def test_hand_hit_die_must_match_the_export(self):
+        row = invented_row(hit_die="d10")
+        entry = c.convert(row, (), hand_entry(row))
+        self.assertEqual(entry["gap"], "source: hit die read from the page differs from the "
+                                       "export's field")
+
+    def test_skill_line_wordings(self):
+        self.assertEqual(c.skill_points("Skill Points at Each Level: 2 + Int")[1], "2")
+        self.assertEqual(c.skill_points("Skill Points per Level: 6 + Int")[1], "6")
+        self.assertEqual(c.skill_points("Skill Points at Each Additional Level: 4 + Int")[1], "4")
+        both = "Skill Points per Level: 6 + Int\nSkill Points at Each Level: 2 + Int"
+        self.assertEqual(c.skill_points(both)[1], "2")  # the first wording wins
+        self.assertIsNone(c.skill_points("no skill line"))
+
+    def test_skill_line_of_a_neighbouring_class_is_not_taken(self):
+        # A recovered text that opens with another class's skill line.
+        names = ("Lantern Warden", "Ember Path")
+        table = READING.split("\n", 3)[3]
+        full = ("Skill Points per Level: 2 + Int modifier\nEMBER PATH Advancement\n"
+                "LANTERN WARDEN Advancement\n" + table
+                + "Skill Points per Level: 4 + Int modifier\n")
+        rule = c.prestige_progression("Lantern Warden", dict(hit_die="d8"), full, names)
+        self.assertEqual(rule["skill_points"], 4)
+        # With no line under its own heading, a lone line elsewhere is still read,
+        # but of two such lines neither is taken.
+        lone = "Skill Points per Level: 6 + Int\nLANTERN WARDEN\n" + table
+        self.assertEqual(c.class_skill_points("Lantern Warden", lone, names)[1], "6")
+        two = "Skill Points per Level: 6 + Int\nSkill Points per Level: 2 + Int\nLANTERN WARDEN\n"
+        self.assertIsNone(c.class_skill_points("Lantern Warden", two + table, names))
+
+    def test_reviewed_gap_wins(self):
+        row = invented_row()
+        key = c.row_key("prestige_class", INVENTED_BOOK, "Lantern Warden")
+        c.HAND_GAPS.write_text(json.dumps({key: dict(
+            sha256=c.sha(DAMAGED),
+            gap="needs primitive: nonstandard save progression (invented; read by hand)")}),
+            encoding="utf8")
+        c.hand_gaps.cache_clear()
+        entry = c.convert(row, (), hand_entry(row))
+        self.assertIsNone(entry["rule"])
+        self.assertTrue(entry["gap"].endswith("(invented; read by hand)"))
+        self.assertNotIn("repair", entry)
+        # The reason is for that row text only.
+        other = invented_row(full=DAMAGED + "x\n")
+        self.assertTrue(c.convert(other, ())["gap"].startswith("source: level table"))
+
+    def test_loading_keeps_the_rest_of_the_store(self):
+        from importers import _source_repair
+        damaged, blank = invented_row(), invented_row(name="Ember Path", full=None)
+        k1 = c.row_key("prestige_class", INVENTED_BOOK, "Lantern Warden")
+        k2 = c.row_key("prestige_class", INVENTED_BOOK, "Ember Path")
+        kept = {"prestige_class|Other|Older": dict(row_sha256="0" * 64, text="t", source="scan")}
+        _source_repair.save(c.NAME, kept)
+        staged = Path(self.folder.name) / "staged.json"
+        staged.write_text(json.dumps([
+            dict(family="prestige_class", book=INVENTED_BOOK, name="Lantern Warden",
+                 status="recovered", pdf_index=[3, 4], text=READING),
+            dict(family="prestige_class", book=INVENTED_BOOK, name="Ember Path",
+                 status="recovered", pdf_index=[9], text=READING.replace("LANTERN WARDEN",
+                                                                         "EMBER PATH")),
+            dict(family="prestige_class", book=INVENTED_BOOK, name="Unread Path",
+                 status="not_in_book", pdf_index=[5], text="")]), encoding="utf8")
+        with mock.patch.object(c, "recovered_rows", lambda _: ([(k1, damaged)], [])), \
+                mock.patch.object(c, "blank_rows", lambda _: [(k2, blank)]), \
+                mock.patch.object(c, "texted_rows", lambda _: []):
+            done = c.hand_repairs(Path("unused"), [staged])
+        self.assertEqual(done, [k1, k2])
+        store = _source_repair.load(c.NAME)
+        self.assertEqual(store["prestige_class|Other|Older"], kept["prestige_class|Other|Older"])
+        self.assertEqual(set(store), {k1, k2, "prestige_class|Other|Older"})
+        self.assertTrue(store[k1]["source"].endswith("pdf index 3,4"))
+        self.assertTrue(c.is_hand(store[k1]))
+        self.assertNotIn("fields_sha256", store[k1])
+        self.assertEqual(store[k2]["fields_sha256"], c.fields_sha(blank["f"]))
+        self.assertEqual(c.convert(blank, (), store[k2])["rule"]["levels"], 5)
+        self.assertEqual(c.convert(damaged, (), store[k1])["rule"]["skill_points"], 4)
 
 
 @unittest.skipUnless(NATIVE, "Rust unavailable")
