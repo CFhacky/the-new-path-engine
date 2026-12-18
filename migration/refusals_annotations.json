@@ -413,6 +413,24 @@
    "match": "^hurt\\ kinds\\ record$",
    "scope": "input guard",
    "reference": "A unit's hurt_kinds that is not a list of damage-kind strings (abilities REGENERATION_BYPASS; roster.py writes it from Turn.typed and pops it at the regeneration tick). The reference never writes another shape."
+  },
+  {
+   "id": "scale-vs-shape",
+   "match": "^scale\\ against\\ an\\ immunity\\ on\\ \\{name\\}$",
+   "scope": "input guard",
+   "reference": "A profile whose scale_vs is not {immunity: a non-empty tag, scale: an integer 1-10} (abilities SCALE_VS). The reference validator rejects the same shapes (validate_effect: invalid scale against an immunity)."
+  },
+  {
+   "id": "deathblow-flag",
+   "match": "^deathblow\\ flag$",
+   "scope": "input guard",
+   "reference": "A unit's deathblow_used that is not true (abilities DEATHBLOW; Turn.deathblow writes only true). The reference never writes another shape."
+  },
+  {
+   "id": "deathblow-no-strike",
+   "match": "^deathblow\\ names\\ no\\ melee\\ strike\\ of\\ the\\ card$",
+   "scope": "input guard",
+   "reference": "A card whose deathblow names no ability with a melee profile strike (abilities DEATHBLOW). The card check refuses it first; the reference validator rejects the same card (validate_card: deathblow names no melee strike of the card)."
   }
  ]
 }
