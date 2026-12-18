@@ -61,6 +61,18 @@ HAND_GAPS = DATA / "hand_gaps.json"
 # the row's other scans and the book's PDF) live in the private repair store
 # beside the found scans; their source names begins with this.
 HAND = "hand correction"
+# A hand correction may carry four more things (private store fields):
+# "creature", the name the page prints for a row the Codex named by a stray
+# line ("(Fire, Extraplanar)" is the Large fire elemental): the card and the
+# fighter take that name; "confirmed", plausibility guards the reader checked
+# on the page (statblock.CONFIRMABLE); "base_attack", the base attack the
+# reader worked out from the page for a 3.0 block that prints none and whose
+# Hit Dice are class levels (MM2's sample half-golems are 1st-level fighters:
+# +1; the type table would give a 1 HD construct +0); and "row", on an entry keyed
+# by its own "<family>|<book>|<name>": another creature printed in the same
+# table as that row, which the Codex gave no row of its own (MM2 prints the
+# Gray Linnorm beside the Dread Linnorm). Such an entry becomes a card of its
+# own, tied to the row's text by the row's sha256.
 SOURCE = "private Codex export (private/codex-build/engine_data.json)"
 DEFENSE = 0
 Unsupported = lib.Unsupported
@@ -141,15 +153,21 @@ def card(key):
     entry = table()[key]
     family, book, name = base_key(key).split("|", 2)
     out = dict(copy.deepcopy(entry["rule"]))
+    if "row" in entry:
+        origin = (f" from a hand reading of a creature printed in the same table "
+                  f"({entry['repair']['source']}, sha256 {entry['repair']['sha256']}; the Codex "
+                  "has no row for it)")
+    elif "repair" in entry:
+        origin = (f" from a clean scan of the same block ({entry['repair']['source']}, sha256 "
+                  f"{entry['repair']['sha256']}; the row's own text is OCR-damaged)")
+    else:
+        origin = ""
     head = {
         "name": out.pop("name"),
         "system": out.pop("system"),
         "status": "Codex stat-block conversion (" + family + ", " + book + ")",
-        "source": f"{SOURCE} row {key}, full-text sha256 {entry['sha256']}; parsed by "
-        "scripts/importers/codex_dnd35_creature_lib/statblock.py"
-        + (f" from a clean scan of the same block ({entry['repair']['source']}, sha256 "
-           f"{entry['repair']['sha256']}; the row's own text is OCR-damaged)"
-           if "repair" in entry else ""),
+        "source": f"{SOURCE} row {entry.get('row', key)}, full-text sha256 {entry['sha256']}; "
+        "parsed by scripts/importers/codex_dnd35_creature_lib/statblock.py" + origin,
         "scope": "Printed stat-block totals, melee attacks and cone breath weapons only; "
         "everything else is listed under omitted.",
         "reviewed": False,
@@ -175,11 +193,19 @@ def slug(name):
 
 def fighter_slugs(keys):
     """{fighter name: row key}: the name's slug plus -cx; a slug two rows share
-    takes the book's slug before -cx."""
-    counts = Counter(slug(base_key(k).split("|", 2)[2]) for k in keys)
+    takes the book's slug before -cx. ``keys`` is the table or a list of row
+    keys; a table entry's card name (the name a hand correction read from the
+    page) is used in place of the row's."""
+    def named(k):
+        _, book, name = base_key(k).split("|", 2)
+        if isinstance(keys, dict):
+            name = keys[k]["rule"]["name"]
+        return book, name
+
+    counts = Counter(slug(named(k)[1]) for k in keys)
     out = {}
     for k in sorted(keys):
-        _, book, name = base_key(k).split("|", 2)
+        book, name = named(k)
         base = slug(name) or "creature"
         label = base + "-cx" if counts[base] == 1 else f"{base}-{slug(book)}-cx"
         n = 2
@@ -195,6 +221,12 @@ def creature_names():
     """{fighter name: row key} for every converted row (D35E rows excluded)."""
     return {f: k for f, k in fighter_slugs(table()).items()
             if not _d35e_has(*base_key(k).split("|", 2))}
+
+
+@lru_cache(maxsize=1)
+def _d35e_slugs():
+    """Slugs of every creature the D35E import turns into a fighter."""
+    return frozenset(slug(x) for x in _scripts("d35e_import").converted_creatures())
 
 
 def fight_sheet(name):
@@ -236,10 +268,11 @@ def weapon_ranges():
     return out
 
 
-def _parse_text(text, name):
+def _parse_text(text, name, confirmed=(), base_attack=None):
     try:
         sheet, actor, _ = lib.statblock.parse(text, name, dnd5e=_scripts("importers.dnd5e"),
-                                              ranges=weapon_ranges())
+                                              ranges=weapon_ranges(), confirmed=confirmed,
+                                              base_attack=base_attack)
         _validate(sheet)
     except Unsupported as exc:
         return None, exc.tag
@@ -256,15 +289,24 @@ def convert_row(row, repair=None):
     full = row.get("full")
     parsed, gap = _parse_text(full, row["name"])
     receipt = None
+    if repair and repair.get("row"):
+        repair = None  # another creature of the row's table (build adds it)
     # A found scan replaces only text that failed on a source defect; a hand
-    # correction (a reviewed reading of a misprinted entry) replaces any
-    # failure.
+    # correction (a reviewed reading of the printed page) replaces the row's
+    # own text whenever it was made for this text.
     hand = bool(repair) and repair.get("source", "").startswith(HAND)
-    if (parsed is None and (gap.startswith("source:") or hand)
+    if (hand or parsed is None and gap.startswith("source:")
             or parsed is not None and _damaged(parsed[0])) and _source_repair.applies(repair, full):
-        fixed, _ = _parse_text(repair["text"], row["name"])
+        # A hand correction may also confirm a printed value that a
+        # plausibility guard takes for a misread (statblock.CONFIRMABLE), or
+        # state the base attack of a 3.0 block of class Hit Dice.
+        confirmed, base_attack = _hand_answers(repair) if hand else ((), None)
+        name = hand and repair.get("creature") or row["name"]
+        fixed, why = _parse_text(repair["text"], name, confirmed, base_attack)
         if fixed is not None and not _damaged(fixed[0]):
-            parsed, receipt = fixed, _source_repair.receipt(repair)
+            parsed, receipt = fixed, _hand_receipt(repair, confirmed, base_attack)
+        elif fixed is None and hand and parsed is None:
+            gap = why  # what stops the clean reading, not what the damage hid
     if parsed is None:
         return None, gap
     sheet, actor = parsed
@@ -279,6 +321,21 @@ def convert_row(row, repair=None):
 # --------------------------------------------------------------------------
 
 DAMAGED = ("OCR sign misread fixed", "stat-block labels restored by position")
+
+
+def _hand_answers(item):
+    """(confirmed guards, stated base attack) of a hand correction."""
+    return tuple(item.get("confirmed", ())), item.get("base_attack")
+
+
+def _hand_receipt(item, confirmed, base_attack):
+    """The committed receipt of a repair, with what the reader answered."""
+    receipt = _source_repair.receipt(item)
+    if confirmed:
+        receipt["confirmed"] = sorted(confirmed)
+    if base_attack is not None:
+        receipt["base_attack"] = base_attack
+    return receipt
 
 
 def _damaged(sheet):
@@ -406,15 +463,44 @@ def build(export):
         if hand and hand["sha256"] == digest(row.get("full") or ""):
             gap = hand["gap"]
         missing[key] = gap
+    extras = _extras(rule_sources.exported(export), repairs, set(rules) | set(missing))
+    rules.update(extras)
     # Every committed card must compile as a sheet.
     _write(rules, missing)
     for key in list(rules):
         report = creature_report(key)
         if not report["ready"]:
-            missing[key] = "card does not compile: " + str(report["errors"])[:60]
+            if key not in extras:
+                missing[key] = "card does not compile: " + str(report["errors"])[:60]
             del rules[key]
     _write(rules, missing)
     return rules, missing
+
+
+def _extras(rows, repairs, taken):
+    """{key: entry} for the hand-read creatures that share a row's table and
+    have no row of their own (store entries with "row"). One whose name the
+    Codex or the D35E import already has is left to it."""
+    by_key = dict(_keyed(rows))
+    names = {slug(base_key(k).split("|", 2)[2]) for k in by_key}
+    out = {}
+    for key, item in sorted(repairs.items()):
+        row = by_key.get(item.get("row"))
+        full = row and (row.get("full") or "")
+        if (row is None or not item.get("source", "").startswith(HAND)
+                or not _source_repair.applies(item, full)):
+            continue
+        name = key.split("|", 2)[2]
+        if key in taken or slug(name) in names or slug(name) in _d35e_slugs():
+            continue
+        confirmed, base_attack = _hand_answers(item)
+        parsed, _ = _parse_text(item["text"], name, confirmed, base_attack)
+        if parsed is None:
+            continue
+        sheet, actor = parsed
+        out[key] = dict(sha256=digest(full), rule=sheet, actor=actor, params=[],
+                        repair=_hand_receipt(item, confirmed, base_attack), row=item["row"])
+    return out
 
 
 def _write(rules, missing):
@@ -449,7 +535,7 @@ def verify(export):
     repairs = _source_repair.load(NAME)
     bad = []
     for k, v in table().items():
-        if current.get(k) != v["sha256"]:
+        if current.get(v.get("row", k)) != v["sha256"]:
             bad.append(k)
         elif "repair" in v and repairs and (
                 k not in repairs or _source_repair.digest(repairs[k]["text"]) != v["repair"]["sha256"]):
