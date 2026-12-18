@@ -451,7 +451,11 @@ def creature_card(name, *, fused, book=None):
         effect = dict(op="profile", accuracy=accuracy, dice=f"{attack['dice']}d6",
                       bonus=attack["adds"])
         if not attack["dice"]:
-            effect.update(dice=f"{attack['adds']}d1", bonus=0)  # flat points
+            # Flat points: N one-sided dice. Every such die shows its maximum,
+            # so the engine's Fury rule (a bonus die when all base dice are
+            # maxed) is switched off; with it every hit of a printed "1 point"
+            # did 2.
+            effect.update(dice=f"{attack['adds']}d1", bonus=0, fury=False)
         if attack["type"] in ENERGY_KIND:
             effect["damage_kind"] = ENERGY_KIND[attack["type"]]
         label = attack_label(attack)

@@ -281,7 +281,8 @@ Control, each read in the full-text export; the SPELL_GAPS update under
     the Fantasy Bestiary's `Sp/Dodge:` label; a Damage cell that ends its line
     (the Bestiary's dinosaur blocks print no Origin cell); a Speed printed as
     a dash (vacuum dwellers: no Move, Dodge as printed); flat damage
-    (`1 hit*`, `2 hits`, `1 cr`: the card rolls `2d1`, always 2); damage by ST
+    (`1 hit*`, `2 hits`, `1 cr`: the card rolls `2d1`, always 2, with the
+    Fury bonus die off, since a one-sided die always shows its maximum); damage by ST
     (`Thrust-1 imp` at the block's ST from the Basic Set damage table, which
     3e and 4e share).
   - **95 stay gaps, each with the reason the page gives**

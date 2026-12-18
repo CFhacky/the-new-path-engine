@@ -735,6 +735,32 @@ class KernelParity(unittest.TestCase):
                         state["units"][1]["native"]["hp"] = 200
                         log = same_turn(self, self.exe, state, plan)
                         self.assertTrue(any(e.get("ability") == plan["main"] for e in log["events"]))
+                if not dice.endswith("d1"):
+                    continue
+                # Flat points stay flat: one-sided dice always show their
+                # maximum, so the card switches the Fury bonus die off. A hit
+                # does the printed points (twice on a confirmed critical).
+                points = int(dice[:-2])
+                self.assertIs(card["abilities"][label]["effects"][0]["fury"], False)
+                hits = []
+                for seed in range(12):
+                    state = r.start(
+                        [report, copy.deepcopy(hob)],
+                        [dict(id="Beast", team="a", position=[0, 0, 0], speed=30),
+                         dict(id="Hob", team="b", position=[5, 0, 0], speed=30,
+                              standard=["Longsword"])],
+                        seed, scoped=True,
+                    )
+                    state["order"] = [0, 1]
+                    state["units"][1]["native"]["hp"] = 200
+                    log = same_turn(self, self.exe, state, {"main": label})
+                    hits += [e for e in log["events"] if e.get("dmg_rolls")]
+                self.assertGreaterEqual(len(hits), 2, fighter)
+                for e in hits:
+                    self.assertNotIn("fury", e, fighter)
+                    self.assertEqual(e["dmg_rolls"], [1] * points, fighter)
+                    self.assertEqual(e["damage_dealt"],
+                                     points * (2 if e.get("confirmed_crit") else 1), fighter)
         finally:
             tmp.unlink(missing_ok=True)
 
