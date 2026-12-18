@@ -1635,9 +1635,9 @@
   "sha256": [
    "e78172c432d63dfa1d1f1f1c0fa89e76243a9b6984a4fa8ba830d380900acf50"
   ],
-  "verdict": "no_fight_effect",
-  "why": "Cloak that smells out poisons, explosives and hidden foes with a Smell roll. Pure detection, no PD, DR or defence stated.",
-  "primitive": ""
+  "verdict": "fight_effect",
+  "why": "Cloak with Smell 16 that warns its wearer of hidden foes close by and on a good roll gives their location, which bears on surprise and on striking an unseen attacker. Review flip: unsure.",
+  "primitive": "surprise negation"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Shadow Slippers": {
   "sha256": [
@@ -1915,9 +1915,9 @@
   "sha256": [
    "8001403e4e61b559526dfb76139ee89a50941d03ea27189fc1dfd485e1e58567"
   ],
-  "verdict": "no_fight_effect",
-  "why": "Creates extra-fertile magical soil that makes stronger stone if transformed. Building material only.",
-  "primitive": ""
+  "verdict": "fight_effect",
+  "why": "Stone made from this earth has triple DR and HT, the material multiplier the GURPS Magic twin row was held for. Review flip: the two readers split on the same rule.",
+  "primitive": "object DR and HP multiplier"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Essential Food": {
   "sha256": [
@@ -2555,9 +2555,9 @@
   "sha256": [
    "ba7c0fcb8f8ec1fd9d20cf8a27451c98a5819343e3f39e3d1174eae06de93e3a"
   ],
-  "verdict": "no_fight_effect",
-  "why": "Links an animal so it stays near and comes once when called, with reactions rerolled on arrival. No control or attack.",
-  "primitive": ""
+  "verdict": "fight_effect",
+  "why": "Linked animal comes to the caster once when called, with its reaction rolled fresh on arrival, so it can enter a running fight as ally or threat. Review flip: matches the GURPS Magic twin row.",
+  "primitive": "summoned ally"
  },
  "gurps3e_spell|GURPS Magic (3e)|Beast Summoning": {
   "sha256": [
@@ -2635,9 +2635,9 @@
   "sha256": [
    "c6b7da25fb28d5865379a00d0217a517a382527318a9583bb3f62179641286bf"
   ],
-  "verdict": "no_fight_effect",
-  "why": "Subject sees heat sources in the dark for a minute. Sense only, no combat modifier stated.",
-  "primitive": ""
+  "verdict": "fight_effect",
+  "why": "For a minute the subject sees warm creatures glowing in the dark, which cuts darkness penalties when attacking them. Review flip: matches Ultravision.",
+  "primitive": "environmental penalty reduction"
  },
  "gurps3e_spell|GURPS Magic (3e)|Invisible Wizard Ear": {
   "sha256": [
@@ -2667,9 +2667,9 @@
   "sha256": [
    "ccf4960e1a8ba44ff5dcc0598c4e815a0815e187d9d5beb8ba893d43afdc6d25"
   ],
-  "verdict": "no_fight_effect",
-  "why": "Subject sees clearly in dim light for a minute. Sense only, no combat modifier stated.",
-  "primitive": ""
+  "verdict": "fight_effect",
+  "why": "For a minute the subject sees clearly in anything short of total darkness, as the Night Vision advantage, which lifts darkness penalties on attacks. Review flip: matches Ultravision.",
+  "primitive": "environmental penalty reduction"
  },
  "gurps3e_spell|GURPS Magic (3e)|Pestilence": {
   "sha256": [
@@ -3243,17 +3243,17 @@
   "sha256": [
    "136ba9b2d611cc14e9437c59b6ce38cdb35a68b4a30e787c1fbaf22d351eeb64"
   ],
-  "verdict": "no_fight_effect",
-  "why": "Invisible remote listening point. The attack wording only says the ear itself is nearly impossible to hit. Trailing text is tech-magic chapter prose.",
-  "primitive": ""
+  "verdict": "fight_effect",
+  "why": "Unseen sensor an attacker can still strike by guessing its place, with size and invisibility penalties stacking. Review flip: matches the GURPS Magic (3e) twin row.",
+  "primitive": "remote sensor (targetable)"
  },
  "gurps_spell|GURPS Magic|Invisible Wizard Eye": {
   "sha256": [
    "0cf722079dd7d3cc0db95bdc6a90113f856a3089e108f4bd48c1dd3e69afef78"
   ],
-  "verdict": "no_fight_effect",
-  "why": "Invisible remote viewing point. The size and invisibility penalties apply only to striking the eye itself, a sensor, not a combatant.",
-  "primitive": ""
+  "verdict": "fight_effect",
+  "why": "Unseen flying sensor an attacker can still strike by guessing its place, at -7 for size and -6 for invisibility. Review flip: matches the GURPS Magic (3e) twin row.",
+  "primitive": "remote sensor (targetable)"
  },
  "gurps_spell|GURPS Magic|Jump": {
   "sha256": [
@@ -3699,9 +3699,9 @@
   "sha256": [
    "1a0599106a5c46f8cc234638b7894956805fa0cb45cc22c3c9bb0e64287df2db"
   ],
-  "verdict": "no_fight_effect",
-  "why": "Keeps a person or object from getting dirty. Resist is a permanent item option against the object-rotting Ruin spell.",
-  "primitive": ""
+  "verdict": "fight_effect",
+  "why": "Keeps the subject clean, and a permanently soilproofed object can be made to contest the Ruin spell, losing Endurance on each failure. Review flip: matches the GURPS Grimoire (3e) twin row.",
+  "primitive": "spell resistance: object"
  },
  "gurps_spell|GURPS Magic|Spectrum Vision": {
   "sha256": [
@@ -3891,9 +3891,9 @@
   "sha256": [
    "677047a463f029eef7f856733fc7a47d7e7f7d48d1c1a7eae71a2ddebcc178cc"
   ],
-  "verdict": "no_fight_effect",
-  "why": "Flying remote eye for seeing. Attack wording covers only how small it is and that any hit destroys the sensor.",
-  "primitive": ""
+  "verdict": "fight_effect",
+  "why": "Flying eye with Move 10 on the caster's turn, hard to hit at SM -7 and destroyed by a physical hit or a disabling spell. Review flip: matches the GURPS Magic (3e) twin row.",
+  "primitive": "remote sensor (targetable)"
  },
  "gurps_spell|GURPS Magic|Wizard Hand": {
   "sha256": [
@@ -3907,17 +3907,17 @@
   "sha256": [
    "7d2ebf90f349780e5630b25036c8bcf8e969b4604931d9bbe023c105a1d103f5"
   ],
-  "verdict": "no_fight_effect",
-  "why": "Flying remote mouth for speaking and tasting that by its text cannot bite or cast. Any hit destroys it.",
-  "primitive": ""
+  "verdict": "fight_effect",
+  "why": "Flying mouth with Move 10 on the caster's turn, hard to hit at SM -6 and destroyed by any hit, unable to bite or cast. Review flip: matches the GURPS Grimoire (3e) twin row.",
+  "primitive": "remote sensor (targetable)"
  },
  "gurps_spell|GURPS Magic|Wizard Nose": {
   "sha256": [
    "a75203b4b2d7a2e44cca250e438fa1a30a6878cd6b57274d06352298f493c494"
   ],
-  "verdict": "no_fight_effect",
-  "why": "Flying remote nose for smelling. Attack appears only in the note that any hit destroys it.",
-  "primitive": ""
+  "verdict": "fight_effect",
+  "why": "Flying nose with Move 10 on the caster's turn, SM -7 and destroyed by any hit. Review flip: matches the GURPS Grimoire (3e) twin row.",
+  "primitive": "remote sensor (targetable)"
  },
  "gurps_spell|GURPS Magic|Youth": {
   "sha256": [

@@ -52,6 +52,7 @@ Usage:
 import argparse
 from collections import Counter, defaultdict
 from functools import lru_cache
+import glob
 import hashlib
 import json
 import os
@@ -128,6 +129,9 @@ REVIEWED_VERDICTS = ("no_fight_effect", "fight_effect")
 REREAD = "re-read: "
 REVIEWED_GAP = "noncombat: re-read: fight effect: {} (needs primitive: {})"
 GAPS = ("noncombat: text states", "noncombat: re-read: fight effect")
+# table_resolved keeps 400 characters of "noncombat: <gap>": a longer line
+# would lose the primitive at its end.
+GAP_LIMIT = 370
 
 # Header cells of 3.5 spells and powers, GURPS spells and 3.5 items.
 HEADER = re.compile(
@@ -441,6 +445,9 @@ def build_reviewed(paths):
             if not why or len(why) > 300 or (item["verdict"] == "fight_effect") != bool(primitive):
                 raise SystemExit(f"{path}: needs a reason (and a primitive only for a fight "
                                  f"effect): {family} / {book} / {name}")
+            if len(REVIEWED_GAP.format(why, primitive)) > GAP_LIMIT:
+                raise SystemExit(f"{path}: reason and primitive too long together "
+                                 f"({GAP_LIMIT} characters): {family} / {book} / {name}")
             table.pop(keys.get(where), None)
             keys[where] = f"{family}|{book}|{name}"
             table[keys[where]] = dict(sha256=sorted(digest(r["full"]) for r in rows),
@@ -670,7 +677,9 @@ def main(argv=None):
         print(f"no rows: private export missing at {export_path()}")
         return 1
     if args.reviewed:
-        print(json.dumps(dict(build_reviewed(args.reviewed))))
+        # PowerShell and cmd pass "verified_chunk_*.json" unexpanded.
+        paths = [p for named in args.reviewed for p in (sorted(glob.glob(named)) or [named])]
+        print(json.dumps(dict(build_reviewed(paths))))
         return 0
     if args.show:
         return show(args)
