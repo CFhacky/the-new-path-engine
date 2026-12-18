@@ -36,6 +36,15 @@ JSON is the most reliable input. Simple text fields and Markdown or Word tables 
 | Both | Keep native and fused quantities distinct. Resolve incompatible snapshots before play. |
 | Basic, AD&D 1/2, 3e, 4e, 5e including 2024, Pathfinder 1/2 | Intake and edition guidance vary. Supply reviewed target values and translate individual powers. Edition recognition alone cannot balance a conversion. |
 
+### Prestige classes in `classes`
+
+A 3.5 or hybrid sheet may list a converted Dragon Magazine prestige class next to its base classes, for example `"classes": {"fighter": 5, "Knight of the Chase": 10}`. The name matches the converted table exactly, in any case (`scripts/importers/codex_recovered_other.py`, 135 classes). The class adds BAB quarters by its base attack kind like a base class with that progression: good 4, average 3, poor 2 per level. Its levels count as high for each good save under the same fractional rule, so a good save's +2 still counts once. A sheet with a prestige class also gets card `saves` filled in for any save it leaves out: base save plus Con, Dex or Wis modifier, the totals the fight rolls. Explicit `bab` and `saves` still win. More levels than the class has is an error. An unknown or ambiguous name, or a total above level 20, keeps the "needs explicit BAB" note. Sheets with base classes only compile exactly as before.
+
+    python fight.py examples/characters/prestige/knight-of-the-chase.json owlbear --seed 3
+    python fight.py examples/characters/prestige/aeromancer.json ghoul --seed 1
+
+The Rust kernel reads the compiled `bab` and `saves`, not the class list, so both engines agree.
+
 Follow the dated ratified sheet for individual exceptions. Consult the [conversion dictionary](https://www.notion.so/3b7e821484b0812a84aec9dc36ae34cc), [mastery ruling](https://www.notion.so/42ee821484b081bab0b3d0dddeb16aff) and [talent catalogue](https://www.notion.so/37ce821484b081d3ab92fb245a10f9a1). These references are not synchronized automatically.
 
 ## Teach the engine a recurring ability

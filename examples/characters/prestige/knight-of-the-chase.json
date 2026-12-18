@@ -1,0 +1,23 @@
+{
+  "name": "Chase Knight",
+  "system": "35",
+  "status": "prestige class control (constructed)",
+  "scope": "Constructed Fighter 5 / Knight of the Chase 10, not a campaign character. Only the longsword is executable; BAB and saves come from the class progressions.",
+  "source": "Constructed. Fighter progression from the Player's Handbook; Knight of the Chase progression (good BAB, good Fort, poor Ref and Will, 10 levels) from the converted Dragon Magazine Prestige Class Compendium table (scripts/importers/data/codex_recovered_other/rules.json). Str 18, Dex 12, Con 14, Wis 10.",
+  "reviewed": true,
+  "classes": {"fighter": 5, "Knight of the Chase": 10},
+  "attributes": {"str": 18, "dex": 12, "con": 14, "int": 10, "wis": 10, "cha": 12},
+  "hp": 120,
+  "ac": 22,
+  "touch": 11,
+  "dr": 0,
+  "sr": 0,
+  "defense": 10,
+  "initiative": 1,
+  "abilities": {
+    "Longsword +1": {"time": "main", "effects": [
+      {"op": "profile", "accuracy": 20, "dice": "1d8", "bonus": 5, "critical": 19, "power_category": "one_hand", "offsets": "iterative"}
+    ]}
+  },
+  "omitted": ["Knight of the Chase class features", "Fighter bonus feats", "Mount", "Skills"]
+}
