@@ -905,11 +905,31 @@ The translated weapon blast validator requires a target-centered positive radius
 | `burst` | `weapon blast` | 1 | no |
 | `burst` | `weapon blast damage` | 1 | no |
 
+### killing-blow-armour-piercing
+
+Scope: **input guard**.
+
+A profile whose killing_blow is neither true nor "heroic", or whose armour_piercing is not an integer of 1 or more (abilities KILLING_BLOW, ARMOUR_PIERCING). The reference validator rejects the same shapes (validate_effect: invalid killing blow, integer).
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `killing blow or armour piercing on {name}` | 1 | no |
+
+### hurt-kinds-record
+
+Scope: **input guard**.
+
+A unit's hurt_kinds that is not a list of damage-kind strings (abilities REGENERATION_BYPASS; roster.py writes it from Turn.typed and pops it at the regeneration tick). The reference never writes another shape.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_unit` | `hurt kinds record` | 1 | no |
+
 ## Totals
 
-Sites: 336.
+Sites: 338.
 
 - M2 explicit refusal: 16
-- input guard: 304
+- input guard: 306
 - per value: 5
 - reference failure: 11

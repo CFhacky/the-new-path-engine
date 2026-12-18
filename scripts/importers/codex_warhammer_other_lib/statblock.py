@@ -12,6 +12,7 @@ to 3.5 score 20-30 -> 8-10, 31-40 -> 10-12, ... 71-80 -> 18-22).
 """
 
 import re
+from functools import lru_cache
 
 
 class Unsupported(ValueError):
@@ -726,27 +727,316 @@ def wfb_tier(ws, s, t, wounds):
     return by_ws
 
 
-# Special rules the translator's "Special Rules -> Abilities" table ports.
+# Special rules the translator's "Special Rules -> Abilities" table ports,
+# keyed by the rule name's letters (the scans split and misread words).
 WFB_PORTED = {
     "fear": "fear", "terror": "terror", "undead": "undead", "ethereal": "ethereal",
-    "regeneration": "regeneration", "killing blow": "killing blow",
-    "heroic killing blow": "killing blow", "frenzy": "frenzy",
-    "poisoned attacks": "poison", "magic resistance": "magic resistance",
-    "daemonic": "daemonic", "vampiric": "vampiric", "the hunger": "vampiric",
-    "the red thirst": "vampiric", "fly": "fly", "flying cavalry": "fly", "hover": "fly",
-    "immune to psychology": "immune", "unbreakable": "immune",
+    "regeneration": "regeneration", "killingblow": "killing blow",
+    "heroickillingblow": "heroic killing blow", "frenzy": "frenzy",
+    "poisonedattacks": "poison", "magicresistance": "magic resistance",
+    "daemonic": "daemonic", "vampiric": "vampiric", "thehunger": "vampiric",
+    "theredthirst": "vampiric", "fly": "fly", "flyingcavalry": "fly", "hover": "fly",
+    "immunetopsychology": "immune", "unbreakable": "immune",
 }
+# Rules ported from the Warhammer Fantasy Battle 8th edition rulebook and
+# army books (the table's "anything not on this table: port function
+# faithfully from the extracted rules text"). Each has a line in the card's
+# notes stating the interpretation (WFB_NOTES).
+WFB_RULEBOOK = {
+    "alwaysstrikesfirst": "always strikes first", "hatred": "hatred",
+    "ancestralgrudge": "ancestral grudge", "stubborn": "stubborn",
+    "armourpiercing": "armour piercing", "impacthits": "impact hits",
+    "devastatingcharge": "devastating charge", "resolute": "resolute",
+    "daemonofkhorne": "daemon of khorne", "daemonoftzeentch": "daemon of tzeentch",
+    "daemonofnurgle": "daemon of nurgle", "daemonofslaanesh": "daemon of slaanesh",
+    "daemonicattacks": "magical attacks", "forestspirit": "forest spirit",
+    "predatoryfighter": "predatory fighter", "largetarget": "large target",
+    "flammable": "flammable", "coldblooded": "cold-blooded", "stupidity": "stupidity",
+    "shieldwall": "shieldwall", "multiplewounds": "multiple wounds",
+    "randommovement": "random movement", "stomp": "stomp", "thunderstomp": "thunderstomp",
+    "flamingattacks": "flaming attacks", "talismanictattoos": "ward 6",
+    "scalyskin": "scaly skin", "randomattacks": "random attacks",
+}
+# Misreadings of a rule name in the scans.
+WFB_MISREAD = {"kiuingblow": "killingblow", "daemonoftzeenteh": "daemonoftzeentch"}
+# Rules that govern the regiment, the deployment or the terrain: what each
+# does, for the card's notes. Nothing in a single combat on open ground.
+WFB_UNIT_LEVEL = {
+    "relentless": "marching near the enemy needs no Leadership test",
+    "martialprowess": "one more rank fights and shoots",
+    "valourofages": "re-rolls failed Panic, Fear and Terror tests against a Dark Elf army",
+    "foreststalker": "Forest Strider, and one more rank shoots and 1s to wound are re-rolled "
+                     "while the unit stands in a forest",
+    "foreststrider": "no Dangerous Terrain tests in forests",
+    "aquatic": "Marshland and River Strider; harder to shoot while in water",
+    "fastcavalry": "Vanguard move, free reforms, feigned flight",
+    "scouts": "deploys after the armies, outside the deployment zone",
+    "vanguard": "a 12-inch move before the first turn",
+    "ambushers": "arrives from a table edge from turn 2",
+    "skirmishers": "loose formation; -1 to be hit by shooting",
+    "blessingsoftheancients": "+1 to cast spells while in a forest",
+    "monsterandhandlers": "wounds are shared out between the monster and its handlers",
+    "eyeofthegods": "must issue and accept challenges; a reward roll for a kill in one",
+    "spectralsteeds": "the rider moves through terrain as an Ethereal model",
+    "loremaster": "knows every spell of its lore",
+    "sniper": "may pick out its own target at -1 to hit",
+    "markoftzeentch": "a Mark of Chaos bought in the army list",
+}
+WFB_NOTES = {
+    "killing blow": "Killing Blow: threat range 19-20, and a confirmed natural 20 that deals "
+                    "damage slays; not against monsters, monstrous troops, chariots or swarms",
+    "heroic killing blow": "Heroic Killing Blow: threat range 19-20, and a confirmed natural 20 "
+                           "that deals damage slays a creature of any size",
+    "always strikes first": "Always Strikes First interpreted as +20 initiative, and missed melee "
+                            "attacks re-rolled while its initiative is the enemy's or better "
+                            "and the enemy has not the same rule",
+    "hatred": "Hatred interpreted as every missed melee attack re-rolled in its first turn",
+    "ancestral grudge": "Ancestral Grudge interpreted as its D6 roll at the first turn: on 5-6, "
+                        "Hatred of every enemy model (the engine does not tell an Orc, Goblin, "
+                        "Skaven or character from another foe)",
+    "stubborn": "Stubborn (always steadfast) interpreted as the good Will save progression "
+                "whatever its Leadership",
+    "armour piercing": "Armour Piercing (a further -1 armour save) interpreted as 2 points off "
+                       "the target's armour bonus to AC, one save step",
+    "impact hits": "Impact Hits interpreted as automatic hits at its Strength in the opening "
+                   "round, which the engine starts in contact: the charge",
+    "devastating charge": "Devastating Charge interpreted as +1 attack in the opening round "
+                          "(the charge)",
+    "resolute": "Resolute interpreted as +1 Strength in the opening round (the charge)",
+    "daemon of khorne": "Daemon of Khorne interpreted as +1 Strength in the opening round "
+                        "(the charge); its Hatred of Daemons of Slaanesh needs a foe the engine "
+                        "does not identify",
+    "daemon of tzeentch": "Daemon of Tzeentch (re-roll ward saves of 1) interpreted as DR 6 for "
+                          "its 5+ ward: 7/18 of wounds stopped, between the 5+ and 4+ rows",
+    "daemon of nurgle": "Daemon of Nurgle (-1 to hit it in close combat) interpreted as +3 AC, "
+                        "one D6 step on a d20",
+    "daemon of slaanesh": "Daemon of Slaanesh: Armour Piercing",
+    "magical attacks": "its attacks are magical: they overcome DR/magic",
+    "forest spirit": "Forest Spirit: magical attacks, a 6+ ward save, Immune to Psychology",
+    "predatory fighter": "Predatory Fighter (a 6 to hit makes another attack) interpreted as a "
+                         "D6 on each hit: on a 6 one more attack, which makes none",
+    "large target": "Large Target: too large for a Killing Blow or a Stomp; it claims no cover, "
+                    "and the engine gives none",
+    "flammable": "Flammable (wounds from Flaming Attacks doubled) interpreted as fire damage "
+                 "doubled",
+    "cold-blooded": "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 "
+                    "on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20",
+    "stupidity": "Stupidity: Immune to Psychology; its Leadership test applies only out of "
+                 "combat, and the engine starts in contact",
+    "shieldwall": "Shieldwall (+1 to its Parry save when charged) interpreted as +1 parry in the "
+                  "opening round",
+    "multiple wounds": "Multiple Wounds interpreted as weapon damage multiplied by the mean of "
+                       "its dice",
+    "random movement": "Random Movement: speed from the mean of its dice as M",
+    "stomp": "Stomp: one automatic hit at its Strength after its attacks, against infantry, "
+             "war beasts and swarms",
+    "thunderstomp": "Thunderstomp: D6 automatic hits at its Strength after its attacks, "
+                    "against infantry, war beasts and swarms",
+    "flaming attacks": "Flaming Attacks: its weapon damage is fire",
+    "ethereal": "Ethereal interpreted as incorporeal from the first turn: a 50% miss chance, "
+                "DR 1000/magic (nonmagical attacks do nothing) and magical attacks of its own",
+    "regeneration": "Regeneration interpreted as fast healing by tier at the start of its turn, "
+                    "none on a turn after fire damage",
+    "poison": "Poisoned Attacks interpreted as a Fortitude save on each damaging hit or ability "
+              "damage by tier (SRD venoms: 1d4 Str, 1d6 Str, 1d6 Con, 2d6 Con)",
+    "breath weapon": "Breath Weapon interpreted as its close-combat form, once a fight: 2D6 "
+                     "automatic hits at the stated Strength",
+    "fear": "Fear interpreted as frightened on a failed save (the engine has no shaken)",
+}
+# Warhammer Fantasy Battle 8th edition troop types (rulebook, Troop Types).
+WFB_TROOPS = ("monstrousinfantry", "monstrouscavalry", "monstrousbeast", "warbeast", "warmachine",
+              "infantry", "cavalry", "monster", "chariot", "swarm", "unique")
+# "Killing Blow is only effective against infantry, cavalry and war beasts".
+WFB_KILLABLE = ("infantry", "cavalry", "warbeast")
+# A Stomp hits "one enemy infantry, war beasts or swarm unit".
+WFB_STOMPABLE = ("infantry", "warbeast", "swarm")
+# Armour save points (rulebook, Armour: light 6+, heavy 5+, shield and
+# barding +1 each; the army books' Chaos, gromril and full plate armour 4+).
+WFB_ARMOUR = (("gromril armour", 3), ("chaos armour", 3), ("full plate armour", 3),
+              ("dragon armour", 2), ("heavy armour", 2), ("light armour", 1),
+              ("shield", 1), ("barding", 1))
+# "Poison, Fort DC by tier, STR or CON damage": the SRD venom of that grade
+# (Medium and Large monstrous spider, purple worm sting, wyvern).
+WFB_POISON = {6: ("str", "1d4"), 5: ("str", "1d4"), 4: ("str", "1d6"), 3: ("con", "1d6"),
+              2: ("con", "2d6"), 1: ("con", "2d6")}
+WFB_MOUNTS = re.compile(r"\b(steeds?|warhorses?|horses?|nightmares?)\b|^(cold ones?|warhawks?|"
+                        r"ripperdactyls?|terradons?|great stags?|great eagles?)$")
 
 
-def tabletop_card(row, system):
+def _letters(text):
+    return re.sub(r"[^a-z]", "", (text or "").casefold())
+
+
+def wfb_troop(text):
+    """The troop type a row's troop_type field names, or None when the scan
+    left something else there."""
+    k = _letters(re.sub(r"\(.*$", "", text or ""))
+    k = k[len("trooptype"):] if k.startswith("trooptype") else k
+    return next((t for t in WFB_TROOPS if k.startswith(t)), None)
+
+
+def wfb_dice(text):
+    """(count, sides, bonus) for 'D6+1', '2D6', 'D3'; (n, None, 0) for a
+    plain number; None otherwise."""
+    s = re.sub(r"\s+", "", text or "").upper()
+    m = re.fullmatch(r"(\d*)D(\d+)([+-]\d+)?", s)
+    if m:
+        return int(m[1] or 1), int(m[2]), int(m[3] or 0)
+    return (int(s), None, 0) if re.fullmatch(r"\d+", s) else None
+
+
+def wfb_rules(full, name):
+    """[(key, argument, printed name)] for the special rules the row lists
+    that apply to this model, and [(printed name, whose)] for those the list
+    gives to another model of the unit ("Killing Blow (Riders only)")."""
+    mine, theirs = [], []
+    listed = special_rules(full)
+    # The models the list names ("Stegadon only"): such a model is no rider.
+    named = {_letters(x).rstrip("s") for raw in listed
+             for g in re.findall(r"\(([^()]*?)\s+only\b", raw, re.I)
+             for x in re.split(r"\s+and\s+|,", g)} - {"rider", "crew"}
+    for raw in listed:
+        text = raw.lstrip("* ").replace("}", ")")
+        base = re.sub(r"\s*[(:].*$", "", text).strip()
+        groups = [g.strip() for g in re.findall(r"\(([^()]*)(?:\)|$)", text)]
+        only = [g for g in groups if re.search(r"\bonly\b", g, re.I)]
+        args = [g for g in groups if g not in only and not g.casefold().startswith("see ")]
+        key = _letters(base)
+        key = WFB_MISREAD.get(key, key)
+        known = key in WFB_PORTED or key in WFB_RULEBOOK or key in WFB_UNIT_LEVEL
+        if not key or not (known or _title_case(base)):
+            continue
+        if only:
+            whose = re.sub(r"\bonly\b.*$", "", only[0], flags=re.I).strip()
+            targets = [_letters(x).rstrip("s") for x in re.split(r"\s+and\s+|,", whose)]
+            me = _letters(name).rstrip("s")
+            riders = any(x in ("rider", "crew") for x in targets)
+            if not (me in targets or riders and me not in named
+                    and not WFB_MOUNTS.search((name or "").casefold())):
+                theirs.append((base, whose))
+                continue
+        mine.append((key, args[0] if args else None, base))
+    return mine, theirs
+
+
+@lru_cache(maxsize=None)
+def _army_book(book):
+    """The lines of an army book's text in the owner's sourcebook folder
+    (NEW_PATH_SOURCEBOOKS, I:/Sourcebooks), or None when it is not there."""
+    import os
+    from pathlib import Path
+    root = Path(os.environ.get("NEW_PATH_SOURCEBOOKS", "I:/Sourcebooks"))
+    path = root / "_text" / "Warhammer" / "Fantasy" / "Armybooks" / "8 ed" / (str(book) + ".md")
+    try:
+        return tuple(path.read_text(encoding="utf8", errors="replace").splitlines())
+    except OSError:
+        return None
+
+
+LIST_STOP = re.compile(r"^\W{0,3}(Magic Items|Special Rules|Options|Magic|Mount|Upgrades)\s*:?\s*$")
+LIST_HEADS = ("upgrades", "template", "coremounts", "charactermounts")
+
+
+def army_list_equipment(book, name, unit=None):
+    """(armour items, line number) from the model's "Equipment:" entry in
+    its army book's army list, or None when no entry is read. The entry is
+    the "Equipment:" line within eight lines below a line that begins with
+    the model's name (or its unit's); only the armour words are kept."""
+    lines = _army_book(book)
+    if lines is None:
+        return None
+    for key in (_letters(name), _letters(unit)):
+        if len(key) < 4 or key in LIST_HEADS:
+            continue
+        best = None
+        for i, line in enumerate(lines):
+            if not re.match(r"^\W{0,3}Equipment\s*:", line):
+                continue
+            for back in range(1, 9):
+                if i - back < 0 or re.match(r"^\W{0,3}(Equipment|Options|Magic Items)\s*:",
+                                            lines[i - back]):
+                    break
+                head = _letters(re.split(r"\d", lines[i - back])[0])
+                if head and (head == key or head == key + "s" or head.startswith(key)
+                             and len(head) <= len(key) + 2):
+                    if best is None or back < best[0]:
+                        best = (back, i)
+                    break
+        if best is None:
+            continue
+        i = best[1]
+        block = [re.sub(r"^\W{0,3}Equipment\s*:", "", lines[i])]
+        for line in lines[i + 1:i + 14]:
+            s = line.strip()
+            if LIST_STOP.match(line) or s.startswith("## [PDF") or re.match(
+                    r"^[A-Z][A-Z '\-]{5,}(\s+\d+ points.*)?$", s):
+                break
+            block.append(line)
+        # The Options column shares the scanned lines: nothing after "May".
+        text = " ".join(re.split(r"\bMay\b|\bOptions\b|©", x)[0] for x in block).casefold()
+        return [a for a, _ in WFB_ARMOUR if re.search(r"\b%s\b" % a, text)], i + 1
+    return None
+
+
+def _subject_is(sentence, name):
+    """Whether a sentence that grants something speaks of this model: it
+    names it, or names no model ("a model with this special rule")."""
+    subject = re.split(r"\b(?:has|have|receives?|grants?|are|is)\b", sentence, maxsplit=1)[0]
+    words = subject.rsplit(":", 1)[-1].split()
+    named = [_letters(w) for w in words[1:] if w[:1].isupper()]
+    me = _letters(name)
+    return not named or any(n and (n in me or me in n) for n in named)
+
+
+def wfb_saves(full, name):
+    """(ward save, natural armour save) the row's own rules text states for
+    this model, each the n of 'n+' or None."""
+    ward = natural = None
+    for sentence in re.split(r"(?<=[.!?])\s+", re.sub(r"\s+", " ", full or "")):
+        low = sentence.casefold()
+        if "ward save" in low and "against" in low.split("ward save", 1)[-1][:40]:
+            continue  # a ward against one kind of attack only
+        for pattern, kind in ((r"(\d)\s*\+\s*ward save", "ward"),
+                              (r"ward save (?:of )?(\d)\s*\+", "ward"),
+                              (r"natural armour save of (\d)\s*\+", "natural")):
+            m = re.search(pattern, sentence, re.I)
+            if m and _subject_is(sentence, name):
+                if kind == "ward" and ward is None:
+                    ward = int(m[1])
+                elif kind == "natural":
+                    natural = min(natural or 7, int(m[1]))
+    return ward, natural
+
+
+def _blow(wmod):
+    """The dice of an automatic hit at a Strength modifier: the hand weapon's
+    die with the modifier, never less than 1 (PH: minimum damage)."""
+    return dice_for(0) + (f"+{wmod}" if wmod > 0 else "") if wmod >= 0 else "1d%d" % max(
+        2, int(dice_for(0).split("d")[1]) + 2 * wmod)
+
+
+def _hits(spec, hit):
+    """The effect for a number of automatic hits: (count, sides, bonus)."""
+    n, sides, bonus = spec
+    if sides is None:
+        return dict(hit, packets=n + bonus) if n + bonus > 1 else dict(hit)
+    return dict(op="power_roll", dice=f"{n}d{sides}", threshold=n, step=1, degrees=[
+        dict(min=k, effects=[dict(hit, packets=n + k + bonus) if n + k + bonus > 1 else dict(hit)])
+        for k in range(n * sides - n + 1)])
+
+
+def tabletop_card(row, system, equipment=None):
     """(card, gaps, actor) for a Warhammer Fantasy Battle unit profile row,
     by the translator's "WFB PROFILE -> D&D 3.5e" tables. A 40K tabletop
     profile is not a conversion source (system-translator
-    source-protocols.md: FFG sourcebooks only)."""
+    source-protocols.md: FFG sourcebooks only). ``equipment`` is the model's
+    listed armour (WFB_ARMOUR names); when None it is read from the army
+    list of the row's book (army_list_equipment)."""
     if system == "wh40k":
         raise Unsupported("source: 40K tabletop profile is not a conversion source; "
                           "convert the unit's FFG roleplay stat block")
     f = row.get("f") or {}
+    full, name = row.get("full"), row.get("name") or ""
     p = parse_profile(f.get("profile", ""))
     if "Front" in p:
         raise Unsupported("needs primitive: vehicle armour facings (no T or W)")
@@ -761,62 +1051,109 @@ def tabletop_card(row, system):
         vals[k] = int(m[1])
     if vals["W"] < 1 or vals["A"] < 1:
         raise Unsupported("source: profile without attacks or wounds")
-    omitted, gaps = [], {}
+    omitted, gaps, notes = [], {}, []
+    listed, theirs = wfb_rules(full, name)
+    rules = {}  # rule -> its bracketed argument
+    for key, arg, printed in listed:
+        rule = WFB_PORTED.get(key) or WFB_RULEBOOK.get(key)
+        if rule:
+            rules.setdefault(rule, arg)
+        elif key in WFB_UNIT_LEVEL:
+            notes.append(f"{printed}: {WFB_UNIT_LEVEL[key]}; a rule of the regiment, its "
+                         "deployment or the terrain, with nothing to change in a single combat "
+                         "on open ground")
+            gaps["regiment rule: " + WFB_UNIT_LEVEL[key]] = 1
+        else:
+            # A rule of this one unit, described in its own army book entry.
+            omitted.append(f"special rule {printed}: this unit's own rule, not yet ported")
+            gaps["unit's own rule, not yet ported"] = gaps.get("unit's own rule, not yet ported", 0) + 1
+    for printed, whose in theirs:
+        notes.append(f"{printed} belongs to {whose}, not to this model")
+    troop = wfb_troop(f.get("troop_type"))
+    # Rules a troop type carries (rulebook, Troop Types).
+    if troop in ("monstrousinfantry", "monstrouscavalry", "monstrousbeast"):
+        rules.setdefault("stomp", None)
+    if troop == "monster":
+        rules.setdefault("thunderstomp", None)
+    if troop == "chariot":
+        rules.setdefault("impact hits", "D6")
+    if troop == "swarm":
+        rules.setdefault("immune", None)
+    flat = re.sub(r"\s+", " ", full or "")
+    low_text = flat.casefold()
+    spoken = re.search(r"[^.]*\battacks? [^.]{0,80}\bare magical", flat, re.I)
+    if spoken and _subject_is(spoken[0], name):
+        rules.setdefault("magical attacks", None)
+        if "flaming attacks special rule" in low_text:
+            rules.setdefault("flaming attacks", None)
+    breath = re.search(r"Strength (\d+) Breath Weapon", flat)
     extra = {}
     for k in ("M", "BS", "I", "Ld"):
         m = CLEAN.match(p.get(k, "") or "")
         extra[k] = int(m[1]) if m else None
+    if extra["M"] is None and rules.get("random movement"):
+        spec = wfb_dice(rules["random movement"])
+        if spec and spec[1]:
+            extra["M"] = (spec[0] * (spec[1] + 1) + 1) // 2 + spec[2]
+    for k in ("M", "BS", "I", "Ld"):
         if extra[k] is None:
             omitted.append(f"profile {k} unreadable: neutral value used")
     attacks = vals["A"]
-    names = special_rules(row.get("full"))
-    if not names and system == "wh40k":
-        names = leading_rules(row.get("full"))
-    low = [n.casefold() for n in names]
-    natural_save = None
-    kind = None
-    for n in low:
-        if n.startswith("frenzy") and system == "whfb":
-            attacks += 1  # WHFB 8th: Frenzy grants +1 Attack
-        sc = re.match(r"scaly skin\s*\((\d)\s*\+", n)
+    frenzy = "frenzy" in rules
+    if frenzy:
+        attacks += 1  # WHFB 8th: Frenzy grants +1 Attack
+    ward, natural_save = wfb_saves(full, name)
+    if "ward 6" in rules or "forest spirit" in rules:
+        ward = min(ward or 7, 6)
+    if rules.get("scaly skin"):
+        sc = re.match(r"\s*(\d)\s*\+", rules["scaly skin"])
         if sc:
-            natural_save = int(sc[1])
-    nat = re.search(r"natural armour save of (\d)\s*\+", row.get("full") or "", re.I)
-    if nat:
-        natural_save = min(natural_save or 7, int(nat[1]))
-    # "Special Rules -> Abilities" (wargame-profile-conversion.md): the rules
-    # that table translates are carded below, not listed as omitted.
-    ported = set()
-    for name, n in zip(names, low):
-        base = re.sub(r"\s*[(:].*$", "", n)
-        if base in WFB_PORTED:
-            ported.add(WFB_PORTED[base])
-        elif n.startswith("flaming attacks"):
-            kind = "fire"
-        elif base in NAMED:
-            omitted.append("special rule " + NAMED[base])
-            gaps[NAMED[base]] = gaps.get(NAMED[base], 0) + 1
-        elif _title_case(name) and not (n.startswith("scaly skin") or (
-                n.startswith("frenzy") and system == "whfb")):
-            # Listed in the source but not carded: say so rather than drop it.
-            omitted.append(f"special rule {name}: not modelled")
+            natural_save = min(natural_save or 7, int(sc[1]))
+    # Armour: the unit's armour save, from its listed equipment.
+    points, worn = 0, []
     sv = re.match(r"^(\d)\+$", p.get("Sv", "") or "")
-    armour = 2 * (7 - int(sv[1])) if sv else 0
+    chariot = re.search(r"armour\s*save\s*(\d)\s*\+", f.get("troop_type") or "", re.I)
+    if equipment is None and row.get("book"):
+        found = army_list_equipment(row["book"], name, f.get("unit_context"))
+        if found is not None:
+            equipment = found[0]
+            notes.append(f"equipment from the army list entry at line {found[1]} of the book's text")
+    mount = bool(WFB_MOUNTS.search(name.casefold()))
+    if mount and equipment is not None:
+        # A mount's row: the rider wears the armour; the barding is its own.
+        equipment = [x for x in equipment if x == "barding"]
+    if sv:
+        points, worn = 7 - int(sv[1]), [f"profile save {sv[1]}+"]
+    elif chariot:
+        points, worn = 7 - int(chariot[1]), [f"chariot armour save {chariot[1]}+"]
+    else:
+        if natural_save:
+            points += 7 - natural_save
+            worn.append(f"natural save {natural_save}+")
+        for item in equipment or ():
+            points += dict(WFB_ARMOUR)[item]
+            worn.append(item)
+        if troop in ("cavalry", "monstrouscavalry") and not mount and (
+                equipment is not None or natural_save):
+            thick = 2 if "thick-skinned" in low_text else 1
+            points += thick
+            worn.append("mounted +%d" % thick)
+    points = min(points, 6)  # no save is better than 1+
+    armour = 2 * points
+    if worn:
+        notes.append(f"armour save {7 - points}+ ({', '.join(worn)}): AC +{armour}")
     if p.get("Sv") and not sv:
         omitted.append(f"save {p['Sv']}: no armour save carded")
-    if natural_save:
-        armour = max(armour, 2 * (7 - natural_save))
-    if system == "whfb" and not natural_save:
-        omitted.append("armour: WHFB equipment is not in the profile; AC from Dex only")
-    if system == "wh40k":
-        omitted.append("wargear: 40K profiles list no weapons; ranged attacks not carded")
+    if equipment is None and not (sv or chariot):
+        omitted.append("armour: no equipment entry read for this model in its army list; "
+                       "no worn armour carded")
     t = _tables()
     profile = {"s": vals["S"], "t": vals["T"]}
     for k in ("I", "Ld"):
         if extra[k]:
             profile[k.lower()] = extra[k]
     scores = t.from_wfb(profile)
-    undead = bool(ported & {"undead", "ethereal"})
+    undead = bool(rules.keys() & {"undead", "ethereal"})
     if undead:
         # "Undead use the campaign convention: no CON, HP from d12 HD".
         scores.pop("con", None)
@@ -833,64 +1170,169 @@ def tabletop_card(row, system):
         hp = max(1, int(hd * (die + con)))
     attack = wfb_attack(vals["WS"])
     cha = t.modifier(scores["cha"]) if "cha" in scores else 0
-    frenzy = "frenzy" in ported and system == "whfb"
     # "Frenzy -> Rage-equivalent: +attacks/+STR, -AC": the barbarian's rage
     # (+4 Strength, -2 AC) on top of the extra Attack, always on.
     rage = 2 if frenzy else 0
     effect = dict(op="profile", accuracy=attack + rage, dice=dice_for(0), bonus=smod + rage,
                   power_category="one_hand",
                   ability_terms=dict(attack="str", damage="str", halves=2))
+    used = []  # rules with a line in WFB_NOTES
+
+    def has(rule):
+        if rule in rules:
+            if rule in WFB_NOTES and rule not in used:
+                used.append(rule)
+            return True
+        return False
+
+    kind = "fire" if has("flaming attacks") else None
     if kind:
         effect["damage_kind"] = kind
-    notes = []
-    if "killing blow" in ported:
-        # "Critical threat range increase + decapitation rider on nat 20":
-        # the threat range doubled (19-20) and x3 on the confirmed critical.
-        effect.update(critical=19, multiplier=3)
-        notes.append("Killing Blow interpreted as threat 19-20, x3 (no decapitation effect in the engine)")
-    if "poison" in ported:
+    if "allow no armour saves" in low_text and "magical attacks" in rules:
+        effect["touch"] = True  # "allow no armour saves": a touch attack
+        notes.append("its attacks allow no armour saves: touch attacks")
+    magical = [has("magical attacks"), has("ethereal"), has("forest spirit"), "daemonic" in rules]
+    if any(magical):
+        # Magical attacks: Ethereal, Daemonic, Daemonic Attacks, Forest Spirit.
+        effect["overcomes"] = ["magic"]
+    heroic = has("heroic killing blow")
+    if heroic or has("killing blow"):
+        # "Critical threat range increase + decapitation rider on nat 20 vs.
+        # same-size": the threat range doubled, and abilities KILLING_BLOW.
+        effect.update(critical=19, killing_blow="heroic" if heroic else True)
+    if any([has("armour piercing"), has("daemon of slaanesh")]):
+        effect["armour_piercing"] = 2  # one armour save step, AC +2(7-n)
+    if has("multiple wounds"):
+        spec = wfb_dice(rules["multiple wounds"])
+        if spec and spec[1]:
+            effect["scale"] = (spec[0] * (spec[1] + 1) + 1) // 2 + spec[2]
+        elif spec:
+            effect["scale"] = spec[0]
+    on_hit = []
+    if has("poison"):
         # "Poison, Fort DC by tier, STR or CON damage": DC 10 + half HD + CON.
-        effect["on_hit"] = [dict(op="energy", kind="poison", target="other", save="fort",
-                                 dc=10 + hd // 2 + con, value="1d6")]
-        notes.append("Poisoned Attacks interpreted as 1d6 poison damage, Fort negates "
-                     "(the engine has no ability damage on a hit)")
-    if "vampiric" in ported and not kind:
+        ability, value = WFB_POISON[tier]
+        on_hit.append(dict(op="ability_damage", target="other", save="fort",
+                           dc=10 + hd // 2 + con, ability=ability, value=value,
+                           condition="poison"))
+    if "vampiric" in rules and not kind:
         # "HP drain on hit heals attacker".
         effect["extra_dice"] = [dict(value="1d6", living=True, drain=True)]
-    abilities = {"Hand Weapon": dict(time="main", effects=[effect])}
+    if has("predatory fighter"):
+        again = dict(effect, **({"on_hit": list(on_hit)} if on_hit else {}))
+        on_hit.append(dict(op="power_roll", dice="1d6", threshold=6, effects=[again]))
+    if on_hit:
+        effect["on_hit"] = on_hit
+    # A Stomp or Thunderstomp strikes last: after the model's own attacks.
+    hit = dict(op="energy", kind="physical", target="other",
+               value=_blow(smod))
+    tail = []
+    if has("thunderstomp"):
+        tail.append(_hits((1, 6, 0), dict(hit, condition="stomp")))
+    elif has("stomp"):
+        tail.append(dict(hit, condition="stomp"))
+    abilities, pools = {}, {}
+    # The opening round, which the engine starts in contact, is the charge.
+    charge_strength = int(has("resolute")) + int(has("daemon of khorne"))
+    charge_attacks = int(has("devastating charge"))
+    impact = wfb_dice(rules["impact hits"]) if has("impact hits") else None
+    puff = None
+    if breath:
+        # Rulebook, Breath Weapon: once per game; in close combat 2D6
+        # automatic hits at the weapon's Strength, with its other attacks.
+        bmod = t.modifier(t.from_wfb({"s": int(breath[1])})["str"])
+        puff = _hits((2, 6, 0), dict(op="energy", kind="physical", target="other",
+                                     value=_blow(bmod)))
+        used.append("breath weapon")
+    if charge_strength or charge_attacks or impact:
+        up = t.modifier(t.from_wfb({"s": vals["S"] + charge_strength})["str"]) - smod
+        charged = dict(effect, accuracy=effect["accuracy"] + up, bonus=effect["bonus"] + up,
+                       offsets=[0] * (attacks + charge_attacks))
+        opening = ([_hits(impact, hit)] if impact else []) + ([puff] if puff else [])
+        abilities["Charge"] = dict(time="main", full_round=True, cost={"charge": 1},
+                                   effects=opening + [charged] + tail)
+        pools["charge"] = dict(max=1, reset="encounter")
+    elif puff:
+        abilities["Breath Weapon"] = dict(
+            time="main", full_round=True, cost={"breath": 1},
+            effects=[puff, dict(effect, offsets=[0] * attacks)] + tail)
+        pools["breath"] = dict(max=1, reset="encounter")
     if attacks > 1:
-        abilities = {f"Hand Weapon ({attacks} attacks)": dict(
-            time="main", full_round=True, effects=[dict(effect, offsets=[0] * attacks)]),
-            **abilities}
+        abilities[f"Hand Weapon ({attacks} attacks)"] = dict(
+            time="main", full_round=True, effects=[dict(effect, offsets=[0] * attacks)] + tail)
+    abilities["Hand Weapon"] = dict(time="main", effects=[effect] + tail)
     natural, dr = WFB_TOUGHNESS.get(min(vals["T"], 8), (0, 0))
-    if vals["T"] == 5 and not (undead or "daemonic" in ported):
+    if vals["T"] == 5 and not (undead or "daemonic" in rules):
         dr = 0  # "consider DR 5/magic on undead/daemons"
-    if "daemonic" in ported:
-        dr = max(dr, 5)  # Daemonic is a 5+ ward save: "Ward Save 6+/5+/4+ -> DR x/-"
-    if ported & {"fear", "terror"}:
-        # "Fear aura, Will DC 10 + 1/2 HD + CHA (Terror: shaken -> frightened)".
-        abilities["Terror" if "terror" in ported else "Fear"] = dict(time="swift", effects=[dict(
-            op="frighten", target="other", radius=30, save="will", dc=10 + hd // 2 + cha)])
-        if "terror" not in ported:
-            notes.append("Fear interpreted as frightened on a failed save (the engine has no shaken)")
-    ward = re.search(r"ward save\D{0,12}(\d)\s*\+", row.get("full") or "", re.I)
+    if "daemonic" in rules:
+        ward = min(ward or 7, 5)  # Daemonic is a 5+ ward save
     if ward:
         # "Ward Save 6+/5+/4+ -> DR x/-; 4+ ward = DR 10/-": 5 a step.
-        dr = max(dr, {6: 2, 5: 5, 4: 10}.get(int(ward[1]), 10 if int(ward[1]) < 4 else 0))
-    resist = "magic resistance" in ported
-    good_will = (extra["Ld"] or 7) >= 8
+        dr = max(dr, {6: 2, 5: 5, 4: 10}.get(ward, 10 if ward < 4 else 0))
+        if ward == 5 and has("daemon of tzeentch"):
+            dr = max(dr, 6)
+        notes.append(f"ward save {ward}+")
+    if rules.keys() & {"fear", "terror"}:
+        # "Fear aura, Will DC 10 + 1/2 HD + CHA (Terror: shaken -> frightened)".
+        abilities["Terror" if "terror" in rules else "Fear"] = dict(time="swift", effects=[dict(
+            op="frighten", target="other", radius=30, save="will", dc=10 + hd // 2 + cha)])
+        if "terror" not in rules:
+            used.append("fear")
+    if has("ancestral grudge"):
+        abilities["Ancestral Grudge"] = dict(time="swift", cost={"grudge": 1}, effects=[dict(
+            op="power_roll", dice="1d6", threshold=5, effects=[dict(
+                op="mod", stat="reroll_misses", value=1, until="end", group="wfb.hatred")])])
+        pools["grudge"] = dict(max=1, reset="encounter")
+    # Standing rules: modifiers in place before the first turn.
+    initial = []
+    if "ethereal" in rules:
+        # "Incorporeal subtype; magic to hit": the incorporeal 50% miss
+        # chance, and nothing nonmagical harms it.
+        initial += [dict(op="mod", stat="concealment", value=50, until="encounter", turns=1,
+                         group="wfb.ethereal"),
+                    dict(op="mod", stat="dr", value=1000, dr_bypass="magic", until="encounter",
+                         turns=1, group="wfb.ethereal.dr")]
+    if has("always strikes first"):
+        initial += [dict(op="mod", stat="initiative", value=20, until="encounter", turns=1,
+                         group="wfb.asf"),
+                    dict(op="mod", stat="reroll_misses_faster", value=1, until="encounter",
+                         turns=1, group="wfb.asf.reroll")]
+    if has("hatred"):
+        initial.append(dict(op="mod", stat="reroll_misses", value=1, until="end", turns=1,
+                            group="wfb.hatred"))
+    if has("cold-blooded"):
+        initial.append(dict(op="mod", stat="will", value=3, until="encounter", turns=1,
+                            group="wfb.cold"))
+    if has("daemon of nurgle"):
+        initial.append(dict(op="mod", stat="ac", value=3, until="encounter", turns=1,
+                            group="wfb.nurgle"))
+    if "shieldwall" in rules:
+        if "shield" in (equipment or ()):
+            has("shieldwall")
+            initial.append(dict(op="mod", stat="defense", value=1, until="end", turns=1,
+                                group="wfb.shieldwall"))
+        else:
+            notes.append("Shieldwall: no shield in its listed equipment, so no Parry save to raise")
+    if initial:
+        abilities["Standing rules"] = dict(time="initial", effects=initial)
+    resist = "magic resistance" in rules
+    good_will = (extra["Ld"] or 7) >= 8 or has("stubborn")
+    for rule in ("large target", "flammable", "stupidity", "regeneration", "random movement"):
+        has(rule)
     card = {
         "system": "35",
         "status": "WHFB 8th profile conversion",
-        "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour "
-        "save, ward save and Magic Resistance carded; other special rules and wargear are "
-        "listed under omitted.",
+        "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour "
+        "save from the listed equipment, ward save and special rules carded, each "
+        "interpretation in the notes.",
         "reviewed": False,
         "hp": hp,
         "hd": hd,
         "attributes": scores,
         "ac": 10 + dex + natural + armour - rage,
         "touch": 10 + dex,
+        # The armour save's part of AC: what Armour Piercing works against.
+        "armor_bonus": armour,
         "dr": dr,
         # "Magic Resistance -> SR = 10 + HD".
         "sr": 10 + hd if resist else 0,
@@ -902,31 +1344,43 @@ def tabletop_card(row, system):
         "saves": {"fort": hd // 3 + con, "ref": hd // 3 + dex,
                   "will": (2 + hd // 2 if good_will else hd // 3) + wis},
         "abilities": abilities,
-        # The attack routine (A) before the single attack.
+        # The charge, then the attack routine (A), then the single attack.
         "policy": list(abilities),
         "omitted": omitted,
-        "notes": [f"tier {tier} by the WFB calibration anchors", *notes],
+        "notes": [f"tier {tier} by the WFB calibration anchors", *notes,
+                  *(WFB_NOTES[r] for r in used)],
         "wfb_profile": dict(profile, ws=vals["WS"], w=vals["W"], a=vals["A"]),
     }
+    if pools:
+        card["pools"] = pools
+    if troop:
+        card["wfb_profile"]["troop"] = troop
     actor = dict(speed=WFB_MOVE[max(1, min(10, extra["M"] or 4))])
+    immunities = []
     if undead:
         # "Undead -> Immune mind-affecting/fear; destroyed at 0".
-        card["type"] = dict(type="undead", subtypes=["incorporeal"] if "ethereal" in ported else [])
-        card["effect_immunities"] = ["mind_affecting", "fear"]
-    elif ported & {"immune", "frenzy", "fear", "terror"}:
-        # Immune to Psychology (Frenzy grants it); a model that causes Fear
-        # or Terror is itself immune to it (WFB 8th rulebook, Fear).
-        card["effect_immunities"] = ["fear"]
-    if "regeneration" in ported:
+        card["type"] = dict(type="undead", subtypes=["incorporeal"] if "ethereal" in rules else [])
+        # No Constitution score: nothing for a venom to damage (SRD, undead
+        # traits: immunity to poison).
+        immunities += ["mind_affecting", "fear", "poison"]
+    elif rules.keys() & {"immune", "frenzy", "fear", "terror", "stupidity", "forest spirit"}:
+        # Immune to Psychology (Frenzy, Stupidity and Forest Spirit grant
+        # it); a model that causes Fear or Terror is itself immune to it
+        # (WFB 8th rulebook, Fear).
+        immunities.append("fear")
+    large = "large target" in rules
+    if troop and troop not in WFB_KILLABLE or large:
+        immunities.append("killing_blow")
+    if troop and troop not in WFB_STOMPABLE or large:
+        immunities.append("stomp")
+    if immunities:
+        card["effect_immunities"] = immunities
+    if "flammable" in rules:
+        card["vulnerable"] = ["fire"]
+    if "regeneration" in rules:
         # "Fast healing 5-15 by tier; bypassed by fire".
         actor["regeneration"] = 15 if tier <= 2 else 10 if tier == 3 else 5
-        card["notes"].append("Regeneration is not bypassed by fire here (the engine's regeneration has no bypass)")
-    if "fly" in ported:
+        card["regeneration_bypass"] = ["fire"]
+    if "fly" in rules:
         actor["fly"] = 60  # a flyer moves 10 on the tabletop: the M 8+ row's top
-    if "ethereal" in ported:
-        # "Incorporeal subtype; magic to hit": the incorporeal 50% miss chance.
-        card["abilities"]["Ethereal"] = dict(time="swift", effects=[dict(
-            op="mod", stat="concealment", value=50, until="encounter", group="wfb.ethereal")])
-        card["notes"].append("Ethereal interpreted as the incorporeal 50% miss chance against every attack")
-        card["policy"] = list(card["abilities"])
     return card, gaps, actor

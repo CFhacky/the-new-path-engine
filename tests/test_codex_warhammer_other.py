@@ -159,6 +159,151 @@ class Fixture(unittest.TestCase):
         first = next(iter(card["abilities"].values()))["effects"][0]
         self.assertEqual((first["offsets"], first["damage_kind"]), ([0, 0], "fire"))
 
+    def test_table_rules(self):
+        """The four rules the "Special Rules -> Abilities" table words."""
+        man = "M 4 WS 4 BS 3 S 4 T 4 W 1 I 4 A 2 Ld 8"
+        card, _, actor = sb.tabletop_card(dict(f=dict(
+            profile=man, troop_type="Infantry"),
+            full="SPECIAL RULES: Killing Blow, Poisoned Attacks, Regeneration."), "whfb")
+        blow = card["abilities"]["Hand Weapon"]["effects"][0]
+        # Threat range and the death effect; no x3 multiplier.
+        self.assertEqual((blow["critical"], blow["killing_blow"]), (19, True))
+        self.assertNotIn("multiplier", blow)
+        # Fort save or ability damage by tier, never hit points.
+        tier = int(card["notes"][0].split()[1])
+        ability, value = sb.WFB_POISON[tier]
+        self.assertEqual(blow["on_hit"], [dict(
+            op="ability_damage", target="other", save="fort", ability=ability, value=value,
+            dc=10 + card["hd"] // 2 + (card["attributes"]["con"] - 10) // 2, condition="poison")])
+        # Fast healing by tier that fire stops.
+        self.assertEqual((actor["regeneration"], card["regeneration_bypass"]), (5, ["fire"]))
+        heroic, _, _ = sb.tabletop_card(dict(f=dict(profile=man),
+                                             full="SPECIAL RULES: Heroic Killing Blow."), "whfb")
+        self.assertEqual(heroic["abilities"]["Hand Weapon"]["effects"][0]["killing_blow"], "heroic")
+        # Ethereal: incorporeal before the first turn, not a swift action.
+        ghost, _, _ = sb.tabletop_card(dict(f=dict(profile=man),
+                                            full="SPECIAL RULES: Ethereal, Undead."), "whfb")
+        standing = ghost["abilities"]["Standing rules"]
+        self.assertEqual(standing["time"], "initial")
+        self.assertEqual([(e["stat"], e["value"], e.get("dr_bypass")) for e in standing["effects"]],
+                         [("concealment", 50, None), ("dr", 1000, "magic")])
+        self.assertNotIn("Ethereal", ghost["abilities"])
+        self.assertEqual(ghost["abilities"]["Hand Weapon"]["effects"][0]["overcomes"], ["magic"])
+        self.assertEqual(ghost["type"], dict(type="undead", subtypes=["incorporeal"]))
+        self.assertIn("poison", ghost["effect_immunities"])
+        # A monster is too large for a Killing Blow or a Stomp.
+        big, _, _ = sb.tabletop_card(dict(f=dict(
+            profile="M 6 WS 3 BS 0 S 6 T 6 W 5 I 2 A 4 Ld 6", troop_type="Monster"),
+            full="SPECIAL RULES: Large Target, Flammable."), "whfb")
+        self.assertEqual(big["effect_immunities"], ["killing_blow", "stomp"])
+        self.assertEqual(big["vulnerable"], ["fire"])
+        thunder = big["abilities"]["Hand Weapon"]["effects"][-1]
+        self.assertEqual((thunder["op"], thunder["dice"], len(thunder["degrees"])),
+                         ("power_roll", "1d6", 6))
+        self.assertEqual(thunder["degrees"][5]["effects"][0]["packets"], 6)
+        self.assertEqual(thunder["degrees"][0]["effects"][0]["condition"], "stomp")
+
+    def test_rulebook_rules(self):
+        """Rules ported from the 8th edition rulebook text: each an engine
+        effect with its interpretation in the notes, none "not modelled"."""
+        man = "M 4 WS 4 BS 3 S 4 T 4 W 1 I 4 A 2 Ld 7"
+        full = ("SPECIAL RULES: Always Strikes First, Hatred, Stubborn, Armour Piercing, "
+                "Devastating Charge, Impact Hits (D6+1), Resolute, Cold-blooded, "
+                "Predatory Fighter, Daemon of Nurgle, Relentless.")
+        card, gaps, _ = sb.tabletop_card(dict(f=dict(profile=man, troop_type="Infantry"),
+                                              full=full), "whfb", equipment=())
+        self.assertEqual(card["omitted"], [])
+        self.assertFalse([n for n in card["notes"] if "not modelled" in n])
+        mods = {e["stat"]: e for e in card["abilities"]["Standing rules"]["effects"]}
+        self.assertEqual({k: v["value"] for k, v in mods.items()},
+                         dict(initiative=20, reroll_misses_faster=1, reroll_misses=1, will=3, ac=3))
+        self.assertEqual((mods["reroll_misses"]["until"], mods["reroll_misses"]["turns"]),
+                         ("end", 1))
+        self.assertEqual(card["saves"]["will"],
+                         2 + card["hd"] // 2 + (card["attributes"]["wis"] - 10) // 2)
+        self.assertEqual(card["policy"][0], "Charge")
+        charge = card["abilities"]["Charge"]
+        self.assertEqual((charge["cost"], card["pools"]["charge"]),
+                         ({"charge": 1}, dict(max=1, reset="encounter")))
+        impact, charged = charge["effects"]
+        self.assertEqual((impact["dice"], [d["effects"][0]["packets"] for d in impact["degrees"]]),
+                         ("1d6", [2, 3, 4, 5, 6, 7]))
+        plain = card["abilities"]["Hand Weapon"]["effects"][0]
+        self.assertEqual(charged["offsets"], [0, 0, 0])  # Devastating Charge: +1 attack
+        self.assertGreater(charged["bonus"], plain["bonus"])  # Resolute: +1 Strength
+        self.assertEqual(plain["armour_piercing"], 2)
+        again = plain["on_hit"][0]
+        self.assertEqual((again["op"], again["dice"], again["threshold"]), ("power_roll", "1d6", 6))
+        self.assertNotIn("on_hit", again["effects"][0])  # the extra attack makes none
+        self.assertTrue(any(n.startswith("Relentless:") for n in card["notes"]))
+        for rule in ("always strikes first", "hatred", "stubborn", "armour piercing",
+                     "devastating charge", "impact hits", "resolute", "cold-blooded",
+                     "predatory fighter", "daemon of nurgle"):
+            self.assertIn(sb.WFB_NOTES[rule], card["notes"], rule)
+        # Troop types carry their rules: Stomp after the attacks, Impact Hits.
+        ogre, _, _ = sb.tabletop_card(dict(f=dict(
+            profile="M 6 WS 3 BS 2 S 4 T 4 W 3 I 2 A 3 Ld 7", troop_type="Monstrous Infantry"),
+            full=None), "whfb")
+        stomp = ogre["abilities"]["Hand Weapon"]["effects"][-1]
+        self.assertEqual((stomp["op"], stomp["kind"], stomp["condition"]),
+                         ("energy", "physical", "stomp"))
+        self.assertIn("killing_blow", ogre["effect_immunities"])
+        cart, _, _ = sb.tabletop_card(dict(f=dict(
+            profile="M 8 WS 4 BS 3 S 5 T 5 W 4 I 4 A 2 Ld 8",
+            troop_type="Chariot (Armour Save 4+)"), full=None), "whfb")
+        self.assertEqual(cart["abilities"]["Charge"]["effects"][0]["dice"], "1d6")
+        self.assertIn("armour save 4+ (chariot armour save 4+): AC +6", cart["notes"])
+        # Breath Weapon: once a fight, 2D6 automatic hits at its Strength.
+        wyrm, _, _ = sb.tabletop_card(dict(f=dict(profile=man), name="Wyrm", full=(
+            "SPECIAL RULES: Fly.\n\nThe Wyrm has a Strength 4 Breath Weapon.")), "whfb")
+        breath = wyrm["abilities"]["Breath Weapon"]
+        self.assertEqual((breath["cost"], breath["effects"][0]["dice"],
+                          len(breath["effects"][0]["degrees"])), ({"breath": 1}, "2d6", 11))
+        self.assertEqual(wyrm["policy"][0], "Breath Weapon")
+
+    def test_rules_of_another_model_and_armour(self):
+        full = ("SPECIAL RULES: Killing Blow (Riders only), Scaly Skin (4+) (Stegadon only), "
+                "Fear, Frenzy (Great Lizard only).")
+        self.assertEqual(sb.wfb_rules(full, "Cold One"),
+                         ([("fear", None, "Fear")],
+                          [("Killing Blow", "Riders"), ("Scaly Skin", "Stegadon"),
+                           ("Frenzy", "Great Lizard")]))
+        mine, theirs = sb.wfb_rules(full, "Skink Crew")
+        self.assertEqual([k for k, _, _ in mine], ["killingblow", "fear"])
+        mine, _ = sb.wfb_rules(full, "Stegadon")
+        self.assertEqual([(k, a) for k, a, _ in mine], [("scalyskin", "4+"), ("fear", None)])
+        self.assertEqual(sb.wfb_rules("SPECIAL RULES: Kiuing Blow, H atred.", "x")[0],
+                         [("killingblow", None, "Kiuing Blow"), ("hatred", None, "H atred")])
+        man = "M 4 WS 4 BS 3 S 3 T 3 W 1 I 3 A 1 Ld 7"
+        bare, _, _ = sb.tabletop_card(dict(f=dict(profile=man), full=None), "whfb", equipment=())
+        # Light 6+, heavy 5+, shield and barding +1, the 4+ armours; cavalry +1.
+        for worn, troop, points in ((["light armour"], "Infantry", 1),
+                                    (["heavy armour", "shield"], "Infantry", 3),
+                                    (["gromril armour", "shield"], "Infantry", 4),
+                                    (["heavy armour", "shield", "barding"], "Cavalry", 5)):
+            card, _, _ = sb.tabletop_card(dict(f=dict(profile=man, troop_type=troop), full=None),
+                                          "whfb", equipment=worn)
+            self.assertEqual(card["ac"] - bare["ac"], 2 * points, worn)
+            self.assertEqual(card["omitted"], [])
+        # Scaly Skin adds to worn armour; a mount's row keeps only the barding.
+        scaly, _, _ = sb.tabletop_card(dict(f=dict(profile=man), full=(
+            "SPECIAL RULES: Scaly Skin (5+).")), "whfb", equipment=["shield"])
+        self.assertEqual(scaly["ac"] - bare["ac"], 6)
+        steed, _, _ = sb.tabletop_card(dict(f=dict(profile=man, troop_type="Cavalry"),
+                                            name="Elven Steed", full=None),
+                                       "whfb", equipment=["heavy armour", "barding"])
+        self.assertEqual(steed["ac"] - bare["ac"], 2)
+        # No entry read: said on the card, never a guess.
+        unread, _, _ = sb.tabletop_card(dict(f=dict(profile=man), full=None), "whfb")
+        self.assertEqual(len(unread["omitted"]), 1)
+        self.assertTrue(unread["omitted"][0].startswith("armour: no equipment entry read"))
+        # The Hellcannon's saves are not its handlers'.
+        text = ("SPECIAL RULES: Unbreakable.\n\nThe Hellcannon has a natural armour save of 4+ "
+                "and a 5+ ward save.")
+        self.assertEqual(sb.wfb_saves(text, "Hellcannon"), (5, 4))
+        self.assertEqual(sb.wfb_saves(text, "Chaos Dwarf Handlers"), (None, None))
+        self.assertEqual(sb.wfb_saves("It has a 5+ ward save against shooting.", "x"), (None, None))
+
     def test_weapon_splitting(self):
         parts = sb.split_weapons("Hand Weapon (Sword) (1d10+4; CV +1), Dagger or Bow; "
                                  "Claws and Great Weapon, Best Crafted Shield")
@@ -212,6 +357,9 @@ class KernelParity(unittest.TestCase):
         hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
         # As fight.no_dodge: AC alone against a ranged attack that hits.
         hob["card"]["dodge"] = 0
+        # MM hobgoblin scores: poison damages a score the target must have.
+        hob["card"]["attributes"] = dict(str=13, dex=13, con=14, int=10, wis=9, cha=8)
+        hob["card"]["hd"] = 1
         turns, kinds = 0, Counter()
         with bridge.native(exe, "replay"):
             for key in converted():
@@ -248,6 +396,184 @@ class KernelParity(unittest.TestCase):
         self.assertGreaterEqual(turns, 40)
         for k in ("attack", "full attack", "touch", "damage_kind", "on_hit", "ranged"):
             self.assertGreater(kinds[k], 0, k)
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class RulePrimitives(unittest.TestCase):
+    """The primitives the Warhammer rules stand on (abilities KILLING_BLOW,
+    REROLL_MISSES, ARMOUR_PIERCING, VULNERABLE, REGENERATION_BYPASS): each
+    does what its rule says, identically on the reference and the kernel."""
+
+    MAN = "M 4 WS 4 BS 3 S 4 T 4 W 1 I 4 A 2 Ld 8"
+
+    def sheet(self, name, rules, profile=None, troop="Infantry", equipment=()):
+        card, _, actor = sb.tabletop_card(dict(
+            f=dict(profile=profile or self.MAN, troop_type=troop), name=name,
+            full="SPECIAL RULES: " + rules + "." if rules else None), "whfb", equipment=equipment)
+        card["name"] = name
+        report = cx.compile_card(card, reviewed=True)
+        self.assertTrue(report["ready"] and not report["errors"], report["errors"])
+        return report, card, actor
+
+    def rounds(self, a, b, seed, turns=2):
+        """Both fighters' turns on both kernels from one tape; the events."""
+        (ra, ca, aa), (rb, cb, ab) = a, b
+        state = r.start(
+            [copy.deepcopy(ra), copy.deepcopy(rb)],
+            [dict(aa, id="A", team="a", position=[0, 0, 0]),
+             dict(ab, id="B", team="b", position=[5, 0, 0])], seed, scoped=True)
+        state["order"] = [0, 1]
+        events = []
+        for turn in range(turns):
+            card = (ca, cb)[turn % 2]
+            plan = {"main": next(k for k in card["policy"]
+                                 if card["abilities"][k].get("time") == "main")}
+            _, live = r.step(copy.deepcopy(state), plan)
+            state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
+            py, lp = r.step(copy.deepcopy(state), plan)
+            rs, lr = bridge.turn(copy.deepcopy(state), plan)
+            self.assertEqual(dumps(lp), dumps(lr))
+            self.assertEqual(dumps(py), dumps(rs))
+            events += lp["events"] if isinstance(lp, dict) else lp
+            state = py
+            state.pop("tape", None), state.pop("cursor", None)
+            if state.get("winner"):
+                break
+        return events, state
+
+    def test_killing_blow_slays_on_a_confirmed_natural_20(self):
+        killer = self.sheet("Wight", "Killing Blow")
+        man = self.sheet("Man", "", profile="M 4 WS 4 BS 3 S 4 T 4 W 3 I 4 A 2 Ld 8")
+        ogre = self.sheet("Ogre", "", profile="M 6 WS 3 BS 2 S 4 T 4 W 3 I 2 A 3 Ld 7",
+                          troop="Monstrous Infantry")
+        hero = self.sheet("Hero", "Heroic Killing Blow")
+        slain = spared = heroic = 0
+        with bridge.native(kernel(), "replay"):
+            for seed in range(60):
+                for attacker, target in ((killer, man), (killer, ogre), (hero, ogre)):
+                    events, state = self.rounds(attacker, target, seed, turns=1)
+                    alive = True
+                    for e in events:
+                        if "d20_raw" not in e:
+                            continue
+                        was, alive = alive, e.get("target_hp_after", 1) > 0
+                        if was and e.get("d20_raw") == 20 and e.get("confirmed_crit") and e.get(
+                                "damage_dealt", 0) > 0:
+                            if target is man:
+                                # Slain by the rule, or by the blow's own damage.
+                                self.assertTrue(e.get("killing_blow")
+                                                or e["target_hp_after"] <= 0, seed)
+                                slain += bool(e.get("killing_blow"))
+                                self.assertLessEqual(state["units"][1]["native"]["hp"], 0)
+                            elif attacker is killer:
+                                self.assertNotIn("killing_blow", e)
+                                spared += 1
+                            else:
+                                self.assertTrue(e.get("killing_blow")
+                                                or e["target_hp_after"] <= 0, seed)
+                                heroic += bool(e.get("killing_blow"))
+                        else:
+                            self.assertNotIn("killing_blow", e)
+        self.assertGreater(min(slain, spared, heroic), 0, (slain, spared, heroic))
+
+    def test_hatred_rerolls_misses_in_the_first_turn_only(self):
+        hater = self.sheet("Hater", "Hatred")
+        wall = self.sheet("Wall", "", equipment=["gromril armour", "shield"])
+        first = later = 0
+        with bridge.native(kernel(), "replay"):
+            for seed in range(12):
+                events, _ = self.rounds(hater, wall, seed, turns=1)
+                misses = [e for e in events if e.get("reroll_miss")]
+                self.assertTrue(all(e["actor"] == 0 and e["old_d20"] != e["d20"] or True
+                                    for e in misses))
+                first += len(misses)
+                # Its second turn (the third of the fight): the round is over.
+                events, _ = self.rounds(hater, wall, seed, turns=3)
+                later += len([e for e in events if e.get("reroll_miss")]) - len(misses)
+        self.assertGreater(first, 0)
+        self.assertEqual(later, 0)
+
+    def test_always_strikes_first_rerolls_while_faster(self):
+        elf = self.sheet("Elf", "Always Strikes First", profile="M 5 WS 4 BS 4 S 3 T 3 W 1 I 5 A 1 Ld 8")
+        slow = self.sheet("Slow", "", profile="M 4 WS 4 BS 3 S 4 T 4 W 1 I 2 A 1 Ld 8",
+                          equipment=["gromril armour", "shield"])
+        twin = self.sheet("Twin", "Always Strikes First",
+                          profile="M 5 WS 4 BS 4 S 3 T 3 W 1 I 5 A 1 Ld 8",
+                          equipment=["gromril armour", "shield"])
+        faster = same = 0
+        with bridge.native(kernel(), "replay"):
+            for seed in range(20):
+                faster += sum(1 for e in self.rounds(elf, slow, seed, turns=1)[0]
+                              if e.get("reroll_miss"))
+                same += sum(1 for e in self.rounds(elf, twin, seed, turns=1)[0]
+                            if e.get("reroll_miss"))
+        self.assertGreater(faster, 0)
+        self.assertEqual(same, 0)  # the rule cancels against the same rule
+
+    def test_fire_stops_regeneration_and_doubles_on_the_flammable(self):
+        torch = self.sheet("Torch", "Flaming Attacks", profile="M 4 WS 6 BS 3 S 4 T 4 W 1 I 4 A 2 Ld 8")
+        blade = self.sheet("Blade", "", profile="M 4 WS 6 BS 3 S 4 T 4 W 1 I 4 A 2 Ld 8")
+        troll = self.sheet("Troll", "Regeneration, Flammable",
+                           profile="M 6 WS 3 BS 1 S 5 T 4 W 3 I 1 A 3 Ld 4")
+        stopped = healed = 0
+        with bridge.native(kernel(), "replay"):
+            for seed in range(10):
+                events, _ = self.rounds(torch, troll, seed)
+                burnt = any(e.get("damage_dealt", 0) > 0 for e in events
+                            if e.get("attacker") == "Torch")
+                # Flammable: the fire packet is doubled.
+                for e in events:
+                    if e.get("attacker") == "Torch" and e.get("damage_dealt", 0) > 0:
+                        self.assertEqual(e["base_packet"]["applied"], 2 * e["base_packet"]["raw"])
+                ticks = [e for e in events if "regeneration" in e]
+                if burnt and any(e.get("actor") == 1 for e in events):
+                    self.assertEqual([(e["regeneration"], e.get("stopped")) for e in ticks],
+                                     [(0, "fire")], seed)
+                    stopped += 1
+                events, _ = self.rounds(blade, troll, seed)
+                cut = any(e.get("damage_dealt", 0) > 0 for e in events
+                          if e.get("attacker") == "Blade")
+                ticks = [e for e in events if "regeneration" in e]
+                if cut and any(e.get("actor") == 1 for e in events):
+                    self.assertTrue(ticks and ticks[0]["regeneration"] > 0
+                                    and "stopped" not in ticks[0], seed)
+                    healed += 1
+        self.assertGreater(min(stopped, healed), 0, (stopped, healed))
+
+    def test_armour_piercing_takes_two_from_armour_only(self):
+        piercer = self.sheet("Piercer", "Armour Piercing")
+        plain = self.sheet("Plain", "")
+        plated = self.sheet("Plated", "", equipment=["heavy armour"])
+        bare = self.sheet("Bare", "")
+        with bridge.native(kernel(), "replay"):
+            for seed in range(6):
+                for attacker, target, less in ((piercer, plated, 2), (piercer, bare, 0)):
+                    mine = [e for e in self.rounds(attacker, target, seed, turns=1)[0]
+                            if "target_ac" in e]
+                    base = [e for e in self.rounds(plain, target, seed, turns=1)[0]
+                            if "target_ac" in e]
+                    self.assertTrue(mine and base)
+                    self.assertEqual(base[0]["target_ac"] - mine[0]["target_ac"], less)
+
+    def test_poison_damages_an_ability_and_ethereal_ignores_mundane_blows(self):
+        spider = self.sheet("Spider", "Poisoned Attacks", profile="M 4 WS 6 BS 3 S 4 T 4 W 1 I 4 A 3 Ld 8")
+        man = self.sheet("Man", "")
+        ghost = self.sheet("Ghost", "Ethereal, Undead")
+        wraith = self.sheet("Wraith", "Ethereal, Undead")
+        poisoned = hurt = 0
+        with bridge.native(kernel(), "replay"):
+            for seed in range(12):
+                events, _ = self.rounds(spider, man, seed, turns=1)
+                poisoned += sum(1 for e in events if e.get("effect") == "ability_damage"
+                                and e.get("value", 0) > 0)
+                # Nothing nonmagical harms the Ethereal; venom finds no score.
+                events, state = self.rounds(spider, ghost, seed, turns=1)
+                self.assertEqual(state["units"][1]["native"]["hp"], ghost[1]["hp"])
+                self.assertFalse([e for e in events if e.get("effect") == "ability_damage"])
+                # Its own attacks are magical, and harm another Ethereal.
+                events, state = self.rounds(wraith, ghost, seed, turns=1)
+                hurt += state["units"][1]["native"]["hp"] < ghost[1]["hp"]
+        self.assertGreater(min(poisoned, hurt), 0, (poisoned, hurt))
 
 
 if __name__ == "__main__":

@@ -401,6 +401,18 @@
    "match": "^weapon blast(?: damage)?$",
    "scope": "input guard",
    "reference": "The translated weapon blast validator requires a target-centered positive radius, individual or shared damage, no conflicting filters or secondary packets, and an integer or dice damage expression. Valid blasts resolve in both engines."
+  },
+  {
+   "id": "killing-blow-armour-piercing",
+   "match": "^killing\\ blow\\ or\\ armour\\ piercing\\ on\\ \\{name\\}$",
+   "scope": "input guard",
+   "reference": "A profile whose killing_blow is neither true nor \"heroic\", or whose armour_piercing is not an integer of 1 or more (abilities KILLING_BLOW, ARMOUR_PIERCING). The reference validator rejects the same shapes (validate_effect: invalid killing blow, integer)."
+  },
+  {
+   "id": "hurt-kinds-record",
+   "match": "^hurt\\ kinds\\ record$",
+   "scope": "input guard",
+   "reference": "A unit's hurt_kinds that is not a list of damage-kind strings (abilities REGENERATION_BYPASS; roster.py writes it from Turn.typed and pops it at the regeneration tick). The reference never writes another shape."
   }
  ]
 }

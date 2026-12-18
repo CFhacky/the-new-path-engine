@@ -8023,6 +8023,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 12,
      "con": 11,
@@ -8042,7 +8043,7 @@
      "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
@@ -8054,7 +8055,7 @@
      "ref": 3,
      "will": 3
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -8122,6 +8123,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 12,
      "con": 11,
@@ -8141,7 +8143,7 @@
      "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
@@ -8153,7 +8155,7 @@
      "ref": 3,
      "will": 3
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -8199,6 +8201,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 1,
      "con": 11,
@@ -8218,7 +8221,7 @@
      "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon"
@@ -8229,7 +8232,7 @@
      "ref": 1,
      "will": -5
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -8300,6 +8303,7 @@
      }
     },
     "ac": 20,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 17,
      "con": 19,
@@ -8319,7 +8323,7 @@
      "tier 1 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (5 attacks)",
@@ -8331,7 +8335,7 @@
      "ref": 13,
      "will": 16
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -8407,6 +8411,7 @@
      }
     },
     "ac": 15,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 12,
      "con": 15,
@@ -8426,7 +8431,7 @@
      "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
@@ -8438,7 +8443,7 @@
      "ref": 5,
      "will": 3
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -8506,6 +8511,7 @@
      }
     },
     "ac": 13,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 12,
      "con": 15,
@@ -8525,7 +8531,7 @@
      "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
@@ -8537,7 +8543,7 @@
      "ref": 1,
      "will": 1
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -8606,6 +8612,7 @@
      }
     },
     "ac": 15,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 15,
@@ -8625,7 +8632,7 @@
      "tier 2 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
@@ -8637,7 +8644,7 @@
      "ref": 7,
      "will": 11
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -8707,6 +8714,7 @@
      }
     },
     "ac": 14,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 11,
@@ -8726,7 +8734,7 @@
      "tier 2 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (4 attacks)",
@@ -8738,7 +8746,7 @@
      "ref": 8,
      "will": 11
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -8806,6 +8814,7 @@
      }
     },
     "ac": 10,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 11,
@@ -8825,7 +8834,7 @@
      "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
@@ -8837,7 +8846,7 @@
      "ref": 1,
      "will": 5
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -8906,6 +8915,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 12,
      "con": 15,
@@ -8925,7 +8935,7 @@
      "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
@@ -8937,7 +8947,7 @@
      "ref": 2,
      "will": 4
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -9007,6 +9017,7 @@
      }
     },
     "ac": 10,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 12,
      "con": 11,
@@ -9026,7 +9037,7 @@
      "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (4 attacks)",
@@ -9038,7 +9049,7 @@
      "ref": 1,
      "will": 2
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -9106,6 +9117,7 @@
      }
     },
     "ac": 13,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 12,
      "con": 15,
@@ -9125,7 +9137,7 @@
      "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
@@ -9137,7 +9149,7 @@
      "ref": 1,
      "will": 1
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -9207,6 +9219,7 @@
      }
     },
     "ac": 19,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 12,
      "con": 27,
@@ -9227,7 +9240,7 @@
     ],
     "omitted": [
      "profile M unreadable: neutral value used",
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (4 attacks)",
@@ -9239,7 +9252,7 @@
      "ref": 1,
      "will": 2
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -9310,6 +9323,7 @@
      }
     },
     "ac": 14,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 11,
@@ -9329,7 +9343,7 @@
      "tier 2 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (5 attacks)",
@@ -9341,7 +9355,7 @@
      "ref": 8,
      "will": 11
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -9418,6 +9432,7 @@
      }
     },
     "ac": 16,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 22,
      "con": 19,
@@ -9434,11 +9449,10 @@
     "name": "Daemon Slayer",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 2 by the WFB calibration anchors"
+     "tier 2 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7098 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (4 attacks)",
      "Hand Weapon"
@@ -9449,7 +9463,7 @@
      "ref": 7,
      "will": 15
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -9518,6 +9532,7 @@
      }
     },
     "ac": 15,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 22,
      "con": 19,
@@ -9534,11 +9549,10 @@
     "name": "Dragon Slayer",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 3 by the WFB calibration anchors"
+     "tier 3 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7216 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (3 attacks)",
      "Hand Weapon"
@@ -9549,7 +9563,7 @@
      "ref": 4,
      "will": 13
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -9594,7 +9608,8 @@
       "time": "main"
      }
     },
-    "ac": 11,
+    "ac": 15,
+    "armor_bonus": 4,
     "attributes": {
      "cha": 17,
      "con": 15,
@@ -9611,11 +9626,11 @@
     "name": "Dwarf Warrior",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 5 by the WFB calibration anchors"
+     "tier 5 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7286 of the book's text",
+     "armour save 5+ (heavy armour): AC +4"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon"
     ],
@@ -9625,7 +9640,7 @@
      "ref": 0,
      "will": 7
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -9702,6 +9717,7 @@
      }
     },
     "ac": 15,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 22,
      "con": 19,
@@ -9721,7 +9737,7 @@
      "tier 2 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (4 attacks)",
@@ -9733,7 +9749,7 @@
      "ref": 6,
      "will": 16
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -9802,6 +9818,7 @@
      }
     },
     "ac": 12,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 10,
      "con": 19,
@@ -9821,7 +9838,7 @@
      "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
@@ -9833,7 +9850,7 @@
      "ref": -1,
      "will": 1
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -9902,7 +9919,8 @@
       "time": "main"
      }
     },
-    "ac": 14,
+    "ac": 16,
+    "armor_bonus": 2,
     "attributes": {
      "cha": 14,
      "con": 19,
@@ -9919,11 +9937,11 @@
     "name": "Chakax",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 4 by the WFB calibration anchors"
+     "tier 4 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7066 of the book's text",
+     "armour save 6+ (light armour): AC +2"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (4 attacks)",
      "Hand Weapon"
@@ -9934,7 +9952,7 @@
      "ref": 2,
      "will": 8
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -9980,6 +9998,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 9,
      "con": 9,
@@ -9996,11 +10015,10 @@
     "name": "Chameleon Skink",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 6 by the WFB calibration anchors"
+     "tier 6 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7387 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon"
     ],
@@ -10010,7 +10028,7 @@
      "ref": 1,
      "will": -1
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -10080,6 +10098,7 @@
      }
     },
     "ac": 16,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 23,
@@ -10099,7 +10118,7 @@
      "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (4 attacks)",
@@ -10111,7 +10130,7 @@
      "ref": 2,
      "will": 8
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -10182,6 +10201,7 @@
      }
     },
     "ac": 13,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 9,
      "con": 19,
@@ -10201,7 +10221,7 @@
      "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (5 attacks)",
@@ -10213,7 +10233,7 @@
      "ref": 0,
      "will": 0
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -10284,6 +10304,7 @@
      }
     },
     "ac": 8,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 22,
      "con": 9,
@@ -10303,7 +10324,7 @@
      "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (5 attacks)",
@@ -10315,7 +10336,7 @@
      "ref": -1,
      "will": 10
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -10361,6 +10382,7 @@
      }
     },
     "ac": 12,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 17,
      "con": 19,
@@ -10377,11 +10399,10 @@
     "name": "Lord Kroak",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 3 by the WFB calibration anchors"
+     "tier 3 by the WFB calibration anchors",
+     "equipment from the army list entry at line 6945 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon"
     ],
@@ -10391,7 +10412,7 @@
      "ref": -2,
      "will": 6
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -10460,6 +10481,7 @@
      }
     },
     "ac": 13,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 12,
      "con": 11,
@@ -10476,11 +10498,10 @@
     "name": "Oxyotl",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 5 by the WFB calibration anchors"
+     "tier 5 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7216 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (3 attacks)",
      "Hand Weapon"
@@ -10491,7 +10512,7 @@
      "ref": 5,
      "will": 3
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -10537,6 +10558,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 9,
      "con": 9,
@@ -10556,7 +10578,7 @@
      "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon"
@@ -10567,7 +10589,7 @@
      "ref": 1,
      "will": -1
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -10635,6 +10657,7 @@
      }
     },
     "ac": 13,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 6,
      "con": 15,
@@ -10654,7 +10677,7 @@
      "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
@@ -10666,7 +10689,7 @@
      "ref": 2,
      "will": -1
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -10735,6 +10758,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 15,
@@ -10754,7 +10778,7 @@
      "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
@@ -10766,7 +10790,7 @@
      "ref": 0,
      "will": 6
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -10834,6 +10858,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 9,
      "con": 9,
@@ -10853,7 +10878,7 @@
      "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
@@ -10865,7 +10890,7 @@
      "ref": 1,
      "will": -1
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -10936,6 +10961,7 @@
      }
     },
     "ac": 14,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 19,
@@ -10952,11 +10978,10 @@
     "name": "Saurus Oldblood",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 3 by the WFB calibration anchors"
+     "tier 3 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7045 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (5 attacks)",
      "Hand Weapon"
@@ -10967,7 +10992,7 @@
      "ref": 4,
      "will": 10
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -11037,6 +11062,7 @@
      }
     },
     "ac": 14,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 19,
@@ -11053,11 +11079,10 @@
     "name": "Saurus Scar-Veteran",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 4 by the WFB calibration anchors"
+     "tier 4 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7248 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (4 attacks)",
      "Hand Weapon"
@@ -11068,7 +11093,7 @@
      "ref": 2,
      "will": 8
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -11121,6 +11146,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 17,
      "con": 15,
@@ -11137,11 +11163,10 @@
     "name": "Slann Mage-Priest",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 6 by the WFB calibration anchors"
+     "tier 6 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7012 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon"
     ],
@@ -11151,7 +11176,7 @@
      "ref": -1,
      "will": 6
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -11197,6 +11222,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 9,
      "con": 9,
@@ -11216,7 +11242,7 @@
      "tier 6 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon"
@@ -11227,7 +11253,7 @@
      "ref": 1,
      "will": -1
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -11296,6 +11322,7 @@
      }
     },
     "ac": 13,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 11,
@@ -11315,7 +11342,7 @@
      "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
@@ -11327,7 +11354,7 @@
      "ref": 7,
      "will": 10
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -11394,7 +11421,8 @@
       "time": "main"
      }
     },
-    "ac": 11,
+    "ac": 13,
+    "armor_bonus": 2,
     "attributes": {
      "cha": 14,
      "con": 15,
@@ -11411,11 +11439,11 @@
     "name": "Temple Guard",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 5 by the WFB calibration anchors"
+     "tier 5 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7369 of the book's text",
+     "armour save 6+ (light armour): AC +2"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (2 attacks)",
      "Hand Weapon"
@@ -11426,7 +11454,7 @@
      "ref": 0,
      "will": 6
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -11472,6 +11500,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 10,
      "con": 9,
@@ -11488,11 +11517,10 @@
     "name": "Tetto'eko",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 6 by the WFB calibration anchors"
+     "tier 6 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7087 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon"
     ],
@@ -11502,7 +11530,7 @@
      "ref": 1,
      "will": 0
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -11571,6 +11599,7 @@
      }
     },
     "ac": 13,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 12,
      "con": 11,
@@ -11590,7 +11619,7 @@
      "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
@@ -11602,7 +11631,7 @@
      "ref": 5,
      "will": 3
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -11678,7 +11707,8 @@
       "time": "main"
      }
     },
-    "ac": 15,
+    "ac": 19,
+    "armor_bonus": 4,
     "attributes": {
      "cha": 12,
      "con": 15,
@@ -11695,11 +11725,11 @@
     "name": "Isabella von Carstein",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 3 by the WFB calibration anchors"
+     "tier 3 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7009 of the book's text",
+     "armour save 5+ (heavy armour): AC +4"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (4 attacks)",
      "Hand Weapon"
@@ -11710,7 +11740,7 @@
      "ref": 6,
      "will": 4
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -11779,6 +11809,7 @@
      }
     },
     "ac": 14,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 17,
      "con": 19,
@@ -11798,7 +11829,7 @@
     ],
     "omitted": [
      "profile I unreadable: neutral value used",
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
@@ -11810,7 +11841,7 @@
      "ref": 3,
      "will": 9
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -11904,6 +11935,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 12,
      "con": 11,
@@ -11923,7 +11955,7 @@
      "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon"
@@ -11934,7 +11966,7 @@
      "ref": 2,
      "will": 2
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -12002,6 +12034,7 @@
      }
     },
     "ac": 14,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 15,
@@ -12021,7 +12054,7 @@
      "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
@@ -12033,7 +12066,7 @@
      "ref": 4,
      "will": 8
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -12102,6 +12135,7 @@
      }
     },
     "ac": 10,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 6,
      "con": 15,
@@ -12118,11 +12152,10 @@
     "name": "Chaos Troll",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 6 by the WFB calibration anchors"
+     "tier 6 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7150 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (3 attacks)",
      "Hand Weapon"
@@ -12133,7 +12166,7 @@
      "ref": -1,
      "will": -1
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -12205,6 +12238,7 @@
      }
     },
     "ac": 13,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 9,
      "con": 19,
@@ -12224,7 +12258,7 @@
      "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (6 attacks)",
@@ -12236,7 +12270,7 @@
      "ref": 1,
      "will": 1
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -12304,6 +12338,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 15,
@@ -12323,7 +12358,7 @@
      "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
@@ -12335,7 +12370,7 @@
      "ref": 1,
      "will": 7
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -12403,6 +12438,7 @@
      }
     },
     "ac": 11,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 12,
      "con": 11,
@@ -12422,7 +12458,7 @@
      "tier 5 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
@@ -12434,7 +12470,7 @@
      "ref": 2,
      "will": 2
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -12516,6 +12552,7 @@
      }
     },
     "ac": 14,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 22,
      "con": 19,
@@ -12535,7 +12572,7 @@
     ],
     "omitted": [
      "profile I unreadable: neutral value used",
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
@@ -12547,7 +12584,7 @@
      "ref": 2,
      "will": 11
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -12614,6 +12651,7 @@
      }
     },
     "ac": 14,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 15,
@@ -12633,7 +12671,7 @@
      "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (2 attacks)",
@@ -12645,7 +12683,7 @@
      "ref": 4,
      "will": 7
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -12714,6 +12752,7 @@
      }
     },
     "ac": 14,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 15,
@@ -12733,7 +12772,7 @@
      "tier 4 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
@@ -12745,7 +12784,7 @@
      "ref": 4,
      "will": 7
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -12815,6 +12854,7 @@
      }
     },
     "ac": 14,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 9,
      "con": 19,
@@ -12834,7 +12874,7 @@
      "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (4 attacks)",
@@ -12846,7 +12886,7 @@
      "ref": 1,
      "will": 0
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -12917,6 +12957,7 @@
      }
     },
     "ac": 13,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 19,
@@ -12936,7 +12977,7 @@
      "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (5 attacks)",
@@ -12948,7 +12989,7 @@
      "ref": 2,
      "will": 8
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -13018,6 +13059,7 @@
      }
     },
     "ac": 16,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 15,
@@ -13037,7 +13079,7 @@
      "tier 2 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (4 attacks)",
@@ -13049,7 +13091,7 @@
      "ref": 9,
      "will": 12
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -13118,6 +13160,7 @@
      }
     },
     "ac": 14,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 17,
      "con": 11,
@@ -13137,7 +13180,7 @@
      "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (3 attacks)",
@@ -13149,7 +13192,7 @@
      "ref": 7,
      "will": 10
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -13219,6 +13262,7 @@
      }
     },
     "ac": 16,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 17,
      "con": 15,
@@ -13235,11 +13279,10 @@
     "name": "Drycha",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 2 by the WFB calibration anchors"
+     "tier 2 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7523 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (4 attacks)",
      "Hand Weapon"
@@ -13250,7 +13293,7 @@
      "ref": 9,
      "will": 12
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -13322,6 +13365,7 @@
      }
     },
     "ac": 15,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 22,
      "con": 23,
@@ -13338,11 +13382,10 @@
     "name": "Durthu",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 2 by the WFB calibration anchors"
+     "tier 2 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7340 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon (6 attacks)",
      "Hand Weapon"
@@ -13353,7 +13396,7 @@
      "ref": 4,
      "will": 16
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -13424,6 +13467,7 @@
      }
     },
     "ac": 16,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 14,
      "con": 23,
@@ -13443,7 +13487,7 @@
      "tier 3 by the WFB calibration anchors"
     ],
     "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
+     "armour: no equipment entry read for this model in its army list; no worn armour carded"
     ],
     "policy": [
      "Hand Weapon (5 attacks)",
@@ -13455,7 +13499,7 @@
      "ref": 4,
      "will": 10
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -13500,7 +13544,8 @@
       "time": "main"
      }
     },
-    "ac": 12,
+    "ac": 14,
+    "armor_bonus": 2,
     "attributes": {
      "cha": 17,
      "con": 11,
@@ -13511,17 +13556,20 @@
     "bab": 7,
     "defense": 8,
     "dr": 0,
+    "effect_immunities": [
+     "stomp"
+    ],
     "hd": 5,
     "hp": 22,
     "initiative": 2,
     "name": "Handmaiden of the Thorn",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 5 by the WFB calibration anchors"
+     "tier 5 by the WFB calibration anchors",
+     "equipment from the army list entry at line 8108 of the book's text",
+     "armour save 6+ (mounted +1): AC +2"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon"
     ],
@@ -13531,7 +13579,7 @@
      "ref": 3,
      "will": 7
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
@@ -13542,6 +13590,7 @@
      "ld": 9,
      "s": 3,
      "t": 3,
+     "troop": "cavalry",
      "w": 1,
      "ws": 4
     }
@@ -13577,6 +13626,7 @@
      }
     },
     "ac": 12,
+    "armor_bonus": 0,
     "attributes": {
      "cha": 17,
      "con": 11,
@@ -13593,11 +13643,10 @@
     "name": "Spellweaver",
     "notes": [
      "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
-     "tier 5 by the WFB calibration anchors"
+     "tier 5 by the WFB calibration anchors",
+     "equipment from the army list entry at line 7488 of the book's text"
     ],
-    "omitted": [
-     "armour: WHFB equipment is not in the profile; AC from Dex only"
-    ],
+    "omitted": [],
     "policy": [
      "Hand Weapon"
     ],
@@ -13607,7 +13656,7 @@
      "ref": 4,
      "will": 8
     },
-    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; armour save, ward save and Magic Resistance carded; other special rules and wargear are listed under omitted.",
+    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
     "sr": 0,
     "status": "WHFB 8th profile conversion",
     "system": "35",
