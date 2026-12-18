@@ -1092,8 +1092,12 @@ A 40K codex profile is not a conversion source (system-translator
 `source-protocols.md`: FFG sourcebooks only), so the 106 unit names of the
 Codex `wh40k_wargame` rows never become fighters from their tabletop numbers.
 `scripts/importers/codex_wh40krp_lib/tabletop.py` lists every name once: 17
-fight as the FFG roleplay stat block of the same unit, 89 have no FFG stat
-block and stop with the reason.
+fight as the FFG roleplay stat block of the same unit, 89 have no fighter and
+stop with the reason. Of those 89, 64 have no FFG stat block in any book; the
+other 25 (tanks, transports, bikes and Dreadnoughts) are printed by FFG as
+vehicle profiles, and those are NOT converted yet: the engine has no 40K
+vehicle rules (Structural Integrity, facing armour, crew or pilot
+characteristics). That is unfinished work, not a missing source.
 
 `python fight.py "Great Harlequin" hobgoblin` (or `great-harlequin`, or
 `great-harlequin-wh40k`) runs `troupe-master-40k` and says so in its notes.
@@ -1126,7 +1130,9 @@ the book (`python scripts/importers/codex_wh40krp.py --books`): Termagant
 `data/codex_wh40krp/book_blocks.json` holds the parsed numbers with the
 text's sha256 and page.
 
-No FFG stat block (the tabletop profile is not used instead):
+No fighter (the tabletop profile is not used instead). The Dreadnought,
+vehicle, bike and Venom rows have an FFG vehicle profile that is not converted
+yet; every other row has no FFG stat block:
 
 | Names | Why |
 |---|---|

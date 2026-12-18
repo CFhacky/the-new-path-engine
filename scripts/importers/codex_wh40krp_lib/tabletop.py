@@ -10,7 +10,10 @@ exactly once:
   (``<block name>-40k``, built by codex_wh40krp from the block's own
   characteristics, Wounds, armour and weapons).
 * ``NOT_FOUND``: no FFG book states the unit as a stat block. The tabletop
-  profile is never used instead; fight.py stops with the reason.
+  profile is never used instead; fight.py stops with the reason. The names
+  in ``VEHICLE_PROFILES`` are printed by FFG as vehicle profiles (Structural
+  Integrity, facing armour, crew or pilot characteristics): unfinished work
+  (the engine has no 40K vehicle rules), not a missing source.
 
 A block is "the same unit" only when the FFG book names that unit. A Watch
 Captain is not a Company Captain, a Chaos Terminator is not a Terminator, and
@@ -160,6 +163,10 @@ _NOT_FOUND_GROUPS = [
      "Genestealer and Broodlord only (" + _SEARCHED + ")", ["Hybrid"]),
 ]
 NOT_FOUND = {name: why for why, names in _NOT_FOUND_GROUPS for name in names}
+# The NOT_FOUND names an FFG book prints as a vehicle or walker profile: the
+# source exists and is not converted yet.
+VEHICLE_PROFILES = frozenset(name for name, why in NOT_FOUND.items()
+                             if "vehicle profile" in why or "walker chassis" in why)
 
 
 def forms(name):

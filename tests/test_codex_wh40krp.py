@@ -492,6 +492,12 @@ class TabletopUnits(unittest.TestCase):
         self.assertEqual(set(tabletop.UNITS) | set(tabletop.NOT_FOUND), self.names)
         self.assertFalse(set(tabletop.UNITS) & set(tabletop.NOT_FOUND))
         self.assertEqual(len(tabletop.NOT_FOUND), 89)
+        # 25 of the 89 have an FFG vehicle profile that is not converted yet
+        # (unfinished work); the other 64 have no FFG stat block.
+        self.assertEqual(len(tabletop.VEHICLE_PROFILES), 25)
+        self.assertTrue({"Rhino", "Dreadnought", "Furioso", "Attack Bike", "Venom", "Predator"}
+                        <= tabletop.VEHICLE_PROFILES)
+        self.assertFalse({"Harlequin Jetbike", "Lord Dante", "Hybrid"} & tabletop.VEHICLE_PROFILES)
 
     def test_units_with_an_ffg_block_name_its_fighter(self):
         units = c.tabletop_units()
