@@ -79,6 +79,14 @@ KIND_QUARTERS = dict(good=4, avg=3, poor=2)
 _PRESTIGE = None
 
 
+def _prestige_table_module():
+    try:
+        from .importers import codex_recovered_other
+    except ImportError:
+        from importers import codex_recovered_other
+    return codex_recovered_other
+
+
 def _prestige_rules():
     """{lower-case name: [distinct committed progression rules]} for every
     converted prestige class (scripts/importers/codex_recovered_other.py).
@@ -86,10 +94,7 @@ def _prestige_rules():
     global _PRESTIGE
     if _PRESTIGE is None:
         try:
-            try:
-                from .importers import codex_recovered_other as table
-            except ImportError:
-                from importers import codex_recovered_other as table
+            table = _prestige_table_module()
             found = {}
             for key, entry in sorted(table.table_cache().items()):
                 family, _, name = key.split("#")[0].split("|", 2)

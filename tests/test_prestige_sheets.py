@@ -113,8 +113,7 @@ class BaseOnly(unittest.TestCase):
 
     def test_unloadable_table_keeps_the_note(self):
         with mock.patch.object(s, "_PRESTIGE", None), \
-                mock.patch.dict(sys.modules, {"importers.codex_recovered_other": None,
-                                              "scripts.importers.codex_recovered_other": None}):
+                mock.patch.object(s, "_prestige_table_module", side_effect=ImportError("gone")):
             r = sheet({"fighter": 2, "Knight of the Chase": 3})
             self.assertIn("Unknown class or epic progression needs explicit BAB", r["notes"])
 
