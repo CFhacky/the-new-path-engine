@@ -907,8 +907,8 @@ WFB_NOTES = {
     "charge killing blow": "it has Killing Blow on a turn in which it charges: threat range "
                            "19-20 and the slaying natural 20 in the opening round (the charge)",
     "hellblade": "Hellblade: its attacks have Killing Blow",
-    "deathblow": "Deathblow: reduced to 0 hit points by a melee strike, it at once strikes "
-                 "back once with its weapon before it falls",
+    "deathblow": "Deathblow: reduced to 0 hit points by a melee strike or a Stomp (not Impact "
+                 "Hits), it at once strikes back once with its weapon before it falls",
     "slayer": "Slayer (always wounds on a 4+, whatever the target's Toughness) interpreted as "
               "armour divisor 2: the DR its blows meet, the target's Toughness and ward rows, "
               "halved",
@@ -941,6 +941,8 @@ WFB_NOTES = {
     "troll vomit": "Troll Vomit: one automatic Strength 5 hit, no armour save, in place of its "
                    "attacks (the Vomit ability; its attack routine does more, so comes first)",
     "fiend tail": "Fiend Tail: D3 more attacks with its attack routine",
+    "random attacks": "Random Attacks: the number of its attacks rolled each turn on the rule's "
+                      "dice, in place of the profile's A",
     "unbound": "Unbound: without a master in a single combat, it has Frenzy (Random Movement "
                "(2D6) moves it, which a fight in contact does not use)",
     "howdah crew": "Howdah Crew: its crew strike with their own WS, S and A beside the monster",
@@ -1071,6 +1073,9 @@ WFB_HAND = {
         "skullhunter": dict(line=3150, troop="monstrouscavalry",
                             rules="Brass Behemoth, Eye of the Gods, Fear, Mark of Khorne"),
         "chaosdwarfhandlers": dict(line=7294, troop="infantry", armour=()),
+        # The row's text is the Chaos Spawn's list (line 3421); the
+        # Warhounds' entry (line 3461) lists no special rules.
+        "chaoswarhound": dict(line=3461, others_rules=3421),
         "hellcannon": dict(line=7289, troop="monster", armour=()),
         "scylaanfingrimm": dict(line=6331, troop="monstrousbeast", armour=()),
         "warhorse": dict(line=6843, armour=()),
@@ -1365,7 +1370,10 @@ def army_list_equipment(book, name, unit=None):
                 break
             block.append(line)
         # The Options column shares the scanned lines: nothing after "May".
-        text = " ".join(re.split(r"\bMay\b|\bOptions\b|©", x)[0] for x in block).casefold()
+        # A "©" that opens a line is the scan's bullet ("© Shield"); one
+        # within it, a copyright line.
+        text = " ".join(re.split(r"\bMay\b|\bOptions\b|©", re.sub(r"^\W{0,3}©", "", x))[0]
+                        for x in block).casefold()
         return [a for a, _ in WFB_ARMOUR if re.search(r"\b%s\b" % a, text)], i + 1
     return None
 
@@ -1432,6 +1440,19 @@ def tabletop_card(row, system, equipment=None):
     p = parse_profile(f.get("profile", ""))
     if "Front" in p:
         raise Unsupported("needs primitive: vehicle armour facings (no T or W)")
+    # "I 1 A 06": the scan set the 0 of I 10 in the A column (no WFB value
+    # opens with a 0; 10 is the only two-digit one).
+    shifted = p.get("I") == "1" and bool(re.fullmatch(r"0\d", p.get("A") or ""))
+    if shifted:
+        p["I"], p["A"] = "10", p["A"][1]
+    # "I 3D6 A 2": the scan ran I 3 into the dice of Random Attacks (D6+2)
+    # ("3D6+2" in the book's row); the rule's dice give the attacks.
+    split = re.fullmatch(r"(\d)(D\d+)", p.get("I") or "")
+    if split and re.fullmatch(r"\d", p.get("A") or ""):
+        split = (p["I"], p["A"], split[1], split[2] + "+" + p["A"])
+        p["I"] = split[2]
+    else:
+        split = None
     vals = {}
     for k in ("WS", "S", "T", "W", "A"):
         v = p.get(k)
@@ -1444,9 +1465,21 @@ def tabletop_card(row, system, equipment=None):
     if vals["W"] < 1 or vals["A"] < 1:
         raise Unsupported("source: profile without attacks or wounds")
     omitted, gaps, notes = [], {}, []
+    if shifted:
+        notes.append("profile I 10 and A %s: the scan printed I 1 and A 0%s, the 0 of I 10 "
+                     "moved into the A column" % (p["A"], p["A"]))
+    if split:
+        notes.append("profile I %s and A %s: the scan printed I %s and A %s, the book's "
+                     "\"%s %s\" (I, then Random Attacks dice)" % (split[2], split[3], split[0],
+                                                                 split[1], split[2], split[3]))
     hand = hand_entry(row.get("book"), name) if row.get("book") else {}
     listed, theirs = wfb_rules(full, name)
-    if not listed and not theirs and row.get("book"):
+    if hand.get("others_rules"):
+        # The row's text is a neighbouring entry's list (hand: its line).
+        listed, theirs = [], []
+        notes.append("the rules text of this row is the entry at line %d of the book's text, not "
+                     "this model's; its own entry lists no special rules" % hand["others_rules"])
+    elif not listed and not theirs and row.get("book"):
         # The row's own text lists no rules (a summary page's profile): the
         # list of the model's entry in the same book, else the hand reading.
         found = army_book_rules(row["book"], name, f.get("unit_context"))
@@ -1761,7 +1794,17 @@ def tabletop_card(row, system, equipment=None):
                  killing_blow=effect.get("killing_blow", True))] + tail)
         abilities["Storm of Blades"] = dict(time="main", full_round=True, cooldown=1, effects=lead + [
             dict(effect, offsets=[0] * (attacks + 1))] + tail)
-    if attacks > 1 or more:
+    random = wfb_dice(rules.get("random attacks") or "") if "random attacks" in rules else None
+    if random and random[1] and has("random attacks"):
+        # Its attacks each turn rolled on the rule's dice (and any it gains).
+        n, sides, plus = random
+        gained = attacks - vals["A"]
+        abilities["Hand Weapon (Random Attacks)"] = dict(
+            time="main", full_round=True, effects=lead + [dict(
+                op="power_roll", dice=f"{n}d{sides}", threshold=n, step=1, degrees=[
+                    dict(min=k, effects=[dict(effect, offsets=[0] * max(1, n + k + plus + gained))])
+                    for k in range(n * sides - n + 1)])] + more + tail)
+    elif attacks > 1 or more:
         abilities[f"Hand Weapon ({attacks} attacks)"] = dict(
             time="main", full_round=True,
             effects=lead + [dict(effect, offsets=[0] * attacks)] + more + tail)

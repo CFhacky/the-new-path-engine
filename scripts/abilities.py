@@ -538,10 +538,11 @@ MODS = {
 # Multiple Wounds (D3) special rule", with "killing_blow" the tag the
 # converter gives every model too large for a Killing Blow.
 # DEATHBLOW: a card's "deathblow" names one of its abilities. Reduced to 0
-# hit points by a melee strike, the creature at once makes that ability's
-# first profile strike, as a single attack, against the creature that
-# struck it, before it falls (Warhammer Fantasy Battle 8th edition, Dwarfs,
-# Deathblow: "reduced to 0 Wounds by close combat Attacks ... he can
+# hit points by a melee strike, or by an "energy" effect whose condition is
+# "stomp", the creature at once makes that ability's first profile strike,
+# as a single attack, against the creature that struck it, before it falls
+# (Warhammer Fantasy Battle 8th edition, Dwarfs, Deathblow: "reduced to 0
+# Wounds by close combat Attacks or Stomps (but not Impact Hits) ... he can
 # immediately make a single Deathblow attack before he is removed as a
 # casualty"). Once a fight; its strike events carry "deathblow": true.
 # VULNERABLE: a card's "vulnerable" lists damage kinds whose typed damage
@@ -5053,6 +5054,10 @@ class Turn:
                 self.snare(i, j, hit["snare"])
             if "stun_test" in hit:
                 self.ffg_stun(i, j, hit["stun_test"], value)
+        if (op == "energy" and e.get("condition") == "stomp" and d.hp <= 0
+                and "deathblow" in self.c[j] and not u.get("deathblow_used")):
+            # DEATHBLOW: a Stomp that slays it lets it strike back too.
+            self.deathblow(j)
 
     def afflict(self, i, j, e, saved):
         """Damage over time on j. A successful save negates it, or leaves
@@ -5489,8 +5494,8 @@ class Turn:
             self.effect(i, sub)
 
     def deathblow(self, j):
-        """DEATHBLOW: creature j, just slain by a melee strike, strikes once
-        with its card's deathblow ability before it falls."""
+        """DEATHBLOW: creature j, just slain by a melee strike or a Stomp,
+        strikes once with its card's deathblow ability before it falls."""
         self.u[j]["deathblow_used"] = True
         rule = self.c[j]["abilities"][self.c[j]["deathblow"]]
         strike = next(x for x in rule["effects"] if x.get("op") == "profile" and not x.get("ranged"))
@@ -5561,7 +5566,9 @@ class Turn:
                 break
             if self.form(i).get("unbalanced"):
                 self.u[i]["committed"] = True
-            if (self.done() and not getattr(self, "last_blow", False)) or self.disabled(i) or not self.present(j):
+            # DEATHBLOW: the falling creature strikes whatever has befallen it.
+            if ((self.done() or self.disabled(i)) and not getattr(self, "last_blow", False)
+                    or not self.present(j)):
                 break
             hp_before = self.d[j].hp
             pool_before, soaked_before = self.temp_hp(j), self.soaked[j]

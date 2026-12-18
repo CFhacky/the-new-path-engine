@@ -27791,12 +27791,12 @@
      "time": "swift"
     }
    },
-   "ac": 14,
+   "ac": 24,
    "armor_bonus": 0,
    "attributes": {
     "cha": 17,
     "con": 23,
-    "dex": 6,
+    "dex": 26,
     "str": 25,
     "wis": 17
    },
@@ -27810,11 +27810,12 @@
    ],
    "hd": 22,
    "hp": 383,
-   "initiative": -2,
+   "initiative": 8,
    "name": "Keeper of Secrets",
    "notes": [
     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
     "tier 1 by the WFB calibration anchors",
+    "profile I 10 and A 6: the scan printed I 1 and A 06, the 0 of I 10 moved into the A column",
     "special rules from the model's entry at line 6053 of the book's text",
     "equipment from the army list entry at line 6053 of the book's text",
     "no worn armour: its army list entry gives it none",
@@ -27832,7 +27833,7 @@
    "reviewed": false,
    "saves": {
     "fort": 13,
-    "ref": 5,
+    "ref": 15,
     "will": 16
    },
    "scope": "Profile M, WS, S, T, W, I, A, Ld by the translator's WFB tables; the armour save from the listed equipment, ward save and special rules carded, each interpretation in the notes.",
@@ -27840,10 +27841,10 @@
    "sr": 0,
    "status": "WHFB 8th profile conversion",
    "system": "35",
-   "touch": 8,
+   "touch": 18,
    "wfb_profile": {
     "a": 6,
-    "i": 1,
+    "i": 10,
     "ld": 9,
     "s": 6,
     "t": 6,
@@ -31547,7 +31548,7 @@
     "Slayer (always wounds on a 4+, whatever the target's Toughness) interpreted as armour divisor 2: the DR its blows meet, the target's Toughness and ward rows, halved",
     "Daemon Slayer (ward saves made against its attacks re-rolled) interpreted as armour divisor 3 in place of the Slayer's 2: a ward kept on two rolls in a row",
     "Slayer Axes: it fights with a pair of axes (an additional hand weapon, +1 attack), the better of its two choices without a parry",
-    "Deathblow: reduced to 0 hit points by a melee strike, it at once strikes back once with its weapon before it falls",
+    "Deathblow: reduced to 0 hit points by a melee strike or a Stomp (not Impact Hits), it at once strikes back once with its weapon before it falls",
     "Resolute interpreted as +1 Strength in the opening round (the charge)",
     "Ancestral Grudge interpreted as its D6 roll at the first turn: on 5-6, Hatred of every enemy model (the engine does not tell an Orc, Goblin, Skaven or character from another foe)"
    ],
@@ -31741,7 +31742,7 @@
     "no worn armour: its army list entry gives it none",
     "Slayer (always wounds on a 4+, whatever the target's Toughness) interpreted as armour divisor 2: the DR its blows meet, the target's Toughness and ward rows, halved",
     "Slayer Axes: it fights with a pair of axes (an additional hand weapon, +1 attack), the better of its two choices without a parry",
-    "Deathblow: reduced to 0 hit points by a melee strike, it at once strikes back once with its weapon before it falls",
+    "Deathblow: reduced to 0 hit points by a melee strike or a Stomp (not Impact Hits), it at once strikes back once with its weapon before it falls",
     "Dragon Slayer (Multiple Wounds (D3) against monsters) interpreted as damage x2, the mean of D3, against a creature too large for a Killing Blow",
     "Resolute interpreted as +1 Strength in the opening round (the charge)",
     "Ancestral Grudge interpreted as its D6 roll at the first turn: on 5-6, Hatred of every enemy model (the engine does not tell an Orc, Goblin, Skaven or character from another foe)"
@@ -36247,7 +36248,7 @@
     "armour save 4+ (gromril armour): AC +6",
     "Slayer (always wounds on a 4+, whatever the target's Toughness) interpreted as armour divisor 2: the DR its blows meet, the target's Toughness and ward rows, halved",
     "Daemon Slayer (ward saves made against its attacks re-rolled) interpreted as armour divisor 3 in place of the Slayer's 2: a ward kept on two rolls in a row",
-    "Deathblow: reduced to 0 hit points by a melee strike, it at once strikes back once with its weapon before it falls",
+    "Deathblow: reduced to 0 hit points by a melee strike or a Stomp (not Impact Hits), it at once strikes back once with its weapon before it falls",
     "Dragon Slayer (Multiple Wounds (D3) against monsters) interpreted as damage x2, the mean of D3, against a creature too large for a Killing Blow",
     "Resolute interpreted as +1 Strength in the opening round (the charge)",
     "Ancestral Grudge interpreted as its D6 roll at the first turn: on 5-6, Hatred of every enemy model (the engine does not tell an Orc, Goblin, Skaven or character from another foe)"
@@ -43705,8 +43706,8 @@
      "time": "initial"
     }
    },
-   "ac": 14,
-   "armor_bonus": 4,
+   "ac": 16,
+   "armor_bonus": 6,
    "attributes": {
     "cha": 14,
     "con": 15,
@@ -43725,7 +43726,7 @@
     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
     "tier 6 by the WFB calibration anchors",
     "equipment from the army list entry at line 7309 of the book's text",
-    "armour save 5+ (natural save 5+): AC +4",
+    "armour save 4+ (natural save 5+, shield): AC +6",
     "Predatory Fighter (a 6 to hit makes another attack) interpreted as a D6 on each hit: on a 6 one more attack, which makes none",
     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20"
    ],
@@ -44614,8 +44615,8 @@
      "time": "initial"
     }
    },
-   "ac": 17,
-   "armor_bonus": 6,
+   "ac": 19,
+   "armor_bonus": 8,
    "attributes": {
     "cha": 14,
     "con": 15,
@@ -44635,7 +44636,7 @@
     "tier 5 by the WFB calibration anchors",
     "special rules from the model's entry at line 3481 of the book's text",
     "equipment from the army list entry at line 7369 of the book's text",
-    "armour save 4+ (natural save 5+, light armour): AC +6",
+    "armour save 3+ (natural save 5+, light armour, shield): AC +8",
     "Predatory Fighter (a 6 to hit makes another attack) interpreted as a D6 on each hit: on a 6 one more attack, which makes none",
     "Cold-blooded (Leadership tests on 3D6, highest discarded) interpreted as +3 on Will saves: the roll's mean drops 1.46 of 2D6, 3 on a d20"
    ],
@@ -51351,18 +51352,6 @@
   "profile_sha256": "44db4eac155d59582dc68f3d16c41616f85b7e110236f03433d22feb64b6b73d",
   "rule": {
    "abilities": {
-    "Fear": {
-     "effects": [
-      {
-       "dc": 11,
-       "op": "frighten",
-       "radius": 30,
-       "save": "will",
-       "target": "other"
-      }
-     ],
-     "time": "swift"
-    },
     "Hand Weapon": {
      "effects": [
       {
@@ -51393,9 +51382,6 @@
    "bab": 7,
    "defense": 8,
    "dr": 0,
-   "effect_immunities": [
-    "fear"
-   ],
    "hd": 5,
    "hp": 22,
    "initiative": 0,
@@ -51403,14 +51389,12 @@
    "notes": [
     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
     "tier 5 by the WFB calibration anchors",
-    "no worn armour: a warbeast has no equipment entry in the army lists",
-    "Fear interpreted as frightened on a failed save (the engine has no shaken)",
-    "Random Movement: speed from the mean of its dice as M"
+    "the rules text of this row is the entry at line 3421 of the book's text, not this model's; its own entry lists no special rules",
+    "no worn armour: a warbeast has no equipment entry in the army lists"
    ],
    "omitted": [],
    "policy": [
-    "Hand Weapon",
-    "Fear"
+    "Hand Weapon"
    ],
    "reviewed": false,
    "saves": {
@@ -54201,24 +54185,168 @@
      ],
      "time": "main"
     },
-    "Hand Weapon (3 attacks)": {
+    "Hand Weapon (Random Attacks)": {
      "effects": [
       {
-       "ability_terms": {
-        "attack": "str",
-        "damage": "str",
-        "halves": 2
-       },
-       "accuracy": 9,
-       "bonus": 7,
-       "dice": "1d8",
-       "offsets": [
-        0,
-        0,
-        0
+       "degrees": [
+        {
+         "effects": [
+          {
+           "ability_terms": {
+            "attack": "str",
+            "damage": "str",
+            "halves": 2
+           },
+           "accuracy": 9,
+           "bonus": 7,
+           "dice": "1d8",
+           "offsets": [
+            0,
+            0,
+            0,
+            0
+           ],
+           "op": "profile",
+           "power_category": "one_hand"
+          }
+         ],
+         "min": 0
+        },
+        {
+         "effects": [
+          {
+           "ability_terms": {
+            "attack": "str",
+            "damage": "str",
+            "halves": 2
+           },
+           "accuracy": 9,
+           "bonus": 7,
+           "dice": "1d8",
+           "offsets": [
+            0,
+            0,
+            0,
+            0,
+            0
+           ],
+           "op": "profile",
+           "power_category": "one_hand"
+          }
+         ],
+         "min": 1
+        },
+        {
+         "effects": [
+          {
+           "ability_terms": {
+            "attack": "str",
+            "damage": "str",
+            "halves": 2
+           },
+           "accuracy": 9,
+           "bonus": 7,
+           "dice": "1d8",
+           "offsets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+           ],
+           "op": "profile",
+           "power_category": "one_hand"
+          }
+         ],
+         "min": 2
+        },
+        {
+         "effects": [
+          {
+           "ability_terms": {
+            "attack": "str",
+            "damage": "str",
+            "halves": 2
+           },
+           "accuracy": 9,
+           "bonus": 7,
+           "dice": "1d8",
+           "offsets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+           ],
+           "op": "profile",
+           "power_category": "one_hand"
+          }
+         ],
+         "min": 3
+        },
+        {
+         "effects": [
+          {
+           "ability_terms": {
+            "attack": "str",
+            "damage": "str",
+            "halves": 2
+           },
+           "accuracy": 9,
+           "bonus": 7,
+           "dice": "1d8",
+           "offsets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+           ],
+           "op": "profile",
+           "power_category": "one_hand"
+          }
+         ],
+         "min": 4
+        },
+        {
+         "effects": [
+          {
+           "ability_terms": {
+            "attack": "str",
+            "damage": "str",
+            "halves": 2
+           },
+           "accuracy": 9,
+           "bonus": 7,
+           "dice": "1d8",
+           "offsets": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+           ],
+           "op": "profile",
+           "power_category": "one_hand"
+          }
+         ],
+         "min": 5
+        }
        ],
-       "op": "profile",
-       "power_category": "one_hand"
+       "dice": "1d6",
+       "op": "power_roll",
+       "step": 1,
+       "threshold": 1
       },
       {
        "condition": "stomp",
@@ -54250,6 +54378,7 @@
    "attributes": {
     "cha": 22,
     "con": 19,
+    "dex": 11,
     "str": 21,
     "wis": 22
    },
@@ -54268,18 +54397,18 @@
    "notes": [
     "Warhammer Fantasy profile by the translator's WFB tables; not in the tables: armour save n+ as AC +2(7-n), a hand weapon at the model's S",
     "tier 3 by the WFB calibration anchors",
+    "profile I 3 and A D6+2: the scan printed I 3D6 and A 2, the book's \"3 D6+2\" (I, then Random Attacks dice)",
     "special rules from the model's entry at line 4798 of the book's text",
     "equipment from the army list entry at line 6331 of the book's text",
     "armour save 5+ (natural save 5+): AC +4",
     "Stomp: one automatic hit at its Strength after its attacks, against infantry, war beasts and swarms",
+    "Random Attacks: the number of its attacks rolled each turn on the rule's dice, in place of the profile's A",
     "Fear interpreted as frightened on a failed save (the engine has no shaken)",
     "Hatred interpreted as every missed melee attack re-rolled in its first turn"
    ],
-   "omitted": [
-    "profile I unreadable: neutral value used"
-   ],
+   "omitted": [],
    "policy": [
-    "Hand Weapon (3 attacks)",
+    "Hand Weapon (Random Attacks)",
     "Hand Weapon",
     "Fear",
     "Standing rules"
@@ -54298,6 +54427,7 @@
    "touch": 10,
    "wfb_profile": {
     "a": 2,
+    "i": 3,
     "ld": 10,
     "s": 5,
     "t": 5,

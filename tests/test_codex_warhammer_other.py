@@ -424,6 +424,25 @@ class Fixture(unittest.TestCase):
             "offsets"], [0] * 3)  # Frenzy
         magic = card("Arcane Vassal")
         self.assertTrue(any("magic phase" in n for n in magic["notes"]))
+        # Random Attacks: the attacks rolled on its dice, Frenzy's one added.
+        rolled = card("Random Attacks (D6+2), Frenzy")["abilities"]["Hand Weapon (Random Attacks)"]
+        roll = rolled["effects"][0]
+        self.assertEqual((roll["op"], roll["dice"], roll["threshold"]), ("power_roll", "1d6", 1))
+        self.assertEqual([len(d["effects"][0]["offsets"]) for d in roll["degrees"]],
+                         [4, 5, 6, 7, 8, 9])
+        cache = cx.table_cache()
+        # The scan's "I 1 A 06" is I 10 and A 6; "I 3D6 A 2" is I 3, Random Attacks (D6+2).
+        keeper = cache["whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Keeper of Secrets"]["rule"]
+        self.assertEqual((keeper["wfb_profile"]["i"], keeper["wfb_profile"]["a"]), (10, 6))
+        scyla = cache["whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Scyla Anfingrimm#2"]["rule"]
+        self.assertEqual((scyla["wfb_profile"]["i"], scyla["omitted"]), (3, []))
+        self.assertIn("Hand Weapon (Random Attacks)", scyla["abilities"])
+        # A "©" bullet opens the Temple Guard's Shield line.
+        guard = cache["whfb_wargame|Armybook_8ed - Lizardmen|Temple Guard"]["rule"]
+        self.assertIn("armour save 3+ (natural save 5+, light armour, shield): AC +8", guard["notes"])
+        # The Warhounds' row carries the Chaos Spawn's rules: none are its own.
+        hound = cache["whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Warhound"]["rule"]
+        self.assertEqual(list(hound["abilities"]), ["Hand Weapon"])
         warrior = cx.table_cache()["whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Warrior"]
         self.assertEqual(warrior["rule"]["armor_bonus"], 6)
         self.assertIn("armour save 4+ (chaos armour): AC +6", warrior["rule"]["notes"])
@@ -713,6 +732,29 @@ class RulePrimitives(unittest.TestCase):
                     draws += state.get("winner") == "draw"
         self.assertGreater(struck, 0)
         self.assertGreater(draws, 0)  # both fall: a draw
+
+    def test_deathblow_answers_a_stomp(self):
+        # "reduced to 0 Wounds by close combat Attacks or Stomps": an ogre
+        # that cannot hit (WS 1, -20 to hit) slays only with its Stomp.
+        ogre = self.sheet("Ogre", "", profile="M 6 WS 1 BS 2 S 7 T 3 W 1 I 4 A 1 Ld 8",
+                          troop="Monstrous Infantry")
+        hit = ogre[1]["abilities"]["Hand Weapon"]["effects"][0]
+        hit["accuracy"] -= 40
+        self.assertEqual(ogre[1]["abilities"]["Hand Weapon"]["effects"][-1]["condition"], "stomp")
+        ogre = (cx.compile_card(ogre[1], reviewed=True), ogre[1], ogre[2])
+        slayer = self.sheet("Slayer", "Deathblow", profile="M 3 WS 3 BS 3 S 6 T 3 W 1 I 3 A 2 Ld 10")
+        struck = 0
+        with bridge.native(kernel(), "replay"):
+            for seed in range(40):
+                events, state = self.rounds(ogre, slayer, seed, turns=1)
+                if state["units"][1]["native"]["hp"] > 0:
+                    continue
+                stomp = next(k for k, e in enumerate(events) if e.get("effect") == "energy")
+                blows = [k for k, e in enumerate(events) if e.get("deathblow")]
+                self.assertEqual(len(blows), 1, seed)
+                self.assertGreater(blows[0], stomp)
+                struck += 1
+        self.assertGreater(struck, 0)
 
     def test_dragon_slayer_doubles_damage_on_a_monster_only(self):
         slayer = self.sheet("Slayer", "Dragon Slayer", profile="M 3 WS 6 BS 3 S 4 T 4 W 1 I 3 A 1 Ld 10")

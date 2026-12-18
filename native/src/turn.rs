@@ -10384,6 +10384,15 @@ impl Turn {
                 }
             }
         }
+        // abilities DEATHBLOW: a Stomp that slays it lets it strike back too.
+        if op == "energy"
+            && e.get("condition").and_then(Value::as_str) == Some("stomp")
+            && self.ni(j, "hp") <= 0
+            && self.sheets[j]["card"].get("deathblow").is_some()
+            && self.s["units"][j].get("deathblow_used") != Some(&json!(true))
+        {
+            self.deathblow(j)?;
+        }
         Ok(())
     }
 
@@ -11173,9 +11182,8 @@ impl Turn {
         result
     }
 
-    #[allow(clippy::too_many_arguments)]
-    /// abilities.Turn.deathblow: creature j, just slain by a melee strike,
-    /// strikes once with its card's deathblow ability before it falls.
+    /// abilities.Turn.deathblow: creature j, just slain by a melee strike or
+    /// a Stomp, strikes once with its card's deathblow ability before it falls.
     fn deathblow(&mut self, j: usize) -> R<()> {
         self.s["units"][j]["deathblow_used"] = json!(true);
         let card = &self.sheets[j]["card"];
@@ -11197,6 +11205,7 @@ impl Turn {
         result
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn profile_slots(&mut self, i: usize, j: usize, e: &Value, offsets: &[i64], opportunity: bool, applied: &mut bool, original_form: &Value) -> R<()> {
         for (slot, delta) in offsets.iter().copied().enumerate() {
             if *original_form != self.s["units"][i]["form"] {
@@ -11205,7 +11214,8 @@ impl Turn {
             if self.form(i).get("unbalanced") == Some(&json!(true)) {
                 self.s["units"][i]["committed"] = json!(true);
             }
-            if (self.done() && !self.last_blow) || self.disabled(i) || !self.present(j) {
+            // abilities DEATHBLOW: the falling creature strikes whatever has befallen it.
+            if ((self.done() || self.disabled(i)) && !self.last_blow) || !self.present(j) {
                 break;
             }
             self.later_offsets = offsets[slot + 1..].to_vec();
