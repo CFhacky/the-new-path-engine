@@ -14,11 +14,20 @@ Every converted 3e creature is a fighter named `<slug>-g3`:
     python fight.py arik tyrannosaurus-g3
     python fight.py retsu vs bear-kodiak-g3
     python fight.py rilvyr vs lion-g3 bear-kodiak-g3 --count 3
-    python fight.py --list          # the GURPS 3e line lists all 632 names
+    python fight.py warp-hound-g3 hobgoblin --seed 1      # read by hand from the page
+    python fight.py scorpion-giant-g3 hobgoblin --seed 1
+    python fight.py hobgoblin vs hirudo-g3 leopard-b-g3
+    python fight.py --search crocodile                    # find a fighter name
+    python fight.py --list          # the GURPS 3e line lists all 758 names
 
 When two books use the same creature name, the later book's card has a tag:
 `-b-g3` (Bestiary), `-fb-g3` (Fantasy Bestiary), `-sb-g3` (Space Bestiary), or
-`-dino-g3` (Dinosaurs), for example `aurochs-dino-g3`.
+`-dino-g3` (Dinosaurs), for example `aurochs-dino-g3`. A creature read by hand
+from the page (below) never takes a name another book's creature already had:
+`leopard-g3`, `crocodile-g3`, `hippopotamus-g3` and `dinohyus-g3` are still the
+Dinosaurs entries and `rat-giant-g3` the Fantasy Bestiary's; the Bestiary's are
+`leopard-b-g3`, `crocodile-b-g3`, `hippopotamus-b-g3`, `dinohyus-b-g3` and
+`rat-giant-b-g3`.
 
 Spells and magic items compile from code:
 
@@ -36,7 +45,7 @@ Spells and magic items compile from code:
 
 | Codex family | Rows with text | Converted |
 |---|---:|---:|
-| gurps3e_creature | 853 | 673 |
+| gurps3e_creature | 853 | 758 |
 | gurps3e_item | 752 | 84 |
 | gurps3e_spell | 766 | 47 |
 
@@ -46,14 +55,17 @@ table. The largest gaps:
 | Gap | Rows |
 |---|---:|
 | source: no combat rule in the text (utility or plot item) | 259 |
-| source: damage not legible in the stat block (OCR) | 90 |
 | source: no combat rule in the text (utility spell) | 74 |
 | source: information spell (no combat effect) | 52 |
 | needs primitive: enchantment (item creation) | 29 |
-| source: dx not legible in the stat block (OCR) | 22 |
 | needs primitive: control of the subject's actions by the caster | 18 |
 | needs primitive: resistance by another spell's skill | 16 |
 | needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported) | 13 |
+| needs primitive: alternate form | 11 |
+| needs primitive: animated servant (Golem) | 9 |
+
+No creature row is left with an "OCR" gap: the 180 rows whose Codex text did
+not read were each read on the book's page (see "Stat blocks read by hand").
 
 Wave 4 (blocking spells, durations in seconds, area modifiers):
 
@@ -248,6 +260,53 @@ Control, each read in the full-text export; the SPELL_GAPS update under
   - `dr` is DR
   - `hp` is HP, or HT when the block lists no separate HP
   - attacks are the parsed dice
+- **Stat blocks read by hand.** 180 creature rows did not read because the
+  Codex text is damaged: a label or digit lost, two columns or two entries run
+  together, or a Damage cell printed `*` with the figure in the description.
+  Each was read on the rendered page of the book (the `_text` OCR is the same
+  damaged source). 101 readings are in the private repair store
+  (`private/source-repairs/codex_gurps3e.json`, `_source_repair.py`) under a
+  source that begins `hand correction`; the build parses a reading with the
+  same parser and uses it alone, without the row's Codex fields (those hold
+  wrong values that read without complaint: Beaver ST 12 where the page prints
+  1-2, a DR 44 that is 3/4, another entry's damage). A reading applies only
+  while the row's text still hashes to the sha256 it was made for. Git gets
+  the parsed numbers and two receipts (the row's sha256, and the reading's
+  sha256 with the PDF and page index).
+  - **85 are fighters.** A hand reading is taken as printed: the OCR
+    plausibility limits do not apply to it (the Space Bestiary prints DR 120
+    for the Core Crawler and DR 400 for the Warp Hound).
+  - **Forms the parser learned**, each tried only where the earlier passes
+    read nothing, so no creature that already converted reads differently:
+    the Fantasy Bestiary's `Sp/Dodge:` label; a Damage cell that ends its line
+    (the Bestiary's dinosaur blocks print no Origin cell); a Speed printed as
+    a dash (vacuum dwellers: no Move, Dodge as printed); flat damage
+    (`1 hit*`, `2 hits`, `1 cr`: the card rolls `2d1`, always 2); damage by ST
+    (`Thrust-1 imp` at the block's ST from the Basic Set damage table, which
+    3e and 4e share).
+  - **95 stay gaps, each with the reason the page gives**
+    (`data/codex_gurps3e/hand_gaps.json`, applied while the row's sha256
+    matches; a reviewed reason wins over the parse). 62 are `source:` gaps:
+    the book prints no attack (a dash, `0` or `none` for Damage, or a harmless
+    creature), no damage figure, or no DX or Dodge; one entry runs onto a page
+    the scan lacks. 33 are `needs primitive:` gaps: venom with no wound of its
+    own (an HT roll against damage over time), blood or acid drain on a held
+    or sleeping victim, grapple and drowning or choking, swarms, bite damage
+    from ST (Moray Eel, Dog), damage equal to a contest margin, a creature
+    that only casts spells, invulnerability, a fright check. 16 of these
+    have a reading in the store and wait only for the primitive.
+  - Where the block prints `*` for Damage, only a strike the description
+    states for a figure (dice with a damage type, or flat hits) becomes an
+    attack; a venom, a drain per minute or an effect on a grappled victim does
+    not. Dice printed in the Damage cell itself convert as printed, as they
+    always have (the Hoop Snake's `4d*` is venom by its description).
+  - Load staged readings and rebuild (the export and the store are private):
+
+        python scripts/importers/codex_gurps3e.py --hand ../private/codex-build/engine_data.json ../private/source-repairs/staging/gurps3e_final.json
+        python scripts/importers/codex_gurps3e.py --build ../private/codex-build/engine_data.json
+
+    `--hand` keeps every other entry of the store; `--repair` (the Creature
+    Table lines) keeps the hand readings.
 - **Spells.** `codex_gurps3e_lib/translate.py` translates 16 combat spells
   into the `abilities.py` vocabulary.
   - Touch spells: Shocking Touch and Burning Touch.
@@ -318,7 +377,11 @@ Control, each read in the full-text export; the SPELL_GAPS update under
 
 `scripts/importers/data/codex_gurps3e/creatures.json` and `rules.json` contain
 numbers, gap tags and translation keys only. Each row carries the sha256 of the
-row's full Codex text as its receipt. No source prose is committed.
+row's full Codex text as its receipt. A creature filled from the Space
+Bestiary's Creature Table or read by hand from the page also carries a `repair`
+receipt: the sha256 of the private repair text and where it was read.
+`hand_gaps.json` holds the hand-reviewed gap reasons. No source prose is
+committed.
 
 Rebuild or check the tables against a local export:
 
@@ -335,6 +398,13 @@ them. With `NATIVE_REQUIRED=1` and cargo on PATH, the parity tests compare the
 Python reference and the Rust kernel on recorded dice:
 - every spell and item row, on seeds 0 to 2 (more than 45 rows)
 - every third creature card, attacking a hobgoblin (more than 200 turns)
+- the hand-read card shapes (flat damage, damage by ST, DR above 100, no
+  Move), attacking a hobgoblin and struck back
+
+The hand-reading tests build their rows and readings in the test, so they run
+without the private store: a reading replaces the row and its fields, applies
+only to the row text it was made for, a reviewed gap wins, and loading staged
+readings keeps the rest of the store.
 
 ## Pending shared edit (sheet keys)
 

@@ -12,10 +12,23 @@ committed is engine data plus the sha256 of each row's full text:
   includes the rows whose text was recovered from the sourcebooks
   (``"text_source": "recovered"``).
 
+* data/codex_gurps3e/hand_gaps.json: hand-reviewed gap reasons for creature
+  rows whose book entry was read on the page and still gives no fighter (no
+  attack, damage with no figure, an attack the engine has no rule for).
+
 ``python scripts/importers/codex_gurps3e.py --build EXPORT`` regenerates
 both tables from the export. Without the export every function runs from the
 committed tables; ``--verify EXPORT`` checks each table entry's sha256
 against the export.
+
+A creature row whose Codex text is damaged (a lost label or digit, two
+columns run together, two entries under one name) can be read by hand from
+the book's page image. The reading is book text, so it stays in the private
+source-repair store (_source_repair.py) under a source that begins with
+HAND; ``--hand EXPORT FILE...`` loads staged readings into it. The build
+parses such a reading with the same stat-block parser and commits the numbers
+plus two receipts: the sha256 of the Codex row it replaces and the sha256 and
+page of the reading.
 
 Creatures become fight cards in the hybrid GURPS shape of
 gcs_gurps.creature_card: hit points, Dodge and DR as printed, each damage
@@ -57,6 +70,13 @@ FAMILIES = {"gurps3e_creature": "creature", "gurps3e_item": "item", "gurps3e_spe
 DATA = Path(__file__).resolve().parent / "data" / "codex_gurps3e"
 CREATURES = DATA / "creatures.json"
 RULES = DATA / "rules.json"
+# Hand-reviewed gap reasons for creature rows read on the book page that still
+# give no fighter. {row key: {"sha256": row text digest, "gap": reason}}; an
+# entry applies only while the row's text still hashes to it.
+HAND_GAPS = DATA / "hand_gaps.json"
+# A stat block read by hand from the page image lives in the private repair
+# store; its source begins with this (the same word codex_dnd35_creature uses).
+HAND = "hand correction"
 Unsupported = gcs_gurps.Unsupported
 FIXTURE = gcs_gurps.FIXTURE
 FIXTURE_LABEL = gcs_gurps.FIXTURE_LABEL
@@ -87,30 +107,71 @@ def _scripts(name):
 # ---------------------------------------------------------------------------
 
 
+def is_hand(repair):
+    """True for a private repair entry that is a hand reading of the page."""
+    return bool(repair) and repair.get("source", "").startswith(HAND)
+
+
+@lru_cache(maxsize=1)
+def hand_gaps():
+    """{row key: {"sha256", "gap"}} of hand-reviewed creature gap reasons."""
+    if not HAND_GAPS.exists():
+        return {}
+    return json.loads(HAND_GAPS.read_text(encoding="utf8"))
+
+
 def creature_entry(row, repair=None):
     """Committed creature record for one export row: numbers only. ``repair``
-    is a private source-repair entry (_source_repair): the creature's line in
-    the book's own Creature Table, used to fill values the block's OCR lost."""
-    p = statblock.parse(row["full"], row.get("f"))
-    entry = dict(sha256=digest(row["full"]), page=row.get("page"))
-    if p["missing"] and _source_repair.applies(repair, row["full"]):
-        filled = table_fill(p, repair["text"])
-        if filled:
-            entry["filled_from_table"] = filled
-            entry["repair"] = _source_repair.receipt(repair)
+    is a private source-repair entry (_source_repair). A hand reading of the
+    page (HAND) replaces the row's text and its Codex fields altogether: the
+    fields of a damaged row hold wrong values that read without complaint.
+    Any other entry is the creature's line in the book's own Creature Table,
+    used to fill values the block's OCR lost."""
+    full = row["full"]
+    entry = dict(sha256=digest(full), page=row.get("page"))
+    hand = is_hand(repair) and _source_repair.applies(repair, full)
+    if hand:
+        p = statblock.parse(repair["text"], None, printed=True)
+        entry["repair"] = _source_repair.receipt(repair)
+    else:
+        p = statblock.parse(full, row.get("f"))
+        if p["missing"] and _source_repair.applies(repair, full):
+            filled = table_fill(p, repair["text"])
+            if filled:
+                entry["filled_from_table"] = filled
+                entry["repair"] = _source_repair.receipt(repair)
+    reviewed = hand_gaps().get(key(row["fam"], row.get("book"), row["name"]))
+    if reviewed and reviewed["sha256"] == entry["sha256"]:
+        entry["gap"] = reviewed["gap"]
+        return entry
     if p["missing"]:
-        entry["gap"] = "source: " + ", ".join(p["missing"]) + " not legible in the stat block (OCR)"
+        entry["gap"] = "source: " + ", ".join(p["missing"]) + (
+            " not printed in the stat block (read by hand from the page)" if hand
+            else " not legible in the stat block (OCR)")
         return entry
-    for k, limit in LIMITS.items():
-        if p[k] > limit:
-            entry["gap"] = f"source: {k} {p[k]} implausible (OCR)"
+    if not hand:
+        # Plausibility limits guard against OCR digit runs; a hand reading of
+        # the page is taken as printed (DR 120 and DR 400 in the Space Bestiary).
+        for k, limit in LIMITS.items():
+            if p[k] > limit:
+                entry["gap"] = f"source: {k} {p[k]} implausible (OCR)"
+                return entry
+        if p["hp"] < 1 or p["hp"] > 10 * max(p["st"], 1) + 50:
+            entry["gap"] = f"source: hit points {p['hp']} implausible for ST {p['st']} (OCR)"
             return entry
-    if p["hp"] < 1 or p["hp"] > 10 * max(p["st"], 1) + 50:
-        entry["gap"] = f"source: hit points {p['hp']} implausible for ST {p['st']} (OCR)"
-        return entry
     if p["st"] < 1:
         entry["gap"] = "source: ST 0"
         return entry
+    if p.get("basic"):
+        # Damage by ST ("Thrust-1 imp"): the Basic Set's damage table at the
+        # block's ST (the low end of a range), which GURPS 3e and 4e share
+        # (Basic Set 3e revised p. 74; gcs_gurps reads it from GCS).
+        basic = p["basic"]
+        dice, adds = gcs_gurps.lib.basic_damage(p["st"], basic["mode"])
+        p["attacks"] = [dict(dice=dice, adds=adds + basic["adds"], type=basic["type"])]
+        p["damage_from"] = "%s%s at ST %d (Basic Set damage table)" % (
+            dict(thr="thrust", sw="swing")[basic["mode"]],
+            f"{basic['adds']:+d}" if basic["adds"] else "", p["st"])
     entry.update({k: p[k] for k in ("st", "dx", "iq", "ht", "hp", "move", "dodge", "pd", "dr",
                                     "reach", "hp_from", "damage_from")})
     entry["attacks"] = p["attacks"]
@@ -261,14 +322,51 @@ def repair(export):
             if table_fill(statblock.parse(row["full"], row.get("f")), item["text"]):
                 found[key(row["fam"], row.get("book"), row["name"])] = item
                 break
-    _source_repair.save(NAME, found)
+    # Entries this command did not make (hand readings, page re-reads) are
+    # kept; a table line never replaces a hand reading.
+    store = _source_repair.load(NAME)
+    store.update({k: v for k, v in found.items() if not is_hand(store.get(k))})
+    _source_repair.save(NAME, store)
     return found
+
+
+_STAGED_SOURCE = re.compile(r"(.+?\.pdf)\b.*?pdf index (\d+(?:-\d+)?)\s*$", re.I)
+
+
+def hand_repairs(export, files):
+    """Load hand-read stat blocks into the private repair store. Each file is
+    {any: {"family", "book", "name", "status", "text", "source"}}; an item
+    with status "recovered" is stored against the export row of that name,
+    under a HAND source naming the PDF and page index it was read from. Every
+    other entry of the store is kept. Returns the keys stored."""
+    rule_sources = _scripts("rule_sources")
+    rows = {key(r["fam"], r.get("book"), r["name"]): r for r in rule_sources.exported(export)
+            if r.get("fam") == "gurps3e_creature" and r.get("full")}
+    store = _source_repair.load(NAME)
+    done = []
+    for file in files:
+        for item in json.loads(Path(file).read_text(encoding="utf8")).values():
+            if item.get("status") != "recovered":
+                continue
+            k = key(item["family"], item["book"], item["name"])
+            if k not in rows:
+                raise KeyError("no export row " + k)
+            m = _STAGED_SOURCE.match(item["source"])
+            if not m:
+                raise ValueError("source names no PDF and pdf index: " + k)
+            where = (f"{HAND}: stat block read from the page image, "
+                     f"{_source_repair.relative(m[1])} pdf index {m[2]}")
+            store[k] = _source_repair.entry(rows[k]["full"], item["text"], where)
+            done.append(k)
+    _source_repair.save(NAME, store)
+    return done
 
 
 def build(export):
     rule_sources = _scripts("rule_sources")
     creatures, rules = {}, {}
     repairs = _source_repair.load(NAME)
+    hand_gaps.cache_clear()
     for row in rule_sources.exported(export):
         if row.get("fam") not in FAMILIES or not row.get("full"):
             continue
@@ -282,6 +380,8 @@ def build(export):
         path.write_text(json.dumps(table, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
                         encoding="utf8")
     tables.cache_clear()
+    creature_names.cache_clear()
+    _result.cache_clear()
     return len(creatures), len(rules)
 
 
@@ -327,6 +427,10 @@ def creature_record(name, book=None):
 
 def attack_label(attack):
     adds = attack["adds"]
+    if not attack["dice"]:
+        # Flat damage ("Damage: 2 hits"): dice 0, the points in adds.
+        text = f"{adds} point" + ("s" if adds != 1 else "")
+        return f"Attack ({text} {attack['type']})" if attack["type"] else f"Attack ({text})"
     text = f"{attack['dice']}d" + (f"{adds:+d}" if adds else "")
     return f"Attack ({text} {attack['type']})" if attack["type"] else f"Attack ({text})"
 
@@ -346,6 +450,8 @@ def creature_card(name, *, fused, book=None):
     for attack in e["attacks"]:
         effect = dict(op="profile", accuracy=accuracy, dice=f"{attack['dice']}d6",
                       bonus=attack["adds"])
+        if not attack["dice"]:
+            effect.update(dice=f"{attack['adds']}d1", bonus=0)  # flat points
         if attack["type"] in ENERGY_KIND:
             effect["damage_kind"] = ENERGY_KIND[attack["type"]]
         label = attack_label(attack)
@@ -358,6 +464,9 @@ def creature_card(name, *, fused, book=None):
                 omitted.append(note)
     if e["damage_from"] == "description":
         omitted.append("damage read from the description (the stat block prints none)")
+    hand = is_hand(e.get("repair"))
+    if hand and e.get("move") is None:
+        omitted.append("Speed (the block prints a dash: a vacuum dweller)")
     if e["reach"] and e["reach"].replace(" ", "") not in ("C", "1", "C,1"):
         omitted.append("reach " + e["reach"])
     if any(a["dice"] == 1 and a["adds"] < -2 for a in e["attacks"]):
@@ -371,7 +480,8 @@ def creature_card(name, *, fused, book=None):
         "name": card_name,
         "system": "35",
         "status": "GURPS 3e stat block conversion",
-        "source": f"{book_name} p. {e.get('page')} (Codex export sha256 {e['sha256']})",
+        "source": f"{book_name} p. {e.get('page')} (Codex export sha256 {e['sha256']})" + (
+            f"; {e['repair']['source']} (sha256 {e['repair']['sha256']})" if hand else ""),
         "scope": "GURPS 3e stat block: hit points, Dodge + PD, DR and printed damage; d20 "
         "values supplied by the caller; everything else is listed under omitted.",
         "reviewed": False,
@@ -395,6 +505,12 @@ def creature_card(name, *, fused, book=None):
                   "no parry (3e animal): hybrid defense is Dodge + PD",
                   "ranges printed in the block (ST 18-24) use the low end"],
     }
+    if hand:
+        card["notes"].append("the Codex text of this entry is damaged: the stat block was read by "
+                             "hand from the book's page (where the block prints * for Damage, the "
+                             "figure is the description's)")
+    if e["damage_from"].startswith(("thrust", "swing")):
+        card["notes"].append("damage by ST: " + e["damage_from"])
     return gcs_gurps.d20(card)
 
 
@@ -417,10 +533,13 @@ BOOK_TAGS = {"GURPS Bestiary (3e)": "b", "GURPS Fantasy Bestiary (3e)": "fb",
 def creature_names():
     """{fighter name: (creature name, book)} for every creature that converts.
     A name two books share goes to the first book in key order; the others get
-    the book tag before -g3 (leopard-g3, leopard-dino-g3)."""
+    the book tag before -g3 (aurochs-g3, aurochs-dino-g3). Creatures read by
+    hand from the page come after the rest, so a fighter name that already
+    stood for another book's creature keeps it (leopard-g3 is the Dinosaurs
+    leopard; the Bestiary's, read by hand later, is leopard-b-g3)."""
     creatures, _ = tables()
     out = {}
-    for k in sorted(creatures):
+    for k in sorted(creatures, key=lambda k: (is_hand(creatures[k].get("repair")), k)):
         if "gap" in creatures[k]:
             continue
         _, book, name = k.split("|", 2)
@@ -802,11 +921,18 @@ def main(argv=None):
     p.add_argument("--build", type=Path, metavar="EXPORT", help="regenerate the tables")
     p.add_argument("--repair", type=Path, metavar="EXPORT",
                    help="find Creature Table lines for damaged blocks (private store)")
+    p.add_argument("--hand", nargs="+", type=Path, metavar=("EXPORT", "FILE"),
+                   help="load hand-read stat blocks (staged JSON files) into the private store")
     p.add_argument("--verify", type=Path, metavar="EXPORT", help="check sha256 receipts")
     p.add_argument("--markdown", action="store_true")
     args = p.parse_args(argv)
     if args.repair:
         print(f"repaired {len(repair(args.repair))} (store {_source_repair.path(NAME)})")
+    if args.hand:
+        if len(args.hand) < 2:
+            p.error("--hand needs the export and at least one staged file")
+        done = hand_repairs(args.hand[0], args.hand[1:])
+        print(f"{len(done)} hand readings stored (store {_source_repair.path(NAME)})")
     if args.build:
         print("creatures %d, spells and items %d" % build(args.build))
     if args.verify:
