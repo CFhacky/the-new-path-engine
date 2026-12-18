@@ -18,7 +18,10 @@ def files(count, index):
 
 def main(argv):
     count, index = int(argv[0]), int(argv[1])
-    sys.path.insert(0, str(HERE))
+    # The repo root too, as "python -m unittest" from the root has it: a test
+    # file that imports "scripts...." at its top must load whichever shard it
+    # lands in (files change shard whenever one of them changes size).
+    sys.path[:0] = [str(HERE), str(HERE.parent)]
     loader = unittest.TestLoader()
     suite = unittest.TestSuite(loader.loadTestsFromName(p.stem) for p in files(count, index))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
