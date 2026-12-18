@@ -1400,7 +1400,7 @@ EXTRA = {
             "dr_bypass"},
     "restore": {"pool", "value"},
     # ABILITY_DAMAGE (Turn.ability_damage, Turn.ability_heal).
-    "ability_damage": {"ability", "value", "drain", "empower", "maximize"},
+    "ability_damage": {"ability", "value", "drain", "empower", "maximize", "living"},
     "ability_heal": {"ability", "value", "drain"},
     "profile": {
         "ability_terms",
@@ -4684,6 +4684,11 @@ class Turn:
             # that takes no ability damage still runs, and a branch that is
             # itself ability damage is tested here on its own score.
             why = loss_immunity(self.c[j], e["ability"], e.get("drain"))
+            if not why and e.get("living") and not living(self.c[j]):
+                # "living": only a living target (EXTRA_DICE's test: a card
+                # without a type is living); SRD wraith "Living creatures hit
+                # by a wraith's incorporeal touch attack ... Constitution drain".
+                why = "not living"
             if why:
                 event = dict(actor=i, target=j, effect="ability_damage", stat=e["ability"],
                              immune=why)

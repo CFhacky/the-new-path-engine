@@ -156,7 +156,10 @@ def d35e_sheet(pack, name):
     speed = d35e_import.creatures(pack)[d35e_import.rule_key(name)]["data"]["attributes"]["speed"]
     land = int((speed.get("land") or {}).get("total") or 0)
     notes = ["no hybrid parry (3.5 creature: AC only)"]
-    notes += [f"left out: {item}" for item in report["card"].get("omitted", [])]
+    # A nonability ("no Con score") is the creature's own stat block, applied
+    # by the engine (abilities, ability-score state), not something left out.
+    notes += [item.replace(" (nonability)", "") if item.endswith("(nonability)") else f"left out: {item}"
+              for item in report["card"].get("omitted", [])]
     return report, dict(speed=land or 30), notes
 
 

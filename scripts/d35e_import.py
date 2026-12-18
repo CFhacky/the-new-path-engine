@@ -1759,6 +1759,9 @@ def creature_card(name, *, defense, pack_name="bestiary"):
     kind, why = creature_type(data)
     if kind:
         card["type"] = kind
+        if "elf" in kind["subtypes"]:
+            # Monster Manual ghoul: "Elves have immunity to this paralysis."
+            card.setdefault("effect_immunities", []).append("ghoul_paralysis")
     else:
         gaps[why] += 1
         card["omitted"].append(why)
@@ -1792,13 +1795,16 @@ def creature_card(name, *, defense, pack_name="bestiary"):
                 dc = 10 + int((attrs.get("hd") or {}).get("total") or 0) // 2 + _mod(data, "cha")
             rider = dict(op="mod", target="other", stat="skip", value=1, turns=turns,
                          save="fort", dc=dc)
+            if "lves have immunity" in text:
+                # "Elves have immunity to this paralysis": a condition an elf
+                # card lists under effect_immunities (creature_card gives it
+                # to every card of the elf subtype).
+                rider["condition"] = "ghoul_paralysis"
             for rule in abilities.values():
                 for e in rule["effects"]:
                     if e.get("op") == "profile" and e.get("power_category") == "natural" \
                             and not e.get("ranged"):
                         e.setdefault("on_hit", []).append(dict(rider))
-            if "lves have immunity" in text:
-                omitted.append("Paralysis: elves' immunity is not applied")
     # Ability drain or damage on a hit (wraith, spectre, shadow...): "Living
     # creatures hit by a wraith's incorporeal touch attack must succeed on a
     # DC 14 Fortitude save or take 1d6 points of Constitution drain ... the
@@ -1815,6 +1821,9 @@ def creature_card(name, *, defense, pack_name="bestiary"):
             continue
         subs = [dict(op="ability_damage", target="other", ability=scores[m[5].lower()], value=m[4],
                      drain=m[6] == "drain", save="fort", dc=int(m[3]))]
+        if "Living creatures" in text:
+            # "Living": not undead or constructs (Monster Manual glossary).
+            subs[0]["living"] = True
         gain = re.search(r"gains (\d+) temporary hit points", text)
         if gain:
             subs.append(dict(op="mod", target="self", stat="temp_hp", value=int(gain[1]), turns=600,
@@ -1824,8 +1833,6 @@ def creature_card(name, *, defense, pack_name="bestiary"):
                 if e.get("op") == "profile" and (m[2].casefold() in label.casefold()
                                                  or rule.get("full_round")):
                     e.setdefault("on_hit", []).extend(dict(x) for x in subs)
-        if text.lstrip().startswith("Living") or "Living creatures" in text:
-            omitted.append(item["name"] + ": applies to living creatures only (not tested)")
     # Smite Evil / Smite Good (Monster Manual, celestial and fiendish
     # templates): once a day one normal melee attack deals extra damage equal
     # to the creature's Hit Dice (at most +20) against a foe of that alignment.
