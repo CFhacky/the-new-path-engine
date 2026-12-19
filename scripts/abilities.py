@@ -1497,6 +1497,7 @@ EXTRA = {
         "aligned_dice",
         "extra_dice",
         "toxic",
+        "power_field",
         "ray_cl",
         "drain_temp_hp",
         "damage_kind",
@@ -2646,6 +2647,9 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
             validate_extra_dice(e)
         if "toxic" in e:
             validate_toxic(e)
+        if "power_field" in e:
+            # POWER_FIELD: the weapon has the 40K Power Field quality.
+            require(e["power_field"] is True and not e.get("ranged"), "power_field is a melee flag")
         if "armor_divisor" in e:
             d = e["armor_divisor"]
             require((type(d) is int and d in ARMOR_DIVISORS and d > 1)
@@ -3616,6 +3620,7 @@ def validate(report):
         if value != "immune":
             integer(value, 0)
     require(c.get("enclosed_armour", True) is True, "enclosed_armour is true or absent")
+    require(c.get("power_field_parry", True) is True, "power_field_parry is true or absent")
     half_damage = c.get("half_damage", [])
     require(isinstance(half_damage, list) and all(kind in RESIST_ENERGIES for kind in half_damage)
             and len(half_damage) == len(set(half_damage)), "invalid half-damage energy types")
@@ -4263,6 +4268,9 @@ class Turn:
         u = self.u[i]
         a = self.rules[i][name]
         w = a["time"]
+        if name in u.get("wrecked", []):
+            # POWER_FIELD: a parry with a power weapon destroyed it.
+            return self.reject("weapon destroyed")
         blocker = self.power_blocker(i, a)
         if blocker:
             return self.reject(blocker)
@@ -4661,6 +4669,8 @@ class Turn:
         if not self.begin_effects(i, name):
             return True
         self.depth += 1
+        # The rule whose effects run (POWER_FIELD names the weapon it wrecks).
+        firing, self.firing = getattr(self, "firing", None), name
         for e in a["effects"]:
             if self.done() or self.disabled(i):
                 break
@@ -4679,6 +4689,7 @@ class Turn:
                 if boon:
                     e = dict(e, _boon_rider=boon)
             self.effect(i, dict(e, _spent_slot=True) if "opening" in a else e)
+        self.firing = firing
         if a.get("fatigue"):
             u["fatigue"] = u.get("fatigue", 0) + a["fatigue"]
         self.depth -= 1
@@ -5342,6 +5353,23 @@ class Turn:
         keep += self.u[j].pop("dots", [])
         if keep:
             self.u[j]["dots"] = keep
+
+    def power_field(self, j, i, e):
+        """POWER_FIELD (DEATHWATCH core p. 145): j parried i's melee attack
+        with a Power Field weapon (card ``power_field_parry``); unless i's
+        weapon has the quality too or is a natural weapon (``power_category``
+        natural or unarmed), a d100 of 75 or less destroys it: i cannot use
+        that ability again this fight."""
+        weapon = getattr(self, "firing", None)
+        if (weapon is None or e.get("power_field") or e.get("ranged")
+                or e.get("power_category") in ("natural", "unarmed")
+                or weapon in self.u[i].get("wrecked", [])):
+            return
+        roll = self.die(100)
+        destroyed = roll <= 75
+        self.events.append(dict(actor=j, target=i, power_field=weapon, roll=roll, destroyed=destroyed))
+        if destroyed:
+            self.u[i].setdefault("wrecked", []).append(weapon)
 
     def on_fire(self, j):
         """ON_FIRE (DEATHWATCH core p. 260), after the round's fire damage: a
@@ -6424,6 +6452,8 @@ class Turn:
             if event.get("defense_rolled") and "casting" in self.u[j]:
                 self.u[j]["casting"]["distracted"] = True
             self.struck(i, j, event, e)
+            if event.get("defended") and event.get("active_defense") == "Parry" and c.get("power_field_parry"):
+                self.power_field(j, i, e)
             displaced = boon_hit == "push_5" and self.weapon_boon_contact(i, j, e)
             if self.adaptive(j):
                 u["incoming"] = u.get("incoming", 0) + 1

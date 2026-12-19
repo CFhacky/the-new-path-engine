@@ -456,6 +456,11 @@ def line(trace, entry, bound=None):
         return f"{name(trace, e['actor'])} → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
     if "retest_ended" in e and e.get("reason") == "lost sight":
         return f"{name(trace, e['actor'])} loses sight of the mutant and clears Unsettling"
+    if "power_field" in e and "roll" in e:
+        # abilities POWER_FIELD: a parry with a power weapon.
+        verdict = "destroys" if e["destroyed"] else "spares"
+        return (f"{name(trace, e['actor'])}'s power field {verdict} {name(trace, e['target'])}'s "
+                f"{e['power_field']} (d100 {e['roll']} vs 75)")
     if e.get("on_fire"):
         # abilities ON_FIRE: a burning creature's round.
         bits = [f"Fatigue {e['fatigue']}"] if "fatigue" in e else []

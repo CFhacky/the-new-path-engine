@@ -153,6 +153,33 @@ class WeaponRules(unittest.TestCase):
         flames = [e for e in events if e.get("kind") == "flame"]
         self.assertTrue(flames and all(e["save"] == "ref" and e["dc"] == 15 for e in flames))
 
+    def test_a_power_field_parry_destroys_the_attackers_weapon_and_the_fight_goes_on(self):
+        walker, _ = fight.sheet("adeptus-astartes-dreadnought-40k", {})
+        self.assertTrue(walker["card"].get("power_field_parry"))
+        guard, _ = fight.sheet("hobgoblin", {})
+        guard["card"].update(hp=5000, max_hp=5000)
+        for seed in range(40):
+            actors = [dict(id="Guard", team="a", position=[0, 0, 0]),
+                      dict(id="Walker", team="b", position=[5, 0, 0])]
+            state = fight.r.start([guard, walker], actors, seed, scoped=True)
+            state.update(order=[0, 1])
+            events = []
+            for _ in range(12):
+                native = fight.kernel_bridge.default_step(copy.deepcopy(state), None)
+                self.assertEqual(native, fight.r.step(copy.deepcopy(state), None))
+                state, log = native
+                events += log["events"]
+                if state.get("winner") is not None:
+                    break
+            wrecked = [e for e in events if e.get("power_field") and e["destroyed"]]
+            if wrecked:
+                self.assertEqual(wrecked[0]["power_field"], "Longsword")
+                later = events[events.index(wrecked[0]) + 1:]
+                used = [e.get("ability") for e in later if e.get("actor") == 0 and "ability" in e]
+                self.assertNotIn("Longsword", used)
+                return
+        self.fail("no weapon destroyed in 40 seeds")
+
 
 if __name__ == "__main__":
     unittest.main()

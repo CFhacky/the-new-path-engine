@@ -101,6 +101,12 @@
    "reference": "abilities.validate_effect checks an energy packet's damaged list (DAMAGED: a non-empty list of effects on the opponent) when the sheet compiles (tests/test_40k_weapon_rules.py); the kernel refuses a list the reference never accepts."
   },
   {
+   "id": "power-field-flag",
+   "match": "^power\\ field\\ on\\ \\{name\\}$",
+   "scope": "input guard",
+   "reference": "abilities.validate_effect checks a profile's power_field flag (POWER_FIELD: true, melee only) when the sheet compiles (tests/test_40k_weapon_rules.py); the kernel refuses a flag the reference never accepts."
+  },
+  {
    "id": "toxic-record",
    "match": "^toxic\\ on\\ \\{name\\}$",
    "scope": "input guard",
