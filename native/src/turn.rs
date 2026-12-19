@@ -10315,9 +10315,13 @@ impl Turn {
                     self.event(json!({"location": table["location"], "severity": table["severity_d6"],
                                       "consequence": table["consequence"]}));
                 }
-                if value > 0 && !self.done() {
-                    for sub in e.get("damaged").and_then(Value::as_array).cloned().unwrap_or_default() {
-                        self.effect(i, &sub)?;
+                // abilities DAMAGED (Turn.done records the winner, so it
+                // is asked only when there are effects to follow).
+                if let Some(subs) = e.get("damaged").and_then(Value::as_array).cloned() {
+                    if value > 0 && !self.done() {
+                        for sub in subs {
+                            self.effect(i, &sub)?;
+                        }
                     }
                 }
             }
