@@ -29,6 +29,7 @@ Edit the individual chapters above. The master is assembled in filename order. G
 2. [Questions for Claude and the referee](BACKLOG.md)
 3. [Combat ledger and individual rolls](playtests/Road_Ledger.md)
 4. [All four playtests, records and replay commands](playtests/README.md)
+5. [Claude review: the guest order, the scar, Neme's two gifts and a rescue trial](CLAUDE_REVIEW.md)
 
 Run this from the project folder to assemble a local copy outside the source tree. The chapter files and playtest records in Git are sufficient for review without access to the Library.
 
