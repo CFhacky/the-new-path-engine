@@ -175,6 +175,16 @@ abilities.validate_effect checks an energy packet's damaged list (DAMAGED: a non
 | --- | --- | --- | --- |
 | `check_effects` | `damaged effects on {name}` | 1 | no |
 
+### power-field-flag
+
+Scope: **input guard**.
+
+abilities.validate_effect checks a profile's power_field flag (POWER_FIELD: true, melee only) when the sheet compiles (tests/test_40k_weapon_rules.py); the kernel refuses a flag the reference never accepts.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `power field on {name}` | 1 | no |
+
 ### toxic-record
 
 Scope: **input guard**.
@@ -979,9 +989,9 @@ A card whose deathblow names no ability with a melee profile strike (abilities D
 
 ## Totals
 
-Sites: 346.
+Sites: 347.
 
 - M2 explicit refusal: 16
-- input guard: 314
+- input guard: 315
 - per value: 5
 - reference failure: 11

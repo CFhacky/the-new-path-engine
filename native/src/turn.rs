@@ -252,6 +252,8 @@ const STATE_KEYS: [&str; 32] = [
 const CARD_KEYS: &[&str] = &[
     // abilities.Turn.on_fire: a vehicle or fully enclosed armour fights on.
     "enclosed_armour",
+    // abilities.Turn.power_field: the parrying weapon has Power Field.
+    "power_field_parry",
     // Read by the ported strike, saves, survival and tactics.
     "attributes", "classes", "warblade_features", "natural_limits", "dodge", "repeat", "resistance", "half_damage",
     "effect_immunities", "dex_denial_loss", "stunned_dex_loss", "fatigue_attack_ladder", "survival_pool",
@@ -301,6 +303,7 @@ const CARD_KEYS: &[&str] = &[
 ];
 const UNIT_KEYS: &[&str] = &[
     "fire_turn",
+    "wrecked",
     "weapon_boon",
     "permanent_hp_loss",
     "prone",
@@ -411,6 +414,7 @@ const PROFILE_KEYS: &[&str] = &[
     "critical",
     "multiplier",
     "power_category",
+    "power_field",
     "damage_kind",
     "cutting_wound",
     "ranged",
@@ -2447,6 +2451,8 @@ struct Turn {
     /// The move action was spent moving (roster.Turn.moved).
     moved: bool,
     charge_attack: Option<String>,
+    /// abilities.Turn.fire: the rule whose effects run (POWER_FIELD).
+    firing: Option<String>,
     /// The Tumble check under way for this move (roster `check`).
     tumbling: Tumbling,
     /// abilities.Turn.window: the open reaction window's facts.
@@ -3222,6 +3228,7 @@ impl Turn {
             declaration: None,
             moved: false,
             charge_attack: None,
+            firing: None,
         })
     }
 
@@ -3990,6 +3997,10 @@ impl Turn {
                 if !snare.as_i64().is_some_and(|n| (0..=10000).contains(&n)) {
                     return unsupported(format!("snare on {name}"));
                 }
+            }
+            // abilities POWER_FIELD: a melee flag.
+            if e.get("power_field").is_some_and(|v| v != &json!(true)) || (e.get("power_field").is_some() && e.get("ranged").is_some_and(truthy)) {
+                return unsupported(format!("power field on {name}"));
             }
             // abilities.validate_toxic (TOXIC).
             if let Some(t) = e.get("toxic") {
@@ -8159,6 +8170,10 @@ impl Turn {
             }
         }
         // abilities.Turn.eligible, in the reference order.
+        if self.s["units"][k]["wrecked"].as_array().is_some_and(|l| l.contains(&json!(name))) {
+            // POWER_FIELD: a parry with a power weapon destroyed it.
+            return no("weapon destroyed");
+        }
         let flag = |key: &str| rule.get(key).is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false)));
         let wflag = |t: &Turn, key: &str| t.window.get(key).is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false)));
         let crippled = self.nat(k, "crippled").clone();
@@ -8932,6 +8947,8 @@ impl Turn {
         self.depth += 1;
         let forms = rule.get("forms").and_then(Value::as_array).cloned();
         let selected = self.selected_purge_group(k, &name);
+        // abilities.Turn.fire: the rule whose effects run (POWER_FIELD).
+        let firing = self.firing.replace(name.clone());
         for mut e in rule["effects"].as_array().cloned().unwrap_or_default() {
             if self.done() || self.disabled(k) {
                 break;
@@ -8963,6 +8980,7 @@ impl Turn {
                 self.effect(k, &e)?;
             }
         }
+        self.firing = firing;
         if let Some(n) = rule.get("fatigue").and_then(Value::as_i64).filter(|n| *n != 0) {
             let f = self.s["units"][k]["fatigue"].as_i64().unwrap_or(0);
             self.s["units"][k]["fatigue"] = json!(f + n);
@@ -9629,6 +9647,29 @@ impl Turn {
             }
         }
         self.event(event);
+        Ok(())
+    }
+
+    /// abilities.Turn.power_field (POWER_FIELD): j's power weapon parried
+    /// i's melee attack; 75% destroys a weapon without the quality.
+    fn power_field(&mut self, j: usize, i: usize, e: &Value) -> R<()> {
+        let Some(weapon) = self.firing.clone() else {
+            return Ok(());
+        };
+        let wrecked = self.s["units"][i]["wrecked"].as_array().is_some_and(|l| l.contains(&json!(weapon)));
+        if truthy(&e["power_field"]) || truthy(&e["ranged"])
+            || matches!(e["power_category"].as_str(), Some("natural" | "unarmed")) || wrecked
+        {
+            return Ok(());
+        }
+        let roll = self.die(100)?;
+        let destroyed = roll <= 75;
+        self.event(json!({"actor": j, "target": i, "power_field": weapon, "roll": roll, "destroyed": destroyed}));
+        if destroyed {
+            let unit = self.s["units"][i].as_object_mut().expect("validated unit");
+            let list = unit.entry("wrecked").or_insert_with(|| json!([]));
+            list.as_array_mut().expect("wrecked list").push(json!(weapon));
+        }
         Ok(())
     }
 
@@ -12469,6 +12510,11 @@ impl Turn {
             }
         }
         self.struck(i, j, &x, e);
+        if x.get("defended") == Some(&json!(true)) && x.get("active_defense") == Some(&json!("Parry"))
+            && self.sheets[j]["card"]["power_field_parry"] == json!(true)
+        {
+            self.power_field(j, i, e)?;
+        }
         let displaced = boon_hit == Some("push_5") && self.thunder_boon_contact(i, j, e)?;
         if self.adaptive[j] {
             let incoming = self.s["units"][j].get("incoming").and_then(Value::as_i64).unwrap_or(0);

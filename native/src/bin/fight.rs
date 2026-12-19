@@ -1696,6 +1696,17 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             text(e, "value")
         ));
     }
+    if has("power_field") && has("roll") {
+        // combat_log.line: abilities POWER_FIELD, a parry with a power weapon.
+        let verdict = if truthy(get("destroyed")) { "destroys" } else { "spares" };
+        return Some(format!(
+            "{}'s power field {verdict} {}'s {} (d100 {} vs 75)",
+            name(ids, get("actor")),
+            name(ids, get("target")),
+            text(e, "power_field"),
+            text(e, "roll")
+        ));
+    }
     if truthy(get("on_fire")) {
         // combat_log.line: abilities ON_FIRE, a burning creature's round.
         let mut bits = Vec::new();

@@ -216,7 +216,11 @@ class Cards(unittest.TestCase):
         # seismic hammer it strikes with first.
         ironclad, _ = c.vehicle_card(c.vehicle_profiles()["ironclad dreadnought"])
         self.assertEqual(next(iter(ironclad["abilities"])), "Seismic hammer")
-        self.assertIn("Dreadnought Close Combat Weapon: power field not applied", ironclad["omitted"])
+        # Power Field (abilities POWER_FIELD): the weapon carries the flag,
+        # and the card parries with a power weapon.
+        self.assertTrue(ironclad["abilities"]["Dreadnought Close Combat Weapon"]["effects"][0]["power_field"])
+        self.assertTrue(ironclad["power_field_parry"])
+        self.assertFalse(any("power field" in o for o in ironclad["omitted"]))
         self.assertNotIn("Seismic hammer: unwieldy not applied", ironclad["omitted"])
         furioso, _ = c.vehicle_card(c.vehicle_profiles()["furioso dreadnought"])
         self.assertEqual(furioso["abilities"]["Bloodfists"]["effects"][0]["offsets"], [-2, -2])

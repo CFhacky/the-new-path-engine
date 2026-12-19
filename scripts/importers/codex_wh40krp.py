@@ -129,7 +129,7 @@ APPLIED_QUALITIES = {"primitive"}
 # Qualities a stat-block weapon carries into its card (creature_card,
 # weapon_terms): Tearing as dropped dice, Twin-linked and Storm as extra hits
 # (abilities EXTRA_HITS), Unwieldy as a weapon the creature cannot parry with.
-CARD_QUALITIES = {"tearing", "twin linked", "storm", "unwieldy", "toxic"}
+CARD_QUALITIES = {"tearing", "twin linked", "storm", "unwieldy", "toxic", "power field"}
 # DEATHWATCH core p. 142, Blast (X): "anyone within the weapon's blast radius
 # in metres ... is also hit". In a one-on-one fight the one foe is the only
 # creature in the blast: the hit is an ordinary hit, said on the card.
@@ -137,6 +137,10 @@ DUEL_QUALITIES = {"blast": "Blast: in a one-on-one fight only the target stands 
                            "a hit is one ordinary hit"}
 # DEATHWATCH core p. 148: "Astartes melta weapons deal an extra 1d10 Damage to
 # targets at Short Range or closer" (Short Range: half the weapon's range).
+# Claws, teeth, talons and the like: Natural Weapons, which a Power Field
+# parry cannot destroy (DEATHWATCH core p. 145).
+NATURAL_WEAPON = re.compile(r"\b(?:claws?|talons?|teeth|tooth|bites?|fangs?|jaws?|maws?|horns?|tails?|"
+                            r"tentacles?|mandibles?|pincers?|stingers?|tusks?|hooves|beaks?)\b", re.I)
 MELTA_NAME = re.compile(r"\bastartes\b.*\bmelta|\bmulti-melta\b|\bmeltagun\b", re.I)
 # DEATHWATCH core: Twin-linked +20 to hit; a Semi-Auto Burst +10 and an
 # extra hit every two Degrees of Success, a Full Auto Burst +20 and one every
@@ -485,6 +489,11 @@ def creature_card(entry):
             qualities.remove("primitive")
             omitted.append(f"{label}: Primitive (X) damage die cap not applied")
         _armour_terms(effect, w.get("pen") or 0, qualities)
+        if not ranged and "power field" in qualities:
+            effect["power_field"] = True
+        elif not ranged and NATURAL_WEAPON.search(w["name"]):
+            # A Natural Weapon is immune to Power Field (abilities POWER_FIELD).
+            effect["power_category"] = "natural"
         if "toxic" in qualities:
             effect["toxic"] = dict(per_point=-5, scale=idioms.DAMAGE_SCALE,
                                    value=idioms.damage(1, 10, 0)[0])
@@ -548,6 +557,7 @@ def creature_card(entry):
     if ch.get("ag") is not None:
         dodge = ch["ag"] + s["dodge"] if s.get("dodge") is not None else ch["ag"] // 2
     parry = None
+    card_power_field = False
     # The creature parries with its first (strongest) melee weapon that is
     # not Unwieldy ("Unwieldy weapons cannot be used to Parry").
     first = next((k for k, r in abilities.items()
@@ -555,6 +565,9 @@ def creature_card(entry):
                   and k not in unwieldy), None)
     if has_melee and ch.get("ws") is not None and first is not None:
         parry = ch["ws"] + (s.get("parry") or 0)
+        if abilities[first]["effects"][0].get("power_field"):
+            # Power Field: a parry with it may destroy the attacker's weapon.
+            card_power_field = True
         if weapon_parry.get(first):
             parry += weapon_parry[first]
             omitted.append(f"{first}: {weapon_parry[first]:+d} on the Parry test "
@@ -606,6 +619,8 @@ def creature_card(entry):
             f"{k.upper()} {v if v is not None else '-'}" for k, v in ch.items())
             + f", Wounds {s['wounds']}, AP {ap}, TB {tb}", *stated],
     }
+    if card_power_field:
+        card["power_field_parry"] = True
     if s.get("enclosed_armour"):
         # Fully enclosed armour: a burning wearer passes the Willpower test
         # (DEATHWATCH core p. 260; abilities ON_FIRE).
