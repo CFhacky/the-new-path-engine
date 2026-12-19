@@ -741,6 +741,29 @@ def card_talents(card, entry, ch):
         elif kind == "disarm":
             rule, _ = compile_entry("wh40krp_talent", name, tbook)
             card["abilities"][name] = rule
+        elif kind in ("melee follow-up", "parry counter"):
+            # Owner ruling 2026-12-19 (a): Furious Assault is one free extra
+            # melee attack after a melee hit, Counter Attack one after a
+            # Parry, each once a round. The strike is the creature's first
+            # melee weapon, whole (Pen, qualities, damage type), at the
+            # talent's accuracy change.
+            weapon = next((r["effects"][0] for r in card["abilities"].values()
+                           if r["time"] == "main" and len(r["effects"]) == 1
+                           and r["effects"][0]["op"] == "profile"
+                           and not r["effects"][0].get("ranged")), None)
+            if weapon is None:
+                left.append(talent)
+                continue
+            rule, _ = compile_entry("wh40krp_talent", name, tbook, accuracy=weapon["accuracy"],
+                                    dice=weapon["dice"], bonus=weapon["bonus"])
+            strike = copy.deepcopy(weapon)
+            strike.pop("offsets", None)
+            strike["accuracy"] = rule["effects"][0]["accuracy"]
+            rule = dict(rule, effects=[strike])
+            card["abilities"][name] = rule
+            pool = next(iter(rule["cost"]))
+            card["pools"] = dict(card.get("pools") or {}, **{pool: {"max": 1, "reset": "round"}})
+            card["omitted"] += list(row.get("omitted", []))
         elif row["rule"]["time"] == "initial" and set(params) <= {"kind", "sense", "skill"}:
             choices = [x for x in re.split(r",\s*", choice) if x] if params else [None]
             if params and not choices:

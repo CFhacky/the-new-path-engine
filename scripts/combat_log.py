@@ -340,7 +340,7 @@ def faces(dice):
 
 WINDOWS = {
     "main": "main action", "swift": "swift action", "before": "reaction to an attack roll",
-    "miss": "reaction to a miss", "hurt": "reaction to being hurt",
+    "miss": "reaction to a miss", "hurt": "reaction to being hurt", "hit": "after a hit",
     "opponent_end": "at the opponent's turn end", "save": "on a save", "targeted": "when targeted",
 }
 

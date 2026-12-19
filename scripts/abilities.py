@@ -37,6 +37,9 @@ TIMES = {
     "before",
     "miss",
     "hurt",
+    # FOLLOW_UP (40K Furious Assault, owner ruling 2026-12-19 (a)): the
+    # attacker's own window after one of its melee hits; its rules are free.
+    "hit",
     "end",
     "save",
 }
@@ -3447,6 +3450,8 @@ def validate(report):
                 )
             integer(spec.get("fatigue", 0), 0)
             require(spec["time"] in TIMES, "invalid window")
+            require(spec["time"] != "hit" or spec.get("free") is True,
+                    "a follow-up after a hit is free")
             if "melee_trigger" in spec:
                 require(
                     type(spec["melee_trigger"]) is bool or spec["melee_trigger"] == "any_reach",
@@ -3502,7 +3507,8 @@ def validate(report):
                 integer(o["after_rounds"], 0)
             require(
                 spec.get("when", "always")
-                in ("always", "injured", "critical_hp", "spent", "would_hit", "first_turn"),
+                in ("always", "injured", "critical_hp", "spent", "would_hit", "first_turn",
+                    "parried"),
                 "unknown condition",
             )
             integer(spec.get("cooldown", 0), 0)
@@ -4529,6 +4535,9 @@ class Turn:
             return self.reject("nothing spent")
         if when == "would_hit" and not self.window.get("would_hit"):
             return self.reject("no incoming hit")
+        if when == "parried" and not self.window.get("parried"):
+            # 40K Counter Attack: the attack missed because it was Parried.
+            return self.reject("not parried")
         if (not self.window.get("manual") and a["effects"]
                 and all(e["op"] == "ability_heal" for e in a["effects"])
                 and not any(heals_loss(e, u["mods"]) for e in a["effects"]
@@ -6915,10 +6924,16 @@ class Turn:
                 old_window = self.window
                 self.window = {"melee_contact": not e.get("ranged")}
                 self.fire(j, "hurt")
+                if not e.get("ranged") and not self.done() and not self.disabled(i):
+                    # FOLLOW_UP: the attacker's own window after its melee hit.
+                    self.window = {"melee_contact": True}
+                    self.fire(i, "hit")
                 self.window = old_window
             elif not event["hit_chassis"]:
                 old_window = self.window
-                self.window = {"melee_contact": not e.get("ranged")}
+                self.window = {"melee_contact": not e.get("ranged"),
+                               "parried": event.get("active_defense") == "Parry"
+                               and bool(event.get("defended"))}
                 self.fire(j, "miss")
                 self.window = old_window
                 if reply and not self.disabled(j) and not self.done():
