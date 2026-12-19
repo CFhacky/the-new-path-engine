@@ -759,7 +759,12 @@ class KernelParity(unittest.TestCase):
             rule, _ = c.compile_entry(family, name, book, **params)
             report = self.compiled(sheet_with(rule, name))
             with self.subTest(row=entry["label"]):
-                if rule["time"] == "initial":
+                if rule["time"] in ("hit", "parried"):
+                    # A free follow-up (Furious Assault, Counter Attack)
+                    # waits in its window: the turn is the longsword's, and
+                    # the follow-up fires after a hit or a Parry.
+                    self.assertTrue(self.turn(report, {"main": "Longsword"})["events"])
+                elif rule["time"] == "initial":
                     # A passive talent applies at the start of the fight and
                     # is never fired: both engines take the same plain turn
                     # with it in force.

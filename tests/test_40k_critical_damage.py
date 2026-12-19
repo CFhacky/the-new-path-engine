@@ -98,3 +98,32 @@ class KernelParity(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReactionTalents(unittest.TestCase):
+    """Owner ruling 2026-12-19 (a): Furious Assault is a free extra melee
+    attack after a hit, Counter Attack one after a Parry, each once a round."""
+
+    def lines(self, a, b, seed):
+        return run(["--python", a, b, "--seed", str(seed)]).splitlines()
+
+    def test_furious_assault_once_a_round(self):
+        seen = 0
+        for seed in range(1, 6):
+            rounds = [l.split(",")[0] for l in self.lines("ork-boy-40k", "space-marine-40k", seed)
+                      if "uses Furious Assault (after a hit" in l]
+            self.assertEqual(len(rounds), len(set(rounds)))
+            seen += len(rounds)
+        self.assertGreater(seen, 0)
+
+    def test_counter_attack_after_parry(self):
+        seen = 0
+        for seed in range(1, 9):
+            lines = self.lines("necron-lord-40k", "ork-boy-40k", seed)
+            for k, l in enumerate(lines):
+                if "uses Counter Attack (after a Parry" in l:
+                    parry = next(x for x in reversed(lines[:k]) if " → " in x)
+                    self.assertIn("Parry", parry)
+                    self.assertIn("defended", parry)
+                    seen += 1
+        self.assertGreater(seen, 0)

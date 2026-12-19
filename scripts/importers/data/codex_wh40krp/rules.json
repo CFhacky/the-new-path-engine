@@ -2960,7 +2960,28 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Counter Attack": {
   "sha256": "1869399a76e9025d400372ddfe0bf65cc4f64ef8b19da66e82d7ca2156f4ac7d",
-  "gap": "needs ruling: Counter Attack is keyed to the 40K Parry Reaction (one per Round). The hybrid lets a creature Parry every attack with a repeat penalty, so the owner must rule whether it triggers on every successful Parry or once per Round. Once ruled, it needs a primitive: a single attack at -4 accuracy with the parrying weapon against the attacker after a successful Parry (the engine already records event 'active_defense' == 'Parry'), never with extra attacks or offsets."
+  "rule": {
+   "time": "parried",
+   "free": true,
+   "melee_trigger": true,
+   "cost": {
+    "counter_attack": 1
+   },
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "={accuracy-4}",
+     "dice": "$dice",
+     "bonus": "$bonus"
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "dice",
+   "bonus"
+  ],
+  "kind": "parry counter"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Crack Shot": {
   "sha256": "e0d3bbe4c9469057abeb2d30a859e7fe06138575de10065988e3be31a3977878",
@@ -3001,7 +3022,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Deflect Shot": {
   "sha256": "edc79ad29103ff8b7e3c3c377338ea721b6ec69778057842e34e67ab917c26f5",
-  "gap": "needs primitive: Armour Points that apply only against ranged hits from Primitive or Thrown profiles (+WS Bonus on all locations, only while a melee weapon is readied); a dr modifier applies to every attack"
+  "gap": "needs primitive: DR equal to the WS Bonus against Primitive or Thrown ranged hits while holding a melee weapon (OW core, BC core)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Demagogue": {
   "sha256": "b8da7190faeb112a01ea7c14d19b4b4ac44c6a18e17e100b6a42736bf68b218d",
@@ -3114,7 +3135,31 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Furious Assault": {
   "sha256": "b02980403c947bdb611df6d1605886e7a8ca034df20e73218a0d25690c2615cd",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "rule": {
+   "time": "hit",
+   "free": true,
+   "melee_trigger": true,
+   "cost": {
+    "furious_assault": 1
+   },
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "$dice",
+     "bonus": "$bonus"
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "dice",
+   "bonus"
+  ],
+  "kind": "melee follow-up",
+  "omitted": [
+   "the All Out Attack condition (owner ruling 2026-12-19 (a): after any melee hit)"
+  ]
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Greater Minion of Chaos": {
   "sha256": "f769b09d15afa2e1c60454aeeb4fb983864e319f643779149bfb1dc377ebc7b1",
@@ -3462,7 +3507,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Step Aside": {
   "sha256": "418b2f2142067336e79c76c552ec71309914edbf9b87ee5b1f9b29fd5332b35f",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "no combat effect: an extra Dodge or Parry Reaction; the hybrid's GURPS defenses already allow one against every attack (owner ruling 2026-12-19 (a))"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Storm of Iron": {
   "sha256": "0e1c5be7b5e98dabe016e302ddda2a099789d869168b767a559385fcacb91eee",
@@ -3828,7 +3873,28 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Counter-attack": {
   "sha256": "f3e0ff32b66624905e4423e4bf25b8c7e00bc165ef15a55f13429aeef0a63891",
-  "gap": "needs primitive: 40K reaction economy (a free attack at -20 after a successful Parry)"
+  "rule": {
+   "time": "parried",
+   "free": true,
+   "melee_trigger": true,
+   "cost": {
+    "counter_attack": 1
+   },
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "={accuracy-4}",
+     "dice": "$dice",
+     "bonus": "$bonus"
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "dice",
+   "bonus"
+  ],
+  "kind": "parry counter"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Crack Shot": {
   "sha256": "37a2610d2eec3f6f38fa28c4dcf19d6929b008c47f2818f4c3d79caeae98a4dc",
@@ -3872,7 +3938,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Deflect Shot": {
   "sha256": "570084e98551cf3a54e79147d24094a49bae964d202c8b8c2953f494e04da309",
-  "gap": "needs ruling: the whole effect is a Reaction-paid Parry against Primitive or Thrown ranged attacks. Under the hybrid's GURPS active defences, should this creature be allowed to Parry those ranged attacks? (The engine's deflect trigger is the 3.5e Deflect Arrows free-hand gate and wh40krp profiles never set deflectable, so a primitive is still needed after the ruling)"
+  "gap": "needs primitive: Parry against ranged attacks from Primitive or Thrown weapons (DH core, DW core)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Die Hard": {
   "sha256": "8a2e5258b7daf5b694f33bff31a12ad8e642f3ef26d2350e942adc40c3db678f",
@@ -4012,7 +4078,31 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Furious Assault": {
   "sha256": "096d1349747b582964ea6a7bd1fe38b2c5c0addbadc3405db89887b8ee22f50f",
-  "gap": "needs primitive: an extra melee attack by Reaction after a hit"
+  "rule": {
+   "time": "hit",
+   "free": true,
+   "melee_trigger": true,
+   "cost": {
+    "furious_assault": 1
+   },
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "$dice",
+     "bonus": "$bonus"
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "dice",
+   "bonus"
+  ],
+  "kind": "melee follow-up",
+  "omitted": [
+   "the All Out Attack condition (owner ruling 2026-12-19 (a): after any melee hit)"
+  ]
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Good Reputation": {
   "sha256": "c2511a22c8f4b57b818b26064cd75ca966657ecda2061212751b4ebe9dfc3518",
@@ -4398,7 +4488,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Step Aside": {
   "sha256": "a581b811d088109ee6483545bcec4be5ca93a418971cbc5ce685e942b800a10b",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "no combat effect: an extra Dodge or Parry Reaction; the hybrid's GURPS defenses already allow one against every attack (owner ruling 2026-12-19 (a))"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Street Fighting": {
   "sha256": "b51d21966fe624d48c0c15f1d6af40ab59a4cb71d080783e29bf08876728c9fc",
@@ -4502,7 +4592,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Wall of Steel": {
   "sha256": "7271c0051f9776f4c03089bfacbbcbe251fef1bfd919580a8f721bb1a49f378d",
-  "gap": "needs ruling: the whole effect is a second Reaction usable only to Parry; the hybrid's GURPS defenses already allow a Parry against every attack (with the repeat penalty), so the owner must rule whether it becomes, e.g., no repeat-Parry penalty on the second Parry each turn"
+  "gap": "no combat effect: an extra Dodge or Parry Reaction; the hybrid's GURPS defenses already allow one against every attack (owner ruling 2026-12-19 (a))"
  },
  "wh40krp_talent|Dark Heresy: Ascension|Ascended Psychic Power": {
   "sha256": "745dae856d6c83fc708e6ba7303b21e5650a0a38dabf9e93a2ae85d4880c0b23",
@@ -5259,7 +5349,28 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Counter Attack": {
   "sha256": "5b07b6b83707c763ad4cc5dc0f8a805cdfc2c20c358a75f8cc9db5a2f06018c5",
-  "gap": "needs ruling: Counter Attack is keyed to the 40K Parry Reaction (one per Round). The hybrid lets a creature Parry every attack with a repeat penalty, so the owner must rule whether it triggers on every successful Parry or once per Round. Once ruled, it needs a primitive: a single attack at -4 accuracy with the parrying weapon against the attacker after a successful Parry."
+  "rule": {
+   "time": "parried",
+   "free": true,
+   "melee_trigger": true,
+   "cost": {
+    "counter_attack": 1
+   },
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "={accuracy-4}",
+     "dice": "$dice",
+     "bonus": "$bonus"
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "dice",
+   "bonus"
+  ],
+  "kind": "parry counter"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Crack Shot": {
   "sha256": "c70ccef39512bb26d5bfa81aaa218d755d7939605bef114c46eea2c994453f92",
@@ -5303,7 +5414,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Deflect Shot": {
   "sha256": "87e5e8f8a0be885f31adecac722b2cb547c2850fa4556d8eeb9fd096d1129c4d",
-  "gap": "needs ruling: the whole effect is a Reaction-paid Parry against primitive or thrown ranged attacks; the hybrid's GURPS defences need a ruling on whether this allows Parrying those attacks"
+  "gap": "needs primitive: Parry against ranged attacks from Primitive or Thrown weapons (DH core, DW core)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Die Hard": {
   "sha256": "c6e5730ea7a0e70504d6ef4ef38e07a162aa1128b5c73096cab15ec65a099aca",
@@ -5412,7 +5523,31 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Furious Assault": {
   "sha256": "8df21521c8ce0a2f2e4de1061173a40f3c5a70c7e76f9e756419db1fc8c52140",
-  "gap": "needs primitive: an extra melee attack by Reaction after a hit"
+  "rule": {
+   "time": "hit",
+   "free": true,
+   "melee_trigger": true,
+   "cost": {
+    "furious_assault": 1
+   },
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "$dice",
+     "bonus": "$bonus"
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "dice",
+   "bonus"
+  ],
+  "kind": "melee follow-up",
+  "omitted": [
+   "the All Out Attack condition (owner ruling 2026-12-19 (a): after any melee hit)"
+  ]
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Good Reputation": {
   "sha256": "1e12969cbe4133f9431ad2df9f01e106c7adadafa61adb8ae658118260aa0ff5",
@@ -5834,7 +5969,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Step Aside": {
   "sha256": "d594359f9bbc4919c89fd916e5b654d7c966828d5d0cecc5364ba6d4382a6ebe",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "no combat effect: an extra Dodge or Parry Reaction; the hybrid's GURPS defenses already allow one against every attack (owner ruling 2026-12-19 (a))"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Storm of Iron": {
   "sha256": "4d843e997b12559ccfbf73d9f38501f56c2f5e1c928f7da0b3eb1680d1bca0cc",
@@ -6000,7 +6135,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Wall of Steel": {
   "sha256": "81f58355175d9f879e5d6b8443cafffdefba25eea61b21ffe168c8a7664f1972",
-  "gap": "needs ruling: the whole effect is a second Reaction usable only to Parry; the hybrid's GURPS defenses already allow a Parry against every attack (with the repeat penalty), so the owner must rule what it becomes"
+  "gap": "no combat effect: an extra Dodge or Parry Reaction; the hybrid's GURPS defenses already allow one against every attack (owner ruling 2026-12-19 (a))"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Warp Affinity": {
   "sha256": "794066094a78ac1fcbdd89b6ec072bfef2be55fb1a27a9161ec69980b24c55cb",
@@ -6243,7 +6378,28 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Counter Attack": {
   "sha256": "ca4fbc7080c0e08fb2bb1e4484da41249d625bd607b490c49e8310cad90c731a",
-  "gap": "needs ruling: Counter Attack is keyed to the 40K Parry Reaction. OW caps it at once per Turn, which fits the hybrid's unlimited Parries, but whether 'Turn' means once per Round of the hybrid is a ruling. Once ruled, it needs a primitive: one attack per Round at -4 accuracy with the parrying weapon against the attacker after a successful Parry, never with extra attacks or offsets."
+  "rule": {
+   "time": "parried",
+   "free": true,
+   "melee_trigger": true,
+   "cost": {
+    "counter_attack": 1
+   },
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "={accuracy-4}",
+     "dice": "$dice",
+     "bonus": "$bonus"
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "dice",
+   "bonus"
+  ],
+  "kind": "parry counter"
  },
  "wh40krp_talent|Only War Core Rulebook|Crack Shot": {
   "sha256": "80246eb8f271ef1ed45a3fdba258cb685a7ddeadec226a7c9d64e52f8a836b59",
@@ -6280,7 +6436,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Deflect Shot": {
   "sha256": "af2bacbe268bd56839a44ae9a861a5dbd530911e0c5cbb8b2caaa1e67e64b9c2",
-  "gap": "needs primitive: Armour Points that apply only against ranged hits from Primitive or Thrown profiles (+WS Bonus on all locations, only while a melee weapon is readied)"
+  "gap": "needs primitive: DR equal to the WS Bonus against Primitive or Thrown ranged hits while holding a melee weapon (OW core, BC core)"
  },
  "wh40krp_talent|Only War Core Rulebook|Die Hard": {
   "sha256": "30d5282168b3991680c5bf738e0c404aacc3d82d3a02ed3a1dfb5a4d53f50be8",
@@ -6381,7 +6537,31 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Furious Assault": {
   "sha256": "b42db186722c405d757f8f30823d96a3686e40f0a88bcaedecb4132ad126ed7b",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "rule": {
+   "time": "hit",
+   "free": true,
+   "melee_trigger": true,
+   "cost": {
+    "furious_assault": 1
+   },
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "$dice",
+     "bonus": "$bonus"
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "dice",
+   "bonus"
+  ],
+  "kind": "melee follow-up",
+  "omitted": [
+   "the All Out Attack condition (owner ruling 2026-12-19 (a): after any melee hit)"
+  ]
  },
  "wh40krp_talent|Only War Core Rulebook|Gunslinger": {
   "sha256": "98eaf1758e9cd5ca1a4d69fdbddf26f92bff7b817023c454b3d09a7dccaee2b8",
@@ -6725,7 +6905,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Step Aside": {
   "sha256": "1b520636456f73da67f838fe21f1502dd54732f1ec13ac5ba5c46fd7c524d024",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "no combat effect: an extra Dodge or Parry Reaction; the hybrid's GURPS defenses already allow one against every attack (owner ruling 2026-12-19 (a))"
  },
  "wh40krp_talent|Only War Core Rulebook|Storm of Iron": {
   "sha256": "4c30597ea43f59cbc5e638334c0d69a629f5cd96a1af9f996f62b8f0297f98a5",
@@ -7240,7 +7420,28 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Counter Attack": {
   "sha256": "8e9dc8a74113ea79e87ef18ae340b41ee5fffa0321530f3bf5075017d28bae59",
-  "gap": "needs ruling: Counter Attack is keyed to the 40K Parry Reaction (one per Round). The hybrid lets a creature Parry every attack with a repeat penalty, so the owner must rule whether it triggers on every successful Parry or once per Round. Once ruled, it needs a primitive: a single attack at -4 accuracy with the parrying weapon against the attacker after a successful Parry."
+  "rule": {
+   "time": "parried",
+   "free": true,
+   "melee_trigger": true,
+   "cost": {
+    "counter_attack": 1
+   },
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "={accuracy-4}",
+     "dice": "$dice",
+     "bonus": "$bonus"
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "dice",
+   "bonus"
+  ],
+  "kind": "parry counter"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Crack Shot": {
   "sha256": "afd91121f9a74b845420d7b414563c635e0f0eab7ec7e8d508e711253e23aba0",
@@ -7405,7 +7606,31 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Furious Assault": {
   "sha256": "3e03621ab752e52196c4c9cc889c294ae9bc48a2e842fa5a107848ac231fca07",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "rule": {
+   "time": "hit",
+   "free": true,
+   "melee_trigger": true,
+   "cost": {
+    "furious_assault": 1
+   },
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "$dice",
+     "bonus": "$bonus"
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "dice",
+   "bonus"
+  ],
+  "kind": "melee follow-up",
+  "omitted": [
+   "the All Out Attack condition (owner ruling 2026-12-19 (a): after any melee hit)"
+  ]
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Good Reputation": {
   "sha256": "0388634862ba4533362dc5972075169fce22d3f9006d0b615cdee8265d04b771",
@@ -7855,7 +8080,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Step Aside": {
   "sha256": "ef755fd78a882259b8c9035f9683d73dab8f57f7e4ebb80498dcdefa0b47ffe2",
-  "gap": "needs primitive: 40K reaction economy (extra or modified Parry and Dodge)"
+  "gap": "no combat effect: an extra Dodge or Parry Reaction; the hybrid's GURPS defenses already allow one against every attack (owner ruling 2026-12-19 (a))"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Strong Minded": {
   "sha256": "acab49e24c87b8a117cd6b64486f549145eb37ab1f217a1ee126109ae07f7980",
@@ -7988,7 +8213,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Wall of Steel": {
   "sha256": "7c897ecfef09770e54b6e82aaa4e0c55b5e41fe9e89817f7135da7d94ef5a89f",
-  "gap": "needs ruling: the whole effect is a second Reaction usable only to Parry; the hybrid's GURPS defenses already allow a Parry against every attack (with the repeat penalty), so the owner must rule what it becomes"
+  "gap": "no combat effect: an extra Dodge or Parry Reaction; the hybrid's GURPS defenses already allow one against every attack (owner ruling 2026-12-19 (a))"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Warp Affinity": {
   "sha256": "8773440fbba1eafcacf80300a9c14910250d3898ac88eb6854f51a56e5ebee7f",

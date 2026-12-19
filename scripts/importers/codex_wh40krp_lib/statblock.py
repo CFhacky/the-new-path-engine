@@ -281,6 +281,9 @@ def talent_list(text):
     ("Resistance (Fear)"); commas inside parentheses do not split."""
     # The OCR splits the fi and fl ligatures off ("Re\ufb02 exes").
     text = re.sub(r"\ufb02\s*", "fl", re.sub(r"\ufb01\s*", "fi", text or ""))
+    # The next heading run into the line, letter-spaced or not ("Wall of
+    # Steel. T r a i t s : Unnatural Agility (x2)").
+    text = re.split(r"[.\s]\s*(?:T\s?r\s?a\s?i\s?t\s?s|G\s?e\s?a\s?r|S\s?k\s?i\s?l\s?l\s?s)\s*:", text)[0]
     # A missing comma after a closed choice ("...Workers) Nerves of Steel").
     text = re.sub(r"\)\s+(?=[A-Z])", "), ", re.sub(r"\s+", " ", text))
     out, depth, item = [], 0, ""

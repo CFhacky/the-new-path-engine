@@ -70,6 +70,7 @@ Every fighter/translated rule is a JSON object validated against `abilities.KEYS
 
 - **Lifecycle & active windows**: `initial` (applied once when fight opens), `start` (actor's turn start), `main` (standard/main action), `swift` (swift action), `end` (actor's turn end), `opponent_end` (each opponent's turn end).
 - **Reaction windows (`REACTION_WINDOWS`)**: `before` (before an incoming attack resolves), `targeted` (when targeted), `pre_save` (before rolling a save), `save` (on save result), `miss` (when an attack misses), `hurt` (on taking damage).
+- **Free follow-up windows**: `hit` (the attacker's own window after a melee hit that was not Dodged or Parried, damaging or not; 40K Furious Assault) and `parried` (the defender's own window after it Parried a melee blow; 40K Counter Attack). Rules in them must be `free`; a pool with `reset: "round"` limits them to once a round (owner ruling 2026-12-19 (a): GURPS defenses stay, Reaction talents that attack become once-a-round free attacks, extra-Reaction talents have no effect).
 
 ### Rule-Level Fields (`abilities.KEYS`)
 

@@ -2413,6 +2413,43 @@ TRANSLATIONS.update({
 })
 
 
+# Owner ruling 2026-12-19 (a): the hybrid keeps GURPS active defenses, so a
+# talent that adds a Dodge or Parry Reaction adds nothing, and one that
+# spends the Reaction on an attack is a free attack once a round.
+# Furious Assault (DH core 18745-18752, RT 12405-12410, DW 12408-12413, OW
+# 15787-15796, BC 18610-18617): an extra attack after a melee hit, at the
+# same modifiers. The books tie it to a hit with All Out Attack; ruling (a)
+# makes it any melee hit, once a round.
+FURIOUS_ASSAULT = dict(
+    rule=dict(time="hit", free=True, melee_trigger=True, cost={"furious_assault": 1},
+              effects=[dict(MELEE, bonus="$bonus")]),
+    params=WEAPON, kind="melee follow-up",
+    omitted=["the All Out Attack condition (owner ruling 2026-12-19 (a): after any melee hit)"])
+# Counter Attack (DH core 18464-18471 "Counter-attack", RT 12141-12146, DW
+# 12055-12060, OW 15624-15638, BC): after a successful Parry, an attack on
+# that opponent with the parrying weapon at -20 (-4 on the d20).
+COUNTER_ATTACK = dict(
+    rule=dict(time="parried", free=True, melee_trigger=True,
+              cost={"counter_attack": 1}, effects=[dict(MELEE, bonus="$bonus", accuracy="={accuracy-4}")]),
+    params=WEAPON, kind="parry counter")
+REACTION_ONLY = ("no combat effect: an extra Dodge or Parry Reaction; the hybrid's GURPS "
+                 "defenses already allow one against every attack (owner ruling 2026-12-19 (a))")
+TRANSLATIONS.update({
+    **{("wh40krp_talent", b, "Furious Assault"): FURIOUS_ASSAULT for b in [DH, RT, DW, OW, BC]},
+    **{("wh40krp_talent", b, n): COUNTER_ATTACK
+       for b in [DH, RT, DW, OW, BC] for n in ("Counter Attack", "Counter-attack")},
+})
+GAPS.update({
+    **{("wh40krp_talent", b, "Step Aside"): REACTION_ONLY for b in [DH, RT, DW, OW, BC]},
+    **{("wh40krp_talent", b, "Wall of Steel"): REACTION_ONLY for b in [DH, RT, DW]},
+    **{("wh40krp_talent", b, "Deflect Shot"): (
+        "needs primitive: Parry against ranged attacks from Primitive or Thrown weapons "
+        "(DH core, DW core)") for b in [DH, DW]},
+    **{("wh40krp_talent", b, "Deflect Shot"): (
+        "needs primitive: DR equal to the WS Bonus against Primitive or Thrown ranged hits "
+        "while holding a melee weapon (OW core, BC core)") for b in [OW, BC]},
+})
+
 def verdict(family, book, name):
     for (fam, prefix, n), gap in GAPS.items():
         if fam == family and fold(book).startswith(fold(prefix)) and fold(name) == fold(n):
