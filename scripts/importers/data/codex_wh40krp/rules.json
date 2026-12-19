@@ -2814,7 +2814,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Blade Dancer": {
   "sha256": "b2f74ba1dec183dea32cad0d9fda54ff82794e92d309c015791d2cba022c3556",
-  "gap": "needs primitive: 40K two-weapon fighting (off-hand and Two-Weapon Wielder penalties): Blade Dancer reduces them by 10 (-20 to -10, to +0 with Ambidextrous) when both weapons are one-handed and Balanced"
+  "gap": "needs converter: Blade Dancer changes the two-weapon pair (codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and Ambidextrous only)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Blademaster": {
   "sha256": "f63a8ce6e3748e66b94f021fe6f16161086d2cd67f92f5a306b032f600dc5a12",
@@ -3122,7 +3122,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Gunslinger": {
   "sha256": "22dc3eeb7148dc9b918ad1ed9ab7c5e074b39fdb10f55949f95c7f769fdfcdac",
-  "gap": "needs primitive: 40K two-weapon fighting (a Full Action attacking with both weapons, each attack at -20, -10 with Ambidextrous); this talent reduces that penalty by 10 for two pistols (to +0 with Ambidextrous). The engine has no two-weapon attack or penalty (same gap as the TWO_WEAPON rows for Ambidextrous and Two-Weapon Wielder)"
+  "gap": "needs converter: Gunslinger changes the two-weapon pair (codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and Ambidextrous only)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Hammer Blow": {
   "sha256": "45c2c2ada73647886830192e83bb913f88f4625b394ca8b17348d06ce2687aff",
@@ -3169,7 +3169,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Independent Targeting": {
   "sha256": "b6833c127c05b4565f714323e474644cd84ccf59972fcd4f7c80bba73261dadd",
-  "gap": "needs primitive: splitting a two-weapon attack between two different targets (two_weapon_pairs fires both weapons at one target). With that in place, this talent removes the 10 m limit between the targets; in a one-on-one fight it does nothing"
+  "gap": "needs converter: Independent Targeting changes the two-weapon pair (codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and Ambidextrous only)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Infused Knowledge": {
   "sha256": "92125fddf454a0bfd18e0991ce47c06e2bd75cb52397b4274cc62a67de0ef033",
@@ -3450,7 +3450,7 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Sidearm": {
   "sha256": "13446774b23115f8e74fd6eeb53787c32e3a9be2f085e4eb372ddd9c5b19452f",
-  "gap": "needs primitive: 40K two-weapon fighting with a mixed pistol and melee weapon (both attack in one Full Action, each at -20, -10 with Ambidextrous); this talent reduces the penalty by 10 (to +0 with Ambidextrous). The engine has no two-weapon attack or penalty"
+  "gap": "needs converter: Sidearm changes the two-weapon pair (codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and Ambidextrous only)"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Sound Constitution": {
   "sha256": "0ed9e54c63df88a58d1fdf84648dfa8ec2166d00188de299dcf57fdb2a012fb6",
@@ -3910,7 +3910,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Dual Strike": {
   "sha256": "685a4ee30cf63e931aaa65723f7d220576fea8a00584046fa53bfbabf7ea2276",
-  "gap": "needs primitive: 40K two-weapon fighting; one Full Action WS Test that hits with both weapons on a success"
+  "gap": "needs converter: Dual Strike changes the two-weapon pair (codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and Ambidextrous only)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Electrical Succour": {
   "sha256": "91cfb9eabaefb908110322e55d5a7d938ec39874194df64803b76a65d6c8c9d6",
@@ -4024,7 +4024,7 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Gunslinger": {
   "sha256": "5f3d8fe7c6f1e8b7703bb1a6f6b2ab68644d535d0e5452f4e82efaba3fb5e523",
-  "gap": "needs primitive: 40K two-weapon fighting (Two-Weapon Wielder: a Full Action attacking with both weapons, each Test at -20, -10 with Ambidextrous); this talent reduces the penalty by 10 for two pistols (to 0 with Ambidextrous). The engine has no two-weapon attack or penalty"
+  "gap": "needs converter: Gunslinger changes the two-weapon pair (codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and Ambidextrous only)"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Hard Target": {
   "sha256": "01ab15061f0846c0d7b9639116ce7412086d412fb7f4c31a1939d6f91b43f6bc",
@@ -5337,7 +5337,7 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Dual Strike": {
   "sha256": "9930f48dbf04cde6d1f04310fe8b73cd2ade91b2e0e4d8cff577a49b66ab4cd0",
-  "gap": "needs primitive: a paired-weapon strike: one Full Action attack roll (Aim +2/+4 accuracy allowed, no two-weapon penalty) that on a hit deals both weapons' damage, DR applied per hit, Toughness Bonus once against the sum, one successful Dodge or Parry negating both"
+  "gap": "needs converter: Dual Strike changes the two-weapon pair (codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and Ambidextrous only)"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Electro Graft Use": {
   "sha256": "51122d664f94488ce58a9015228b835b7bfbfee3956122f36cbe21638c37c2da",
@@ -6117,7 +6117,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Blade Dancer": {
   "sha256": "afc875045eb18f3b85af18c9d1a4db9ce53f1e14c8df24c458e7db16baf87d44",
-  "gap": "needs primitive: 40K two-weapon fighting (both-weapon attacks at -20, off hand -40, Ambidextrous -10): Blade Dancer reduces the penalty by 10 (to +0 with Ambidextrous) with two one-handed Balanced weapons"
+  "gap": "needs converter: Blade Dancer changes the two-weapon pair (codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and Ambidextrous only)"
  },
  "wh40krp_talent|Only War Core Rulebook|Blademaster": {
   "sha256": "f33c606163c79a86790e7aec5aaf9a09ab8c9fe288d7d2bd4476826d337ad997",
@@ -6713,7 +6713,7 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Sidearm": {
   "sha256": "10e8a641d809e1ba779fbec948fc87d8b23f370be236b81c9a23075f4c7114b1",
-  "gap": "needs primitive: 40K two-weapon fighting with a mixed pistol and melee weapon (both attack in one Full Action, each at -20, -10 with Ambidextrous); this talent reduces the penalty by 10 (to 0 with Ambidextrous). The engine has no two-weapon attack or penalty"
+  "gap": "needs converter: Sidearm changes the two-weapon pair (codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and Ambidextrous only)"
  },
  "wh40krp_talent|Only War Core Rulebook|Sound Constitution": {
   "sha256": "723170d1c0c136dfb0cedd1bb25f9ddfe11e1bac4250495f7e09d27f6f31635e",
@@ -7314,11 +7314,11 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Dual Shot": {
   "sha256": "517aadf877e87f44aa69cc0edb1e7817c81fe41e44a35e4c7f3e13787a991a56",
-  "gap": "needs primitive: 40K two-weapon fighting with a combined pistol attack. One Full Action, one BS Test hits with both pistols; the -20 BS (= -4 accuracy) two-weapon penalty is waived; Aim +10/+20 (+2/+4 accuracy) and one red-dot sight +10 (+2) apply; Armour applies to each hit but Toughness Bonus once against the combined Damage; a single successful Dodge avoids both hits."
+  "gap": "needs converter: Dual Shot changes the two-weapon pair (codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and Ambidextrous only)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Dual Strike": {
   "sha256": "59893c5459ae4749a978e39bc673be1d9a519f6b6164f8ab211f0cf48e397c1d",
-  "gap": "needs primitive: a paired-weapon strike: one Full Action attack roll (no two-weapon penalty) dealing both weapons' damage on a hit, DR per hit, Toughness Bonus once against the sum, one successful Dodge or Parry negating both"
+  "gap": "needs converter: Dual Strike changes the two-weapon pair (codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and Ambidextrous only)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Duty Unto Death": {
   "sha256": "9ba0201fde5061c4a34c2aa2870730363fdaf8fd232b8326a4bb3e9f6ba017da",
@@ -7421,7 +7421,7 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Gunslinger": {
   "sha256": "720790dfe500e720aa9465d4807409d7406efe6a719623edb9f1b34e7ac2da9e",
-  "gap": "needs primitive: 40K two-weapon fighting (both weapons attack in one Full Action, each at -20, -10 with Ambidextrous); this talent reduces that penalty by 10 for two pistols (to 0 with Ambidextrous). The engine has no two-weapon attack or penalty"
+  "gap": "needs converter: Gunslinger changes the two-weapon pair (codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and Ambidextrous only)"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Hard Bargain": {
   "sha256": "5c00de128432c6138d8609decd15273723d1f0cc6165450ce60404b444ff5a09",

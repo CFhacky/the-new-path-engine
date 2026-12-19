@@ -396,8 +396,8 @@ def critical_text(trace, e):
                       ("half_actions", "only Half Actions")):
         if key in e:
             return f"{who}: {text} {lasting(e[key])}"
-    if "characteristic" in e:
-        k = CHARACTERISTIC_NAMES.get(e["characteristic"], e["characteristic"])
+    if "critical_characteristic" in e:
+        k = CHARACTERISTIC_NAMES.get(e["critical_characteristic"], e["critical_characteristic"])
         if "lost" in e:
             return f"{who} loses {e['lost']} {k}"
         if "halved" in e:

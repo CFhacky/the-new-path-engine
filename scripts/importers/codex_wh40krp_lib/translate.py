@@ -2350,6 +2350,15 @@ BATCH_GAPS = {
     ("wh40krp_talent", DH, "Frenzy"): "needs primitive: the Frenzied state as an activated action the converter applies (one Round spent psyching up, Frenzied from the next Round for the fight): char.s/char.wp +10, -2 melee accuracy (WS -10) and char.int -10, frenzied_no_parry, a forced All-Out Attack whenever possible and a must-attack-the-nearest-enemy AI rule, no psychic powers while Frenzied (Dark Heresy gives no Fear/Pinning/Stun immunity)",
     ("wh40krp_talent", DW, "Frenzy"): "needs primitive: the Frenzied state as an activated action the converter applies (one full Round fuelling, Frenzied from the next Round for the combat): +2 melee accuracy (WS +10) and char.s/char.t/char.wp +10, a ranged-only -4 accuracy (BS -20) and char.int -20, frenzied_no_parry, test_pass.fear and test_pass.pinning, stun immunity (not the stun_resist Toughness Test) and Fatigue immunity, a must-attack-the-nearest-enemy AI rule, no Psychic Techniques while Frenzied",
 }
+# The engine pairs two weapons (codex_wh40krp.two_weapon_pairs: -20 each,
+# -10 with Ambidextrous); these talents change that pair, which the
+# converter does not read yet.
+for _name in ("Blade Dancer", "Gunslinger", "Sidearm", "Dual Strike", "Dual Shot",
+              "Independent Targeting"):
+    for _key in [k for k in BATCH_GAPS if k[2] == _name]:
+        BATCH_GAPS[_key] = (f"needs converter: {_name} changes the two-weapon pair "
+                            "(codex_wh40krp.two_weapon_pairs reads Two-Weapon Wielder and "
+                            "Ambidextrous only)")
 GAPS.update(BATCH_GAPS)
 
 # Paranoia (RT core 12860-12865, OW core 16341-16349, BC core 19223-19230):

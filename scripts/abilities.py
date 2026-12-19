@@ -5803,16 +5803,16 @@ class Turn:
             if self.testable(j, k):
                 lost = self.critical_roll(n)
                 self.critical_mod(j, "char." + k, -lost, "fight")
-                self.events.append(dict(actor=j, characteristic=k, lost=lost))
+                self.events.append(dict(actor=j, critical_characteristic=k, lost=lost))
         for k, rounds in row.get("characteristic_halved", {}).items():
             if self.testable(j, k):
                 value = self.characteristic(j, k)
-                self.events.append(dict(actor=j, characteristic=k, halved=self.critical_mod(
+                self.events.append(dict(actor=j, critical_characteristic=k, halved=self.critical_mod(
                     j, "char." + k, -(value - value // 2), rounds)))
         for k, spec in row.get("characteristic_mod", {}).items():
             if self.testable(j, k):
                 rounds = self.critical_mod(j, "char." + k, spec["value"], spec["rounds"])
-                self.events.append(dict(actor=j, characteristic=k, changed=spec["value"],
+                self.events.append(dict(actor=j, critical_characteristic=k, changed=spec["value"],
                                         rounds=rounds))
         if "test_penalty" in row:
             spec = row["test_penalty"]
