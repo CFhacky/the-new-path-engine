@@ -276,6 +276,17 @@ def skill_bonus(skills, name):
 ENCLOSED = re.compile(r"\b(?:power|terminator|artificer)\s+armou?r\b|\bvoid\s*suit\b", re.I)
 
 
+def talent_list(text):
+    """The Talents line as names, each with its parenthesised choice kept
+    ("Resistance (Fear)"); commas inside parentheses do not split."""
+    out = []
+    for item in re.split(r",\s*(?![^()]*\))", re.sub(r"\s+", " ", text or "")):
+        item = re.sub(r"[\u2020*]+", "", item).strip().rstrip(".").strip()
+        if item:
+            out.append(item)
+    return out
+
+
 def parse(fields, full, *, black_crusade=False):
     """Every stat the card idiom reads, from the index fields plus full text."""
     stats = characteristics(fields)
@@ -311,6 +322,7 @@ def parse(fields, full, *, black_crusade=False):
         lightning_attack=bool(re.search(r"\bLightning Attack\b", talents, re.I)),
         natural_armour=bool(re.search(r"\bNatural Armou?r\b", traits, re.I)),
         enclosed_armour=bool(ENCLOSED.search((armour_text or "") + " " + (field(full, "Gear") or ""))),
+        talents=talent_list(talents),
     )
     if black_crusade:
         daemonic = re.search(r"\bDaemonic\s*\(\s*\+?\s*(\d+)\s*\)", traits, re.I)

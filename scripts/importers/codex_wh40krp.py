@@ -633,7 +633,101 @@ def creature_card(entry):
             card["daemonic_toughness"] = {"bonus": daemonic, "source": card["source"]}
         else:
             card["omitted"].append("Daemonic Toughness rank conflicts with printed Total TB")
+    card_talents(card, entry, ch)
     return card, dict(speed=move)
+
+
+# A block's talents take the translated rule of its own game line's core
+# rulebook (the translator table holds one row per core book: Deathwatch
+# Crushing Blow is +2 damage, Black Crusade's half the Weapon Skill Bonus).
+LINE_CORE = {"deathwatch": "Deathwatch Core Rulebook", "black crusade": "Black Crusade Core Rulebook",
+             "dark heresy": "Dark Heresy Core Rulebook", "rogue trader": "Rogue Trader Core Rulebook",
+             "only war": "Only War Core Rulebook"}
+# Resistance (X): +10 on tests of X; the fight's test kinds it reaches.
+RESISTANCE_KIND = {"fear": "fear", "poisons": "toxic", "poison": "toxic", "toxins": "toxic"}
+# Talents the stat-block reader applies itself (statblock.parse flags).
+READ_TALENTS = {"swift attack", "lightning attack"}
+
+
+def card_talents(card, entry, ch):
+    """Attach every talent of the block that has a translated rule, by the
+    rule's shape: a damage bonus moves each melee or ranged profile; an
+    unarmed attack replaces the core one; Disarm is an action; an initial
+    rule (Fearless, Nerves of Steel, Combat Sense...) is an initial ability,
+    once per chosen kind, sense or skill. The rest are named in the card's
+    omitted list."""
+    talents = entry["stats"].get("talents") or []
+    unnatural = entry["stats"].get("unnatural") or {}
+    book = next((v for k, v in LINE_CORE.items() if fold(entry["book"]).startswith(k)), None)
+
+    def bonus_of(k):
+        if ch.get(k) is None:
+            return None
+        trait = unnatural.get(k)
+        return statblock.bonus(ch[k], tuple(trait) if trait else None)
+
+    left = []
+    for talent in talents:
+        name, _, choice = talent.partition("(")
+        name, choice = name.strip(), choice.rstrip(") ").strip()
+        key = fold(name)
+        if key in ("none", ""):
+            continue
+        if key in READ_TALENTS or key.endswith("weapon training") or key == "pistol training":
+            # Weapon Training: the profiles already roll without the
+            # untrained -20 (the block's weapons are its trained ones).
+            continue
+        row = _entry("wh40krp_talent", book, name) if book else None
+        if row is None or "rule" not in row:
+            left.append(talent)
+            continue
+        kind, params = row.get("kind"), row.get("params", [])
+        if kind in ("melee damage bonus", "ranged damage bonus"):
+            ranged = kind == "ranged damage bonus"
+            for rule in card["abilities"].values():
+                for e in rule["effects"]:
+                    if e["op"] != "profile" or bool(e.get("ranged")) != ranged:
+                        continue
+                    values = dict(accuracy=e["accuracy"], dice=e["dice"], bonus=e["bonus"],
+                                  max_range=e.get("max_range", 0), wsb=bonus_of("ws") or 0,
+                                  bsb=bonus_of("bs") or 0)
+                    compiled, _ = compile_entry("wh40krp_talent", name, book,
+                                                **{p: values[p] for p in params})
+                    e["bonus"] = compiled["effects"][0]["bonus"]
+        elif kind == "unarmed attack" and ch.get("ws") is not None and ch.get("s") is not None:
+            rule, _ = compile_entry("wh40krp_talent", name, book,
+                                    accuracy=idioms.attack(ch["ws"]), sb=bonus_of("s"))
+            card["abilities"]["Unarmed"] = rule
+            card["omitted"] = [x for x in card["omitted"] if not x.startswith("Unarmed: core")]
+            card["omitted"] += list(row.get("omitted", []))
+        elif kind == "disarm":
+            rule, _ = compile_entry("wh40krp_talent", name, book)
+            card["abilities"][name] = rule
+        elif row["rule"]["time"] == "initial" and set(params) <= {"kind", "sense", "skill"}:
+            choices = [x for x in re.split(r",\s*", choice) if x] if params else [None]
+            if params and not choices:
+                left.append(talent)
+                continue
+            for item in choices:
+                values = {}
+                if params:
+                    test = RESISTANCE_KIND.get(fold(item), fold(item).replace(" ", "_"))
+                    values = {params[0]: test}
+                rule, _ = compile_entry("wh40krp_talent", name, book, **values)
+                card["abilities"][f"{name} ({item})" if item else name] = rule
+            card["omitted"] += list(row.get("omitted", []))
+        elif row["rule"]["time"] == "initial" and all(p.endswith("b") for p in params) \
+                and all(bonus_of(p[:-1]) is not None for p in params):
+            rule, _ = compile_entry("wh40krp_talent", name, book,
+                                    **{p: bonus_of(p[:-1]) for p in params})
+            card["abilities"][name] = rule
+            card["omitted"] += list(row.get("omitted", []))
+        else:
+            left.append(talent)
+    card["omitted"] = [x for x in card["omitted"] if not x.startswith("talents, traits")]
+    if left:
+        card["omitted"].append("talents not applied: " + ", ".join(left))
+    card["omitted"].append("traits, psychic powers and special rules not listed above are not applied")
 
 
 def rule_worth(rule):
@@ -641,6 +735,9 @@ def rule_worth(rule):
     policy: an ability with a melee attack ranks before ranged ones."""
     melee, total = False, 0.0
     for e in rule["effects"]:
+        if e["op"] not in ("profile", "test", "energy"):
+            # A modifier (Fearless, Resistance) deals no damage.
+            continue
         if e["op"] in ("test", "energy"):
             # A Flame weapon (the packet a failed Agility test lets through)
             # or a packet that hits without a roll; a test whose failure
