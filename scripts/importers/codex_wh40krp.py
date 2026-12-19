@@ -129,7 +129,15 @@ APPLIED_QUALITIES = {"primitive"}
 # Qualities a stat-block weapon carries into its card (creature_card,
 # weapon_terms): Tearing as dropped dice, Twin-linked and Storm as extra hits
 # (abilities EXTRA_HITS), Unwieldy as a weapon the creature cannot parry with.
-CARD_QUALITIES = {"tearing", "twin linked", "storm", "unwieldy"}
+CARD_QUALITIES = {"tearing", "twin linked", "storm", "unwieldy", "toxic"}
+# DEATHWATCH core p. 142, Blast (X): "anyone within the weapon's blast radius
+# in metres ... is also hit". In a one-on-one fight the one foe is the only
+# creature in the blast: the hit is an ordinary hit, said on the card.
+DUEL_QUALITIES = {"blast": "Blast: in a one-on-one fight only the target stands in the blast, so "
+                           "a hit is one ordinary hit"}
+# DEATHWATCH core p. 148: "Astartes melta weapons deal an extra 1d10 Damage to
+# targets at Short Range or closer" (Short Range: half the weapon's range).
+MELTA_NAME = re.compile(r"\bastartes\b.*\bmelta|\bmulti-melta\b|\bmeltagun\b", re.I)
 # DEATHWATCH core: Twin-linked +20 to hit; a Semi-Auto Burst +10 and an
 # extra hit every two Degrees of Success, a Full Auto Burst +20 and one every
 # Degree, each capped by the Rate of Fire. A Degree is 10 per cent: two d20
@@ -394,7 +402,7 @@ def creature_card(entry):
         raise Unsupported("source: characteristic row split in the export")
     if ch.get("t") is None:
         raise Unsupported("source: no Toughness in the stat block")
-    omitted = []
+    omitted, stated = [], []
     trait = s["unnatural"].get("t")
     derived_tb = statblock.bonus(ch["t"], tuple(trait) if trait else None)
     tb = s.get("total_tb")
@@ -463,8 +471,19 @@ def creature_card(entry):
             qualities.remove("primitive")
             omitted.append(f"{label}: Primitive (X) damage die cap not applied")
         _armour_terms(effect, w.get("pen") or 0, qualities)
+        if "toxic" in qualities:
+            effect["toxic"] = dict(per_point=-5, scale=idioms.DAMAGE_SCALE,
+                                   value=idioms.damage(1, 10, 0)[0])
+        if ranged and (w.get("melta") or MELTA_NAME.search(w["name"])):
+            effect["extra_dice"] = [dict(value=idioms.damage(1, 10, 0)[0],
+                                         within=idioms.feet(w["range"] / 2))]
+            stated.append(f"{label}: Melta, +1d10 damage at Short Range (within "
+                          f"{idioms.feet(w['range'] / 2)} ft)")
         for q in qualities:
             if not ranged and q in PARRY_QUALITY:
+                continue
+            if q in DUEL_QUALITIES:
+                stated.append(f"{label}: {DUEL_QUALITIES[q]}")
                 continue
             if q not in NO_ENGINE_EFFECT and q not in APPLIED_QUALITIES and q not in CARD_QUALITIES:
                 omitted.append(f"{label}: {q} not applied")
@@ -564,7 +583,7 @@ def creature_card(entry):
                               "above are not applied"],
         "notes": [FIXTURE_LABEL, "40K " + ", ".join(
             f"{k.upper()} {v if v is not None else '-'}" for k, v in ch.items())
-            + f", Wounds {s['wounds']}, AP {ap}, TB {tb}"],
+            + f", Wounds {s['wounds']}, AP {ap}, TB {tb}", *stated],
     }
     # AC, initiative, Hit Dice and saves from the converted scores (the
     # armour stays as DR); a characteristic the block lacks gives no score.
@@ -1003,6 +1022,7 @@ def vehicle_card(entry):
                "idiom table; everything else is listed under omitted."),
     )
     ch = card["characteristics"]
+    stated = card["notes"][2:]
     card["notes"] = [FIXTURE_LABEL.replace("HP 5 x Wounds", "HP 5 x Structural Integrity")
                      .replace("DR = body AP + TB", "DR = front Armour (owner ruling 2026-12-18)"),
                      f"40K vehicle: Structural Integrity {v['si']}, Armour front {v['armour']['front']} "
@@ -1010,7 +1030,7 @@ def vehicle_card(entry):
                      f"{v['speed']} m, Size {v['size']}" + (
                          f", Manoeuvrability {v['manoeuvrability']:+d}"
                          if v["manoeuvrability"] is not None else "")
-                     + "; crew " + ", ".join(f"{k.upper()} {x}" for k, x in ch.items())]
+                     + "; crew " + ", ".join(f"{k.upper()} {x}" for k, x in ch.items()), *stated]
     card["omitted"] = [x for x in card["omitted"] if not x.startswith("movement:")]
     return card, actor
 

@@ -456,6 +456,12 @@ def line(trace, entry, bound=None):
         return f"{name(trace, e['actor'])} → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
     if "retest_ended" in e and e.get("reason") == "lost sight":
         return f"{name(trace, e['actor'])} loses sight of the mutant and clears Unsettling"
+    if "tester" in e and "dc" in e and "save" in e and "target_number" not in e:
+        # A 40K test taken as a d20 save (abilities TEST_SAVE).
+        what = e["test"].upper() + (f" ({e['kind']})" if e.get("kind") else "")
+        verdict = "succeeds" if e.get("result") == "success" else "fails"
+        return (f"{name(trace, e['tester'])} takes the {what} test as its {e['save']} save "
+                f"vs DC {e['dc']}: {verdict}")
     if "tester" in e and "target_number" in e:
         # A d100 test (abilities D100_TEST) or its retest (RETEST).
         what = e["test"].upper() + (f" ({e['kind']})" if e.get("kind") else "")

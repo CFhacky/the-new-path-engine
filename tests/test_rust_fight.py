@@ -48,6 +48,10 @@ PRIVATE = [
     # A 40K vehicle (owner ruling 2026-12-18): twin-linked extra hits and the
     # "40K" note line.
     "land-raider-40k space-marine-40k",
+    # Toxic (one Toughness test a damaging hit), and a 40K test answered by a
+    # D&D creature's save (abilities TEST_SAVE).
+    "venom-40k space-marine-40k",
+    "venom-40k stone-giant",
     "abyssal-drake-cx owlbear",
     "aasimar-ad2e hobgoblin",
     # A feat that changes initiative: the opening order must follow it.
