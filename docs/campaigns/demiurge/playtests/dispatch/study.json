@@ -1,0 +1,46 @@
+[
+  [
+    {
+      "mode": "check",
+      "system": "GURPS",
+      "label": "History",
+      "skill": 14,
+      "modifier": 0,
+      "effective_skill": 14,
+      "roll_3d6": 9,
+      "rolls": [
+        4,
+        1,
+        4
+      ],
+      "margin": 5,
+      "success": true,
+      "critical_success": false,
+      "critical_failure": false,
+      "header": "\u2550\u2550\u2550 SKILL CHECK: History (GURPS) \u2550\u2550\u2550\n3d6 roll: [4, 1, 4] = 9  vs target 14 (skill +0 applied)\nRESULT: SUCCESS"
+    },
+    2
+  ],
+  [
+    {
+      "mode": "check",
+      "system": "GURPS",
+      "label": "History",
+      "skill": 14,
+      "modifier": 0,
+      "effective_skill": 14,
+      "roll_3d6": 14,
+      "rolls": [
+        2,
+        6,
+        6
+      ],
+      "margin": 0,
+      "success": true,
+      "critical_success": false,
+      "critical_failure": false,
+      "header": "\u2550\u2550\u2550 SKILL CHECK: History (GURPS) \u2550\u2550\u2550\n3d6 roll: [2, 6, 6] = 14  vs target 14 (skill +0 applied)\nRESULT: SUCCESS"
+    },
+    3
+  ]
+]

@@ -1,0 +1,310 @@
+{
+  "system": "gurps",
+  "coin": 300,
+  "king": 0,
+  "water": 86800,
+  "flags": [
+    "paid",
+    "path",
+    "workers",
+    "allies",
+    "loose",
+    "horse",
+    "day",
+    "warned",
+    "neme"
+  ],
+  "dead": 6,
+  "refugees": 100,
+  "turns": [
+    {
+      "watch": "pits",
+      "choice": "B",
+      "move": "Give Bors the song",
+      "gates": [],
+      "dice": [],
+      "events": [
+        "Bors buries the tooth."
+      ],
+      "after": {
+        "coin": 100,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "gate",
+      "choice": "A",
+      "move": "Offer a face",
+      "gates": [],
+      "dice": [],
+      "events": [
+        "Lose the last familiar face. Record whom."
+      ],
+      "after": {
+        "coin": 100,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "path"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "glass",
+      "choice": "C",
+      "move": "Empty the bench",
+      "gates": [],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 100,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "path",
+        "workers",
+        "allies"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "kiln",
+      "choice": "B",
+      "move": "Force the wolf",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Union",
+          "skill": 13,
+          "modifier": 0,
+          "effective_skill": 13,
+          "roll_3d6": 12,
+          "rolls": [
+            4,
+            6,
+            2
+          ],
+          "margin": 1,
+          "success": true,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Union (GURPS) ═══\n3d6 roll: [4, 6, 2] = 12  vs target 13 (skill +0 applied)\nRESULT: SUCCESS"
+        },
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Wolf",
+          "skill": 12,
+          "modifier": 0,
+          "effective_skill": 12,
+          "roll_3d6": 9,
+          "rolls": [
+            6,
+            2,
+            1
+          ],
+          "margin": 3,
+          "success": true,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Wolf (GURPS) ═══\n3d6 roll: [6, 2, 1] = 9  vs target 12 (skill +0 applied)\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "The wolf resists. No backlash."
+      ],
+      "after": {
+        "coin": 100,
+        "king": 0,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "path",
+        "workers",
+        "allies",
+        "loose"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "barracks",
+      "choice": "C",
+      "move": "Follow Vey",
+      "gates": [
+        "rescue"
+      ],
+      "dice": [],
+      "events": [
+        "Flee to the winter bell",
+        "6 sleepers rescued."
+      ],
+      "after": {
+        "coin": 100,
+        "king": 0,
+        "water": 91800,
+        "dead": 6,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "path",
+        "workers",
+        "allies",
+        "loose",
+        "horse"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "ridge",
+      "choice": "A",
+      "move": "Sing the dawn",
+      "gates": [
+        "rescue"
+      ],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Adro at the stone",
+          "skill": 12,
+          "modifier": 0,
+          "effective_skill": 12,
+          "roll_3d6": 14,
+          "rolls": [
+            4,
+            5,
+            5
+          ],
+          "margin": -2,
+          "success": false,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Adro at the stone (GURPS) ═══\n3d6 roll: [4, 5, 5] = 14  vs target 12 (skill +0 applied)\nRESULT: FAILURE"
+        }
+      ],
+      "events": [
+        "100 displaced. Sava delivered alive."
+      ],
+      "after": {
+        "coin": 300,
+        "king": 0,
+        "water": 91800,
+        "dead": 6,
+        "refugees": 100
+      },
+      "flags": [
+        "paid",
+        "path",
+        "workers",
+        "allies",
+        "loose",
+        "horse",
+        "day"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "lamp",
+      "choice": "A",
+      "move": "Carry the warning",
+      "gates": [
+        "opening",
+        "rescue"
+      ],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 300,
+        "king": 0,
+        "water": 91800,
+        "dead": 6,
+        "refugees": 100
+      },
+      "flags": [
+        "paid",
+        "path",
+        "workers",
+        "allies",
+        "loose",
+        "horse",
+        "day",
+        "warned"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "spring",
+      "choice": "A",
+      "move": "Ordinary working",
+      "gates": [
+        "opening",
+        "rescue",
+        "relay"
+      ],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Union",
+          "skill": 12,
+          "modifier": 0,
+          "effective_skill": 12,
+          "roll_3d6": 12,
+          "rolls": [
+            4,
+            5,
+            3
+          ],
+          "margin": 0,
+          "success": true,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Union (GURPS) ═══\n3d6 roll: [4, 5, 3] = 12  vs target 12 (skill +0 applied)\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "Neme carries the first plea."
+      ],
+      "after": {
+        "coin": 300,
+        "king": 0,
+        "water": 86800,
+        "dead": 6,
+        "refugees": 100
+      },
+      "flags": [
+        "paid",
+        "path",
+        "workers",
+        "allies",
+        "loose",
+        "horse",
+        "day",
+        "warned",
+        "neme"
+      ],
+      "backend": "rust"
+    }
+  ]
+}

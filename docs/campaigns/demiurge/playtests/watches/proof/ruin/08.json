@@ -1,0 +1,275 @@
+{
+  "system": "hybrid",
+  "coin": 540,
+  "king": 5000,
+  "water": 91800,
+  "flags": [
+    "tooth",
+    "song",
+    "workers",
+    "allies",
+    "joined",
+    "relief",
+    "horse",
+    "sold-ruby",
+    "warned",
+    "breach"
+  ],
+  "dead": 6,
+  "refugees": 300,
+  "turns": [
+    {
+      "watch": "pits",
+      "choice": "A",
+      "move": "Track the heat",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Nel tracks",
+          "skill": 13,
+          "modifier": 0,
+          "effective_skill": 13,
+          "roll_3d6": 12,
+          "rolls": [
+            5,
+            5,
+            2
+          ],
+          "margin": 1,
+          "success": true,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Nel tracks (GURPS) ═══\n3d6 roll: [5, 5, 2] = 12  vs target 13 (skill +0 applied)\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [],
+      "after": {
+        "coin": 60,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "tooth"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "gate",
+      "choice": "B",
+      "move": "Feed Kit’s house",
+      "gates": [],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 40,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "tooth",
+        "song"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "glass",
+      "choice": "C",
+      "move": "Empty the bench",
+      "gates": [],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 40,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "tooth",
+        "song",
+        "workers",
+        "allies"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "kiln",
+      "choice": "A",
+      "move": "Share the watch",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "3.5e",
+          "label": "Union",
+          "dc": 30,
+          "modifier": 24,
+          "roll_d20": 14,
+          "total": 38,
+          "success": true,
+          "critical": false,
+          "fumble": false,
+          "header": "═══ SKILL CHECK: Union (3.5e) ═══\nd20 roll: 14 + modifier +24 = 38  vs DC 30\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "Stenn sits until seven."
+      ],
+      "after": {
+        "coin": 40,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "tooth",
+        "song",
+        "workers",
+        "allies",
+        "joined",
+        "relief"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "barracks",
+      "choice": "C",
+      "move": "Follow Vey",
+      "gates": [
+        "rescue"
+      ],
+      "dice": [],
+      "events": [
+        "Beg Sava to bring daylight",
+        "6 sleepers rescued."
+      ],
+      "after": {
+        "coin": 40,
+        "king": 5000,
+        "water": 91800,
+        "dead": 6,
+        "refugees": 0
+      },
+      "flags": [
+        "tooth",
+        "song",
+        "workers",
+        "allies",
+        "joined",
+        "relief",
+        "horse"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "ridge",
+      "choice": "C",
+      "move": "Give Vey the summer",
+      "gates": [
+        "hymn",
+        "rescue",
+        "answer"
+      ],
+      "dice": [],
+      "events": [
+        "300 displaced. Sava delivered alive."
+      ],
+      "after": {
+        "coin": 540,
+        "king": 5000,
+        "water": 91800,
+        "dead": 6,
+        "refugees": 300
+      },
+      "flags": [
+        "tooth",
+        "song",
+        "workers",
+        "allies",
+        "joined",
+        "relief",
+        "horse",
+        "sold-ruby"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "lamp",
+      "choice": "B",
+      "move": "Break the wall",
+      "gates": [
+        "hymn",
+        "rescue",
+        "answer"
+      ],
+      "dice": [],
+      "events": [
+        "Iven remains at the oil."
+      ],
+      "after": {
+        "coin": 540,
+        "king": 5000,
+        "water": 91800,
+        "dead": 6,
+        "refugees": 300
+      },
+      "flags": [
+        "tooth",
+        "song",
+        "workers",
+        "allies",
+        "joined",
+        "relief",
+        "horse",
+        "sold-ruby",
+        "warned",
+        "breach"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "spring",
+      "choice": "C",
+      "move": "Leave the tongue alone",
+      "gates": [
+        "hymn",
+        "rescue",
+        "answer",
+        "relay"
+      ],
+      "dice": [],
+      "events": [
+        "Cover the brass. No name revealed.",
+        "The guild pours by hand."
+      ],
+      "after": {
+        "coin": 540,
+        "king": 5000,
+        "water": 91800,
+        "dead": 6,
+        "refugees": 300
+      },
+      "flags": [
+        "tooth",
+        "song",
+        "workers",
+        "allies",
+        "joined",
+        "relief",
+        "horse",
+        "sold-ruby",
+        "warned",
+        "breach"
+      ],
+      "backend": "rust"
+    }
+  ]
+}

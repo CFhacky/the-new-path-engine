@@ -1,0 +1,302 @@
+{
+  "system": "35",
+  "coin": 260,
+  "king": 5000,
+  "water": 86800,
+  "flags": [
+    "swallowed",
+    "path",
+    "mirror",
+    "joined",
+    "relief",
+    "report",
+    "day",
+    "warned",
+    "neme"
+  ],
+  "dead": 0,
+  "refugees": 0,
+  "turns": [
+    {
+      "watch": "pits",
+      "choice": "A",
+      "move": "Track the heat",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "3.5e",
+          "label": "Nel tracks",
+          "dc": 19,
+          "modifier": 10,
+          "roll_d20": 8,
+          "total": 18,
+          "success": false,
+          "critical": false,
+          "fumble": false,
+          "header": "═══ SKILL CHECK: Nel tracks (3.5e) ═══\nd20 roll: 8 + modifier +10 = 18  vs DC 19\nRESULT: FAILURE"
+        }
+      ],
+      "events": [],
+      "after": {
+        "coin": 60,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "swallowed"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "gate",
+      "choice": "A",
+      "move": "Offer a face",
+      "gates": [],
+      "dice": [],
+      "events": [
+        "Lose the last familiar face. Record whom."
+      ],
+      "after": {
+        "coin": 60,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "swallowed",
+        "path"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "glass",
+      "choice": "A",
+      "move": "Catch the mirror",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "3.5e",
+          "label": "Bel at the wheel",
+          "dc": 18,
+          "modifier": 11,
+          "roll_d20": 19,
+          "total": 30,
+          "success": true,
+          "critical": false,
+          "fumble": false,
+          "header": "═══ SKILL CHECK: Bel at the wheel (3.5e) ═══\nd20 roll: 19 + modifier +11 = 30  vs DC 18\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [],
+      "after": {
+        "coin": 60,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "swallowed",
+        "path",
+        "mirror"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "kiln",
+      "choice": "A",
+      "move": "Share the watch",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "3.5e",
+          "label": "Union",
+          "dc": 30,
+          "modifier": 24,
+          "roll_d20": 6,
+          "total": 30,
+          "success": true,
+          "critical": false,
+          "fumble": false,
+          "header": "═══ SKILL CHECK: Union (3.5e) ═══\nd20 roll: 6 + modifier +24 = 30  vs DC 30\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "Stenn sits until seven."
+      ],
+      "after": {
+        "coin": 60,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "swallowed",
+        "path",
+        "mirror",
+        "joined",
+        "relief"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "barracks",
+      "choice": "A",
+      "move": "Bring out the sleepers",
+      "gates": [
+        "reflection"
+      ],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "3.5e",
+          "label": "Nel, smoke",
+          "dc": 20,
+          "modifier": 10,
+          "roll_d20": 20,
+          "total": 30,
+          "success": true,
+          "critical": true,
+          "fumble": false,
+          "header": "═══ SKILL CHECK: Nel, smoke (3.5e) ═══\nd20 roll: 20 + modifier +10 = 30  vs DC 20\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "Beg Sava to bring daylight",
+        "Mor’s runner reaches Iven in 120 minutes.",
+        "12 sleepers rescued."
+      ],
+      "after": {
+        "coin": 60,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "swallowed",
+        "path",
+        "mirror",
+        "joined",
+        "relief",
+        "report"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "ridge",
+      "choice": "A",
+      "move": "Sing the dawn",
+      "gates": [
+        "reflection",
+        "answer"
+      ],
+      "dice": [],
+      "events": [
+        "0 displaced. Sava delivered alive."
+      ],
+      "after": {
+        "coin": 260,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "swallowed",
+        "path",
+        "mirror",
+        "joined",
+        "relief",
+        "report",
+        "day"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "lamp",
+      "choice": "A",
+      "move": "Carry the warning",
+      "gates": [
+        "reflection",
+        "opening",
+        "answer"
+      ],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 260,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "swallowed",
+        "path",
+        "mirror",
+        "joined",
+        "relief",
+        "report",
+        "day",
+        "warned"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "spring",
+      "choice": "A",
+      "move": "Ordinary working",
+      "gates": [
+        "reflection",
+        "opening",
+        "answer",
+        "relay"
+      ],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "3.5e",
+          "label": "Union",
+          "dc": 30,
+          "modifier": 24,
+          "roll_d20": 13,
+          "total": 37,
+          "success": true,
+          "critical": false,
+          "fumble": false,
+          "header": "═══ SKILL CHECK: Union (3.5e) ═══\nd20 roll: 13 + modifier +24 = 37  vs DC 30\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "Neme carries the first plea."
+      ],
+      "after": {
+        "coin": 260,
+        "king": 5000,
+        "water": 86800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "swallowed",
+        "path",
+        "mirror",
+        "joined",
+        "relief",
+        "report",
+        "day",
+        "warned",
+        "neme"
+      ],
+      "backend": "rust"
+    }
+  ]
+}

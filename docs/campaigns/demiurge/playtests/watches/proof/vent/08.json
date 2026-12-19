@@ -1,0 +1,311 @@
+{
+  "system": "hybrid",
+  "coin": 220,
+  "king": 0,
+  "water": 86800,
+  "flags": [
+    "song",
+    "mirror",
+    "joined",
+    "yoke-broken",
+    "report",
+    "lost-name",
+    "day",
+    "warned",
+    "neme"
+  ],
+  "dead": 0,
+  "refugees": 0,
+  "turns": [
+    {
+      "watch": "pits",
+      "choice": "A",
+      "move": "Track the heat",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Nel tracks",
+          "skill": 13,
+          "modifier": 0,
+          "effective_skill": 13,
+          "roll_3d6": 8,
+          "rolls": [
+            6,
+            1,
+            1
+          ],
+          "margin": 5,
+          "success": true,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Nel tracks (GURPS) ═══\n3d6 roll: [6, 1, 1] = 8  vs target 13 (skill +0 applied)\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [],
+      "after": {
+        "coin": 60,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "tooth"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "gate",
+      "choice": "B",
+      "move": "Feed Kit’s house",
+      "gates": [],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 40,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "tooth",
+        "song"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "glass",
+      "choice": "A",
+      "move": "Catch the mirror",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Bel at the wheel",
+          "skill": 15,
+          "modifier": 0,
+          "effective_skill": 15,
+          "roll_3d6": 13,
+          "rolls": [
+            5,
+            6,
+            2
+          ],
+          "margin": 2,
+          "success": true,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Bel at the wheel (GURPS) ═══\n3d6 roll: [5, 6, 2] = 13  vs target 15 (skill +0 applied)\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [],
+      "after": {
+        "coin": 40,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "tooth",
+        "song",
+        "mirror"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "kiln",
+      "choice": "B",
+      "move": "Force the wolf",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "3.5e",
+          "label": "Union",
+          "dc": 30,
+          "modifier": 26,
+          "roll_d20": 10,
+          "total": 36,
+          "success": true,
+          "critical": false,
+          "fumble": false,
+          "header": "═══ SKILL CHECK: Union (3.5e) ═══\nd20 roll: 10 + modifier +26 = 36  vs DC 30\nRESULT: SUCCESS"
+        },
+        {
+          "mode": "check",
+          "system": "3.5e",
+          "label": "Wolf",
+          "dc": 24,
+          "modifier": 9,
+          "roll_d20": 4,
+          "total": 13,
+          "success": false,
+          "critical": false,
+          "fumble": false,
+          "header": "═══ SKILL CHECK: Wolf (3.5e) ═══\nd20 roll: 4 + modifier +9 = 13  vs DC 24\nRESULT: FAILURE"
+        }
+      ],
+      "events": [],
+      "after": {
+        "coin": 40,
+        "king": 0,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "tooth",
+        "song",
+        "mirror",
+        "bound",
+        "joined"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "barracks",
+      "choice": "B",
+      "move": "Pay the bath women",
+      "gates": [
+        "call",
+        "reflection"
+      ],
+      "dice": [],
+      "events": [
+        "Beg Sava to bring daylight",
+        "Mor’s runner reaches Iven in 120 minutes.",
+        "12 sleepers rescued."
+      ],
+      "after": {
+        "coin": 20,
+        "king": 0,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "song",
+        "mirror",
+        "joined",
+        "yoke-broken",
+        "report"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "ridge",
+      "choice": "A",
+      "move": "Sing the dawn",
+      "gates": [
+        "reflection",
+        "hymn",
+        "answer"
+      ],
+      "dice": [],
+      "events": [
+        "0 displaced. Sava delivered alive."
+      ],
+      "after": {
+        "coin": 220,
+        "king": 0,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "song",
+        "mirror",
+        "joined",
+        "yoke-broken",
+        "report",
+        "lost-name",
+        "day"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "lamp",
+      "choice": "A",
+      "move": "Carry the warning",
+      "gates": [
+        "reflection",
+        "hymn",
+        "answer"
+      ],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 220,
+        "king": 0,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "song",
+        "mirror",
+        "joined",
+        "yoke-broken",
+        "report",
+        "lost-name",
+        "day",
+        "warned"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "spring",
+      "choice": "A",
+      "move": "Ordinary working",
+      "gates": [
+        "reflection",
+        "hymn",
+        "answer",
+        "relay"
+      ],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "3.5e",
+          "label": "Union",
+          "dc": 30,
+          "modifier": 24,
+          "roll_d20": 17,
+          "total": 41,
+          "success": true,
+          "critical": false,
+          "fumble": false,
+          "header": "═══ SKILL CHECK: Union (3.5e) ═══\nd20 roll: 17 + modifier +24 = 41  vs DC 30\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "Neme carries the first plea."
+      ],
+      "after": {
+        "coin": 220,
+        "king": 0,
+        "water": 86800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "song",
+        "mirror",
+        "joined",
+        "yoke-broken",
+        "report",
+        "lost-name",
+        "day",
+        "warned",
+        "neme"
+      ],
+      "backend": "rust"
+    }
+  ],
+  "vent": true
+}
