@@ -542,17 +542,7 @@ def creature_card(entry):
 
     # Melee first, then best expected damage, so a policy taking the first
     # attack in reach uses the strongest melee attack.
-    def worth(rule):
-        e = rule["effects"][0]
-        if e["op"] == "test":
-            # A Flame weapon: the packet a failed Agility test lets through.
-            packet = e["fail"][0]
-            dice, _, bonus = packet["value"].partition("+")
-            n, f = (int(x) for x in dice.split("d"))
-            return (False, n * (f + 1) / 2 + int(bonus or 0))
-        n, f = (int(x) for x in e["dice"].split("d"))
-        return (not e.get("ranged"), (n * (f + 1) / 2 + e["bonus"]) * len(e.get("offsets", [0])))
-    abilities = dict(sorted(abilities.items(), key=lambda kv: worth(kv[1]), reverse=True))
+    abilities = dict(sorted(abilities.items(), key=lambda kv: rule_worth(kv[1]), reverse=True))
     dodge = None
     if ch.get("ag") is not None:
         dodge = ch["ag"] + s["dodge"] if s.get("dodge") is not None else ch["ag"] // 2
@@ -641,6 +631,23 @@ def creature_card(entry):
         else:
             card["omitted"].append("Daemonic Toughness rank conflicts with printed Total TB")
     return card, dict(speed=move)
+
+
+def rule_worth(rule):
+    """(melee, expected damage) of one card ability, for its place in the
+    policy: an ability with a melee attack ranks before ranged ones."""
+    melee, total = False, 0.0
+    for e in rule["effects"]:
+        if e["op"] == "test":
+            # A Flame weapon: the packet a failed Agility test lets through.
+            dice, _, bonus = e["fail"][0]["value"].partition("+")
+            n, f = (int(x) for x in dice.split("d"))
+            total += n * (f + 1) / 2 + int(bonus or 0)
+            continue
+        n, f = (int(x) for x in e["dice"].split("d"))
+        melee = melee or not e.get("ranged")
+        total += (n * (f + 1) / 2 + e["bonus"]) * len(e.get("offsets", [0]))
+    return (melee, total)
 
 
 def flame_attack(w, dice, bonus):
@@ -1092,7 +1099,55 @@ def vehicle_card(entry):
                          if v["manoeuvrability"] is not None else "")
                      + "; crew " + ", ".join(f"{k.upper()} {x}" for k, x in ch.items()), *stated]
     card["omitted"] = [x for x in card["omitted"] if not x.startswith("movement:")]
+    vehicle_pairs(card, entry)
     return card, actor
+
+
+def vehicle_pairs(card, entry):
+    """Two weapons in one action: a Dreadnought's Two-Weapon Wielder (Melee
+    and Ballistic) with Ambidextrous, two weapons at -10 each in a Full
+    Action (Rites of Battle PDF page 182): the best two melee weapons, and
+    the best two ranged (a Basic or Heavy gun is not fired in melee, so the
+    two kinds do not mix); the walker's own stomp is not a weapon in hand.
+    A Land Raider's Power of the Machine Spirit: one more ranged weapon at
+    the Machine Spirit's BS 50 with the pilot's shot (PDF page 172); a Flame
+    weapon needs no BS. Each pair is an ability with both weapons' attacks;
+    a weapon that already strikes twice (offsets) is not paired."""
+    v = entry["stats"]
+    abilities = card["abilities"]
+    single = [k for k, r in abilities.items()
+              if len(r["effects"]) == 1 and r["effects"][0]["op"] == "profile"
+              and "offsets" not in r["effects"][0] and not k.startswith("Combat Walker")]
+    ranged = [k for k in single if abilities[k]["effects"][0].get("ranged")]
+    melee = [k for k in single if k not in ranged]
+    flames = [k for k, r in abilities.items() if r["effects"][0]["op"] == "test"]
+    pairs = {}
+    if v["kind"] == "walker":
+        step = idioms.test_modifier(vehicles.TWO_WEAPON_PENALTY)
+        chosen = []
+        if len(melee) > 1:
+            chosen.append((melee[0], melee[1]))
+        if len(ranged) > 1:
+            chosen.append((ranged[0], ranged[1]))
+        for a, b in chosen:
+            effects = [copy.deepcopy(abilities[k]["effects"][0]) for k in (a, b)]
+            for e in effects:
+                e["accuracy"] += step
+            pairs[f"{a} and {b}"] = dict(time="main", effects=effects, full_round=True)
+    if entry["name"] in vehicles.MACHINE_SPIRIT and ranged and len(ranged + flames) > 1:
+        a, b = ranged[0], (ranged[1:] + flames)[0]
+        spirit = copy.deepcopy(abilities[b]["effects"][0])
+        if spirit["op"] == "profile":
+            block = {w["name"][:1].upper() + w["name"][1:]: w for w in vehicle_block(entry)["stats"]["weapons"]}
+            spirit["accuracy"] = idioms.attack(vehicles.MACHINE_SPIRIT_BS + weapon_terms(block[b])[1])
+        pairs[f"{a} with {b} (Machine Spirit)"] = dict(
+            time="main", effects=[copy.deepcopy(abilities[a]["effects"][0]), spirit],
+            **({"full_round": True} if any(abilities[k].get("full_round") for k in (a, b)) else {}))
+    if pairs:
+        card["abilities"] = dict(sorted({**abilities, **pairs}.items(),
+                                        key=lambda kv: rule_worth(kv[1]), reverse=True))
+        if "policy" in card:
+            card["policy"] = list(card["abilities"])
 
 
 def vehicle_report(key, *, reviewed=False):

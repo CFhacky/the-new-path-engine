@@ -101,7 +101,7 @@
    "Strength 70 (Unnatural Strength, bonus 14) and Agility 20 are the walker's own",
    "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
    "Dodge: the walker's own Agility 20 (Dreadnoughts have no Manoeuvrability bonus)",
-   "Two-Weapon Wielder (two weapons a turn at -10) is not applied: one weapon a turn"
+   "Two-Weapon Wielder and Ambidextrous: two weapons in one Full Action at -10 each"
   ],
   "repair": {
    "sha256": "384f57f3f54b606de71093a353ce2ff9224fc82d080db6a12e76c698f7f74a64",
@@ -472,7 +472,7 @@
    "Dodge: the walker's own Agility 10",
    "Frag Assault Launchers: one shot a fight, rolled as a pilot BS attack (the book's cone hits without a roll and forces Pinning)",
    "Seismic hammer's +2d10 against structures does not apply to a creature",
-   "Two-Weapon Wielder (two weapons a turn at -10) is not applied: one weapon a turn"
+   "Two-Weapon Wielder and Ambidextrous: two weapons in one Full Action at -10 each"
   ],
   "repair": {
    "sha256": "d870457bd283eb8d374979b31c78e69f2896229f6def247ae76ca6f80103b92d",
@@ -544,7 +544,7 @@
   "calls": [
    "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
    "No melee attack: a tank has no Strength and no close-combat weapon",
-   "Power of the Machine Spirit (one more weapon a turn at BS 50) is not applied: one weapon fires a turn"
+   "Power of the Machine Spirit (Rites of Battle PDF page 172): one more weapon fires each turn at the Machine Spirit's BS 50, as one action with the pilot's shot"
   ],
   "repair": {
    "sha256": "9e80415a985bd5c5760c71502b80fc103917a5a1a04af278c0e3b6f748ed3cf8",
@@ -618,7 +618,7 @@
   "calls": [
    "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
    "No melee attack: a tank has no Strength and no close-combat weapon",
-   "Power of the Machine Spirit (one more weapon a turn at BS 50) is not applied: one weapon fires a turn",
+   "Power of the Machine Spirit (Rites of Battle PDF page 172): one more weapon fires each turn at the Machine Spirit's BS 50, as one action with the pilot's shot",
    "Frag assault launchers are not carried: they fire the DEATHWATCH core frag grenade, whose Blast the engine does not run"
   ],
   "repair": {
@@ -693,7 +693,7 @@
    "Chassis (Structural Integrity, Armour, speed) is the Land Raider's (p. 172): the Redeemer changes only its weapons",
    "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
    "No melee attack: a tank has no Strength and no close-combat weapon",
-   "Power of the Machine Spirit (one more weapon a turn at BS 50) is not applied: one weapon fires a turn"
+   "Power of the Machine Spirit (Rites of Battle PDF page 172): one more weapon fires each turn at the Machine Spirit's BS 50, as one action with the pilot's shot"
   ],
   "repair": {
    "sha256": "0d1e579a253f86734a808eed75aa77f15de977b3228709d0a40ed9f4a06873ac",

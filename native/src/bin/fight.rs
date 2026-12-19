@@ -1651,6 +1651,21 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             let plural = if hits.len() > 1 { "s" } else { "" };
             bits.push(format!("{} extra hit{plural} ({} after DR)", hits.len(), hits.join(", ")));
         }
+        if defended && has("dodged_hits") {
+            // combat_log.line: abilities DODGE_BURST, the rest of the burst.
+            let dodged = e["dodged_hits"].as_i64().unwrap_or(0);
+            bits.push(format!("{dodged} hit{} dodged", if dodged > 1 { "s" } else { "" }));
+            let landed: Vec<String> = e.get("extra_hits").and_then(Value::as_array).into_iter().flatten().map(|h| py_str(&h["damage"])).collect();
+            if !landed.is_empty() {
+                bits.push(format!(
+                    "{} still hit ({} after DR); {} damage ({target} {} HP)",
+                    landed.len(),
+                    landed.join(", "),
+                    text(e, "damage_dealt"),
+                    text(e, "target_hp_after")
+                ));
+            }
+        }
         if !defended && get("result").and_then(Value::as_str) == Some("negated after defense") {
             // combat_log.line: the strike hit and was then negated (a ray's
             // spell resistance held); the event has no HP after it.

@@ -5714,7 +5714,7 @@ class Turn:
                 return False, branch["effect"]
         return True, None
 
-    def extra_hits(self, j, e, event, bonus, dr):
+    def extra_hits(self, j, e, event, bonus, dr, dodged=None):
         """EXTRA_HITS: the hits a 40K burst, Twin-linked or Storm weapon adds
         to a strike that landed (DEATHWATCH core: Semi-Auto Burst, one extra
         hit for every two Degrees of Success; Full Auto Burst, one for every
@@ -5722,7 +5722,10 @@ class Turn:
         Degrees; Storm doubles the hits). A Degree is ``per`` points of the
         d20 total over the AC. Each extra hit rolls the weapon's damage again
         (dropped and proven dice included, no Fury or critical) against the
-        strike's DR; they stop when the target falls."""
+        strike's DR; they stop when the target falls. ``dodged`` is the
+        Degrees of a successful Dodge: it negated the first hit and negates
+        one more for each Degree (DEATHWATCH core p. 239, Dodging Full Auto
+        or Semi-Auto Bursts); the rest land (DODGE_BURST)."""
         spec = e["extra_hits"]
         margin = max(0, event["d20_total"] - event["target_ac"])
         n = min(spec["max"], margin // spec["per"]) if spec["per"] else 0
@@ -5730,6 +5733,9 @@ class Turn:
             n += 1
         if spec["storm"]:
             n = 2 * (n + 1) - 1
+        if dodged is not None:
+            event["dodged_hits"] = min(n + 1, dodged + 1)
+            n = max(0, n - dodged)
         t = self.d[j]
         hits = []
         for _ in range(n):
@@ -6442,6 +6448,13 @@ class Turn:
             if e.get("extra_hits") and event.get("result") == "HIT — damage dealt":
                 self.extra_hits(j, e, event, w.bonus, armour_hit["dr"] if armour_hit is not None
                                 else divide_dr(standing_dr, divisor))
+            elif (e.get("extra_hits") and e["extra_hits"]["per"] and event.get("defended")
+                  and event.get("active_defense") == "Dodge"):
+                # DODGE_BURST: a Dodge against a Semi- or Full Auto Burst
+                # negates one hit and one more per Degree of Success (one
+                # point of the 3d6 margin: the idiom table's DEFENSE_PER_10).
+                self.extra_hits(j, e, event, w.bonus, divide_dr(standing_dr, divisor),
+                                dodged=event["defense_target"] - event["defense_total"])
             hp_lost = hp_before - t.hp
             self.survive(j)
             t.all_out = was

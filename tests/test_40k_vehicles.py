@@ -215,13 +215,33 @@ class Cards(unittest.TestCase):
         # The Ironclad parries with its Close Combat Weapon, not the Unwieldy
         # seismic hammer it strikes with first.
         ironclad, _ = c.vehicle_card(c.vehicle_profiles()["ironclad dreadnought"])
-        self.assertEqual(next(iter(ironclad["abilities"])), "Seismic hammer")
+        # The two-weapon pair leads; of the single weapons the seismic hammer.
+        self.assertEqual(list(ironclad["abilities"])[:2],
+                         ["Seismic hammer and Dreadnought Close Combat Weapon", "Seismic hammer"])
         # Power Field (abilities POWER_FIELD): the weapon carries the flag,
         # and the card parries with a power weapon.
         self.assertTrue(ironclad["abilities"]["Dreadnought Close Combat Weapon"]["effects"][0]["power_field"])
         self.assertTrue(ironclad["power_field_parry"])
         self.assertFalse(any("power field" in o for o in ironclad["omitted"]))
         self.assertNotIn("Seismic hammer: unwieldy not applied", ironclad["omitted"])
+        # Two-Weapon Wielder with Ambidextrous (Rites of Battle PDF page 182):
+        # two melee or two ranged weapons in one Full Action at -10 (-2) each.
+        pair = ironclad["abilities"]["Seismic hammer and Dreadnought Close Combat Weapon"]
+        self.assertTrue(pair["full_round"])
+        self.assertEqual([e["accuracy"] for e in pair["effects"]],
+                         [ironclad["abilities"][k]["effects"][0]["accuracy"] - 2
+                          for k in ("Seismic hammer", "Dreadnought Close Combat Weapon")])
+        self.assertIn("Astartes Meltagun and Astartes Storm Bolter", ironclad["abilities"])
+        self.assertFalse(any("Combat Walker" in k and " and " in k for k in ironclad["abilities"]))
+        # Power of the Machine Spirit (PDF page 172): one more weapon at BS 50.
+        crusader, _ = c.vehicle_card(c.vehicle_profiles()["land raider crusader"])
+        spirit = next(r for k, r in crusader["abilities"].items() if k.endswith("(Machine Spirit)"))
+        self.assertEqual(spirit["effects"][1]["accuracy"],
+                         idioms.attack(50 + c.weapon_terms(next(
+                             w for w in c.vehicle_block(c.vehicle_profiles()["land raider crusader"])["stats"]["weapons"]
+                             if w["name"] == "Sponson-mounted Hurricane Bolters"))[1]))
+        self.assertEqual(next(iter(crusader["abilities"])), next(k for k in crusader["abilities"]
+                                                                if k.endswith("(Machine Spirit)")))
         furioso, _ = c.vehicle_card(c.vehicle_profiles()["furioso dreadnought"])
         self.assertEqual(furioso["abilities"]["Bloodfists"]["effects"][0]["offsets"], [-2, -2])
 

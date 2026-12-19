@@ -61,8 +61,15 @@ DE_FORT = ("Toughness, Fortitude and Constitution are the {crew}'s (the profile 
            "Toughness)")
 DE_DODGE = ("Dodge: the driver's Agility (the {crew}'s {ag}) plus the vehicle's "
             "Manoeuvrability, the DEATHWATCH vehicle Dodge test")
-SPIRIT_CALL = ("Power of the Machine Spirit (one more weapon a turn at BS 50) is not "
-               "applied: one weapon fires a turn")
+SPIRIT_CALL = ("Power of the Machine Spirit (Rites of Battle PDF page 172): one more weapon fires "
+               "each turn at the Machine Spirit's BS 50, as one action with the pilot's shot")
+# Power of the Machine Spirit (Rites of Battle PDF page 172): the commander fires
+# one additional weapon system at the Machine Spirit's BS 50.
+MACHINE_SPIRIT = {"Land Raider", "Land Raider Crusader", "Land Raider Redeemer"}
+MACHINE_SPIRIT_BS = 50
+# Dreadnoughts count as having Two-Weapon Wielder (Melee and Ballistic) and
+# Ambidextrous (Rites of Battle PDF page 182): two weapons a turn at -10 each.
+TWO_WEAPON_PENALTY = -10
 
 # Weapon fields: name, dice, faces, bonus, kind, pen, range (metres, None in
 # melee), rof (single shot allowed, Semi-Auto RoF, Full Auto RoF; None in
@@ -120,7 +127,7 @@ VEHICLES = {
                "Strength 70 (Unnatural Strength, bonus 14) and Agility 20 are the walker's own",
                FORT_CALL,
                "Dodge: the walker's own Agility 20 (Dreadnoughts have no Manoeuvrability bonus)",
-               "Two-Weapon Wielder (two weapons a turn at -10) is not applied: one weapon a turn"]),
+               "Two-Weapon Wielder and Ambidextrous: two weapons in one Full Action at -10 each"]),
     "ironclad dreadnought": dict(
         name="Ironclad Dreadnought", book=RITES, pages=[182],
         kind="walker", si=35, armour=(43, 36, 20), speed=8, manoeuvrability=None, size="enormous",
@@ -143,7 +150,7 @@ VEHICLES = {
                "Frag Assault Launchers: one shot a fight, rolled as a pilot BS attack (the book's "
                "cone hits without a roll and forces Pinning)",
                "Seismic hammer's +2d10 against structures does not apply to a creature",
-               "Two-Weapon Wielder (two weapons a turn at -10) is not applied: one weapon a turn"]),
+               "Two-Weapon Wielder and Ambidextrous: two weapons in one Full Action at -10 each"]),
     "furioso dreadnought": dict(
         name="Furioso Dreadnought", book=FIRST_FOUNDING, pages=[42, 43],
         kind="walker", si=35, armour=(43, 37, 20), speed=7, manoeuvrability=None, size="enormous",

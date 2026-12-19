@@ -180,6 +180,24 @@ class WeaponRules(unittest.TestCase):
                 return
         self.fail("no weapon destroyed in 40 seeds")
 
+    def test_a_dodge_against_a_burst_negates_one_hit_a_degree(self):
+        burst = dict(extra_hits=dict(per=2, max=6, twin=False, storm=False))
+        for seed in range(60):
+            state = self.fixture(burst, seed=seed)
+            state["sheets"][1]["card"]["dodge"] = 12
+            _final, log = self.both(state)
+            strike = self.strike(log)
+            if strike.get("defended") and "dodged_hits" in strike:
+                margin = strike["d20_total"] - strike["target_ac"]
+                n = min(6, max(0, margin) // 2)
+                degrees = strike["defense_target"] - strike["defense_total"]
+                self.assertEqual(strike["dodged_hits"], min(n + 1, degrees + 1))
+                self.assertEqual(len(strike.get("extra_hits", [])), max(0, n - degrees))
+                if strike.get("extra_hits"):
+                    self.assertEqual(strike["damage_dealt"], sum(h["damage"] for h in strike["extra_hits"]))
+                    return
+        self.fail("no dodged burst with hits left over in 60 seeds")
+
 
 if __name__ == "__main__":
     unittest.main()

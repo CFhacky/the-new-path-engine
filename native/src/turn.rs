@@ -11459,7 +11459,8 @@ impl Turn {
     /// Success is ``per`` points of the d20 total over the AC; each extra hit
     /// rolls the weapon's damage again (dropped and proven dice, no Fury or
     /// critical) against the strike's DR, until the target falls.
-    fn extra_hits(&mut self, j: usize, e: &Value, x: &mut Map<String, Value>, bonus: i64, dr: i64, sides: i64) -> R<()> {
+    fn extra_hits(&mut self, j: usize, e: &Value, x: &mut Map<String, Value>, bonus: i64, dr: i64, sides: i64,
+                  dodged: Option<i64>) -> R<()> {
         let spec = &e["extra_hits"];
         let margin = (x["d20_total"].as_i64().unwrap_or(0) - x["target_ac"].as_i64().unwrap_or(0)).max(0);
         let per = spec["per"].as_i64().unwrap_or(0);
@@ -11469,6 +11470,12 @@ impl Turn {
         }
         if spec["storm"] == json!(true) {
             n = 2 * (n + 1) - 1;
+        }
+        // abilities DODGE_BURST: a successful Dodge negated the first hit
+        // and one more for each Degree.
+        if let Some(d) = dodged {
+            x.insert("dodged_hits".into(), json!((n + 1).min(d + 1)));
+            n = (n - d).max(0);
         }
         let Some((count, _, dice_mod)) = parse_dice(e["dice"].as_str().unwrap_or("")) else {
             return unsupported("profile dice");
@@ -12492,7 +12499,18 @@ impl Turn {
             x.insert("deathblow".into(), json!(true));
         }
         if e.get("extra_hits").is_some_and(crate::turn::truthy) && x.get("result") == Some(&json!("HIT — damage dealt")) {
-            self.extra_hits(j, e, &mut x, weapon_bonus, strike_dr, sides)?;
+            self.extra_hits(j, e, &mut x, weapon_bonus, strike_dr, sides, None)?;
+        } else if e.get("extra_hits").is_some_and(crate::turn::truthy)
+            && e["extra_hits"]["per"].as_i64().unwrap_or(0) != 0
+            && x.get("defended") == Some(&json!(true))
+            && x.get("active_defense") == Some(&json!("Dodge"))
+        {
+            // abilities DODGE_BURST.
+            let props = strike_properties(e, &self.s["units"][i]["mods"]);
+            let (standing, _) = self.dr_parts(j, &props)?;
+            let dr = divide_dr(standing, e.get("armor_divisor"));
+            let degrees = x["defense_target"].as_i64().unwrap_or(0) - x["defense_total"].as_i64().unwrap_or(0);
+            self.extra_hits(j, e, &mut x, weapon_bonus, dr, sides, Some(degrees))?;
         }
         let hp_lost = hp_before - self.ni(j, "hp");
         self.survive(j)?;
