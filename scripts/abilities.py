@@ -395,6 +395,8 @@ MODS = {
     "max_hp",
     "stun_resist",
     "frenzied_no_parry",
+    # PINNED (Turn.pin_escape): a 40K Pinning test failed.
+    "pinned",
     "battle_rage",
     "reroll_miss_per_round",
     # REROLL_MISSES (note below).
@@ -1070,6 +1072,8 @@ MISSING_CHARACTERISTIC = "missing base characteristic"
 # that way (TRANSLATED_TEST).
 TEST_SAVE = {"t": "fort", "ag": "ref", "wp": "will"}
 TEST_SAVE_DC = 15
+# PINNED: -20 to Ballistic Skill Tests, on the d20 (two points per 10).
+PINNED_ACCURACY = -4
 
 
 def characteristic_of(stat):
@@ -2467,7 +2471,7 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
                          "optical_darkvision", "optical_infravision", "night_visual_spot",
                          "sealed_toxin_disease_ht", "olfactory_fright_will",
                          "night_visual_vision", "night_visual_percentile", "photon_flash_immune",
-                         "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage",
+                         "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage", "pinned",
                          "reroll_miss_per_round", "reroll_misses", "reroll_misses_faster"):
             integer(e["value"], 1)
         if e["stat"] in ("force_field", "field_overload", "field_ranged_only"):
@@ -4115,6 +4119,10 @@ class Turn:
     def other(self, i):
         return 1 - i
 
+    def enemies(self, i):
+        """The pair engine's one foe (roster.Turn.enemies lists every one)."""
+        return [1 - i]
+
     def struck(self, i, j, event, effect):
         """Hook after a strike resolves. The pair engine has no sensing."""
 
@@ -4271,6 +4279,9 @@ class Turn:
         if name in u.get("wrecked", []):
             # POWER_FIELD: a parry with a power weapon destroyed it.
             return self.reject("weapon destroyed")
+        if a.get("full_round") and self.mod(i, "pinned") > 0:
+            # PINNED: "A Pinned character may only take Half Actions."
+            return self.reject("pinned: half actions only")
         blocker = self.power_blocker(i, a)
         if blocker:
             return self.reject(blocker)
@@ -5354,6 +5365,34 @@ class Turn:
         if keep:
             self.u[j]["dots"] = keep
 
+    def pin_engaged(self, j):
+        """PINNED: "A character engaged in melee combat automatically
+        escapes Pinning" (DEATHWATCH core p. 249), at the start of its turn."""
+        if self.mod(j, "pinned") > 0 and self.present(j) and any(
+                self.pair_distance(j, k) <= 5 for k in self.enemies(j)):
+            self.unpin(j, dict(actor=j, pinned_escaped="engaged in melee"))
+
+    def pin_escape(self, j):
+        """PINNED: a Willpower test at the end of the pinned creature's turn
+        escapes Pinning (DEATHWATCH core p. 248); one without Willpower or
+        a Will save is not held."""
+        if self.mod(j, "pinned") <= 0 or self.done() or not self.present(j):
+            return
+        if not self.testable(j, "wp"):
+            self.unpin(j, dict(actor=j, pinned_escaped="no Willpower"))
+            return
+        event = dict(actor=j, tester=j, test="wp", kind="pinning_escape", modifier=0)
+        escaped = self.d100_roll(j, "wp", "pinning_escape", 0, "tens", event)[0]
+        self.events.append(event)
+        if escaped:
+            self.unpin(j, dict(actor=j, pinned_escaped="Willpower"))
+
+    def unpin(self, j, event):
+        u = self.u[j]
+        u["mods"] = [m for m in u["mods"] if m["stat"] != "pinned"]
+        self.sync_scores(j)
+        self.events.append(event)
+
     def power_field(self, j, i, e):
         """POWER_FIELD (DEATHWATCH core p. 145): j parried i's melee attack
         with a Power Field weapon (card ``power_field_parry``); unless i's
@@ -5775,6 +5814,9 @@ class Turn:
             e = {k: v for k, v in e.items() if k != "scale_vs"}
             if sv["immunity"] in self.c[j].get("effect_immunities", ()):
                 e["scale"] = sv["scale"]
+        if e.get("ranged") and self.mod(i, "pinned") > 0:
+            # PINNED: -20 to Ballistic Skill Tests (DEATHWATCH core p. 248).
+            e = dict(e, accuracy=e["accuracy"] + PINNED_ACCURACY)
         if "only" in e or "except" in e or "by_type" in e:
             # Disrupt Undead tests the type before its touch attack
             # (TemplePlus Spell135); Searing Light picks its dice by type
@@ -6811,6 +6853,7 @@ class Turn:
                     self.effect(i, hold["pulse"])
             self.dot_tick(i)
             self.retest_tick(i)
+            self.pin_engaged(i)
             if choice and not cannot_act and "snare" in u and not self.done():
                 self.snare_escape(i, choice)
             # ON_FIRE: the burning creature's turn went on screaming or on
@@ -6871,6 +6914,7 @@ class Turn:
                 self.fire(i, "end")
             self.opposing_windows(i)
             self.expire(i, "end")
+            self.pin_escape(i)
             actor.end_own_turn()
         for d, u in zip(self.d, self.u):
             u["native"] = asdict(d)

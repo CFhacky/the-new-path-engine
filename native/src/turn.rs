@@ -475,7 +475,7 @@ const MOD_STATS: &[&str] = &[
     "optical_darkvision", "optical_infravision", "night_visual_spot", "night_visual_vision",
     "sealed_toxin_disease_ht", "olfactory_fright_will",
     "night_visual_percentile", "photon_flash_immune",
-    "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage", "reroll_miss_per_round",
+    "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage", "pinned", "reroll_miss_per_round",
     // abilities.MODS REROLL_MISSES.
     "reroll_misses", "reroll_misses_faster",
     // abilities.MODS SR_MOD and TEMP_HP: spell resistance and temporary hit points.
@@ -962,6 +962,8 @@ const MISSING_CHARACTERISTIC: &str = "missing base characteristic";
 /// characteristics answers a 40K test of T, Ag or WP as a d20 save against
 /// DC 15, +2 on the d20 per +10 (the owner's translator table).
 const TEST_SAVE_DC: i64 = 15;
+/// abilities PINNED_ACCURACY: -20 BS on the d20.
+const PINNED_ACCURACY: i64 = -4;
 fn test_save(k: &str) -> Option<&'static str> {
     match k {
         "t" => Some("fort"),
@@ -6237,6 +6239,7 @@ impl Turn {
         }
         self.dot_tick(i)?;
         self.retest_tick(i)?;
+        self.pin_engaged(i)?;
         if let Some(stat) = snare_choice {
             if let Some(rating) = self.s["units"][i]["snare"].as_i64() {
                 if !cannot_act && !self.done() {
@@ -6289,6 +6292,7 @@ impl Turn {
             }
         }
         self.expire(i, "end")?;
+        self.pin_escape(i)?;
         self.end_own_turn(i)?;
         let index = self.s["index"].as_u64().unwrap_or(0);
         self.s["index"] = json!(index + 1);
@@ -8174,6 +8178,10 @@ impl Turn {
             // POWER_FIELD: a parry with a power weapon destroyed it.
             return no("weapon destroyed");
         }
+        if truthy(&self.rule(k, name)["full_round"]) && self.mod_sum(k, "pinned") > 0 {
+            // abilities PINNED: half actions only.
+            return no("pinned: half actions only");
+        }
         let flag = |key: &str| rule.get(key).is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false)));
         let wflag = |t: &Turn, key: &str| t.window.get(key).is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false)));
         let crippled = self.nat(k, "crippled").clone();
@@ -9646,6 +9654,42 @@ impl Turn {
                 event["stunned_rounds"] = json!(rounds);
             }
         }
+        self.event(event);
+        Ok(())
+    }
+
+    /// abilities.Turn.pin_engaged (PINNED): engaged in melee, a pinned
+    /// creature escapes at the start of its turn.
+    fn pin_engaged(&mut self, j: usize) -> R<()> {
+        let engaged = self.enemies(j).into_iter().any(|k| self.same_plane(j, k) && self.dist(j, k) <= 5.0);
+        if self.mod_sum(j, "pinned") > 0 && self.present(j) && engaged {
+            self.unpin(j, json!({"actor": j, "pinned_escaped": "engaged in melee"}))?;
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.pin_escape (PINNED): the end-of-turn Willpower test.
+    fn pin_escape(&mut self, j: usize) -> R<()> {
+        if self.mod_sum(j, "pinned") <= 0 || self.done() || !self.present(j) {
+            return Ok(());
+        }
+        if !self.testable(j, "wp") {
+            return self.unpin(j, json!({"actor": j, "pinned_escaped": "no Willpower"}));
+        }
+        let mut event = json!({"actor": j, "tester": j, "test": "wp", "kind": "pinning_escape", "modifier": 0});
+        let escaped = self.d100_roll(j, "wp", Some("pinning_escape"), 0, "tens", &mut event, "", 101)?.0;
+        self.event(event);
+        if escaped {
+            self.unpin(j, json!({"actor": j, "pinned_escaped": "Willpower"}))?;
+        }
+        Ok(())
+    }
+
+    fn unpin(&mut self, j: usize, event: Value) -> R<()> {
+        let mods = self.s["units"][j]["mods"].as_array().cloned().unwrap_or_default();
+        let kept: Vec<Value> = mods.into_iter().filter(|m| m["stat"] != json!("pinned")).collect();
+        self.s["units"][j]["mods"] = Value::Array(kept);
+        self.sync_scores(j)?;
         self.event(event);
         Ok(())
     }
@@ -11373,6 +11417,16 @@ impl Turn {
             }
             return self.profile(i, &e, opportunity);
         }
+        // abilities PINNED: -20 to Ballistic Skill Tests.
+        let pinned_e;
+        let e = if truthy(&e["ranged"]) && self.mod_sum(i, "pinned") > 0 {
+            let mut x = e.clone();
+            x["accuracy"] = json!(x["accuracy"].as_i64().unwrap_or(0) + PINNED_ACCURACY);
+            pinned_e = x;
+            &pinned_e
+        } else {
+            e
+        };
         self.end_ordinary_invisibility(i, "attack");
         if self.dream(i)["engaged"] != json!(true) && self.dream_rounds(i, j) >= 3 {
             self.set_dream(i, "active", json!(false));

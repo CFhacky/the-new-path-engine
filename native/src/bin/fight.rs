@@ -1711,6 +1711,24 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             text(e, "value")
         ));
     }
+    if has("pinned_escaped") {
+        // combat_log.line: abilities PINNED, free to act normally.
+        return Some(format!("{} is no longer Pinned ({})", name(ids, get("actor")), text(e, "pinned_escaped")));
+    }
+    if has("focus_hit") && has("target") {
+        // combat_log.line: a 40K hit without an attack roll meets armour.
+        let place = if has("location") { format!(" to the {}", text(e, "location")) } else { String::new() };
+        let armour = if has("points") { format!("armour {}, ", text(e, "points")) } else { String::new() };
+        let dr = if has("dr") { text(e, "dr") } else { "0".to_string() };
+        return Some(format!(
+            "{} → {}: {} hit {}{place}, Pen {}; {armour}DR {dr}",
+            name(ids, get("actor")),
+            name(ids, get("target")),
+            text(e, "kind"),
+            text(e, "focus_hit"),
+            text(e, "pen")
+        ));
+    }
     if has("power_field") && has("roll") {
         // combat_log.line: abilities POWER_FIELD, a parry with a power weapon.
         let verdict = if truthy(get("destroyed")) { "destroys" } else { "spares" };

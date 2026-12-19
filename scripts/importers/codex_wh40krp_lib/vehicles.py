@@ -147,8 +147,8 @@ VEHICLES = {
                "Strength 75 (Unnatural Strength, bonus 14) and Agility 10 are the walker's own",
                FORT_CALL,
                "Dodge: the walker's own Agility 10",
-               "Frag Assault Launchers: one shot a fight, rolled as a pilot BS attack (the book's "
-               "cone hits without a roll and forces Pinning)",
+               "Frag Assault Launchers: one shot a fight as a Free Action, hitting without a roll "
+               "(the cone hits everything within 10 m)",
                "Seismic hammer's +2d10 against structures does not apply to a creature",
                "Two-Weapon Wielder and Ambidextrous: two weapons in one Full Action at -10 each"]),
     "furioso dreadnought": dict(
