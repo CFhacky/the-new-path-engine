@@ -1,0 +1,481 @@
+[
+  {
+    "scope": "Demiurge • Wolf campaign • isolated preview",
+    "actor": "Vey",
+    "mode": "GM proposal",
+    "constraints": {
+      "desire": {
+        "value": "A permanent summer in his capital",
+        "source": "ridge",
+        "citation": {
+          "url": "Demiurge_Wolf.md#ridge",
+          "locator": "The sun in the wolf’s belly"
+        }
+      }
+    },
+    "beliefs": {},
+    "recommended": {
+      "move": "Whistle for the wolf",
+      "status": "available",
+      "priority": 1,
+      "cost": "Spend the yoke",
+      "abandon_if": "Sava is outside a hundred yards",
+      "basis": "Keep the capital warm",
+      "failed": [],
+      "unverified": [],
+      "source": {
+        "url": "Demiurge_Wolf.md#barracks",
+        "locator": "The price of obedience"
+      }
+    },
+    "options": [
+      {
+        "move": "Whistle for the wolf",
+        "status": "available",
+        "priority": 1,
+        "cost": "Spend the yoke",
+        "abandon_if": "Sava is outside a hundred yards",
+        "basis": "Keep the capital warm",
+        "failed": [],
+        "unverified": [],
+        "source": {
+          "url": "Demiurge_Wolf.md#barracks",
+          "locator": "The price of obedience"
+        }
+      },
+      {
+        "move": "Beg Sava to bring daylight",
+        "status": "available",
+        "priority": 2,
+        "cost": "Kneel before the ranks",
+        "abandon_if": "The bearer leaves",
+        "basis": "Keep the capital warm",
+        "failed": [],
+        "unverified": [],
+        "source": {
+          "url": "Demiurge_Wolf.md#barracks",
+          "locator": "The price of obedience"
+        }
+      },
+      {
+        "move": "Flee to the winter bell",
+        "status": "available",
+        "priority": 3,
+        "cost": "Abandon the barracks",
+        "abandon_if": "The road is closed",
+        "basis": "Keep the capital warm",
+        "failed": [],
+        "unverified": [],
+        "source": {
+          "url": "Demiurge_Wolf.md#barracks",
+          "locator": "The price of obedience"
+        }
+      }
+    ]
+  },
+  {
+    "scope": "Demiurge • Wolf campaign • isolated preview",
+    "mode": "preview",
+    "backend": "rust",
+    "assumptions": {
+      "bound": false,
+      "joined": true,
+      "mirror": true
+    },
+    "scenes": {
+      "pits": {
+        "failed": [],
+        "predecessors": {},
+        "status": "assumed_complete",
+        "unverified": [],
+        "scene": "The skin of a god",
+        "actors": [
+          "Sal"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#pits",
+          "locator": "The skin of a god"
+        }
+      },
+      "gate": {
+        "failed": [],
+        "predecessors": {
+          "pits": "assumed_complete"
+        },
+        "status": "assumed_complete",
+        "unverified": [],
+        "scene": "The gate of hungry wives",
+        "actors": [
+          "Kit"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#gate",
+          "locator": "The gate of hungry wives"
+        }
+      },
+      "glass": {
+        "failed": [],
+        "predecessors": {
+          "gate": "assumed_complete"
+        },
+        "status": "assumed_complete",
+        "unverified": [],
+        "scene": "The bride of the furnace",
+        "actors": [
+          "Doss"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#glass",
+          "locator": "The bride of the furnace"
+        }
+      },
+      "kiln": {
+        "failed": [],
+        "predecessors": {
+          "glass": "assumed_complete"
+        },
+        "status": "assumed_complete",
+        "unverified": [],
+        "scene": "When the wolf stands upright",
+        "actors": [
+          "Sava"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#kiln",
+          "locator": "When the wolf stands upright"
+        }
+      },
+      "barracks": {
+        "failed": [],
+        "predecessors": {
+          "kiln": "assumed_complete"
+        },
+        "status": "available",
+        "unverified": [],
+        "scene": "The price of obedience",
+        "actors": [
+          "Mor"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#barracks",
+          "locator": "The price of obedience"
+        }
+      },
+      "ridge": {
+        "failed": [],
+        "predecessors": {
+          "barracks": "available"
+        },
+        "status": "reachable_after_predecessors",
+        "unverified": [],
+        "scene": "The sun in the wolf’s belly",
+        "actors": [
+          "Sava"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#ridge",
+          "locator": "The sun in the wolf’s belly"
+        }
+      },
+      "lamp": {
+        "failed": [],
+        "predecessors": {
+          "ridge": "reachable_after_predecessors"
+        },
+        "status": "reachable_after_predecessors",
+        "unverified": [],
+        "scene": "The son outside the wall",
+        "actors": [
+          "Iven"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#lamp",
+          "locator": "The son outside the wall"
+        }
+      },
+      "spring": {
+        "failed": [],
+        "predecessors": {
+          "lamp": "reachable_after_predecessors"
+        },
+        "status": "reachable_after_predecessors",
+        "unverified": [],
+        "scene": "The thirst of a god",
+        "actors": [
+          "Neme"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#spring",
+          "locator": "The thirst of a god"
+        }
+      },
+      "call": {
+        "failed": [
+          "bound"
+        ],
+        "predecessors": {
+          "kiln": "assumed_complete"
+        },
+        "status": "blocked",
+        "unverified": [],
+        "scene": "The king whistles",
+        "actors": [
+          "Mor"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#barracks",
+          "locator": "The price of obedience"
+        },
+        "alternatives": {},
+        "gm_decision": null
+      },
+      "reflection": {
+        "failed": [],
+        "predecessors": {
+          "kiln": "assumed_complete"
+        },
+        "status": "available",
+        "unverified": [],
+        "scene": "Turn the sun",
+        "actors": [
+          "Mor"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#barracks",
+          "locator": "The price of obedience"
+        }
+      },
+      "hymn": {
+        "failed": [],
+        "predecessors": {
+          "barracks": "available"
+        },
+        "status": "needs_evidence",
+        "unverified": [
+          "song"
+        ],
+        "scene": "Kit sings through the scar",
+        "actors": [
+          "Sava"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#ridge",
+          "locator": "The sun in the wolf’s belly"
+        }
+      },
+      "opening": {
+        "failed": [],
+        "predecessors": {
+          "ridge": "reachable_after_predecessors"
+        },
+        "status": "needs_evidence",
+        "unverified": [
+          "path"
+        ],
+        "scene": "The mistress opens a mirror",
+        "actors": [
+          "Iven"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#lamp",
+          "locator": "The son outside the wall"
+        }
+      },
+      "rescue": {
+        "failed": [],
+        "predecessors": {
+          "kiln": "assumed_complete"
+        },
+        "status": "needs_evidence",
+        "unverified": [
+          "allies"
+        ],
+        "scene": "The women unbar the flue",
+        "actors": [
+          "Mor"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#barracks",
+          "locator": "The price of obedience"
+        }
+      },
+      "answer": {
+        "failed": [],
+        "predecessors": {
+          "barracks": "available"
+        },
+        "status": "reachable_after_predecessors",
+        "unverified": [],
+        "scene": "Sava bears the sun",
+        "actors": [
+          "Sava"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#ridge",
+          "locator": "The sun in the wolf’s belly"
+        }
+      },
+      "relay": {
+        "failed": [],
+        "predecessors": {
+          "lamp": "reachable_after_predecessors"
+        },
+        "status": "needs_evidence",
+        "unverified": [
+          "warned"
+        ],
+        "scene": "The water sellers prepare",
+        "actors": [
+          "Neme"
+        ],
+        "authorship": "locked_prep",
+        "source": {
+          "url": "Demiurge_Wolf.md#spring",
+          "locator": "The thirst of a god"
+        }
+      }
+    },
+    "fact_sources": {
+      "bound": {
+        "source": "barracks",
+        "status": "unknown",
+        "value": null,
+        "citation": {
+          "url": "Demiurge_Wolf.md#barracks",
+          "locator": "The price of obedience"
+        }
+      },
+      "mirror": {
+        "source": "barracks",
+        "status": "unknown",
+        "value": null,
+        "citation": {
+          "url": "Demiurge_Wolf.md#barracks",
+          "locator": "The price of obedience"
+        }
+      },
+      "song": {
+        "source": "ridge",
+        "status": "unknown",
+        "value": null,
+        "citation": {
+          "url": "Demiurge_Wolf.md#ridge",
+          "locator": "The sun in the wolf’s belly"
+        }
+      },
+      "path": {
+        "source": "lamp",
+        "status": "unknown",
+        "value": null,
+        "citation": {
+          "url": "Demiurge_Wolf.md#lamp",
+          "locator": "The son outside the wall"
+        }
+      },
+      "allies": {
+        "source": "barracks",
+        "status": "unknown",
+        "value": null,
+        "citation": {
+          "url": "Demiurge_Wolf.md#barracks",
+          "locator": "The price of obedience"
+        }
+      },
+      "joined": {
+        "source": "ridge",
+        "status": "unknown",
+        "value": null,
+        "citation": {
+          "url": "Demiurge_Wolf.md#ridge",
+          "locator": "The sun in the wolf’s belly"
+        }
+      },
+      "warned": {
+        "source": "spring",
+        "status": "unknown",
+        "value": null,
+        "citation": {
+          "url": "Demiurge_Wolf.md#spring",
+          "locator": "The thirst of a god"
+        }
+      }
+    }
+  },
+  {
+    "scope": "Demiurge • Wolf campaign • isolated preview",
+    "fact": "flight",
+    "witnesses_assumed": [
+      "Mor"
+    ],
+    "clock": "minutes",
+    "possible_reports": [
+      {
+        "recipient": "Iven",
+        "earliest_possible": 120,
+        "chain": [
+          {
+            "from": "Mor",
+            "to": "Iven",
+            "channel": "charcoal road on foot",
+            "source": {
+              "url": "Demiurge_Wolf.md#barracks",
+              "locator": "The price of obedience"
+            }
+          }
+        ],
+        "distortions": [],
+        "status": "possible_report",
+        "actors": [
+          "Mor",
+          "Iven"
+        ]
+      }
+    ],
+    "waiting": [],
+    "complete": true
+  },
+  {
+    "scope": "Demiurge • Wolf campaign • isolated preview",
+    "entity": "Stenn",
+    "lane": "camp",
+    "clock": "relief",
+    "last_confirmed": [],
+    "status": "conflict",
+    "conflicts": [
+      {
+        "record": {
+          "entity": "Stenn",
+          "source": "kiln",
+          "start": 0,
+          "end": 60,
+          "kind": "presence",
+          "place": "kiln",
+          "status": "locked_prep",
+          "clock": "relief"
+        },
+        "source": {
+          "url": "Demiurge_Wolf.md#kiln",
+          "locator": "When the wolf stands upright"
+        },
+        "reason": "Overlapping location"
+      }
+    ],
+    "unknown": [],
+    "support": [],
+    "coverage": "Only commitments and routes in the supplied source model"
+  }
+]

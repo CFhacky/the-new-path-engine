@@ -1,0 +1,690 @@
+{
+  "rev": "d525236db0ab51ff0bf6c4735bc87e06ff184c3d",
+  "hybrid": {
+    "fund": 580,
+    "runs": [
+      {
+        "job": 1,
+        "crew": "Vara",
+        "start": 1,
+        "end": 4,
+        "cap": 36,
+        "spent": 36,
+        "returned": 0,
+        "claim": "full",
+        "rolls": [
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "GURPS",
+              "label": "win",
+              "skill": 14,
+              "modifier": 0,
+              "effective_skill": 14,
+              "roll_3d6": 10,
+              "rolls": [
+                4,
+                2,
+                4
+              ],
+              "margin": 4,
+              "success": true,
+              "critical_success": false,
+              "critical_failure": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (GURPS) \u2550\u2550\u2550\n3d6 roll: [4, 2, 4] = 10  vs target 14 (skill +0 applied)\nRESULT: SUCCESS"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 2,
+        "crew": "Leth",
+        "start": 1,
+        "end": 4,
+        "cap": 32,
+        "spent": 32,
+        "returned": 0,
+        "claim": "hard",
+        "rolls": [
+          [
+            "win",
+            "hard",
+            {
+              "mode": "check",
+              "system": "GURPS",
+              "label": "win",
+              "skill": 10,
+              "modifier": 0,
+              "effective_skill": 10,
+              "roll_3d6": 16,
+              "rolls": [
+                6,
+                5,
+                5
+              ],
+              "margin": -6,
+              "success": false,
+              "critical_success": false,
+              "critical_failure": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (GURPS) \u2550\u2550\u2550\n3d6 roll: [6, 5, 5] = 16  vs target 10 (skill +0 applied)\nRESULT: FAILURE"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 3,
+        "crew": "Senn",
+        "start": 1,
+        "end": 11,
+        "cap": 78,
+        "spent": 66,
+        "returned": 12,
+        "claim": "full",
+        "rolls": [
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "GURPS",
+              "label": "win",
+              "skill": 14,
+              "modifier": 0,
+              "effective_skill": 14,
+              "roll_3d6": 12,
+              "rolls": [
+                6,
+                5,
+                1
+              ],
+              "margin": 2,
+              "success": true,
+              "critical_success": false,
+              "critical_failure": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (GURPS) \u2550\u2550\u2550\n3d6 roll: [6, 5, 1] = 12  vs target 14 (skill +0 applied)\nRESULT: SUCCESS"
+            }
+          ],
+          [
+            "return",
+            "full",
+            {
+              "mode": "check",
+              "system": "GURPS",
+              "label": "return",
+              "skill": 12,
+              "modifier": 0,
+              "effective_skill": 12,
+              "roll_3d6": 8,
+              "rolls": [
+                4,
+                2,
+                2
+              ],
+              "margin": 4,
+              "success": true,
+              "critical_success": false,
+              "critical_failure": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: return (GURPS) \u2550\u2550\u2550\n3d6 roll: [4, 2, 2] = 8  vs target 12 (skill +0 applied)\nRESULT: SUCCESS"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 4,
+        "crew": "Brothers",
+        "start": 1,
+        "end": 4,
+        "cap": 48,
+        "spent": 48,
+        "returned": 0,
+        "claim": "full",
+        "rolls": [
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "GURPS",
+              "label": "win",
+              "skill": 11,
+              "modifier": 0,
+              "effective_skill": 11,
+              "roll_3d6": 11,
+              "rolls": [
+                4,
+                5,
+                2
+              ],
+              "margin": 0,
+              "success": true,
+              "critical_success": false,
+              "critical_failure": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (GURPS) \u2550\u2550\u2550\n3d6 roll: [4, 5, 2] = 11  vs target 11 (skill +0 applied)\nRESULT: SUCCESS"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 5,
+        "crew": "Vara",
+        "start": 16,
+        "end": 25,
+        "cap": 108,
+        "spent": 90,
+        "returned": 18,
+        "claim": "full",
+        "rolls": [
+          [
+            "find",
+            "full",
+            {
+              "mode": "check",
+              "system": "GURPS",
+              "label": "find",
+              "skill": 14,
+              "modifier": 0,
+              "effective_skill": 14,
+              "roll_3d6": 8,
+              "rolls": [
+                5,
+                1,
+                2
+              ],
+              "margin": 6,
+              "success": true,
+              "critical_success": false,
+              "critical_failure": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: find (GURPS) \u2550\u2550\u2550\n3d6 roll: [5, 1, 2] = 8  vs target 14 (skill +0 applied)\nRESULT: SUCCESS"
+            }
+          ],
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "GURPS",
+              "label": "win",
+              "skill": 12,
+              "modifier": 0,
+              "effective_skill": 12,
+              "roll_3d6": 12,
+              "rolls": [
+                5,
+                1,
+                6
+              ],
+              "margin": 0,
+              "success": true,
+              "critical_success": false,
+              "critical_failure": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (GURPS) \u2550\u2550\u2550\n3d6 roll: [5, 1, 6] = 12  vs target 12 (skill +0 applied)\nRESULT: SUCCESS"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 6,
+        "crew": "Senn",
+        "start": 16,
+        "end": 99,
+        "cap": 516,
+        "spent": 504,
+        "returned": 12,
+        "claim": "full",
+        "rolls": [
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "GURPS",
+              "label": "win",
+              "skill": 14,
+              "modifier": 0,
+              "effective_skill": 14,
+              "roll_3d6": 12,
+              "rolls": [
+                5,
+                2,
+                5
+              ],
+              "margin": 2,
+              "success": true,
+              "critical_success": false,
+              "critical_failure": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (GURPS) \u2550\u2550\u2550\n3d6 roll: [5, 2, 5] = 12  vs target 14 (skill +0 applied)\nRESULT: SUCCESS"
+            }
+          ],
+          [
+            "return",
+            "full",
+            {
+              "mode": "check",
+              "system": "GURPS",
+              "label": "return",
+              "skill": 12,
+              "modifier": 0,
+              "effective_skill": 12,
+              "roll_3d6": 10,
+              "rolls": [
+                5,
+                2,
+                3
+              ],
+              "margin": 2,
+              "success": true,
+              "critical_success": false,
+              "critical_failure": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: return (GURPS) \u2550\u2550\u2550\n3d6 roll: [5, 2, 3] = 10  vs target 12 (skill +0 applied)\nRESULT: SUCCESS"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 7,
+        "crew": "Leth",
+        "start": 16,
+        "end": 27,
+        "cap": 96,
+        "spent": 96,
+        "returned": 0,
+        "claim": "full",
+        "rolls": [
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "GURPS",
+              "label": "win",
+              "skill": 15,
+              "modifier": 0,
+              "effective_skill": 15,
+              "roll_3d6": 12,
+              "rolls": [
+                3,
+                4,
+                5
+              ],
+              "margin": 3,
+              "success": true,
+              "critical_success": false,
+              "critical_failure": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (GURPS) \u2550\u2550\u2550\n3d6 roll: [3, 4, 5] = 12  vs target 15 (skill +0 applied)\nRESULT: SUCCESS"
+            }
+          ],
+          [
+            "return",
+            "short",
+            {
+              "mode": "check",
+              "system": "GURPS",
+              "label": "return",
+              "skill": 8,
+              "modifier": 0,
+              "effective_skill": 8,
+              "roll_3d6": 10,
+              "rolls": [
+                1,
+                6,
+                3
+              ],
+              "margin": -2,
+              "success": false,
+              "critical_success": false,
+              "critical_failure": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: return (GURPS) \u2550\u2550\u2550\n3d6 roll: [1, 6, 3] = 10  vs target 8 (skill +0 applied)\nRESULT: FAILURE"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 8,
+        "crew": "Brothers",
+        "start": 16,
+        "end": 19,
+        "cap": 48,
+        "spent": 48,
+        "returned": 0,
+        "claim": "full",
+        "rolls": [
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "GURPS",
+              "label": "win",
+              "skill": 15,
+              "modifier": 0,
+              "effective_skill": 15,
+              "roll_3d6": 7,
+              "rolls": [
+                1,
+                2,
+                4
+              ],
+              "margin": 8,
+              "success": true,
+              "critical_success": false,
+              "critical_failure": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (GURPS) \u2550\u2550\u2550\n3d6 roll: [1, 2, 4] = 7  vs target 15 (skill +0 applied)\nRESULT: SUCCESS"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "d20": {
+    "fund": 596,
+    "runs": [
+      {
+        "job": 1,
+        "crew": "Vara",
+        "start": 1,
+        "end": 4,
+        "cap": 36,
+        "spent": 36,
+        "returned": 0,
+        "claim": "short",
+        "rolls": [
+          [
+            "win",
+            "short",
+            {
+              "mode": "check",
+              "system": "3.5e",
+              "label": "win",
+              "dc": 15,
+              "modifier": 9,
+              "roll_d20": 4,
+              "total": 13,
+              "success": false,
+              "critical": false,
+              "fumble": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (3.5e) \u2550\u2550\u2550\nd20 roll: 4 + modifier +9 = 13  vs DC 15\nRESULT: FAILURE"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 2,
+        "crew": "Leth",
+        "start": 1,
+        "end": 4,
+        "cap": 32,
+        "spent": 32,
+        "returned": 0,
+        "claim": "full",
+        "rolls": [
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "3.5e",
+              "label": "win",
+              "dc": 15,
+              "modifier": 3,
+              "roll_d20": 16,
+              "total": 19,
+              "success": true,
+              "critical": false,
+              "fumble": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (3.5e) \u2550\u2550\u2550\nd20 roll: 16 + modifier +3 = 19  vs DC 15\nRESULT: SUCCESS"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 3,
+        "crew": "Senn",
+        "start": 1,
+        "end": 11,
+        "cap": 78,
+        "spent": 66,
+        "returned": 12,
+        "claim": "full",
+        "rolls": [
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "3.5e",
+              "label": "win",
+              "dc": 15,
+              "modifier": 9,
+              "roll_d20": 19,
+              "total": 28,
+              "success": true,
+              "critical": false,
+              "fumble": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (3.5e) \u2550\u2550\u2550\nd20 roll: 19 + modifier +9 = 28  vs DC 15\nRESULT: SUCCESS"
+            }
+          ],
+          [
+            "return",
+            "full",
+            {
+              "mode": "check",
+              "system": "3.5e",
+              "label": "return",
+              "dc": 18,
+              "modifier": 9,
+              "roll_d20": 20,
+              "total": 29,
+              "success": true,
+              "critical": true,
+              "fumble": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: return (3.5e) \u2550\u2550\u2550\nd20 roll: 20 + modifier +9 = 29  vs DC 18\nRESULT: SUCCESS"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 4,
+        "crew": "Brothers",
+        "start": 1,
+        "end": 4,
+        "cap": 48,
+        "spent": 48,
+        "returned": 0,
+        "claim": "full",
+        "rolls": [
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "3.5e",
+              "label": "win",
+              "dc": 15,
+              "modifier": 4,
+              "roll_d20": 20,
+              "total": 24,
+              "success": true,
+              "critical": true,
+              "fumble": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (3.5e) \u2550\u2550\u2550\nd20 roll: 20 + modifier +4 = 24  vs DC 15\nRESULT: SUCCESS"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 5,
+        "crew": "Vara",
+        "start": 16,
+        "end": 25,
+        "cap": 108,
+        "spent": 90,
+        "returned": 18,
+        "claim": "hard",
+        "rolls": [
+          [
+            "find",
+            "full",
+            {
+              "mode": "check",
+              "system": "3.5e",
+              "label": "find",
+              "dc": 15,
+              "modifier": 9,
+              "roll_d20": 7,
+              "total": 16,
+              "success": true,
+              "critical": false,
+              "fumble": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: find (3.5e) \u2550\u2550\u2550\nd20 roll: 7 + modifier +9 = 16  vs DC 15\nRESULT: SUCCESS"
+            }
+          ],
+          [
+            "win",
+            "hard",
+            {
+              "mode": "check",
+              "system": "3.5e",
+              "label": "win",
+              "dc": 15,
+              "modifier": 5,
+              "roll_d20": 1,
+              "total": 6,
+              "success": false,
+              "critical": false,
+              "fumble": true,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (3.5e) \u2550\u2550\u2550\nd20 roll: 1 + modifier +5 = 6  vs DC 15\nRESULT: FAILURE"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 6,
+        "crew": "Senn",
+        "start": 16,
+        "end": 99,
+        "cap": 516,
+        "spent": 504,
+        "returned": 12,
+        "claim": "cached full",
+        "rolls": [
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "3.5e",
+              "label": "win",
+              "dc": 15,
+              "modifier": 9,
+              "roll_d20": 18,
+              "total": 27,
+              "success": true,
+              "critical": false,
+              "fumble": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (3.5e) \u2550\u2550\u2550\nd20 roll: 18 + modifier +9 = 27  vs DC 15\nRESULT: SUCCESS"
+            }
+          ],
+          [
+            "return",
+            "hard",
+            {
+              "mode": "check",
+              "system": "3.5e",
+              "label": "return",
+              "dc": 18,
+              "modifier": 9,
+              "roll_d20": 1,
+              "total": 10,
+              "success": false,
+              "critical": false,
+              "fumble": true,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: return (3.5e) \u2550\u2550\u2550\nd20 roll: 1 + modifier +9 = 10  vs DC 18\nRESULT: FAILURE"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 7,
+        "crew": "Leth",
+        "start": 16,
+        "end": 25,
+        "cap": 96,
+        "spent": 80,
+        "returned": 16,
+        "claim": "full",
+        "rolls": [
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "3.5e",
+              "label": "win",
+              "dc": 15,
+              "modifier": 10,
+              "roll_d20": 20,
+              "total": 30,
+              "success": true,
+              "critical": true,
+              "fumble": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (3.5e) \u2550\u2550\u2550\nd20 roll: 20 + modifier +10 = 30  vs DC 15\nRESULT: SUCCESS"
+            }
+          ],
+          [
+            "return",
+            "full",
+            {
+              "mode": "check",
+              "system": "3.5e",
+              "label": "return",
+              "dc": 18,
+              "modifier": 3,
+              "roll_d20": 16,
+              "total": 19,
+              "success": true,
+              "critical": false,
+              "fumble": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: return (3.5e) \u2550\u2550\u2550\nd20 roll: 16 + modifier +3 = 19  vs DC 18\nRESULT: SUCCESS"
+            }
+          ]
+        ]
+      },
+      {
+        "job": 8,
+        "crew": "Brothers",
+        "start": 16,
+        "end": 19,
+        "cap": 48,
+        "spent": 48,
+        "returned": 0,
+        "claim": "full",
+        "rolls": [
+          [
+            "win",
+            "full",
+            {
+              "mode": "check",
+              "system": "3.5e",
+              "label": "win",
+              "dc": 15,
+              "modifier": 10,
+              "roll_d20": 12,
+              "total": 22,
+              "success": true,
+              "critical": false,
+              "fumble": false,
+              "header": "\u2550\u2550\u2550 SKILL CHECK: win (3.5e) \u2550\u2550\u2550\nd20 roll: 12 + modifier +10 = 22  vs DC 15\nRESULT: SUCCESS"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "offers": [
+    5,
+    1,
+    3
+  ]
+}
