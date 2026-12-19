@@ -250,6 +250,8 @@ const STATE_KEYS: [&str; 32] = [
     "held",
 ];
 const CARD_KEYS: &[&str] = &[
+    // abilities.Turn.on_fire: a vehicle or fully enclosed armour fights on.
+    "enclosed_armour",
     // Read by the ported strike, saves, survival and tactics.
     "attributes", "classes", "warblade_features", "natural_limits", "dodge", "repeat", "resistance", "half_damage",
     "effect_immunities", "dex_denial_loss", "stunned_dex_loss", "fatigue_attack_ladder", "survival_pool",
@@ -298,6 +300,7 @@ const CARD_KEYS: &[&str] = &[
     "deathblow",
 ];
 const UNIT_KEYS: &[&str] = &[
+    "fire_turn",
     "weapon_boon",
     "permanent_hp_loss",
     "prone",
@@ -1303,7 +1306,8 @@ fn dot_record(r: &Value) -> bool {
         return false;
     };
     let ends_ok = r.get("ends").map_or(true, ending_save);
-    r.len() == 5 + usize::from(r.contains_key("ends"))
+    r.len() == 5 + usize::from(r.contains_key("ends")) + usize::from(r.contains_key("burning"))
+        && r.get("burning").is_none_or(|b| b == &json!(true))
         && r.get("source").is_some_and(Value::is_u64)
         && r.get("group").and_then(Value::as_str).is_some_and(|g| !g.is_empty())
         && r.get("value").is_some_and(|v| is_int(v) || v.is_string())
@@ -3680,7 +3684,7 @@ impl Turn {
                             | "effects" | "fail" | "degrees" | "fail_degrees" | "opposed" | "fail_on" | "retest" | "max_range"))
                         && (e.get("retest").is_none() || retest_ok(&Value::Object(e.clone())))
                         && e.get("max_range").map_or(true, |v| {
-                            e.get("kind") == Some(&json!("focus_power"))
+                            (e.get("kind") == Some(&json!("focus_power")) || e.get("kind") == Some(&json!("flame")))
                                 && v.as_i64().is_some_and(|n| (1..=100000).contains(&n))
                         })
                         && e.get("fail_on").map_or(true, |f| is_int(f) && f.as_i64().is_some_and(|f| (2..=100).contains(&f)))
@@ -3762,6 +3766,13 @@ impl Turn {
                 }
                 // Turn::energy refuses a shape it does not resolve when it fires.
                 Some("energy") => {
+                    // abilities DAMAGED: effects that follow a damaging packet.
+                    if let Some(subs) = e.get("damaged") {
+                        let Some(subs) = subs.as_array().filter(|l| !l.is_empty() && e.get("target") == Some(&json!("other"))) else {
+                            return unsupported(format!("damaged effects on {name}"));
+                        };
+                        queue.extend(subs.iter().map(|s| (s, depth + 1)));
+                    }
                     if let Some(hit) = e.get("ffg_hit") {
                         if hit.as_object().is_none_or(|r| {
                             r.len() != 2 + ["fatigue_pen", "knockback", "felling", "snare", "psychic", "ignore_armour", "stun_test"].iter().filter(|k| r.contains_key(**k)).count()
@@ -6222,7 +6233,10 @@ impl Turn {
                 }
             }
         }
-        if !skipped && !self.done() && self.s["units"][i].get("snare").is_none() {
+        // abilities ON_FIRE: the burning creature's turn went on screaming
+        // or on putting the flames out.
+        let fire_turn = self.s["units"][i].as_object_mut().and_then(|u| u.remove("fire_turn")).is_some();
+        if !skipped && !self.done() && self.s["units"][i].get("snare").is_none() && !fire_turn {
             let spent_main = self.prepare_action(&mut plan)?;
             let spent_main = self.transition(&plan, spent_main)?;
             self.fire(i, "start", None)?;
@@ -9618,6 +9632,39 @@ impl Turn {
         Ok(())
     }
 
+    /// abilities.Turn.on_fire (ON_FIRE): true when the fire is out.
+    fn on_fire(&mut self, j: usize) -> R<bool> {
+        let mut event = json!({"actor": j, "on_fire": true});
+        let has_characteristics = self.sheets[j]["card"]["characteristics"].as_object().is_some_and(|c| !c.is_empty());
+        if has_characteristics {
+            let fatigue = self.s["units"][j]["fatigue"].as_i64().unwrap_or(0) + 1;
+            self.s["units"][j]["fatigue"] = json!(fatigue);
+            event["fatigue"] = json!(fatigue);
+        }
+        if self.sheets[j]["card"]["enclosed_armour"] == json!(true) {
+            event["fights_on"] = json!("enclosed armour");
+            self.event(event);
+            return Ok(false);
+        }
+        self.event(event);
+        self.s["units"][j]["fire_turn"] = json!(true);
+        let mut test = json!({"actor": j, "tester": j, "test": "wp", "kind": "on_fire", "modifier": 0});
+        let acts = if self.testable(j, "wp") {
+            let passed = self.d100_roll(j, "wp", Some("on_fire"), 0, "tens", &mut test, "", 101)?.0;
+            self.event(test);
+            passed
+        } else {
+            true
+        };
+        if !acts || !self.testable(j, "ag") {
+            return Ok(false);
+        }
+        let mut put_out = json!({"actor": j, "tester": j, "test": "ag", "kind": "extinguish", "modifier": -20});
+        let out = self.d100_roll(j, "ag", Some("extinguish"), -20, "tens", &mut put_out, "", 101)?.0;
+        self.event(put_out);
+        Ok(out)
+    }
+
     /// abilities.Turn.toxic (TOXIC).
     fn toxic(&mut self, i: usize, j: usize, spec: &Value, damage: i64) -> R<()> {
         let scale = spec["scale"].as_i64().expect("validated toxic scale");
@@ -10268,6 +10315,15 @@ impl Turn {
                     self.event(json!({"location": table["location"], "severity": table["severity_d6"],
                                       "consequence": table["consequence"]}));
                 }
+                // abilities DAMAGED (Turn.done records the winner, so it
+                // is asked only when there are effects to follow).
+                if let Some(subs) = e.get("damaged").and_then(Value::as_array).cloned() {
+                    if value > 0 && !self.done() {
+                        for sub in subs {
+                            self.effect(i, &sub)?;
+                        }
+                    }
+                }
             }
             "heal" => {
                 let pool = e.get("from_pool").and_then(Value::as_str).map(String::from);
@@ -10851,11 +10907,17 @@ impl Turn {
         let kind = e.get("kind").cloned().unwrap_or(Value::Null);
         let group = e.get("group").cloned().unwrap_or(json!("dot"));
         let now = e.get("now").cloned().unwrap_or(json!(false));
+        let burning = e.get("burning") == Some(&json!(true));
+        if e.get("burning").is_some_and(|b| b != &json!(true))
+            || (burning && (!rounds.is_null() || ends.is_some() || e.get("saved_rounds").is_some()))
+        {
+            return unsupported("damage over time effect");
+        }
         if !(is_int(&value) || value.is_string())
             || !kind.as_str().is_some_and(|k| !k.is_empty())
             || !group.as_str().is_some_and(|g| !g.is_empty())
             || !now.is_boolean()
-            || (rounds.is_null() && ends.is_none())
+            || (rounds.is_null() && ends.is_none() && !burning)
             || ends.as_ref().is_some_and(|x| !ending_save(x))
             || e.get("saved_rounds").is_some_and(|n| n.as_i64().is_none())
         {
@@ -10872,6 +10934,9 @@ impl Turn {
         let mut record = json!({"source": i, "group": group, "value": value, "kind": kind, "left": rounds});
         if let Some(x) = ends {
             record["ends"] = x;
+        }
+        if burning {
+            record["burning"] = json!(true);
         }
         let unit = self.s["units"][j].as_object_mut().expect("validated unit");
         let mut dots: Vec<Value> = unit
@@ -10932,8 +10997,23 @@ impl Turn {
             self.event(json!({"actor": j, "dot": record["group"], "source": source, "left": left}));
             let packet = json!({"op": "energy", "target": "other", "value": record["value"], "kind": record["kind"]});
             let dealt = self.effect(source, &packet);
-            self.pair = old;
+            if dealt.is_err() {
+                self.pair = old;
+            }
             dealt?;
+            // abilities.Turn.dot_tick: a fire that is put out ends.
+            if record.get("burning") == Some(&json!(true)) && !self.done() && self.present(j) {
+                let out = self.on_fire(j);
+                if out.is_err() {
+                    self.pair = old;
+                }
+                if out? {
+                    self.pair = old;
+                    self.event(json!({"actor": j, "dot_ended": record["group"]}));
+                    continue;
+                }
+            }
+            self.pair = old;
             if left.map_or(true, |n| n > 0) {
                 let mut next = record.clone();
                 next["left"] = json!(left);

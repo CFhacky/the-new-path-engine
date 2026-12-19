@@ -112,9 +112,15 @@ Notes on recent weapon-quality primitives:
 - `extra_dice` entries may carry `"within": N`: rolled only while the foes stand at most N feet apart (40K Melta, an extra 1d10 at Short Range).
 - `snare`: applies an Agility test with `modifier` (`-10 * rating`) or entangles/immobilizes the target until broken free.
 
-### `energy` — Direct / Elemental / Psychic / Area Damage (17 keys)
+### `energy` — Direct / Elemental / Psychic / Area Damage (18 keys)
 
-`value`, `kind`, `empower`, `maximize`, `bypass`, `ignore_immunity`, `radius`, `center`, `cone`, `line`, `line_width`, `max_range`, `secondary`, `limit`, `packets`, `weapon_blast`, `ffg_hit`
+`value`, `kind`, `empower`, `maximize`, `bypass`, `ignore_immunity`, `radius`, `center`, `cone`, `line`, `line_width`, `max_range`, `secondary`, `limit`, `packets`, `weapon_blast`, `ffg_hit`, `damaged`
+
+`damaged` (a list of effects on the opponent) follows only when the packet dealt damage: a 40K Flame hit's second Agility test to catch fire.
+
+### 40K Flame and Fire
+
+A Flame weapon (DEATHWATCH core p. 144) is a `test` effect of `kind: "flame"` on the target's Agility (+0) with `max_range`: no BS roll; a failure lets the weapon's Energy `ffg_hit` packet through, and its `damaged` list holds a second Agility test that on a failure applies a `dot` with `burning: true`. A burning record (ON_FIRE, DEATHWATCH core p. 260) has no `rounds` or `ends`: at the start of each of the burning creature's turns it deals its 1d10 (x2) fire damage past armour; a creature with 40K characteristics gains a level of Fatigue; a card with `enclosed_armour: true` (power, Terminator or Artificer armour, a void suit, every vehicle) fights on; any other makes a Willpower test (+0), and on a failure its turn is lost running and screaming, on a success it spends the turn on a Hard (-20) Agility test that puts the fire out. A creature without 40K characteristics takes these tests as its Reflex and Will saves (`TEST_SAVE`).
 
 ### `mod` — Timed or Encounter Stat Modifiers (10 keys)
 
@@ -124,7 +130,7 @@ Notes on recent weapon-quality primitives:
 
 | `op` | Purpose & Allowed Keys |
 |---|---|
-| `dot` | Damage over time: `value`, `kind`, `rounds`, `now`, `saved_rounds`, `ends`, `group` |
+| `dot` | Damage over time: `value`, `kind`, `rounds`, `now`, `saved_rounds`, `ends`, `group`, `burning` |
 | `entangle` | Entangled / grapple condition: `rounds`, `escape`, `anchored`, `grapple`, `pulse`, `partial`, `group` |
 | `frighten` | Fear / frighten aura or save: `radius` |
 | `heal` | Hit point recovery: `value`, `from_pool`, `empower`, `maximize`, `fate_recovery` |

@@ -168,9 +168,9 @@ QUALITY_GAPS = {
     "unwieldy": "needs primitive: weapon parry modifier",
     "fast": "needs primitive: weapon parry modifier",
     "flexible": "needs primitive: unparryable attack",
+    "flame": "needs primitive: area weapon and burning (Flame)",
     "power field": "needs primitive: weapon destruction on parry",
     "blast": "needs primitive: area weapon (Blast)",
-    "flame": "needs primitive: area weapon and burning (Flame)",
     "spray": "needs primitive: area weapon (Spray)",
     "scatter": "needs primitive: range-dependent damage (Scatter)",
     "shocking": "needs primitive: stun on hit (Shocking)",
@@ -440,6 +440,20 @@ def creature_card(entry):
             omitted.append(f"{label}: full-auto only (needs primitive: automatic fire)")
             continue
         d, b = idioms.damage(w["dice"], w["faces"], w["bonus"])
+        if ranged and "flame" in w.get("qualities", []):
+            if not w.get("range"):
+                omitted.append(f"{label}: ranged weapon without a range")
+                continue
+            while label in abilities:
+                label += " (again)"
+            abilities[label] = dict(time="main", effects=[flame_attack(w, d, b)])
+            stated.append(f"{label}: Flame, no BS test: the target makes an Agility (+0) test "
+                          "or is hit; hit and hurt, a second Agility test or it catches fire "
+                          "(1d10 a round past armour until put out)")
+            for q in w["qualities"]:
+                if q != "flame" and q not in NO_ENGINE_EFFECT and q not in DUEL_QUALITIES:
+                    omitted.append(f"{label}: {q} not applied")
+            continue
         # Balanced, Unbalanced and Defensive change the wielder's own d100
         # Parry (and, Defensive, attack) test: applied to the d100 chance the
         # idiom table converts (codex_recovered_warhammer.PARRY_QUALITY).
@@ -521,6 +535,12 @@ def creature_card(entry):
     # attack in reach uses the strongest melee attack.
     def worth(rule):
         e = rule["effects"][0]
+        if e["op"] == "test":
+            # A Flame weapon: the packet a failed Agility test lets through.
+            packet = e["fail"][0]
+            dice, _, bonus = packet["value"].partition("+")
+            n, f = (int(x) for x in dice.split("d"))
+            return (False, n * (f + 1) / 2 + int(bonus or 0))
         n, f = (int(x) for x in e["dice"].split("d"))
         return (not e.get("ranged"), (n * (f + 1) / 2 + e["bonus"]) * len(e.get("offsets", [0])))
     abilities = dict(sorted(abilities.items(), key=lambda kv: worth(kv[1]), reverse=True))
@@ -531,7 +551,8 @@ def creature_card(entry):
     # The creature parries with its first (strongest) melee weapon that is
     # not Unwieldy ("Unwieldy weapons cannot be used to Parry").
     first = next((k for k, r in abilities.items()
-                  if not r["effects"][0].get("ranged") and k not in unwieldy), None)
+                  if r["effects"][0]["op"] == "profile" and not r["effects"][0].get("ranged")
+                  and k not in unwieldy), None)
     if has_melee and ch.get("ws") is not None and first is not None:
         parry = ch["ws"] + (s.get("parry") or 0)
         if weapon_parry.get(first):
@@ -571,7 +592,7 @@ def creature_card(entry):
         "defense": max(dodge_value, parry_value or 0),
         "dodge": dodge_value,
         "initiative": agb,
-        "bab": max(r["effects"][0]["accuracy"] for r in abilities.values()),
+        "bab": max((r["effects"][0].get("accuracy", 0) for r in abilities.values()), default=0),
         "saves": dict(fort=idioms.save(ch["t"]), ref=idioms.save(ch.get("ag") or 0),
                       will=idioms.save(ch.get("wp") or 0)),
         # The block's own d100 characteristics, which a d100 test
@@ -585,6 +606,10 @@ def creature_card(entry):
             f"{k.upper()} {v if v is not None else '-'}" for k, v in ch.items())
             + f", Wounds {s['wounds']}, AP {ap}, TB {tb}", *stated],
     }
+    if s.get("enclosed_armour"):
+        # Fully enclosed armour: a burning wearer passes the Willpower test
+        # (DEATHWATCH core p. 260; abilities ON_FIRE).
+        card["enclosed_armour"] = True
     # AC, initiative, Hit Dice and saves from the converted scores (the
     # armour stays as DR); a characteristic the block lacks gives no score.
     idioms._tables().d20(card, card["attributes"])
@@ -601,6 +626,26 @@ def creature_card(entry):
         else:
             card["omitted"].append("Daemonic Toughness rank conflicts with printed Total TB")
     return card, dict(speed=move)
+
+
+def flame_attack(w, dice, bonus):
+    """A Flame weapon (DEATHWATCH core p. 144 Flame, p. 260 Fire): no BS
+    test; the target makes a Challenging (+0) Agility test or is hit. A hit
+    that deals damage calls for a second Agility test, failed, the target
+    catches fire: 1d10 damage a round past armour (the hit is the weapon's
+    Energy damage; the burning is fire, so a D&D creature's fire resistance
+    counts), a level of Fatigue and a Willpower test to act,
+    until a Hard (-20) Agility test puts it out (abilities ON_FIRE). A
+    creature without 40K characteristics takes each test as its Reflex or
+    Will save (abilities TEST_SAVE)."""
+    burn = dict(op="dot", target="other", value=idioms.damage(1, 10, 0)[0], kind="fire",
+                burning=True, group="on_fire")
+    catch = dict(op="test", target="other", stat="ag", modifier=0, kind="catch_fire", fail=[burn])
+    packet = dict(op="energy", target="other", kind="energy",
+                  value=f"{dice}+{bonus}" if bonus > 0 else dice,
+                  ffg_hit=dict(pen=w.get("pen") or 0, location="rolled"), damaged=[catch])
+    return dict(op="test", target="other", stat="ag", modifier=0, kind="flame",
+                max_range=idioms.feet(w["range"]), fail=[packet])
 
 
 def weapon_terms(w):
@@ -999,7 +1044,7 @@ def vehicle_block(entry):
                            move=[v["speed"], v["speed"]], unnatural=unnatural, total_tb=0,
                            armour=v["armour"]["front"], armour_locations=None, weapons=weapons,
                            dodge=dodge, parry=0, swift_attack=False, lightning_attack=False,
-                           natural_armour=False))
+                           natural_armour=False, enclosed_armour=True))
 
 
 def vehicle_card(entry):

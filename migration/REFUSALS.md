@@ -165,6 +165,16 @@ Active Almanac weapon boons carry typed damage, bounded duration, the source act
 | `check_effects` | `weapon boon effect` | 1 | no |
 | `check_unit` | `weapon boon record` | 1 | no |
 
+### damaged-effects
+
+Scope: **input guard**.
+
+abilities.validate_effect checks an energy packet's damaged list (DAMAGED: a non-empty list of effects on the opponent) when the sheet compiles (tests/test_40k_weapon_rules.py); the kernel refuses a list the reference never accepts.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `damaged effects on {name}` | 1 | no |
+
 ### toxic-record
 
 Scope: **input guard**.
@@ -533,7 +543,7 @@ Damage over time runs on the kernel (abilities.py Turn.afflict and Turn.dot_tick
 | --- | --- | --- | --- |
 | `check_unit` | `damage over time record` | 1 | no |
 | `afflict` | `damage over time rounds` | 1 | no |
-| `afflict` | `damage over time effect` | 1 | no |
+| `afflict` | `damage over time effect` | 2 | no |
 | `dot_tick` | `damage over time source` | 1 | no |
 
 ### ability-scores
@@ -969,9 +979,9 @@ A card whose deathblow names no ability with a melee profile strike (abilities D
 
 ## Totals
 
-Sites: 344.
+Sites: 346.
 
 - M2 explicit refusal: 16
-- input guard: 312
+- input guard: 314
 - per value: 5
 - reference failure: 11

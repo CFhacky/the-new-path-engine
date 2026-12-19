@@ -1430,7 +1430,7 @@ EXTRA = {
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift",
              "seek"},
     # Damage over time (Turn.afflict, Turn.dot_tick).
-    "dot": {"value", "kind", "rounds", "now", "saved_rounds", "ends", "group"},
+    "dot": {"value", "kind", "rounds", "now", "saved_rounds", "ends", "group", "burning"},
     # The entangled condition, or a grapple by an effect (Turn.entangle).
     "entangle": {"rounds", "escape", "anchored", "grapple", "pulse", "partial", "group"},
     "dismiss": {"rule", "range"},
@@ -1459,6 +1459,7 @@ EXTRA = {
         "line",
         "line_width",
         "max_range",
+        "damaged",
     },
     "native_check": {"skill", "modifier", "effects", "context", "max_range"},
     "quick_contest": {"skill", "modifier", "resist", "resist_modifier", "effects", "max_range", "resisted_ability"},
@@ -1703,7 +1704,12 @@ def validate_dot(e):
     require(isinstance(e.get("kind"), str) and e["kind"], "damage over time requires a type")
     require(e.get("target") == "other", "damage over time requires an opponent")
     require(not e.get("half"), "damage over time cannot be halved")
-    require("rounds" in e or "ends" in e, "damage over time requires rounds or an ending save")
+    require("rounds" in e or "ends" in e or e.get("burning") is True,
+            "damage over time requires rounds or an ending save")
+    if "burning" in e:
+        # ON_FIRE (DEATHWATCH core p. 260): burns until put out (Turn.on_fire).
+        require(e["burning"] is True and "rounds" not in e and "ends" not in e
+                and "saved_rounds" not in e, "a fire burns until it is put out")
     if "rounds" in e:
         integer(e["rounds"], 0)
     require(type(e.get("now", False)) is bool, "now must be boolean")
@@ -1881,7 +1887,7 @@ def validate_test(e, pools, depth):
     require(e["stat"] in CHARACTERISTICS, "a test rolls against a characteristic")
     integer(e.get("modifier", 0), -200, 200)
     if "max_range" in e:
-        require(e.get("kind") == "focus_power", "test range requires a Focus Power test")
+        require(e.get("kind") in ("focus_power", "flame"), "test range requires a Focus Power or Flame test")
         integer(e["max_range"], 1)
     if "kind" in e:
         require(isinstance(e["kind"], str) and TEST_NAME.fullmatch(e["kind"]) is not None
@@ -2327,6 +2333,14 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         )
     if op == "energy":
         require(isinstance(e.get("kind"), str), "energy requires a type")
+        if "damaged" in e:
+            # DAMAGED: effects that follow only when the packet dealt damage
+            # (40K Flame: "If they take damage, they must succeed on a second
+            # Agility Test or catch on fire").
+            require(isinstance(e["damaged"], list) and e["damaged"] and e.get("target") == "other",
+                    "damaged needs effects on the opponent")
+            for sub in e["damaged"]:
+                validate_effect(sub, pools, depth + 1)
         if "ffg_hit" in e:
             hit = e["ffg_hit"]
             require(isinstance(hit, dict) and {"pen", "location"} <= set(hit) <= {"pen", "location", "fatigue_pen", "knockback", "felling", "snare", "psychic", "ignore_armour", "stun_test"}
@@ -3601,6 +3615,7 @@ def validate(report):
     for key, value in c.get("resistance", {}).items():
         if value != "immune":
             integer(value, 0)
+    require(c.get("enclosed_armour", True) is True, "enclosed_armour is true or absent")
     half_damage = c.get("half_damage", [])
     require(isinstance(half_damage, list) and all(kind in RESIST_ENERGIES for kind in half_damage)
             and len(half_damage) == len(set(half_damage)), "invalid half-damage energy types")
@@ -5010,6 +5025,9 @@ class Turn:
                         consequence=consequence,
                     )
                 )
+            if value > 0 and e.get("damaged") and not self.done():
+                for sub in e["damaged"]:
+                    self.effect(i, sub)
         elif op == "heal":
             key = e.get("from_pool")
             if e.get("fate_recovery"):
@@ -5129,6 +5147,8 @@ class Turn:
         if "ends" in e:
             # Keys in sorted order: the kernel's records print the same.
             record = dict(ends=dict(dc=e["ends"]["dc"], save=e["ends"]["save"]), **record)
+        if e.get("burning"):
+            record = dict(burning=True, **record)
         dots = [r for r in self.u[j].get("dots", []) if r["group"] != group]
         if rounds is None or rounds > 0:
             dots.append(record)
@@ -5314,11 +5334,47 @@ class Turn:
                 self.events.append(dict(actor=j, dot=record["group"], source=source, left=left))
                 self.effect(source, dict(op="energy", target="other", value=record["value"],
                                          kind=record["kind"]))
+                if record.get("burning") and not self.done() and self.present(j) and self.on_fire(j):
+                    self.events.append(dict(actor=j, dot_ended=record["group"]))
+                    continue
             if left is None or left > 0:
                 keep.append(dict(record, left=left))
         keep += self.u[j].pop("dots", [])
         if keep:
             self.u[j]["dots"] = keep
+
+    def on_fire(self, j):
+        """ON_FIRE (DEATHWATCH core p. 260), after the round's fire damage: a
+        40K creature gains a level of Fatigue; one not in fully enclosed armour
+        makes a Challenging (+0) Willpower test to act, and on a failure
+        runs and screams (its turn is lost). One that passes spends its Full
+        Action on the Hard (-20) Agility test to put the flames out. A
+        vehicle or a wearer of fully enclosed armour (card
+        ``enclosed_armour``) passes the Willpower test and fights on. True
+        when the fire is out."""
+        card, u = self.c[j], self.u[j]
+        event = dict(actor=j, on_fire=True)
+        if card.get("characteristics"):
+            u["fatigue"] = u.get("fatigue", 0) + 1
+            event["fatigue"] = u["fatigue"]
+        if card.get("enclosed_armour"):
+            event["fights_on"] = "enclosed armour"
+            self.events.append(event)
+            return False
+        self.events.append(event)
+        u["fire_turn"] = True
+        test = dict(actor=j, tester=j, test="wp", kind="on_fire", modifier=0)
+        acts = not self.testable(j, "wp") or self.d100_roll(j, "wp", "on_fire", 0, "tens", test)[0]
+        if self.testable(j, "wp"):
+            self.events.append(test)
+        if not acts:
+            return False
+        put_out = dict(actor=j, tester=j, test="ag", kind="extinguish", modifier=-20)
+        if not self.testable(j, "ag"):
+            return False
+        out = self.d100_roll(j, "ag", "extinguish", -20, "tens", put_out)[0]
+        self.events.append(put_out)
+        return out
 
     def sees_unsettling_source(self, j, source):
         # Pair encounters without a roster have no sight geometry.
@@ -6714,7 +6770,10 @@ class Turn:
             self.retest_tick(i)
             if choice and not cannot_act and "snare" in u and not self.done():
                 self.snare_escape(i, choice)
-            if not skipped and not self.done() and "snare" not in u:
+            # ON_FIRE: the burning creature's turn went on screaming or on
+            # putting the flames out.
+            fire_turn = u.pop("fire_turn", False)
+            if not skipped and not self.done() and "snare" not in u and not fire_turn:
                 spent_main = self.prepare_action(plan)
                 desired = plan.get("form", self.form(i).get("auto"))
                 if "form" not in plan and actor.hp > self.form(i).get("switch_hp", actor.max_hp):

@@ -63,7 +63,8 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": true
+   "natural_armour": true,
+   "enclosed_armour": false
   },
   "repair": {
    "sha256": "67095f892ae2a0f179f552c9392faeace02758e2d251d45e7780b951f5041b37",
@@ -122,7 +123,8 @@
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "enclosed_armour": false
   },
   "repair": {
    "sha256": "dd3834689fe3d4baccde89831e59b09a9223d9a1976828c6cb61f3514e41b3f2",
@@ -214,7 +216,8 @@
    "parry": null,
    "swift_attack": true,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": false,
+   "enclosed_armour": false
   },
   "repair": {
    "sha256": "a945724832fcda7587a793e7805fb63e9b078bac7ff988592a92fd0cc7a33dad",

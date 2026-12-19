@@ -96,6 +96,63 @@ class WeaponRules(unittest.TestCase):
         self.assertIn("extra_dice", self.strike(close))
         self.assertNotIn("extra_dice", self.strike(far))
 
+    def flamer(self, *, characteristics=None, enclosed=False, seed=0, rounds=4, dr=2):
+        from scripts.importers import codex_wh40krp
+        flame = codex_wh40krp.flame_attack(dict(range=20, pen=2), "2d10", 8)
+        shooter = card("Shooter", hp=60, abilities={"Flamer": dict(time="main", effects=[flame])})
+        self.assertTrue(shooter["ready"], shooter["errors"])
+        guard, _ = fight.sheet("hobgoblin", {})
+        guard["card"].update(hp=600, max_hp=600, dr=dr, dodge=3)
+        if characteristics:
+            guard["card"]["characteristics"] = dict(characteristics)
+        if enclosed:
+            guard["card"]["enclosed_armour"] = True
+        actors = [dict(id="Shooter", team="a", position=[0, 0, 0]),
+                  dict(id="Guard", team="b", position=[30, 0, 0])]
+        state = fight.r.start([shooter, guard], actors, seed, scoped=True)
+        state.update(order=[0, 1])
+        events = []
+        for turn in range(rounds * 2):
+            plan = {"main": "Flamer", "swift": "pass", "target": "Guard"} if turn % 2 == 0 else \
+                {"main": "pass", "swift": "pass"}
+            native = fight.kernel_bridge.default_step(copy.deepcopy(state), plan)
+            self.assertEqual(native, fight.r.step(copy.deepcopy(state), plan))
+            state, log = native
+            events += log["events"]
+            if state.get("winner") is not None:
+                break
+        return state, events
+
+    def test_flame_is_an_agility_test_then_a_hit_that_can_set_the_target_alight(self):
+        for seed in range(10):
+            state, events = self.flamer(characteristics={"ag": 1, "wp": 99, "t": 30}, seed=seed)
+            flames = [e for e in events if e.get("kind") == "flame"]
+            self.assertTrue(flames)
+            self.assertTrue(all(e["test"] == "ag" for e in flames))
+            fires = [e for e in events if e.get("on_fire")]
+            if fires:
+                # Burning: fatigue each round, a Willpower test, then the
+                # Hard (-20) Agility test to put it out.
+                self.assertEqual(fires[0]["fatigue"], 1)
+                self.assertTrue(any(e.get("kind") == "extinguish" and e["modifier"] == -20 for e in events))
+                return
+        self.fail("no target caught fire in 10 seeds")
+
+    def test_enclosed_armour_fights_on_while_burning(self):
+        for seed in range(10):
+            state, events = self.flamer(characteristics={"ag": 1, "wp": 1, "t": 30}, enclosed=True, seed=seed)
+            fires = [e for e in events if e.get("on_fire")]
+            if fires:
+                self.assertEqual(fires[0]["fights_on"], "enclosed armour")
+                self.assertFalse(any(e.get("kind") in ("on_fire", "extinguish") for e in events))
+                return
+        self.fail("no target caught fire in 10 seeds")
+
+    def test_a_creature_without_characteristics_answers_flame_with_its_reflex_save(self):
+        state, events = self.flamer(rounds=3)
+        flames = [e for e in events if e.get("kind") == "flame"]
+        self.assertTrue(flames and all(e["save"] == "ref" and e["dc"] == 15 for e in flames))
+
 
 if __name__ == "__main__":
     unittest.main()
