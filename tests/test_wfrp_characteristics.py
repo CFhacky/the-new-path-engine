@@ -165,6 +165,18 @@ class KernelCharacteristics(unittest.TestCase):
                          and "raw_damage_before_dr" in e]
         self.assertTrue(raws and all(5 <= x <= 14 for x in raws), raws)
 
+    def test_damage_scale_multiplies_the_strength_bonus_change(self):
+        """A 40K card's damage is on a x2 scale: S 38 -> 45 moves the
+        Strength Bonus 3 -> 4 and Gore's damage by 2, in both engines."""
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                first = owlbear({"Gore": GORE, "Strong": STRONG},
+                                both(wfrp(), lambda c: c.update(damage_scale=2)))
+                second = owlbear(change=both(rename, wfrp(dr=0)))
+                played = self.play(seed, first, second, [{"main": "Gore"}, {}] * 4)
+                turn = r.Turn(copy.deepcopy(played[0][0]))
+                self.assertEqual(turn.characteristic_damage(0, GORE["effects"][0]), 2)
+
     def test_toughness_penalty_lowers_dr(self):
         """T 41 -> 26: the Toughness Bonus 4 -> 2 takes 2 from DR 6."""
         for seed in SEEDS:

@@ -123,6 +123,8 @@ Notes on recent weapon-quality primitives:
 
 Card key `unnatural_multipliers` (`{"s": N, "t": N}`, N at least 2) records an Unnatural Strength or Toughness (xN) trait (DEATHWATCH core p. 136). A `char.s` or `char.t` modifier then moves the Strength or Toughness Bonus by N per ten points, so the damage or DR it changes moves N times as far. An Unnatural (+N) trait adds a constant and is not listed.
 
+Card key `damage_scale` (an integer, default 1) is the scale a card's damage is printed on: a 40K card's is 2 (the translator's damage x2). A Strength Bonus change moves an `sb_damage` profile's damage by the change times the scale. The 40K converter marks every melee profile `sb_damage: true` (the printed melee damage holds the Strength Bonus) and every ranged one `false`.
+
 ### 40K Pinning
 
 A `mod` of stat `pinned` (value 1, `until: "encounter"`, group `pinned`) marks a Pinned creature (DEATHWATCH core p. 248): its ranged attacks are at -4 (-20 BS on the d20), and an ability with `full_round` is refused ("pinned: half actions only"). At the start of its turn a pinned creature within 5 ft of an enemy escapes ("A character engaged in melee combat automatically escapes Pinning"); otherwise at the end of its turn it makes a Willpower test (+0), or its Will save (`TEST_SAVE`), and escapes on a success. The log reads "X is no longer Pinned (reason)". The move to cover, or away from the attacker, is not modelled. The Ironclad Dreadnought's Frag Assault Launchers (a swift action, one shot a fight, a 40K hit without a roll within 10 m) force the Pinning test.

@@ -290,7 +290,7 @@ const CARD_KEYS: &[&str] = &[
     // abilities.CHARACTERISTICS: the d100 characteristics a "char.<k>"
     // modifier changes (Strength and Toughness Bonus deltas) and a d100
     // test rolls against (abilities.D100_TEST).
-    "characteristics", "unnatural_toughness", "daemonic_toughness", "unnatural_multipliers",
+    "characteristics", "unnatural_toughness", "daemonic_toughness", "unnatural_multipliers", "damage_scale",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -3416,6 +3416,7 @@ impl Turn {
             })))
             && card.get("armor_nonproficiency").map_or(true, is_int)
             && card.get("equipped_armour").map_or(true, Value::is_string)
+            && card.get("damage_scale").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|n| n >= 1))
             && card.get("unnatural_multipliers").map_or(true, |m| {
                 m.as_object().is_some_and(|m| {
                     m.iter().all(|(k, v)| matches!(k.as_str(), "s" | "t") && v.as_i64().is_some_and(|n| n >= 2) && is_int(v))
@@ -4818,7 +4819,9 @@ impl Turn {
         let Some(adds) = e.get("sb_damage") else {
             return reject("missing damage characteristic");
         };
-        if truthy(adds) { characteristic_bonus_delta(&self.sheets[i]["card"], mods, "s") } else { Ok(0) }
+        // abilities DAMAGE_SCALE: the card's damage scale multiplies the change.
+        let scale = self.sheets[i]["card"]["damage_scale"].as_i64().unwrap_or(1);
+        if truthy(adds) { Ok(characteristic_bonus_delta(&self.sheets[i]["card"], mods, "s")? * scale) } else { Ok(0) }
     }
     /// abilities.Turn.sync_scores: sync_con_hp, then sync_tb_dr.
     fn sync_scores(&mut self, k: usize) -> R<()> {

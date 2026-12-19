@@ -634,6 +634,14 @@ def creature_card(entry):
         else:
             card["omitted"].append("Daemonic Toughness rank conflicts with printed Total TB")
     card_talents(card, entry, ch)
+    # The printed melee damage holds the Strength Bonus (ranged does not), on
+    # the card's x2 damage scale: a Strength change moves it (abilities
+    # characteristic_damage).
+    card["damage_scale"] = idioms.DAMAGE_SCALE
+    for rule in card["abilities"].values():
+        for e in rule["effects"]:
+            if e["op"] == "profile":
+                e.setdefault("sb_damage", not e.get("ranged"))
     return card, dict(speed=move)
 
 
