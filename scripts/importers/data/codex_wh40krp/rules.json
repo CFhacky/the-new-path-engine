@@ -2777,7 +2777,20 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Berserk Charge": {
   "sha256": "a77824f619861eacdb577c7834c082f2ad00b177cf127a236912b4d91316c5be",
-  "gap": "needs primitive: the 40K Charge action (+30 Weapon Skill on a Charge)"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "charge_accuracy",
+     "value": 2,
+     "until": "encounter",
+     "group": "berserk-charge.charge_accuracy"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "charge bonus"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Betrayer": {
   "sha256": "c5cfb620f9e8f2bfefafde3565716d44d98cef6bf5312396d32f21842caa1627",
@@ -2848,7 +2861,20 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Combat Master": {
   "sha256": "8a1876f8a3e1ce12a5dc7a7a3f6146a484d32369e9debc2e78d8ad12f1ba1c3a",
-  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "cannot_be_flanked",
+     "value": 1,
+     "until": "encounter",
+     "group": "combat-master.cannot_be_flanked"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "no outnumbering bonus"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Combat Sense": {
   "sha256": "eff83a2a500d6fdf0c06ab96a23779981be3e9cec79649e48e74cc502f045722",
@@ -3105,7 +3131,20 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Iron Jaw": {
   "sha256": "e18339d3a5781c5344bac72c8edf286c0b37d935060a65ec98454dad30cc8953",
-  "gap": "needs primitive: a Toughness Test to ignore being Stunned"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "stun_resist",
+     "value": 1,
+     "until": "encounter",
+     "group": "iron-jaw.stun_resist"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "stun resistance"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Jaded": {
   "sha256": "f06c0fc2b4b408eddef23ea214aee19a4e20aff0ba6ab3e1293b849917b9aec4",
@@ -3137,7 +3176,20 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Lightning Reflexes": {
   "sha256": "814b93a0fa4c4b19ab26bad628afeb9295a81bbc951da69f3d229e380b57d7e0",
-  "gap": "needs primitive: initiative modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative_roll_twice",
+     "value": 1,
+     "until": "encounter",
+     "group": "lightning-reflexes.initiative_roll_twice"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "initiative modifier"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Luminen Blast": {
   "sha256": "f1d18c3915fbd0bd9bd57af81fb9e12ab079ccd44f019890da0f65b1b61f9270",
@@ -3590,7 +3642,20 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Berserk Charge": {
   "sha256": "d755f5c08b9637014dd09370e63e62f5dae64bfc02deeaac9cf3eb1c60f8a65e",
-  "gap": "needs primitive: the 40K Charge action (+20 Weapon Skill on a Charge)"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "charge_accuracy",
+     "value": 2,
+     "until": "encounter",
+     "group": "berserk-charge.charge_accuracy"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "charge bonus"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Binary Chatter": {
   "sha256": "c769ce93ebfb711934381aed4f8d3b2f51d51aa2f34e588cf5032ce364cd6a1d",
@@ -3622,7 +3687,20 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Combat Master": {
   "sha256": "25ad175f89ce755d49dca1fea18e34d8e7a3ba96628e70dcfd4f80c74e161c72",
-  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "cannot_be_flanked",
+     "value": 1,
+     "until": "encounter",
+     "group": "combat-master.cannot_be_flanked"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "no outnumbering bonus"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Concealed Cavity": {
   "sha256": "fa9bbf01e3683a1d8404aa92e640b7b508b4336ec0c45ce5992741a8c144a35a",
@@ -3874,7 +3952,20 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Iron Jaw": {
   "sha256": "5cb93a8c205ae1b57fed85f46e4c6ba513ac19842bcf7601045a8c4765c8b10f",
-  "gap": "needs primitive: a Toughness Test to ignore being Stunned"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "stun_resist",
+     "value": 1,
+     "until": "encounter",
+     "group": "iron-jaw.stun_resist"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "stun resistance"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Jaded": {
   "sha256": "74cea3426b5ce716658251d24c6aa393e0b6ebb79eafe7b44afc41b087dd9d9c",
@@ -3915,7 +4006,22 @@
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Lightning Reflexes": {
   "sha256": "4e4fee685e2d47072157b3195a34682892245cdaa62db5e9c0d1db565f0c82cc",
-  "gap": "needs primitive: initiative modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": "$agb",
+     "until": "encounter",
+     "group": "lightning-reflexes.initiative"
+    }
+   ]
+  },
+  "params": [
+   "agb"
+  ],
+  "kind": "initiative modifier"
  },
  "wh40krp_talent|Dark Heresy Core Rulebook|Litany of Hate": {
   "sha256": "6ad79a573e6108b56ceb1cecee71580e40454fde7b0f3ea77711960f5c0136cc",
@@ -4846,7 +4952,20 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Berserk Charge": {
   "sha256": "bd2ec331bef064cef1883348ab6401a9bbd9c016c93990a7bcc46858bce16b3e",
-  "gap": "needs primitive: the 40K Charge action (+20 Weapon Skill on a Charge)"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "charge_accuracy",
+     "value": 2,
+     "until": "encounter",
+     "group": "berserk-charge.charge_accuracy"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "charge bonus"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Binary Chatter": {
   "sha256": "2c56937e0bb340cf85d9af8497d5a582a83759dbc8a47b4201f8cddf112c3dea",
@@ -4890,7 +5009,20 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Combat Master": {
   "sha256": "efb86c9af02afb2e268e9fa0e74bef30f19eb55b3d14ebe5e5e79ec0d662e1e7",
-  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "cannot_be_flanked",
+     "value": 1,
+     "until": "encounter",
+     "group": "combat-master.cannot_be_flanked"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "no outnumbering bonus"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Combat Sense": {
   "sha256": "29a8b8e3aa7937b7129d8214be5a933f4e56780290fbc5a18433df3b329a26fd",
@@ -5143,7 +5275,20 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Iron Jaw": {
   "sha256": "8ed0784bb6813d7df58b37cc18b0ad0666c5686b55615ad2d6691d371c3e1fa6",
-  "gap": "needs primitive: a Toughness Test to ignore being Stunned"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "stun_resist",
+     "value": 1,
+     "until": "encounter",
+     "group": "iron-jaw.stun_resist"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "stun resistance"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Jaded": {
   "sha256": "e3bc44a7d3f2349aaeb6f6d65f43f34d68af4f3094fac711137ed60f585b6576",
@@ -5188,7 +5333,22 @@
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Lightning Reflexes": {
   "sha256": "615f84128b1165a7dac2a3877c6f43a855e488bb84f6feded6f12dca3165ea37",
-  "gap": "needs primitive: initiative modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": "$ag10",
+     "until": "encounter",
+     "group": "lightning-reflexes.initiative"
+    }
+   ]
+  },
+  "params": [
+   "ag10"
+  ],
+  "kind": "initiative modifier"
  },
  "wh40krp_talent|Deathwatch Core Rulebook|Litany of Hate": {
   "sha256": "74ea5f12eb44d6a8c1b83eee5741a721a49c3dd9c1e3017f597edd788e9ed806",
@@ -5731,7 +5891,20 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Berserk Charge": {
   "sha256": "85ba09148f6be284075e6f3b65b4e99fa87b49e8500cf2ab5476ad50589f2417",
-  "gap": "needs primitive: the 40K Charge action (+30 Weapon Skill on a Charge)"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "charge_accuracy",
+     "value": 2,
+     "until": "encounter",
+     "group": "berserk-charge.charge_accuracy"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "charge bonus"
  },
  "wh40krp_talent|Only War Core Rulebook|Blade Dancer": {
   "sha256": "afc875045eb18f3b85af18c9d1a4db9ce53f1e14c8df24c458e7db16baf87d44",
@@ -5782,7 +5955,20 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Combat Master": {
   "sha256": "b275ed7fa80e92dbb78dc3d122a985d051518578eb2f9ac30d88486979f8fad6",
-  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "cannot_be_flanked",
+     "value": 1,
+     "until": "encounter",
+     "group": "combat-master.cannot_be_flanked"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "no outnumbering bonus"
  },
  "wh40krp_talent|Only War Core Rulebook|Combat Sense": {
   "sha256": "97d599cbdd53a390f5c2383d9cab0bd19c1f6511c2dcc44330cb023a1fa19672",
@@ -6015,7 +6201,20 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Iron Jaw": {
   "sha256": "29af35dee8a7489652abe2c950f02b185f70275467df9030830a11ef70dc5b93",
-  "gap": "needs primitive: a Toughness Test to ignore being Stunned"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "stun_resist",
+     "value": 1,
+     "until": "encounter",
+     "group": "iron-jaw.stun_resist"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "stun resistance"
  },
  "wh40krp_talent|Only War Core Rulebook|Jaded": {
   "sha256": "48633d129b5a8c82d90a2420d80b6c4069c7f72d19125366d39cae219402e6b2",
@@ -6043,7 +6242,20 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Lightning Reflexes": {
   "sha256": "8c426a8e877f4b666121bdec6f172297fb3bffdd9f5c65fae37334923ae00d0c",
-  "gap": "needs primitive: initiative modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative_roll_twice",
+     "value": 1,
+     "until": "encounter",
+     "group": "lightning-reflexes.initiative_roll_twice"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "initiative modifier"
  },
  "wh40krp_talent|Only War Core Rulebook|Luminen Blast": {
   "sha256": "31514ad10c8d393c81b75b35f21c4b1139ac0ebb1ec2c5d3ab1d76480b54a172",
@@ -6608,7 +6820,20 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Berserk Charge": {
   "sha256": "6833520770c5401139a408e89ad4b8a82c4e9af603a5a74246df144b54377d5e",
-  "gap": "needs primitive: the 40K Charge action (+20 Weapon Skill on a Charge)"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "charge_accuracy",
+     "value": 2,
+     "until": "encounter",
+     "group": "berserk-charge.charge_accuracy"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "charge bonus"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Binary Chatter": {
   "sha256": "a6d9d40df61319af95b8a56692752015082486cf96c75b419cf653108f2853eb",
@@ -6652,7 +6877,20 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Combat Master": {
   "sha256": "b1528bc97e09c1e79d5daea9b9c69db5e2f41cbf71528280491e97aeb36bf476",
-  "gap": "needs primitive: ganging up (the outnumbering bonus in melee)"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "cannot_be_flanked",
+     "value": 1,
+     "until": "encounter",
+     "group": "combat-master.cannot_be_flanked"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "no outnumbering bonus"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Combat Sense": {
   "sha256": "30f2bd5b3cda5802c29845934f85d15efaaf89656fea3ab01356c8f05eda20bd",
@@ -6936,7 +7174,20 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Iron Jaw": {
   "sha256": "4308ef18f8039139fb6aa589a0a028d78582e5823935db352674cb034c7b2e9b",
-  "gap": "needs primitive: a Toughness Test to ignore being Stunned"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "stun_resist",
+     "value": 1,
+     "until": "encounter",
+     "group": "iron-jaw.stun_resist"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "stun resistance"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Jaded": {
   "sha256": "727594f2de09e07ebd9f9da5eb5837dbb804035301c6b67fdb7b98edfac8ea27",
@@ -6981,7 +7232,22 @@
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Lightning Reflexes": {
   "sha256": "01fd6cd662b64b48945a2e9c592fc850abb6cac7c29752fa0571edcb876e58d4",
-  "gap": "needs primitive: initiative modifier"
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "initiative",
+     "value": "$ag10",
+     "until": "encounter",
+     "group": "lightning-reflexes.initiative"
+    }
+   ]
+  },
+  "params": [
+   "ag10"
+  ],
+  "kind": "initiative modifier"
  },
  "wh40krp_talent|Rogue Trader Core Rulebook|Litany of Hate": {
   "sha256": "65ff073b847bc4ae79ac098ebda73ff5c3aa73d46fd3b1842164461734b26d94",

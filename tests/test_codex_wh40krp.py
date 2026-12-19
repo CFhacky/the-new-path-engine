@@ -134,6 +134,27 @@ class StatBlock(unittest.TestCase):
         self.assertEqual(card["abilities"]["Resistance (Fear)"]["effects"][0]["stat"], "test.fear")
         self.assertEqual(card["abilities"]["Resistance (Cold)"]["effects"][0]["stat"], "test.cold")
         self.assertIn("talents not applied: Hatred (Orks)", card["omitted"])
+        # Two-Weapon Wielder (Ballistic) with Ambidextrous: the best two
+        # ranged weapons in one Full Action at -10 each; without it -20.
+        duel = json.loads(json.dumps(stats))
+        duel["talents"] = ["Two-Weapon Wielder (Ballistic)", "Ambidextrous", "Combat Master",
+                           "Lightning Reflexes"]
+        dw, _ = c.creature_card(dict(entry, book="Deathwatch: Constructed", stats=duel))
+        pair = next(r for k, r in dw["abilities"].items() if r.get("full_round"))
+        single = [dw["abilities"][k]["effects"][0]["accuracy"] for k in ("Lasgun", "Bolt pistol")]
+        self.assertEqual(sorted(e["accuracy"] for e in pair["effects"]),
+                         sorted(x + idioms.test_modifier(-10) for x in single))
+        self.assertFalse(any("Ambidextrous" in x or "Two-Weapon" in x for x in dw["omitted"]))
+        self.assertEqual(dw["abilities"]["Combat Master"]["effects"][0]["stat"], "cannot_be_flanked")
+        # Deathwatch Lightning Reflexes: one more Agility Bonus (Ag 30: 3).
+        self.assertEqual(dw["abilities"]["Lightning Reflexes"]["effects"][0]["value"], 3)
+        duel["talents"] = ["Two-Weapon Wielder (Ballistic)", "Lightning Reflexes"]
+        bc2, _ = c.creature_card(dict(entry, book="Black Crusade: Constructed", stats=duel))
+        pair = next(r for k, r in bc2["abilities"].items() if r.get("full_round"))
+        self.assertEqual(sorted(e["accuracy"] for e in pair["effects"]),
+                         sorted(x + idioms.test_modifier(-20) for x in single))
+        self.assertEqual(bc2["abilities"]["Lightning Reflexes"]["effects"][0]["stat"],
+                         "initiative_roll_twice")
         # Black Crusade: half the Weapon Skill Bonus (3 // 2 = 1), x2.
         bc, _ = c.creature_card(dict(entry, book="Black Crusade: Constructed", stats=stats))
         bc_base, _ = c.creature_card(dict(entry, book="Black Crusade: Constructed", stats=plain))
