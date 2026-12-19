@@ -110,6 +110,36 @@ class StatBlock(unittest.TestCase):
         self.assertEqual(card["dodge"], idioms.defense(40))
         self.assertEqual(actor, dict(speed=20))
 
+    def test_talents_take_their_lines_translated_rules(self):
+        """Crushing Blow and Mighty Shot move every melee or ranged profile's
+        damage by the block's own line's rule; Fearless and Resistance are
+        initial modifiers; the rest are named."""
+        fields = dict(ws="35", bs="40", s="30", t="35", ag="30", int="20", per="30", wp="30", fel="20")
+        block = self.BLOCK.replace(
+            "Talents: Swift Attack.",
+            "Talents: Swift Attack, Crushing Blow, Mighty Shot, Fearless, Basic Weapon Training "
+            "(Las), Resistance (Fear, Cold), Hatred (Orks).")
+        stats = json.loads(json.dumps(statblock.parse(fields, block)))
+        self.assertEqual(stats["talents"][-2:], ["Resistance (Fear, Cold)", "Hatred (Orks)"])
+        plain = json.loads(json.dumps(statblock.parse(fields, self.BLOCK)))
+        entry = dict(name="Test Trooper", book="Dark Heresy: Constructed", page=1, sha256="0" * 64)
+        base, _ = c.creature_card(dict(entry, stats=plain))
+        card, _ = c.creature_card(dict(entry, stats=stats))
+        # Dark Heresy core: +2 damage each, x2 on the card.
+        self.assertEqual(card["abilities"]["Knife"]["effects"][0]["bonus"],
+                         base["abilities"]["Knife"]["effects"][0]["bonus"] + 4)
+        self.assertEqual(card["abilities"]["Lasgun"]["effects"][0]["bonus"],
+                         base["abilities"]["Lasgun"]["effects"][0]["bonus"] + 4)
+        self.assertEqual(card["abilities"]["Fearless"]["effects"][1]["stat"], "test_pass.pinning")
+        self.assertEqual(card["abilities"]["Resistance (Fear)"]["effects"][0]["stat"], "test.fear")
+        self.assertEqual(card["abilities"]["Resistance (Cold)"]["effects"][0]["stat"], "test.cold")
+        self.assertIn("talents not applied: Hatred (Orks)", card["omitted"])
+        # Black Crusade: half the Weapon Skill Bonus (3 // 2 = 1), x2.
+        bc, _ = c.creature_card(dict(entry, book="Black Crusade: Constructed", stats=stats))
+        bc_base, _ = c.creature_card(dict(entry, book="Black Crusade: Constructed", stats=plain))
+        self.assertEqual(bc["abilities"]["Knife"]["effects"][0]["bonus"],
+                         bc_base["abilities"]["Knife"]["effects"][0]["bonus"] + 2)
+
     def test_daemonic_tb_without_total_tb_line(self):
         block = self.BLOCK.replace("Traits: Unnatural Toughness (x2).", "Traits: Daemonic (TB 14), Fear 4.")
         fields = dict(ws="81", bs="42", s="65", t="72", ag="69", int="65", per="75", wp="75", fel="75")

@@ -64,7 +64,10 @@
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": true,
-   "enclosed_armour": false
+   "enclosed_armour": false,
+   "talents": [
+    "Leap Up"
+   ]
   },
   "repair": {
    "sha256": "67095f892ae2a0f179f552c9392faeace02758e2d251d45e7780b951f5041b37",
@@ -124,7 +127,10 @@
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false,
-   "enclosed_armour": false
+   "enclosed_armour": false,
+   "talents": [
+    "None"
+   ]
   },
   "repair": {
    "sha256": "dd3834689fe3d4baccde89831e59b09a9223d9a1976828c6cb61f3514e41b3f2",
@@ -217,7 +223,36 @@
    "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false,
-   "enclosed_armour": false
+   "enclosed_armour": false,
+   "talents": [
+    "Assassin Strike",
+    "Bastion of Iron Will",
+    "Blademaster",
+    "Catfall",
+    "Combat Formation",
+    "Exotic Weapon Training (Shuriken Pistol, Singing Spear, Witchblade)",
+    "Favoured by the Warp",
+    "Foresight",
+    "Hard Target",
+    "Heightened Senses (Sight)",
+    "Improved Warp Sense",
+    "Lightning Reflexes",
+    "Meditation",
+    "Nerves of Steel",
+    "Precise Blow",
+    "Psy Rating 8",
+    "Resistance (Psychic Techniques)",
+    "Secrets of the Seers",
+    "Sprint",
+    "Step Aside",
+    "Strong Minded",
+    "Sure Strike",
+    "Swift Attack",
+    "Total Recall",
+    "Touched by the Fates",
+    "Warp Conduit",
+    "Warp Sense"
+   ]
   },
   "repair": {
    "sha256": "a945724832fcda7587a793e7805fb63e9b078bac7ff988592a92fd0cc7a33dad",
