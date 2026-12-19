@@ -10,6 +10,11 @@ Use a disposable copy of the whole project. The recorded outcomes are simulation
 
 The native hybrid resolver, the selected spell profiles and the limited 3.5 comparison use different procedures. Scripted tactics leave human choices, unrestricted spell use and post-battle rescue open. Keep the original seeds when comparing fixes. Use a separate branch for new outcomes.
 
+## Rescue after a fall (Claude review, separate from the recorded runs)
+
+- [rescue/rescue.py](rescue/rescue.py): replays the recorded crossings and plays out a rescue of every carrier who fell. Run `python -B playtests/rescue/rescue.py`.
+- [rescue/summary.json](rescue/summary.json), [rescue/results_by_job.json](rescue/results_by_job.json), [rescue/results.json](rescue/results.json)
+
 ## Short campaign
 
 - [watches/grant.py](watches/grant.py)

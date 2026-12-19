@@ -1,0 +1,39 @@
+{
+ "no help, same bleeding dice": 262,
+ "go 6": {
+  "falls": 414,
+  "alive": 318,
+  "sheltered": 311,
+  "rescuer down": 12,
+  "rescuer dead": 3,
+  "dying at fall": 287,
+  "dying saved": 199
+ },
+ "go 10": {
+  "falls": 414,
+  "alive": 385,
+  "sheltered": 377,
+  "rescuer down": 12,
+  "rescuer dead": 3,
+  "dying at fall": 287,
+  "dying saved": 266
+ },
+ "wait 6": {
+  "falls": 414,
+  "alive": 288,
+  "sheltered": 287,
+  "rescuer down": 0,
+  "rescuer dead": 0,
+  "dying at fall": 287,
+  "dying saved": 169
+ },
+ "wait 10": {
+  "falls": 414,
+  "alive": 339,
+  "sheltered": 339,
+  "rescuer down": 0,
+  "rescuer dead": 0,
+  "dying at fall": 287,
+  "dying saved": 220
+ }
+}

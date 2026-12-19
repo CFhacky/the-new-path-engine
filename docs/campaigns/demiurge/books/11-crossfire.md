@@ -50,6 +50,20 @@ Each column counts carriers across alive out of 200 attempts per row. The last f
 
 A wounded Leth has 7 HP leaving the lamp house. With a sound pier he can rest behind solid stone. Break it down and give his enemies a clear view. A quick man at the pin then buys him 115 more crossings in 200. Send the scout to look at the masonry before hiring another swordsman.
 
+## When the carrier falls on the planks [ADJUDICATED • Claude review]
+
+Play the rescue with rules already in this kit. Bleeding follows *The fallen* in the tactical chapter: zero is stable, −10 is dead, and from the round after the fall a dying carrier rolls d100 each round, stable on 1–10, otherwise one more HP gone. A rescuer who breaks orders walks out 20 ft a turn unladen and spends a turn on first aid, 3d6 at or below First Aid. Success stops the bleeding. The rescuer then drags the body 10 ft a turn, the loaded pace, to the nearer shelter. At the middle of the walk the nearer shelter is the start. The toll collectors shoot a rescuer on the walk wherever they could see the carrier, because the man is now moving their load. They still never shoot a man in shelter, and a dropped shutter stays shut. After round five the ferry has gone and nobody shoots. A carrier dragged alive to the arch has escaped and delivers what he carries. Dragged back to the start, the crossing is lost and the company makes no second attempt at the prize.
+
+**What the trial showed.** The recorded crossings leave 414 carriers down on the planks across all twelve rows and both orders. Under the same bleeding dice, with a rescuer at First Aid 10:
+
+| Rescue | Carrier alive | Brought to shelter | Rescuer shot down | Rescuer killed |
+|---|---:|---:|---:|---:|
+| Nobody goes out | 262 | 0 | 0 | 0 |
+| Wait for the ferry to sheer off, then go | 339 | 339 | 0 | 0 |
+| Break orders and go at once | 385 | 377 | 12 | 3 |
+
+With First Aid 6 the same three lines read 262, 288 and 318. Going at once saved 49 carriers the wait would have lost and lost 3 the wait would have saved, each time by getting the rescuer shot down beside him. Eleven of the rescued reached the arch with their load. Most falls come in the first two rounds at the middle of the walk, so the shooting is nearly over by the time anyone could reach him. The rescuer is the third survivor where there is one and the hand at the pin otherwise, acting in the hand's place in the order. These are scripted rescues, never a human player's choice. The [rescue trial](../playtests/rescue/rescue.py) keeps them apart from the recorded runs.
+
 # The printer’s first sheet
 
 *An optional encounter for Ilen, a scribe who can read the history of an object by touch. She has 20 Hit Dice, 230 HP and spell resistance 25. Use her 3.5 statistics. The apprentice is an adult compositor.*
