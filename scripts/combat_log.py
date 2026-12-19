@@ -424,6 +424,15 @@ def line(trace, entry, bound=None):
             n = len(e["extra_hits"])
             bits.append(f"{n} extra hit{'s' if n > 1 else ''} ("
                         + ", ".join(str(h["damage"]) for h in e["extra_hits"]) + " after DR)")
+        if e.get("defended") and "dodged_hits" in e:
+            # abilities DODGE_BURST: the Dodge negates one hit a Degree; the
+            # rest of the burst lands.
+            landed = e.get("extra_hits", [])
+            bits.append(f"{e['dodged_hits']} hit{'s' if e['dodged_hits'] > 1 else ''} dodged")
+            if landed:
+                bits.append(f"{len(landed)} still hit ("
+                            + ", ".join(str(h["damage"]) for h in landed) + " after DR); "
+                            f"{e['damage_dealt']} damage ({target} {e['target_hp_after']} HP)")
         if not e.get("defended") and e.get("result") == "negated after defense":
             # The strike hit and was then negated (a ray's spell resistance
             # held, abilities.Turn.profile after_defense): nothing lands, so
