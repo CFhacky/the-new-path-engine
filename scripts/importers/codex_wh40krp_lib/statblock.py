@@ -270,6 +270,12 @@ def skill_bonus(skills, name):
     return int(m[1] or 0)
 
 
+# Fully enclosed armour (DEATHWATCH core p. 260, Fire: "If the character is
+# wearing fully enclosed armour (including Power Armour), he automatically
+# passes the Willpower Test").
+ENCLOSED = re.compile(r"\b(?:power|terminator|artificer)\s+armou?r\b|\bvoid\s*suit\b", re.I)
+
+
 def parse(fields, full, *, black_crusade=False):
     """Every stat the card idiom reads, from the index fields plus full text."""
     stats = characteristics(fields)
@@ -304,6 +310,7 @@ def parse(fields, full, *, black_crusade=False):
         swift_attack=bool(re.search(r"\bSwift Attack\b", talents, re.I)),
         lightning_attack=bool(re.search(r"\bLightning Attack\b", talents, re.I)),
         natural_armour=bool(re.search(r"\bNatural Armou?r\b", traits, re.I)),
+        enclosed_armour=bool(ENCLOSED.search((armour_text or "") + " " + (field(full, "Gear") or ""))),
     )
     if black_crusade:
         daemonic = re.search(r"\bDaemonic\s*\(\s*\+?\s*(\d+)\s*\)", traits, re.I)

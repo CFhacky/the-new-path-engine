@@ -95,6 +95,12 @@
    "reference": "Active Almanac weapon boons carry typed damage, bounded duration, the source action, and a resolved physical weapon identity. Both engines constrain the effect and validate the saved state. The source action must cast the boon directly."
   },
   {
+   "id": "damaged-effects",
+   "match": "^damaged\\ effects\\ on\\ \\{name\\}$",
+   "scope": "input guard",
+   "reference": "abilities.validate_effect checks an energy packet's damaged list (DAMAGED: a non-empty list of effects on the opponent) when the sheet compiles (tests/test_40k_weapon_rules.py); the kernel refuses a list the reference never accepts."
+  },
+  {
    "id": "toxic-record",
    "match": "^toxic\\ on\\ \\{name\\}$",
    "scope": "input guard",

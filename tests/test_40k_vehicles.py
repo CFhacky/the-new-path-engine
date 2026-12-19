@@ -186,8 +186,9 @@ class Cards(unittest.TestCase):
                     # bladevanes).
                     self.assertNotIn("s", ch)
                     printed = sum(w["melee"] for w in v["weapons"])
-                    self.assertEqual(sum(not r["effects"][0].get("ranged") for r in card["abilities"].values()),
-                                     printed)
+                    # A Flame weapon is a test, not an attack roll: ranged.
+                    self.assertEqual(sum(r["effects"][0]["op"] == "profile" and not r["effects"][0].get("ranged")
+                                         for r in card["abilities"].values()), printed)
                 size = 0 if v.get("flickerfield") else vehicles.SIZE_TO_HIT[v["size"]] // 5
                 self.assertEqual(card["ac"], 10 + (card["attributes"]["dex"] - 10) // 2 - size
                                  if "dex" in card["attributes"] else 10 - size)

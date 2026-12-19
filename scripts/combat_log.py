@@ -456,6 +456,12 @@ def line(trace, entry, bound=None):
         return f"{name(trace, e['actor'])} → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
     if "retest_ended" in e and e.get("reason") == "lost sight":
         return f"{name(trace, e['actor'])} loses sight of the mutant and clears Unsettling"
+    if e.get("on_fire"):
+        # abilities ON_FIRE: a burning creature's round.
+        bits = [f"Fatigue {e['fatigue']}"] if "fatigue" in e else []
+        if e.get("fights_on"):
+            bits.append("fights on in its enclosed armour")
+        return f"{name(trace, e['actor'])} is on fire" + (": " + ", ".join(bits) if bits else "")
     if "tester" in e and "dc" in e and "save" in e and "target_number" not in e:
         # A 40K test taken as a d20 save (abilities TEST_SAVE).
         what = e["test"].upper() + (f" ({e['kind']})" if e.get("kind") else "")
