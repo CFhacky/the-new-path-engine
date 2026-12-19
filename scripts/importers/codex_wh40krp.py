@@ -569,9 +569,6 @@ def creature_card(entry):
     parry_value = idioms.defense(parry) if parry is not None else None
     if s.get("move") is None:
         omitted.append("movement: not stated, speed 30 ft")
-    if any(s["unnatural"].get(k) for k in ("s", "t")):
-        omitted.append("Unnatural Strength or Toughness: a changed characteristic moves its "
-                       "bonus by the tens digit only")
     move = idioms.speed(s["move"][1]) if s.get("move") else 30
     card = {
         "name": entry["name"],
@@ -611,6 +608,12 @@ def creature_card(entry):
     }
     if card_power_field:
         card["power_field_parry"] = True
+    # Unnatural Strength or Toughness (xN): a changed characteristic moves
+    # its bonus by N per ten (abilities UNNATURAL_MULTIPLIERS).
+    times = {k: s["unnatural"][k][1] for k in ("s", "t")
+             if s["unnatural"].get(k) and s["unnatural"][k][0] == "x" and s["unnatural"][k][1] >= 2}
+    if times:
+        card["unnatural_multipliers"] = times
     if s.get("enclosed_armour"):
         # Fully enclosed armour: a burning wearer passes the Willpower test
         # (DEATHWATCH core p. 260; abilities ON_FIRE).

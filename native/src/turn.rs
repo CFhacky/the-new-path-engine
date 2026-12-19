@@ -290,7 +290,7 @@ const CARD_KEYS: &[&str] = &[
     // abilities.CHARACTERISTICS: the d100 characteristics a "char.<k>"
     // modifier changes (Strength and Toughness Bonus deltas) and a d100
     // test rolls against (abilities.D100_TEST).
-    "characteristics", "unnatural_toughness", "daemonic_toughness",
+    "characteristics", "unnatural_toughness", "daemonic_toughness", "unnatural_multipliers",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -1004,11 +1004,13 @@ fn characteristic_bonus_delta(card: &Value, mods: &Value, k: &str) -> R<i64> {
     // abilities.characteristic_bonus_delta: neither the characteristic nor
     // its bonus goes below 0.
     let total = base + mod_total(value.into_iter());
-    let now = total.div_euclid(10) + mod_total(bonus.into_iter());
+    // abilities UNNATURAL_MULTIPLIERS: an Unnatural (xN) trait multiplies the tens digit.
+    let times = card["unnatural_multipliers"][k].as_i64().unwrap_or(1);
+    let now = total.div_euclid(10) * times + mod_total(bonus.into_iter());
     if total < 0 || now < 0 {
         return reject("characteristic below 0");
     }
-    Ok(now - base.div_euclid(10))
+    Ok(now - base.div_euclid(10) * times)
 }
 /// abilities.dex_ac_term (D35E entity.js:1991-2003).
 fn dex_ac_term(card: &Value, modifier: i64, denied: bool) -> i64 {
@@ -3414,6 +3416,11 @@ impl Turn {
             })))
             && card.get("armor_nonproficiency").map_or(true, is_int)
             && card.get("equipped_armour").map_or(true, Value::is_string)
+            && card.get("unnatural_multipliers").map_or(true, |m| {
+                m.as_object().is_some_and(|m| {
+                    m.iter().all(|(k, v)| matches!(k.as_str(), "s" | "t") && v.as_i64().is_some_and(|n| n >= 2) && is_int(v))
+                })
+            })
             && card.get("characteristics").map_or(true, |c| {
                 c.as_object().is_some_and(|c| {
                     c.iter().all(|(k, v)| CHARACTERISTICS.contains(&k.as_str()) && is_int(v) && v.as_i64().is_some_and(|v| v >= 0))

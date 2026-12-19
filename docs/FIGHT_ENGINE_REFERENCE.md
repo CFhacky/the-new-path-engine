@@ -119,6 +119,10 @@ Notes on recent weapon-quality primitives:
 
 `damaged` (a list of effects on the opponent) follows only when the packet dealt damage: a 40K Flame hit's second Agility test to catch fire.
 
+### 40K Unnatural Characteristics
+
+Card key `unnatural_multipliers` (`{"s": N, "t": N}`, N at least 2) records an Unnatural Strength or Toughness (xN) trait (DEATHWATCH core p. 136). A `char.s` or `char.t` modifier then moves the Strength or Toughness Bonus by N per ten points, so the damage or DR it changes moves N times as far. An Unnatural (+N) trait adds a constant and is not listed.
+
 ### 40K Pinning
 
 A `mod` of stat `pinned` (value 1, `until: "encounter"`, group `pinned`) marks a Pinned creature (DEATHWATCH core p. 248): its ranged attacks are at -4 (-20 BS on the d20), and an ability with `full_round` is refused ("pinned: half actions only"). At the start of its turn a pinned creature within 5 ft of an enemy escapes ("A character engaged in melee combat automatically escapes Pinning"); otherwise at the end of its turn it makes a Willpower test (+0), or its Will save (`TEST_SAVE`), and escapes on a success. The log reads "X is no longer Pinned (reason)". The move to cover, or away from the attacker, is not modelled. The Ironclad Dreadnought's Frag Assault Launchers (a swift action, one shot a fight, a 40K hit without a roll within 10 m) force the Pinning test.
