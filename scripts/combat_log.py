@@ -365,6 +365,62 @@ def ability_loss_text(trace, e):
     return f"{target} takes {e['value']} {score} {kind} ({score} now {e['score']}{hp})"
 
 
+CHARACTERISTIC_NAMES = {"ws": "WS", "bs": "BS", "s": "S", "t": "T", "ag": "Ag", "int": "Int",
+                        "per": "Per", "wp": "WP", "fel": "Fel"}
+
+
+def lasting(rounds):
+    return "for the fight" if rounds == "fight" else f"for {rounds} round{'s' * (rounds != 1)}"
+
+
+def critical_text(trace, e):
+    """abilities 40K CRITICAL DAMAGE events, or None."""
+    who = name(trace, e["actor"]) if "actor" in e else None
+    if "critical_damage" in e:
+        return (f"{name(trace, e['target'])} takes Critical Damage {e['critical_damage']} "
+                f"({e['damage_type']}, {e['location']}): {e['critical_effect']}")
+    if "critical_death" in e:
+        return f"{who} dies of Critical Damage"
+    if "armour_lost" in e:
+        return f"{who} loses {e['armour_lost']} armour on the {e['location']}"
+    if "critical_stunned" in e:
+        return f"{who} is Stunned {lasting(e['critical_stunned'])}"
+    if "knocked_back_m" in e:
+        return f"{who} is thrown back {e['knocked_back_m']} m"
+    if "knocked_prone" in e:
+        return f"{who} is knocked prone"
+    if "drops_weapon" in e:
+        return f"{who} drops its weapon"
+    for key, text in (("arm_useless", "a useless weapon arm"), ("leg_useless", "a useless leg"),
+                      ("speed_halved", "half speed"), ("blinded", "blinded"),
+                      ("half_actions", "only Half Actions")):
+        if key in e:
+            return f"{who}: {text} {lasting(e[key])}"
+    if "characteristic" in e:
+        k = CHARACTERISTIC_NAMES.get(e["characteristic"], e["characteristic"])
+        if "lost" in e:
+            return f"{who} loses {e['lost']} {k}"
+        if "halved" in e:
+            return f"{who}'s {k} is halved {lasting(e['halved'])}"
+        return f"{who}'s {k} {e['changed']:+d} {lasting(e['rounds'])}"
+    if "test_penalty" in e:
+        tests = {"all": "all", "ws_bs": "WS and BS"}.get(e["tests"], e["tests"])
+        return f"{who} takes {e['test_penalty']:+d} on {tests} tests {lasting(e['rounds'])}"
+    if "fatigue_gained" in e:
+        return f"{who} gains {e['fatigue_gained']} Fatigue ({e['fatigue']} in all)"
+    if "blood_loss" in e:
+        return f"{who} suffers Blood Loss (10% chance of death each round)"
+    if "death_check" in e:
+        outcome = "dies" if e.get("dies") else "lives"
+        return f"{who} {e['death_check']}: d100 {e['roll']} vs {e['chance']}: {outcome}"
+    if "wound_check" in e:
+        hurt = f": {e['damage']} damage" if "damage" in e else ": nothing"
+        return f"{who} open wound: d100 {e['roll']} vs {e['wound_check']}{hurt}"
+    if "unconscious" in e and e.get("unconscious") == "fatigue":
+        return f"{who} collapses unconscious ({e['fatigue']} levels of Fatigue)"
+    return None
+
+
 def line(trace, entry, bound=None):
     """The short line for one event, or None for bookkeeping events.
 
@@ -465,6 +521,9 @@ def line(trace, entry, bound=None):
         return f"{name(trace, e['actor'])} → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
     if "retest_ended" in e and e.get("reason") == "lost sight":
         return f"{name(trace, e['actor'])} loses sight of the mutant and clears Unsettling"
+    critical = critical_text(trace, e)
+    if critical:
+        return critical
     if "pinned_escaped" in e:
         # abilities PINNED: the creature is free to act normally.
         return f"{name(trace, e['actor'])} is no longer Pinned ({e['pinned_escaped']})"

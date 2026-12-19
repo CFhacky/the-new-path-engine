@@ -247,6 +247,10 @@ WEAPON_HAND = {
 }
 THROWN_RANGE = re.compile(r"^\s*SB\s*[x×]\s*(\d+)\s*$", re.I)
 
+# A damage cell's type letter (Impact, Rending, Energy, Explosive): the
+# Critical Effect table its hits read (abilities 40K CRITICAL DAMAGE). A
+# source naming no type is Impact (DEATHWATCH core p. 250).
+DAMAGE_TYPES = {"I": "impact", "R": "rending", "E": "energy", "X": "explosive"}
 DAMAGE_CELL = re.compile(r"^\s*(\d+)\s*[dD]\s*(\d+)\s*(?:\+\s*(\d+))?\s*([IREX])\s*$")
 
 
@@ -346,7 +350,9 @@ def compile_weapon(name, *, characteristic, book=None, strength_bonus=None):
     if gap:
         raise Unsupported(gap)
     d, b = idioms.damage(dice, faces, bonus)
-    effect = dict(op="profile", accuracy=idioms.attack(int(characteristic)), dice=d, bonus=b)
+    effect = dict(op="profile", accuracy=idioms.attack(int(characteristic)), dice=d, bonus=b,
+                  damage_type=DAMAGE_TYPES[DAMAGE_CELL.match(w["damage"])[4].upper()],
+                  requires_limb="Arm/Weapon Hand")
     if ranged:
         effect.update(ranged=True, max_range=idioms.feet(metres))
     _armour_terms(effect, pen, qualities)
@@ -469,7 +475,7 @@ def creature_card(entry):
                     parry_pct, attack_pct = parry_pct + pct[0], attack_pct + pct[1]
         extra, mode_pct, burst = weapon_terms(w)
         effect = dict(op="profile", accuracy=idioms.attack(stat + attack_pct + mode_pct), dice=d,
-                      bonus=b, **extra)
+                      bonus=b, damage_type=DAMAGE_TYPES.get(w.get("kind") or "I", "impact"), **extra)
         if ranged:
             if w.get("range"):
                 effect.update(ranged=True, max_range=idioms.feet(w["range"]))
@@ -494,6 +500,10 @@ def creature_card(entry):
         elif not ranged and NATURAL_WEAPON.search(w["name"]):
             # A Natural Weapon is immune to Power Field (abilities POWER_FIELD).
             effect["power_category"] = "natural"
+        if not NATURAL_WEAPON.search(w["name"]) and fold(w["name"]) != "unarmed":
+            # A wielded weapon: a lost or useless weapon arm (40K CRITICAL
+            # DAMAGE) leaves only the off hand.
+            effect["requires_limb"] = "Arm/Weapon Hand"
         if "toxic" in qualities:
             effect["toxic"] = dict(per_point=-5, scale=idioms.DAMAGE_SCALE,
                                    value=idioms.damage(1, 10, 0)[0])
@@ -579,7 +589,12 @@ def creature_card(entry):
                  "weapon damage through the 40K idiom table; everything else is listed "
                  "under omitted.",
         "reviewed": False,
-        "hp": idioms.hp(s["wounds"]),
+        # Wounds, plus the ten levels of 40K Critical Damage the creature
+        # fights on through (owner ruling 2026-12-19; abilities 40K
+        # CRITICAL DAMAGE): one level per point of 40K damage past Wounds,
+        # on the doubled damage scale.
+        "hp": idioms.hp(s["wounds"]) + 10 * idioms.DAMAGE_SCALE,
+        "critical_damage": {"levels": 10, "hp_per_level": idioms.DAMAGE_SCALE},
         "ac": idioms.AC,
         "touch": idioms.AC,
         "dr": ap + tb,
