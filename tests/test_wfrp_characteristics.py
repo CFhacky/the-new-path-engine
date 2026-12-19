@@ -84,6 +84,21 @@ class Derivation(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "characteristic below 0"):
                 a.characteristic_bonus_delta(low, mods, "t")
 
+    def test_unnatural_multiplier_moves_the_bonus_by_n_per_ten(self):
+        """Unnatural Strength (x2) doubles the Strength Bonus (DEATHWATCH
+        core p. 136): S 45 -> 55 moves it 8 -> 10."""
+        card = {"characteristics": {"s": 45, "t": 41}, "unnatural_multipliers": {"s": 2}}
+        mod = lambda stat, value: dict(stat=stat, value=value, group=stat, until="encounter", expiry=1)  # noqa: E731
+        self.assertEqual(a.characteristic_bonus_delta(card, [mod("char.s", 10)], "s"), 2)
+        self.assertEqual(a.characteristic_bonus_delta(card, [mod("char.s", -6)], "s"), -2)
+        self.assertEqual(a.characteristic_bonus_delta(card, [mod("char.sb", 1)], "s"), 1)
+        self.assertEqual(a.characteristic_bonus_delta(card, [mod("char.t", 10)], "t"), 1)
+        for bad in ({"s": 1}, {"ag": 2}, {"t": "2"}, []):
+            result = owlbear(change=lambda c, bad=bad: (wfrp()(c), c.update(unnatural_multipliers=bad)))
+            self.assertFalse(result["ready"], bad)
+        good = owlbear(change=lambda c: (wfrp()(c), c.update(unnatural_multipliers={"s": 2, "t": 3})))
+        self.assertTrue(good["ready"], good["errors"])
+
     def test_stats_and_card_validation(self):
         for k in a.CHARACTERISTICS + ("sb", "tb"):
             self.assertTrue(a.modifier_stat("char." + k), k)
@@ -161,6 +176,19 @@ class KernelCharacteristics(unittest.TestCase):
                 self.assertEqual(unit["tb_dr"], -2)
                 self.assertEqual(unit["native"]["dr"], 4)
                 self.assertEqual(unit["mods"][-1]["stat"], "char.t")
+
+    def test_unnatural_toughness_doubles_the_dr_change(self):
+        """Unnatural Toughness (x2), T 41 -> 26: the Toughness Bonus 8 -> 4
+        takes 4 from DR 10, in both engines."""
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                first = owlbear({"Wither": WITHER}, wfrp())
+                second = owlbear(change=both(rename, wfrp(dr=10),
+                                             lambda c: c.update(unnatural_multipliers={"t": 2})))
+                played = self.play(seed, first, second, [{"main": "Wither"}] + [{}] * 5)
+                unit = played[0][0]["units"][1]
+                self.assertEqual(unit["tb_dr"], -4)
+                self.assertEqual(unit["native"]["dr"], 6)
 
     def test_toughness_penalty_expires(self):
         seen = 0

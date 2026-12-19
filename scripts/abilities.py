@@ -1104,9 +1104,14 @@ def characteristic_bonus_delta(card, mods, k):
     # tens digit); a change that would take either there is refused rather
     # than given a negative bonus the fused DR or damage never held.
     total = base + mod_total(value)
-    now = total // 10 + mod_total(bonus)
+    # UNNATURAL_MULTIPLIERS: an Unnatural Characteristic (xN) multiplies the
+    # tens digit (DEATHWATCH core p. 136: "select a Characteristic, and
+    # double its bonus"), so a changed characteristic moves its bonus by N
+    # per ten; an Unnatural (+N) trait adds a constant and moves nothing.
+    times = card.get("unnatural_multipliers", {}).get(k, 1)
+    now = total // 10 * times + mod_total(bonus)
     require(total >= 0 and now >= 0, "characteristic below 0")
-    return now - base // 10
+    return now - base // 10 * times
 
 
 def sync_tb_dr(card, unit, d):
@@ -3035,6 +3040,11 @@ def validate(report):
         if "equipped_armour" in c:
             require(isinstance(c["equipped_armour"], str) and bool(c["equipped_armour"].strip()),
                     "invalid equipped armour")
+        if "unnatural_multipliers" in c:
+            require(isinstance(c["unnatural_multipliers"], dict)
+                    and set(c["unnatural_multipliers"]) <= {"s", "t"}
+                    and all(type(n) is int and n >= 2 for n in c["unnatural_multipliers"].values()),
+                    "unnatural_multipliers maps s or t to an integer of at least 2")
         if "characteristics" in c:
             require(isinstance(c["characteristics"], dict)
                     and set(c["characteristics"]) <= set(CHARACTERISTICS),
