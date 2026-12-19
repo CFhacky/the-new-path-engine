@@ -3040,6 +3040,9 @@ def validate(report):
         if "equipped_armour" in c:
             require(isinstance(c["equipped_armour"], str) and bool(c["equipped_armour"].strip()),
                     "invalid equipped armour")
+        if "damage_scale" in c:
+            require(type(c["damage_scale"]) is int and c["damage_scale"] >= 1,
+                    "damage_scale is an integer of at least 1")
         if "unnatural_multipliers" in c:
             require(isinstance(c["unnatural_multipliers"], dict)
                     and set(c["unnatural_multipliers"]) <= {"s", "t"}
@@ -4107,7 +4110,10 @@ class Turn:
         if not any(m["stat"] in ("char.s", "char.sb") for m in mods):
             return 0
         require("sb_damage" in e, "missing damage characteristic")
-        return characteristic_bonus_delta(self.c[i], mods, "s") if e["sb_damage"] else 0
+        # DAMAGE_SCALE: a card whose damage is on a scale (40K: x2, the
+        # translator's DAMAGE_SCALE) moves by the bonus change on that scale.
+        scale = self.c[i].get("damage_scale", 1)
+        return characteristic_bonus_delta(self.c[i], mods, "s") * scale if e["sb_damage"] else 0
 
     def disabled(self, i):
         """No actions while helpless, stunned, or dazed."""

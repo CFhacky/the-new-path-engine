@@ -94,7 +94,11 @@ class StatBlock(unittest.TestCase):
         self.assertEqual(card["dr"], 4 + 6)  # AP 4 + TB 3 x 2
         self.assertEqual(card["abilities"]["Lasgun"]["effects"][0],
                          dict(op="profile", accuracy=idioms.attack(40), dice="2d10", bonus=6,
-                              ranged=True, max_range=328))
+                              ranged=True, max_range=328, sb_damage=False))
+        # Melee damage holds the Strength Bonus on the x2 scale; a ranged
+        # weapon's does not.
+        self.assertIs(card["abilities"]["Knife"]["effects"][0]["sb_damage"], True)
+        self.assertEqual(card["damage_scale"], 2)
         self.assertEqual(card["abilities"]["Knife"]["effects"][0]["offsets"], [0, 0])
         # Pen 4 and the Flak armour's locations reach the card (test_warhammer_primitives).
         self.assertEqual(card["armour"], {"points": dict(head=0, arms=3, body=4, legs=0),
