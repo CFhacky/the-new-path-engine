@@ -279,12 +279,28 @@ ENCLOSED = re.compile(r"\b(?:power|terminator|artificer)\s+armou?r\b|\bvoid\s*su
 def talent_list(text):
     """The Talents line as names, each with its parenthesised choice kept
     ("Resistance (Fear)"); commas inside parentheses do not split."""
-    out = []
-    for item in re.split(r",\s*(?![^()]*\))", re.sub(r"\s+", " ", text or "")):
+    # The OCR splits the fi and fl ligatures off ("Re\ufb02 exes").
+    text = re.sub(r"\ufb02\s*", "fl", re.sub(r"\ufb01\s*", "fi", text or ""))
+    # A missing comma after a closed choice ("...Workers) Nerves of Steel").
+    text = re.sub(r"\)\s+(?=[A-Z])", "), ", re.sub(r"\s+", " ", text))
+    out, depth, item = [], 0, ""
+    for ch in text:
+        # Commas inside parentheses, nested ones too ("Peer (Hivers, Planet
+        # (Zweihan's World), Workers)"), do not split.
+        if ch == "," and depth == 0:
+            out.append(item)
+            item = ""
+            continue
+        depth += {"(": 1, ")": -1}.get(ch, 0)
+        depth = max(depth, 0)
+        item += ch
+    out.append(item)
+    clean = []
+    for item in out:
         item = re.sub(r"[\u2020*]+", "", item).strip().rstrip(".").strip()
         if item:
-            out.append(item)
-    return out
+            clean.append(item)
+    return clean
 
 
 def parse(fields, full, *, black_crusade=False):
