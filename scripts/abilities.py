@@ -763,6 +763,11 @@ def strike_properties(e, mods):
     return sorted(props)
 
 
+# EXTRA_HITS: Twin-linked's extra hit comes at two Degrees of Success, two
+# d20 points each (the 40K idiom table: +10 per cent is +2 on a d20).
+TWIN_LINKED_MARGIN = 4
+
+
 def divide_dr(dr, divisor):
     """GURPS armor divisor applied to a DR (Basic Set p. B378)."""
     if divisor is None:
@@ -1508,6 +1513,7 @@ EXTRA = {
         "primitive_pen_only",
         "drop_lowest",
         "proven",
+        "extra_hits",
         "stun_test",
         "snare",
         "overcomes",
@@ -2542,6 +2548,22 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
             integer(e["proven"], 1, 10)
             require("check_bonus" not in e and not e.get("best_pair"),
                     "proven dice need an ordinary damage roll")
+        if "extra_hits" in e:
+            # EXTRA_HITS (40K Semi-Auto and Full Auto Bursts, Twin-linked,
+            # Storm): more damage rolls when the attack beats the AC by a
+            # margin, each against the strike's DR.
+            hits = e["extra_hits"]
+            require(isinstance(hits, dict) and set(hits) == {"per", "max", "twin", "storm"}
+                    and type(hits["twin"]) is bool and type(hits["storm"]) is bool,
+                    "extra hits need per, max, twin and storm")
+            integer(hits["per"], 0, 20)
+            integer(hits["max"], 0, 20)
+            require(hits["per"] > 0 and hits["max"] > 0 or not hits["per"] and not hits["max"],
+                    "extra hits by margin need both a step and a cap")
+            require(hits["per"] or hits["twin"] or hits["storm"], "extra hits need a source")
+            require("check_bonus" not in e and not e.get("best_pair")
+                    and not {"ray_cl", "damage_kind", "touch"} & set(e),
+                    "extra hits need an ordinary weapon damage roll")
         if "stun_test" in e:
             stun = e["stun_test"]
             require(
@@ -5530,6 +5552,53 @@ class Turn:
                 return False, branch["effect"]
         return True, None
 
+    def extra_hits(self, j, e, event, bonus, dr):
+        """EXTRA_HITS: the hits a 40K burst, Twin-linked or Storm weapon adds
+        to a strike that landed (DEATHWATCH core: Semi-Auto Burst, one extra
+        hit for every two Degrees of Success; Full Auto Burst, one for every
+        Degree; both capped by the Rate of Fire; Twin-linked, one more at two
+        Degrees; Storm doubles the hits). A Degree is ``per`` points of the
+        d20 total over the AC. Each extra hit rolls the weapon's damage again
+        (dropped and proven dice included, no Fury or critical) against the
+        strike's DR; they stop when the target falls."""
+        spec = e["extra_hits"]
+        margin = max(0, event["d20_total"] - event["target_ac"])
+        n = min(spec["max"], margin // spec["per"]) if spec["per"] else 0
+        if spec["twin"] and margin >= TWIN_LINKED_MARGIN:
+            n += 1
+        if spec["storm"]:
+            n = 2 * (n + 1) - 1
+        t = self.d[j]
+        hits = []
+        for _ in range(n):
+            if t.hp <= 0:
+                break
+            total, rolls, _, sides = f.roll_dice_expr(e["dice"])
+            total += bonus
+            record = {}
+            if e.get("drop_lowest"):
+                kept = list(rolls) + [f.roll_die(sides) for _ in range(e["drop_lowest"])]
+                dropped = []
+                for _ in range(e["drop_lowest"]):
+                    dropped.append(kept.pop(kept.index(min(kept))))
+                total += sum(kept) - sum(rolls)
+                rolls = kept
+                record["dropped_dice"] = dropped
+            if e.get("proven"):
+                floored = [max(d, e["proven"]) for d in rolls]
+                total += sum(floored) - sum(rolls)
+                rolls = floored
+            total *= e.get("scale", 1)
+            dr_applied, _, final = f.armor_damage(total, dr, False, 1)
+            if self.mod(j, "sovereignty"):
+                final = 0
+            t.take_packet(self.absorb(j, final))
+            hits.append(dict(dmg_rolls=rolls, raw=total, dr=dr_applied, damage=final, **record))
+        if hits:
+            event["extra_hits"] = hits
+            event["damage_dealt"] += sum(h["damage"] for h in hits)
+            event["target_hp_after"] = t.hp
+
     def profile(self, i, e):
         j = self.other(i)
         if "scale_vs" in e:
@@ -6207,6 +6276,9 @@ class Turn:
                 event["target_hp_after"] = 0
             if getattr(self, "last_blow", False):
                 event["deathblow"] = True
+            if e.get("extra_hits") and event.get("result") == "HIT — damage dealt":
+                self.extra_hits(j, e, event, w.bonus, armour_hit["dr"] if armour_hit is not None
+                                else divide_dr(standing_dr, divisor))
             hp_lost = hp_before - t.hp
             self.survive(j)
             t.all_out = was

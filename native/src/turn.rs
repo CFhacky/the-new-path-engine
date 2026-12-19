@@ -208,6 +208,9 @@ fn reject<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Rejected(why.into()))
 }
 
+/// abilities.TWIN_LINKED_MARGIN: Twin-linked's extra hit at two Degrees.
+const TWIN_LINKED_MARGIN: i64 = 4;
+
 fn unsupported<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Unsupported(why.into()))
 }
@@ -421,6 +424,7 @@ const PROFILE_KEYS: &[&str] = &[
     "primitive_pen_only",
     "drop_lowest",
     "proven",
+    "extra_hits",
     "stun_test",
     "snare",
     "sb_damage",
@@ -3924,6 +3928,26 @@ impl Turn {
                     || e.get("best_pair").is_some_and(truthy)
                 {
                     return unsupported(format!("proven dice on {name}"));
+                }
+            }
+            // abilities.validate EXTRA_HITS (40K bursts, Twin-linked, Storm).
+            if let Some(h) = e.get("extra_hits") {
+                let int = |k: &str| h.get(k).filter(|v| is_int(v)).and_then(Value::as_i64).filter(|n| (0..=20).contains(n));
+                let ok = h.as_object().is_some_and(|o| o.len() == 4)
+                    && h.get("twin").is_some_and(Value::is_boolean)
+                    && h.get("storm").is_some_and(Value::is_boolean)
+                    && match (int("per"), int("max")) {
+                        (Some(per), Some(max)) => {
+                            ((per > 0 && max > 0) || (per == 0 && max == 0))
+                                && (per > 0 || h["twin"] == json!(true) || h["storm"] == json!(true))
+                        }
+                        _ => false,
+                    }
+                    && !e.contains_key("check_bonus")
+                    && !e.get("best_pair").is_some_and(truthy)
+                    && !["ray_cl", "damage_kind", "touch"].iter().any(|k| e.contains_key(*k));
+                if !ok {
+                    return unsupported(format!("extra hits on {name}"));
                 }
             }
             if let Some(stun) = e.get("stun_test") {
@@ -11226,6 +11250,85 @@ impl Turn {
         Ok(())
     }
 
+    /// abilities.Turn.extra_hits (EXTRA_HITS): the hits a 40K burst,
+    /// Twin-linked or Storm weapon adds to a strike that landed. A Degree of
+    /// Success is ``per`` points of the d20 total over the AC; each extra hit
+    /// rolls the weapon's damage again (dropped and proven dice, no Fury or
+    /// critical) against the strike's DR, until the target falls.
+    fn extra_hits(&mut self, j: usize, e: &Value, x: &mut Map<String, Value>, bonus: i64, dr: i64, sides: i64) -> R<()> {
+        let spec = &e["extra_hits"];
+        let margin = (x["d20_total"].as_i64().unwrap_or(0) - x["target_ac"].as_i64().unwrap_or(0)).max(0);
+        let per = spec["per"].as_i64().unwrap_or(0);
+        let mut n = if per > 0 { spec["max"].as_i64().unwrap_or(0).min(margin / per) } else { 0 };
+        if spec["twin"] == json!(true) && margin >= TWIN_LINKED_MARGIN {
+            n += 1;
+        }
+        if spec["storm"] == json!(true) {
+            n = 2 * (n + 1) - 1;
+        }
+        let Some((count, _, dice_mod)) = parse_dice(e["dice"].as_str().unwrap_or("")) else {
+            return unsupported("profile dice");
+        };
+        let scale = e.get("scale").and_then(Value::as_i64).unwrap_or(1);
+        let mut hits = Vec::new();
+        for _ in 0..n {
+            if self.ni(j, "hp") <= 0 {
+                break;
+            }
+            let mut rolls = Vec::new();
+            for _ in 0..count {
+                rolls.push(self.die(sides)?);
+            }
+            let mut total = rolls.iter().sum::<i64>() + dice_mod + bonus;
+            let mut record = Map::new();
+            if let Some(k) = e.get("drop_lowest").and_then(Value::as_i64).filter(|k| *k > 0) {
+                let before: i64 = rolls.iter().sum();
+                for _ in 0..k {
+                    rolls.push(self.die(sides)?);
+                }
+                let mut dropped = Vec::new();
+                for _ in 0..k {
+                    let low = *rolls.iter().min().unwrap_or(&0);
+                    let at = rolls.iter().position(|r| *r == low).unwrap_or(0);
+                    dropped.push(rolls.remove(at));
+                }
+                total += rolls.iter().sum::<i64>() - before;
+                record.insert("dropped_dice".into(), json!(dropped));
+            }
+            if let Some(p) = e.get("proven").and_then(Value::as_i64).filter(|p| *p > 0) {
+                let before: i64 = rolls.iter().sum();
+                for r in &mut rolls {
+                    if *r < p {
+                        *r = p;
+                    }
+                }
+                total += rolls.iter().sum::<i64>() - before;
+            }
+            total *= scale;
+            let armor = self.op("armor_damage", json!({"raw": total, "dr": dr, "ignores_armor": false, "multiplier": 1}))?;
+            let mut damage = armor["final"].as_i64().unwrap_or(0);
+            if self.mod_sum(j, "sovereignty") != 0 {
+                damage = 0;
+            }
+            let taken = self.absorb(j, damage);
+            let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": taken}))?;
+            self.set_nat(j, "hp", hp);
+            record.insert("dmg_rolls".into(), json!(rolls));
+            record.insert("raw".into(), json!(total));
+            record.insert("dr".into(), armor["dr_applied"].clone());
+            record.insert("damage".into(), json!(damage));
+            hits.push(record);
+        }
+        if !hits.is_empty() {
+            let added: i64 = hits.iter().map(|h| h["damage"].as_i64().unwrap_or(0)).sum();
+            let dealt = x.get("damage_dealt").and_then(Value::as_i64).unwrap_or(0);
+            x.insert("damage_dealt".into(), json!(dealt + added));
+            x.insert("target_hp_after".into(), json!(self.ni(j, "hp")));
+            x.insert("extra_hits".into(), Value::Array(hits.into_iter().map(Value::Object).collect()));
+        }
+        Ok(())
+    }
+
     /// One slot of abilities.Turn.profile. False ends the profile.
     #[allow(clippy::too_many_arguments)]
     fn swing(&mut self, i: usize, j: usize, e: &Value, slot: usize, delta: i64, opportunity: bool, applied: &mut bool) -> R<bool> {
@@ -11579,6 +11682,8 @@ impl Turn {
         let mut method: Option<&str> = None;
         let mut options = Map::new();
         let mut fury_damage = 0;
+        // The DR the strike's damage met (abilities EXTRA_HITS).
+        let mut strike_dr = 0;
         'strike: {
             if !hit {
                 x.insert("result".into(), json!("MISS (chassis)"));
@@ -11879,6 +11984,7 @@ impl Turn {
                     x.insert("armour".into(), record);
                 }
             }
+            strike_dr = dr;
             let (multiplier, source) = if confirmed {
                 (crit_mult, json!(format!("confirmed crit x{crit_mult}")))
             } else {
@@ -12177,6 +12283,9 @@ impl Turn {
         }
         if self.last_blow {
             x.insert("deathblow".into(), json!(true));
+        }
+        if e.get("extra_hits").is_some_and(crate::turn::truthy) && x.get("result") == Some(&json!("HIT — damage dealt")) {
+            self.extra_hits(j, e, &mut x, weapon_bonus, strike_dr, sides)?;
         }
         let hp_lost = hp_before - self.ni(j, "hp");
         self.survive(j)?;

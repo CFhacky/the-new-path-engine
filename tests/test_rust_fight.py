@@ -45,6 +45,9 @@ PRIVATE = [
     "ahuizotl-g3 hobgoblin",
     "alligator-g4 hobgoblin",
     "abomination-40k hobgoblin",
+    # A 40K vehicle (owner ruling 2026-12-18): twin-linked extra hits and the
+    # "40K" note line.
+    "land-raider-40k space-marine-40k",
     "abyssal-drake-cx owlbear",
     "aasimar-ad2e hobgoblin",
     # A feat that changes initiative: the opening order must follow it.

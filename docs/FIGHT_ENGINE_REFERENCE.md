@@ -90,10 +90,10 @@ Every effect dict in `rule["effects"]` may use these common keys alongside its `
 
 All 29 supported `op` values:
 
-### `profile` — Weapon / Natural / Ray Attack Profile (58 keys)
+### `profile` — Weapon / Natural / Ray Attack Profile (59 keys)
 
 - **Core attack & range**: `accuracy`, `dice`, `bonus`, `critical`, `multiplier`, `offsets`, `enhancement`, `ranged`, `max_range`, `close_range`, `touch`, `contact`, `confirm`, `once`, `declare`, `primary`
-- **Damage, DR, & weapon qualities**: `damage_kind`, `overcomes`, `pen`, `armor_divisor`, `armour_piercing` (lowers the AC the strike is rolled against by N), `killing_blow` (`true` or `"heroic"`: a confirmed natural 20 that deals damage slays; ordinary Killing Blow not against monsters, swarms or Large Targets), `primitive`, `primitive_pen_only`, `drop_lowest`, `proven`, `stun_test`, `snare`, `cutting_wound`, `nonlethal_packets`, `aligned_dice`, `extra_dice`, `riders`, `crit_riders`, `bypass_electric`, `sb_damage`, `ability_terms`, `fury`, `scale`, `scale_vs` (`{"immunity": tag, "scale": N}`: damage x N, as `scale`, against a target whose card lists the tag under `effect_immunities`; Dragon Slayer's Multiple Wounds against monsters uses `"killing_blow"`)
+- **Damage, DR, & weapon qualities**: `damage_kind`, `overcomes`, `pen`, `armor_divisor`, `armour_piercing` (lowers the AC the strike is rolled against by N), `killing_blow` (`true` or `"heroic"`: a confirmed natural 20 that deals damage slays; ordinary Killing Blow not against monsters, swarms or Large Targets), `primitive`, `primitive_pen_only`, `drop_lowest`, `proven`, `extra_hits`, `stun_test`, `snare`, `cutting_wound`, `nonlethal_packets`, `aligned_dice`, `extra_dice`, `riders`, `crit_riders`, `bypass_electric`, `sb_damage`, `ability_terms`, `fury`, `scale`, `scale_vs` (`{"immunity": tag, "scale": N}`: damage x N, as `scale`, against a target whose card lists the tag under `effect_immunities`; Dragon Slayer's Multiple Wounds against monsters uses `"killing_blow"`)
 - **Special, ranged feats, & attack slots**: `precision`, `precision_when`, `point_blank`, `shoot_into_melee`, `precise_shot`, `deflectable`, `deceptive`, `nightmare`, `ray_cl`, `flurry_slots`, `paid_slot`, `extra_slots`, `power_category`, `best_pair`, `check_bonus`, `fatigue_exempt`, `requires_limb`, `on_hit`, `drain_temp_hp`
 
 Card key `deathblow` (Warhammer Fantasy Deathblow): names one of the card's abilities. Reduced to 0 hit points by a melee strike, or by an `energy` effect whose `condition` is `"stomp"` (not Impact Hits), the creature at once makes that ability's first melee `profile` strike, as a single attack, against the creature that struck it, before it falls; once a fight (the unit's `deathblow_used`). The strike's log line ends "Deathblow as it falls"; if both fall, the fight is a draw.
@@ -105,6 +105,7 @@ Notes on touch spells:
 Notes on recent weapon-quality primitives:
 - `drop_lowest`: rolls `n + drop_lowest` dice per die term and drops the lowest `drop_lowest` dice (Tearing).
 - `proven`: raises each rolled die below `proven` up to `proven` (Proven `(N)`).
+- `extra_hits`: `{"per": P, "max": M, "twin": bool, "storm": bool}` adds hits to a strike that landed (40K Semi-Auto and Full Auto Bursts, Twin-linked, Storm; DEATHWATCH core). The margin is the d20 total over the AC (at least 0); `min(max, margin // per)` extra hits (none when `per` is 0), one more with `twin` at a margin of 4 (two Degrees of Success at two d20 points each), and `storm` doubles every hit (`2 x (hits + 1) - 1` extra). Each extra hit rolls the profile's dice and bonus again, with `drop_lowest` and `proven`, times `scale`, against the strike's DR (its Armour Points after Pen when the card has `armour`); it takes temporary hit points first, has no Fury or critical, and the hits stop when the target falls. The strike's `damage_dealt` counts them and its record lists each as `extra_hits` (`dmg_rolls`, `raw`, `dr`, `damage`); the log line adds "N extra hits (d, ... after DR)". Not with `check_bonus`, `best_pair`, `ray_cl`, `damage_kind` or `touch`.
 - `stun_test`: triggers a Toughness test with optional `{"kind", "modifier", "on_damage"}` (`on_damage: true` triggers only if post-DR/Toughness damage > 0, e.g., Shocking; Concussive leaves `on_damage` false).
 - `snare`: applies an Agility test with `modifier` (`-10 * rating`) or entangles/immobilizes the target until broken free.
 
@@ -194,7 +195,7 @@ Note on Sprint 2–3 conditions & talents:
 ### Translated Corpus (`scripts/importers/translated.py`)
 
 - **Entry `KINDS`**: `creature`, `rule`, `weapon`, `armour`, `noncombat`, `weapon_boon`, `mutation`, `psychic_focus`, `ammunition`
-- **Weapon keys (`WEAPON_KEYS`, 21 keys)**: `dice`, `bonus`, `attack`, `strength`, `critical`, `multiplier`, `ranged`, `max_range`, `power_category`, `enhancement`, `overcomes`, `aligned_dice`, `extra_dice`, `contact`, `pen`, `primitive`, `primitive_pen_only`, `drop_lowest`, `proven`, `stun_test`, `snare`
+- **Weapon keys (`WEAPON_KEYS`, 21 keys)**: `dice`, `bonus`, `attack`, `strength`, `critical`, `multiplier`, `ranged`, `max_range`, `power_category`, `enhancement`, `overcomes`, `aligned_dice`, `extra_dice`, `contact`, `pen`, `primitive`, `primitive_pen_only`, `drop_lowest`, `proven`, `extra_hits`, `stun_test`, `snare`
 - A `weapon` or `armour` entry may also attach at most one passive `rules` side-rule (for example Cavalry Spear's `-1` `defense` penalty).
 
 ### Non-Combat Schema (`scripts/noncombat.py`)

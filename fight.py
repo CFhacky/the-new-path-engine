@@ -116,6 +116,8 @@ UNRESOLVED = re.compile(r"lethal trigger requires (?:spatial )?scene binding: (.
 # and the fight prints that with the features the card leaves out.
 D35E_DEFENSE = 0
 D35E_NOTES = {}
+# Note keys that already name their source (printed without "D35E ").
+OWN_SOURCE_NOTES = ("Codex ", "40K ")
 NO_DODGE = set()
 
 
@@ -176,7 +178,8 @@ def print_d35e_notes(state=None):
     for note in dict.fromkeys(TABLE_NOTES):
         print("GM applies at the table: " + note)
     for name, notes in sorted(D35E_NOTES.items()):
-        prefix = "" if name.startswith("Codex ") else "D35E "
+        # A Codex or 40K card names its own source: it is not a D35E import.
+        prefix = "" if name.startswith(OWN_SOURCE_NOTES) else "D35E "
         print(f"{prefix}{name}: " + "; ".join(notes))
     for note in dict.fromkeys(LEFT_OUT):
         print("Left out: " + note)
@@ -734,7 +737,7 @@ CONVERTED_FIGHTERS = [
     # stat block of the same unit: codex_wh40krp_lib/tabletop.py.
     ("40K ", lambda name: codex_wh40krp.fight_sheet(name)
      if name.endswith("-40k") or codex_wh40krp.is_tabletop_name(name) else None,
-     "40K Roleplay adversaries", codex_wh40krp.creature_names),
+     "40K Roleplay adversaries and vehicles", codex_wh40krp.fighter_names),
     ("Codex ", codex_dnd35_creature.fight_sheet, "Codex 3.5 creatures", codex_dnd35_creature.creature_names),
     ("", codex_other_editions.fighter, "5e Codex creatures", codex_other_editions.fighter_names),
     ("Codex ", codex_recovered_other.fight_sheet, "Codex AD&D 2e monsters and Warhammer units",

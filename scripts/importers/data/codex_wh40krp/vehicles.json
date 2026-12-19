@@ -1,0 +1,1274 @@
+{
+ "adeptus astartes dreadnought": {
+  "name": "Adeptus Astartes Dreadnought",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   181
+  ],
+  "sha256": "384f57f3f54b606de71093a353ce2ff9224fc82d080db6a12e76c698f7f74a64",
+  "stats": {
+   "kind": "walker",
+   "si": 35,
+   "armour": {
+    "front": 37,
+    "side": 37,
+    "rear": 20
+   },
+   "speed": 7,
+   "manoeuvrability": null,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Dreadnought Close Combat Weapon",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 24,
+     "kind": "E",
+     "pen": 6,
+     "range": null,
+     "rof": null,
+     "melee": true,
+     "qualities": [
+      "power field"
+     ],
+     "page": 181,
+     "crew": "pilot"
+    },
+    {
+     "name": "Astartes Storm Bolter",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 5,
+     "range": 100.0,
+     "rof": [
+      true,
+      2,
+      4
+     ],
+     "melee": false,
+     "qualities": [],
+     "page": 181,
+     "crew": "pilot"
+    },
+    {
+     "name": "Multi-melta",
+     "dice": 4,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "E",
+     "pen": 13,
+     "range": 60.0,
+     "rof": [
+      true,
+      0,
+      0
+     ],
+     "melee": false,
+     "qualities": [
+      "blast"
+     ],
+     "page": 181,
+     "crew": "pilot"
+    },
+    {
+     "name": "Combat Walker basic melee attack",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 14,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "rof": null,
+     "melee": true,
+     "qualities": [
+      "unwieldy"
+     ],
+     "page": 181,
+     "crew": "pilot"
+    }
+   ],
+   "walker": {
+    "s": 70,
+    "s_bonus": 14,
+    "t": null,
+    "ag": 20
+   }
+  },
+  "calls": [
+   "Loadout: the Dreadnought Close Combat Weapon with its Astartes Storm Bolter and a Multi-melta, the two-arm pattern the tabletop Dreadnought carries",
+   "Strength 70 (Unnatural Strength, bonus 14) and Agility 20 are the walker's own",
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "Dodge: the walker's own Agility 20 (Dreadnoughts have no Manoeuvrability bonus)",
+   "Two-Weapon Wielder (two weapons a turn at -10) is not applied: one weapon a turn"
+  ],
+  "repair": {
+   "sha256": "384f57f3f54b606de71093a353ce2ff9224fc82d080db6a12e76c698f7f74a64",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 181 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "attack bike": {
+  "name": "Attack Bike",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   176
+  ],
+  "sha256": "d162cf23350acb92ad95144437e9e91054dbac0fb3aac92a6b31eaab4857f18b",
+  "stats": {
+   "kind": "bike",
+   "si": 15,
+   "armour": {
+    "front": 18,
+    "side": 14,
+    "rear": 14
+   },
+   "speed": 20,
+   "manoeuvrability": 12,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Twin-linked driver-operated bolter",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 5,
+     "range": 100.0,
+     "rof": [
+      true,
+      2,
+      4
+     ],
+     "melee": false,
+     "qualities": [
+      "tearing",
+      "twin linked"
+     ],
+     "page": 176,
+     "crew": "pilot"
+    },
+    {
+     "name": "Passenger-operated Astartes Heavy Bolter",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "X",
+     "pen": 6,
+     "range": 150.0,
+     "rof": [
+      false,
+      0,
+      10
+     ],
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ],
+     "page": 146,
+     "crew": "passenger",
+     "book": "Deathwatch: Core Rulebook"
+    }
+   ],
+   "rider": true
+  },
+  "calls": [
+   "The Attack Bike upgrade (p. 176): size one step larger (Enormous), Manoeuvrability +12, and a passenger-operated Astartes Heavy Bolter (DEATHWATCH core p. 146 armoury row, the option chosen over the Multi-melta)",
+   "The passenger is a second Space Marine (owner ruling)",
+   "The rider is the Space Marine (owner ruling); he also fights with his own Astartes combat knife and bolt pistol from the space-marine-40k block",
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "Dodge: the driver's Agility (the Space Marine's 40) plus the vehicle's Manoeuvrability, the DEATHWATCH vehicle Dodge test"
+  ],
+  "repair": {
+   "sha256": "d162cf23350acb92ad95144437e9e91054dbac0fb3aac92a6b31eaab4857f18b",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 176; Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Core Rulebook.pdf page 146 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "drop pod": {
+  "name": "Drop Pod",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   171
+  ],
+  "sha256": "6597c0924c3f62d5ecca21a26c8a63b9452443d41ee5c5233e22a7bf9b0d42aa",
+  "stats": {
+   "kind": "spacecraft",
+   "si": 30,
+   "armour": {
+    "front": 24,
+    "side": 24,
+    "rear": 24
+   },
+   "speed": 0,
+   "manoeuvrability": null,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Storm bolter",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 5,
+     "range": 100.0,
+     "rof": [
+      true,
+      2,
+      4
+     ],
+     "melee": false,
+     "qualities": [
+      "storm",
+      "tearing"
+     ],
+     "page": 171,
+     "crew": "pilot"
+    }
+   ]
+  },
+  "calls": [
+   "The pod prints Crew: None; its storm bolter fires on the Space Marine's BS (the owner's ruling gives every vehicle the Space Marine)",
+   "Speed 0: a landed pod cannot move",
+   "No Dodge: a landed pod cannot move",
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "No melee attack: a tank has no Strength and no close-combat weapon"
+  ],
+  "repair": {
+   "sha256": "6597c0924c3f62d5ecca21a26c8a63b9452443d41ee5c5233e22a7bf9b0d42aa",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 171 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "furioso dreadnought": {
+  "name": "Furioso Dreadnought",
+  "book": "Deathwatch: First Founding",
+  "pages": [
+   42,
+   43
+  ],
+  "sha256": "256f4c7f1c048283518a8ade23d7ba7fbd9be22e1f385d225a5511f98ca1f9cb",
+  "stats": {
+   "kind": "walker",
+   "si": 35,
+   "armour": {
+    "front": 43,
+    "side": 37,
+    "rear": 20
+   },
+   "speed": 7,
+   "manoeuvrability": null,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Bloodfists",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 24,
+     "kind": "E",
+     "pen": 6,
+     "range": null,
+     "rof": null,
+     "melee": true,
+     "qualities": [
+      "power field",
+      "tearing"
+     ],
+     "page": 43,
+     "crew": "pilot",
+     "offsets": [
+      -2,
+      -2
+     ]
+    },
+    {
+     "name": "Astartes Storm Bolter",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 5,
+     "range": 100.0,
+     "rof": [
+      true,
+      2,
+      4
+     ],
+     "melee": false,
+     "qualities": [],
+     "page": 181,
+     "crew": "pilot",
+     "book": "Deathwatch: Rites of Battle"
+    },
+    {
+     "name": "Combat Walker basic melee attack",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 14,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "rof": null,
+     "melee": true,
+     "qualities": [
+      "unwieldy"
+     ],
+     "page": 42,
+     "crew": "pilot",
+     "book": "Deathwatch: First Founding"
+    }
+   ],
+   "walker": {
+    "s": 70,
+    "s_bonus": 14,
+    "t": null,
+    "ag": 35
+   }
+  },
+  "calls": [
+   "Loadout: a pair of Bloodfists (the Furioso's usual arms, p. 41) with an under-slung Astartes Storm Bolter (Rites of Battle p. 181 profile)",
+   "Bloodfist damage is the armoury table's 2d10+10 plus the walker's Strength Bonus 14, as a melee armoury weapon takes its wielder's bonus",
+   "Two-Weapon Wielder: both Bloodfists strike in one action at -10 each",
+   "Strength 70 (Unnatural Strength, bonus 14) and Agility 35 are the walker's own",
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "Dodge: the walker's own Agility 35"
+  ],
+  "repair": {
+   "sha256": "256f4c7f1c048283518a8ade23d7ba7fbd9be22e1f385d225a5511f98ca1f9cb",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - First Founding.pdf page 42; Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - First Founding.pdf page 43; Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 181 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "ironclad dreadnought": {
+  "name": "Ironclad Dreadnought",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   182
+  ],
+  "sha256": "d870457bd283eb8d374979b31c78e69f2896229f6def247ae76ca6f80103b92d",
+  "stats": {
+   "kind": "walker",
+   "si": 35,
+   "armour": {
+    "front": 43,
+    "side": 36,
+    "rear": 20
+   },
+   "speed": 8,
+   "manoeuvrability": null,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Seismic hammer",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 25,
+     "kind": "I",
+     "pen": 5,
+     "range": null,
+     "rof": null,
+     "melee": true,
+     "qualities": [
+      "unwieldy"
+     ],
+     "page": 182,
+     "crew": "pilot"
+    },
+    {
+     "name": "Dreadnought Close Combat Weapon",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 24,
+     "kind": "E",
+     "pen": 6,
+     "range": null,
+     "rof": null,
+     "melee": true,
+     "qualities": [
+      "power field"
+     ],
+     "page": 182,
+     "crew": "pilot"
+    },
+    {
+     "name": "Astartes Storm Bolter",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 5,
+     "range": 100.0,
+     "rof": [
+      true,
+      2,
+      4
+     ],
+     "melee": false,
+     "qualities": [],
+     "page": 182,
+     "crew": "pilot"
+    },
+    {
+     "name": "Astartes Meltagun",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "E",
+     "pen": 13,
+     "range": 20.0,
+     "rof": [
+      true,
+      0,
+      0
+     ],
+     "melee": false,
+     "qualities": [],
+     "page": 182,
+     "crew": "pilot"
+    },
+    {
+     "name": "Frag Assault Launchers",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 0,
+     "kind": "X",
+     "pen": 0,
+     "range": 10.0,
+     "rof": [
+      true,
+      0,
+      0
+     ],
+     "melee": false,
+     "qualities": [],
+     "page": 182,
+     "crew": "pilot"
+    },
+    {
+     "name": "Combat Walker basic melee attack",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 14,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "rof": null,
+     "melee": true,
+     "qualities": [
+      "unwieldy"
+     ],
+     "page": 182,
+     "crew": "pilot"
+    }
+   ],
+   "walker": {
+    "s": 75,
+    "s_bonus": 14,
+    "t": null,
+    "ag": 10
+   }
+  },
+  "calls": [
+   "Loadout: seismic hammer with Meltagun on the left arm, Dreadnought Close Combat Weapon with Storm Bolter on the right",
+   "Strength 75 (Unnatural Strength, bonus 14) and Agility 10 are the walker's own",
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "Dodge: the walker's own Agility 10",
+   "Frag Assault Launchers: one shot a fight, rolled as a pilot BS attack (the book's cone hits without a roll and forces Pinning)",
+   "Seismic hammer's +2d10 against structures does not apply to a creature",
+   "Two-Weapon Wielder (two weapons a turn at -10) is not applied: one weapon a turn"
+  ],
+  "repair": {
+   "sha256": "d870457bd283eb8d374979b31c78e69f2896229f6def247ae76ca6f80103b92d",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 182 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "land raider": {
+  "name": "Land Raider",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   172
+  ],
+  "sha256": "9e80415a985bd5c5760c71502b80fc103917a5a1a04af278c0e3b6f748ed3cf8",
+  "stats": {
+   "kind": "tank",
+   "si": 95,
+   "armour": {
+    "front": 50,
+    "side": 50,
+    "rear": 50
+   },
+   "speed": 15,
+   "manoeuvrability": 0,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Sponson-mounted twin-linked lascannons",
+     "dice": 6,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "E",
+     "pen": 10,
+     "range": 300.0,
+     "rof": [
+      true,
+      0,
+      0
+     ],
+     "melee": false,
+     "qualities": [
+      "twin linked"
+     ],
+     "page": 172,
+     "crew": "gunner"
+    },
+    {
+     "name": "Turret-mounted twin-linked heavy bolters",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "X",
+     "pen": 6,
+     "range": 150.0,
+     "rof": [
+      false,
+      0,
+      10
+     ],
+     "melee": false,
+     "qualities": [
+      "tearing",
+      "twin linked"
+     ],
+     "page": 172,
+     "crew": "gunner"
+    }
+   ]
+  },
+  "calls": [
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "No melee attack: a tank has no Strength and no close-combat weapon",
+   "Power of the Machine Spirit (one more weapon a turn at BS 50) is not applied: one weapon fires a turn"
+  ],
+  "repair": {
+   "sha256": "9e80415a985bd5c5760c71502b80fc103917a5a1a04af278c0e3b6f748ed3cf8",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 172 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "land raider crusader": {
+  "name": "Land Raider Crusader",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   172,
+   173
+  ],
+  "sha256": "230126afbd14bab2864579e134f2fb216b8827b355c29b0b110968502bb3e489",
+  "stats": {
+   "kind": "tank",
+   "si": 95,
+   "armour": {
+    "front": 50,
+    "side": 50,
+    "rear": 50
+   },
+   "speed": 15,
+   "manoeuvrability": 0,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Turret-mounted twin-linked assault cannon",
+     "dice": 3,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "I",
+     "pen": 6,
+     "range": 150.0,
+     "rof": [
+      false,
+      0,
+      10
+     ],
+     "melee": false,
+     "qualities": [
+      "tearing",
+      "twin linked"
+     ],
+     "page": 172,
+     "crew": "gunner"
+    },
+    {
+     "name": "Sponson-mounted Hurricane Bolters",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 4,
+     "range": 50.0,
+     "rof": [
+      false,
+      6,
+      12
+     ],
+     "melee": false,
+     "qualities": [
+      "tearing",
+      "twin linked"
+     ],
+     "page": 173,
+     "crew": "gunner"
+    }
+   ]
+  },
+  "calls": [
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "No melee attack: a tank has no Strength and no close-combat weapon",
+   "Power of the Machine Spirit (one more weapon a turn at BS 50) is not applied: one weapon fires a turn",
+   "Frag assault launchers are not carried: they fire the DEATHWATCH core frag grenade, whose Blast the engine does not run"
+  ],
+  "repair": {
+   "sha256": "230126afbd14bab2864579e134f2fb216b8827b355c29b0b110968502bb3e489",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 172; Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 173 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "land raider redeemer": {
+  "name": "Land Raider Redeemer",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   172,
+   174
+  ],
+  "sha256": "0d1e579a253f86734a808eed75aa77f15de977b3228709d0a40ed9f4a06873ac",
+  "stats": {
+   "kind": "tank",
+   "si": 95,
+   "armour": {
+    "front": 50,
+    "side": 50,
+    "rear": 50
+   },
+   "speed": 15,
+   "manoeuvrability": 0,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Turret-mounted twin-linked assault cannon",
+     "dice": 3,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "I",
+     "pen": 6,
+     "range": 150.0,
+     "rof": [
+      false,
+      0,
+      10
+     ],
+     "melee": false,
+     "qualities": [
+      "tearing",
+      "twin linked"
+     ],
+     "page": 174,
+     "crew": "gunner"
+    },
+    {
+     "name": "Sponson-mounted Flamestorm Cannons",
+     "dice": 3,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "E",
+     "pen": 9,
+     "range": 40.0,
+     "rof": [
+      true,
+      0,
+      0
+     ],
+     "melee": false,
+     "qualities": [
+      "flame"
+     ],
+     "page": 174,
+     "crew": "gunner"
+    }
+   ]
+  },
+  "calls": [
+   "Chassis (Structural Integrity, Armour, speed) is the Land Raider's (p. 172): the Redeemer changes only its weapons",
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "No melee attack: a tank has no Strength and no close-combat weapon",
+   "Power of the Machine Spirit (one more weapon a turn at BS 50) is not applied: one weapon fires a turn"
+  ],
+  "repair": {
+   "sha256": "0d1e579a253f86734a808eed75aa77f15de977b3228709d0a40ed9f4a06873ac",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 172; Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 174 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "land speeder": {
+  "name": "Land Speeder",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   174
+  ],
+  "sha256": "6ed0204bb4e7fec006fc495744a78d0b6584c595a79723d0804b5ccf7351eb95",
+  "stats": {
+   "kind": "skimmer",
+   "si": 20,
+   "armour": {
+    "front": 18,
+    "side": 18,
+    "rear": 18
+   },
+   "speed": 30,
+   "manoeuvrability": 20,
+   "size": "hulking",
+   "weapons": [
+    {
+     "name": "Gunner-operated heavy bolter",
+     "dice": 3,
+     "faces": 10,
+     "bonus": 1,
+     "kind": "X",
+     "pen": 6,
+     "range": 150.0,
+     "rof": [
+      false,
+      0,
+      10
+     ],
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ],
+     "page": 174,
+     "crew": "gunner"
+    }
+   ]
+  },
+  "calls": [
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "No melee attack: a tank has no Strength and no close-combat weapon",
+   "Dodge: the driver's Agility (the Space Marine's 40) plus the vehicle's Manoeuvrability, the DEATHWATCH vehicle Dodge test"
+  ],
+  "repair": {
+   "sha256": "6ed0204bb4e7fec006fc495744a78d0b6584c595a79723d0804b5ccf7351eb95",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 174 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "land speeder storm": {
+  "name": "Land Speeder Storm",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   175
+  ],
+  "sha256": "17861d4d6640b3db3404882c03433215c080638ebe30ae3d44d7896ae41427d6",
+  "stats": {
+   "kind": "skimmer",
+   "si": 20,
+   "armour": {
+    "front": 18,
+    "side": 18,
+    "rear": 18
+   },
+   "speed": 30,
+   "manoeuvrability": 20,
+   "size": "hulking",
+   "weapons": [
+    {
+     "name": "Gunner-operated heavy bolter",
+     "dice": 3,
+     "faces": 10,
+     "bonus": 1,
+     "kind": "X",
+     "pen": 6,
+     "range": 150.0,
+     "rof": [
+      false,
+      0,
+      10
+     ],
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ],
+     "page": 175,
+     "crew": "gunner"
+    }
+   ]
+  },
+  "calls": [
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "No melee attack: a tank has no Strength and no close-combat weapon",
+   "Dodge: the driver's Agility (the Space Marine's 40) plus the vehicle's Manoeuvrability, the DEATHWATCH vehicle Dodge test",
+   "The Cerberus Launcher is not carried: it fires DEATHWATCH core frag, blind or stun grenades whose Blast the engine does not run"
+  ],
+  "repair": {
+   "sha256": "17861d4d6640b3db3404882c03433215c080638ebe30ae3d44d7896ae41427d6",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 175 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "predator tank": {
+  "name": "Predator Tank",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   177
+  ],
+  "sha256": "e96e2c7d0b547ee32f695eca91065f35617d707dd544e72cd1ed7307825feb56",
+  "stats": {
+   "kind": "tank",
+   "si": 45,
+   "armour": {
+    "front": 42,
+    "side": 31,
+    "rear": 20
+   },
+   "speed": 15,
+   "manoeuvrability": 0,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Turret-mounted Autocannon",
+     "dice": 4,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "I",
+     "pen": 4,
+     "range": 300.0,
+     "rof": [
+      true,
+      2,
+      5
+     ],
+     "melee": false,
+     "qualities": [],
+     "page": 177,
+     "crew": "gunner"
+    },
+    {
+     "name": "Sponson Lascannons",
+     "dice": 6,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "E",
+     "pen": 10,
+     "range": 300.0,
+     "rof": [
+      true,
+      0,
+      0
+     ],
+     "melee": false,
+     "qualities": [],
+     "page": 177,
+     "crew": "gunner"
+    }
+   ]
+  },
+  "calls": [
+   "Loadout: the Predator Destructor (turret autocannon) with sponson lascannons",
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "No melee attack: a tank has no Strength and no close-combat weapon"
+  ],
+  "repair": {
+   "sha256": "e96e2c7d0b547ee32f695eca91065f35617d707dd544e72cd1ed7307825feb56",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 177 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "razorback": {
+  "name": "Razorback",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   178,
+   179
+  ],
+  "sha256": "8ecdf76654a75e027abc3962163129838ab59577bbf354610333513f34db85a8",
+  "stats": {
+   "kind": "tank",
+   "si": 25,
+   "armour": {
+    "front": 31,
+    "side": 31,
+    "rear": 20
+   },
+   "speed": 15,
+   "manoeuvrability": 0,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Twin-linked lascannon",
+     "dice": 6,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "E",
+     "pen": 10,
+     "range": 300.0,
+     "rof": [
+      true,
+      0,
+      0
+     ],
+     "melee": false,
+     "qualities": [
+      "twin linked"
+     ],
+     "page": 179,
+     "crew": "pilot"
+    }
+   ]
+  },
+  "calls": [
+   "Chassis is the Rhino's (p. 178): the Razorback box (p. 179) prints only its weapon",
+   "Loadout: the twin-linked lascannon of the two options",
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "No melee attack: a tank has no Strength and no close-combat weapon"
+  ],
+  "repair": {
+   "sha256": "8ecdf76654a75e027abc3962163129838ab59577bbf354610333513f34db85a8",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 178; Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 179 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "reaver jetbike": {
+  "name": "Reaver Jetbike",
+  "book": "Rogue Trader: The Soul Reaver",
+  "pages": [
+   140
+  ],
+  "sha256": "d0bd0cd5f990a90dfe08230adf8af8d9f73d629f0696e55ef17f87a7f454def9",
+  "stats": {
+   "kind": "skimmer",
+   "si": 8,
+   "armour": {
+    "front": 15,
+    "side": 12,
+    "rear": 10
+   },
+   "speed": 50,
+   "manoeuvrability": 30,
+   "size": "hulking",
+   "weapons": [
+    {
+     "name": "Pilot-operated splinter rifle",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 3,
+     "range": 80.0,
+     "rof": [
+      true,
+      3,
+      5
+     ],
+     "melee": false,
+     "qualities": [
+      "toxic"
+     ],
+     "page": 140,
+     "crew": "pilot"
+    },
+    {
+     "name": "Bladevanes (Ram)",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 4,
+     "range": null,
+     "rof": null,
+     "melee": true,
+     "qualities": [],
+     "page": 140,
+     "crew": "pilot"
+    }
+   ]
+  },
+  "calls": [
+   "The jetbike's rider is the Reaver",
+   "Bladevanes: the Ram Action's 1d10+5 R, Pen 4, rolled as a melee attack on the pilot's Weapon Skill (the book rolls a Drive test; 2d10+5 at twice Tactical Speed is not applied)",
+   "Toughness, Fortitude and Constitution are the Reaver's (the profile prints no Toughness)",
+   "Dodge: the driver's Agility (the Reaver's 62) plus the vehicle's Manoeuvrability, the DEATHWATCH vehicle Dodge test"
+  ],
+  "repair": {
+   "sha256": "d0bd0cd5f990a90dfe08230adf8af8d9f73d629f0696e55ef17f87a7f454def9",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 140 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "rhino": {
+  "name": "Rhino",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   178,
+   179
+  ],
+  "sha256": "8ecdf76654a75e027abc3962163129838ab59577bbf354610333513f34db85a8",
+  "stats": {
+   "kind": "tank",
+   "si": 25,
+   "armour": {
+    "front": 31,
+    "side": 31,
+    "rear": 20
+   },
+   "speed": 15,
+   "manoeuvrability": 0,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Pintle-mounted storm bolter",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 5,
+     "range": 100.0,
+     "rof": [
+      true,
+      2,
+      4
+     ],
+     "melee": false,
+     "qualities": [
+      "storm",
+      "tearing"
+     ],
+     "page": 179,
+     "crew": "pilot"
+    }
+   ]
+  },
+  "calls": [
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "No melee attack: a tank has no Strength and no close-combat weapon"
+  ],
+  "repair": {
+   "sha256": "8ecdf76654a75e027abc3962163129838ab59577bbf354610333513f34db85a8",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 178; Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 179 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "space marine bike": {
+  "name": "Space Marine Bike",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   176
+  ],
+  "sha256": "5264698ddc21fc9f607422ce626f53d2cf1fbbcf75218bb039eafa0c5786ff5a",
+  "stats": {
+   "kind": "bike",
+   "si": 15,
+   "armour": {
+    "front": 18,
+    "side": 14,
+    "rear": 14
+   },
+   "speed": 20,
+   "manoeuvrability": 15,
+   "size": "hulking",
+   "weapons": [
+    {
+     "name": "Twin-linked driver-operated bolter",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 5,
+     "range": 100.0,
+     "rof": [
+      true,
+      2,
+      4
+     ],
+     "melee": false,
+     "qualities": [
+      "tearing",
+      "twin linked"
+     ],
+     "page": 176,
+     "crew": "pilot"
+    }
+   ],
+   "rider": true
+  },
+  "calls": [
+   "The rider is the Space Marine (owner ruling); he also fights with his own Astartes combat knife and bolt pistol from the space-marine-40k block",
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "Dodge: the driver's Agility (the Space Marine's 40) plus the vehicle's Manoeuvrability, the DEATHWATCH vehicle Dodge test"
+  ],
+  "repair": {
+   "sha256": "5264698ddc21fc9f607422ce626f53d2cf1fbbcf75218bb039eafa0c5786ff5a",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 176 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "venom": {
+  "name": "Venom",
+  "book": "Rogue Trader: The Soul Reaver",
+  "pages": [
+   140
+  ],
+  "sha256": "d0bd0cd5f990a90dfe08230adf8af8d9f73d629f0696e55ef17f87a7f454def9",
+  "stats": {
+   "kind": "skimmer",
+   "si": 18,
+   "armour": {
+    "front": 18,
+    "side": 15,
+    "rear": 12
+   },
+   "speed": 40,
+   "manoeuvrability": 35,
+   "size": "hulking",
+   "weapons": [
+    {
+     "name": "Pilot-operated twin-linked splinter rifles",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 3,
+     "range": 80.0,
+     "rof": [
+      true,
+      3,
+      5
+     ],
+     "melee": false,
+     "qualities": [
+      "toxic",
+      "twin linked"
+     ],
+     "page": 140,
+     "crew": "pilot"
+    },
+    {
+     "name": "Passenger-operated splinter cannon",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 4,
+     "range": 110.0,
+     "rof": [
+      false,
+      0,
+      10
+     ],
+     "melee": false,
+     "qualities": [
+      "tearing",
+      "toxic"
+     ],
+     "page": 140,
+     "crew": "passenger"
+    }
+   ],
+   "flickerfield": true
+  },
+  "calls": [
+   "The pilot and the passenger are both the Kabalite Warrior",
+   "Flickerfield: the Venom's size gives attackers no bonus, so its AC is not lowered for Size",
+   "Toughness, Fortitude and Constitution are the Kabalite Warrior's (the profile prints no Toughness)",
+   "No melee attack: a tank has no Strength and no close-combat weapon",
+   "Dodge: the driver's Agility (the Kabalite Warrior's 52) plus the vehicle's Manoeuvrability, the DEATHWATCH vehicle Dodge test"
+  ],
+  "repair": {
+   "sha256": "d0bd0cd5f990a90dfe08230adf8af8d9f73d629f0696e55ef17f87a7f454def9",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 140 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "vindicator": {
+  "name": "Vindicator",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   184
+  ],
+  "sha256": "72ee54222b5e47c40c4b2dc02a7024f94cbecbd9aa45a270eea31a9b26bcc895",
+  "stats": {
+   "kind": "tank",
+   "si": 45,
+   "armour": {
+    "front": 42,
+    "side": 31,
+    "rear": 20
+   },
+   "speed": 15,
+   "manoeuvrability": 0,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Gunner-operated Demolisher Cannon",
+     "dice": 4,
+     "faces": 10,
+     "bonus": 20,
+     "kind": "X",
+     "pen": 10,
+     "range": 50.0,
+     "rof": [
+      true,
+      0,
+      0
+     ],
+     "melee": false,
+     "qualities": [
+      "blast"
+     ],
+     "page": 184,
+     "crew": "gunner"
+    }
+   ]
+  },
+  "calls": [
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "No melee attack: a tank has no Strength and no close-combat weapon"
+  ],
+  "repair": {
+   "sha256": "72ee54222b5e47c40c4b2dc02a7024f94cbecbd9aa45a270eea31a9b26bcc895",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 184 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ },
+ "whirlwind": {
+  "name": "Whirlwind",
+  "book": "Deathwatch: Rites of Battle",
+  "pages": [
+   185
+  ],
+  "sha256": "f3777979043d3156c560a17848d32164c9b6a321227d4fe8d271140152068140",
+  "stats": {
+   "kind": "tank",
+   "si": 25,
+   "armour": {
+    "front": 31,
+    "side": 31,
+    "rear": 20
+   },
+   "speed": 15,
+   "manoeuvrability": 0,
+   "size": "enormous",
+   "weapons": [
+    {
+     "name": "Turret-mounted Whirlwind missile launcher (Vengeance)",
+     "dice": 3,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 6,
+     "range": 300.0,
+     "rof": [
+      true,
+      0,
+      0
+     ],
+     "melee": false,
+     "qualities": [
+      "blast"
+     ],
+     "page": 185,
+     "crew": "gunner"
+    }
+   ]
+  },
+  "calls": [
+   "Loadout: Vengeance missiles (the Castellan and Hyperios loads are the other options)",
+   "Toughness, Fortitude and Constitution are the Space Marine's (the profile prints no Toughness)",
+   "No melee attack: a tank has no Strength and no close-combat weapon"
+  ],
+  "repair": {
+   "sha256": "f3777979043d3156c560a17848d32164c9b6a321227d4fe8d271140152068140",
+   "source": "Warhammer/40K Roleplay/Deathwatch/Rulebooks/Deathwatch - Rites of Battle.pdf page 185 (text layer; numbers read from the rendered pages, codex_wh40krp_lib/vehicles.py)"
+  }
+ }
+}
