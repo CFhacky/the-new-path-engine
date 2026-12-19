@@ -645,6 +645,8 @@ LINE_CORE = {"deathwatch": "Deathwatch Core Rulebook", "black crusade": "Black C
              "only war": "Only War Core Rulebook"}
 # Resistance (X): +10 on tests of X; the fight's test kinds it reaches.
 RESISTANCE_KIND = {"fear": "fear", "poisons": "toxic", "poison": "toxic", "toxins": "toxic"}
+# Translator-table verdicts for a talent with nothing to do in a fight.
+NO_FIGHT_EFFECT = ("no combat effect", "no engine effect", "source: no combat rule")
 # Talents the stat-block reader applies itself (statblock.parse flags).
 READ_TALENTS = {"swift attack", "lightning attack"}
 
@@ -678,6 +680,9 @@ def card_talents(card, entry, ch):
             # untrained -20 (the block's weapons are its trained ones).
             continue
         row = _entry("wh40krp_talent", book, name) if book else None
+        if row is not None and "rule" not in row and str(row.get("gap", "")).startswith(NO_FIGHT_EFFECT):
+            # The translator table's verdict: nothing it does reaches a fight.
+            continue
         if row is None or "rule" not in row:
             left.append(talent)
             continue
@@ -716,18 +721,57 @@ def card_talents(card, entry, ch):
                 rule, _ = compile_entry("wh40krp_talent", name, book, **values)
                 card["abilities"][f"{name} ({item})" if item else name] = rule
             card["omitted"] += list(row.get("omitted", []))
-        elif row["rule"]["time"] == "initial" and all(p.endswith("b") for p in params) \
-                and all(bonus_of(p[:-1]) is not None for p in params):
-            rule, _ = compile_entry("wh40krp_talent", name, book,
-                                    **{p: bonus_of(p[:-1]) for p in params})
+        elif row["rule"]["time"] == "initial" and all(p.endswith(("b", "10")) for p in params) \
+                and all(ch.get(p[:-2] if p.endswith("10") else p[:-1]) is not None for p in params):
+            # A characteristic's bonus (with its Unnatural trait), or its
+            # bare tens digit ("ag10").
+            rule, _ = compile_entry("wh40krp_talent", name, book, **{
+                p: ch[p[:-2]] // 10 if p.endswith("10") else bonus_of(p[:-1]) for p in params})
             card["abilities"][name] = rule
             card["omitted"] += list(row.get("omitted", []))
         else:
             left.append(talent)
+    two_weapon_pairs(card, talents, left)
     card["omitted"] = [x for x in card["omitted"] if not x.startswith("talents, traits")]
     if left:
         card["omitted"].append("talents not applied: " + ", ".join(left))
     card["omitted"].append("traits, psychic powers and special rules not listed above are not applied")
+
+
+def two_weapon_pairs(card, talents, left):
+    """Two-Weapon Wielder (DEATHWATCH core p. 136): "When armed with two
+    weapons of the same type, the character may spend a Full Action to
+    attack with both", each test at -20; with Ambidextrous (p. 116) "the
+    penalty ... drops to -10". (Melee) pairs the best two melee weapons,
+    (Ballistic) the best two ranged; a bare Two-Weapon Wielder is both. A
+    weapon that already strikes more than once (offsets) is not paired.
+    Ambidextrous alone removes the off-hand -20, which no attack here takes
+    (each is made with the creature's best hand)."""
+    wielder = [t for t in talents if fold(t).startswith("two weapon wielder")]
+    ambidextrous = any(fold(t) == "ambidextrous" for t in talents)
+    left[:] = [t for t in left if t not in wielder and fold(t) != "ambidextrous"]
+    if not wielder:
+        return
+    kinds = set()
+    for t in wielder:
+        choice = fold(t.partition("(")[2])
+        kinds |= {k for k in ("melee", "ballistic") if k in choice} or {"melee", "ballistic"}
+    abilities = card["abilities"]
+    single = [k for k, r in abilities.items()
+              if len(r["effects"]) == 1 and r["effects"][0]["op"] == "profile"
+              and "offsets" not in r["effects"][0] and not r.get("full_round")]
+    step = idioms.test_modifier(-10 if ambidextrous else -20)
+    pairs = {}
+    for kind in ("melee", "ballistic"):
+        group = [k for k in single if bool(abilities[k]["effects"][0].get("ranged")) == (kind == "ballistic")]
+        if kind in kinds and len(group) > 1:
+            effects = [copy.deepcopy(abilities[k]["effects"][0]) for k in group[:2]]
+            for e in effects:
+                e["accuracy"] += step
+            pairs[f"{group[0]} and {group[1]}"] = dict(time="main", effects=effects, full_round=True)
+    if pairs:
+        card["abilities"] = dict(sorted({**abilities, **pairs}.items(),
+                                        key=lambda kv: rule_worth(kv[1]), reverse=True))
 
 
 def rule_worth(rule):
@@ -1591,7 +1635,7 @@ def instantiate(value, params):
 # psyker with Willpower 40, a Space Marine-grade sheet).
 SAMPLE = dict(pr=3, wp=40, ws=40, bs=40, sb=4, tb=4, wpb=4, wsb=4, bsb=4, accuracy=4,
               dice="2d10", bonus=6, max_range=100, kind="fear", skill="awareness", ag=40, agb=4,
-              per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4, sense="sight")
+              per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4, sense="sight", ag10=4)
 
 
 def _validate(rule, pools=()):

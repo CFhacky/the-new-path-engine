@@ -1964,7 +1964,34 @@ COMBAT_FORMATION = _initiative(
     "combat-formation", "={1-min(0,agb-intb)}", ["agb", "intb"],
     omitted=["the +1 and the Intelligence Bonus for the rest of the squad (no effects on "
              "allies)"])
+# Lightning Reflexes: "Add twice the character's Agility Bonus when rolling for
+# Initiative" (DH core: twice the Agility Bonus; RT and DW: Unnatural Agility
+# adds one to the multiplier, so one more base Agility Bonus, ag10 the tens
+# digit); "roll twice and add the higher" (OW and BC core).
+LIGHTNING_REFLEXES = _initiative("lightning-reflexes", "$agb", ["agb"])
+LIGHTNING_REFLEXES_BASE = _initiative("lightning-reflexes", "$ag10", ["ag10"])
+LIGHTNING_REFLEXES_TWICE = _mods("lightning-reflexes", ["initiative_roll_twice"], 1,
+                                 "initiative modifier")
+# Combat Master: "Opponents fighting the character in hand-to-hand combat gain
+# no bonuses for outnumbering him" (Ganging Up in OW and BC): the 40K
+# outnumbering bonus is the engine's flanking.
+COMBAT_MASTER = _mods("combat-master", ["cannot_be_flanked"], 1, "no outnumbering bonus")
+# Berserk Charge: "+20 bonus to Weapon Skill instead of +10" on a Charge (DH, RT,
+# DW; +30 instead of +20 in OW and BC): +10 more, one d20 point per 5 (the
+# engine's charge is +2, the +10).
+BERSERK_CHARGE = _mods("berserk-charge", ["charge_accuracy"], 2, "charge bonus")
+# Iron Jaw: "If ever Stunned, a successful Toughness Test allows the character
+# to ignore the effects" (the engine's stun_resist, Turn.apply_ffg_stun).
+IRON_JAW = _mods("iron-jaw", ["stun_resist"], 1, "stun resistance")
 TRANSLATIONS.update({
+    **{("wh40krp_talent", b, "Berserk Charge"): BERSERK_CHARGE for b in [DH, RT, DW, OW, BC]},
+    **{("wh40krp_talent", b, "Iron Jaw"): IRON_JAW for b in [DH, RT, DW, OW, BC]},
+    ("wh40krp_talent", DH, "Lightning Reflexes"): LIGHTNING_REFLEXES,
+    ("wh40krp_talent", RT, "Lightning Reflexes"): LIGHTNING_REFLEXES_BASE,
+    ("wh40krp_talent", DW, "Lightning Reflexes"): LIGHTNING_REFLEXES_BASE,
+    ("wh40krp_talent", OW, "Lightning Reflexes"): LIGHTNING_REFLEXES_TWICE,
+    ("wh40krp_talent", BC, "Lightning Reflexes"): LIGHTNING_REFLEXES_TWICE,
+    **{("wh40krp_talent", b, "Combat Master"): COMBAT_MASTER for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_talent", b, "Combat Sense"): COMBAT_SENSE for b in [RT, DW, OW, BC, DHA]},
     ("wh40krp_talent", OW, "Combat Formation"): COMBAT_FORMATION,
     ("wh40krp_talent", BC, "Combat Formation"): COMBAT_FORMATION,
