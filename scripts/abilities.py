@@ -1061,6 +1061,15 @@ def ability_damage(modifier, halves):
 CHARACTERISTICS = ("ws", "bs", "s", "t", "ag", "int", "per", "wp", "fel")
 CHARACTERISTIC_BONUSES = ("sb", "tb")
 MISSING_CHARACTERISTIC = "missing base characteristic"
+# The owner's translator table (system-translator exchange-rates.md, 40K):
+# T, Ag and WP feed Fortitude, Reflex and Will through the 3.5 save
+# structure; an unmodified (Challenging +0) test is a d20 save against DC 15,
+# and a d100 modifier of +10 is +2 on the d20 (codex_wh40krp_lib.idioms
+# REFERENCE_DC and D20_PER_10). A creature with no 40K characteristics (a
+# D&D, GURPS or Warhammer Fantasy card) answers a 40K test of T, Ag or WP
+# that way (TRANSLATED_TEST).
+TEST_SAVE = {"t": "fort", "ag": "ref", "wp": "will"}
+TEST_SAVE_DC = 15
 
 
 def characteristic_of(stat):
@@ -1486,6 +1495,7 @@ EXTRA = {
         "crit_riders",
         "aligned_dice",
         "extra_dice",
+        "toxic",
         "ray_cl",
         "drain_temp_hp",
         "damage_kind",
@@ -2105,16 +2115,38 @@ def validate_aligned_dice(e):
 # "drain" (the wielder heals the entry's roll, at most the extra damage that
 # got through DR). The strike event lists each rolled entry ("extra_dice").
 # Damage to the wielder on a hit (Vicious) is an on_hit energy effect with
-# no target, which lands on the wielder.
+# no target, which lands on the wielder. "within": N (feet) rolls the entry
+# only while the foes stand at most N feet apart (DEATHWATCH core: Astartes
+# melta weapons deal an extra 1d10 Damage at Short Range, half the range).
 EXTRA_FLAGS = ("living", "per_multiplier", "drain")
+
+
+# TOXIC (DEATHWATCH core p. 144, Rogue Trader core): "Anyone that takes Damage
+# from a Toxic weapon after reduction for Armour and Toughness Bonus must make
+# a Toughness Test with a -5 Penalty for every Point of Damage suffered ...
+# Failure deals an immediate 1d10 points of Impact Damage ... with no
+# reduction from Armour or Toughness Bonus." A profile's "toxic" is
+# {"per_point": -5, "scale": S, "value": dice}: the damage the strike dealt,
+# divided by the damage scale S (rounded up), is the 40K points the penalty
+# counts; on a failed test "value" lands as untyped "toxic" energy, no DR. A
+# creature without characteristics takes the test as a Fortitude save
+# (TEST_SAVE); a card listing "poison" under effect_immunities is immune.
+def validate_toxic(e):
+    t = e["toxic"]
+    require(isinstance(t, dict) and set(t) == {"per_point", "scale", "value"}
+            and type(t["per_point"]) is int and -50 <= t["per_point"] <= 0
+            and type(t["scale"]) is int and 1 <= t["scale"] <= 10
+            and isinstance(t["value"], str) and DICE.fullmatch(t["value"]) is not None,
+            "invalid toxic")
 
 
 def validate_extra_dice(e):
     dice = e["extra_dice"]
     require(isinstance(dice, list) and dice, "extra_dice is a non-empty list")
     for x in dice:
-        require(isinstance(x, dict) and "value" in x and set(x) <= {"value", *EXTRA_FLAGS}
+        require(isinstance(x, dict) and "value" in x and set(x) <= {"value", "within", *EXTRA_FLAGS}
                 and all(x[k] is True for k in EXTRA_FLAGS if k in x)
+                and (type(x.get("within", 1)) is int and x.get("within", 1) >= 1)
                 and isinstance(x["value"], str) and DICE.fullmatch(x["value"]) is not None
                 and not (x.get("per_multiplier") and DICE.fullmatch(x["value"])[3]),
                 "invalid extra dice")
@@ -2598,6 +2630,8 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
             integer(sv["scale"], 1, 10)
         if "extra_dice" in e:
             validate_extra_dice(e)
+        if "toxic" in e:
+            validate_toxic(e)
         if "armor_divisor" in e:
             d = e["armor_divisor"]
             require((type(d) is int and d in ARMOR_DIVISORS and d > 1)
@@ -5371,8 +5405,36 @@ class Turn:
         self.u[j]["fate_spent"] = self.u[j].get("fate_spent", 0) + 1
         return available - 1
 
+    def translated(self, j, k):
+        """True when j has no 40K characteristics and answers a test of k as
+        a d20 save (TEST_SAVE)."""
+        card = self.c[j]
+        return not card.get("characteristics") and k in TEST_SAVE and "saves" in card
+
+    def testable(self, j, k):
+        return k in self.c[j].get("characteristics", {}) or self.translated(j, k)
+
+    def translated_test(self, j, k, modifier, style, event, prefix=""):
+        """A 40K test of k by a creature without characteristics: its save
+        against DC 15 less the modifier at two d20 points per 10 (TEST_SAVE);
+        a Degree is two d20 points of margin."""
+        dc = TEST_SAVE_DC - modifier * 2 // 10
+        mark = len(self.events)
+        passed = self.save(j, TEST_SAVE[k], dc)
+        rolled = [e for e in self.events[mark:] if e.get("actor") == j and "dc" in e]
+        margin = rolled[-1]["roll"] + rolled[-1]["bonus"] - dc if rolled else 0
+        degrees = abs(margin) // 2 + int(style == "plus_one")
+        event[prefix + "save"] = TEST_SAVE[k]
+        event[prefix + "dc"] = dc
+        event[prefix + "result"] = "success" if passed else "failure"
+        event[prefix + "degrees"] = degrees
+        return passed, degrees
+
     def d100_roll(self, j, k, kind, modifier, style, event, prefix="", fail_on=101):
         """One tester's d100 test (D100_TEST): (success, degrees, target, roll)."""
+        if self.translated(j, k):
+            passed, degrees = self.translated_test(j, k, modifier, style, event, prefix)
+            return passed, degrees, None, None
         names = [k] + ([kind] if kind else [])
         total = modifier + self.mod(j, "test.all") + sum(self.mod(j, "test." + n) for n in names)
         if k == "per" and kind == "night_visual_perception":
@@ -5408,7 +5470,7 @@ class Turn:
             event["prone_check_unresolved"] = True
         if "stun" in self.c[j].get("effect_immunities", []):
             event["result"] = "immune"
-        elif "t" not in self.c[j].get("characteristics", {}):
+        elif not self.testable(j, "t"):
             event["result"] = "missing Toughness"
         else:
             rogue_trader = kind == "psychic_scream_stun"
@@ -5420,10 +5482,27 @@ class Turn:
                 event["stunned_rounds"] = rounds
         self.events.append(event)
 
+    def toxic(self, i, j, spec, damage):
+        """TOXIC: j's Toughness test at per_point x the 40K points dealt; a
+        failure takes the value as untyped damage, no DR."""
+        points = -(-damage // spec["scale"])
+        modifier = spec["per_point"] * points
+        event = dict(actor=i, tester=j, test="t", kind="toxic", modifier=modifier)
+        failed = False
+        if "poison" in self.c[j].get("effect_immunities", []):
+            event["result"] = "immune"
+        elif not self.testable(j, "t"):
+            event["result"] = "missing Toughness"
+        else:
+            failed = not self.d100_roll(j, "t", "toxic", modifier, "tens", event)[0]
+        self.events.append(event)
+        if failed:
+            self.effect(i, dict(op="energy", target="other", value=spec["value"], kind="toxic"))
+
     def apply_ffg_stun(self, j, rounds):
         if self.mod(j, "stun_resist") > 0:
             res = dict(actor=j, tester=j, test="t", kind="iron_jaw", modifier=0)
-            if "t" not in self.c[j].get("characteristics", {}):
+            if not self.testable(j, "t"):
                 res["result"] = "missing Toughness"
                 self.events.append(res)
             else:
@@ -5441,9 +5520,8 @@ class Turn:
             previous["expiry"] = max(previous["expiry"], expiry)
 
     def snare(self, i, j, rating):
-        scores = self.c[j].get("characteristics", {})
         event = dict(actor=i, tester=j, test="ag", kind="snare_initial", snare=rating)
-        if "ag" not in scores:
+        if not self.testable(j, "ag"):
             event["result"] = "missing Agility"
         else:
             success, _, _, _ = self.d100_roll(j, "ag", "snare_initial", -10 * rating, "tens", event)
@@ -6082,7 +6160,8 @@ class Turn:
                        if target_matches(c, dict(alignments=x["alignments"]))]
             aligned_rolls = []
             # EXTRA_DICE: untyped entries, the living test known before the roll.
-            extras = [x for x in e.get("extra_dice", []) if not x.get("living") or living(c)]
+            extras = [x for x in e.get("extra_dice", []) if (not x.get("living") or living(c))
+                      and ("within" not in x or self.distance(i) <= x["within"])]
             extra_rolls = []
             extra_hook = focus_extra
             if aligned or extras:
@@ -6310,6 +6389,12 @@ class Turn:
                     self.snare(i, j, e["snare"])
                 if "stun_test" in e and (not e["stun_test"].get("on_damage") or damaging):
                     self.ffg_stun(i, j, e["stun_test"], dealt_total)
+                if "toxic" in e and damaging:
+                    # TOXIC: one test for each hit that dealt damage.
+                    extra = [h["damage"] for h in event.get("extra_hits", [])]
+                    for dealt in [dealt_total - sum(extra)] + extra:
+                        if dealt > 0 and not self.done():
+                            self.toxic(i, j, e["toxic"], dealt)
             if declared is not None and not damaging:
                 declared["no_trigger_reason"] = (
                     event.get("active_defense", "active defense")

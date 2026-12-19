@@ -254,13 +254,16 @@ class PsychicFocus(unittest.TestCase):
             state, lambda view, *_: [tests[view["index"]]], limit=len(tests), retained=True)
         self.assertFalse(fight.combat_log.replay(trace, initial)["diverged"])
 
-    def test_shocking_keeps_primary_damage_when_toughness_is_unknown(self):
-        tape = [[100, 50], [10, 3], [10, 5]]
+    def test_shocking_on_a_creature_without_characteristics_is_its_fortitude_save(self):
+        # Without 40K characteristics the Toughness test is the Fortitude save
+        # against DC 15 less 2 per +10 (abilities TEST_SAVE); a natural 20.
+        tape = [[100, 50], [10, 3], [10, 5], [20, 20]]
         state = self.fixture("Psychic Scream", BC, 5, tape)
         del state["sheets"][1]["card"]["characteristics"]["t"]
         final, log = self.both(state)
         shock = next(e for e in log["events"] if e.get("kind") == "shocking")
-        self.assertEqual(shock["result"], "missing Toughness")
+        self.assertEqual((shock["save"], shock["result"]), ("fort", "success"))
+        self.assertEqual(shock["dc"], 15 - shock["modifier"] * 2 // 10)
         self.assertEqual(final["units"][1]["native"]["hp"], 83)
         self.assertEqual(log["dice"], tape)
 

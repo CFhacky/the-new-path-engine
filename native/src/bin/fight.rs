@@ -1696,6 +1696,18 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             text(e, "value")
         ));
     }
+    if has("tester") && has("dc") && has("save") && !has("target_number") {
+        // combat_log.line: a 40K test taken as a d20 save (abilities TEST_SAVE).
+        let kind = if truthy(get("kind")) { format!(" ({})", text(e, "kind")) } else { String::new() };
+        let verdict = if get("result").and_then(Value::as_str) == Some("success") { "succeeds" } else { "fails" };
+        return Some(format!(
+            "{} takes the {}{kind} test as its {} save vs DC {}: {verdict}",
+            name(ids, get("tester")),
+            text(e, "test").to_uppercase(),
+            text(e, "save"),
+            text(e, "dc")
+        ));
+    }
     if has("tester") && has("target_number") {
         // combat_log.line: a d100 test (abilities D100_TEST) or its retest (RETEST).
         let kind = if truthy(get("kind")) { format!(" ({})", text(e, "kind")) } else { String::new() };

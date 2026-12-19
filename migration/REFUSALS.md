@@ -165,6 +165,16 @@ Active Almanac weapon boons carry typed damage, bounded duration, the source act
 | `check_effects` | `weapon boon effect` | 1 | no |
 | `check_unit` | `weapon boon record` | 1 | no |
 
+### toxic-record
+
+Scope: **input guard**.
+
+abilities.validate_toxic checks a profile's toxic record (TOXIC: per_point, scale and value) when the sheet compiles (tests/test_40k_weapon_rules.py); the kernel refuses a record the reference never accepts.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `toxic on {name}` | 1 | no |
+
 ### temporary-hit-point-drain
 
 Scope: **input guard**.
@@ -959,9 +969,9 @@ A card whose deathblow names no ability with a melee profile strike (abilities D
 
 ## Totals
 
-Sites: 343.
+Sites: 344.
 
 - M2 explicit refusal: 16
-- input guard: 311
+- input guard: 312
 - per value: 5
 - reference failure: 11

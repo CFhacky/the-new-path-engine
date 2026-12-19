@@ -427,6 +427,7 @@ const PROFILE_KEYS: &[&str] = &[
     "extra_hits",
     "stun_test",
     "snare",
+    "toxic",
     "sb_damage",
     // abilities DR_BYPASS: declared DR properties, enhancement, GURPS armor divisor.
     "overcomes",
@@ -950,6 +951,18 @@ fn tiers_ok(v: &Value) -> bool {
 }
 /// abilities.MISSING_CHARACTERISTIC.
 const MISSING_CHARACTERISTIC: &str = "missing base characteristic";
+/// abilities.TEST_SAVE and TEST_SAVE_DC: a creature with no 40K
+/// characteristics answers a 40K test of T, Ag or WP as a d20 save against
+/// DC 15, +2 on the d20 per +10 (the owner's translator table).
+const TEST_SAVE_DC: i64 = 15;
+fn test_save(k: &str) -> Option<&'static str> {
+    match k {
+        "t" => Some("fort"),
+        "ag" => Some("ref"),
+        "wp" => Some("will"),
+        _ => None,
+    }
+}
 /// abilities.characteristic_of: the characteristic a "char.<k>",
 /// "char.sb" or "char.tb" stat changes.
 fn characteristic_of(stat: &str) -> Option<&str> {
@@ -3967,6 +3980,18 @@ impl Turn {
                     return unsupported(format!("snare on {name}"));
                 }
             }
+            // abilities.validate_toxic (TOXIC).
+            if let Some(t) = e.get("toxic") {
+                let ok = t.as_object().is_some_and(|t| {
+                    t.len() == 3
+                        && t.get("per_point").and_then(Value::as_i64).is_some_and(|n| (-50..=0).contains(&n))
+                        && t.get("scale").and_then(Value::as_i64).is_some_and(|n| (1..=10).contains(&n))
+                        && t.get("value").and_then(Value::as_str).is_some_and(plain_dice)
+                });
+                if !ok {
+                    return unsupported(format!("toxic on {name}"));
+                }
+            }
             // abilities.validate_extra_dice (EXTRA_DICE).
             if let Some(dice) = e.get("extra_dice") {
                 let ok = dice.as_array().is_some_and(|l| {
@@ -3977,7 +4002,9 @@ impl Turn {
                                 x.get("value").and_then(Value::as_str).is_some_and(|v| {
                                     plain_dice(v) && !(per && v.contains(['+', '-']))
                                 }) && x.iter().all(|(k, v)| {
-                                    k == "value" || (EXTRA_FLAGS.contains(&k.as_str()) && v == &json!(true))
+                                    k == "value"
+                                        || (k == "within" && v.as_i64().is_some_and(|n| n >= 1) && v.is_i64())
+                                        || (EXTRA_FLAGS.contains(&k.as_str()) && v == &json!(true))
                                 })
                             })
                         })
@@ -9490,8 +9517,43 @@ impl Turn {
     /// abilities.Turn.d100_roll: one tester's d100 test, its event fields
     /// under ``prefix``; (success, degrees, roll or None).
     #[allow(clippy::too_many_arguments)]
+    /// abilities.Turn.translated: j has no 40K characteristics and answers a
+    /// test of k as a d20 save.
+    fn translated(&self, j: usize, k: &str) -> bool {
+        let card = &self.sheets[j]["card"];
+        card.get("characteristics").and_then(Value::as_object).is_none_or(|c| c.is_empty())
+            && test_save(k).is_some()
+            && card.get("saves").is_some()
+    }
+
+    fn testable(&self, j: usize, k: &str) -> bool {
+        self.sheets[j]["card"]["characteristics"].get(k).is_some() || self.translated(j, k)
+    }
+
+    /// abilities.Turn.translated_test.
+    fn translated_test(&mut self, j: usize, k: &str, modifier: i64, style: &str, event: &mut Value,
+                       prefix: &str) -> R<(bool, i64)> {
+        let save = test_save(k).expect("translated test of T, Ag or WP");
+        let dc = TEST_SAVE_DC - (modifier * 2).div_euclid(10);
+        let mark = self.events.len();
+        let passed = self.save(j, save, dc, &[])?;
+        let margin = self.events[mark..].iter().rev()
+            .find(|e| e.get("actor") == Some(&json!(j)) && e.get("dc").is_some())
+            .map_or(0, |e| e["roll"].as_i64().unwrap_or(0) + e["bonus"].as_i64().unwrap_or(0) - dc);
+        let degrees = margin.abs().div_euclid(2) + i64::from(style == "plus_one");
+        event[format!("{prefix}save")] = json!(save);
+        event[format!("{prefix}dc")] = json!(dc);
+        event[format!("{prefix}result")] = json!(if passed { "success" } else { "failure" });
+        event[format!("{prefix}degrees")] = json!(degrees);
+        Ok((passed, degrees))
+    }
+
     fn d100_roll(&mut self, j: usize, k: &str, kind: Option<&str>, modifier: i64, style: &str, event: &mut Value,
                  prefix: &str, fail_on: i64) -> R<(bool, i64, Option<i64>)> {
+        if self.translated(j, k) {
+            let (passed, degrees) = self.translated_test(j, k, modifier, style, event, prefix)?;
+            return Ok((passed, degrees, None));
+        }
         let mut names = vec![k.to_string()];
         if let Some(kind) = kind {
             names.push(kind.to_string());
@@ -9540,7 +9602,7 @@ impl Turn {
         }
         if self.sheets[j]["card"]["effect_immunities"].as_array().is_some_and(|xs| xs.contains(&json!("stun"))) {
             event["result"] = json!("immune");
-        } else if self.sheets[j]["card"]["characteristics"].get("t").is_none() {
+        } else if !self.testable(j, "t") {
             event["result"] = json!("missing Toughness");
         } else {
             let rogue_trader = kind == "psychic_scream_stun";
@@ -9556,10 +9618,31 @@ impl Turn {
         Ok(())
     }
 
+    /// abilities.Turn.toxic (TOXIC).
+    fn toxic(&mut self, i: usize, j: usize, spec: &Value, damage: i64) -> R<()> {
+        let scale = spec["scale"].as_i64().expect("validated toxic scale");
+        let points = (damage + scale - 1).div_euclid(scale);
+        let modifier = spec["per_point"].as_i64().expect("validated toxic penalty") * points;
+        let mut event = json!({"actor": i, "tester": j, "test": "t", "kind": "toxic", "modifier": modifier});
+        let mut failed = false;
+        if self.sheets[j]["card"]["effect_immunities"].as_array().is_some_and(|xs| xs.contains(&json!("poison"))) {
+            event["result"] = json!("immune");
+        } else if !self.testable(j, "t") {
+            event["result"] = json!("missing Toughness");
+        } else {
+            failed = !self.d100_roll(j, "t", Some("toxic"), modifier, "tens", &mut event, "", 101)?.0;
+        }
+        self.event(event);
+        if failed {
+            self.effect(i, &json!({"op": "energy", "target": "other", "value": spec["value"].clone(), "kind": "toxic"}))?;
+        }
+        Ok(())
+    }
+
     fn apply_ffg_stun(&mut self, j: usize, rounds: i64) -> R<()> {
         if self.mod_sum(j, "stun_resist") > 0 {
             let mut res = json!({"actor": j, "tester": j, "test": "t", "kind": "iron_jaw", "modifier": 0});
-            if self.sheets[j]["card"]["characteristics"].get("t").is_none() {
+            if !self.testable(j, "t") {
                 res["result"] = json!("missing Toughness");
                 self.event(res);
             } else {
@@ -9586,7 +9669,7 @@ impl Turn {
 
     fn snare(&mut self, i: usize, j: usize, rating: i64) -> R<()> {
         let mut event = json!({"actor": i, "tester": j, "test": "ag", "kind": "snare_initial", "snare": rating});
-        if self.sheets[j]["card"]["characteristics"].get("ag").is_none() {
+        if !self.testable(j, "ag") {
             event["result"] = json!("missing Agility");
         } else if !self.d100_roll(j, "ag", Some("snare_initial"), -10 * rating, "tens", &mut event, "", 101)?.0 {
             self.s["units"][j]["snare"] = json!(rating.max(self.s["units"][j]["snare"].as_i64().unwrap_or(0)));
@@ -12006,13 +12089,16 @@ impl Turn {
                     extra += raw;
                 }
             }
-            // abilities EXTRA_DICE: untyped dice after the aligned ones.
+            // abilities EXTRA_DICE: untyped dice after the aligned ones;
+            // "within" only while the foes stand that close (Melta).
+            let gap = self.distance(i);
             let extras: Vec<Value> = e
                 .get("extra_dice")
                 .and_then(Value::as_array)
                 .into_iter()
                 .flatten()
                 .filter(|x| x.get("living") != Some(&json!(true)) || living(&card))
+                .filter(|x| x.get("within").and_then(Value::as_i64).is_none_or(|w| gap <= w as f64))
                 .cloned()
                 .collect();
             let mut extra_rolls = Vec::new();
@@ -12334,6 +12420,20 @@ impl Turn {
                 let on_damage = stun.get("on_damage").and_then(Value::as_bool).unwrap_or(false);
                 if !on_damage || damaging {
                     self.ffg_stun(i, j, stun, dealt_total)?;
+                }
+            }
+            if let Some(toxic) = e.get("toxic") {
+                if damaging {
+                    // abilities TOXIC: one test for each hit that dealt damage.
+                    let extra: Vec<i64> = x.get("extra_hits").and_then(Value::as_array).into_iter().flatten()
+                        .map(|h| h["damage"].as_i64().unwrap_or(0)).collect();
+                    let mut hits = vec![dealt_total - extra.iter().sum::<i64>()];
+                    hits.extend(extra);
+                    for dealt in hits {
+                        if dealt > 0 && !self.done() {
+                            self.toxic(i, j, toxic, dealt)?;
+                        }
+                    }
                 }
             }
         }

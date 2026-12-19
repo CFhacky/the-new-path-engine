@@ -95,6 +95,12 @@
    "reference": "Active Almanac weapon boons carry typed damage, bounded duration, the source action, and a resolved physical weapon identity. Both engines constrain the effect and validate the saved state. The source action must cast the boon directly."
   },
   {
+   "id": "toxic-record",
+   "match": "^toxic\\ on\\ \\{name\\}$",
+   "scope": "input guard",
+   "reference": "abilities.validate_toxic checks a profile's toxic record (TOXIC: per_point, scale and value) when the sheet compiles (tests/test_40k_weapon_rules.py); the kernel refuses a record the reference never accepts."
+  },
+  {
    "id": "temporary-hit-point-drain",
    "match": "^temporary hit point drain on \\{name\\}$",
    "scope": "input guard",
