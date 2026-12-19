@@ -465,6 +465,16 @@ def line(trace, entry, bound=None):
         return f"{name(trace, e['actor'])} → {name(trace, e['target'])}: {e['effect']} {e.get('value')}"
     if "retest_ended" in e and e.get("reason") == "lost sight":
         return f"{name(trace, e['actor'])} loses sight of the mutant and clears Unsettling"
+    if "pinned_escaped" in e:
+        # abilities PINNED: the creature is free to act normally.
+        return f"{name(trace, e['actor'])} is no longer Pinned ({e['pinned_escaped']})"
+    if "focus_hit" in e and "target" in e:
+        # abilities.Turn.focus_hit_soak: a 40K hit without an attack roll (a
+        # psychic power, a Flame weapon, Frag Assault Launchers) meets armour.
+        where = f" to the {e['location']}" if e.get("location") else ""
+        armour = f"armour {e['points']}, " if "points" in e else ""
+        return (f"{name(trace, e['actor'])} → {name(trace, e['target'])}: {e['kind']} hit "
+                f"{e['focus_hit']}{where}, Pen {e['pen']}; {armour}DR {e.get('dr', 0)}")
     if "power_field" in e and "roll" in e:
         # abilities POWER_FIELD: a parry with a power weapon.
         verdict = "destroys" if e["destroyed"] else "spares"

@@ -638,9 +638,14 @@ def rule_worth(rule):
     policy: an ability with a melee attack ranks before ranged ones."""
     melee, total = False, 0.0
     for e in rule["effects"]:
-        if e["op"] == "test":
-            # A Flame weapon: the packet a failed Agility test lets through.
-            dice, _, bonus = e["fail"][0]["value"].partition("+")
+        if e["op"] in ("test", "energy"):
+            # A Flame weapon (the packet a failed Agility test lets through)
+            # or a packet that hits without a roll; a test whose failure
+            # deals no damage (Pinning) adds nothing.
+            packet = e["fail"][0] if e["op"] == "test" else e
+            if packet["op"] != "energy":
+                continue
+            dice, _, bonus = packet["value"].partition("+")
             n, f = (int(x) for x in dice.split("d"))
             total += n * (f + 1) / 2 + int(bonus or 0)
             continue
@@ -1099,6 +1104,23 @@ def vehicle_card(entry):
                          if v["manoeuvrability"] is not None else "")
                      + "; crew " + ", ".join(f"{k.upper()} {x}" for k, x in ch.items()), *stated]
     card["omitted"] = [x for x in card["omitted"] if not x.startswith("movement:")]
+    if "Frag Assault Launchers" in card["abilities"]:
+        # Rites of Battle PDF page 182: single-shot scatter grenades fired
+        # as a Free Action in a cone that hits everything within 10 m: no BS
+        # roll, one shot a fight (Clip 1).
+        shot = card["abilities"]["Frag Assault Launchers"]["effects"][0]
+        card["abilities"]["Frag Assault Launchers"] = dict(
+            time="swift", cost={"frag_assault_launchers": 1}, effects=[dict(
+                op="energy", target="other", kind="explosive", value=shot["dice"],
+                ffg_hit=dict(pen=shot.get("pen", 0), location="rolled"), max_range=shot["max_range"]),
+                # "They force automatic Pinning Tests": a Challenging (+0)
+                # Willpower test, the default difficulty (DEATHWATCH core
+                # p. 239), or the target is Pinned (abilities PINNED).
+                dict(op="test", target="other", stat="wp", modifier=0, kind="pinning",
+                     fail=[dict(op="mod", target="other", stat="pinned", value=1,
+                                until="encounter", group="pinned")])])
+        card["pools"] = dict(card.get("pools") or {},
+                             frag_assault_launchers=dict(max=1, reset="encounter"))
     vehicle_pairs(card, entry)
     return card, actor
 

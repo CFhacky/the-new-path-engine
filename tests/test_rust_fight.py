@@ -52,6 +52,8 @@ PRIVATE = [
     # D&D creature's save (abilities TEST_SAVE).
     "venom-40k space-marine-40k",
     "venom-40k stone-giant",
+    # Two-weapon pairs, Frag Assault Launchers, Pinning and Power Field.
+    "ironclad-dreadnought-40k space-marine-40k",
     "abyssal-drake-cx owlbear",
     "aasimar-ad2e hobgoblin",
     # A feat that changes initiative: the opening order must follow it.

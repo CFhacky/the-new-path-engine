@@ -233,6 +233,15 @@ class Cards(unittest.TestCase):
                           for k in ("Seismic hammer", "Dreadnought Close Combat Weapon")])
         self.assertIn("Astartes Meltagun and Astartes Storm Bolter", ironclad["abilities"])
         self.assertFalse(any("Combat Walker" in k and " and " in k for k in ironclad["abilities"]))
+        # Frag Assault Launchers (PDF page 182): a Free Action, no roll, one
+        # shot a fight.
+        frag = ironclad["abilities"]["Frag Assault Launchers"]
+        self.assertEqual((frag["time"], frag["cost"], frag["effects"][0]["op"]),
+                         ("swift", {"frag_assault_launchers": 1}, "energy"))
+        self.assertEqual(ironclad["pools"]["frag_assault_launchers"], {"max": 1, "reset": "encounter"})
+        pin = frag["effects"][1]
+        self.assertEqual((pin["op"], pin["stat"], pin["modifier"], pin["fail"][0]["stat"]),
+                         ("test", "wp", 0, "pinned"))
         # Power of the Machine Spirit (PDF page 172): one more weapon at BS 50.
         crusader, _ = c.vehicle_card(c.vehicle_profiles()["land raider crusader"])
         spirit = next(r for k, r in crusader["abilities"].items() if k.endswith("(Machine Spirit)"))
