@@ -3,8 +3,9 @@
 Owner ruling, 18 December 2026: "Use the Space Marine as pilot, front armour
 as DR". Structural Integrity stands in for Wounds and goes through the same
 Wounds -> HP rule the 40K creature cards use (idioms.hp). No exception was
-given, so the Dark Eldar Venom and the Reaver jetbike take the Space Marine
-as pilot too.
+given for the Space Marine vehicles. Second ruling, same day: "Dark Eldar
+crew for the Venom and jetbikes": the Venom's crew is The Soul Reaver's
+Kabalite Warrior and the Reaver jetbike's rider its Reaver (CREW).
 
 A vehicle profile prints Structural Integrity, facing Armour, Tactical Speed,
 Manoeuvrability, Size and its weapons, and no characteristics; a walker also
@@ -33,6 +34,13 @@ DW_CORE = "Deathwatch: Core Rulebook"
 # The pilot of every vehicle (owner ruling): the FFG Space Marine block the
 # fighter space-marine-40k is built from.
 PILOT = ("Black Crusade: Core Rulebook", "Space Marine")
+# Owner ruling 2026-12-18: "Dark Eldar crew for the Venom and jetbikes". The
+# blocks of the vehicles' own book (The Soul Reaver pp. 123-124).
+CREW = {"Venom": ("Rogue Trader: The Soul Reaver", "Kabalite Warrior"),
+        "Reaver Jetbike": ("Rogue Trader: The Soul Reaver", "Reaver")}
+CREW_LINE = ("Crew: the {crew} of {book} (owner ruling 2026-12-18, 'Dark Eldar crew for the "
+             "Venom and jetbikes'), front armour as DR; every crew characteristic is the "
+             "{crew}'s")
 
 # DEATHWATCH core, Size trait: an attacker gains +10 to hit a Hulking
 # target, +20 an Enormous one, +30 a Massive one.
@@ -49,6 +57,10 @@ SIZE_CALL = "AC lowered 2 for every +10 the attacker gains from the vehicle's Si
 FRONT_CALL = "DR is the front Armour (one-on-one fights are always to the front: no facings)"
 MOUNTED_CALL = ("Vehicle-mounted weapons fire without bracing; a Semi-Auto or Full Auto Burst "
                 "takes the full round (DEATHWATCH core, Full Action)")
+DE_FORT = ("Toughness, Fortitude and Constitution are the {crew}'s (the profile prints no "
+           "Toughness)")
+DE_DODGE = ("Dodge: the driver's Agility (the {crew}'s {ag}) plus the vehicle's "
+            "Manoeuvrability, the DEATHWATCH vehicle Dodge test")
 SPIRIT_CALL = ("Power of the Machine Spirit (one more weapon a turn at BS 50) is not "
                "applied: one weapon fires a turn")
 
@@ -276,11 +288,11 @@ VEHICLES = {
                    ["tearing", "toxic"], page=140, crew="passenger")],
         checks={140: ["StructuralIntegrity:18", "Front18,Side15,Rear12", "1d10+2R", "Pen3",
                       "1d10+5R", "Pen4", "Manoeuvrability:+35"]},
-        calls=["The Dark Eldar pilot and passenger are the Space Marine too (owner ruling, no "
-               "exception given)",
+        calls=["The pilot and the passenger are both the Kabalite Warrior",
                "Flickerfield: the Venom's size gives attackers no bonus, so its AC is not "
                "lowered for Size",
-               FORT_CALL, TANK_MELEE, DODGE_CALL]),
+               DE_FORT.format(crew="Kabalite Warrior"), TANK_MELEE,
+               DE_DODGE.format(crew="Kabalite Warrior", ag=52)]),
     "reaver jetbike": dict(
         name="Reaver Jetbike", book=SOUL_REAVER, pages=[140],
         kind="skimmer", si=8, armour=(15, 12, 10), speed=50, manoeuvrability=30,
@@ -290,11 +302,11 @@ VEHICLES = {
                  W("Bladevanes (Ram)", 1, 10, 5, "R", 4, None, None, page=140, melee=True)],
         checks={140: ["StructuralIntegrity:8", "Front15,Side12,Rear10", "1d10+2R", "Pen3",
                       "1d10+5R", "Pen4", "Manoeuvrability:+30"]},
-        calls=["The jetbike's pilot is the Space Marine (owner ruling, no exception given)",
+        calls=["The jetbike's rider is the Reaver",
                "Bladevanes: the Ram Action's 1d10+5 R, Pen 4, rolled as a melee attack on the "
                "pilot's Weapon Skill (the book rolls a Drive test; 2d10+5 at twice Tactical "
                "Speed is not applied)",
-               FORT_CALL, DODGE_CALL]),
+               DE_FORT.format(crew="Reaver"), DE_DODGE.format(crew="Reaver", ag=62)]),
 }
 
 # Tabletop unit name -> (vehicle key, why this profile is that unit when the

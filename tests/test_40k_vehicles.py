@@ -164,9 +164,10 @@ class Cards(unittest.TestCase):
         self.assertEqual(json.loads(json.dumps(c.build_vehicles())), c.vehicle_profiles())
 
     def test_cards_follow_the_ruling(self):
-        pilot = c._pilot()["stats"]["characteristics"]
         for key, entry in c.vehicle_profiles().items():
             v = entry["stats"]
+            # The Space Marine, or the Dark Eldar crew (owner rulings 2026-12-18).
+            pilot = c._pilot(entry["name"])["stats"]["characteristics"]
             with self.subTest(vehicle=entry["name"]):
                 card, actor = c.vehicle_card(entry)
                 # Structural Integrity through the Wounds -> HP rule; front
@@ -232,8 +233,15 @@ class Cards(unittest.TestCase):
         self.assertEqual(aliases["predator"], "predator-tank-40k")
         report, _actor, notes = c.fight_sheet("venom")
         self.assertTrue(report["ready"], report["errors"])
-        self.assertEqual(notes[0], vehicles.PILOT_LINE)
-        self.assertTrue(any("Dark Eldar pilot and passenger are the Space Marine" in n for n in notes))
+        self.assertEqual(notes[0], vehicles.CREW_LINE.format(
+            book="Rogue Trader: The Soul Reaver", crew="Kabalite Warrior"))
+        self.assertTrue(any("pilot and the passenger are both the Kabalite Warrior" in n
+                            for n in notes))
+        self.assertFalse(any("Space Marine" in n for n in notes if "Pilot" in n or "Crew" in n))
+        card, _ = c.vehicle_card(c.vehicle_profiles()["venom"])
+        self.assertIn("Kabalite Warrior", card["source"])
+        card, _ = c.vehicle_card(c.vehicle_profiles()["reaver jetbike"])
+        self.assertIn("p.124 Reaver", card["source"])
         self.assertTrue(any("fights as venom-40k: the FFG roleplay vehicle profile Venom" in n for n in notes))
 
 

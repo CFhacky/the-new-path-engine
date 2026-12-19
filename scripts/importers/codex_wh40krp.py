@@ -936,8 +936,10 @@ def vehicle_profiles():
     return json.loads(VEHICLE_DATA.read_text(encoding="utf8"))
 
 
-def _pilot():
-    return blocks()[row_key("wh40krp_adversary", *vehicles.PILOT)]
+def _pilot(name=None):
+    """The crew's block: the Space Marine, or the Dark Eldar crew the owner
+    ruled for the Venom and the Reaver jetbike (vehicles.CREW)."""
+    return blocks()[row_key("wh40krp_adversary", *vehicles.CREW.get(name, vehicles.PILOT))]
 
 
 def vehicle_block(entry):
@@ -946,7 +948,7 @@ def vehicle_block(entry):
     Agility, Structural Integrity in place of Wounds and the front Armour as
     its Armour Points with no Toughness Bonus (owner ruling 2026-12-18)."""
     v = entry["stats"]
-    pilot = _pilot()["stats"]
+    pilot = _pilot(entry["name"])["stats"]
     ch = dict(pilot["characteristics"])
     unnatural = dict(s=None, t=None, ag=None)
     walker = v.get("walker")
@@ -991,13 +993,13 @@ def vehicle_card(entry):
     # Tactical Speed is the distance a vehicle moves in a turn.
     actor["speed"] = 0 if v["speed"] == 0 else idioms.speed(v["speed"])
     pages = ", ".join(f"p. {p}" for p in entry["pages"])
-    pilot = _pilot()
+    pilot = _pilot(entry["name"])
     card.update(
         status="40K Roleplay vehicle-profile conversion",
         source=(f"{entry['book']} PDF {pages} text sha256 {entry['sha256']}; crew: {pilot['book']} "
                 f"p.{pilot['page']} {pilot['name']}"),
         scope=("Structural Integrity, front Armour, the walker's own characteristics, the crew's "
-               "(the Space Marine's) characteristics and the vehicle's weapons through the 40K "
+               f"(the {pilot['name']}'s) characteristics and the vehicle's weapons through the 40K "
                "idiom table; everything else is listed under omitted."),
     )
     ch = card["characteristics"]
@@ -1041,7 +1043,11 @@ def fighter_names():
 def vehicle_lines(key):
     """The lines a vehicle fighter's notes start with: the pilot ruling and
     every engineering call, one line each."""
-    return [vehicles.PILOT_LINE, vehicles.FRONT_CALL, vehicles.SIZE_CALL
+    name = vehicle_profiles()[key]["name"]
+    crew = vehicles.CREW.get(name)
+    first = (vehicles.CREW_LINE.format(book=crew[0], crew=crew[1]) if crew
+             else vehicles.PILOT_LINE)
+    return [first, vehicles.FRONT_CALL, vehicles.SIZE_CALL
             if not vehicle_profiles()[key]["stats"].get("flickerfield") else None,
             vehicles.MOUNTED_CALL, *vehicle_profiles()[key]["calls"]]
 
