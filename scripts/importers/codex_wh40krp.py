@@ -1278,6 +1278,10 @@ def vehicle_card(entry):
     """(card, actor) for one committed vehicle profile."""
     v = entry["stats"]
     card, actor = creature_card(vehicle_block(entry))
+    # Vehicles roll the Vehicle Critical Hit Chart (DEATHWATCH Rites of
+    # Battle p. 188), not the creature Critical Damage tables.
+    card.pop("critical_damage", None)
+    card["hp"] = idioms.hp(v["si"])
     size = 0 if v.get("flickerfield") else vehicles.SIZE_TO_HIT[v["size"]]
     card["ac"] -= idioms.test_modifier(size)
     card["touch"] = card["ac"]
