@@ -319,6 +319,12 @@
    "reference": "abilities.unit/sync_tb_dr write tb_dr as an integer and abilities.validate_effect requires a profile's sb_damage to be a boolean when the sheet compiles (tests/test_wfrp_characteristics.py); the kernel refuses a state the reference never produces."
   },
   {
+   "id": "40k-vehicle-cook-off",
+   "match": "^(?:cook\\-off\\ dice\\ \\{dice\\})$",
+   "scope": "reference failure",
+   "reference": "abilities.Turn.weapon_destroyed matches the wrecked weapon's dice against DICE and fails on anything else (Vehicle Critical Hit Chart cook-off); the kernel refuses the same profile."
+  },
+  {
    "id": "40k-critical-damage",
    "match": "^(?:damage_type\\ on\\ \\{name\\}|critical\\ roll\\ \\{text\\})$",
    "scope": "input guard",

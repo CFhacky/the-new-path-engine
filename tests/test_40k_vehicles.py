@@ -172,7 +172,11 @@ class Cards(unittest.TestCase):
                 card, actor = c.vehicle_card(entry)
                 # Structural Integrity through the Wounds -> HP rule; front
                 # Armour as the DR and as the points Pen acts on.
-                self.assertEqual(card["hp"], idioms.hp(v["si"]))
+                # Structural Integrity x 5, then 10 levels of the Vehicle
+                # Critical Hit Chart (Rites of Battle p. 169-170).
+                self.assertEqual(card["hp"], idioms.hp(v["si"]) + 10 * idioms.DAMAGE_SCALE)
+                self.assertEqual(card["critical_damage"],
+                                 {"levels": 10, "hp_per_level": idioms.DAMAGE_SCALE, "table": "vehicle"})
                 self.assertEqual(card["dr"], v["armour"]["front"])
                 self.assertEqual(card["armour"], {"points": v["armour"]["front"]})
                 ch = card["characteristics"]

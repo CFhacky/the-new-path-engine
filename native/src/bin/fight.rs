@@ -1575,6 +1575,35 @@ fn critical_text(ids: &[String], e: &Value) -> Option<String> {
     if has("critical_death") {
         return Some(format!("{who} dies of Critical Damage"));
     }
+    if has("explodes_m") {
+        let hit = if has("target") {
+            format!(": {} is caught, {} Explosive, {} through armour", name(ids, get("target")), text(e, "rolled"),
+                    text(e, "damage"))
+        } else {
+            ": no one in reach".to_string()
+        };
+        return Some(format!("{who} explodes (2d10 m blast: {} m){hit}", text(e, "explodes_m")));
+    }
+    if has("immobile") {
+        return Some(format!("{who} cannot drive {}", lasting(get("immobile"))));
+    }
+    if has("speed_lost_m") {
+        let tail = if truthy(get("speed_left")) { ")" } else { ", immobilised)" };
+        return Some(format!("{who} loses {} m of Tactical Speed (speed {} ft{tail}", text(e, "speed_lost_m"),
+                            text(e, "speed_left")));
+    }
+    if has("weapon_destroyed") {
+        if get("weapon_destroyed").is_none_or(Value::is_null) {
+            return Some(format!("{who} has no weapon left to lose"));
+        }
+        let cook = if has("cook_off") {
+            format!("; ammo cooks off: {}, {} through armour", text(e, "cook_off"), text(e, "damage"))
+        } else {
+            String::new()
+        };
+        return Some(format!("{who} loses its {} (cook-off d100 {} vs 25{cook})", text(e, "weapon_destroyed"),
+                            text(e, "cook_off_d100")));
+    }
     if has("armour_lost") {
         return Some(format!("{who} loses {} armour on the {}", text(e, "armour_lost"), text(e, "location")));
     }

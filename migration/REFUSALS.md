@@ -589,6 +589,16 @@ abilities.unit/sync_tb_dr write tb_dr as an integer and abilities.validate_effec
 | `new` | `Toughness Bonus DR offset` | 1 | no |
 | `check_effects` | `sb_damage on {name}` | 1 | no |
 
+### 40k-vehicle-cook-off
+
+Scope: **reference failure**.
+
+abilities.Turn.weapon_destroyed matches the wrecked weapon's dice against DICE and fails on anything else (Vehicle Critical Hit Chart cook-off); the kernel refuses the same profile.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `weapon_destroyed` | `cook-off dice {dice}` | 2 | no |
+
 ### 40k-critical-damage
 
 Scope: **input guard**.
@@ -1000,9 +1010,9 @@ A card whose deathblow names no ability with a melee profile strike (abilities D
 
 ## Totals
 
-Sites: 350.
+Sites: 352.
 
 - M2 explicit refusal: 16
 - input guard: 318
 - per value: 5
-- reference failure: 11
+- reference failure: 13

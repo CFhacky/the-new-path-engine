@@ -5770,7 +5770,7 @@ class Turn:
             event = dict(actor=j, explodes_m=radius)
             if self.present(i) and i != j and self.pair_distance(j, i) <= radius * 3.28:
                 rolled = CRITICAL_DAMAGE_SCALE * self.critical_roll(row["explodes"]["damage"])
-                dealt = max(0, rolled - self.d[i].dr)
+                dealt = max(0, rolled - self.dr(i))
                 event.update(target=i, rolled=rolled, damage=dealt)
                 self.events.append(event)
                 if dealt:
@@ -5910,7 +5910,8 @@ class Turn:
         is wrecked; on d100 <= cook_off its ammunition cooks off, its own
         damage halved against j, after Armour (DR) less its Penetration."""
         u = self.u[j]
-        weapons = [n for n in self.rules[j] if self.rules[j][n]["time"] == "main"
+        # By name, so the pick does not depend on the sheet's rule order.
+        weapons = [n for n in sorted(self.rules[j]) if self.rules[j][n]["time"] == "main"
                    and any(e["op"] == "profile" for e in self.rules[j][n]["effects"])
                    and n not in u.get("wrecked", [])]
         if not weapons:

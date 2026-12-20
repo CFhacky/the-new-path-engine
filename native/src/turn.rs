@@ -1004,6 +1004,16 @@ const CRITICAL_DAMAGE_SCALE: i64 = 2;
 fn test_modifier_d20(percent: i64) -> i64 {
     (percent * 2).div_euclid(10)
 }
+/// abilities.vehicle_critical_table: reference/wh40k_vehicle_critical.json
+/// "rows" (DEATHWATCH Rites of Battle p. 170, Table 4-2), results 1-10.
+fn vehicle_critical_table() -> &'static Value {
+    static TABLE: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    TABLE.get_or_init(|| {
+        let all: Value = serde_json::from_str(include_str!("../../reference/wh40k_vehicle_critical.json"))
+            .expect("the Vehicle Critical Hit Chart parses");
+        all["rows"].clone()
+    })
+}
 /// abilities.critical_table: reference/wh40k_critical_effects.json "tables".
 fn critical_table() -> &'static Value {
     static TABLE: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
@@ -3472,7 +3482,10 @@ impl Turn {
             && card.get("damage_scale").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|n| n >= 1))
             // abilities.validate: critical_damage {levels 10, hp_per_level}, HP above the line.
             && card.get("critical_damage").map_or(true, |spec| {
-                spec.as_object().is_some_and(|o| o.len() == 2 && o.contains_key("levels") && o.contains_key("hp_per_level"))
+                spec.as_object().is_some_and(|o| {
+                    o.len() == 2 + usize::from(o.contains_key("table")) && o.contains_key("levels") && o.contains_key("hp_per_level")
+                })
+                    && spec.get("table").map_or(true, |t| matches!(t.as_str(), Some("creature" | "vehicle")))
                     && spec["levels"].as_i64() == Some(10) && is_int(&spec["levels"])
                     && is_int(&spec["hp_per_level"]) && spec["hp_per_level"].as_i64().is_some_and(|n| n >= 1)
                     && is_int(&card["hp"])
@@ -9920,6 +9933,14 @@ impl Turn {
         }
         let level = levels.min((line - hp + per - 1).div_euclid(per));
         let kind = if CRITICAL_TYPES.contains(&kind) { kind } else { "impact" };
+        if spec.get("table") == Some(&json!("vehicle")) {
+            // abilities VEHICLE_CRITICAL (Rites of Battle pp. 169-170): one
+            // chart for every weapon; the hull takes it.
+            let row = vehicle_critical_table()[(level - 1) as usize].clone();
+            self.event(json!({"actor": i, "target": j, "critical_damage": level, "damage_type": kind,
+                              "location": "hull", "critical_effect": row["summary"].clone()}));
+            return self.critical_effect(i, j, &row, "hull");
+        }
         let mut face = None;
         let location = match location.and_then(critical_location) {
             Some(l) => l,
@@ -9944,6 +9965,25 @@ impl Turn {
     /// abilities.Turn.critical_effect: one Critical Effect row, its fields
     /// in a fixed order.
     fn critical_effect(&mut self, i: usize, j: usize, row: &Value, location: &str) -> R<()> {
+        if let Some(spec) = row.get("explodes") {
+            // Explodes (Rites of Battle p. 170): Explosive Damage to anyone
+            // within the radius, after armour (DR).
+            let radius = self.critical_roll(&spec["radius"])?;
+            let reach = if self.same_plane(j, i) { self.dist(j, i) } else { f64::INFINITY };
+            if self.present(i) && i != j && reach <= radius as f64 * 3.28 {
+                let rolled = CRITICAL_DAMAGE_SCALE * self.critical_roll(&spec["damage"])?;
+                let dealt = (rolled - self.dr(i)?).max(0);
+                self.event(json!({"actor": j, "explodes_m": radius, "target": i, "rolled": rolled, "damage": dealt}));
+                if dealt != 0 {
+                    let hp = self.op("damage", json!({"hp": self.ni(i, "hp"), "amount": dealt}))?;
+                    self.set_nat(i, "hp", hp);
+                    self.forty_k_critical(j, i, "explosive", None)?;
+                    self.survive(i)?;
+                }
+            } else {
+                self.event(json!({"actor": j, "explodes_m": radius}));
+            }
+        }
         if row["dies"] == json!(true) {
             self.set_nat(j, "hp", json!(0));
             self.event(json!({"actor": j, "critical_death": true}));
@@ -9988,7 +10028,13 @@ impl Turn {
             }
         }
         if let (Some(spec), Some(_)) = (row.get("armour_loss"), &armour) {
-            let loss = if spec == "all" { points } else { points.min(spec.as_i64().unwrap_or(0)) };
+            let loss = if spec == "all" {
+                points
+            } else if spec == "half" {
+                points - points.div_euclid(2)
+            } else {
+                points.min(spec.as_i64().unwrap_or(0))
+            };
             if loss != 0 {
                 self.critical_mod(j, &format!("ap_loss.{at}"), loss, &json!("fight"))?;
                 self.event(json!({"actor": j, "armour_lost": loss, "location": location}));
@@ -10031,6 +10077,26 @@ impl Turn {
             let dodge = self.sheets[j]["card"].get("dodge").and_then(Value::as_i64).unwrap_or(0);
             self.critical_mod(j, "dodge", -dodge, &rounds)?;
             self.event(json!({"actor": j, "leg_useless": rounds}));
+        }
+        if let Some(n) = row.get("immobile") {
+            // Staggered: the pilot cannot drive.
+            let now = self.speed_now(j);
+            let rounds = self.critical_mod(j, "speed", -now, n)?;
+            self.event(json!({"actor": j, "immobile": rounds}));
+        }
+        if let Some(n) = row.get("speed_loss") {
+            // Drive Damaged: Tactical Speed lost for the fight; 0 is immobile.
+            let metres = self.critical_roll(n)?;
+            let loss = self.speed_now(j).min((metres as f64 * 3.28 / 5.0).round_ties_even() as i64 * 5);
+            self.critical_mod(j, "speed", -loss, &json!("fight"))?;
+            let left = self.speed_now(j);
+            self.event(json!({"actor": j, "speed_lost_m": metres, "speed_left": left}));
+        }
+        if let Some(spec) = row.get("weapon_destroyed") {
+            self.weapon_destroyed(j, spec["cook_off"].as_i64().unwrap_or(0))?;
+            if self.ni(j, "hp") <= 0 {
+                return Ok(());
+            }
         }
         if let (Some(n), None) = (row.get("speed_half"), row.get("leg_useless")) {
             let rounds = self.critical_mod(j, "speed", -speed.div_euclid(2), n)?;
@@ -10102,6 +10168,70 @@ impl Turn {
                                                 "kind": "fire", "burning": true, "group": "on_fire"}));
             self.pair = old;
             result?;
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.speed_now.
+    fn speed_now(&self, j: usize) -> i64 {
+        (self.sheets[j]["card"].get("speed").and_then(Value::as_i64).unwrap_or(30) + self.mod_sum(j, "speed")).max(0)
+    }
+
+    /// abilities.Turn.weapon_destroyed (Rites of Battle p. 170): a random
+    /// weapon of j's is wrecked; on d100 <= cook_off its ammunition cooks
+    /// off, its own damage halved against j, after DR less its Penetration.
+    fn weapon_destroyed(&mut self, j: usize, cook_off: i64) -> R<()> {
+        // The reference picks among the weapons sorted by name.
+        let wrecked = self.s["units"][j]["wrecked"].as_array().cloned().unwrap_or_default();
+        let is_weapon = |r: &Value| {
+            r["time"] == json!("main") && r["effects"].as_array().is_some_and(|l| l.iter().any(|e| e["op"] == json!("profile")))
+        };
+        let mut ordered: Vec<String> = self.policy_all(j).into_iter().filter(|n| is_weapon(self.rule(j, n))).collect();
+        ordered.sort();
+        ordered.dedup();
+        let weapons: Vec<String> = ordered.into_iter().filter(|n| !wrecked.contains(&json!(n))).collect();
+        if weapons.is_empty() {
+            self.event(json!({"actor": j, "weapon_destroyed": null}));
+            return Ok(());
+        }
+        let name = weapons[(self.die(weapons.len() as i64)? - 1) as usize].clone();
+        {
+            let unit = self.s["units"][j].as_object_mut().expect("validated unit");
+            let list = unit.entry("wrecked").or_insert_with(|| json!([]));
+            list.as_array_mut().expect("wrecked list").push(json!(name));
+        }
+        let roll = self.die(100)?;
+        if roll > cook_off {
+            self.event(json!({"actor": j, "weapon_destroyed": name, "cook_off_d100": roll}));
+            return Ok(());
+        }
+        let e = self.rule(j, &name)["effects"].as_array().and_then(|l| l.iter().find(|e| e["op"] == json!("profile")))
+            .cloned().expect("a weapon profile");
+        let dice = e["dice"].as_str().unwrap_or("");
+        let Some((count, rest)) = dice.split_once('d') else {
+            return unsupported(format!("cook-off dice {dice}"));
+        };
+        let split = rest.find(['+', '-']).unwrap_or(rest.len());
+        let (faces, plus) = rest.split_at(split);
+        let (Ok(count), Ok(faces)) = (count.parse::<i64>(), faces.parse::<i64>()) else {
+            return unsupported(format!("cook-off dice {dice}"));
+        };
+        let plus = if plus.is_empty() { 0 } else { plus.parse::<i64>().unwrap_or(0) };
+        let mut rolled = 0;
+        for _ in 0..count {
+            rolled += self.die(faces)?;
+        }
+        rolled += plus + e.get("bonus").and_then(Value::as_i64).unwrap_or(0);
+        let pen = e.get("pen").and_then(Value::as_i64).unwrap_or(0);
+        let dealt = (rolled.div_euclid(2) - (self.ni(j, "dr") - pen).max(0)).max(0);
+        self.event(json!({"actor": j, "weapon_destroyed": name, "cook_off_d100": roll,
+                          "cook_off": rolled.div_euclid(2), "damage": dealt}));
+        if dealt != 0 {
+            let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": dealt}))?;
+            self.set_nat(j, "hp", hp);
+            let kind = e.get("damage_type").and_then(Value::as_str).unwrap_or("explosive").to_string();
+            self.forty_k_critical(j, j, &kind, None)?;
+            self.survive(j)?;
         }
         Ok(())
     }
