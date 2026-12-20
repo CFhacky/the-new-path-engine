@@ -382,6 +382,22 @@ def critical_text(trace, e):
                 f"({e['damage_type']}, {e['location']}): {e['critical_effect']}")
     if "critical_death" in e:
         return f"{who} dies of Critical Damage"
+    if "explodes_m" in e:
+        hit = (f": {name(trace, e['target'])} is caught, {e['rolled']} Explosive, {e['damage']} "
+               f"through armour" if "target" in e else ": no one in reach")
+        return f"{who} explodes (2d10 m blast: {e['explodes_m']} m){hit}"
+    if "immobile" in e:
+        return f"{who} cannot drive {lasting(e['immobile'])}"
+    if "speed_lost_m" in e:
+        return (f"{who} loses {e['speed_lost_m']} m of Tactical Speed (speed {e['speed_left']} ft"
+                + (", immobilised)" if not e["speed_left"] else ")"))
+    if "weapon_destroyed" in e:
+        if e["weapon_destroyed"] is None:
+            return f"{who} has no weapon left to lose"
+        cook = (f"; ammo cooks off: {e['cook_off']}, {e['damage']} through armour"
+                if "cook_off" in e else "")
+        return (f"{who} loses its {e['weapon_destroyed']} (cook-off d100 {e['cook_off_d100']} vs "
+                f"25{cook})")
     if "armour_lost" in e:
         return f"{who} loses {e['armour_lost']} armour on the {e['location']}"
     if "critical_stunned" in e:

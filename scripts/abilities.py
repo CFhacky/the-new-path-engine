@@ -1091,7 +1091,7 @@ PINNED_ACCURACY = -4
 CRITICAL_TYPES = ("energy", "explosive", "impact", "rending")
 CRITICAL_LOCATIONS = {"head": "head", "arms": "arm", "arm": "arm", "body": "body",
                       "legs": "leg", "leg": "leg"}
-CRITICAL_ARMOUR = {"head": "head", "arm": "arms", "body": "body", "leg": "legs"}
+CRITICAL_ARMOUR = {"head": "head", "arm": "arms", "body": "body", "leg": "legs", "hull": "body"}
 CRITICAL_DAMAGE_SCALE = 2
 
 
@@ -1103,6 +1103,13 @@ def test_modifier_d20(percent):
 def critical_table():
     path = pathlib.Path(__file__).resolve().parent.parent / "reference" / "wh40k_critical_effects.json"
     return json.loads(path.read_text(encoding="utf8"))["tables"]
+
+
+@functools.lru_cache(maxsize=None)
+def vehicle_critical_table():
+    """DEATHWATCH Rites of Battle p. 170, Table 4-2: one row per result 1-10."""
+    path = pathlib.Path(__file__).resolve().parent.parent / "reference" / "wh40k_vehicle_critical.json"
+    return json.loads(path.read_text(encoding="utf8"))["rows"]
 
 
 def characteristic_of(stat):
@@ -3076,7 +3083,8 @@ def validate(report):
                     "invalid equipped armour")
         if "critical_damage" in c:
             spec = c["critical_damage"]
-            require(isinstance(spec, dict) and set(spec) == {"levels", "hp_per_level"}
+            require(isinstance(spec, dict) and set(spec) - {"table"} == {"levels", "hp_per_level"}
+                    and spec.get("table", "creature") in ("creature", "vehicle")
                     and spec["levels"] == 10 and type(spec["hp_per_level"]) is int
                     and spec["hp_per_level"] >= 1
                     and type(c.get("hp")) is int and c["hp"] > spec["levels"] * spec["hp_per_level"],
@@ -5732,6 +5740,14 @@ class Turn:
         level = min(spec["levels"], -(-(line - d.hp) // spec["hp_per_level"]))
         kind = kind if kind in CRITICAL_TYPES else "impact"
         face = None
+        if spec.get("table") == "vehicle":
+            # VEHICLE_CRITICAL (Rites of Battle p. 169-170): one chart for
+            # every weapon; the hull takes it.
+            row = vehicle_critical_table()[level - 1]
+            self.events.append(dict(actor=i, target=j, critical_damage=level, damage_type=kind,
+                                    location="hull", critical_effect=row["summary"]))
+            self.critical_effect(i, j, row, "hull")
+            return
         if location not in CRITICAL_LOCATIONS:
             face = self.die(100)
             location = next(name for name, top in f.HIT_LOCATION_TABLES["40k"] if face <= top)
@@ -5747,6 +5763,22 @@ class Turn:
     def critical_effect(self, i, j, row, location):
         """Apply one Critical Effect row (its fields, in a fixed order)."""
         u, d = self.u[j], self.d[j]
+        if "explodes" in row:
+            # Explodes (Rites of Battle p. 170): Explosive Damage to anyone
+            # within the radius, after armour (DR).
+            radius = self.critical_roll(row["explodes"]["radius"])
+            event = dict(actor=j, explodes_m=radius)
+            if self.present(i) and i != j and self.pair_distance(j, i) <= radius * 3.28:
+                rolled = CRITICAL_DAMAGE_SCALE * self.critical_roll(row["explodes"]["damage"])
+                dealt = max(0, rolled - self.d[i].dr)
+                event.update(target=i, rolled=rolled, damage=dealt)
+                self.events.append(event)
+                if dealt:
+                    self.d[i].take_packet(dealt)
+                    self.forty_k_critical(j, i, "explosive", None)
+                    self.survive(i)
+            else:
+                self.events.append(event)
         if row.get("dies"):
             d.hp = 0
             self.events.append(dict(actor=j, critical_death=True))
@@ -5776,7 +5808,8 @@ class Turn:
             if key in row and (points == 0) == (key == "unarmoured"):
                 self.critical_effect(i, j, dict(row[key], summary=""), location)
         if "armour_loss" in row and armour is not None:
-            loss = points if row["armour_loss"] == "all" else min(points, row["armour_loss"])
+            loss = (points if row["armour_loss"] == "all" else points - points // 2
+                    if row["armour_loss"] == "half" else min(points, row["armour_loss"]))
             if loss:
                 self.critical_mod(j, "ap_loss." + CRITICAL_ARMOUR[location], loss, "fight")
                 self.events.append(dict(actor=j, armour_lost=loss, location=location))
@@ -5809,6 +5842,20 @@ class Turn:
                                        row["leg_useless"])
             self.critical_mod(j, "dodge", -self.c[j].get("dodge", 0), rounds)
             self.events.append(dict(actor=j, leg_useless=rounds))
+        if "immobile" in row:
+            # Staggered: the pilot cannot drive.
+            self.events.append(dict(actor=j, immobile=self.critical_mod(
+                j, "speed", -self.speed_now(j), row["immobile"])))
+        if "speed_loss" in row:
+            # Drive Damaged: Tactical Speed lost for the fight; 0 is immobile.
+            metres = self.critical_roll(row["speed_loss"])
+            loss = min(self.speed_now(j), int(round(metres * 3.28 / 5)) * 5)
+            self.critical_mod(j, "speed", -loss, "fight")
+            self.events.append(dict(actor=j, speed_lost_m=metres, speed_left=self.speed_now(j)))
+        if "weapon_destroyed" in row:
+            self.weapon_destroyed(j, row["weapon_destroyed"]["cook_off"])
+            if d.hp <= 0:
+                return
         if "speed_half" in row and "leg_useless" not in row:
             self.events.append(dict(actor=j, speed_halved=self.critical_mod(
                 j, "speed", -(self.c[j].get("speed", 30) // 2), row["speed_half"])))
@@ -5854,6 +5901,39 @@ class Turn:
             with self.paired(i, j):
                 self.effect(i, dict(op="dot", target="other", value=f"{CRITICAL_DAMAGE_SCALE}d10",
                                     kind="fire", burning=True, group="on_fire"))
+
+    def speed_now(self, j):
+        return max(0, self.c[j].get("speed", 30) + self.mod(j, "speed"))
+
+    def weapon_destroyed(self, j, cook_off):
+        """Weapon Destroyed (Rites of Battle p. 170): a random weapon of j's
+        is wrecked; on d100 <= cook_off its ammunition cooks off, its own
+        damage halved against j, after Armour (DR) less its Penetration."""
+        u = self.u[j]
+        weapons = [n for n in self.rules[j] if self.rules[j][n]["time"] == "main"
+                   and any(e["op"] == "profile" for e in self.rules[j][n]["effects"])
+                   and n not in u.get("wrecked", [])]
+        if not weapons:
+            self.events.append(dict(actor=j, weapon_destroyed=None))
+            return
+        name = weapons[self.die(len(weapons)) - 1]
+        u.setdefault("wrecked", []).append(name)
+        roll = self.die(100)
+        event = dict(actor=j, weapon_destroyed=name, cook_off_d100=roll)
+        if roll <= cook_off:
+            e = next(e for e in self.rules[j][name]["effects"] if e["op"] == "profile")
+            m = DICE.fullmatch(e["dice"])
+            rolled = (sum(self.die(int(m[2])) for _ in range(int(m[1]))) + int(m[3] or 0)
+                      + e.get("bonus", 0))
+            dealt = max(0, rolled // 2 - max(0, self.d[j].dr - e.get("pen", 0)))
+            event.update(cook_off=rolled // 2, damage=dealt)
+            self.events.append(event)
+            if dealt:
+                self.d[j].take_packet(dealt)
+                self.forty_k_critical(j, j, e.get("damage_type", "explosive"), None)
+                self.survive(j)
+        else:
+            self.events.append(event)
 
     def critical_roll(self, n):
         if isinstance(n, int):
