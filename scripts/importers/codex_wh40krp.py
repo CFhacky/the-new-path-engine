@@ -747,10 +747,11 @@ def card_talents(card, entry, ch):
             # Parry, each once a round. The strike is the creature's first
             # melee weapon, whole (Pen, qualities, damage type), at the
             # talent's accuracy change.
-            weapon = next((r["effects"][0] for r in card["abilities"].values()
-                           if r["time"] == "main" and len(r["effects"]) == 1
-                           and r["effects"][0]["op"] == "profile"
-                           and not r["effects"][0].get("ranged")), None)
+            weapon_name = next((n for n, r in card["abilities"].items()
+                                if r["time"] == "main" and len(r["effects"]) == 1
+                                and r["effects"][0]["op"] == "profile"
+                                and not r["effects"][0].get("ranged")), None)
+            weapon = card["abilities"][weapon_name]["effects"][0] if weapon_name else None
             if weapon is None:
                 left.append(talent)
                 continue
@@ -759,7 +760,7 @@ def card_talents(card, entry, ch):
             strike = copy.deepcopy(weapon)
             strike.pop("offsets", None)
             strike["accuracy"] = rule["effects"][0]["accuracy"]
-            rule = dict(rule, effects=[strike])
+            rule = dict(rule, effects=[strike], uses_weapon=weapon_name)
             card["abilities"][name] = rule
             pool = next(iter(rule["cost"]))
             card["pools"] = dict(card.get("pools") or {}, **{pool: {"max": 1, "reset": "round"}})

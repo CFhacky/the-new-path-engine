@@ -455,7 +455,7 @@ const RULE_KEYS: &[&str] = &[
     "prepared", "adaptive_use", "deflect", "fatigue", "forms", "free", "held", "holding", "lock_prepared",
     "max_current_hp", "melee_attack_action", "melee_trigger", "opening", "opportunity_exemption",
     "ranged_trigger", "requires_effect", "requires_free", "spoken_command", "stance_change",
-    "unless_effect", "weapon_counter", "when", "will_only", "save_only", "stride", "additional",
+    "unless_effect", "weapon_counter", "uses_weapon", "when", "will_only", "save_only", "stride", "additional",
     "needs_status", "blocked_status", "source", "group", "living_self", "requires",
 ];
 /// abilities.TIMES the kernel fires (initial rules are already unit
@@ -8252,7 +8252,10 @@ impl Turn {
             }
         }
         // abilities.Turn.eligible, in the reference order.
-        if self.s["units"][k]["wrecked"].as_array().is_some_and(|l| l.contains(&json!(name))) {
+        let swung = self.sheets[k]["rules"][name]["uses_weapon"].clone();
+        if self.s["units"][k]["wrecked"].as_array()
+            .is_some_and(|l| l.contains(&json!(name)) || (!swung.is_null() && l.contains(&swung)))
+        {
             // POWER_FIELD: a parry with a power weapon destroyed it.
             return no("weapon destroyed");
         }
@@ -9788,9 +9791,12 @@ impl Turn {
     /// abilities.Turn.power_field (POWER_FIELD): j's power weapon parried
     /// i's melee attack; 75% destroys a weapon without the quality.
     fn power_field(&mut self, j: usize, i: usize, e: &Value) -> R<()> {
-        let Some(weapon) = self.firing.clone() else {
+        let Some(firing) = self.firing.clone() else {
             return Ok(());
         };
+        // A follow-up strike risks the weapon it swings.
+        let weapon = self.sheets[i]["rules"][&firing]["uses_weapon"].as_str()
+            .map(str::to_string).unwrap_or(firing);
         let wrecked = self.s["units"][i]["wrecked"].as_array().is_some_and(|l| l.contains(&json!(weapon)));
         if truthy(&e["power_field"]) || truthy(&e["ranged"])
             || matches!(e["power_category"].as_str(), Some("natural" | "unarmed")) || wrecked
