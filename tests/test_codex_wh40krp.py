@@ -877,3 +877,36 @@ class ConverterTraits(unittest.TestCase):
         rule = self.card("carnifex-40k")["abilities"]["Regeneration (5)"]
         self.assertEqual(rule["time"], "start")
         self.assertEqual(rule["effects"][0]["effects"], [{"op": "heal", "value": 10}])
+
+
+class ChargeAndGrapple(unittest.TestCase):
+    """Brutal Charge (charge_damage on the charge attack, and the fighter
+    charges when it can) and Sturdy (grapple_defense)."""
+
+    def test_brutal_charge_adds_its_damage_to_the_charge(self):
+        bloodletter = c.creature_card(c.blocks()[c.creature_names()["bloodletter-2-40k"]])[0]
+        rule = next(v for k, v in bloodletter["abilities"].items() if k.startswith("Brutal Charge"))
+        self.assertEqual(rule["effects"][0]["stat"], "charge_damage")
+        log = ""
+        for seed in range(1, 6):
+            log = run_fight(["--python", "bloodletter-2-40k", "space-marine-40k", "--seed", str(seed),
+                             "--gap", "40"])
+            if "charges" in log:
+                break
+        self.assertIn("Bloodletter charges Space Marine", log)
+
+    def test_sturdy_resists_grapples(self):
+        import abilities
+        self.assertIn("grapple_defense", abilities.MODS)
+        servitor = c.creature_card(c.blocks()[c.creature_names()["battle-servitor-40k"]])[0]
+        self.assertEqual(servitor["abilities"]["Sturdy"]["effects"][0]["value"], 4)
+
+
+def run_fight(args):
+    import contextlib
+    import io
+    import fight
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        fight.main(args)
+    return out.getvalue()

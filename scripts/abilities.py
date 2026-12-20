@@ -349,6 +349,11 @@ def power_exchange(amount, e):
 MODS = {
     "frightened_source",
     "charge_accuracy",
+    # 40K Brutal Charge (X): damage added to the charge attack (DW core
+    # Traits); Sturdy: a bonus to resist being grappled (the defender's
+    # grapple check).
+    "charge_damage",
+    "grapple_defense",
     "blind_fighting",
     "catfall",
     "natural_healing_rate",
@@ -4778,6 +4783,8 @@ class Turn:
                 e = dict(e, groups=[purge_group])
             if w == "main" and i == self.i and getattr(self, "charge_attack", None) == name:
                 e = dict(e, accuracy=e["accuracy"] + 2 + self.mod(i, "charge_accuracy"), offsets=[0])
+                if self.mod(i, "charge_damage") and isinstance(e.get("bonus", 0), int):
+                    e["bonus"] = e.get("bonus", 0) + self.mod(i, "charge_damage")
             if e["op"] in ("summon", "weapon_boon"):
                 # The record keeps the rule that fired: its spell level sets
                 # the casting's Concentration DC and a dismissal names it.
@@ -5281,9 +5288,9 @@ class Turn:
         attack bonus and Strength modifier, either moving with its Strength
         like D35E's CMD (module/actor/entity.js:3043, modDiffs.str)."""
         if "grapple" in self.c[j]:
-            return self.c[j]["grapple"] + self.ability(j, "str")
+            return self.c[j]["grapple"] + self.ability(j, "str") + self.mod(j, "grapple_defense")
         strength = (self.c[j].get("attributes", {}).get("str", 10) - 10) // 2
-        return self.c[j]["bab"] + strength + self.ability(j, "str")
+        return self.c[j]["bab"] + strength + self.ability(j, "str") + self.mod(j, "grapple_defense")
 
     def sheet_skill(self, i, skill):
         matches = [v for k, v in self.c[i].get("skills", {}).items()

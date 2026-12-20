@@ -477,7 +477,7 @@ const RULE_TIMES: &[&str] = &[
 const MOD_STATS: &[&str] = &[
     "frightened_source",
     "skip", "dazed", "ffg_stunned", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
-    "charge_accuracy", "blind_fighting", "catfall", "natural_healing_rate", "gurps_regeneration_interval", "ambush",
+    "charge_accuracy", "charge_damage", "grapple_defense", "blind_fighting", "catfall", "natural_healing_rate", "gurps_regeneration_interval", "ambush",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload", "field_ranged_only",
@@ -9077,6 +9077,13 @@ impl Turn {
             if window == "main" && k == self.i && self.charge_attack.as_deref() == Some(name.as_str()) {
                 e["accuracy"] = json!(e["accuracy"].as_i64().expect("charge attack accuracy") + 2 + self.mod_sum(k, "charge_accuracy"));
                 e["offsets"] = json!([0]);
+                // abilities.Turn.fire: Brutal Charge's damage on the charge attack.
+                let extra = self.mod_sum(k, "charge_damage");
+                if extra != 0 {
+                    if let Some(bonus) = e.get("bonus").map_or(Some(0), Value::as_i64) {
+                        e["bonus"] = json!(bonus + extra);
+                    }
+                }
             }
             if matches!(e["op"].as_str(), Some("summon" | "weapon_boon")) {
                 // abilities.Turn.fire: the record keeps the rule that fired.
@@ -11358,7 +11365,7 @@ impl Turn {
         Ok(match card.get("grapple") {
             Some(g) => g.as_i64().ok_or_else(|| Stop::Unsupported("grapple bonus".into()))? + self.ability(j, "str")?,
             None => card["bab"].as_i64().unwrap_or(0) + self.ability_mod(j, "str") + self.ability(j, "str")?,
-        })
+        } + self.mod_sum(j, "grapple_defense"))
     }
 
     /// abilities.Turn.entangle: the entangled condition, or a grapple by an

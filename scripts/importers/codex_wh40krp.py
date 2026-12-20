@@ -838,8 +838,9 @@ TRAIT_ALIAS = {"dark sight": "Dark Sight", "darksight": "Dark Sight", "flier": "
                "improved natural weapon": "Improved Natural Weapons",
                "deadly natural weapon": "Deadly Natural Weapons"}
 # A trait printed without its number: Unnatural Senses "usually 15 metres"
-# (DH core 41314-41320), Regeneration 1 (BC core 21353-21357).
-TRAIT_DEFAULT = {"Unnatural Senses": 15, "Regeneration": 1}
+# (DH core 41314-41320), Regeneration 1 (BC core 21353-21357), Brutal Charge
+# the books' fixed 3 (DW core 13498-13502).
+TRAIT_DEFAULT = {"Unnatural Senses": 15, "Regeneration": 1, "Brutal Charge": 3}
 # Traits the card already carries from the stat block (creature_card).
 CARD_TRAITS = {"unnatural strength", "unnatural toughness", "unnatural agility", "natural armour"}
 

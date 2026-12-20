@@ -1070,7 +1070,8 @@ fn approach(state: &Value, sheets: &Rc<Value>, order: &Value) -> Result<Vec<Map<
     let mut options = vec![strike, advance, Map::new()];
     let unit = &state["units"][i];
     let talented = unit["mods"].as_array().is_some_and(|mods| mods.iter().any(|m| {
-        m["stat"] == "charge_accuracy" && m["value"].as_i64().unwrap_or(0) > 0
+        // fight.approach: Berserk Charge's accuracy or Brutal Charge's damage.
+        (m["stat"] == "charge_accuracy" || m["stat"] == "charge_damage") && m["value"].as_i64().unwrap_or(0) > 0
     }));
     if talented && (10.0..=2.0 * speed).contains(&(gap - reach)) {
         let sheet = &sheets[i];
