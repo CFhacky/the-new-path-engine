@@ -1270,6 +1270,7 @@ KEYS = {
     "spoken_command",
     "melee_trigger",
     "weapon_counter",
+    "uses_weapon",
     "will_only",
     "save_only",
     "stride",
@@ -3460,6 +3461,11 @@ def validate(report):
                     type(spec["melee_trigger"]) is bool or spec["melee_trigger"] == "any_reach",
                     "invalid melee trigger",
                 )
+            if "uses_weapon" in spec:
+                # A follow-up strike (Furious Assault, Counter Attack) swings
+                # this main-action weapon of the same card.
+                require(isinstance(spec["uses_weapon"], str) and spec["time"] in ("hit", "parried"),
+                        "uses_weapon names the weapon of a follow-up")
             if "weapon_counter" in spec:
                 require(spec["weapon_counter"] is True and spec["time"] == "before",
                         "weapon counter requires an incoming attack window")
@@ -4338,7 +4344,7 @@ class Turn:
         u = self.u[i]
         a = self.rules[i][name]
         w = a["time"]
-        if name in u.get("wrecked", []):
+        if name in u.get("wrecked", []) or a.get("uses_weapon") in u.get("wrecked", []):
             # POWER_FIELD: a parry with a power weapon destroyed it.
             return self.reject("weapon destroyed")
         if a.get("full_round") and self.mod(i, "pinned") > 0:
@@ -5480,6 +5486,8 @@ class Turn:
         natural or unarmed), a d100 of 75 or less destroys it: i cannot use
         that ability again this fight."""
         weapon = getattr(self, "firing", None)
+        # A follow-up strike risks the weapon it swings.
+        weapon = self.rules[i].get(weapon, {}).get("uses_weapon", weapon) if weapon else weapon
         if (weapon is None or e.get("power_field") or e.get("ranged")
                 or e.get("power_category") in ("natural", "unarmed")
                 or weapon in self.u[i].get("wrecked", [])):
