@@ -8513,8 +8513,8 @@
   "gap": "needs primitive: extend two_weapon_pairs so that with Two Weapon Wielder (Melee) and Multiple Arms (X) the best melee/natural weapon gives X//2 additional attacks in the Full Action at the two-weapon penalty. Random X ('1d5', '1d10') rolled at card build. Athletics never arises. Verified BC 21095-21105."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Natural Weapons": {
-  "sha256": "34bd4c3092eaf084c70e2515b94fdd58c88d187f750b700e98935777b5324e85",
-  "gap": "needs primitive: (1) No Parry with natural weapons: the converter gate on the Deathwatch row. (2) The Primitive (7) damage die cap (BC 21174-21175; unbuilt, codex_wh40krp.py 493-496). Damage, WS attacks and Power Field immunity are already applied."
+  "sha256": "cb8bd1b1de00764376fbea1c79afe6ba8594256be5b8022b4e06f8e58ed6473d",
+  "gap": "needs primitive: the Primitive (7) damage die cap (each die above 7 counts as 7); creature_card already keeps natural weapons from parrying"
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Phase": {
   "sha256": "832682d7f95de98051f567a549acc252dda98fba94959d3e3cff063530937a1b",
@@ -8533,8 +8533,28 @@
   "gap": "already applied: creature_card speed from the printed Movement line (codex_wh40krp.py, 'move = idioms.speed(s[\"move\"][1])'), which already includes Quadruped's doubling and extra-leg additions."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Regeneration": {
-  "sha256": "8adad489bed4c3acf7eb1c386cfe388f20754517cbe16c9cc3bc66b39978277a",
-  "gap": "needs primitive: 'start' rule, d100 T test +0, heal 2X (X = 1 unnumbered). Verified BC 21353-21357."
+  "sha256": "380d0774ac5f7a167a085dd60c97d62caf18d778b59a4cc4795c3b5364f0073d",
+  "rule": {
+   "time": "start",
+   "effects": [
+    {
+     "op": "test",
+     "stat": "t",
+     "kind": "regeneration",
+     "modifier": 0,
+     "effects": [
+      {
+       "op": "heal",
+       "value": "={2*n}"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "regeneration"
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Resistance (Poisons)": {
   "sha256": "41058b1ce728617d7772311e927d87d5bab7d8fc4a2379430a0a4f08193c9b23",
@@ -8609,8 +8629,8 @@
   "gap": "needs primitive: a forced stampede state set off by any failed wp test (for example a Fear or Pinning test). Black Crusade core 21391-21400. From then on the creature takes no chosen actions: each turn it makes a full-speed straight charge, and an opponent in its path takes one hit of its natural-weapon profile (or 1d5+SB Impact, scaled x2). It lasts until the danger is escaped or crushed and no longer visible, or 1d10 minutes, whichever is later, which in practice is the rest of the fight. The engine has no flee or forced-move state (only frenzied_no_parry and similar), so this is a new primitive. Omitted: spreading to other stampeders in sight (no allies)."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Strange Physiology": {
-  "sha256": "4abe3a73acb467c689296994180cec1d51fab39ec9b4df55732cd7515d0c72a8",
-  "gap": "needs primitive: same as DH/RT/DW. Confirmed no BC definition: grep finds only stat blocks (BC core 52426, Tome of Fate 9954); uses the identical DH/RT/DW text."
+  "sha256": "4ce490501cd99788fad4d3dd9021b2457ab4bc777e2ededc0eba03168fe20de9",
+  "gap": "already applied: creature_card gives the card no Critical Damage (it dies at 0 Wounds) and armour without hit locations"
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Stuff of Nightmares": {
   "sha256": "f46c395c32cc621e29c11ca6fb5de91462e900cbdbb4eb6a406e8f8b501de87a",
@@ -8877,16 +8897,16 @@
   "gap": "needs primitive: an ally-count test modifier: +10 on test.fear, test.pinning and test.pinning_escape for each other allied Ork (for Gretchin, each allied Ork) within 10 m (33 ft), recounted when the test is rolled; 0 with no allied Orks. Initial mods are fixed values, so no shape can count allies."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Multiple Arms": {
-  "sha256": "0bff3ac9138609b1d46d18daada97c948fda8e6825b730efb9ddd7e372759956",
-  "gap": "needs primitive: creature_card step setting every melee profile's offsets to at least [0,0], keeping Lightning Attack's [0,0,0]. +10 T taken as printed. Verified DH 41042-41046."
+  "sha256": "a36de8a566152308b644c0e894a5b47d9e6cabf5d3cf657eb96a450645f534da",
+  "gap": "already applied: creature_card gives the melee profiles two attacks (Deathwatch: one more than Swift or Lightning Attack); the +10 Toughness is in the printed characteristic"
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Mutation": {
   "sha256": "07bd90774cdcbef12c7c0e1068e91e235e5dad8794362e60be578fc745e9ccc2",
   "gap": "needs primitive: Tables 12-3 and 12-4 (DH core 41377-41390, Corpulent at 41519-41522) translated as rows, plus a step at card build that applies the result the block names, or a seeded roll on the table, re-rolling duplicates, when the block says 'any one' or gives a percentage chance. Example: Corpulent is +5 Wounds (+25 HP), Unnatural Toughness (x2) (unnatural_multipliers t=2, which raises TB and so DR) and no Run. The Mutation trait carries no numbers of its own, and its effects depend on the existing hp and TB, so no card, initial or profile row can express it."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Natural Weapons": {
-  "sha256": "b6551659983332e04e8b1442b9a4123b54f2732f33f39a9f5e7e82329d5677b1",
-  "gap": "needs primitive: no Parry with natural weapons, the same converter gate as the Deathwatch row (skip power_category natural when choosing the parrying weapon; a natural-only creature has no Parry). Also: primitive: true on natural profiles printed without it unless the creature has Improved Natural Weapons (shape (c) would carry this part), and flag the named weapon natural. Damage, WS attacks and Power Field immunity are already applied."
+  "sha256": "1d0804d8e14c7285dd7031870f9aa900e9eff2dc605e02776eb3a8e75b8d15bd",
+  "gap": "already applied: creature_card does not parry with natural weapons and makes them Primitive unless the block has Improved or Deadly Natural Weapons"
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Overwhelming": {
   "sha256": "3c88b03851afc166b9860fc6e7af033ceceffc9177ad93cb3addc6f139fd65f6",
@@ -8905,8 +8925,28 @@
   "gap": "already applied: creature_card speed = idioms.speed of the printed Full Move, which the book computes with the multiplied AB."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Regeneration": {
-  "sha256": "892cabf00ed927b0615a448c41deef90c7ecc33e7ed8ba3c2b3f8fb9ab4d398a",
-  "gap": "needs primitive: 'start' rule, d100 T test +0, heal 2 HP (2X when numbered). Verified DH 41178-41181."
+  "sha256": "380d0774ac5f7a167a085dd60c97d62caf18d778b59a4cc4795c3b5364f0073d",
+  "rule": {
+   "time": "start",
+   "effects": [
+    {
+     "op": "test",
+     "stat": "t",
+     "kind": "regeneration",
+     "modifier": 0,
+     "effects": [
+      {
+       "op": "heal",
+       "value": "={2*n}"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "regeneration"
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Sense Presence": {
   "sha256": "7f81a27d9d3ce8a2418c2f84b4fb5c673e40dadd5cb7c4cb0593bee020bb897d",
@@ -8960,8 +9000,8 @@
   "gap": "needs primitive: a forced stampede state on any failed wp test (Dark Heresy - Core Rulebook.pdf.md 41216-41226, same text as BC and DW). Each turn it makes a full-speed straight charge with no chosen actions, and the opponent in its path takes the natural-weapon hit (or 1d5+SB Impact, x2), until the danger is crushed or out of sight, or 1d10 minutes, whichever is later. Omitted: spreading to other creatures in sight."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Strange Physiology": {
-  "sha256": "8a69648a4c90ceb9494add8d9b4e77c8abe1e748d690ad779a60c5fd81cee00a",
-  "gap": "needs primitive: hp = Wounds x5 without critical_damage, Body-only armour. Verified DH 41227-41230."
+  "sha256": "4ce490501cd99788fad4d3dd9021b2457ab4bc777e2ededc0eba03168fe20de9",
+  "gap": "already applied: creature_card gives the card no Critical Damage (it dies at 0 Wounds) and armour without hit locations"
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Stuff of Nightmares": {
   "sha256": "e9fbe49c92061a23a7eae637c36c6193d43716ab91c0d65a01ea2eb7782fdb75",
@@ -9280,12 +9320,12 @@
   "gap": "needs primitive: ally-count modifier: test.fear, test.pinning and test.pinning_escape +10 per other allied Ork within 10 m (33 ft), counted when tested; Horde immunity needs Hordes. 0 when alone."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Multiple Arms": {
-  "sha256": "9fb7bd1792b09f776613e6aa65491a9af5f2d35c00db04a1dfe18863fa7e5345",
-  "gap": "needs primitive: a creature_card melee-attack count step (codex_wh40krp.py 437 melee_offsets): [0,0] without Swift/Lightning, one more than the talent gives otherwise ([0,0,0] Swift, [0,0,0,0] Lightning), on every melee profile. A fixed natural-profile offsets list would be wrong with Swift/Lightning and miss wielded weapons. +10 T taken as already in printed T (engineering call). Climb/Swim never arises. Verified DW core 13753-13760."
+  "sha256": "a36de8a566152308b644c0e894a5b47d9e6cabf5d3cf657eb96a450645f534da",
+  "gap": "already applied: creature_card gives the melee profiles two attacks (Deathwatch: one more than Swift or Lightning Attack); the +10 Toughness is in the printed characteristic"
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Natural Weapons": {
-  "sha256": "7e09437df3693de9c876b143d861463541fead584f4d802b0c934b91038372a7",
-  "gap": "needs primitive: no Parry with natural weapons. creature_card picks the parrying weapon as the first non-Unwieldy melee profile, natural ones included (codex_wh40krp.py 561-578), and card 'defense' = max(dodge, parry); no card key or param lets card_traits recompute it. The gate must skip power_category natural profiles, so a natural-only creature defends with its Dodge. The 1d10+SB WS attack and 'counts as armed' are the printed profile; Power Field immunity is applied (power_category natural, codex_wh40krp.py 500-502). Also: 'always count as Primitive' (DW 13775) - natural profiles printed without the Primitive quality need primitive: true unless the creature has Improved Natural Weapons (this part alone would fit shape (c) {\"primitive\": true}); flag the weapon named in 'Natural Weapon(s) (X)' as natural when the NATURAL_WEAPON regex misses it. Disarm is an actor-side roster option (disarm_profiles) that 40K cards do not set, so no disarm change is needed today."
+  "sha256": "1d0804d8e14c7285dd7031870f9aa900e9eff2dc605e02776eb3a8e75b8d15bd",
+  "gap": "already applied: creature_card does not parry with natural weapons and makes them Primitive unless the block has Improved or Deadly Natural Weapons"
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Overwhelming": {
   "sha256": "0f4a994966612a03bb78b271190e5c464c272af05205c03dcf2249f09272fd2c",
@@ -9304,8 +9344,28 @@
   "gap": "already applied: creature_card speed = idioms.speed(s['move'][1]) from the printed Movement, which includes Quadruped."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Regeneration": {
-  "sha256": "6bb4c25fa22b6c065b91d01c03a22f896852f5cb198f1257722560f6e3c20267",
-  "gap": "needs primitive: a time 'start' rule {op: test, target: self, stat: t, modifier: 0, kind: 'regeneration', effects: [{op: heal, value: 2X}]}. 'start', op test and op heal exist (abilities.py TIMES 29-49, heal 1513), but card_traits applies only initial rules; roster 'regeneration' (2533-2542) is a flat heal with no Toughness test. Bare spelling X = 1. Verified DW 13875-13879."
+  "sha256": "380d0774ac5f7a167a085dd60c97d62caf18d778b59a4cc4795c3b5364f0073d",
+  "rule": {
+   "time": "start",
+   "effects": [
+    {
+     "op": "test",
+     "stat": "t",
+     "kind": "regeneration",
+     "modifier": 0,
+     "effects": [
+      {
+       "op": "heal",
+       "value": "={2*n}"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "regeneration"
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Shadow in the Warp": {
   "sha256": "24a731f3a6fd1e4f32525299a117b590aac482c74de2f08284ff28191a099045",
@@ -9363,8 +9423,8 @@
   "gap": "needs primitive: a forced stampede state on any failed wp test (Deathwatch core 13964-13973, one constant shared with the DH and BC rows): each turn a full-speed straight charge with no chosen actions; the opponent in its path takes the natural-weapon hit (or 1d5+SB Impact, x2); it lasts until the danger is no longer visible or 1d10 minutes, whichever is later. Omitted: spreading to other creatures in sight."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Strange Physiology": {
-  "sha256": "1b651759696e7a86b74229986940e524403c374e4fa7d9c878c1a9b316b53022",
-  "gap": "needs primitive: with this trait creature_card emits hp = idioms.hp(Wounds) with no critical_damage key (dies at Wounds; the trait's own exception to the 2026-12-19 ruling) and Body-only armour (no 40K location table). Card shape (b) can't delete critical_damage or recompute hp (codex_wh40krp.py 590-596). Verified DW 13975-13978."
+  "sha256": "4ce490501cd99788fad4d3dd9021b2457ab4bc777e2ededc0eba03168fe20de9",
+  "gap": "already applied: creature_card gives the card no Critical Damage (it dies at 0 Wounds) and armour without hit locations"
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Strong Minded": {
   "sha256": "fda53087259da3b3f577720cef1b9251ac11ffd90a3fe45d2af2771590a40f84",
@@ -9578,8 +9638,8 @@
   "gap": "needs primitive: extend two_weapon_pairs (codex_wh40krp.py 798) so that, with Two-Weapon Wielder (Melee) and Multiple Arms (X), the creature's best melee/natural weapon may fill the extra attacks: X//2 additional melee attacks in the Full Action at the two-weapon penalty (-20, -10 with Ambidextrous), even with only one weapon profile. Random X ('1d10') rolled at card build. Athletics +10 never arises. Verified OW 17149-17159."
  },
  "wh40krp_trait|Only War Core Rulebook|Natural Weapons": {
-  "sha256": "b24fddc1e8967d39006146a444aaa223ff8668c1e4fe5eb3dee3e955e848a17e",
-  "gap": "needs primitive: (1) No Parry with natural weapons: the converter gate on the Deathwatch row. (2) Primitive (7) (OW 17178-17179): each damage die above 7 counts as 7; the engine lacks this die cap (codex_wh40krp.py 493-496 drops Primitive (X) with an omitted note), so natural profiles roll uncapped unless the profile states otherwise. Damage 1d10+SB, WS attacks and Power Field immunity (OW 17175-17177, power_category natural) are already applied. Also flag the named weapon natural."
+  "sha256": "cb8bd1b1de00764376fbea1c79afe6ba8594256be5b8022b4e06f8e58ed6473d",
+  "gap": "needs primitive: the Primitive (7) damage die cap (each die above 7 counts as 7); creature_card already keeps natural weapons from parrying"
  },
  "wh40krp_trait|Only War Core Rulebook|Phase": {
   "sha256": "a73f13fdab5de49f7f1e657fd0fa3887d4619957489c65a5eb3c837d8f350259",
@@ -9590,8 +9650,28 @@
   "gap": "already applied: creature_card speed from the printed Movement line, which already includes Quadruped and extra-leg additions."
  },
  "wh40krp_trait|Only War Core Rulebook|Regeneration": {
-  "sha256": "5ae419fd007e54d70c645ccb07f947ac0f69cd4c57df96b3e3bd096a35d02d02",
-  "gap": "needs primitive: 'start' rule, d100 T test +0, heal 2X. Verified OW 17275-17279."
+  "sha256": "380d0774ac5f7a167a085dd60c97d62caf18d778b59a4cc4795c3b5364f0073d",
+  "rule": {
+   "time": "start",
+   "effects": [
+    {
+     "op": "test",
+     "stat": "t",
+     "kind": "regeneration",
+     "modifier": 0,
+     "effects": [
+      {
+       "op": "heal",
+       "value": "={2*n}"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "regeneration"
  },
  "wh40krp_trait|Only War Core Rulebook|Size": {
   "sha256": "dcae4e3adc4fc4894a49a93239a36dbc7314cbbf3b6f425d21fe2c5695e2d206",
@@ -9879,16 +9959,16 @@
   "gap": "needs primitive: ally-count modifier: test.fear, test.pinning and test.pinning_escape +10 per other allied Ork within 10 m (33 ft), counted when the test is rolled; 0 when the Ork fights alone."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Multiple Arms": {
-  "sha256": "25752a91df23f4fcb71f9968cc2adbcb6bdd1857c8c2816aeafb469498c56838",
-  "gap": "needs primitive: creature_card step setting melee offsets to at least [0,0], keeping Lightning's [0,0,0]. +10 T taken as printed. Verified RT 39075-39079."
+  "sha256": "a36de8a566152308b644c0e894a5b47d9e6cabf5d3cf657eb96a450645f534da",
+  "gap": "already applied: creature_card gives the melee profiles two attacks (Deathwatch: one more than Swift or Lightning Attack); the +10 Toughness is in the printed characteristic"
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Mutation": {
   "sha256": "a547217418ba5136233b3e250871e6932c28799705862793470e961566f39352",
   "gap": "needs primitive: Table 14-3 (RT core 39329-39350; the Mutant Outcast block at 39683-39715 misprints it as 'table 14-2') as rows, plus a seeded table roll at card build. The Mutant Outcast rolls once and re-rolls results over 50; duplicates are re-rolled. Each result applies its own changes: characteristic changes, +Wounds at +5 HP each, Unnatural Toughness as unnatural_multipliers t (raising DR through TB), and granted traits such as Fear, Flyer or Phase. No single fixed row expresses it."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Natural Weapons": {
-  "sha256": "6ad18db095313067696f88a8033f7bfad254a9d8ab62f12e4b6d011fa3bc1f8d",
-  "gap": "needs primitive: no Parry with natural weapons, the same converter gate as the Deathwatch row. Also primitive: true on natural profiles printed without it unless the creature has Improved Natural Weapons, and the named-weapon natural flag. Damage and Power Field immunity are already applied."
+  "sha256": "1d0804d8e14c7285dd7031870f9aa900e9eff2dc605e02776eb3a8e75b8d15bd",
+  "gap": "already applied: creature_card does not parry with natural weapons and makes them Primitive unless the block has Improved or Deadly Natural Weapons"
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Overwhelming": {
   "sha256": "0704d7c6e163d0929ddc47dc7947f674cb24160cc8483feb090c7168c385e40a",
@@ -9907,8 +9987,28 @@
   "gap": "already applied: creature_card speed from the printed Movement line, which already includes Quadruped."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Regeneration": {
-  "sha256": "756822ebd46288fba23ac7da89096f7683dbbd56a047123cd51e212995260db7",
-  "gap": "needs primitive: 'start' rule, d100 T test +0, heal 2 (2X numbered). Verified RT 39150-39153."
+  "sha256": "380d0774ac5f7a167a085dd60c97d62caf18d778b59a4cc4795c3b5364f0073d",
+  "rule": {
+   "time": "start",
+   "effects": [
+    {
+     "op": "test",
+     "stat": "t",
+     "kind": "regeneration",
+     "modifier": 0,
+     "effects": [
+      {
+       "op": "heal",
+       "value": "={2*n}"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "regeneration"
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Resistance": {
   "sha256": "41d1ddf5918d55daa60ab9249e6e5dae36934d19c68ddf5b1b9e264d808bcac8",
@@ -9938,8 +10038,8 @@
   ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Strange Physiology": {
-  "sha256": "eee8aba79be2c1e4e34505168c503146eccffee18bd885189019609d43b179d6",
-  "gap": "needs primitive: hp = Wounds x5 without critical_damage, Body-only armour."
+  "sha256": "4ce490501cd99788fad4d3dd9021b2457ab4bc777e2ededc0eba03168fe20de9",
+  "gap": "already applied: creature_card gives the card no Critical Damage (it dies at 0 Wounds) and armour without hit locations"
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Stuff of Nightmares": {
   "sha256": "b170a6526fc15dd09bd9dbfd1fb4ea016a790deee84d52237c60881981c39621",

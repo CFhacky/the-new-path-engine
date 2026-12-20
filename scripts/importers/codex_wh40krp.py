@@ -435,6 +435,23 @@ def creature_card(entry):
     abilities = {}
     ap_primitive = primitive_ap_line(entry.get("book"))
     melee_offsets = [0, 0, 0] if s.get("lightning_attack") else [0, 0] if s.get("swift_attack") else [0]
+    traits = [fold(t) for t in s.get("traits") or []]
+    line = next((k for k in LINE_CORE if fold(entry.get("book") or "").startswith(k)), None)
+    if any(t.startswith("multiple arms") for t in traits) and line in MULTIPLE_ARMS_LINES:
+        # Multiple Arms: the Multiple Attack action gains two attacks; on
+        # Deathwatch, one more than Swift or Lightning Attack gives (the
+        # Traits chapters of the DW, DH and RT core rulebooks).
+        if line == "deathwatch" and len(melee_offsets) > 1:
+            melee_offsets = melee_offsets + [0]
+        else:
+            melee_offsets = melee_offsets if len(melee_offsets) > 1 else [0, 0]
+    # Natural Weapons always count as Primitive unless Improved (the DW,
+    # DH and RT Traits chapters); Only War and Black Crusade's
+    # Primitive (7) caps the dice instead (not applied: see the trait row).
+    natural_primitive = (line in ("deathwatch", "dark heresy", "rogue trader")
+                         and any(t.startswith("natural weapon") for t in traits)
+                         and not any(t.startswith(("improved natural", "deadly natural"))
+                                     for t in traits))
     has_melee = False
     weapon_parry = {}
     unwieldy = set()
@@ -500,6 +517,8 @@ def creature_card(entry):
         elif not ranged and NATURAL_WEAPON.search(w["name"]):
             # A Natural Weapon is immune to Power Field (abilities POWER_FIELD).
             effect["power_category"] = "natural"
+            if natural_primitive and "primitive" not in qualities:
+                effect["primitive"] = True
         if not NATURAL_WEAPON.search(w["name"]) and fold(w["name"]) != "unarmed":
             # A wielded weapon: a lost or useless weapon arm (40K CRITICAL
             # DAMAGE) leaves only the off hand.
@@ -559,9 +578,12 @@ def creature_card(entry):
     parry = None
     card_power_field = False
     # The creature parries with its first (strongest) melee weapon that is
-    # not Unwieldy ("Unwieldy weapons cannot be used to Parry").
+    # not Unwieldy ("Unwieldy weapons cannot be used to Parry") nor natural
+    # (Natural Weapons: "it cannot parry with its natural weapons", every
+    # line's Traits chapter).
     first = next((k for k, r in abilities.items()
                   if r["effects"][0]["op"] == "profile" and not r["effects"][0].get("ranged")
+                  and r["effects"][0].get("power_category") != "natural"
                   and k not in unwieldy), None)
     if has_melee and ch.get("ws") is not None and first is not None:
         parry = ch["ws"] + (s.get("parry") or 0)
@@ -648,6 +670,13 @@ def creature_card(entry):
             card["daemonic_toughness"] = {"bonus": daemonic, "source": card["source"]}
         else:
             card["omitted"].append("Daemonic Toughness rank conflicts with printed Total TB")
+    if any(t.startswith("strange physiology") for t in traits):
+        # Strange Physiology: no Critical Damage, it dies at 0 Wounds, and
+        # armour covers it everywhere alike (the Traits chapters).
+        card["hp"] = idioms.hp(s["wounds"])
+        del card["critical_damage"]
+        if isinstance(card["armour"]["points"], dict):
+            card["armour"] = {"points": card["armour"]["points"]["body"]}
     card_talents(card, entry, ch)
     card_traits(card, entry)
     # The printed melee damage holds the Strength Bonus (ranged does not), on
@@ -796,6 +825,9 @@ def card_talents(card, entry, ch):
     card["omitted"].append("psychic powers and special rules not listed above are not applied")
 
 
+# Lines whose Multiple Arms trait gives the Multiple Attack action two
+# attacks (Only War and Black Crusade tie it to Two-Weapon Wielder instead).
+MULTIPLE_ARMS_LINES = ("deathwatch", "dark heresy", "rogue trader")
 # Spellings of one trait across the books ("Dark-sight", "Flier", "Natural
 # Weapon"): the translator table's name.
 TRAIT_ALIAS = {"dark sight": "Dark Sight", "darksight": "Dark Sight", "flier": "Flyer",
@@ -805,6 +837,9 @@ TRAIT_ALIAS = {"dark sight": "Dark Sight", "darksight": "Dark Sight", "flier": "
                "natural weapon": "Natural Weapons",
                "improved natural weapon": "Improved Natural Weapons",
                "deadly natural weapon": "Deadly Natural Weapons"}
+# A trait printed without its number: Unnatural Senses "usually 15 metres"
+# (DH core 41314-41320), Regeneration 1 (BC core 21353-21357).
+TRAIT_DEFAULT = {"Unnatural Senses": 15, "Regeneration": 1}
 # Traits the card already carries from the stat block (creature_card).
 CARD_TRAITS = {"unnatural strength", "unnatural toughness", "unnatural agility", "natural armour"}
 
@@ -887,9 +922,8 @@ def card_traits(card, entry):
         params = {}
         if "n" in row.get("params", []):
             n = trait_number(choice) if choice else None
-            if n is None and name == "Unnatural Senses":
-                # "usually 15 metres" (DH core p. 368).
-                n = 15
+            if n is None and name in TRAIT_DEFAULT:
+                n = TRAIT_DEFAULT[name]
             if n is None:
                 left.append(f"{trait} (no number)")
                 continue
