@@ -293,6 +293,9 @@ const CARD_KEYS: &[&str] = &[
     "characteristics", "unnatural_toughness", "daemonic_toughness", "unnatural_multipliers", "damage_scale",
     // abilities 40K CRITICAL DAMAGE (Turn.forty_k_critical).
     "critical_damage",
+    // abilities.Turn.fear_upkeep: 40K Fear (n) and the Battle-Brother's
+    // Fear.
+    "fear", "battle_brother",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -355,6 +358,9 @@ const UNIT_KEYS: &[&str] = &[
     "snare",
     // abilities 40K CRITICAL DAMAGE (Turn.critical_upkeep): an open wound.
     "wound_chance",
+    // abilities.Turn.fear_upkeep (40K Fear): the highest Fear faced, and the
+    // Shock Table result's turn, source and part applied on snapping out.
+    "fear_faced", "shock_turn", "shock_source", "shock_after",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
     "con_hp",
     // abilities.sync_tb_dr: the DR offset an active Toughness Bonus change applied.
@@ -433,6 +439,8 @@ const PROFILE_KEYS: &[&str] = &[
     "pen",
     "primitive",
     "primitive_pen_only",
+    // abilities: Force, Holy and Sanctified ignore Daemonic toughness.
+    "daemonic_bane",
     // abilities 40K CRITICAL DAMAGE: the hit's damage type.
     "damage_type",
     "drop_lowest",
@@ -477,7 +485,7 @@ const RULE_TIMES: &[&str] = &[
 const MOD_STATS: &[&str] = &[
     "frightened_source",
     "skip", "dazed", "ffg_stunned", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
-    "charge_accuracy", "charge_damage", "grapple_defense", "blind_fighting", "catfall", "natural_healing_rate", "gurps_regeneration_interval", "ambush",
+    "charge_accuracy", "charge_damage", "grapple_defense", "wild_attack", "blind_fighting", "catfall", "natural_healing_rate", "gurps_regeneration_interval", "ambush",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
     "int_set", "wis_set", "cha_set", "initiative", "dr", "concealment", "force_field", "field_overload", "field_ranged_only",
@@ -1011,6 +1019,27 @@ fn vehicle_critical_table() -> &'static Value {
     TABLE.get_or_init(|| {
         let all: Value = serde_json::from_str(include_str!("../../reference/wh40k_vehicle_critical.json"))
             .expect("the Vehicle Critical Hit Chart parses");
+        all["rows"].clone()
+    })
+}
+/// abilities.fear_modifier: Table 9-6 0/-10/-20/-30 for Fear 1-4; Fear 5
+/// -50 (The Jericho Reach, the Hierophant), 10 more each degree past it.
+fn fear_modifier(rating: i64) -> i64 {
+    match rating {
+        1 => 0,
+        2 => -10,
+        3 => -20,
+        4 => -30,
+        n => -50 - 10 * (n - 5),
+    }
+}
+/// abilities.shock_table: reference/wh40k_shock_table.json "rows" (40K
+/// Fear, DEATHWATCH core Table 9-7 The Shock Table).
+fn shock_table() -> &'static Value {
+    static TABLE: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    TABLE.get_or_init(|| {
+        let all: Value = serde_json::from_str(include_str!("../../reference/wh40k_shock_table.json"))
+            .expect("the Shock Table parses");
         all["rows"].clone()
     })
 }
@@ -2331,7 +2360,8 @@ pub fn run(state: Value, sheets: Rc<Value>, plan: Map<String, Value>, capture: b
 
 /// What fight.py's `approach` planner reads from `roster.Turn(state)` before
 /// a turn is declared: the acting creature, whether it is present, and the
-/// opposing creatures it can see (present ones only), each with whether it
+/// opposing creatures it can see (present ones only; every other creature
+/// while it attacks wildly, 40K Shock Table 131-140), each with whether it
 /// is disabled. Nothing is rolled and the state is not changed.
 pub struct Outlook {
     pub actor: usize,
@@ -2346,9 +2376,12 @@ pub fn outlook(state: Value, sheets: Rc<Value>, order: Value) -> Result<Outlook,
     if !t.present(i) {
         return Ok(Outlook { actor: i, present: false, enemies: Vec::new() });
     }
+    // fight.approach: a creature attacking wildly (40K Shock Table 131-140,
+    // abilities.Turn.shock_row) goes for the nearest creature of either side.
+    let wild = t.mod_sum(i, "wild_attack") > 0;
     let mut enemies = Vec::new();
     for j in 0..t.n {
-        if t.team(j) != t.team(i) && t.present(j) && t.sees(i, j) {
+        if j != i && (wild || t.team(j) != t.team(i)) && t.present(j) && t.sees(i, j) {
             let disabled = t.disabled(j);
             enemies.push((j, disabled));
         }
@@ -4726,7 +4759,8 @@ impl Turn {
             total += self.sheets[k]["card"]["armor_nonproficiency"].as_i64().unwrap_or(0);
         }
         if matches!(stat, "accuracy" | "fort" | "ref" | "will" | "skill.*" | "check.*")
-            && mods.clone().any(|m| m["stat"] == "frightened_source")
+            && mods.clone().any(|m| m["stat"] == "frightened_source"
+                && !m["group"].as_str().unwrap_or("").starts_with("40k.shock"))
         {
             total -= 2;
         }
@@ -5163,14 +5197,17 @@ impl Turn {
             Some(self.i)
         }
     }
+    /// roster.Turn.enemies: with wild_attack (40K Shock Table 131-140)
+    /// every other present creature.
     fn enemies(&self, k: usize) -> Vec<usize> {
+        let wild = self.mod_sum(k, "wild_attack") > 0;
         let order: Vec<usize> = self.s["order"]
             .as_array()
             .map(|o| o.iter().filter_map(|x| x.as_u64().map(|x| x as usize)).collect())
             .unwrap_or_default();
         order
             .into_iter()
-            .filter(|&j| self.present(j) && self.team(j) != self.team(k))
+            .filter(|&j| self.present(j) && (self.team(j) != self.team(k) || (wild && j != k)))
             .collect()
     }
     /// roster.Turn.sees: another plane is never seen, nor a creature off the
@@ -6147,6 +6184,8 @@ impl Turn {
                 }
             }
         }
+        // abilities.Turn.snap_out: before it is known whether i can act.
+        self.snap_out(i)?;
         let cannot_act = self.begin_own_turn(i)? || self.helpless_except_snare(i)
             || self.mod_sum(i, "dazed") > 0 || self.mod_sum(i, "ffg_stunned") > 0
             || self.mod_sum(i, "forgo_turn") != 0;
@@ -6330,6 +6369,7 @@ impl Turn {
         self.dot_tick(i)?;
         self.retest_tick(i)?;
         self.critical_upkeep(i)?;
+        self.fear_upkeep(i)?;
         self.pin_engaged(i)?;
         if let Some(stat) = snare_choice {
             if let Some(rating) = self.s["units"][i]["snare"].as_i64() {
@@ -10326,6 +10366,214 @@ impl Turn {
         Ok(self.characteristic(j, "t")?.div_euclid(10) * times)
     }
 
+    /// abilities.Turn.fear_upkeep: 40K Fear at the start of j's turn (Snap
+    /// Out of It, then the Fear Test against the most fearsome foe, or the
+    /// Battle-Brother's -10 per degree). Each roll faces the Fear source
+    /// (roster.Turn.pair), so a creature without characteristics saves
+    /// against it.
+    fn fear_upkeep(&mut self, j: usize) -> R<()> {
+        let prior = self.pair;
+        let out = self.fear_tests(j);
+        self.pair = prior;
+        out
+    }
+
+    /// abilities.Turn.snap_out: Snap Out of It at the start of j's turn,
+    /// before it is known whether j can act.
+    fn snap_out(&mut self, j: usize) -> R<()> {
+        let snapping = self.present(j) && !self.done()
+            && self.s["units"][j].get("shock_turn") != Some(&self.s["units"][j]["turns"])
+            && self.s["units"][j]["mods"].as_array().into_iter().flatten()
+                .any(|m| m["group"] == "40k.shock.snap");
+        if !snapping {
+            return Ok(());
+        }
+        let prior = self.pair;
+        let out = self.snap_out_test(j);
+        self.pair = prior;
+        out
+    }
+
+    fn snap_out_test(&mut self, j: usize) -> R<()> {
+        let mut event = json!({"actor": j, "tester": j, "test": "wp", "kind": "snap_out", "modifier": 0});
+        let source = self.s["units"][j]["shock_source"].as_u64().map_or(j, |s| s as usize);
+        self.pair = Some((j, source));
+        let passed = !self.testable(j, "wp")
+            || self.d100_roll(j, "wp", Some("snap_out"), 0, "tens", &mut event, "", 101)?.0;
+        self.event(event);
+        if passed {
+            if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
+                mods.retain(|m| m["group"] != "40k.shock.snap");
+            }
+            self.sync_scores(j)?;
+            let after = self.s["units"][j].as_object_mut().and_then(|u| u.remove("shock_after"));
+            if let Some(after) = after.filter(truthy) {
+                self.shock_row(j, source, &after)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.fear_tests.
+    fn fear_tests(&mut self, j: usize) -> R<()> {
+        if !self.present(j) || self.done() {
+            return Ok(());
+        }
+        let sources: Vec<usize> = self.enemies(j).into_iter()
+            .filter(|&k| self.present(k) && truthy(&self.sheets[k]["card"]["fear"]) && !self.nb(k, "incapacitated")
+                && self.sees(j, k))
+            .collect();
+        let fear = |t: &Self, k: usize| t.sheets[k]["card"]["fear"].as_i64().unwrap_or(0);
+        let rating = sources.iter().map(|&k| fear(self, k)).max().unwrap_or(0);
+        let faced = self.s["units"][j]["fear_faced"].as_i64().unwrap_or(0);
+        if truthy(&self.sheets[j]["card"]["battle_brother"]) {
+            if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
+                mods.retain(|m| m["group"] != "40k.fear.battle_brother");
+                if rating != 0 {
+                    mods.push(json!({"stat": "test.wp", "value": -10 * rating, "until": "encounter",
+                                     "group": "40k.fear.battle_brother", "expiry": 0}));
+                }
+            }
+            if rating != faced {
+                self.s["units"][j]["fear_faced"] = json!(rating);
+                self.event(json!({"actor": j, "battle_brother_fear": rating}));
+            }
+            return Ok(());
+        }
+        if rating <= faced {
+            return Ok(());
+        }
+        self.s["units"][j]["fear_faced"] = json!(rating);
+        let source = sources.iter().copied().filter(|&k| fear(self, k) == rating).min().unwrap_or(j);
+        let modifier = fear_modifier(rating);
+        let mut event = json!({"actor": source, "tester": j, "test": "wp", "kind": "fear", "modifier": modifier,
+                               "fear": rating});
+        if self.sheets[j]["card"]["effect_immunities"].as_array().is_some_and(|xs| xs.contains(&json!("fear"))) {
+            event["result"] = json!("immune");
+            self.event(event);
+            return Ok(());
+        }
+        if !self.testable(j, "wp") {
+            event["result"] = json!("missing wp");
+            self.event(event);
+            return Ok(());
+        }
+        self.pair = Some((j, source));
+        let (success, degrees, _) = self.d100_roll(j, "wp", Some("fear"), modifier, "tens", &mut event, "", 101)?;
+        self.event(event);
+        if success {
+            return Ok(());
+        }
+        let roll = self.die(100)? + 10 * degrees;
+        // The last row runs to 9999: every roll finds a row.
+        let row = shock_table().as_array().into_iter().flatten()
+            .find(|r| r["min"].as_i64().unwrap_or(0) <= roll && roll <= r["max"].as_i64().unwrap_or(0))
+            .cloned()
+            .unwrap_or(Value::Null);
+        self.s["units"][j]["shock_turn"] = self.s["units"][j]["turns"].clone();
+        self.s["units"][j]["shock_source"] = json!(source);
+        self.event(json!({"actor": j, "shock": roll, "result": row["summary"]}));
+        self.shock_row(j, source, &row)
+    }
+
+    /// abilities.Turn.shock_rounds: a Shock Table duration, rounds or dice
+    /// with a bonus ("1d5+1").
+    fn shock_rounds(&mut self, n: &Value) -> R<i64> {
+        let text = n.as_str().map_or_else(|| n.to_string(), str::to_string);
+        let (dice, plus) = text.split_once('+').unwrap_or((&text, ""));
+        let plus = if plus.is_empty() { 0 } else { plus.trim().parse::<i64>().unwrap_or(0) };
+        Ok(self.critical_roll(&json!(dice))? + plus)
+    }
+
+    /// abilities.Turn.shock_row: apply one Shock Table result (or its
+    /// "after" part) to j.
+    fn shock_row(&mut self, j: usize, source: usize, row: &Value) -> R<()> {
+        let mut held = 0;
+        if let Some(n) = row.get("half_actions") {
+            if n == "snap" {
+                if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
+                    mods.push(json!({"stat": "half_actions", "value": 1, "group": "40k.shock.snap",
+                                     "until": "encounter", "expiry": 0}));
+                }
+                self.event(json!({"actor": j, "half_actions": "snap"}));
+            } else {
+                let rounds = self.critical_mod(j, "half_actions", 1, n)?;
+                self.event(json!({"actor": j, "half_actions": rounds}));
+            }
+        }
+        if let Some(penalty) = row.get("penalty") {
+            // -10 (or -20) on all tests: the d100 tests, the d20 attack and
+            // the d20 Parry and Dodge (the idiom table's steps).
+            let value = penalty["value"].as_i64().unwrap_or(0);
+            let group = if penalty["until"] == "snap" { "40k.shock.snap" } else { "40k.shock" };
+            if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
+                for (stat, v) in [("test.all", value), ("accuracy", test_modifier_d20(value)),
+                                  ("defense", value.div_euclid(10)), ("dodge", value.div_euclid(10))] {
+                    mods.push(json!({"stat": stat, "value": v, "group": group, "until": "encounter", "expiry": 0}));
+                }
+            }
+            self.sync_scores(j)?;
+            self.event(json!({"actor": j, "test_penalty": value, "tests": "all", "rounds": penalty["until"]}));
+        }
+        if truthy(&row["no_approach"]) {
+            let group = if row["no_approach"] == "snap" { "40k.shock.snap" } else { "40k.shock" };
+            if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
+                mods.push(json!({"stat": "frightened_source", "value": source, "until": "encounter",
+                                 "group": group, "expiry": 0}));
+            }
+        }
+        for (key, stat) in [("no_actions", "ffg_stunned"), ("wild", "wild_attack")] {
+            let Some(n) = row.get(key) else {
+                continue;
+            };
+            let rounds = if n == "snap" {
+                if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
+                    mods.push(json!({"stat": stat, "value": 1, "group": "40k.shock.snap",
+                                     "until": "encounter", "expiry": 0}));
+                }
+                json!("snap")
+            } else {
+                let rolled = self.shock_rounds(n)?;
+                let rounds = self.critical_mod(j, stat, 1, &json!(rolled))?;
+                if key == "no_actions" {
+                    held = rounds.as_i64().unwrap_or(0);
+                }
+                rounds
+            };
+            self.event(json!({"actor": j, "shocked": key, "rounds": rounds}));
+        }
+        if truthy(&row["prone"]) {
+            self.s["units"][j]["prone"] = json!(true);
+            self.event(json!({"actor": j, "knocked_prone": true}));
+        }
+        if truthy(&row["drop_weapon"]) {
+            // Picking it up again takes the first turn after it can act.
+            self.critical_mod(j, "weapon_dropped", 1, &json!(held + 1))?;
+            self.event(json!({"actor": j, "drops_weapon": true}));
+        }
+        if let Some(after) = row.get("after") {
+            self.s["units"][j]["shock_after"] = after.clone();
+        }
+        if let Some(spec) = row.get("test") {
+            let stat = spec["stat"].as_str().unwrap_or("t").to_string();
+            let modifier = spec["modifier"].as_i64().unwrap_or(0);
+            let mut event = json!({"actor": j, "tester": j, "test": stat, "kind": "shock", "modifier": modifier});
+            let passed = !self.testable(j, &stat)
+                || self.d100_roll(j, &stat, Some("shock"), modifier, "tens", &mut event, "", 101)?.0;
+            self.event(event);
+            self.shock_row(j, source, &spec[if passed { "pass" } else { "fail" }])?;
+        }
+        if truthy(&row["catatonic"]) && self.s["units"][j]["conceded"] != json!(true) {
+            self.s["units"][j]["conceded"] = json!(true);
+            self.event(json!({"actor": j, "unconscious": "catatonic"}));
+        }
+        if truthy(&row["dies"]) {
+            self.set_nat(j, "hp", json!(0));
+            self.event(json!({"actor": j, "fear_death": true}));
+        }
+        Ok(())
+    }
+
     /// abilities.Turn.critical_upkeep: start of j's turn, Blood Loss and the
     /// Critical Effects that risk death or more Damage.
     fn critical_upkeep(&mut self, j: usize) -> R<()> {
@@ -12853,11 +13101,26 @@ impl Turn {
                     if loss != 0 {
                         ap = (ap - loss).max(0);
                     }
-                    dr = divide_dr((standing - hit["reference"].as_i64().unwrap_or(0) + ap).max(0), divisor);
+                    let mut remaining = (standing - hit["reference"].as_i64().unwrap_or(0) + ap).max(0);
+                    // abilities Daemonic: force/holy/sanctified weapons and a
+                    // Daemonic attacker ignore the added Toughness Bonus.
+                    let mut bypass = 0;
+                    if let Some(bonus) = self.sheets[j]["card"]["daemonic_toughness"]["bonus"].as_i64() {
+                        if truthy(e.get("daemonic_bane"))
+                            || self.sheets[i]["card"].get("daemonic_toughness").is_some()
+                        {
+                            bypass = bonus.min(remaining);
+                            remaining -= bypass;
+                        }
+                    }
+                    dr = divide_dr(remaining, divisor);
                     let mut record = json!({"points": ap, "dr": dr});
                     if let Some(face) = face {
                         record["location"] = hit["location"].clone();
                         record["location_d100"] = json!(face);
+                    }
+                    if bypass != 0 {
+                        record["daemonic_toughness_bypassed"] = json!(bypass);
                     }
                     x.insert("armour".into(), record);
                 }

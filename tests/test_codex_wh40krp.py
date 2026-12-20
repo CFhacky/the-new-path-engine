@@ -831,8 +831,7 @@ class Traits(unittest.TestCase):
         # Tyranid: immune to pinning, poison, disease, mind-affecting powers.
         self.assertLessEqual({"pinning", "poison", "disease", "mind_affecting"},
                              set(lictor["effect_immunities"]))
-        self.assertIn("Fear 3 (Horrifying) (needs primitive)",
-                      next(x for x in lictor["omitted"] if x.startswith("traits not applied")))
+        self.assertEqual(lictor["fear"], 3)
         flyer = next(k for k in self.card("avian-beast-40k")["abilities"] if k.startswith("Flyer"))
         self.assertTrue(flyer)
 
@@ -900,6 +899,138 @@ class ChargeAndGrapple(unittest.TestCase):
         self.assertIn("grapple_defense", abilities.MODS)
         servitor = c.creature_card(c.blocks()[c.creature_names()["battle-servitor-40k"]])[0]
         self.assertEqual(servitor["abilities"]["Sturdy"]["effects"][0]["value"], 4)
+
+
+class Fear(unittest.TestCase):
+    """40K Fear (n): a Willpower Test at 0/-10/-20/-30 and the Shock Table
+    (reference/wh40k_shock_table.json); the Battle-Brother's -10 per degree."""
+
+    def card(self, name):
+        return c.creature_card(c.blocks()[c.creature_names()[name]])[0]
+
+    def test_fear_rating_from_each_printed_form(self):
+        self.assertEqual(self.card("genestealer-40k")["fear"], 2)    # Fear 2 (Frightening)
+        self.assertEqual(self.card("lictor-2-40k")["fear"], 3)       # Fear 3 (Horrifying)
+        self.assertEqual(self.card("bloodthirster-40k")["fear"], 4)  # Fear (4)
+        self.assertNotIn("fear", self.card("imperial-guardsman-40k"))
+
+    def test_shock_table_covers_every_roll(self):
+        import abilities
+        rows = abilities.shock_table()
+        for roll in range(1, 400):
+            self.assertEqual(sum(r["min"] <= roll <= r["max"] for r in rows), 1, roll)
+
+    def test_failed_fear_test_rolls_the_shock_table(self):
+        log = ""
+        for seed in range(1, 12):
+            log = run_fight(["--python", "genestealer-40k", "imperial-guardsman-40k", "--seed", str(seed)])
+            if "Shock Table" in log:
+                break
+        self.assertIn("tests WP (fear)", log)
+        self.assertRegex(log, r"rolls \d+ on the Shock Table: ")
+
+    def test_a_creature_without_characteristics_saves(self):
+        log = run_fight(["--python", "genestealer-40k", "owlbear", "--seed", "1", "--gap", "60"])
+        self.assertIn("takes the WP (fear) test as its will save", log)
+
+    def test_shock_rows_follow_the_book(self):
+        import abilities
+        rows = {r["min"]: r for r in abilities.shock_table()}
+        # 81-100: prevented from fleeing, Half Actions only at -20.
+        self.assertEqual((rows[81]["half_actions"], rows[81]["penalty"]["value"]), ("snap", -20))
+        self.assertNotIn("no_actions", rows[81])
+
+    def test_snapping_out_acts_that_turn(self):
+        import re
+        for seed in range(1, 40):
+            log = run_fight(["--python", "bloodthirster-40k", "imperial-guardsman-40k", "--seed", str(seed),
+                             "--gap", "30"])
+            m = re.search(r"Round (\d+), Imperial Guardsman: Imperial Guardsman tests WP \(snap_out\)[^\n]*succeeds\n"
+                          r"((?:Round \1, Imperial Guardsman: [^\n]*\n)*)", log)
+            if m:
+                self.assertRegex(m[2], r"uses |moves ")
+                return
+        self.fail("no snap-out passed in 39 seeds")
+
+    def test_a_wild_attacker_strikes_its_own_side(self):
+        log = run_fight(["--python", "imperial-guardsman-40k", "imperial-guardsman-40k", "vs",
+                         "bloodthirster-40k", "--seed", "4", "--gap", "60"])
+        self.assertIn("attacks the nearest creature of either side", log)
+        self.assertRegex(log, r"Imperial Guardsman 2 → Imperial Guardsman: attack|"
+                              r"Imperial Guardsman → Imperial Guardsman 2: attack")
+
+    def test_battle_brother_takes_a_penalty_not_a_test(self):
+        self.assertIs(self.card("watch-captain-andar-scarion-40k")["battle_brother"], True)
+        log = run_fight(["--python", "watch-captain-andar-scarion-40k", "genestealer-40k", "--seed", "1"])
+        self.assertIn("Watch Captain Andar Scarion faces Fear 2: -20 on Willpower tests", log)
+        self.assertNotIn("Scarion tests WP (fear)", log)
+
+
+class Daemonic(unittest.TestCase):
+    """Daemonic: the added Toughness Bonus from each line's form, immunity to
+    poison and disease, and force/holy weapons marked to ignore it."""
+
+    def card(self, name):
+        return c.creature_card(c.blocks()[c.creature_names()[name]])[0]
+
+    def by_book(self, book, name):
+        b = c.blocks()
+        entry = next(e for e in b.values() if e["book"] == book and e["name"] == name)
+        return c.creature_card(entry)[0]
+
+    def test_bare_daemonic_doubles_the_toughness_bonus(self):
+        # Mark of the Xenos prints the Lord of Change's T 65 as '(12)'.
+        card = self.by_book("Deathwatch: Mark of the Xenos", "Lord Of Change")
+        self.assertEqual(card["daemonic_toughness"]["bonus"], 6)
+
+    def test_daemonic_stacks_on_unnatural_toughness(self):
+        # Unnatural Toughness (x2) and Daemonic: x3 (DW core Unnatural
+        # Characteristic stacking), TB 4 + 4 + 4.
+        card = self.by_book("Deathwatch: Mark of the Xenos", "Possessed Chaos Marine")
+        self.assertEqual(card["unnatural_toughness"]["bonus"], 4)
+        self.assertEqual(card["daemonic_toughness"]["bonus"], 4)
+
+    def test_printed_daemonic_tb_and_only_war_rank(self):
+        self.assertEqual(self.by_book("Deathwatch: Mark of the Xenos", "Bloodletter")
+                         ["daemonic_toughness"]["bonus"], 4)                  # Daemonic (TB 8), T 45
+        self.assertEqual(self.by_book("Only War: Enemies of the Imperium", "Reaver")
+                         ["daemonic_toughness"]["bonus"], 2)                  # Daemonic (2)
+
+    def test_force_weapon_ignores_daemonic_toughness(self):
+        knight = self.card("grey-knight-space-marine-40k")
+        sword = next(v for k, v in knight["abilities"].items() if k.startswith("Nemesis Force Sword"))
+        self.assertIs(sword["effects"][0]["daemonic_bane"], True)
+        log = ""
+        for seed in range(2, 10):
+            log = run_fight(["--python", "grey-knight-space-marine-40k", "bloodletter-40k", "--seed", str(seed)])
+            if "Daemonic toughness" in log:
+                break
+        self.assertIn("ignores 4 Daemonic toughness", log)
+
+    def test_fear_five_counts(self):
+        import abilities
+        self.assertEqual(self.card("hierophant-40k")["fear"], 5)
+        # The Jericho Reach: the Hierophant imposes -50.
+        self.assertEqual([abilities.fear_modifier(n) for n in range(1, 6)], [0, -10, -20, -30, -50])
+
+    def test_daemonic_on_unnatural_toughness_by_line(self):
+        # Dark Heresy doubles the whole TB; a printed Daemonic (TB 12) with
+        # Unnatural Toughness (x2) is the Daemonic doubling of TB 6.
+        rakasya = self.by_book("Dark Heresy: Disciples of the Dark Gods", "Rakasya")
+        self.assertEqual(rakasya["daemonic_toughness"]["bonus"], 12)
+        thirster = self.by_book("Deathwatch: Mark of the Xenos", "Bloodthirster")
+        self.assertEqual(thirster["daemonic_toughness"]["bonus"], 6)
+        self.assertNotIn("unnatural_toughness", thirster)
+
+    def test_repaired_blocks_carry_their_traits(self):
+        # Dark Heresy core daemons: the Traits line is in the repaired text.
+        card = self.by_book("Dark Heresy: Core Rulebook", "Bloodletters")
+        self.assertEqual(card["fear"], 3)
+        self.assertEqual(card["daemonic_toughness"]["bonus"], 4)
+
+    def test_immune_to_poison_and_disease(self):
+        card = self.by_book("Deathwatch: Mark of the Xenos", "Bloodletter")
+        self.assertTrue({"poison", "disease"} <= set(card["effect_immunities"]))
 
 
 def run_fight(args):

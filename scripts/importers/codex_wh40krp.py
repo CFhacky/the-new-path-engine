@@ -203,6 +203,10 @@ QUALITY_GAPS = {
 }
 
 
+# Weapon qualities that ignore the Daemonic trait's Toughness Bonus.
+DAEMON_BANE = {"force", "holy", "sanctified"}
+
+
 @lru_cache(maxsize=1)
 def weapon_index():
     data = json.loads(WEAPON_INDEX.read_text(encoding="utf8"))
@@ -401,6 +405,57 @@ def _chance(stats, key, unnatural=None):
     return stats["characteristics"].get(key)
 
 
+def daemonic_tb(entry, derived_tb, total_tb):
+    """(bonus, base TB, owns the bracket): the Toughness Bonus the Daemonic
+    trait adds, outside Black Crusade (which reads its own '+X' rank,
+    statblock daemonic_rank), or None.
+
+    Dark Heresy, Rogue Trader and Deathwatch double the TB (DW core trait
+    chapter 13518-13529; Mark of the Xenos Lord of Change: T 65 printed
+    '(12)'). A block printing 'Daemonic (TB N)' or a Total TB states the
+    figure, and the bonus is what it adds to the TB from Toughness and
+    Unnatural Toughness. Stacked on Unnatural Toughness a bare Daemonic adds
+    one more step of the multiplier in Deathwatch (DW core 14031-14036,
+    13524-13525: x2 becomes x3) and doubles the whole TB in Dark Heresy and
+    Rogue Trader. Only War's Daemonic (X) adds X (OW core 33884-33887).
+
+    A bracket printed under T belongs to the Daemonic trait (it "owns" it:
+    no Unnatural Toughness record) when the block has no Unnatural Toughness
+    trait (Possessed Chaos Marine: T 45 '(8)'), and when a printed
+    'Daemonic (TB N)' adds nothing over the Unnatural Toughness reading
+    (DW Bloodthirster: T 65, Unnatural Toughness (x2), Daemonic (TB 12)):
+    the printed figure is then the Daemonic doubling of the Toughness."""
+    book = entry.get("book") or ""
+    if book.startswith("Black Crusade"):
+        return None, derived_tb, False
+    traits = entry["stats"].get("traits") or []
+    plain = entry["stats"]["characteristics"]["t"] // 10
+    has_unnatural = any(fold(t).startswith("unnatural toughness") for t in traits)
+    if not has_unnatural:
+        derived_tb = plain
+    for t in traits:
+        m = re.match(r"\s*Daemonic\b(?!\s*Presence)\s*(?:\((.*?)\))?", t, re.I)
+        if not m:
+            continue
+        inside = (m[1] or "").strip()
+        printed = re.fullmatch(r"TB\s*(\d+)", inside, re.I)
+        if printed:
+            n = int(printed[1])
+            if n > derived_tb:
+                return n - derived_tb, derived_tb, not has_unnatural
+            if n > plain:
+                return n - plain, plain, True
+            return None, derived_tb, False
+        if book.startswith("Only War") and inside.lstrip("+").isdigit():
+            return int(inside.lstrip("+")), derived_tb, not has_unnatural
+        if total_tb is not None and total_tb > derived_tb:
+            return total_tb - derived_tb, derived_tb, not has_unnatural
+        if book.startswith("Deathwatch"):
+            return plain, derived_tb, not has_unnatural
+        return derived_tb, derived_tb, not has_unnatural
+    return None, derived_tb, False
+
+
 def creature_card(entry):
     """(card, omitted) for one parsed stat block. Raises Unsupported."""
     s = entry["stats"]
@@ -416,8 +471,9 @@ def creature_card(entry):
     trait = s["unnatural"].get("t")
     derived_tb = statblock.bonus(ch["t"], tuple(trait) if trait else None)
     tb = s.get("total_tb")
+    daemonic_bonus, base_tb, daemonic_bracket = daemonic_tb(entry, derived_tb, tb)
     if tb is None:
-        tb = derived_tb
+        tb = base_tb + daemonic_bonus if daemonic_bonus else derived_tb
     agb = statblock.bonus(ch.get("ag") or 0,
                           tuple(s["unnatural"]["ag"]) if s["unnatural"].get("ag") else None)
     ap = s.get("armour")
@@ -523,6 +579,11 @@ def creature_card(entry):
             # A wielded weapon: a lost or useless weapon arm (40K CRITICAL
             # DAMAGE) leaves only the off hand.
             effect["requires_limb"] = "Arm/Weapon Hand"
+        if DAEMON_BANE & set(qualities):
+            # Force, Holy and Sanctified weapons ignore the Daemonic trait's
+            # added Toughness Bonus (DW core 13526-13528; abilities
+            # daemonic_bane).
+            effect["daemonic_bane"] = True
         if "toxic" in qualities:
             effect["toxic"] = dict(per_point=-5, scale=idioms.DAMAGE_SCALE,
                                    value=idioms.damage(1, 10, 0)[0])
@@ -538,7 +599,8 @@ def creature_card(entry):
                 stated.append(f"{label}: {DUEL_QUALITIES[q]}")
                 continue
             if q not in NO_ENGINE_EFFECT and q not in APPLIED_QUALITIES and q not in CARD_QUALITIES:
-                omitted.append(f"{label}: {q} not applied")
+                bane = " beyond ignoring Daemonic toughness" if q in DAEMON_BANE else ""
+                omitted.append(f"{label}: {q} not applied{bane}")
         while label in abilities:
             label += " (again)"
         abilities[label] = dict(time="main", effects=[effect])
@@ -659,13 +721,16 @@ def creature_card(entry):
     # armour stays as DR); a characteristic the block lacks gives no score.
     idioms._tables().d20(card, card["attributes"])
     unnatural = derived_tb - ch["t"] // 10
-    if trait and unnatural > 0 and tb >= derived_tb:
+    if trait and unnatural > 0 and tb >= derived_tb and not (
+            daemonic_bonus and daemonic_bracket):
         card["unnatural_toughness"] = {
             "bonus": unnatural,
             "source": card["source"],
         }
     daemonic = s.get("daemonic_rank", 0)
-    if daemonic > 0:
+    if daemonic_bonus:
+        card["daemonic_toughness"] = {"bonus": daemonic_bonus, "source": card["source"]}
+    elif daemonic > 0:
         if daemonic <= tb - derived_tb:
             card["daemonic_toughness"] = {"bonus": daemonic, "source": card["source"]}
         else:
@@ -679,6 +744,11 @@ def creature_card(entry):
             card["armour"] = {"points": card["armour"]["points"]["body"]}
     card_talents(card, entry, ch)
     card_traits(card, entry)
+    if any(t.startswith("space marine implants") for t in traits) or any(
+            fold(t).startswith("and they shall know no fear") for t in s.get("talents") or []):
+        # A Battle-Brother: Fear only costs -10 per degree on Willpower Tests
+        # (DEATHWATCH core p. 277, abilities.Turn.fear_upkeep).
+        card["battle_brother"] = True
     # The printed melee damage holds the Strength Bonus (ranged does not), on
     # the card's x2 damage scale: a Strength change moves it (abilities
     # characteristic_damage).
@@ -841,6 +911,9 @@ TRAIT_ALIAS = {"dark sight": "Dark Sight", "darksight": "Dark Sight", "flier": "
 # (DH core 41314-41320), Regeneration 1 (BC core 21353-21357), Brutal Charge
 # the books' fixed 3 (DW core 13498-13502).
 TRAIT_DEFAULT = {"Unnatural Senses": 15, "Regeneration": 1, "Brutal Charge": 3}
+# Fear's degrees by name (DEATHWATCH core Table 9-6).
+FEAR_DEGREE = {"disturbing": 1, "frightening": 2, "horrifying": 3, "terrifying": 4,
+               "paralyzing": 5}
 # Traits the card already carries from the stat block (creature_card).
 CARD_TRAITS = {"unnatural strength", "unnatural toughness", "unnatural agility", "natural armour"}
 
@@ -851,6 +924,8 @@ def trait_number(choice):
     text = fold(choice)
     if text in translate.SIZE_NUMBER:
         return translate.SIZE_NUMBER[text]
+    if text in FEAR_DEGREE:
+        return FEAR_DEGREE[text]
     dice = re.fullmatch(r"(\d*)d(\d+)(?:\+(\d+))?", choice.lower().replace(" ", ""))
     if dice:
         count = int(dice[1] or 1)
@@ -892,7 +967,10 @@ def card_traits(card, entry):
     for trait in traits:
         name, _, choice = trait.partition("(")
         name, choice = name.strip().rstrip(".:"), choice.rstrip(") ").strip()
-        name = re.sub(r"\s+\d+$", "", name)
+        number = re.search(r"\s+(\d+)$", name)
+        if number:
+            # "Fear 3 (Horrifying)": the number printed after the name.
+            name, choice = name[: number.start()], number[1]
         if name.lower().startswith("size:"):
             name, choice = "Size", name[5:].strip()
         key = fold(name)
@@ -942,7 +1020,7 @@ def card_traits(card, entry):
         else:
             rule, _ = compile_entry("wh40krp_trait", name, book, **params)
             card["abilities"][label] = rule
-        card["omitted"] += list(row.get("omitted", []))
+        card["omitted"] += [x for x in row.get("omitted", []) if x not in card["omitted"]]
     if left:
         card["omitted"].append("traits not applied: " + ", ".join(left))
 

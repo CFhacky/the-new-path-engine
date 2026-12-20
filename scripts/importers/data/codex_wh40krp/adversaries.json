@@ -6723,8 +6723,17 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Cold Hearted",
+    "Double Team",
+    "Frenzy",
+    "Jaded",
+    "Swift Attack",
+    "Unarmed Warrior"
+   ],
+   "traits": [
+    "Unnatural Toughness (2)"
+   ]
   },
   "repair": {
    "sha256": "d65911a5b76588572c51ba2953634ab13e80a04d6d7ac40fa1fa94d8d09cea66",
@@ -6785,7 +6794,25 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Exotic Weapon Training (Any)",
+    "Resistance (Poisons). NPC Weapon Training",
+    "Weapon Damage",
+    "and Infamy In the cases of all NPC profiles",
+    "the GM should assume that they are proficient in any weapon they are equipped with and",
+    "in general",
+    "any weapon an adversary possesses is one he’s prepared to use. In addition",
+    "all NPC weapon profiles have any damage bonuses from Talents",
+    "Strength Bonus",
+    "cybernetics",
+    "or other augmentations included. Certain dangerous and powerful NPCs possess Infamy",
+    "representing their particularly potent abilities and dread reputations. An NPC with Infamy has Infamy Points equal to his Infamy Bonus",
+    "and may be used as if they were Infamy Points at CP Level 2 (21-60 Corruption Points). 8 Acedian Cloister Invidian Cloister During the schism that split the Six Limbs",
+    "the most The agents of the Invidian Cloister truly embody the lissome of Slaanesh’s followers formed the Acedian Cloister. ambitious aspects of their spiteful mistress",
+    "Lady Drusilla. As Surrendering themselves to the endless sensations of the one of the weaker Cloisters",
+    "Invidians obsess over revenge Warp",
+    "these slothful operatives delight in the deadly thrill against perceived wrongs in order to restore their proper of summoning all manner of lesser Daemons to do their position above the other cloisters"
+   ],
    "traits": []
   },
   "repair": {
@@ -6965,7 +6992,15 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Catfall",
+    "Combat Master",
+    "Furious Assault",
+    "Lightning Reflexes",
+    "Mimic",
+    "Psy-Rating (3)",
+    "Two Weapon Wielder"
+   ],
    "traits": []
   },
   "repair": {
@@ -7039,8 +7074,16 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Disarm",
+    "Jaded",
+    "Quick Draw",
+    "Two-Weapon Wielder (Melee & Ranged)",
+    "Unremarkable"
+   ],
+   "traits": [
+    "None"
+   ]
   },
   "repair": {
    "sha256": "54a4cad82b6870aa832958c50b89f1bde94b09ec6d2a0c1066d4a88f3ab19355",
@@ -7408,8 +7451,36 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Ambidextrous",
+    "Blademaster",
+    "Blind Fighting",
+    "Combat Master",
+    "Counter Attack",
+    "Disarm",
+    "Hard Target",
+    "Heightened Senses (All)",
+    "Infused Knowledge",
+    "Leap Up",
+    "Lightning Reflexes",
+    "Master Chirurgeon",
+    "Orthoproxy",
+    "Psy Rating (6)",
+    "Quick Draw",
+    "Radiant Presence",
+    "Resistance (Psychic Techniques)",
+    "Sprint",
+    "Step Aside",
+    "Strong Minded",
+    "Two-Weapon Wielder (Ballistic and Melee)",
+    "Unarmed Warrior",
+    "Warp Conduit",
+    "Warp Sense",
+    "Whirlwind of Death"
+   ],
+   "traits": [
+    "Psyker"
+   ]
   },
   "repair": {
    "sha256": "0b12c277347b40342246711ec47c52ec5b96fa3445e93293feacf8fab1ecce66",
@@ -7473,8 +7544,23 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Air of Authority",
+    "Berserk Charge",
+    "Cold Hearted",
+    "Demagogue",
+    "Disturbing Voice",
+    "Frenzy",
+    "Inspire Wrath",
+    "Jaded",
+    "Peer (True Believers of Mammon)",
+    "Swift Attack",
+    "Unarmed Warrior"
+   ],
+   "traits": [
+    "Unnatural Toughness (3)",
+    "Unnatural Willpower (4)"
+   ]
   },
   "repair": {
    "sha256": "1bb103647c3f1b33dd1f73e13589c804c13cbe9e0254095b058eea21d55009a3",
@@ -7551,7 +7637,9 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Heightened Senses (All). leader named DeKaul. Seen only as a masked speaker and"
+   ],
    "traits": []
   },
   "repair": {
@@ -7914,8 +8002,32 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Ambidextrous",
+    "Berserk Charge",
+    "Combat Master",
+    "Crazed (see below)",
+    "Crushing Blow",
+    "Die Hard",
+    "Disturbing Voice",
+    "Fearless",
+    "Independent Targeting",
+    "Thunder Charge",
+    "Two-Weapon Wilder (Ballistic, Melee)",
+    "War Cry"
+   ],
+   "traits": [
+    "Ammunition Shortage (see below)",
+    "Auto-Stabilised",
+    "Dark-Sight",
+    "Fear (2)",
+    "Machine (20)",
+    "Size (6)",
+    "Sturdy",
+    "Undying",
+    "Unnatural Strength (7)",
+    "Unnatural Toughness (6)"
+   ]
   },
   "repair": {
    "sha256": "0a56abc1e191f662f15cd4e7db36d17601f94ba468448e9f2b6c243f23da27b4",
@@ -8588,7 +8700,12 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Disarm",
+    "Hip Shooting",
+    "Nerves of Steel",
+    "Takedown"
+   ],
    "traits": []
   },
   "repair": {
@@ -9617,10 +9734,36 @@
    "swift_attack": true,
    "lightning_attack": true,
    "natural_armour": false,
-   "enclosed_armour": false,
+   "enclosed_armour": true,
    "daemonic_rank": 2,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Ambidextrous",
+    "Assassin Strike",
+    "Blademaster",
+    "Counter Attack",
+    "Die Hard",
+    "Double Team",
+    "Heightened Senses (Hearing, Sight)",
+    "Hotshot Pilot",
+    "Leap Up",
+    "Lightning Attack",
+    "Lightning Reflexes",
+    "Nerves of Steel",
+    "Rapid Reaction",
+    "Raptor",
+    "Resistance (Cold, Psychic Powers)",
+    "Swift Attack",
+    "Two-Weapon Wielder (Melee)",
+    "Warpflame Strike",
+    "Whirlwind of Death"
+   ],
+   "traits": [
+    "Daemonic (2)",
+    "Fear (1)",
+    "Unnatural Agility (3)",
+    "Unnatural Strength (4)",
+    "Unnatural Toughness (4)"
+   ]
   },
   "repair": {
    "sha256": "647de335d6bc32ce37fb66610518bf50012950616afec059b86a290f91860ec0",
@@ -9781,8 +9924,31 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Ambidextrous",
+    "Catfall",
+    "Combat Master",
+    "Furious Assault",
+    "Hard Target",
+    "Jaded",
+    "Lightning Reflexes",
+    "Pity the Weak",
+    "Precise Blow",
+    "Rapid Reaction",
+    "Sprint",
+    "Sure Strike",
+    "Step Aside",
+    "Swift Attack",
+    "Takedown",
+    "Two-Weapon Wielder",
+    "Unarmed Master"
+   ],
+   "traits": [
+    "Dark Sight",
+    "Heightened Senses (Hearing, Sight)",
+    "Unnatural Agility (3). 96 Jan Sigmar Sigmarson Jacobsen (order #4815972)",
+    "Inf"
+   ]
   },
   "repair": {
    "sha256": "db0e4ef124bad3ba7606ab17381c6e72ee30226d36606cdf1bdbefc70b01630c",
@@ -15593,7 +15759,13 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Basic Weapon Training (Bolt, SP)",
+    "Disarm",
+    "Melee Weapon Training (Shock)",
+    "Pistol Training (Bolt, SP)",
+    "Takedown"
+   ],
    "traits": []
   },
   "repair": {
@@ -15674,7 +15846,17 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Meditation",
+    "Melee Weapon Training (Primitive)",
+    "Minor Psychic Power (×4)",
+    "Power Well",
+    "Psy Rating 1",
+    "Psy Rating 2",
+    "Psy Rating 3",
+    "Psychic Power (×2)",
+    "Sound Constitution (×2)"
+   ],
    "traits": []
   },
   "repair": {
@@ -15764,7 +15946,10 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Melee Weapon Training (Primitive)",
+    "Pistol Training (SP)"
+   ],
    "traits": []
   },
   "repair": {
@@ -15827,8 +16012,19 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Meditation",
+    "Melee Weapon Training (Primitive)",
+    "Minor Psychic Power",
+    "Power Well",
+    "Psy Rating 1",
+    "Psy Rating 2",
+    "Psy Rating 3"
+   ],
+   "traits": [
+    "Blind",
+    "Soul-bound"
+   ]
   },
   "repair": {
    "sha256": "73b2fb232751a54f4c69ff880be345bf6cb11160348c88f23f4bd9147dbfd0d0",
@@ -15905,8 +16101,20 @@
    "lightning_attack": false,
    "natural_armour": true,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Frenzy",
+    "Swift Attack"
+   ],
+   "traits": [
+    "Daemonic (TB 8)",
+    "Dark Sight",
+    "Daemonic Presence",
+    "Fear 3",
+    "From Beyond",
+    "Natural Armour 6",
+    "Natural Weapon (Teeth or Claws)",
+    "Warp Instability"
+   ]
   },
   "repair": {
    "sha256": "039d42e6a63585ce79d58f1c0a0f7744e208e4e97692125c8ca5d86483a8aacc",
@@ -16073,7 +16281,16 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Basic Weapon Training (SP, Las)",
+    "Melee Weapon Training (Primitive)",
+    "Pistol Training (Las, SP)",
+    "Quick Draw",
+    "Rapid Reload",
+    "Sound Constitution (×3)",
+    "Swift Attack",
+    "Takedown"
+   ],
    "traits": []
   },
   "repair": {
@@ -16168,7 +16385,14 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Basic Weapon Training (SP, Las)",
+    "Heightened Senses (Sight)",
+    "Melee Weapon Training (Primitive, Chain)",
+    "Pistol Training (Las)",
+    "Rapid Reload",
+    "Sound Constitution (×2)"
+   ],
    "traits": []
   },
   "repair": {
@@ -16285,7 +16509,9 @@
    "natural_armour": false,
    "enclosed_armour": false,
    "unarmed_only": true,
-   "talents": [],
+   "talents": [
+    "None"
+   ],
    "traits": []
   },
   "repair": {
@@ -16540,7 +16766,11 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Melee Weapon Training (Primitive)",
+    "Pistol Training (SP)",
+    "Unshakeable Faith"
+   ],
    "traits": []
   },
   "repair": {
@@ -16619,7 +16849,14 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Melee Weapon Training (Primitive)",
+    "Pistol Training (SP)",
+    "Resistance (Psychic Powers)",
+    "Strong Minded",
+    "Unshakeable Faith",
+    "Psy Rating 2"
+   ],
    "traits": []
   },
   "repair": {
@@ -16751,8 +16988,18 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "None"
+   ],
+   "traits": [
+    "Daemonic (TB 8)",
+    "Dark Sight",
+    "Daemonic Presence",
+    "Fear 3",
+    "From Beyond",
+    "Natural Weapon (Teeth or Claws)",
+    "Warp Instability"
+   ]
   },
   "repair": {
    "sha256": "378daca7a566356b4177248fee9f2059b68a2f279a98dd088d304d921ea79c0f",
@@ -16859,7 +17106,12 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Melee Weapon Training (Power, Primitive, Shock)",
+    "Pistol Training (Las, SP)",
+    "Quick Draw",
+    "Street Fighting"
+   ],
    "traits": []
   },
   "repair": {
@@ -16922,7 +17174,11 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Basic Weapon Training (SP)",
+    "Melee Weapon Training (Primitive)",
+    "Pistol Training (Las, SP)"
+   ],
    "traits": []
   },
   "repair": {
@@ -17001,7 +17257,13 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Basic Weapon Training (SP)",
+    "Disarm",
+    "Melee Weapon Training (Primitive)",
+    "Pistol Training (SP)",
+    "Takedown"
+   ],
    "traits": []
   },
   "repair": {
@@ -17129,7 +17391,13 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Light Sleeper",
+    "Meditation",
+    "Melee Weapon Training (Primitive)",
+    "Paranoid",
+    "Sound Constitution"
+   ],
    "traits": []
   },
   "repair": {
@@ -17233,7 +17501,12 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Frenzy",
+    "Melee Weapon Training (Primitive)",
+    "Pistol Training (SP)",
+    "Unshakeable Faith"
+   ],
    "traits": []
   },
   "repair": {
@@ -17296,8 +17569,19 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Furious Assault"
+   ],
+   "traits": [
+    "Daemonic (TB 8)",
+    "Dark Sight",
+    "Daemonic Presence",
+    "Fear 3",
+    "Flyer 8",
+    "From Beyond",
+    "Natural Weapon (Teeth or Claws)",
+    "Warp Instability"
+   ]
   },
   "repair": {
    "sha256": "18c1079c0f7a1746ebc73566ceb0ac00ffa4ece94192a5f230296364d89499c4",
@@ -17358,7 +17642,9 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "None"
+   ],
    "traits": []
   },
   "repair": {
@@ -17434,8 +17720,18 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Basic Weapon Training (SP)",
+    "Heightened Senses (Vision)",
+    "Melee Weapon Training (Primitive)"
+   ],
+   "traits": [
+    "Armour Plating",
+    "Auto- stabilised",
+    "Dark Sight",
+    "Machine (4)",
+    "Natural Weapon (Fist)"
+   ]
   },
   "repair": {
    "sha256": "49f63dfdf5f84ea5ddb9db7db13c5106831cdd15016feafb36429ddad555bddd",
@@ -17512,7 +17808,12 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Basic Weapon Training (SP)",
+    "Iron Jaw",
+    "Melee Weapon Training (Chain, Primitive)",
+    "Pistol Training (Las, SP)"
+   ],
    "traits": []
   },
   "repair": {
@@ -17577,8 +17878,18 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "None"
+   ],
+   "traits": [
+    "Daemonic (TB 8)",
+    "Dark Sight",
+    "Fear 4",
+    "Flyer 1",
+    "From Beyond",
+    "Natural Weapon (Claws or Fangs)",
+    "Unnatural Strength (×2)"
+   ]
   },
   "repair": {
    "sha256": "6121d51749aca55c1b9d44a0c842f6b0c59301486340b7d07e646d602bc73d1a",
@@ -17768,8 +18079,18 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "None"
+   ],
+   "traits": [
+    "Daemonic (TB 8)",
+    "Dark Sight",
+    "Daemonic Presence",
+    "Fear 3",
+    "From Beyond",
+    "Natural Weapon (Teeth or Claws)",
+    "Warp Instability"
+   ]
   },
   "repair": {
    "sha256": "bb4eb0908bbe44126f22ae8839e9c0f7d51554dcc59f82e82aef318f77b6a08f",
@@ -17835,7 +18156,9 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Pistol Training (Las)"
+   ],
    "traits": []
   },
   "repair": {
@@ -18155,7 +18478,10 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Air of Authority",
+    "Master Orator"
+   ],
    "traits": []
   },
   "repair": {
@@ -18303,8 +18629,12 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Basic Weapon Training (Primitive)"
+   ],
+   "traits": [
+    "Mutation (any one; 50% chance to have 1d5–1 additional)"
+   ]
   },
   "repair": {
    "sha256": "b7805b0f6b80a8d9f31e99ef8de1f5a91d4aa7c2f00bb6d46bae6665961724d6",
@@ -18380,8 +18710,13 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Basic Weapon Training (Primitive)",
+    "Pistol Training (SP)"
+   ],
+   "traits": [
+    "Mutation (any one; 75% chance to have 1d5 additional)"
+   ]
   },
   "repair": {
    "sha256": "acc893bc6a310288b1f2b33b74186208cc5681b48932aa696b85e10ccf402146",
@@ -18458,8 +18793,20 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "None"
+   ],
+   "traits": [
+    "Daemonic (TB 10)",
+    "Dark Sight",
+    "Daemonic Presence",
+    "Fear 3",
+    "From Beyond",
+    "Infected Wounds‡",
+    "Natural Weapon (Teeth or Claws)",
+    "Vomit¥",
+    "Warp Instability"
+   ]
   },
   "repair": {
    "sha256": "2e808b4b7ae779388c83ad70acd7eaba1c643027dcfafa0260094ec02b2e79b3",
@@ -18520,7 +18867,9 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "None"
+   ],
    "traits": []
   },
   "repair": {
@@ -18597,7 +18946,11 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Basic Weapon Training (SP)",
+    "Melee Weapon Training (Primitive)",
+    "Pistol Training (Las, SP)"
+   ],
    "traits": []
   },
   "repair": {
@@ -18663,8 +19016,14 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "None"
+   ],
+   "traits": [
+    "Machine (4)",
+    "Natural Weapon (tools)",
+    "Unnatural Strength (×2)"
+   ]
   },
   "repair": {
    "sha256": "b76187db3253289f3e3a1fcc4c1028c927f9b4a049f21d2c6ab439bd4ecd1602",
@@ -18814,7 +19173,11 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Basic Weapon Training (SP)",
+    "Melee Weapon Training (Primitive)",
+    "Pistol Training (Las, SP)"
+   ],
    "traits": []
   },
   "repair": {
@@ -18876,7 +19239,9 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "None"
+   ],
    "traits": []
   },
   "repair": {
@@ -18938,8 +19303,13 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "None"
+   ],
+   "traits": [
+    "Machine 4",
+    "Natural Weapon (Fist)"
+   ]
   },
   "repair": {
    "sha256": "007dde6c535b1f635326f51c9817fb8380cc83235afb4fbbb793c0bb99bf0fc2",
@@ -19010,7 +19380,13 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Basic Weapon Training (SP)",
+    "Melee Weapon Training (Basic, Primitive)",
+    "Pistol Training (Las, SP)",
+    "Rapid Reaction",
+    "Sprint"
+   ],
    "traits": []
   },
   "repair": {
@@ -19172,7 +19548,10 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Melee Weapon Training (Primitive)",
+    "some also have Basic Weapon Training (SP)"
+   ],
    "traits": []
   },
   "repair": {
@@ -19248,7 +19627,17 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Binary Chatter",
+    "Chem Geld",
+    "Electrical Succour",
+    "Energy Cache",
+    "Gun Blessing",
+    "Luminen Charge",
+    "Meditation",
+    "Melee Weapon Training (Chain, Power, Primitive)",
+    "Pistol Training (Bolt, Las, Plasma, SP)"
+   ],
    "traits": []
   },
   "repair": {
@@ -19313,8 +19702,22 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Hard Target",
+    "Lightning Reflexes",
+    "Sprint",
+    "Swift Attack"
+   ],
+   "traits": [
+    "Daemonic (TB 10)",
+    "Daemonic Presence",
+    "Dark Sight",
+    "Fear 2‡",
+    "From Beyond",
+    "Natural Weapon (Distended Hands)",
+    "Unnatural Strength (×2)",
+    "Regeneration"
+   ]
   },
   "repair": {
    "sha256": "09c85181112cea2e22dc87dd087dc14a6a4db8fbfee741b93ed9951a870f924f",
@@ -19438,7 +19841,20 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Basic Weapon Training (Las, Primitive, SP)",
+    "Blind Fighting",
+    "Iron Jaw",
+    "Melee Weapon Training (Primitive)",
+    "Pistol Training (Las, Primitive, SP)",
+    "Quick Draw",
+    "Sound Constitution (×4)",
+    "Swift Attack",
+    "Thrown Weapon Training (Primitive)",
+    "True Grit",
+    "Two-Weapon Wielder (Ballistic)",
+    "Two-Weapon Wielder (Melee)"
+   ],
    "traits": []
   },
   "repair": {
@@ -29134,8 +29550,18 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Double Team",
+    "Fearless"
+   ],
+   "traits": [
+    "Armour Plated",
+    "Brutal Charge",
+    "Enhanced Senses (Smell)",
+    "Machine (4)",
+    "Quadruped",
+    "Size (Scrawny)"
+   ]
   },
   "repair": {
    "sha256": "c4fe8f35780187fe2bfe7dff676a513f84f369d30e1d2f5e906b68a6e5ba2eb4",
@@ -29210,8 +29636,15 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Blind-Fighting",
+    "Hatred (Humans)",
+    "Melee Weapon Training (Primitive)",
+    "Resistance (Cold, Toxins)"
+   ],
+   "traits": [
+    "1d5-2 Minor Mutations (see page 334 of Dark Heresy)"
+   ]
   },
   "repair": {
    "sha256": "84bf9c0320a04f087bee5fa94fcdd1b0439538f2dc10f964f096b0346ae635c4",
@@ -29341,8 +29774,14 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Talented (one programmed Skill)"
+   ],
+   "traits": [
+    "Dark Sight",
+    "Machine (4)",
+    "Natural Weapon (fist)"
+   ]
   },
   "repair": {
    "sha256": "34fde97a38ef1134a22c00034a0d125af693fe3a8332a0417f3bcb5ae60408f6",
@@ -29405,8 +29844,17 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Fearless"
+   ],
+   "traits": [
+    "Commands",
+    "Dark Sight",
+    "Flier 6",
+    "Machine (1)",
+    "Programmed Instinct",
+    "Size (Puny)"
+   ]
   },
   "repair": {
    "sha256": "064edf3239975f0da4d25a3615868edbc9148fd717add50a7909039ead9fc87d",
@@ -29478,8 +29926,22 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Two-Weapon Wielder (ranged)",
+    "plus any Weapon Training appropriate to its armament"
+   ],
+   "traits": [
+    "Armour Plated",
+    "Auto-Stabilised",
+    "Darksight",
+    "Fear 1",
+    "Machine (5)",
+    "Natural Weapon (servo-fist)",
+    "Size (Hulking)",
+    "Sturdy",
+    "Unnatural Strength (×2)",
+    "Unnatural Toughness (×2)"
+   ]
   },
   "repair": {
    "sha256": "03be1f214a0215b2ac5abdfc6a0e1500337ecbce418b04968a56778a0ad7fef4",
@@ -39989,9 +40451,26 @@
    "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false,
-   "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "enclosed_armour": true,
+   "talents": [
+    "Die Hard",
+    "Fearless",
+    "Hatred (Loyalist Space Marines)",
+    "Heightened Senses (Hearing, Sight, Smell)",
+    "Jaded",
+    "Quick Draw",
+    "Rapid Reload",
+    "Swift Attack",
+    "True Grit"
+   ],
+   "traits": [
+    "Auto-Stabilised or Fear (1)",
+    "Dark Sight",
+    "Size (Hulking)",
+    "Sturdy",
+    "Unnatural Strength (4)",
+    "Unnatural Toughness (4)"
+   ]
   },
   "repair": {
    "sha256": "8f37138ce00dc1a9a7b1cfdfd0c071b8afdae5dc1aebd0ab936d6876cdeec2f5",
@@ -40136,8 +40615,26 @@
    "lightning_attack": true,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Die Hard",
+    "Heightened Senses (Hearing, Sight, Smell)",
+    "Lightning Attack",
+    "Never Die",
+    "Swift Attack",
+    "Touched by the Fates (2)",
+    "True Grit"
+   ],
+   "traits": [
+    "Brutal Charge (3)",
+    "Daemonic (6)",
+    "Fear (4)",
+    "Flyer (9)",
+    "From Beyond",
+    "Size (5 or 6)",
+    "Stuff of Nightmares",
+    "Unnatural Strength (6)",
+    "Vile Ascension"
+   ]
   },
   "repair": {
    "sha256": "dbd1983bdbe4161e67c8fa838b2ec3ea132945cba407d79eeeb75e109f52efc4",
@@ -40244,9 +40741,35 @@
    "swift_attack": true,
    "lightning_attack": true,
    "natural_armour": false,
-   "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "enclosed_armour": true,
+   "talents": [
+    "Air of Authority",
+    "Dark Intercession",
+    "Ambidextrous",
+    "Demagogue",
+    "Die Hard",
+    "Fearless",
+    "Hatred (Loyalist Space Marines)",
+    "Heightened Senses (Hearing, Sight, Smell)",
+    "Into the Jaws of Hell",
+    "Iron Discipline",
+    "Jaded",
+    "Lightning Attack",
+    "Master Orator",
+    "Quick Draw",
+    "Rapid Reload",
+    "Two-Weapon Wielder (Ballistic, Melee)",
+    "Swift Attack",
+    "True Grit"
+   ],
+   "traits": [
+    "Dark Sight",
+    "Fear (2)",
+    "Size (Hulking)",
+    "Touched by the Fates (3)",
+    "Unnatural Strength (5)",
+    "Unnatural Toughness (5)"
+   ]
   },
   "repair": {
    "sha256": "c54aa6d6decea62976ccc01ae3d72efefc069d8aac4a05ebcd44c0c8364f7156",
@@ -40362,8 +40885,16 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Air of Authority",
+    "For Duke and Dominate!",
+    "Nerves of Steel",
+    "Swift Attack",
+    "Two-Weapon Wielder (Melee, Ranged)"
+   ],
+   "traits": [
+    "Touched by the Fates (1)"
+   ]
   },
   "repair": {
    "sha256": "bbf75e54df5fcda13f6c6e06500ac158b38b48b5e2cdacb223ac26a0e62b7438",
@@ -40444,8 +40975,25 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Berserk Charge",
+    "Crushing Blow",
+    "Hardy",
+    "True Grit"
+   ],
+   "traits": [
+    "Bestial",
+    "Brutal Charge (10)",
+    "Crushing Blow",
+    "Deadly Natural Weapons",
+    "Fear (3)",
+    "Natural Weapons",
+    "Quadruped",
+    "Size (10)",
+    "Stampede",
+    "Unnatural Strength (19)",
+    "Unnatural Toughness (11)"
+   ]
   },
   "repair": {
    "sha256": "258dc9bfb935cdbc8504202c11288a2e661c237f1181ad54cd4797751d600228",
@@ -40513,8 +41061,23 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Frenzy",
+    "Thunder Charge"
+   ],
+   "traits": [
+    "Bestial (without its rider or handler, a single Kroot Mercenary or Shaper)",
+    "Brutal Charge (6)",
+    "Deadly Natural Weapons (Beak)",
+    "Eater of the Dead",
+    "Hyperactive Nymune Organ",
+    "Natural Weapons (Beak)",
+    "Size (7)",
+    "Unnatural Strength (4)",
+    "Unnatural Toughness (3)",
+    "Warbeast",
+    "Weapons Platform"
+   ]
   },
   "repair": {
    "sha256": "848bf11b6d1eafbd6d5e014ce8b89bef50e70d3907962345d2997c22d9e55517",
@@ -40613,8 +41176,35 @@
    "lightning_attack": false,
    "natural_armour": true,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Ambidextrous",
+    "Blind Fighting",
+    "Cold Hearted",
+    "Combat Master",
+    "Die Hard",
+    "Deadeye Shot",
+    "Disturbing Voice",
+    "Heightened Senses (All)",
+    "Jaded",
+    "Leap Up",
+    "Light Sleeper",
+    "Lightning Reflexes",
+    "Paranoia",
+    "Precise Blow",
+    "Rapid Reaction",
+    "Resistance (Poisons)",
+    "Sharpshooter",
+    "Step Aside",
+    "Sure Strike",
+    "Swift Attack",
+    "Two-Weapon Wielder (Melee, Ranged)"
+   ],
+   "traits": [
+    "Dark Sight",
+    "Natural Armour (3)",
+    "Unnatural Agility (3)",
+    "Unnatural Toughness (3)"
+   ]
   },
   "repair": {
    "sha256": "70054e2499d72efe24630cb8c1763975b36df3349f8fd898d48e38e66ab49f28",
@@ -41006,8 +41596,30 @@
    "lightning_attack": true,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Ambidextrous",
+    "Cold Hearted",
+    "Combat Master",
+    "Disturbing Voice",
+    "Hard Target",
+    "Heightened Senses (Hearing, Sight)",
+    "Jaded",
+    "Leap Up",
+    "Light Sleeper",
+    "Lightning Attack",
+    "Lightning Reflexes",
+    "Nerves of Steel",
+    "Paranoia",
+    "Precise Blow",
+    "Rapid Reaction",
+    "Sure Strike",
+    "Swift Attack",
+    "Two-Weapon Wielder (Melee)"
+   ],
+   "traits": [
+    "Dark Sight",
+    "Unnatural Agility (3)"
+   ]
   },
   "repair": {
    "sha256": "ca0bf88622aa93075bc6e0b3a7922b0f7c52b6639963f53fc3dfac451f1a627d",
@@ -41186,8 +41798,22 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Combat Master",
+    "Deadeye Shot",
+    "Disarm",
+    "Hard Target",
+    "Leap Up",
+    "Light Sleeper",
+    "Lightning Reflexes",
+    "Resistance (Fear)",
+    "Sure Strike",
+    "Swift Attack"
+   ],
+   "traits": [
+    "Dark Sight",
+    "Unnatural Agility (3)"
+   ]
   },
   "repair": {
    "sha256": "de6331e144ad8b7821e534efcc19eaa1de20554cc02470aeea36d5124b926c32",
@@ -41616,8 +42242,30 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Furious Assault",
+    "Leap Up",
+    "Resistance (Fear). Some are broad",
+    "muscular",
+    "and highly aggressive",
+    "while others"
+   ],
+   "traits": [
+    "Auto-Stabilised",
+    "Bestial (without its rider or handler, are tall, swift, and lean, capable of tremendous bursts of speed. a single Kroot Mercenary or Shaper)",
+    "Brutal Charge",
+    "Deadly Natural Weapons",
+    "Natural Weapons (Beak, Fists)",
+    "Quadruped",
+    "them as supremely successful predators",
+    "and having a Knarloc Size (5)",
+    "Sturdy",
+    "Unnatural Strength (3)",
+    "Unnatural Toughness mount is a sign of great status among the Kindreds. Knarlocs (2)",
+    "Warbeast",
+    "Weapons Platform. are most often used for scouting and hunting",
+    "as the large"
+   ]
   },
   "repair": {
    "sha256": "f1cbde72909f21926ae173b526c569dea7322ab283e045b7d0257624fbe271c2",
@@ -41797,8 +42445,29 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Assaassin Strike",
+    "Blademaster",
+    "Cold Hearted",
+    "Disturbing Voice",
+    "Fearless",
+    "Hard Target",
+    "Leap Up",
+    "Nerves of Steel",
+    "Rapid Reaction",
+    "Resistance (Cold, Heat)",
+    "Unarmed Warrior"
+   ],
+   "traits": [
+    "Dark Sight",
+    "Daemonic (2)",
+    "Frozen Flame",
+    "Nightstrider",
+    "Phase",
+    "Shadow-dweller",
+    "Unnatural Agility (3)",
+    "Unnatural Strength (2)"
+   ]
   },
   "repair": {
    "sha256": "0718fc3b42088c730657c2c60ee270a56b6c26c465516823789c0b448b007d5d",
@@ -41951,8 +42620,29 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Air of Authority",
+    "Bulging Biceps",
+    "Crushing Blow",
+    "Furious Assault",
+    "Hardy",
+    "Iron Discipline",
+    "Iron Jaw",
+    "Lightning Reflexes",
+    "Street Fighting",
+    "True Grit"
+   ],
+   "traits": [
+    "Auto-Stabilised",
+    "Brutal Charge (3)",
+    "Fear (1)",
+    "Make it Work",
+    "Mob Rule",
+    "Size (5)",
+    "Sturdy",
+    "Unnatural Strength (4)",
+    "Unnatural Toughness (5)"
+   ]
   },
   "repair": {
    "sha256": "d58cadcdf945bc075459e2871fe6ff59c79416034566a4c2a08aa65881bee86e",
@@ -42066,8 +42756,30 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Bodgin’",
+    "Bulging Biceps",
+    "Crushing Blow",
+    "Furious Assault",
+    "Hammer Blow",
+    "Hardy",
+    "Iron Jaw",
+    "Master Enginseer",
+    "Technical Knock",
+    "Street Fighting",
+    "True Grit",
+    "Weapon-Tech"
+   ],
+   "traits": [
+    "Brutal Charge (3)",
+    "Fear (1)",
+    "Make it Work",
+    "Mob Rule",
+    "Size (Hulking)",
+    "Sturdy",
+    "Unnatural Strength (4)",
+    "Unnatural Toughness (4)"
+   ]
   },
   "repair": {
    "sha256": "0c071f55c3ebcbb385491be2fff9576e64f4a2bb9052b1b7cf403c8ac9914e13",
@@ -42429,8 +43141,19 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Deadeye Shot",
+    "Lightning Reflexes",
+    "Nerves of Steel",
+    "Rapid Reload",
+    "Sidearm",
+    "Street Fighting",
+    "Takedown",
+    "Two- Weapon Wielder (Melee, Ranged)"
+   ],
+   "traits": [
+    "Touched by the Fates (1)"
+   ]
   },
   "repair": {
    "sha256": "98887c05bb1c94a1a5186949bc8c3876bc1e7b28cfbef8689d5eeb615bd7f6e7",
@@ -42520,7 +43243,15 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Deadeye Shot",
+    "Nerves of Steel",
+    "Rapid Reload",
+    "Sidearm",
+    "Street Fighting",
+    "Takedown",
+    "Two-Weapon Wielder (Melee, Ranged)"
+   ],
    "traits": []
   },
   "repair": {
@@ -42792,8 +43523,27 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Berserk Charge",
+    "Crushing Blow",
+    "Hardy",
+    "True Grit. have the following Vehicle Characteristics: Cruising Speed"
+   ],
+   "traits": [
+    "Bestial",
+    "Brutal Charge (8)",
+    "Crushing Blow",
+    "Deadly Tactical Speed",
+    "and Manoeuvrability. Instead",
+    "they use the Natural Weapons",
+    "Fear (2)",
+    "Natural Weapons",
+    "Quadruped",
+    "Size Squiggoth’s Movement Rate and Agility Characteristic to (9)",
+    "Stampede",
+    "Unnatural Strength (11)",
+    "Unnatural Toughness (7). determine speed and manoeuvrability for combat purposes"
+   ]
   },
   "repair": {
    "sha256": "3959cff39665f81aa83099b8485af1499431f345dae0f1bee3e8e3fbc3130554",
@@ -43155,7 +43905,37 @@
    "lightning_attack": true,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Ambidextrous",
+    "Assassin Strike",
+    "Berserk Charge",
+    "Blade Dancer",
+    "Catfall",
+    "Combat Master",
+    "Counter Attack",
+    "Deflect Shot",
+    "Die Hard",
+    "Disarm",
+    "Hard Target",
+    "Heightened Senses (Hearing, Sight)",
+    "Jaded",
+    "Leap Up",
+    "Light Sleeper",
+    "Lightning Attack",
+    "Lightning Reflexes",
+    "Nerves of Steel",
+    "Paranoia",
+    "Precise Blow",
+    "Preternatural Speed",
+    "Step Aside",
+    "Street Fighting",
+    "Sure Strike",
+    "Swift Attack",
+    "Two-Weapon Wielder (Melee, Ranged)",
+    "Unarmed Master",
+    "Unarmed Warrior",
+    "Whirlwind of Death"
+   ],
    "traits": [
     "Dark Sight",
     "Unnatural Agility (3)"
@@ -43226,8 +44006,28 @@
    "lightning_attack": false,
    "natural_armour": true,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Berserk Charge",
+    "Catfall",
+    "Fearless",
+    "Frenzy",
+    "Furious Assault",
+    "Hard Target",
+    "Heightened Sense (Smell and Taste)",
+    "Nerves of Steel",
+    "Preternatural Speed",
+    "Sprint"
+   ],
+   "traits": [
+    "Blind",
+    "Bestial",
+    "Brutal Charge (3)",
+    "Deadly Natural Weapons",
+    "Natural Armour (2)",
+    "Unnatural Agility (2)",
+    "Unnatural Strength (2)",
+    "Unnatural Senses (Smell and Taste; 50m)"
+   ]
   },
   "repair": {
    "sha256": "bb5ec49560c161d607f8eb5536d99930273deebb964182c11ce23e15277a3a28",
@@ -43326,8 +44126,29 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Air of Authority",
+    "Bulging Biceps",
+    "Crushing Blow",
+    "Die Hard",
+    "Fearless",
+    "Furious Assault",
+    "Hardy",
+    "Iron Jaw",
+    "Paranoia",
+    "Street Fighting",
+    "True Grit"
+   ],
+   "traits": [
+    "Brutal Charge (4)",
+    "Fear (1)",
+    "Make it Work",
+    "Mob Rule",
+    "Size (5)",
+    "Sturdy",
+    "Unnatural Strength (5)",
+    "Unnatural Toughness (5)"
+   ]
   },
   "repair": {
    "sha256": "18ef9b42aee11b6df6b1be433f9ce26f42a1d0b58ae60709146d142d8d85fdba",
@@ -48963,8 +49784,24 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Basic Weapon Training (SP)",
+    "Hard Target",
+    "Melee Weapon Training (Primitive, Universal)",
+    "Pistol Weapon Training (SP)",
+    "True Grit",
+    "Sprint"
+   ],
+   "traits": [
+    "Fear (1)",
+    "Hunting Frenzy",
+    "Multiple Arms",
+    "Size (Hulking)",
+    "Quadruped",
+    "Sturdy",
+    "Unnatural Strength (x2)",
+    "Unnatural Toughness (x2)"
+   ]
   },
   "repair": {
    "sha256": "5efe9ba2123d49b5f66c4f02b32d3dc3293e3bdd561c5d3b401878d48e8ff4be",
@@ -55924,7 +56761,36 @@
    "lightning_attack": true,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Air of Authority",
+    "Catfall",
+    "Combat Master",
+    "Crippling Strike",
+    "Crushing Blow",
+    "Dark Soul",
+    "Die Hard",
+    "Disturbing Voice",
+    "Exotic Weapon Training (Agoniser, Husk Blade, Blast Pistol)",
+    "Hard Target",
+    "Heightened Senses (Hearing, Sight)",
+    "Into the Jaws of Hell",
+    "Iron Discipline",
+    "Jaded",
+    "Kabalite Weapon Training",
+    "Lightning Attack",
+    "Lightning W Reflexes",
+    "Master Orator",
+    "Mighty Shot",
+    "Paranoia",
+    "ReflQuick Draw",
+    "Rapid Reaction",
+    "Resistance (Poison, Quic Psychic Techniques)",
+    "Sprint",
+    "Step Aside",
+    "Strong Minded",
+    "Psychi Swift Attack",
+    "Total Recall. Swift At"
+   ],
    "traits": [
     "D Fates",
     "Unn"
@@ -56319,7 +57185,10 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Exotic Weapon Training (Pulse Carbine, Pulse Rifle)",
+    "Heightened Senses (Smell)"
+   ],
    "traits": []
   },
   "repair": {
@@ -56400,7 +57269,24 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
+   "talents": [
+    "Air of Authority",
+    "Basic Weapon Training (Universal)",
+    "Concealed Cavity",
+    "Decadence",
+    "Exotic Weapon Training (Digi- Laser)",
+    "Hatred (Dark Eldar, Imperial Navy)",
+    "Iron Discipline",
+    "Jaded",
+    "Light Sleeper",
+    "Melee Weapon Training (Primitive, Universal)",
+    "Nerves of Steel",
+    "Paranoia",
+    "Peer (Criminals)",
+    "Pistol Training (Las, SP)",
+    "Resistance (Fear)",
+    "Swift Attack"
+   ],
    "traits": []
   },
   "repair": {
@@ -56469,8 +57355,20 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Ambidextrous",
+    "Autosanguine",
+    "Crushing Blow",
+    "Fearless",
+    "Melee Weapon Training (Universal)",
+    "Two- Weapon Wielder (Melee)"
+   ],
+   "traits": [
+    "Unnatural Speed",
+    "Unnatural Strength (x2)",
+    "Unnatural Toughness (x2)",
+    "The Ticking Clock"
+   ]
   },
   "repair": {
    "sha256": "d0e68c430e0042e8430cea2bd5e19ea3462d9719175dd5af8fb1ef821b907c1b",
@@ -56552,8 +57450,30 @@
    "lightning_attack": false,
    "natural_armour": true,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Berserk Charge",
+    "Bestial Fury",
+    "Blind Fighting",
+    "Combat Master",
+    "Crushing Blow",
+    "Iron Jaw",
+    "Nerves of Steel",
+    "Takedown"
+   ],
+   "traits": [
+    "Animalistic Fury",
+    "Bestial",
+    "Brutal Charge",
+    "Dark-Sight",
+    "Fear (2)",
+    "Natural Armour",
+    "Natural Weapons",
+    "Size (Hulking)",
+    "Sturdy",
+    "Unnatural Strength (x2)",
+    "Unnatural Toughness (x2)",
+    "Unnatural Sight (25 metres)"
+   ]
   },
   "repair": {
    "sha256": "92834c0825882393e60ad3fb6c0e8cda194ca0de9b12f32a1c1bd4a54a6b6154",
@@ -56715,8 +57635,26 @@
    "lightning_attack": false,
    "natural_armour": true,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Berserk Charge",
+    "Die Hard",
+    "Fearless",
+    "Furious Assault",
+    "Heightened Senses (Smell)",
+    "Iron Jaw"
+   ],
+   "traits": [
+    "Altered Physique",
+    "Deadly Natural Weapons",
+    "Enormous",
+    "From Beyond",
+    "Natural Armour (Scaled Hide and Gnarled Skin)",
+    "Quadruped",
+    "Size (Enormous)",
+    "Toxic",
+    "Unnatural Strength (x2)",
+    "Unnatural Toughness (x3)"
+   ]
   },
   "repair": {
    "sha256": "2a4bcc5f301c0b1cccfd271e6a3865227207b815ac76a281b6e8723c6a4b956a",
@@ -56786,8 +57724,32 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Autosanguine",
+    "Berserk Charge",
+    "Crushing Blow",
+    "IV: The Treacherous Path IV: The Treacherous Path IV: The Treacherous Path Dark Soul",
+    "Die Hard",
+    "Disturbing Voice",
+    "Fearless",
+    "Frenzy",
+    "Heightened Senses (Hearing, Sight)",
+    "Iron Jaw",
+    "Jaded",
+    "Melee Weapon Training (Primitive)",
+    "Pity the Weak",
+    "Two-Weapon Wielder (Melee)"
+   ],
+   "traits": [
+    "Altered Physique",
+    "Dark Sight",
+    "Fear (1)",
+    "Hulking",
+    "Power Through Pain",
+    "Unnatural Agility (x2)",
+    "Unnatural Strength (x3)",
+    "Unnatural Toughness (x2)"
+   ]
   },
   "repair": {
    "sha256": "11a3c74c3afe76e67c40b8c59613aa55cd636eff6eed7a4e4a061582aaa208f8",
@@ -56967,8 +57929,31 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Assassin Strike",
+    "Ambidextrous",
+    "Catfall",
+    "Combat Master",
+    "Dark Soul",
+    "Exotic Weapon Training (Splinter Pistol, Hydra Gauntlet, Razorflail, Wych Knife)",
+    "Hard Target",
+    "Heightened Senses (Hearing, Sight)",
+    "Lightning Reflexes",
+    "Pity the Weak",
+    "Precise Blow",
+    "Sprint",
+    "Step Aside",
+    "Sure Strike",
+    "Swift Attack",
+    "Two-Weapon Wielder (Ballistic, Melee)",
+    "Unarmed Master",
+    "Unarmed Warrior"
+   ],
+   "traits": [
+    "Dark Sight",
+    "Power Through Pain",
+    "Unnatural Agility (x2)"
+   ]
   },
   "repair": {
    "sha256": "80edfe464f1929e07c65a09a3936531777e40888e305ec822b612e21f4eee17d",
@@ -57166,8 +58151,24 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Catfall",
+    "Combat Master",
+    "Dark Soul",
+    "Deadeye Shot",
+    "Hard Target",
+    "Heightened Senses (Hearing, Sight)",
+    "Kabalite Weapon Training",
+    "Lightning Reflexes",
+    "Mighty Shot",
+    "Pity the Weak",
+    "Sprint"
+   ],
+   "traits": [
+    "Dark Sight",
+    "Power Through Pain",
+    "Unnatural Agility (x2)"
+   ]
   },
   "repair": {
    "sha256": "861295fd8609b34cc44903a0823c7e2969acbd4b23b1ad4349af83a444922114",
@@ -57243,8 +58244,22 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Catfall",
+    "Dark Soul",
+    "Deadeye Shot",
+    "Hard Target",
+    "Heightened Senses (Hearing, Sight)",
+    "Kabalite Weapon Training",
+    "Lightning Reflexes",
+    "Pity the Weak",
+    "Sprint"
+   ],
+   "traits": [
+    "Dark Sight",
+    "Power Through Pain",
+    "Unnatural Agility (x2)"
+   ]
   },
   "repair": {
    "sha256": "ad93f36b7f4e05753bfa284c7574498078e3e21371425a25634579317456dd44",
@@ -57391,8 +58406,29 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Autosanguine",
+    "Basic Weapon Training (Universal)",
+    "Binary Chatter",
+    "Chem Geld",
+    "Crippled in Mind and Body",
+    "Electrical Succour",
+    "Electrograft Use",
+    "Feedback Screech",
+    "Ferric Lure",
+    "Jaded",
+    "Logis Implant",
+    "Luminen Blast",
+    "Luminen Charge",
+    "Mechadendrite Use (Utility)",
+    "Melee Weapon Training (Universal)",
+    "Orthoproxy",
+    "The Flesh is Weak (3)",
+    "Total Recall"
+   ],
+   "traits": [
+    "Mechanicus Implants"
+   ]
   },
   "repair": {
    "sha256": "82560466e6be99082d2a8b58a04a5400101db4582400e696915654af8108d9f9",
@@ -57429,7 +58465,10 @@
     ],
     "t": null,
     "ag": null,
-    "per": null
+    "per": [
+     "x",
+     2
+    ]
    },
    "total_tb": 4,
    "armour": 2,
@@ -57475,8 +58514,22 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Basic Weapon Training (Primitive, SP)",
+    "Berserk Charge",
+    "Frenzy",
+    "Heightened Senses (All)",
+    "Lightning Reflexes",
+    "Melee Weapon Training (Primitive)",
+    "Polyglot",
+    "Sprint",
+    "Swift Attack"
+   ],
+   "traits": [
+    "Natural Weapon (Beak)",
+    "Unnatural Perception (x2)",
+    "Unnatural Strength (x2)"
+   ]
   },
   "repair": {
    "sha256": "ce34733beaa55f8d98cdcf359f52974d25e4d8d723d008483ef3241ea5d15e55",
@@ -57641,8 +58694,21 @@
    "lightning_attack": true,
    "natural_armour": true,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Frenzy",
+    "Furious Assault",
+    "Lightning Attack",
+    "Lightning Reflexes",
+    "Step Aside",
+    "Swift Attack"
+   ],
+   "traits": [
+    "Bestial",
+    "Flyer (8)",
+    "Natural Armour",
+    "Improved Natural Weapons",
+    "Size (Scrawny)"
+   ]
   },
   "repair": {
    "sha256": "378f47f8dec9319867aec4a6eb11c13faf2a88c0eb68aab83945390923b1ae4c",
@@ -58021,8 +59087,36 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Assassin Strike",
+    "Ambidextrous",
+    "Catfall",
+    "Combat Master",
+    "Crushing Blow",
+    "Crippling Strike",
+    "Dark Soul",
+    "Dual Strike",
+    "Exotic Weapon Training (Splinter Pistol, Hydra Gauntlet, Razorflail, Wych Knife)",
+    "Hard Target",
+    "Heightened Senses (Hearing, Sight)",
+    "Lightning Reflexes",
+    "Pity the Weak",
+    "Precise Blow",
+    "Preternatural Speed",
+    "Razor Perfection",
+    "Sprint",
+    "Step Aside",
+    "Sure Strike",
+    "Swift Attack",
+    "Two-Weapon Wielder (Ballistic, Melee)",
+    "Unarmed Master",
+    "Unarmed Warrior"
+   ],
+   "traits": [
+    "Dark Sight",
+    "Power Through Pain",
+    "Unnatural Agility (x3)"
+   ]
   },
   "repair": {
    "sha256": "9f484cd6ce21e8f704e25e9783b69df936ebf7e96b20a958e77559f53f01d470",
@@ -58184,8 +59278,27 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Ambidextrous",
+    "Autosanguine",
+    "Catfall",
+    "Crushing Blow",
+    "Dark Soul",
+    "Disturbing Voice",
+    "Heightened Senses (Hearing, Sight)",
+    "Jaded",
+    "Melee Weapon Training (Primitive)",
+    "Pity the Weak",
+    "Two-Weapon Wielder (Melee)"
+   ],
+   "traits": [
+    "Altered Physique",
+    "Dark Sight",
+    "Multiple Arms",
+    "Power Through Pain",
+    "Unnatural Agility (x2)",
+    "Unnatural Toughness (x2)"
+   ]
   },
   "repair": {
    "sha256": "917faf901378f0c052c8ce94df9f3878a52721c33f5b8071dee22c6913e02a91",
@@ -58368,8 +59481,32 @@
    "lightning_attack": false,
    "natural_armour": false,
    "enclosed_armour": false,
-   "talents": [],
-   "traits": []
+   "talents": [
+    "Air of Authority",
+    "Ambidextrous",
+    "Catfall",
+    "Combat Master",
+    "Dark Soul",
+    "Disturbing Voice",
+    "Exotic Weapon Training (Splinter Pod)",
+    "Hard Target",
+    "Heightened Senses (Hearing, Sight)",
+    "Iron Jaw",
+    "Jaded",
+    "Lightning Reflexes",
+    "Melee Weapon Training (Primitive)",
+    "Pity the Weak",
+    "Sprint",
+    "Sure Strike",
+    "Takedown",
+    "Two-Weapon Wielder (Ballistic, Melee)",
+    "Unarmed Warrior"
+   ],
+   "traits": [
+    "Dark Sight",
+    "Power Through Pain",
+    "Unnatural Agility (x2)"
+   ]
   },
   "repair": {
    "sha256": "3aec260063dadeda39482334d8e8a7c71eaf3c8c552d3ecd05814198c238394e",

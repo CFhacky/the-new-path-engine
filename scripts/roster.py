@@ -1088,10 +1088,14 @@ class Turn(a.Turn):
         )
 
     def enemies(self, i):
+        # 40K Shock Table 131-140: a creature attacking wildly treats every
+        # other creature as a foe until it snaps out (abilities.shock_row).
+        wild = self.mod(i, "wild_attack") > 0
         return [
             j
             for j in self.s["order"]
-            if self.present(j) and self.people[j]["team"] != self.people[i]["team"]
+            if self.present(j) and (self.people[j]["team"] != self.people[i]["team"]
+                                    or (wild and j != i))
         ]
 
     def done(self):
