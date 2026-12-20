@@ -330,7 +330,8 @@ def parse(fields, full, *, black_crusade=False):
         wounds=wounds(fields, full),
         move=list(move) if move else None,
         unnatural={k: unnatural(traits, label) for k, label in
-                   (("s", "Strength"), ("t", "Toughness"), ("ag", "Agility"))},
+                   (("s", "Strength"), ("t", "Toughness"), ("ag", "Agility"),
+                    ("per", "Perception"))},
         total_tb=total_tb(full, traits),
         armour=body_armour(armour_text),
         armour_locations=location_armour(armour_text),

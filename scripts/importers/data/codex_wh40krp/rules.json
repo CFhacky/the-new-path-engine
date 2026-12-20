@@ -8382,8 +8382,26 @@
   "gap": "needs primitive: BC core 52041-52044 confirmed (Bloodletter; 52567-52570 Juggernaut): no penalties from gore and blood; critical effects involving gore and blood do not apply. Needed: a card flag that makes forty_k_critical skip, on the holder, 'bleeding' (abilities.py 5892, death roll at 5992) and the 'blood in eyes' test_penalty (rending head row 2: -10 WS/BS for 1d10 turns, handled at abilities.py 5883-5890); the rest of each row (Fatigue, Stunned, limbs, death) still applies. The engine has no modifier or immunity tag for this. Note: the slick-blood Agility tests in the critical tables (rending body summaries) fall on other movers and are summary text only, so they need nothing in a one-on-one fight."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Brutal Charge": {
-  "sha256": "cf7b55df5cfbd31146638a952245f946602c147813a94cd6debead7e3406c49a",
-  "gap": "needs primitive: 'charge_damage' MODS stat at abilities.py 4779, value 2X; unnumbered X = 3. Verified BC 20832-20834."
+  "sha256": "b894785acd5b82d3d8934b0c069fe53d1cf0f087a1b5a00999e53068cc4e05bb",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "charge_damage",
+     "value": "={2*n}",
+     "until": "encounter",
+     "group": "brutal-charge.charge_damage"
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "charge damage",
+  "omitted": [
+   "the Horde's extra 1d10 (no Hordes in the engine)"
+  ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Burrower": {
   "sha256": "4c510209b480c04af37785901502a86ed0b2f6f36ec79450528d0b06a0cdd988",
@@ -8637,8 +8655,24 @@
   "gap": "needs primitive: a critical_damage flag (e.g. lethal_only) under which forty_k_critical applies only a killing row and skips every other row part (stun, fatigue, prone, knockback, dropped weapon, useless limbs, blinding, characteristic loss, armour loss, bleeding/blood_loss, fire, death/wound chances), plus stun/poison/disease immunity, all lifted when the hit came from a psychic power, force weapon or holy attack (an attack-source tag the engine lacks)."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Sturdy": {
-  "sha256": "1f8ba7460b9015bfaaebb68cf63994990b164e6c0d6cc508b6c3a43127fb4f7e",
-  "gap": "needs primitive: grapple-defence modifier on Turn.grapple_defense, +4 d20 (+20 d100). Takedown never arises."
+  "sha256": "3cb47eee55591b9d98b6e7b94b453de01a8da94f4216ba60be33a87243e8ac70",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "grapple_defense",
+     "value": 4,
+     "until": "encounter",
+     "group": "sturdy.grapple_defense"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "grapple defence",
+  "omitted": [
+   "Takedown (no Takedown action in the engine)"
+  ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Swarm Creature": {
   "sha256": "6baa378eace27d851e650de6ad98470ccd4f14c83a489f17b79907e89b712405",
@@ -8742,8 +8776,26 @@
   "gap": "needs primitive: Creatures Anathema 7891-7894 (Flesh Hound) confirmed, same gore-and-blood text as Black Crusade. Same card flag: forty_k_critical skips 'bleeding' / Blood Loss (abilities.py 5892, 5992) and the blood-in-eyes test_penalty (rending head 2) on the holder; the rest of each row applies."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Brutal Charge": {
-  "sha256": "2490986e85b0f81f6629a15cd42b0b3c4991549c5e47d93591e812a705aa8324",
-  "gap": "needs primitive: 'charge_damage' MODS stat at abilities.py 4779, +6. Verified DH 40936-40938."
+  "sha256": "b894785acd5b82d3d8934b0c069fe53d1cf0f087a1b5a00999e53068cc4e05bb",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "charge_damage",
+     "value": "={2*n}",
+     "until": "encounter",
+     "group": "brutal-charge.charge_damage"
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "charge damage",
+  "omitted": [
+   "the Horde's extra 1d10 (no Hordes in the engine)"
+  ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Burrower": {
   "sha256": "be5c38dbf0ca1d69ca731d0a6f6645cdca683a24b1534e7ff5a9f6bcd569b6d7",
@@ -9008,8 +9060,24 @@
   "gap": "needs primitive: lethal-only Critical Damage (only a killing row applies; blood_loss and critical-row stuns skipped), plus stun/poison/disease immunity, all lifted for psychic-power, force-weapon or holy-attack damage (no attack-source tag exists)."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Sturdy": {
-  "sha256": "d6e785cea80c9c8135daa4b6870bf5be8bfa30910c15761003498647c23f45e3",
-  "gap": "needs primitive: grapple-defence modifier on Turn.grapple_defense, +4 d20 (+20 d100); same as Sturdy talent gap translate.py 2276. Verified DH core 41240-41242."
+  "sha256": "3cb47eee55591b9d98b6e7b94b453de01a8da94f4216ba60be33a87243e8ac70",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "grapple_defense",
+     "value": 4,
+     "until": "encounter",
+     "group": "sturdy.grapple_defense"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "grapple defence",
+  "omitted": [
+   "Takedown (no Takedown action in the engine)"
+  ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Swarm Creature": {
   "sha256": "c685727f778412852820f538706cd1202677a08ce417a7ffea988022917b432b",
@@ -9144,8 +9212,26 @@
   "gap": "needs primitive: DW core 13486-13490 confirmed (header lost in OCR). Register 'blinded' in MODS; existing effects match (abilities.py 4364, 6217); add -30 to Parry (defense -3)."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Brutal Charge": {
-  "sha256": "b364610038b3218d84de985b3d23a5da9ca4472c80fbccd110738782db74fd0e",
-  "gap": "needs primitive: a 'charge_damage' MODS stat added to the charge attack's bonus at abilities.py 4779-4780 (today only accuracy +2 + charge_accuracy). Value +6 (3 x2). MODS 'bonus' is unconditional, so it cannot stand in. Horde +1d10 never arises. Verified DW core 13498-13502."
+  "sha256": "b894785acd5b82d3d8934b0c069fe53d1cf0f087a1b5a00999e53068cc4e05bb",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "charge_damage",
+     "value": "={2*n}",
+     "until": "encounter",
+     "group": "brutal-charge.charge_damage"
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "charge damage",
+  "omitted": [
+   "the Horde's extra 1d10 (no Hordes in the engine)"
+  ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Burrower": {
   "sha256": "f050a93d9b1e534727794a4fbb81997667c4a6f922acc3cf5a4a66aa2b06b828",
@@ -9435,8 +9521,24 @@
   "gap": "needs primitive: a critical_damage 'lethal_only' mode in forty_k_critical/critical_effect (only a 'dies' row takes effect; all non-lethal parts ignored), stun and poison immunity including critical-row stuns (apply_ffg_stun has no immunity check), all bypassed by a psychic-power, force-weapon or holy attack source tag."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Sturdy": {
-  "sha256": "4f33ee30076a0ede89edb7b3534f6ef4f1f4a6625976439ff6dccdd44a4e1de4",
-  "gap": "needs primitive: a grapple-defence modifier stat read by Turn.grapple_defense (abilities.py 5279-5286, which reads only card 'grapple' or bab + Str + ability str). +20 d100 = +4 on the d20 grapple check when resisting. No MODS entry (abilities.py 348-421) feeds it. Takedown half never arises (40K Takedown is a gap). Verified DW core 13980-13982."
+  "sha256": "3cb47eee55591b9d98b6e7b94b453de01a8da94f4216ba60be33a87243e8ac70",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "grapple_defense",
+     "value": 4,
+     "until": "encounter",
+     "group": "sturdy.grapple_defense"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "grapple defence",
+  "omitted": [
+   "Takedown (no Takedown action in the engine)"
+  ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Swift Attack": {
   "sha256": "2dc169ab531ea047376c56bdbd3c02280fcc652953879715f0adfc7a440527e1",
@@ -9543,8 +9645,26 @@
   "gap": "needs primitive: flee trigger on injury/fright, Challenging (+0) d100 WP test, failure = flees. No flee state; no 'hurt' shape in card_traits."
  },
  "wh40krp_trait|Only War Core Rulebook|Brutal Charge": {
-  "sha256": "ae467005f29afd7e621a7c5fbe4fea87a5e60ea8f99757feda90ecf1a36c0f9d",
-  "gap": "needs primitive: 'charge_damage' MODS stat at abilities.py 4779, value 2X per attack in the charge turn (the engine's charge is the single offsets [0] attack). Unnumbered spelling uses X = 3. Verified OW 17080-17082."
+  "sha256": "b894785acd5b82d3d8934b0c069fe53d1cf0f087a1b5a00999e53068cc4e05bb",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "charge_damage",
+     "value": "={2*n}",
+     "until": "encounter",
+     "group": "brutal-charge.charge_damage"
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "charge damage",
+  "omitted": [
+   "the Horde's extra 1d10 (no Hordes in the engine)"
+  ]
  },
  "wh40krp_trait|Only War Core Rulebook|Daemonic": {
   "sha256": "3d48111eec1fa2b34134fb624ae02223c0ab05575190abb2bf27cf4c580a95ae",
@@ -9701,8 +9821,24 @@
   "gap": "needs primitive: lethal-only Critical Damage and stun/bleeding/poison immunity, bypassed by damage from a psychic power, force weapon or holy attack (no source tag exists)."
  },
  "wh40krp_trait|Only War Core Rulebook|Sturdy": {
-  "sha256": "1f8ba7460b9015bfaaebb68cf63994990b164e6c0d6cc508b6c3a43127fb4f7e",
-  "gap": "needs primitive: grapple-defence modifier on Turn.grapple_defense, +4 d20 (+20 d100). Takedown never arises."
+  "sha256": "3cb47eee55591b9d98b6e7b94b453de01a8da94f4216ba60be33a87243e8ac70",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "grapple_defense",
+     "value": 4,
+     "until": "encounter",
+     "group": "sturdy.grapple_defense"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "grapple defence",
+  "omitted": [
+   "Takedown (no Takedown action in the engine)"
+  ]
  },
  "wh40krp_trait|Only War Core Rulebook|Touched by the Fates": {
   "sha256": "4a21418e2c27aacbc6c2557487fc7474fe3146639c520ade0b7491097a8ad79b",
@@ -9771,8 +9907,26 @@
   "gap": "needs primitive: Koronus Bestiary 12965-12968 confirmed (not in RT core): no penalties from physical damage; Blood Loss, falling down due to damage and Weapon Skill penalties do not apply. Needed: a card flag (its own value, wider than the gore-and-blood wording) making forty_k_critical ignore on the holder 'bleeding' (abilities.py 5892), 'prone' (5828-5830), WS parts of 'test_penalty' (5883-5890) and the 'arm_useless' -20 WS (abilities.py 6220-6223). Stunned, Fatigue, lost limbs and death still apply."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Brutal Charge": {
-  "sha256": "095a1c649037e1e1ad96c6372db7c6f91e37a5d019ccc2f3c571b58bbdd3862e",
-  "gap": "needs primitive: 'charge_damage' MODS stat at abilities.py 4779, +6. Verified RT 38893-38895."
+  "sha256": "b894785acd5b82d3d8934b0c069fe53d1cf0f087a1b5a00999e53068cc4e05bb",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "charge_damage",
+     "value": "={2*n}",
+     "until": "encounter",
+     "group": "brutal-charge.charge_damage"
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "charge damage",
+  "omitted": [
+   "the Horde's extra 1d10 (no Hordes in the engine)"
+  ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Burrower": {
   "sha256": "72145be243e1d11dba0cfd3752b1fc629f79893a3d822936b0bddbe3db8c0b78",
@@ -10046,8 +10200,24 @@
   "gap": "needs primitive: lethal-only Critical Damage plus stun/bleeding/poison immunity, lifted for psychic-power, force-weapon and holy-attack damage (needs an attack-source tag); critical-row stuns bypass effect_immunities today (apply_ffg_stun 6022 has no immunity check)."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Sturdy": {
-  "sha256": "133d007b9657ec0ff8be0860e91f9468cd2799f41043ef7bcfdcc65d3143d23b",
-  "gap": "needs primitive: grapple-defence modifier on Turn.grapple_defense, +4 d20 (+20 d100). Takedown never arises. Verified RT 39247-39249."
+  "sha256": "3cb47eee55591b9d98b6e7b94b453de01a8da94f4216ba60be33a87243e8ac70",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "grapple_defense",
+     "value": 4,
+     "until": "encounter",
+     "group": "sturdy.grapple_defense"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "grapple defence",
+  "omitted": [
+   "Takedown (no Takedown action in the engine)"
+  ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Swarm Creature": {
   "sha256": "c31a9b1e9a7f4304aa26c93d42a52b03183da47149b21d60bbc7056714f31be7",

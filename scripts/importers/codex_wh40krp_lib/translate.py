@@ -2543,7 +2543,20 @@ SWIFT_TRAIT = dict(kind="melee profile", profile={"offsets": [0, 0]}, params=[])
 REGENERATION = dict(rule=dict(time="start", effects=[dict(
     op="test", stat="t", kind="regeneration", modifier=0,
     effects=[dict(op="heal", value=f"={{{D}*n}}")])]), params=["n"], kind="regeneration")
+# Brutal Charge (X): +X damage on a charge attack, 3 where the book prints no
+# number (DW core 13498-13502, DH core 40936-40938, RT core 38893-38895, OW
+# core 17080-17082, BC core 20832-20834). Doubled on the card (D).
+BRUTAL_CHARGE = dict(rule=dict(time="initial", effects=[dict(
+    op="mod", stat="charge_damage", value=f"={{{D}*n}}", until="encounter",
+    group="brutal-charge.charge_damage")]), params=["n"], kind="charge damage",
+    omitted=["the Horde's extra 1d10 (no Hordes in the engine)"])
+# Sturdy: +20 to resist Grapple and Takedown (DW core 13980-13982, DH core
+# 41240-41242, RT core 39247-39249): +4 on the d20 grapple check resisting.
+STURDY = _mods("sturdy", ["grapple_defense"], 4, "grapple defence",
+               omitted=["Takedown (no Takedown action in the engine)"])
 TRANSLATIONS.update({
+    **{("wh40krp_trait", b, "Brutal Charge"): BRUTAL_CHARGE for b in [DH, RT, DW, OW, BC]},
+    **{("wh40krp_trait", b, "Sturdy"): STURDY for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Regeneration"): REGENERATION for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Size"): SIZE for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Dark Sight"): DARK_SIGHT for b in [DH, RT, DW, OW, BC]},
@@ -2626,16 +2639,6 @@ GAPS.update({
         "needs primitive: Creatures Anathema 7891-7894 (Flesh Hound) confirmed, same gore-and-blood text as Black Crusade. Same card flag: forty_k_critical skips 'bleeding' / Blood Loss (abilities.py 5892, 5992) and the blood-in-eyes test_penalty (rending head 2) on the holder; the rest of each row applies."),
     ("wh40krp_trait", RT, "Blood for the Blood God"): (
         "needs primitive: Koronus Bestiary 12965-12968 confirmed (not in RT core): no penalties from physical damage; Blood Loss, falling down due to damage and Weapon Skill penalties do not apply. Needed: a card flag (its own value, wider than the gore-and-blood wording) making forty_k_critical ignore on the holder 'bleeding' (abilities.py 5892), 'prone' (5828-5830), WS parts of 'test_penalty' (5883-5890) and the 'arm_useless' -20 WS (abilities.py 6220-6223). Stunned, Fatigue, lost limbs and death still apply."),
-    ("wh40krp_trait", BC, "Brutal Charge"): (
-        "needs primitive: 'charge_damage' MODS stat at abilities.py 4779, value 2X; unnumbered X = 3. Verified BC 20832-20834."),
-    ("wh40krp_trait", DH, "Brutal Charge"): (
-        "needs primitive: 'charge_damage' MODS stat at abilities.py 4779, +6. Verified DH 40936-40938."),
-    ("wh40krp_trait", DW, "Brutal Charge"): (
-        "needs primitive: a 'charge_damage' MODS stat added to the charge attack's bonus at abilities.py 4779-4780 (today only accuracy +2 + charge_accuracy). Value +6 (3 x2). MODS 'bonus' is unconditional, so it cannot stand in. Horde +1d10 never arises. Verified DW core 13498-13502."),
-    ("wh40krp_trait", OW, "Brutal Charge"): (
-        "needs primitive: 'charge_damage' MODS stat at abilities.py 4779, value 2X per attack in the charge turn (the engine's charge is the single offsets [0] attack). Unnumbered spelling uses X = 3. Verified OW 17080-17082."),
-    ("wh40krp_trait", RT, "Brutal Charge"): (
-        "needs primitive: 'charge_damage' MODS stat at abilities.py 4779, +6. Verified RT 38893-38895."),
     ("wh40krp_trait", BC, "Burrower"): (
         "no combat effect: BC core 20835-20845 confirmed: movement through soil/rock/sand at speed X, tunnel usable by one size smaller, 50% collapse per round. No attack, defence or damage; no 'burrow' anywhere in abilities.py, roster.py, terrain.py or FIGHT_ENGINE_REFERENCE.md, and the fight has no diggable ground."),
     ("wh40krp_trait", DH, "Burrower"): (
@@ -2890,16 +2893,6 @@ GAPS.update({
         "needs primitive: lethal-only Critical Damage and stun/bleeding/poison immunity, bypassed by damage from a psychic power, force weapon or holy attack (no source tag exists)."),
     ("wh40krp_trait", RT, "Stuff of Nightmares"): (
         "needs primitive: lethal-only Critical Damage plus stun/bleeding/poison immunity, lifted for psychic-power, force-weapon and holy-attack damage (needs an attack-source tag); critical-row stuns bypass effect_immunities today (apply_ffg_stun 6022 has no immunity check)."),
-    ("wh40krp_trait", BC, "Sturdy"): (
-        "needs primitive: grapple-defence modifier on Turn.grapple_defense, +4 d20 (+20 d100). Takedown never arises."),
-    ("wh40krp_trait", DH, "Sturdy"): (
-        "needs primitive: grapple-defence modifier on Turn.grapple_defense, +4 d20 (+20 d100); same as Sturdy talent gap translate.py 2276. Verified DH core 41240-41242."),
-    ("wh40krp_trait", DW, "Sturdy"): (
-        "needs primitive: a grapple-defence modifier stat read by Turn.grapple_defense (abilities.py 5279-5286, which reads only card 'grapple' or bab + Str + ability str). +20 d100 = +4 on the d20 grapple check when resisting. No MODS entry (abilities.py 348-421) feeds it. Takedown half never arises (40K Takedown is a gap). Verified DW core 13980-13982."),
-    ("wh40krp_trait", OW, "Sturdy"): (
-        "needs primitive: grapple-defence modifier on Turn.grapple_defense, +4 d20 (+20 d100). Takedown never arises."),
-    ("wh40krp_trait", RT, "Sturdy"): (
-        "needs primitive: grapple-defence modifier on Turn.grapple_defense, +4 d20 (+20 d100). Takedown never arises. Verified RT 39247-39249."),
     ("wh40krp_trait", BC, "Swarm Creature"): (
         "needs primitive: half damage from physical profile strikes. Black Crusade core 21404-21415 (trait 'Swarm'): attacks without Blast, Flame, Spray or Scatter deal half Damage; it cannot be Grappled, Knocked Down or Pinned; its attacks roll a variable Penetration each time they land. The card key half_damage accepts only RESIST_ENERGIES (abilities.py 654, 3697-3699), and profiles have no Blast/Spray/Scatter flag (FIGHT_ENGINE_REFERENCE.md 97). Also needed: immunity to grapple/entangle holds and knockdown. Only the Pinning immunity can be written today (test_pass.pinning, until encounter, same as the Fearless rows). The 'variable Penetration' gives no die and needs an owner ruling. Omitted: pouring through vents, no Jump."),
     ("wh40krp_trait", DH, "Swarm Creature"): (

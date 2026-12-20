@@ -930,7 +930,10 @@ def approach(state, history):
     travel = min(gap - reach + 0.01, speed)
     dest = [round(a + (b - a) * travel / gap, 3) for a, b in zip(here, there)]
     options = [dict(target, move=dest), dict(move=dest), {}]
-    if t.mod(i, "charge_accuracy") > 0 and 10 <= gap - reach <= 2 * speed:
+    # A fighter with a charge bonus (Berserk Charge's accuracy, Brutal
+    # Charge's damage) charges when the distance allows it.
+    if (t.mod(i, "charge_accuracy") > 0 or t.mod(i, "charge_damage") > 0) \
+            and 10 <= gap - reach <= 2 * speed:
         policy = t.c[i].get("policy", t.rules[i])
         main = next((name for name in policy if t.charge_rule(i, name)), None)
         if main:
