@@ -2450,6 +2450,541 @@ GAPS.update({
         "while holding a melee weapon (OW core, BC core)") for b in [OW, BC]},
 })
 
+
+# ---------------------------------------------------------------------------
+# Creature traits (family "wh40krp_trait"). The Codex has no trait entries:
+# each row cites the Traits chapter (or supplement) it was read from, and
+# codex_wh40krp.card_traits applies it to every 40K creature card whose
+# Traits line names it. "n" is the trait's parenthesised number (Flyer (6),
+# Machine (4), Size (Hulking) through SIZE_NUMBER). Read and checked against
+# the books by the 2026-12-20 trait pass.
+# ---------------------------------------------------------------------------
+SIZE_NUMBER = {"miniscule": 1, "minuscule": 1, "puny": 2, "scrawny": 3, "weedy": 3,
+               "average": 4, "hulking": 5, "enormous": 6, "massive": 7, "immense": 8,
+               "monumental": 9, "titanic": 10}
+# Size: attackers add 10 x (n - 4) to hit (DW core 13888-13924 Table 4-4; DH
+# core 41182-41190, Table 7-9; RT core 39154-39220 Table 14-2; OW core
+# 17280-17370 Table 5-6; BC core 21234-21366 Table 4-8). +10 to hit is AC -2.
+SIZE = dict(rule=dict(time="initial", effects=[dict(
+    op="mod", stat="ac", value="={8-2*n}", until="encounter", group="size.ac")]),
+    params=["n"], kind="size to-hit modifier",
+    omitted=["the Stealth/Concealment modifier (no hiding in a fight)",
+             "Base Movement by Size (already in the printed Movement)"])
+# Enormous printed bare = Size (Enormous): +20 to hit (RT core Table 14-2).
+ENORMOUS = _mods("enormous", ["ac"], -4, "size: easier to hit",
+                 omitted=["movement AB+2 (already in the printed Movement)"])
+# Amorphous: may shift one Size step; the fight takes the smaller one, -10 to
+# be hit (DH core 40909-40916, DW core 13463-13470, RT Koronus Bestiary
+# 12431-12434).
+AMORPHOUS = _mods("amorphous", ["ac"], 2, "size step: harder to hit",
+                  omitted=["growing one Size step (no fight use)"])
+# Dark Sight: sees normally in total darkness (DW core 13530-13532, DH core
+# 40960-40962, RT core 38919-38922, OW core 17112-17114, BC core 20866-20868).
+DARK_SIGHT = _mods("dark-sight", ["optical_darkvision"], 1000, "sight in darkness")
+# From Beyond: immune to Fear, Pinning, Insanity and mind-affecting powers
+# (DW core 13671-13675, DH core 41025-41028, RT core 38972-38977, OW core
+# 17050-17054, BC core 21051-21055).
+FROM_BEYOND = dict(kind="card", card={"effect_immunities": [
+    "fear", "pinning", "mind_affecting", "mind_control"]}, params=[],
+    omitted=["Insanity Points (none in a fight)"])
+# Machine (X): X Armour Points (already in the printed Armour), immune to
+# mind-influencing powers, armour counts against fire (DW core 13744-13752,
+# DH core 41034-41040, RT core 38978-38981, BC core 21086-21093).
+MACHINE = dict(kind="card", card={"effect_immunities": ["mind_affecting", "mind_control"],
+                                  "resistance": {"fire": "$n"}}, params=["n"],
+               omitted=["X Armour Points: already in the printed Armour, so in DR",
+                        "no breathing, vacuum and cold (no such scene state in a fight)"])
+# Flyer (X): flies at X in place of the Agility Bonus; the fly speed is the
+# Full Move, 2X metres (DW core 13665-13670, DH core 41019-41024, RT core
+# 38965-38970, OW core 17043-17048, BC core 21044-21049).
+FLYER = dict(rule=dict(time="initial", effects=[dict(
+    op="mod", stat="flight", value="={5*((feet(2*n)+2)//5)}", until="encounter",
+    group="flyer.flight")]), params=["n"], kind="flight",
+    omitted=["altitude bands and falling (the engine's 3D positions stand in)"])
+# Unnatural Senses (X): perceives within X metres without sight, "usually 15
+# metres" (DH core 41314-41320, RT core 39288-39293, DW core 14084-14089, BC
+# core 21499-21503): blindsight.
+UNNATURAL_SENSES = dict(kind="card", card={"senses": {"blindsight": {
+    "range": "={feet(n)}", "source": "40K Roleplay Unnatural Senses trait"}}}, params=["n"])
+# Sonar Sense: locates solid objects within 30 metres (DH core 41192-41197,
+# BC core 21367-21372).
+SONAR_SENSE = dict(kind="card", card={"senses": {"blindsense": {
+    "range": 100, "source": "40K Roleplay Sonar Sense trait, 30 metres"}}}, params=[],
+    omitted=["others may hear the keening (no detection of the user in a fight)"])
+# Tyranid: immune to pinning, mind-affecting powers, disease and poisons
+# including Toxic (DW core 14011-14020).
+TYRANID = dict(kind="card", card={"effect_immunities": [
+    "pinning", "poison", "disease", "mind_affecting"]}, params=[],
+    omitted=["cold and heat hazards (none in a fight)"])
+# Undying: cannot be harmed by poisons or toxins (DW core 14021-14024, DH
+# Ascension 21078-21082, BC core 21484-21487).
+UNDYING = dict(kind="card", card={"effect_immunities": ["poison", "disease"]}, params=[],
+               omitted=["no need to breathe, survives vacuum (no such scene state)"])
+# Altered Physique (RT The Soul Reaver 13053-13066): gnarlskin (already in the
+# printed Armour) and immune to poisons and toxins.
+ALTERED_PHYSIQUE = dict(kind="card", card={"effect_immunities": ["poison", "disease"]},
+                        params=[], omitted=["Natural Armour 2: already in the printed Armour"])
+# Space Marine Implants (DW core 3329-3445): the Oolitic Kidney re-rolls failed
+# Toughness tests against poisons and toxins.
+SPACE_MARINE_IMPLANTS = _mods(
+    "space-marine-implants", ["test_reroll.toxic"], 1, "toxic re-roll",
+    omitted=["Ossmodula, Biscopea and the other organs: already in the printed "
+             "Unnatural Strength and Toughness"])
+# Manipulator Mechadendrite (DH core 23733-23747, RT core 18429-18442): +20 to
+# Strength tests made with the arm.
+MANIPULATOR_MECHADENDRITE = _mods("manipulator-mechadendrite", ["test.s"], 20, "test modifier")
+# Swift Attack printed under Traits (DH core 19519-19521, RT core 13149-13159,
+# DW core 13223-13233): two melee attacks as a Full Action.
+SWIFT_TRAIT = dict(kind="melee profile", profile={"offsets": [0, 0]}, params=[])
+TRANSLATIONS.update({
+    **{("wh40krp_trait", b, "Size"): SIZE for b in [DH, RT, DW, OW, BC]},
+    **{("wh40krp_trait", b, "Dark Sight"): DARK_SIGHT for b in [DH, RT, DW, OW, BC]},
+    **{("wh40krp_trait", b, "From Beyond"): FROM_BEYOND for b in [DH, RT, DW, OW, BC]},
+    **{("wh40krp_trait", b, "Flyer"): FLYER for b in [DH, RT, DW, OW, BC]},
+    **{("wh40krp_trait", b, "Machine"): MACHINE for b in [DH, RT, DW, BC]},
+    **{("wh40krp_trait", b, "Unnatural Senses"): UNNATURAL_SENSES for b in [DH, RT, DW, BC]},
+    **{("wh40krp_trait", b, "Amorphous"): AMORPHOUS for b in [DH, RT, DW]},
+    **{("wh40krp_trait", b, "Undying"): UNDYING for b in [DH, DW, BC]},
+    **{("wh40krp_trait", b, "Swift Attack"): SWIFT_TRAIT for b in [DH, RT, DW]},
+    **{("wh40krp_trait", b, "Sonar Sense"): SONAR_SENSE for b in [DH, BC]},
+    **{("wh40krp_trait", b, "Manipulator Mechadendrite"): MANIPULATOR_MECHADENDRITE
+       for b in [RT, DW]},
+    ("wh40krp_trait", RT, "Enormous"): ENORMOUS,
+    ("wh40krp_trait", DW, "Tyranid"): TYRANID,
+    ("wh40krp_trait", RT, "Altered Physique"): ALTERED_PHYSIQUE,
+    ("wh40krp_trait", DW, "Space Marine Implants"): SPACE_MARINE_IMPLANTS,
+    # Resistance (Poisons) under Traits (BC core 19494-19507; Somni, Tome of
+    # Excess 14543): +10 on tests to resist poison.
+    ("wh40krp_trait", BC, "Resistance (Poisons)"): _mods(
+        "resistance-poisons", ["test.toxic"], 10, "test modifier"),
+})
+GAPS.update({
+    ("wh40krp_trait", BC, "Resistance (Psychic Powers)"): (
+        "needs primitive: psychic powers on 40K cards (a resisted power's opposed "
+        "Willpower test takes +10; BC Tome of Blood 10104-10105)"),
+    ("wh40krp_trait", BC, "Amphibious"): (
+        "no combat effect: underwater breathing only. The engine has no water terrain, drowning or swimming."),
+    ("wh40krp_trait", RT, "Amphibious"): (
+        "no combat effect: swimming and breathing water only. The engine has no water terrain or Swim Tests. Source: Rogue Trader - The Koronus Bestiary 1282-1288 and 15352-15362."),
+    ("wh40krp_trait", BC, "Aortic Rage"): (
+        "needs primitive: a per-turn compulsion AI rule. Each turn, once a target within 100m has taken damage (blood spilled; abilities.py tracks bleeding only as a critical row, line 5892), roll a d100 Willpower Test at -10 (test kind e.g. 'aortic_rage'). On a failure the engine must spend the turn moving or charging toward the nearest bleeding foe: no ranged attacks, and Berserk Charge through its own row if it has that talent. This uses the same must-attack-the-nearest-enemy AI hook already named in the Frenzy gaps (translate.py 2349-2351). Source: Black Crusade - Tome of Blood.md 11796-11798."),
+    ("wh40krp_trait", DH, "Armour Plating"): (
+        "already applied: Do not add a +2 row. The printed armour already sums Machine (4) and plating 2 = 6 (DH core 40917-40919 trait; Combat Servitor 41774-41778 'Carapace ... 6'; Gun Servitor 41922-41927 'None (Head 6, ...)'), and creature_card turns the printed value into armour.points and dr = AP + TB (codex_wh40krp.py 423-434, 600). Separate parser defect, outside this trait row: statblock.body_armour and location_armour treat 'None (Head 6, Arms 6, Body 6, Legs 6)' as 0, so the Gun Servitor's card gets AP 0. They should read the parenthesised per-location values after 'None'. A +2 row would not fix that; it would only double-count for every other plated creature."),
+    ("wh40krp_trait", DW, "Armour Plating"): (
+        "already applied: The printed Armour already sums the trait: Machine (5) + plating 2 = 'Reinforced structure and armour plate (All 7)' on the Industrial/Mining Servitor (DW core 38841-38848; trait 13471-13473). statblock.body_armour parses that as 7 (tested), and creature_card sets armour.points and dr = AP + TB (codex_wh40krp.py 423-434, 600)."),
+    ("wh40krp_trait", RT, "Armour Plating"): (
+        "already applied: The RT core has no creature-trait entry for Armour Plating; the Pyrexia block (RT core 41754-41780) prints 'Armour (Machine): All 6' = Machine (4) + plating 2. statblock.field matches 'Armour (Machine):' (its label regex allows up to 40 characters before the colon), body_armour('All 6') = 6, and creature_card sets dr = AP + TB. The trait is already counted."),
+    ("wh40krp_trait", BC, "Asphodel Fieldcraft"): (
+        "no combat effect: +10 Stealth Tests (Free Action even while observed) and forests/jungles count as open terrain (Black Crusade - Tome of Blood.md 7825-7829). Stealth exists only in noncombat.py, not in the fight engine, and the fight engine has no forest/jungle terrain (grep forest/jungle/stealth in fight code: no hits)."),
+    ("wh40krp_trait", DW, "Auger Arrays"): (
+        "no combat effect: implanted auspex (Half Action and concentration; Exceptional allows re-rolls on Perception Tests made with its functions, DW core 18848-18855). The fight engine rolls no auspex/Awareness Tests; its concealment is the target's miss chance (abilities.py 6675-6692) that no sensor removes; no stated limb location for the +2 cybernetic TB."),
+    ("wh40krp_trait", BC, "Auto-Stabilised"): (
+        "needs primitive: a card flag the converter reads to drop full_round from the creature's Heavy and Semi/Full Auto Burst abilities (fire without Brace, may move and fire, no unbraced penalty)."),
+    ("wh40krp_trait", DH, "Auto-Stabilised"): (
+        "needs primitive: a card flag making Semi/Full Auto Burst and Heavy abilities Half Actions (drop full_round set at codex_wh40krp.py 526-528 / 361-364), no Brace needed."),
+    ("wh40krp_trait", DW, "Auto-Stabilised"): (
+        "needs primitive: a card flag dropping full_round from burst and Heavy abilities (Half Action, may move and fire, never the -30 unbraced penalty)."),
+    ("wh40krp_trait", OW, "Auto-Stabilised"): (
+        "needs primitive: a card flag dropping full_round from heavy and burst abilities. creature_card marks every burst full_round (526-528), and no shape can remove it."),
+    ("wh40krp_trait", RT, "Auto-Stabilised"): (
+        "needs primitive: a card flag dropping full_round from burst and Heavy abilities (Half Action, may move and fire, no move-and-fire penalty, no Brace)."),
+    ("wh40krp_trait", BC, "Bellow of Khorne"): (
+        "needs primitive: an activated area Fear test (a Full Action, time main), which the initial-only card_traits shapes cannot express. Source: BC Tome of Blood 11792-11795, read again. Every living creature within 100 m (330 ft) in the engine's front arc makes an immediate 40K Fear test, counting the engine as one rank higher than its base rating. A creature that fails is Pinned (the existing 'pinned' mod, released by pin_escape) for 1d5 turns, as well as taking the normal Fear failure (the BC core Shock table, 40852-40866: Fear 1 +0, Fear 2 -10, Fear 3 -20, Fear 4 -30). The engine has no 40K Fear (X) test yet. abilities.py has only test_pass.fear and test_reroll.fear modifiers (4898) and no rating-based test. Checked carriers: Brass Scorpion (Tome of Blood 11981-11983) and Doom Blaster (12042-12044). Neither has a Fear trait: they carry Daemon Engine (7)/(8), which grants Fear immunity, not a rating. So 'one rank higher' reads as Fear (1), a +0 Willpower test. That reading is an assumption to record. Machines and daemons are not living and are unaffected."),
+    ("wh40krp_trait", BC, "Bestial"): (
+        "needs primitive: flee trigger on injury/fright, d100 WP test +0, failure = flees. No flee state; no 'hurt' shape in card_traits."),
+    ("wh40krp_trait", DH, "Bestial"): (
+        "needs primitive: flee trigger on injury/fright, d100 WP test +0 (kind 'bestial'), failure = flees. No flee state; card_traits has no 'hurt' shape."),
+    ("wh40krp_trait", DW, "Bestial"): (
+        "needs primitive: a flee trigger. When injured (time 'hurt') or frightened, a d100 Willpower test (+0, kind 'bestial'); on failure the creature flees (leaves the fight / retreats, no attacks). No flee/rout state exists (grep flee/morale in abilities.py and roster.py: only the voluntary 'withdraw' move mode, roster.py 1600-1719; frightened_source only blocks approach). card_traits has no non-initial shape. 'Unless starving or desperate' defaults to the test applying. Survival is out of combat. Verified DW core 13478-13486."),
+    ("wh40krp_trait", OW, "Bestial"): (
+        "needs primitive: flee trigger on injury/fright, Challenging (+0) d100 WP test, failure = flees. No flee state; no 'hurt' shape in card_traits."),
+    ("wh40krp_trait", RT, "Bestial"): (
+        "needs primitive: flee trigger on injury/fright, d100 WP test +0, failure = flees. No flee state; no 'hurt' shape in card_traits."),
+    ("wh40krp_trait", DW, "Bionic Locomotion"): (
+        "needs primitive: (1) Sprint (already a GAP for DW in translate.py 2320 and _talent line 901: +Agility Bonus metres on a Full Move, a doubled Run for one Round, 1 Fatigue on two consecutive Turns); (2) a per-location Toughness Bonus (+2 TB on the leg hit locations, after Unnatural Toughness; DW core 18748-18750) - the card has per-location armour (abilities.py 1402-1407) but TB is one global figure, and adding 2 to leg AP would let Penetration cut it. Only Exceptional (Good/Superior Quality on the stat block) grants Sprint; Common restores movement only, so the step needs the quality from the Implants line. Omitted (never arises in a fight): +20 to jump/leap Tests. Checked DW core 18738-18759, 18884-18890; stat blocks DW core 38719, Jericho Reach 22363."),
+    ("wh40krp_trait", DW, "Bionic Respiratory System"): (
+        "needs primitive: a d100 test kind for Toughness Tests against airborne toxins and gas weapons (e.g. test.airborne, +20 at all qualities); the engine's only such test is kind 'toxic' (abilities.py 5704-5719), which every Toxic weapon including blades and needles forces, so test.toxic +20 would over-apply; the engine has no gas/smoke weapon at all (grep gas/airborne/smoke/inhal: no hits). Also per-location TB on Body (general +2 from robust cybernetics, DW core 18748; but Bionic Heart, an internal organ, gives only +1, 18866-18872, so an internal lung's figure is ambiguous) - no per-location TB in the engine. Omitted: life support when armour is breached, scan-proofing. Checked DW core 18891-18901; stat blocks 38720, Jericho Reach 22364."),
+    ("wh40krp_trait", BC, "Blind"): (
+        "needs primitive: BC core 20783-20785 + 20821-20827 confirmed: auto-fails sight tests and all BS tests, -30 WS and most vision tests, no substitute senses, Blind Fighting reduces WS penalty to -15. 'blinded' is not in MODS (abilities.py 349-420; only critical_mod writes it at 5862-5864), so an initial {op: mod, stat: blinded, value: 1, until: encounter} does not validate. Its existing effects match: no ranged attacks (abilities.py 4364-4368) and -30 melee accuracy (6217-6219). Still needed: -30 on the holder's Parry (WS test) = defense -3, and with a 'blind_fighting' modifier (already in MODS, abilities.py 352, used today only for concealment at 6677) the melee and Parry penalty becomes -15 (accuracy -3, defense -1.5 rounded). Arguable extra: Dodge as a vision-aided test is not covered by the proposal."),
+    ("wh40krp_trait", DH, "Blind"): (
+        "needs primitive: DH core 40931-40935 confirmed. Register 'blinded' in MODS so a trait rule can grant it for the encounter; the engine already applies no ranged attacks and -30 melee (abilities.py 4364, 6217). Also apply -30 to the holder's Parry: defense -3."),
+    ("wh40krp_trait", DW, "Blind"): (
+        "needs primitive: DW core 13486-13490 confirmed (header lost in OCR). Register 'blinded' in MODS; existing effects match (abilities.py 4364, 6217); add -30 to Parry (defense -3)."),
+    ("wh40krp_trait", RT, "Blind"): (
+        "needs primitive: RT core 38888-38892 confirmed. Register 'blinded' in MODS for an encounter-long grant; existing no-ranged and -30 melee already match; add -30 to Parry (defense -3)."),
+    ("wh40krp_trait", BC, "Blood for the Blood God"): (
+        "needs primitive: BC core 52041-52044 confirmed (Bloodletter; 52567-52570 Juggernaut): no penalties from gore and blood; critical effects involving gore and blood do not apply. Needed: a card flag that makes forty_k_critical skip, on the holder, 'bleeding' (abilities.py 5892, death roll at 5992) and the 'blood in eyes' test_penalty (rending head row 2: -10 WS/BS for 1d10 turns, handled at abilities.py 5883-5890); the rest of each row (Fatigue, Stunned, limbs, death) still applies. The engine has no modifier or immunity tag for this. Note: the slick-blood Agility tests in the critical tables (rending body summaries) fall on other movers and are summary text only, so they need nothing in a one-on-one fight."),
+    ("wh40krp_trait", DH, "Blood for the Blood God"): (
+        "needs primitive: Creatures Anathema 7891-7894 (Flesh Hound) confirmed, same gore-and-blood text as Black Crusade. Same card flag: forty_k_critical skips 'bleeding' / Blood Loss (abilities.py 5892, 5992) and the blood-in-eyes test_penalty (rending head 2) on the holder; the rest of each row applies."),
+    ("wh40krp_trait", RT, "Blood for the Blood God"): (
+        "needs primitive: Koronus Bestiary 12965-12968 confirmed (not in RT core): no penalties from physical damage; Blood Loss, falling down due to damage and Weapon Skill penalties do not apply. Needed: a card flag (its own value, wider than the gore-and-blood wording) making forty_k_critical ignore on the holder 'bleeding' (abilities.py 5892), 'prone' (5828-5830), WS parts of 'test_penalty' (5883-5890) and the 'arm_useless' -20 WS (abilities.py 6220-6223). Stunned, Fatigue, lost limbs and death still apply."),
+    ("wh40krp_trait", BC, "Brutal Charge"): (
+        "needs primitive: 'charge_damage' MODS stat at abilities.py 4779, value 2X; unnumbered X = 3. Verified BC 20832-20834."),
+    ("wh40krp_trait", DH, "Brutal Charge"): (
+        "needs primitive: 'charge_damage' MODS stat at abilities.py 4779, +6. Verified DH 40936-40938."),
+    ("wh40krp_trait", DW, "Brutal Charge"): (
+        "needs primitive: a 'charge_damage' MODS stat added to the charge attack's bonus at abilities.py 4779-4780 (today only accuracy +2 + charge_accuracy). Value +6 (3 x2). MODS 'bonus' is unconditional, so it cannot stand in. Horde +1d10 never arises. Verified DW core 13498-13502."),
+    ("wh40krp_trait", OW, "Brutal Charge"): (
+        "needs primitive: 'charge_damage' MODS stat at abilities.py 4779, value 2X per attack in the charge turn (the engine's charge is the single offsets [0] attack). Unnumbered spelling uses X = 3. Verified OW 17080-17082."),
+    ("wh40krp_trait", RT, "Brutal Charge"): (
+        "needs primitive: 'charge_damage' MODS stat at abilities.py 4779, +6. Verified RT 38893-38895."),
+    ("wh40krp_trait", BC, "Burrower"): (
+        "no combat effect: BC core 20835-20845 confirmed: movement through soil/rock/sand at speed X, tunnel usable by one size smaller, 50% collapse per round. No attack, defence or damage; no 'burrow' anywhere in abilities.py, roster.py, terrain.py or FIGHT_ENGINE_REFERENCE.md, and the fight has no diggable ground."),
+    ("wh40krp_trait", DH, "Burrower"): (
+        "no combat effect: DH core 40939-40948 confirmed; movement through ground and a tunnel only. The engine has no diggable ground."),
+    ("wh40krp_trait", DW, "Burrower"): (
+        "no combat effect: DW core 13503-13513 confirmed; movement through ground and a tunnel only. Emergence attacks (e.g. Mawloc) are their own named special rules."),
+    ("wh40krp_trait", RT, "Burrower"): (
+        "no combat effect: RT core 38896-38905 confirmed (creatures at least one size smaller may use the tunnel); movement only."),
+    ("wh40krp_trait", DH, "Chameleon"): (
+        "no combat effect: Dark Heresy - Creatures Anathema.md 3987-3990 and 4024-4027 (Skin Taker footnote) give only -30 on Awareness Tests to discover the creature. There is no to-hit penalty and no miss chance once it is found. The engine has no visual hide-or-spot step. roster.py has only an auditory Listen against Move Silently check (roster.py 942-978, sensing.listen_dc), and the pair engine's concealment() reads only concealment mods (abilities.py 4217-4219). So neither 'concealment' nor 'invisible' is a faithful translation. The psychic power Chameleon (translate.py 1226) is a different rule."),
+    ("wh40krp_trait", DH, "Collar of Khorne"): (
+        "needs primitive: confirmed at Creatures Anathema.md 7895-7900. (1) Psychic Powers used against the Flesh Hound have their Threshold raised by 10. The engine's power_roll threshold is a fixed integer inside the power's own effect (abilities.py 1987-1992, checked at 6102), and nothing on the target can modify it. This needs a defender-side card key, e.g. 'psychic_threshold_vs': 10, added to the threshold of any power_roll aimed at this card. (2) and (3) are no extra damage from a force weapon wielder's Psy Rating, and Daemonic is ignored only after the wielder passes a Difficult (-10) Willpower Test. Both need force weapons, which the engine lacks: codex_wh40krp.py 238 marks 'Special' as the force weapon rule, a gap, and abilities.py has no force-weapon code. The psychic-hit bypass of daemonic_toughness (abilities.py 4018-4021) is for psychic hits, not force weapons, and stays unchanged."),
+    ("wh40krp_trait", BC, "Crawler"): (
+        "needs primitive: rough-terrain immunity (BC core 20846-20851). Needed: a holder mod that makes terrain.cost drop the rough extra and lets the charge check (roster.py 1478) cross 'rough'. The halved move (rounded up) is already in the printed Movement that creature_card (codex_wh40krp.py 582) turns into speed."),
+    ("wh40krp_trait", DH, "Crawler"): (
+        "needs primitive: rough-terrain immunity (DH core 40949-40952). Today terrain.cost adds the rough extra to every ground move, and roster.py 1478 refuses a charge that crosses 'rough'. Needed: a holder mod that removes both. The halved move is already applied, since creature_card (codex_wh40krp.py 582) reads speed from the printed Movement."),
+    ("wh40krp_trait", DW, "Crawler"): (
+        "needs primitive: immunity to rough terrain. The book (DW core 13513-13517) gives half the Agility Bonus as base move and no penalty for difficult terrain. The engine has no mod stat for ignoring rough ground: MODS (abilities.py 349-420) has none, terrain.cost (terrain.py 165-175) always adds the extra cost for 'rough' spans on the ground, and roster.py 1476-1479 refuses any charge whose path crosses a 'rough' zone. Needed: a holder mod such as 'ignore_rough' that makes cost() skip the rough extra and lets the charge-path check ignore 'rough' zones. The halved move is already applied: the printed Movement is already halved, and creature_card (codex_wh40krp.py 582) turns it into speed with idioms.speed."),
+    ("wh40krp_trait", RT, "Crawler"): (
+        "needs primitive: rough-terrain immunity (RT core 38906-38909: half Agility Bonus rounded up, no penalty for difficult terrain). Needed: a holder mod that makes terrain.cost (terrain.py 165-175) drop the rough extra and lets the charge check (roster.py 1478) cross 'rough'. The halved move is already in the printed Movement that creature_card turns into speed."),
+    ("wh40krp_trait", DH, "Creature of the Warp"): (
+        "no combat effect: the engine never rolls Psychic Phenomena or Perils of the Warp (PHENOMENA gap, translate.py 1100), so the creature already never invokes them. Revisit if Phenomena is built."),
+    ("wh40krp_trait", RT, "Creature of the Warp"): (
+        "no combat effect: the engine rolls no Psychic Phenomena (PHENOMENA gap, translate.py 1100), so this immunity changes nothing now. Revisit if Phenomena is built."),
+    ("wh40krp_trait", DH, "Cryptos Possession"): (
+        "needs primitive: possession of the opponent. Source: Dark Heresy - Disciples of the Dark Gods 7869-7899, read again. The Cryptos must touch the target and spend a Full Action. Each round both make opposed Willpower tests (the existing D100_TEST opposed mode), and each side's Degrees of Success add up across rounds. When one side gets 5 ahead: if the Cryptos wins, the target is possessed and leaves the fight under its control, so its side loses a one-on-one fight. If the target wins, the Cryptos is Stunned for 1d10 rounds (existing ffg_stun) and cannot try that target again for 24 hours, which means not again this fight. For the already-possessed Cryptos Ministorum Preacher, the stat block is the possessed profile. Its remaining fight rule needs a card swap: on its first 40K Critical Damage, or a powerful electrical shock, the Cryptos is cast out, leaving the Cryptos Natural Form at 1 Wound. The engine has no card swap on a critical."),
+    ("wh40krp_trait", DW, "Cybernetic Senses"): (
+        "needs primitive: (1) a resist Test for sense attacks (+20 to Tests to resist blinding flashes or deafening noises, DW core 18902-18917); the engine applies photon_flash/blinded with no resist Test, only an immunity check (abilities.py 4941-4946), so there is no test kind to modify. (2) the Heightened Senses half (+10 per sense) would be test.sight etc. via HEIGHTENED_SENSES (translate.py 427-431), but d100_roll sums only test.<characteristic> and test.<kind> (abilities.py 5655-5660), and the only Perception kind rolled is night_visual_perception, so test.sight never applies; a sight bonus would need to reach night_visual_perception. (3) Only Exceptional (Good/Superior) has any effect; the step needs the quality from the Implants line (both carriers: 'all Superior Quality', DW core 38722-38724, Jericho Reach 22366-22368). Dark Sight / Photo-Visor are separate rows."),
+    ("wh40krp_trait", BC, "Daemon Engine"): (
+        "needs primitive: . Tome of Blood 11778-11786: Daemon Engine (X) = From Beyond + The Stuff of Nightmares, plus +X TB negated by force, holy and direct-damage psychic powers (BC core has no entry). BC core 21051-21055 From Beyond: immune to Fear, Pinning, Insanity, mind-controlling powers. BC core 21417-21424 Stuff of Nightmares: immune to poison, disease, breathing, bleeding, stunning, AND ignores any critical result other than one that destroys it outright unless caused by a psychic power, force weapon or holy attack. The proposal missed bleeding immunity and the critical-ignore. Needed: one row that both sets card keys {'daemonic_toughness': {'bonus': '$n', 'source': ...}, 'effect_immunities': ['stun','poison','mind_affecting']} and adds initial mods test_pass.fear 1 / test_pass.pinning 1 until encounter (Fearless pattern, translate.py 138-148); shapes (a) and (b) are exclusive. Also: forty_k_critical must skip 'bleeding' (abilities.py 5892) and every non-lethal Critical Effect on this card unless the hit was psychic/force/holy; the critical-table 'stunned' path (abilities.py 5814-5818, apply_ffg_stun direct) must respect effect_immunities 'stun' (ffg_stun at 5690 does, the crit path does not). In practice Tome of Blood Table 3-8 Daemon Engine critical chart replaces the creature table (separate special rule). Printed Total TB already includes +X, so card DR already holds it. Not modelled: force and holy weapons negating X (only psychic hits bypass daemonic_toughness, abilities.py 4017). Out of scope: Insanity, Disease, breathing."),
+    ("wh40krp_trait", BC, "Daemonic"): (
+        "needs primitive: the +X TB is already applied (statblock.py 346-349 reads the rank; creature_card sets daemonic_toughness, codex_wh40krp.py 645-650), and psychic Focus hits already strip it (abilities.py 4017-4021). Still missing: the bypass by force-weapon profiles, holy attacks and attackers whose card has daemonic_toughness; effect_immunities ['poison', 'disease'] (Toxic checks 'poison'); the psychic benefits for Daemonic psykers (40K psychic primitive)."),
+    ("wh40krp_trait", DH, "Daemonic"): (
+        "needs primitive: Daemonic toughness in Dark Heresy (core 40954-40959: TB doubled except against force weapons, Psychic Powers, holy attacks or other Daemonic creatures; immune to poison and disease). A bare 'Daemonic' block gets nothing from creature_card today (a 'Daemonic (TB N)' block gets the doubled TB in DR via statblock.total_tb but no daemonic_toughness). Needed: daemonic_toughness {bonus: base TB} in DR; the bypass for force weapons, holy attacks and Daemonic attackers, beyond psychic Focus hits (abilities.py 4017); effect_immunities ['poison', 'disease']."),
+    ("wh40krp_trait", DW, "Daemonic"): (
+        "needs primitive: Daemonic toughness on Deathwatch cards. creature_card sets daemonic_toughness only for Black Crusade ranks (statblock.py 346-349), and DW blocks print bare 'Daemonic' with no multiplier (Daemon Prince, lines 36190-36210). The amount must come from the block's printed bracketed TB: Daemon Prince T 45 with Unnatural Toughness (x2) derives TB 8 but prints (12), so daemonic_toughness {bonus: printed TB - Unnatural-derived TB} = 4, added to the card's DR (today DR uses the derived 8 unless a Total TB line exists). Then: (2) the bypass extended beyond psychic Focus hits (abilities.py 4017-4021) to force-weapon profiles, holy (sanctified) attacks and attackers whose card has daemonic_toughness; (3) effect_immunities ['poison', 'disease'] (Toxic checks 'poison', abilities.py 5711). Item (3) alone fits the card shape."),
+    ("wh40krp_trait", OW, "Daemonic"): (
+        "needs primitive: creature_card reads the Daemonic (X) rank only for Black Crusade (statblock.py 346-349), so an Only War 'Daemonic (4)' card (e.g. line 37850) gets no +X TB; a block printing 'Daemonic (TB 6)' (line 38322) gets it in DR via total_tb but no daemonic_toughness record. Needed: daemonic_toughness {bonus: X} in DR; a bypass by force weapons, holy attacks and Daemonic attackers, not only psychic Focus hits (abilities.py 4017); effect_immunities ['poison', 'disease']. The Chapter VII psychic benefits are part of the unbuilt 40K psychic primitive."),
+    ("wh40krp_trait", RT, "Daemonic"): (
+        "needs primitive: Rogue Trader blocks print 'Daemonic (TB N)' (e.g. line 40452), which statblock.total_tb reads into the card's DR (codex_wh40krp.py 417-420), so the doubled TB is in DR. But no daemonic_toughness is recorded, so even psychic Focus hits do not strip it. Needed: daemonic_toughness {bonus: N - base TB}; a bypass by force weapons, holy attacks and Daemonic attackers (beyond abilities.py 4017); effect_immunities ['poison', 'disease']."),
+    ("wh40krp_trait", BC, "Daemonic Presence"): (
+        "needs primitive: an enemy aura carried by the bearer: every enemy within R metres (feet(R), moving with the bearer, re-checked when the test is rolled) takes test.wp -P on d100 Willpower tests (pinning, pinning_escape, critical-row WP tests, Fear tests once built); R and P read from the creature's own footnote (BC: 5 m/-5, 10 m/-10, 20 m/-10 plus test.t -10 for the first Great Unclean One, 20 m/-20). No card_traits shape can modify the opponent."),
+    ("wh40krp_trait", DH, "Daemonic Presence"): (
+        "needs primitive: an aura on the bearer: every other creature within R metres (feet(R), moving with the bearer) takes test.wp -10 on d100 Willpower tests; R from the block (20 m or 25 m; Daemonhost radius = half its Willpower in metres, since the book gives the diameter). The Daemonhost phenomena table is a separate table-resolved rule. Initial rules can only modify the bearer."),
+    ("wh40krp_trait", DW, "Daemonic Presence"): (
+        "needs primitive: an enemy aura on the bearer: enemies (for the Lord of Change, all other characters) within R metres (feet(R), moving with it) take test.wp -P on d100 Willpower tests; DW values 25 m/-20 (Greater Daemons) and 10 m/-10 (Bloodletter, Pink Horror). The parser must read 'Daemonic Presence (TB 12)' (MotX 10494) as Daemonic (TB 12)."),
+    ("wh40krp_trait", RT, "Daemonic Presence"): (
+        "needs primitive: an aura on the bearer: every creature within 20 m (feet(20) = 65 ft, moving with the bearer) takes test.wp -10 on d100 Willpower tests; plus a card flag for the RT talents that grant immunity to Daemonic Presence (11828, 12052-12059). Initial rules can only modify the bearer."),
+    ("wh40krp_trait", DH, "Dark Pact"): (
+        "needs primitive: Invoking the Daemon mid-fight. The card needs Fate Points (Sydom has Touched by the Fates (3); see the Touched by the Fates gap). Then an action spends 1 Fate Point and makes a Willpower Test at -20 (test op, stat wp, modifier -20). On success, the engine summons an unbound Daemonhost card (DH core Daemonhost profile) as an uncontrolled third party for the rest of the encounter. Omitted: Corruption Points, the Mask of Seeming (-30 to divination), and pact-specific boons, which the stat block lists separately. Source: DH core 34228-34272."),
+    ("wh40krp_trait", RT, "Dark Pact"): (
+        "no combat effect: the summoning rituals cannot be performed during combat encounters (RT core 39999-40003)."),
+    ("wh40krp_trait", BC, "Deadly Natural Weapons"): (
+        "already applied: printed natural weapon carries no Primitive, so none is set; natural names get power_category 'natural' (codex_wh40krp.py 492-502)."),
+    ("wh40krp_trait", OW, "Deadly Natural Weapons"): (
+        "already applied: qualities come from the printed line (codex_wh40krp.py 492-497); natural names get power_category 'natural' (500-502). A name the NATURAL_WEAPON regex misses (e.g. 'Huge fist') is a regex issue, not this trait."),
+    ("wh40krp_trait", RT, "Deadly Natural Weapons"): (
+        "already applied: the printed natural weapons carry no Primitive and creature_card takes qualities from the printed line; NATURAL_WEAPON names ('bite') get power_category 'natural'."),
+    ("wh40krp_trait", DW, "Disciplined"): (
+        "needs primitive: 40K Hordes, meaning Magnitude as the damage track and Horde breaking. Source: DW core 13540-13545, with the errata. The horde ignores the -10 Willpower penalty to resist breaking below 50% Magnitude, and below 25% it tests at -10 instead of breaking automatically. Carriers in engine_data.json: Stigmartus Infantry and The Undying (Deathwatch: The Achilus Assault). Both are Horde-tagged, print Wounds 15 and no Magnitude, and are fought as single creatures. The engine has no Magnitude or breaking. This matches the existing Storm of Iron GAPS rows (translate.py 2170-2171)."),
+    ("wh40krp_trait", DH, "Diseased"): (
+        "no combat effect: Dark Heresy - Disciples of The Dark Gods.md lines 12238-12276 (Fydae Strain) set the incubation at 10 minutes to 5 days, so the hour of -30 to all Tests and the death never land inside a fight of a few Rounds. omitted=['50% infection on a damaging bite or wound, 75% on a Critical Wound, 5-30% by contact', 'Hard (-10) Toughness Test to resist', '10 minute to 5 day incubation, then -30 to all Tests for about an hour, then death and rising as a Plague Zombie', 'immunity for Daemonic, From Beyond, Machine (3+), Pure Faith, Rite of Pure Thought and Dark Pact; +20 from Unshakable Faith']. The Plague Zombie carries it as 'Diseased (Fydae Strain)' (line 12554). The Vile Savant's separate 'Diseased††' (lines 12628 and 12643-12646) is a different rule: it gives all of the Savant's attacks the Toxic quality, which does matter in a fight. It belongs on that creature's own weapons, not on this row. The Dark Heresy core has no Diseased trait."),
+    ("wh40krp_trait", BC, "Eater of the Dead"): (
+        "needs ruling: Does a Kroot start a fight already fed, holding bonus Wounds from a corpse eaten beforehand (Tome of Blood 7814-7823)? The book gives no action cost for eating mid-fight, and the bonus lasts TB hours. If yes, the rule is ready: an initial mod temp_hp = '={5*min(3,tb)}', params ['tb']. That assumes a typical corpse TB of 3, capped at the Kroot's TB, at x5 HP per Wound. temp_hp is an existing stat (abilities.py 385, 2528) and is lost first to damage, as the book says."),
+    ("wh40krp_trait", DW, "Eater of the Dead"): (
+        "needs ruling: Does a Kroot start a fight already fed (Mark of the Xenos 1783-1810)? Eating has no stated action cost in a fight, and the bonus Wounds last TB hours. If yes: an initial mod temp_hp = '={5*min(3,tb)}', params ['tb'] (the book says the corpse TB is 'typically three'). The doubled natural healing is out of the fight. The +1 Wound per other healing would need a heal-amount modifier primitive."),
+    ("wh40krp_trait", OW, "Eater of the Dead"): (
+        "needs primitive: a once-per-encounter Full Action heal, which the card_traits shapes (initial, card, natural profile) cannot express. It removes 1d10 Damage, 5d10 HP by the Healer precedent (translate.py 98-103, 1d5 Damage = 5d5), clearing Critical Damage levels first. It needs raw flesh on hand: a corpse in the fight, or a ruling that the Kroot always carries meat."),
+    ("wh40krp_trait", BC, "Fear"): (
+        "needs primitive: 40K Fear, the same primitive as the Deathwatch row: an opening Willpower test of kind \"fear\" at -10 x (n-1), then Table 8-4: Shock at d100 +10 per Degree of Failure, with Snap Out of It tests. A Black Crusade Heretic player-character opponent (card flag) uses the Heretic column (+10/0/-10/-20, i.e. -10 x (n-2)) and reduces the Shock roll by its Infamy (minimum 1). Only the highest Fear source is tested each Round."),
+    ("wh40krp_trait", DH, "Fear"): (
+        "needs primitive: 40K Fear, the same primitive as the Deathwatch row: an opening Willpower test of kind \"fear\" at -10 x (n-1) for each opponent (Will save by TEST_SAVE without characteristics), then Table 8-4 at d100 +10 per Degree of Failure, tiers 01-170 as on the Deathwatch row. Dark Heresy's 171+ (line 33229-33233) differs: acute hallucinations for 2d10 Rounds (treat as the 131-140 random-attack behaviour), then -20 to all tests for the encounter. Snap Out of It is a Willpower test each turn. Insanity Points and the 1d10 permanent Willpower damage have no fight effect. No Space Marine exception in this line."),
+    ("wh40krp_trait", DW, "Fear"): (
+        "needs primitive: 40K Fear imposed on the opponent. Initial rules are self modifiers only (abilities.py 3554-3566), and the only existing fear pieces are the defender-side hooks test_pass.fear / test_reroll.fear (abilities.py 4898) and the 3.5e frighten op (roster.py 2764). Needed: at the fight's opening each opponent takes a Willpower test of kind \"fear\" at -10 x (n-1) (Table 9-6: 0/-10/-20/-30); a card without characteristics uses its Will save (TEST_SAVE). On a failure roll d100 +10 per Degree of Failure on Table 9-7 (lines 28700-28745): 01-20 one Half Action next turn; 21-40 -10 all tests (test.all -10, accuracy -2) until Snapped Out Of It; 41-60 cannot approach, -10 for the encounter; 61-80 no actions until snapped out, then -10; 81-100 flee, or if prevented Half Actions only at -20; 101-120 unconscious 1d5 rounds then -10; 121-130 helpless 1d5 rounds, drops held items, then one Half Action a turn; 131-140 attacks at random until snapped out; 141-160 helpless 1d5+1 rounds then -20; 161-170 catatonic (out of the fight); 171+ Challenging (+0) Toughness test or die, else catatonic. Snap Out of It: a Willpower test on its next turn where the row allows. A Battle-Brother (Space Marine) opponent does not roll: -10 per Degree of Fear on its Willpower tests while facing the creature (lines 28640-28665). Only the highest Fear source counts each round; a Horde counts one degree higher."),
+    ("wh40krp_trait", OW, "Fear"): (
+        "needs primitive: 40K Fear, the same primitive as the Deathwatch row: an opening Willpower test of kind \"fear\" at -10 x (n-1) (Will save by TEST_SAVE without characteristics), then Table 9-5 at d100 +10 per Degree of Failure with that table's rows (171+ = heart stops: Challenging (+0) Toughness test or die, else catatonic; line 33127), with Snap Out of It (a Willpower test each turn). The Comrade rule (follows its PC, counts as 81-100) applies only when a Comrade fights beside a PC."),
+    ("wh40krp_trait", RT, "Fear"): (
+        "needs primitive: 40K Fear, the same primitive as the Deathwatch row: an opening Willpower test of kind \"fear\" at -10 x (n-1), then Table 10-4 at d100 +10 per Degree of Failure. Its rows follow Dark Heresy Table 8-4, including 171+ = acute hallucinations 2d10 Rounds then -20 (RT line 32633-32640). Snap Out of It tests each turn. Insanity Points are omitted (no fight effect)."),
+    ("wh40krp_trait", DH, "Fearful Aura"): (
+        "needs primitive: a 40K Fear rating on a creature (Willpower Fear Test at 0/-10/-20/-30 for Fear 1-4 when a foe first sees it; failure in combat rolls on the DH Shock Table at +10 per Degree of Failure, with per-Turn Willpower snap-out tests). The cast itself can already use the existing Dark Heresy POWER_ROLL op (abilities.py validate_power_roll, ~line 1980: Psy Rating d10 + WPB vs Threshold, Overbleed 'degrees' with 'step' 10), so only the Fear rating is missing: on success Fear 2, +1 per 10 points over the Threshold. Core Threshold is 7 (Dark Heresy - Core Rulebook.pdf.md lines 24869-24887); Solace's Sorcery listing prints (9) (Disciples of The Dark Gods lines 10766-10768). The parenthesised number is the Threshold, never the Fear rating. No Fear-rating key exists in abilities.py, codex_wh40krp.py or FIGHT_ENGINE_REFERENCE.md (frighten is the 3.5e will-save aura). Matches the existing GAPS entry (translate.py lines 1301-1302)."),
+    ("wh40krp_trait", DW, "Fieldcraft"): (
+        "no combat effect: Concealment, Shadowing and Silent Move tests are not rolled in the engine's fights. Forest or jungle as open terrain is travel movement; the only undergrowth rule is in skill_check.py (Climb/movement checks), not fight movement."),
+    ("wh40krp_trait", RT, "Fieldcraft"): (
+        "no combat effect: stealth tests are not rolled in fights, and forest movement is travel."),
+    ("wh40krp_trait", DW, "Fire Drill"): (
+        "needs primitive: Hordes (magnitude damage and Horde attacks), as translate.py HORDES. Fire Drill (Horde) (DW core 13660-13664) gives one extra ranged attack to a Horde only. Its carriers are Troops-type entries that become Hordes: Gun Drones and Tau Fire Warriors (DW core 36686, 36713), Pathfinders when in a Horde (Mark of the Xenos 2993-2996), and drones in The Achilus Assault (5977, 10447). A single creature with the trait gets nothing."),
+    ("wh40krp_trait", DH, "Hard Target"): (
+        "needs primitive: confirmed at DH Core 18786-18795. Whenever the bearer Charges or Runs, all opponents take -20 BS to hit it with ranged weapons until the start of its next Turn: -4 accuracy, ranged only, against the bearer. The engine has no Run action and no incoming ranged-only modifier (no such stat in MODS; RANGED_VS_BEARER at translate.py 1111). This is the same gap as the talent row at translate.py 2314."),
+    ("wh40krp_trait", RT, "Hard Target"): (
+        "needs primitive: confirmed at RT Core 12456-12463 (Charge or Run Actions; -20 to BS Tests to hit with a ranged weapon until the start of the Explorer's next Turn), i.e. -4 accuracy on ranged attacks against the bearer. The engine has no Run action and no incoming ranged-only modifier. This is the same gap as translate.py 2317. The Rak'Gol (Koronus Bestiary 9452) carry this talent."),
+    ("wh40krp_trait", BC, "Hoverer"): (
+        "needs primitive: hover-only flight capped at 2 m (BC core 21061-21065: X replaces the Agility Bonus for Movement). Fly speed = feet(2X) rounded to 5. BC core 53727-53744 prints Movement 6/12/18/36 with Hoverer (6), giving 40 ft, the speed creature_card already sets. It must land unharmed when it stops flying."),
+    ("wh40krp_trait", DH, "Hoverer"): (
+        "needs primitive: hover-only flight capped at 2 m (about 5 ft) (DH core 41029-41032), since the 'flight' mod allows any height. Fly speed = feet(2X) rounded to 5, the same as the printed Movement. A bare 'Hoverer' uses the card's speed. It must land unharmed when it stops flying."),
+    ("wh40krp_trait", DW, "Hoverer"): (
+        "needs primitive: hover-only flight capped at 2 m (about 5 ft) above the ground (DW core 13681-13685, 22146-22186). The 'flight' mod (roster.py 1356-1361) has no ceiling, and route(fly=True) (terrain.py 196-205) climbs over obstacle tops. Fly speed = feet(2X) rounded to 5, which equals idioms.speed(2X) and the printed Movement. feet is in the converter's FUNCTIONS (codex_wh40krp.py 1636). terrain.cost already skips rough off the ground. The engine also needs an unharmed landing when it stops flying (check_landing applies a fall). The Python is the flight half, to use only once the cap exists. A bare 'Hoverer' uses the card's speed."),
+    ("wh40krp_trait", RT, "Hoverer"): (
+        "needs primitive: hover-only flight capped at 2 m above the ground (RT core 38923-38926), since the engine 'flight' mod has no ceiling. Fly speed = feet(2X) rounded to 5, matching the printed Movement. It must land unharmed when it stops flying."),
+    ("wh40krp_trait", RT, "Hunting Frenzy"): (
+        "needs primitive: confirmed at Koronus Bestiary.md 9452-9457 (Frenzy talent, entered at once as a Free Action) and RT Core 12376-12404 (+10 WS/S/T/WP; -20 BS/Int; attack the nearest enemy in melee; must use All-Out Attack in melee if possible; no Parry, retreat or flight; immune to Fear, Pinning, stunning and Fatigue; lasts the whole combat; no Psychic Techniques). Expressible as initial mods: char.s/char.t/char.wp +10 (these move damage and DR through the bonuses, abilities.py 1052-1070), char.int -20, frenzied_no_parry, test_pass.fear, test_pass.pinning. Missing: (1) melee-only +2 accuracy and ranged-only -4 accuracy. 'accuracy' is global, char.ws/char.bs touch only d100 tests, and Rak'Gol weapons are not natural profiles. (2) A forced All-Out Attack. abilities.py 6811-6816 sets all_out from frenzied_no_parry only when the defender has no dodge, and Rak'Gol have Dodge +10 (9449). (3) Stun immunity, which is a card key (effect_immunities 'stun'), not an initial mod; stun_resist is only a test. Omitted: Fatigue (not in the engine), psychic techniques (Rak'Gol have none), and nearest-enemy targeting (automatic one-on-one). The same open gap as the Frenzy talent rows at translate.py 2349-2351."),
+    ("wh40krp_trait", OW, "Hyperactive Nymune Organ"): (
+        "no combat effect: once per Round the creature takes one level of Fatigue for one more Reaction (OW Enemies of the Imperium 9391-9395). The hybrid keeps GURPS active defenses, which already allow a defense against every attack (owner ruling 2026-12-19 (a), translate.py REACTION_ONLY), so neither the extra Reaction nor its Fatigue cost ever comes up."),
+    ("wh40krp_trait", BC, "Improved Natural Weapons"): (
+        "already applied: Black Crusade core 21056-21060 (Deadly Natural Weapons; 41754-41756 'Previously named Improved Natural Weapons'). Black Crusade Primitive (X) is never applied to cards (codex_wh40krp.py 493-496), so these profiles already roll without Primitive. The future Primitive (7) cap must skip creatures with this trait; the no-Parry restriction is the Natural Weapons row's primitive."),
+    ("wh40krp_trait", DH, "Improved Natural Weapons"): (
+        "already applied: Dark Heresy - Creatures Anathema.md lines 256-259 ('natural weapons no longer count as Primitive'). The card's natural profiles are Primitive only when the printed weapon states it (codex_wh40krp.py 302-309, 497). If the Natural Weapons primitive later forces Primitive on natural profiles, it must skip creatures with this trait."),
+    ("wh40krp_trait", DW, "Improved Natural Weapons"): (
+        "already applied: creature_card sets primitive only when the printed weapon carries the Primitive quality (_armour_terms, codex_wh40krp.py 302-309, called at 497), and these blocks print none (e.g. DW Termagant 'Claws (1d10+3 R; Pen 3)', Hormagaunt 'Scything Talons (1d10+5 R; Pen 3)'), so the profiles are already non-Primitive. The inherited Natural Weapons restriction (no Parry) is the Natural Weapons row's primitive, which must treat this trait as having Natural Weapons and must not force Primitive on it."),
+    ("wh40krp_trait", RT, "Improved Natural Weapons"): (
+        "already applied: Rogue Trader - The Koronus Bestiary.md lines 233-237. Printed natural weapons on these blocks carry no Primitive quality and creature_card sets primitive only from the printed quality (codex_wh40krp.py 302-309, 497)."),
+    ("wh40krp_trait", DH, "Incorporeal"): (
+        "needs primitive: 40K Incorporeal on a card (card key \"incorporeal\": true). (1) A strike against it deals 0 damage unless the attacker is itself incorporeal or Daemonic/a warp creature (card daemonic_toughness or a From Beyond/Daemonic tag), the strike is a psychic power (energy kind \"psychic\" / psychic_bolt), or the profile is a force weapon. (2) Its own strikes deal 0 damage to a target without the key unless the ability is marked as able to affect the material world. Ruling needed: whether the Warp Weapon quality on these creatures' attacks (Sadu'sen, Warp Spectre, Revenant; Alley Reaper's shears have none) counts as the 'suitable special ability'. Omitted: +30 Concealment, silent movement, passing through walls, Gellar fields (no terrain or stealth in a duel). Source: DH core 40964-40982."),
+    ("wh40krp_trait", DW, "Incorporeal"): (
+        "needs primitive: 40K Incorporeal on a card (card key \"incorporeal\"). Strikes against it deal 0 damage unless they come from an incorporeal or Daemonic/warp attacker, a psychic power (kind \"psychic\") or a force-weapon profile. Its own strikes deal 0 damage to non-incorporeal targets unless the ability is marked material-affecting. Ruling needed: whether the Revenant's Warp Weapon touch (1d10+5 E, Warp Weapon) counts as a 'suitable special ability'. Omitted: concealment, silence, walls, Gellar Field. Source: DW core 13686-13705."),
+    ("wh40krp_trait", DW, "Instinctive Behaviour"): (
+        "needs primitive: a condition on whether an allied Synapse Creature is present, plus a parenthesised choice (Feed/Lurk/Stalk) passed as text. Shape (a) passes only numbers and characteristics. Source: DW core 13706-13741. Feed without synapse: Fearless (test_pass.fear) plus the Frenzied state, which is still a gap in DW Frenzy. Lurk: an AI flee-unless-cornered policy. Stalk: Stealth +10 has no fight effect, but attacking only when outnumbering the foe needs the same AI hook."),
+    ("wh40krp_trait", OW, "Kroot Leap"): (
+        "needs primitive: an on-Charge-hit trigger running a free 40K Knock-Down (Only War - Enemies of the Imperium.md 9398-9411; OW core 27727-27741): Opposed Strength d100 Test at +10 (combined with a Charge); attacker wins -> target Prone (needs a Stand Action); attacker wins by 2+ DoS -> may add 1d5-3+SB Damage (x2 scale, Armour+TB apply) and 1 Fatigue; target wins by 2+ DoS -> attacker Prone. The engine's only prone-from-attack is the d20 trip op, and card_traits has no on-charge-hit shape; same gap already recorded for the DW line (translate.py 2181). Omitted: jumping intervening obstacles (open ground)."),
+    ("wh40krp_trait", DW, "Kroot Physiology"): (
+        "no combat effect: Mark of the Xenos.md 1816-1820 says only that a Kroot in armour of more than 3 AP loses Unnatural Perception and Fieldcraft. The two Kroot stat blocks that carry it (1730, 1771) wear Hide Armour (Body 2) at 1733 and 1774, so the condition never triggers. The traits it would switch off are Perception and stealth or terrain movement (Fieldcraft 1806-1810), which the fight engine does not roll."),
+    ("wh40krp_trait", DW, "MIU interface"): (
+        "no combat effect: +10 to Tech-Use/Pilot/Drive (Common) and also machine-spirit communication, Logic, Inquiry and Ballistic Skill only when interfaced with MIU systems (Exceptional; DW core 18918-18931). Neither carrier's weapons are MIU-linked (Infernus Pistol/Las-Scalpel/hands, DW core 38725-38729; palm hand flamer and plasma pistol, Jericho Reach 22369-22374), and the engine rolls none of the other Tests."),
+    ("wh40krp_trait", DW, "Make It Work"): (
+        "already applied: codex_wh40krp.py creature_card 517-522: a stat-block weapon's 'unreliable' quality is not in NO_ENGINE_EFFECT, APPLIED_QUALITIES or CARD_QUALITIES. It is only listed under omitted ('unreliable not applied'), and the weapon is still put on the card. The engine has no jam (no jam/reliability code in abilities.py, fused_round.py or roster.py), so Ork weapons already never jam (Mark of the Xenos 6053-6054). Citation correction: QUALITY_GAPS 183-185 is the armoury compile path (weapon_profile 298 raises Unsupported), not creature_card. If a jam primitive is added, exempt this trait's holders."),
+    ("wh40krp_trait", OW, "Make It Work"): (
+        "already applied: codex_wh40krp.py creature_card 517-522: Unreliable on a stat-block weapon is only noted under omitted and never applied, and the weapon is kept, so Ork weapons already never jam (OW core 39232-39234). Exempt the holders if jams are added."),
+    ("wh40krp_trait", RT, "Make It Work"): (
+        "already applied: codex_wh40krp.py creature_card 517-522: Unreliable is never applied (there is no jam primitive), and the weapon is kept, so the trait's effect already holds (Koronus Bestiary 7053-7054). Exempt the holders if jams are added."),
+    ("wh40krp_trait", BC, "Mark of Tzeentch"): (
+        "needs primitive: psychic powers on 40K cards. Unnatural Willpower (+1) adds 1 to the Willpower Bonus and Psy Rating goes up by 1 (BC core 12862-12866; Gift version 44885-44898, which also makes the bearer a Bound psyker). Both only feed psychic powers, through the wpb and pr parameters of the psychic rows (translate.py 101-112). Cards carry none (codex_wh40krp.py 795), and abilities has no Willpower Bonus mod (CHARACTERISTIC_BONUSES = sb, tb). Bound-psyker Perils also needs the Psychic Phenomena/Perils primitive."),
+    ("wh40krp_trait", BC, "Mechanicus Implants"): (
+        "needs primitive: only the respirator has a fight rule (+20 to resist airborne toxins and gas weapons). No fight attack rolls a gas/airborne Toughness test: grep of abilities.py and the 40K importers finds no gas kind; exposure_gear.py routes inhaled_gas/airborne_contaminant serve scheduled exposure checks only; 'toxic' (abilities.py 5704-5719) is hit-delivered and the respirator does not cover it. Once a gas attack exists: initial {op: mod, stat: test.gas, value: 20, until: encounter} (test.<kind> validates via TEST_STATS)."),
+    ("wh40krp_trait", DH, "Mechanicus Implants"): (
+        "needs primitive: respirator +20 vs airborne toxins and gas weapons is the only fight rule; no gas Toughness test exists in the fight engine. Then initial test.gas +20 for the encounter."),
+    ("wh40krp_trait", DW, "Mechanicus Implants"): (
+        "needs primitive: respirator +20 vs airborne toxins and gas weapons; no gas Toughness test exists in the fight engine (only hit-delivered 'toxic'). Then initial test.gas +20 for the encounter."),
+    ("wh40krp_trait", RT, "Mechanicus Implants"): (
+        "needs primitive: respirator +20% vs airborne toxins and gas weapons; no fight attack rolls such a test today. Then initial test.gas +20 for the encounter."),
+    ("wh40krp_trait", DW, "Might Makes Right"): (
+        "no combat effect: Intimidate substitutes for Command Tests among Orks; the engine rolls no Command test in a fight."),
+    ("wh40krp_trait", RT, "Might Makes Right"): (
+        "no combat effect: a Kaptin uses Intimidate for Command Tests among greenskins; no Command test is rolled in a fight."),
+    ("wh40krp_trait", DH, "Mind Scan"): (
+        "no combat effect: . Source: DH core 27197-27240, a Touch-range Extended Action power, Threshold 23. Over several rounds of opposed Willpower tests it reads the target's thoughts and memories. It deals no damage and sets no modifier or condition. The carriers' 'Mind Scan (25)' is the power's Threshold in a Sorcery list, which the parser read as a trait."),
+    ("wh40krp_trait", RT, "Mind Scan"): (
+        "no combat effect: . Source: RT core 19769-19800, a telepathic technique with range 250 m x Psy Rating. It senses the number, location, relative strength and psyker status of minds in range, and opens Mind Probe at 4 Degrees of Success. It gives nothing to damage, accuracy or defense, and sets no condition in a one-on-one fight. It is a psychic technique the parser read as a trait."),
+    ("wh40krp_trait", DH, "Mob Rule"): (
+        "needs primitive: an ally-count test modifier: +10 on test.fear, test.pinning and test.pinning_escape for each other allied Ork (for Gretchin, each allied Ork) within 10 m (33 ft), recounted when the test is rolled; 0 with no allied Orks. Initial mods are fixed values, so no shape can count allies."),
+    ("wh40krp_trait", DW, "Mob Rule"): (
+        "needs primitive: ally-count modifier: test.fear, test.pinning and test.pinning_escape +10 per other allied Ork within 10 m (33 ft), counted when tested; Horde immunity needs Hordes. 0 when alone."),
+    ("wh40krp_trait", OW, "Mob Rule"): (
+        "needs primitive: ally-count modifier: test.fear, test.pinning and test.pinning_escape +10 per other allied creature of the same kind (Orks for Orks, Gretchin for Gretchin) within 10 m (33 ft), counted when tested; 0 when alone."),
+    ("wh40krp_trait", RT, "Mob Rule"): (
+        "needs primitive: ally-count modifier: test.fear, test.pinning and test.pinning_escape +10 per other allied Ork within 10 m (33 ft), counted when the test is rolled; 0 when the Ork fights alone."),
+    ("wh40krp_trait", BC, "Multiple Arms"): (
+        "needs primitive: extend two_weapon_pairs so that with Two Weapon Wielder (Melee) and Multiple Arms (X) the best melee/natural weapon gives X//2 additional attacks in the Full Action at the two-weapon penalty. Random X ('1d5', '1d10') rolled at card build. Athletics never arises. Verified BC 21095-21105."),
+    ("wh40krp_trait", DH, "Multiple Arms"): (
+        "needs primitive: creature_card step setting every melee profile's offsets to at least [0,0], keeping Lightning Attack's [0,0,0]. +10 T taken as printed. Verified DH 41042-41046."),
+    ("wh40krp_trait", DW, "Multiple Arms"): (
+        "needs primitive: a creature_card melee-attack count step (codex_wh40krp.py 437 melee_offsets): [0,0] without Swift/Lightning, one more than the talent gives otherwise ([0,0,0] Swift, [0,0,0,0] Lightning), on every melee profile. A fixed natural-profile offsets list would be wrong with Swift/Lightning and miss wielded weapons. +10 T taken as already in printed T (engineering call). Climb/Swim never arises. Verified DW core 13753-13760."),
+    ("wh40krp_trait", OW, "Multiple Arms"): (
+        "needs primitive: extend two_weapon_pairs (codex_wh40krp.py 798) so that, with Two-Weapon Wielder (Melee) and Multiple Arms (X), the creature's best melee/natural weapon may fill the extra attacks: X//2 additional melee attacks in the Full Action at the two-weapon penalty (-20, -10 with Ambidextrous), even with only one weapon profile. Random X ('1d10') rolled at card build. Athletics +10 never arises. Verified OW 17149-17159."),
+    ("wh40krp_trait", RT, "Multiple Arms"): (
+        "needs primitive: creature_card step setting melee offsets to at least [0,0], keeping Lightning's [0,0,0]. +10 T taken as printed. Verified RT 39075-39079."),
+    ("wh40krp_trait", DH, "Mutation"): (
+        "needs primitive: Tables 12-3 and 12-4 (DH core 41377-41390, Corpulent at 41519-41522) translated as rows, plus a step at card build that applies the result the block names, or a seeded roll on the table, re-rolling duplicates, when the block says 'any one' or gives a percentage chance. Example: Corpulent is +5 Wounds (+25 HP), Unnatural Toughness (x2) (unnatural_multipliers t=2, which raises TB and so DR) and no Run. The Mutation trait carries no numbers of its own, and its effects depend on the existing hp and TB, so no card, initial or profile row can express it."),
+    ("wh40krp_trait", RT, "Mutation"): (
+        "needs primitive: Table 14-3 (RT core 39329-39350; the Mutant Outcast block at 39683-39715 misprints it as 'table 14-2') as rows, plus a seeded table roll at card build. The Mutant Outcast rolls once and re-rolls results over 50; duplicates are re-rolled. Each result applies its own changes: characteristic changes, +Wounds at +5 HP each, Unnatural Toughness as unnatural_multipliers t (raising DR through TB), and granted traits such as Fear, Flyer or Phase. No single fixed row expresses it."),
+    ("wh40krp_trait", BC, "Natural Weapons"): (
+        "needs primitive: (1) No Parry with natural weapons: the converter gate on the Deathwatch row. (2) The Primitive (7) damage die cap (BC 21174-21175; unbuilt, codex_wh40krp.py 493-496). Damage, WS attacks and Power Field immunity are already applied."),
+    ("wh40krp_trait", DH, "Natural Weapons"): (
+        "needs primitive: no Parry with natural weapons, the same converter gate as the Deathwatch row (skip power_category natural when choosing the parrying weapon; a natural-only creature has no Parry). Also: primitive: true on natural profiles printed without it unless the creature has Improved Natural Weapons (shape (c) would carry this part), and flag the named weapon natural. Damage, WS attacks and Power Field immunity are already applied."),
+    ("wh40krp_trait", DW, "Natural Weapons"): (
+        "needs primitive: no Parry with natural weapons. creature_card picks the parrying weapon as the first non-Unwieldy melee profile, natural ones included (codex_wh40krp.py 561-578), and card 'defense' = max(dodge, parry); no card key or param lets card_traits recompute it. The gate must skip power_category natural profiles, so a natural-only creature defends with its Dodge. The 1d10+SB WS attack and 'counts as armed' are the printed profile; Power Field immunity is applied (power_category natural, codex_wh40krp.py 500-502). Also: 'always count as Primitive' (DW 13775) - natural profiles printed without the Primitive quality need primitive: true unless the creature has Improved Natural Weapons (this part alone would fit shape (c) {\"primitive\": true}); flag the weapon named in 'Natural Weapon(s) (X)' as natural when the NATURAL_WEAPON regex misses it. Disarm is an actor-side roster option (disarm_profiles) that 40K cards do not set, so no disarm change is needed today."),
+    ("wh40krp_trait", OW, "Natural Weapons"): (
+        "needs primitive: (1) No Parry with natural weapons: the converter gate on the Deathwatch row. (2) Primitive (7) (OW 17178-17179): each damage die above 7 counts as 7; the engine lacks this die cap (codex_wh40krp.py 493-496 drops Primitive (X) with an omitted note), so natural profiles roll uncapped unless the profile states otherwise. Damage 1d10+SB, WS attacks and Power Field immunity (OW 17175-17177, power_category natural) are already applied. Also flag the named weapon natural."),
+    ("wh40krp_trait", RT, "Natural Weapons"): (
+        "needs primitive: no Parry with natural weapons, the same converter gate as the Deathwatch row. Also primitive: true on natural profiles printed without it unless the creature has Improved Natural Weapons, and the named-weapon natural flag. Damage and Power Field immunity are already applied."),
+    ("wh40krp_trait", DH, "Overwhelming"): (
+        "needs primitive: extra melee attacks on distinct targets. With a Standard Attack, the swarm makes floor(current Wounds / 10) extra natural-weapon melee strikes, each against a different foe (none against the first target or each other). Current Wounds = (HP - 20) / 5 on the card. It adds nothing in a one-on-one fight; against several foes the engine needs multi-target melee slots. Source: Dark Heresy - Creatures Anathema 4549-4552."),
+    ("wh40krp_trait", DW, "Overwhelming"): (
+        "needs primitive: Hordes (Magnitude). While the horde's Magnitude is 20 or more, every melee hit adds +1d10 damage (x2 scale: +2d10), and the bonus is lost below Magnitude 20. The engine has no Horde or Magnitude (HORDES gap, translate.py 826; horde profiles are already gapped at codex_wh40krp.py 1455-1458). Source: DW core 13775-13779."),
+    ("wh40krp_trait", RT, "Overwhelming"): (
+        "needs primitive: extra melee attacks on distinct targets. With a Standard Attack, the swarm makes floor(current Wounds / 10) extra natural-weapon strikes, each against a foe different from the first target and from each other. It adds nothing one-on-one; against several foes it needs multi-target melee slots. Source: Rogue Trader - The Koronus Bestiary 14462-14466, 14675-14678."),
+    ("wh40krp_trait", BC, "Phase"): (
+        "needs primitive: the 40K Incorporeal state, switched on or off by a Half Action (BC core 21176-21184; Incorporeal 21067-21081). While it is on, hits deal no damage unless the attacker is a daemon, a warp creature or another incorporeal creature, or the hit is psychic or from a Force weapon. The creature's own attacks deal no damage to non-incorporeal targets, and it gains Hoverer (6). A policy chooses when to switch, for example solid to attack and insubstantial otherwise. The engine has no incorporeal primitive: translate.py's INCORPOREAL gap (line 1441) is the same need, and the 'phase' stat is only a percentage miss chance. The +30 Stealth and passing through barriers have no fight effect."),
+    ("wh40krp_trait", OW, "Phase"): (
+        "needs primitive: the 40K Incorporeal state, switched on or off by a Half Action (OW core 17180-17196). While on, the creature takes no damage except from daemons, warp creatures, other insubstantial creatures, psychic powers and Force weapons, and it deals none to solid targets. A policy chooses when to switch. The engine's 'phase' stat is only a percentage miss chance. The +30 Stealth and silence have no fight effect. This line's Phase text grants no Hoverer."),
+    ("wh40krp_trait", RT, "Phase"): (
+        "needs primitive: the 40K Incorporeal state, switched on or off by a Half Action (RT core 39095-39103; Incorporeal 38928-38949, no Hoverer in RT). While on, hits deal no damage unless the attacker is a daemon, a Warp creature or another incorporeal creature, or the hit is psychic or from a force weapon. The creature deals no damage to non-incorporeal targets. A policy chooses when to switch. The 'phase' stat is a percentage miss chance, not immunity. The Concealment and Silent Move parts have no fight effect."),
+    ("wh40krp_trait", BC, "Possession"): (
+        "needs primitive: a cumulative opposed possession attack. Black Crusade core 21191-21232: Full Action within a few metres (~5 ft); opposed wp test (plus_one Degrees) each round, the net Degrees adding up across rounds (D100_TEST, abilities.py 1875-1912, has one-roll opposed tests only, with alternative not cumulative tiers). At a net 5 for the entity the victim is possessed (fight won by the entity; if the body fights on it gets +10 S and T and 1d10+3 Wounds = 5d10+15 HP on the x5 Wounds scale, idioms.HP_PER_WOUND). At a net 5 for the victim the entity takes 1d10 damage (2d10 on the x2 damage scale) with no DR (BC: 'not reduced by armour or Toughness') and cannot retry this fight. Use test kind 'possession' so the existing Resist Possession row (test_reroll.possession, translate.py 452-456) applies to the victim's roll. CORRECTION: the proposal put the Wounds gain at x2 HP; the HP scale is x5. Omitted: memory recall (Int test), mutation, and survival characteristic damage and Insanity."),
+    ("wh40krp_trait", DH, "Possession"): (
+        "needs primitive: a cumulative opposed possession attack. Dark Heresy - Core Rulebook.pdf.md 41124-41165: Full Action within ~5 ft; opposed wp test (tens Degrees) each round, the net Degrees adding up. At 5 for the entity the victim is controlled (fight won; body +10 S/T and 1d10 Wounds = 5d10 HP on the x5 Wounds scale). At 5 for the victim the entity takes 1d10 damage (2d10 on the x2 scale; DH does not say armour is ignored, so normal DR) and cannot retry this fight. Test kind 'possession' (Resist Possession, translate.py 452-456). CORRECTION: the Wounds gain is x5 HP, not x2. Omitted: memory recall, mutation, the 2d10 T/WP loss and 1d10 Insanity aftermath."),
+    ("wh40krp_trait", DW, "Possession"): (
+        "needs primitive: a cumulative opposed possession attack, identical to the DH row. Deathwatch core 13821-13866: Full Action within ~5 ft, opposed wp test (tens Degrees) each round with the net Degrees adding up. At 5 net for the entity the victim is controlled (fight won; +10 S/T, +1d10 Wounds = 5d10 HP on the x5 Wounds scale). At 5 net for the victim the entity takes 1d10 damage (2d10, normal DR) and cannot retry this fight. Test kind 'possession'. CORRECTION: the Wounds gain is x5 HP, not x2. Omitted: memory recall, mutation, aftermath damage and Insanity."),
+    ("wh40krp_trait", RT, "Power Through Pain"): (
+        "needs primitive: a Pain Token counter. Source is not the RT core (0 hits) but Rogue Trader - The Soul Reaver.md 9365-9399. Each time one or more living creatures (not machines or daemonic) within PerB metres (x3.28 ft, rounded to 5) are killed, Stunned (ffg_stunned), take non-lethal Critical Damage, suffer Blood Loss, or fail a fear or pinning test, the card gains 1 token (at most one per Action or event). At 8 tokens it spends them for +1 fate (the existing 'fate' modifier, MODS line 415, read by fate_left at abilities.py 5618: one Fate re-roll of a failed d100 test, until encounter). Omitted: 1d5 Willpower Damage at session end, the Fate Point vanishing at session end, and the 'otherwise subjected to excruciating pain' GM-timed clause. CORRECTION to the Altered Physique hook (Soul Reaver 13061-13064: regain 1d5 lost Wounds per token): the Wounds-to-HP scale is x5 (idioms.HP_PER_WOUND = 5, as in Seal Wounds, translate.py 1641), not x2, so that is a heal of 5d5 HP per token."),
+    ("wh40krp_trait", DH, "Programmed Instinct"): (
+        "no combat effect: not in the DH core; defined on each creature's page as a behaviour script. Rechecked: Blood of Martyrs.md 13197-13200 (arco-flagellant: frenzy, must Berserk Charge on first entering combat, then Lightning Attack, attacks only its assigned target), 13289-13294 (choir drone: won't attack unless commanded); The Lathe Worlds.md 7679-7690 (Velox: outside its patrol area it loses Lightning Reflexes and attacks the closest target). These decide whether and whom the creature fights and which of its own listed talents it opens with. In a staged one-on-one fight it already fights its one opponent, and the arco's Frenzy, Berserk Charge and Lightning Attack are its own talent rows. Non-combatant drones, cherubs and skulls should not be staged as combatants. The Velox clause is a scene condition."),
+    ("wh40krp_trait", BC, "Psyker"): (
+        "no combat effect: BC core 21185-21190 confirmed: 'this Trait has no benefits on its own', it only allows buying Psyniscience, Psy Rating and powers. Psy Rating and each power have their own rows (translate.py PSY_RATING / GRANTS); creature cards cast no powers (codex_wh40krp.py 618, 795 list powers as omitted). Unbound strength only changes casting; Phenomena already logged as a gap."),
+    ("wh40krp_trait", DW, "Psyker"): (
+        "no combat effect: Deathwatch core has no Psyker trait; Tyranid psykers (Mark of the Xenos) just carry Psy Rating, the pr parameter of each power row. Creature cards cast no powers, so the Tyranid backlash (1d10 Energy ignoring Armour and TB in place of Phenomena/Perils) can only occur while casting, which depends on the already-logged Psychic Phenomena primitive."),
+    ("wh40krp_trait", BC, "Quadruped"): (
+        "already applied: creature_card speed from the printed Movement line (codex_wh40krp.py, 'move = idioms.speed(s[\"move\"][1])'), which already includes Quadruped's doubling and extra-leg additions."),
+    ("wh40krp_trait", DH, "Quadruped"): (
+        "already applied: creature_card speed = idioms.speed of the printed Full Move, which the book computes with the multiplied AB."),
+    ("wh40krp_trait", DW, "Quadruped"): (
+        "already applied: creature_card speed = idioms.speed(s['move'][1]) from the printed Movement, which includes Quadruped."),
+    ("wh40krp_trait", OW, "Quadruped"): (
+        "already applied: creature_card speed from the printed Movement line, which already includes Quadruped and extra-leg additions."),
+    ("wh40krp_trait", RT, "Quadruped"): (
+        "already applied: creature_card speed from the printed Movement line, which already includes Quadruped."),
+    ("wh40krp_trait", BC, "Regeneration"): (
+        "needs primitive: 'start' rule, d100 T test +0, heal 2X (X = 1 unnumbered). Verified BC 21353-21357."),
+    ("wh40krp_trait", DH, "Regeneration"): (
+        "needs primitive: 'start' rule, d100 T test +0, heal 2 HP (2X when numbered). Verified DH 41178-41181."),
+    ("wh40krp_trait", DW, "Regeneration"): (
+        "needs primitive: a time 'start' rule {op: test, target: self, stat: t, modifier: 0, kind: 'regeneration', effects: [{op: heal, value: 2X}]}. 'start', op test and op heal exist (abilities.py TIMES 29-49, heal 1513), but card_traits applies only initial rules; roster 'regeneration' (2533-2542) is a flat heal with no Toughness test. Bare spelling X = 1. Verified DW 13875-13879."),
+    ("wh40krp_trait", OW, "Regeneration"): (
+        "needs primitive: 'start' rule, d100 T test +0, heal 2X. Verified OW 17275-17279."),
+    ("wh40krp_trait", RT, "Regeneration"): (
+        "needs primitive: 'start' rule, d100 T test +0, heal 2 (2X numbered). Verified RT 39150-39153."),
+    ("wh40krp_trait", RT, "Resistance"): (
+        "no combat effect: Resistance (Cold, Heat, Radiation) is the only spelling Rogue Trader creatures print under Traits. Carriers: Ork Freebooter (RT core 40331), Kaptin (Koronus Bestiary 7565), Hostile Acquisitions 23231, Navis Primer 17896/17978/18174. It gives +10 on environmental cold, heat and radiation Toughness tests, which the engine never rolls. The engine's fire rules use Agility and Willpower tests, and 'cold'/'fire' in abilities.py are D&D energy kinds, not tests. Talent-listed Resistance (Poisons, Fear) is already applied by codex_wh40krp.card_talents through RESISTANCE_KIND (lines 670, 776)."),
+    ("wh40krp_trait", BC, "Runes of the Blood God"): (
+        "needs primitive: (1) a rolled damage reduction against psychic damage: each direct psychic damage packet (energy kind \"psychic\", psychic_bolt strikes) is reduced by 1d10 (x2 damage scale = 2d10 HP), rolled per packet. The card \"resistance\" key holds only a flat number. (2) Perils of the Warp: a psyker whose power targets this card rolls on the Perils table at +30 (BC core Table 6-3, p. 211). The engine has no Perils (PHENOMENA gap, translate.py 1100). Faith Powers are exempt. Source: Black Crusade - Tome of Blood 11786-11791."),
+    ("wh40krp_trait", DH, "Sense Presence"): (
+        "no combat effect: Dark Heresy - Core Rulebook.pdf.md lines 25097-25116 give only a vague sense that living creatures lie within 50 m (Threshold 7; walls over 1 m thick block it; Overbleed +10 m per 5 points). It does not pinpoint anyone, so it gives nothing against the engine's concealment miss chance (abilities.py CONCEALMENT_MOD, ~line 567, and the blind_fighting reroll), and both sides in a fight are already engaged. Matches the existing NO_FIGHT entry (translate.py line 1761)."),
+    ("wh40krp_trait", DW, "Shadow in the Warp"): (
+        "needs primitive: an opponent aura modifier. Checked against Deathwatch - Core Rulebook.md 13880-13887: a non-Tyranid psyker using a psychic power within (Tyranid's Willpower) metres takes -20 on the test. Engine: initial rules accept only fixed SELF 'mod' effects (abilities.py 3554-3566); no card key pushes a modifier onto the opponent. Needed: e.g. card opponent_mods [{stat: 'test.focus_power', value: -20, within_feet: WP x 3.28 rounded to 5, unless_subtype: 'tyranid'}] applied to each opponent at encounter start (test.focus_power is the kind every translated Focus Power test uses, translate.py 414/462). Correct as proposed."),
+    ("wh40krp_trait", BC, "Soporific Musk"): (
+        "needs primitive: two mechanics share this name (BC Tome of Excess 8095-8097, 8306-8309, 8732-8735, read again). (1) Fiend of Slaanesh and Keeper of Secrets: Dodge and Parry tests against the bearer's attacks take -10 (Fiend) or -20 (Keeper). On the owner's scale that is -1 or -2 to the target's hybrid 3d6 Dodge/Parry, with no cost to the attacker. No MODS stat, profile key or card key lowers a defender's defense only against one attacker: the reference's defense keys all apply to the card's own defenses. Profile 'deceptive' costs the attacker -4 per step, so it does not fit. A new profile key such as defense_penalty: N, applied when resolve_strike computes the defense target, would cover it. (2) Daemon Engine version (Hemsk Av'Lyd): a trigger when a living opponent tries to engage the bearer in melee. The opponent tests Toughness at -10, and a card listing mind_affecting under effect_immunities is immune. On failure, roll Table 5-1 Hallucinogenic Effects (BC core 22063-22110, entries 1-0, read as a d10) for 1 round plus 1 per Degree of Failure (BC core 22003-22010). 1-2: Stunned (existing ffg_stun). 3-6: the turn is lost (skip). 7: helpless. 8: Frenzy, attacks the closest opponent. 9: everyone counts as Fear 3. 0: hits itself with its own weapon."),
+    ("wh40krp_trait", DH, "Soporific Musk"): (
+        "needs primitive: . Source: Fiend of Rapture, Dark Heresy - Disciples of the Dark Gods 11372-11383, read again. (1) Ranged attacks against the bearer only take -10 BS (-2 accuracy). This is the same missing primitive translate.py names as RANGED_VS_BEARER (1111, GAPS 558-560). (2) An aura test at the start of each round. Each living opponent within 10 m (35 ft) without sealed breathing gear makes a Challenging (+0) Willpower test. Failure limits it to a Half Action that round (the existing 'half_actions' behaviour, abilities 4361/5865). Failing by 4 or more Degrees means it can only stumble toward the Fiend: 'skip' plus movement toward the bearer. Exempt: a card listing mind_affecting under effect_immunities, one with sealed breathing (sealed_toxin_disease_ht), and creatures without a fleshy body. No initial, card or profile shape can run a per-round area test."),
+    ("wh40krp_trait", DW, "Spore Cloud"): (
+        "needs primitive: two pieces. (1) A poison aura applied once each Round, e.g. at the start of the bearer's turn. It hits every non-Tyranid opponent in range: Venomthrope 10 m = 35 ft (Mark of the Xenos.md 5719-5724), Hierophant 20 m = 65 ft (Jericho Reach.md 18890-18895). The target makes a d100 Toughness Test or takes 2d10 x2 scale = 4d10 untyped 'toxic' damage. Venomthrope: the test is at -30 and the damage ignores Toughness and Armour, so no DR (Toxic Miasma 5713-5718). Hierophant: an inhaled Toxic attack with no modifier given. The DW core Toxic trait (Core Rulebook 13997-14007) has no stated modifier, so +0, and its damage ignores only Armour Points. So the Hierophant's damage is reduced by Toughness Bonus but not Armour. CORRECTION: the proposal had no DR for both creatures; that is right for the Venomthrope only. Immunities: a card with 'poison' in effect_immunities; for the Hierophant also an airtight foe (sealed_toxin_disease_ht). (2) A penalty on incoming ranged attacks only: -6 accuracy (BS -30) against the Venomthrope, -2 (BS -10) against the Hierophant. The engine has no such stat. MODS (abilities.py 345-420) has only the holder's own 'accuracy', and field_ranged_only belongs to force fields. translate.py 1111 already records this gap as RANGED_VS_BEARER. The engine's toxic (abilities.py 2178-2196) is only a profile key triggered on hit, not an aura. The converter needs per-creature params: range, test modifier, whether TB applies, and the ranged penalty."),
+    ("wh40krp_trait", BC, "Stampede"): (
+        "needs primitive: a forced stampede state set off by any failed wp test (for example a Fear or Pinning test). Black Crusade core 21391-21400. From then on the creature takes no chosen actions: each turn it makes a full-speed straight charge, and an opponent in its path takes one hit of its natural-weapon profile (or 1d5+SB Impact, scaled x2). It lasts until the danger is escaped or crushed and no longer visible, or 1d10 minutes, whichever is later, which in practice is the rest of the fight. The engine has no flee or forced-move state (only frenzied_no_parry and similar), so this is a new primitive. Omitted: spreading to other stampeders in sight (no allies)."),
+    ("wh40krp_trait", DH, "Stampede"): (
+        "needs primitive: a forced stampede state on any failed wp test (Dark Heresy - Core Rulebook.pdf.md 41216-41226, same text as BC and DW). Each turn it makes a full-speed straight charge with no chosen actions, and the opponent in its path takes the natural-weapon hit (or 1d5+SB Impact, x2), until the danger is crushed or out of sight, or 1d10 minutes, whichever is later. Omitted: spreading to other creatures in sight."),
+    ("wh40krp_trait", DW, "Stampede"): (
+        "needs primitive: a forced stampede state on any failed wp test (Deathwatch core 13964-13973, one constant shared with the DH and BC rows): each turn a full-speed straight charge with no chosen actions; the opponent in its path takes the natural-weapon hit (or 1d5+SB Impact, x2); it lasts until the danger is no longer visible or 1d10 minutes, whichever is later. Omitted: spreading to other creatures in sight."),
+    ("wh40krp_trait", BC, "Strange Physiology"): (
+        "needs primitive: same as DH/RT/DW. Confirmed no BC definition: grep finds only stat blocks (BC core 52426, Tome of Fate 9954); uses the identical DH/RT/DW text."),
+    ("wh40krp_trait", DH, "Strange Physiology"): (
+        "needs primitive: hp = Wounds x5 without critical_damage, Body-only armour. Verified DH 41227-41230."),
+    ("wh40krp_trait", DW, "Strange Physiology"): (
+        "needs primitive: with this trait creature_card emits hp = idioms.hp(Wounds) with no critical_damage key (dies at Wounds; the trait's own exception to the 2026-12-19 ruling) and Body-only armour (no 40K location table). Card shape (b) can't delete critical_damage or recompute hp (codex_wh40krp.py 590-596). Verified DW 13975-13978."),
+    ("wh40krp_trait", RT, "Strange Physiology"): (
+        "needs primitive: hp = Wounds x5 without critical_damage, Body-only armour."),
+    ("wh40krp_trait", DW, "Strong Minded"): (
+        "needs primitive: one shared test kind on every Willpower test a target makes to resist a mind-affecting psychic power. The DW talent table (Core Rulebook 11732-11734) summarises the rule as re-rolling failed WP Tests to resist Psychic Powers. The full Dark Heresy entry (Core Rulebook.pdf.md 19493-19504) limits it to powers that affect the mind: 'Psychic Powers that have a physical effect, such as Telekinesis, are unaffected'. The kind must therefore go only on mind-affecting resistance tests. CORRECTION to the engine reasoning: Fire Bolt's 'psychic_bolt' test (translate.py 1022-1026, 1326) is the caster's own test to hit, not the target's resistance. The real resistance tests in the rows are Inflict Pain's target-side WP test (translate.py 1367-1368, no kind) and the opposed WP of Chaos Mind (translate.py 1056-1059, opposed with no kind; abilities.py 1969-1977 and 6071-6075 allow an opposed 'kind'). Psychic Crush is opposed by Toughness, a physical effect that Strong Minded does not cover. test_reroll.<kind> already works (abilities.py 5657 and 5671 check names [k, kind], and the opposed roll passes o.get('kind')). test_reroll.wp would wrongly also re-roll Fear and Pinning. After the mind-affecting resistance tests carry kind 'psychic_power' (target-side test kind and opposed.kind), the row is an initial mod: test_reroll.psychic_power = 1, until encounter, group 'strong-minded.test_reroll.psychic_power'."),
+    ("wh40krp_trait", BC, "Stuff of Nightmares"): (
+        "needs primitive: a critical_damage flag (e.g. lethal_only) under which forty_k_critical applies only a killing row and skips every other row part (stun, fatigue, prone, knockback, dropped weapon, useless limbs, blinding, characteristic loss, armour loss, bleeding/blood_loss, fire, death/wound chances), plus stun/poison/disease immunity, all lifted when the hit came from a psychic power, force weapon or holy attack (an attack-source tag the engine lacks)."),
+    ("wh40krp_trait", DH, "Stuff of Nightmares"): (
+        "needs primitive: lethal-only Critical Damage (only a killing row applies; blood_loss and critical-row stuns skipped), plus stun/poison/disease immunity, all lifted for psychic-power, force-weapon or holy-attack damage (no attack-source tag exists)."),
+    ("wh40krp_trait", DW, "Stuff of Nightmares"): (
+        "needs primitive: a critical_damage 'lethal_only' mode in forty_k_critical/critical_effect (only a 'dies' row takes effect; all non-lethal parts ignored), stun and poison immunity including critical-row stuns (apply_ffg_stun has no immunity check), all bypassed by a psychic-power, force-weapon or holy attack source tag."),
+    ("wh40krp_trait", OW, "Stuff of Nightmares"): (
+        "needs primitive: lethal-only Critical Damage and stun/bleeding/poison immunity, bypassed by damage from a psychic power, force weapon or holy attack (no source tag exists)."),
+    ("wh40krp_trait", RT, "Stuff of Nightmares"): (
+        "needs primitive: lethal-only Critical Damage plus stun/bleeding/poison immunity, lifted for psychic-power, force-weapon and holy-attack damage (needs an attack-source tag); critical-row stuns bypass effect_immunities today (apply_ffg_stun 6022 has no immunity check)."),
+    ("wh40krp_trait", BC, "Sturdy"): (
+        "needs primitive: grapple-defence modifier on Turn.grapple_defense, +4 d20 (+20 d100). Takedown never arises."),
+    ("wh40krp_trait", DH, "Sturdy"): (
+        "needs primitive: grapple-defence modifier on Turn.grapple_defense, +4 d20 (+20 d100); same as Sturdy talent gap translate.py 2276. Verified DH core 41240-41242."),
+    ("wh40krp_trait", DW, "Sturdy"): (
+        "needs primitive: a grapple-defence modifier stat read by Turn.grapple_defense (abilities.py 5279-5286, which reads only card 'grapple' or bab + Str + ability str). +20 d100 = +4 on the d20 grapple check when resisting. No MODS entry (abilities.py 348-421) feeds it. Takedown half never arises (40K Takedown is a gap). Verified DW core 13980-13982."),
+    ("wh40krp_trait", OW, "Sturdy"): (
+        "needs primitive: grapple-defence modifier on Turn.grapple_defense, +4 d20 (+20 d100). Takedown never arises."),
+    ("wh40krp_trait", RT, "Sturdy"): (
+        "needs primitive: grapple-defence modifier on Turn.grapple_defense, +4 d20 (+20 d100). Takedown never arises. Verified RT 39247-39249."),
+    ("wh40krp_trait", BC, "Swarm Creature"): (
+        "needs primitive: half damage from physical profile strikes. Black Crusade core 21404-21415 (trait 'Swarm'): attacks without Blast, Flame, Spray or Scatter deal half Damage; it cannot be Grappled, Knocked Down or Pinned; its attacks roll a variable Penetration each time they land. The card key half_damage accepts only RESIST_ENERGIES (abilities.py 654, 3697-3699), and profiles have no Blast/Spray/Scatter flag (FIGHT_ENGINE_REFERENCE.md 97). Also needed: immunity to grapple/entangle holds and knockdown. Only the Pinning immunity can be written today (test_pass.pinning, until encounter, same as the Fearless rows). The 'variable Penetration' gives no die and needs an owner ruling. Omitted: pouring through vents, no Jump."),
+    ("wh40krp_trait", DH, "Swarm Creature"): (
+        "needs primitive: half damage from physical profile strikes. Dark Heresy - Core Rulebook.pdf.md 47324-47328 (Shale Crows: 'Swarm (Flock) Creature' defined on the stat block; the core has no general Swarm trait): weapons without Blast, Spray or Scatter deal only half the rolled Damage; it cannot be grappled, knocked down or pinned. No profile flags exist, and card half_damage covers energy kinds only (abilities.py 3697-3699). Pinning immunity alone is expressible (test_pass.pinning). DH leaves Flame out of the exception list."),
+    ("wh40krp_trait", RT, "Swarm Creature"): (
+        "needs primitive: half damage from physical profile strikes unless the attacking profile is Blast, Flame or Scatter. Not in the RT core. Rogue Trader - The Koronus Bestiary.md 14686-14696 (Swarm Creature footnote). Card half_damage covers energy kinds only (abilities.py 3697-3699). It cannot be Knocked Down, Grappled or Pinned (Pinning: test_pass.pinning, expressible). The variable Penetration of its own attacks has no die and needs a ruling. Omitted: pouring, no Jump. The Size Wounds (14675-14686) are already in the printed Wounds."),
+    ("wh40krp_trait", DW, "Synapse Creature"): (
+        "needs primitive: effects on allies (the translator's ALLIES constant, translate.py 1107). Deathwatch core 13954-13963: grants Fearless to all OTHER Tyranids in the encounter and suppresses their Instinctive Behaviour; range WPB x 10 m if needed. Nothing applies to the synapse creature itself, so one-on-one it does nothing; in a few-on-few fight each allied Tyranid within WPB x 10 m (x3.28 ft, rounded to 5) would get the existing Fearless row effects (test_pass.fear and test_pass.pinning, until encounter) and lose its Instinctive Behaviour. Correct as proposed."),
+    ("wh40krp_trait", BC, "Touched by the Fates"): (
+        "needs primitive: Black Crusade Zealous Hatred (BC core 36248-36262). On a natural 10 on a damage die, when the hit dealt damage past armour and TB, roll 1d5 on the Critical Hit table for type and location, not counted as a Critical Hit. The trait text is at BC core 21426-21430 (checked). The Fate half is ready as card {'fate': '$n'}."),
+    ("wh40krp_trait", DH, "Touched by the Fates"): (
+        "needs primitive: 40K Righteous Fury, which the hybrid Fury in fused_round.py 873-891 is not. The DH core has no entry. Ascension 21063-21071 defines Touched by the Fates as a Talent, with half the Willpower Bonus (rounding up). Printed numbers appear in Ascension blocks such as 21560 and 21736 ('Touched by the Fates (3)') and 22331 ('(4)'), so card {'fate': '$n'} is right when X is printed. A bare 'Touched by the Fates' has no n: card_traits must fall back to the existing TOUCHED_BY_THE_FATES row (translate.py 2395-2401, half(wpb+1)) and not fail on a missing $n. Burning Fate to survive death is the GM's call."),
+    ("wh40krp_trait", DW, "Touched by the Fates"): (
+        "needs primitive: 40K Righteous Fury for the NPC (DW core 13991-13996; the Righteous Fury rule is at 25644-25656): a natural 10 on a damage die, then a confirming attack roll, adds a further damage roll, chained on more 10s. The engine has only the hybrid's own Fury (fused_round.py 873-891: all base dice maxed adds one more base die). It already fires for every card, this trait or not, so it is not 40K Righteous Fury. Burning a Fate Point to survive death is left to the GM. The Fate half is ready: card key 'fate' (abilities.py 3106-3108). Correction: the engine spends 'fate' only to re-roll failed d100 tests (fate_left, d100_roll 5671-5676). Fate recovery fires only when the card has an ability with fate_recovery, which this row does not add."),
+    ("wh40krp_trait", OW, "Touched by the Fates"): (
+        "needs primitive: Only War Righteous Fury (OW core 28156-28172). On a natural 10 on any damage die (a 10 on a d5 counts), when the hit dealt damage past Armour and TB, roll 1d5 on the Critical Hit table for the damage type and location and apply its effects without adding Critical Damage. The effects do not stack. The engine has the tables (abilities.py 1103 critical_table, 5732 forty_k_critical), but nothing triggers this. The Fate half is ready as card {'fate': '$n'} (OW core 17474-17480), which gives d100 re-rolls only."),
+    ("wh40krp_trait", RT, "Touched by the Fates"): (
+        "needs primitive: 40K Righteous Fury (RT core 27521-27533), which is not the hybrid Fury. The RT core has no entry. Hostile Acquisitions 23250-23259 gives half the Willpower Bonus (rounding up). Printed X appears in Edge of the Abyss 9709 and Stars of Inequity 13666/13749/14089/14595/14668. A bare one appears in The Navis Primer 15566 ('Traits: ... Touched by the Fates.'), so card_traits must fall back to TOUCHED_BY_THE_FATES (translate.py 2395, half(wpb+1)) when no number is printed. Burning Fate to survive death is the GM's call."),
+    ("wh40krp_trait", BC, "Toxic"): (
+        "needs primitive: a retaliatory toxin. Anyone who deals damage to the holder makes a Toughness test at -10 x X ('plus_one' degrees, kind 'toxic'). On failure it takes 1d10 (2d10 at x2) of the attacking weapon's type, with no armour and no TB. The text sets no melee limit. The 'hurt' window (abilities.py 92, 7023) could carry this as a reaction, but card_traits allows only initial rules, cards and natural profiles. A profile's 'contact' (6933) belongs to the attacker's own strike, not the defender. Needed: a card key such as 'toxic_retaliation': {'per_point_x': -10, 'value': '2d10'}. Bare 'Toxic' means X = 0. This is not the natural-weapon toxin of the other lines."),
+    ("wh40krp_trait", DH, "Toxic"): (
+        "needs primitive: profile toxic that triggers on every natural-weapon hit, not only damaging ones (abilities.py 6944), and deals 1d10 (2d10 at x2) reduced by TB but not Armour. The engine's toxic energy ignores all DR. Toughness test +0 (per_point 0)."),
+    ("wh40krp_trait", DW, "Toxic"): (
+        "needs primitive: . The existing profile 'toxic' (abilities.py 2189-2195, 5704-5719, 6944-6949) differs in two ways. (1) It tests only hits that dealt damage. (2) It deals the value as untyped energy with no DR at all, where the trait's poison should still be reduced by TB. Needed: trigger on any natural-weapon hit, and 2d10 (x2) reduced by TB only. The test is Toughness +0 (per_point 0 is valid). The nearest current shape, natural profile {'toxic': {'per_point': 0, 'scale': 2, 'value': '2d10'}}, misses fully soaked hits and ignores TB. Note: a weapon printed with the Toxic quality is already applied separately (codex_wh40krp.py 507-509, per_point -5)."),
+    ("wh40krp_trait", RT, "Toxic"): (
+        "needs primitive: profile toxic on every natural-weapon hit, dealing 1d10 (2d10 at x2) reduced by TB but not Armour Points. The engine tests only damaging hits, and its toxic energy takes no DR. Toughness +0 (per_point 0)."),
+    ("wh40krp_trait", DH, "Trigger Word"): (
+        "no combat effect: it switches an arco-flagellant between its passive and active profiles by spoken, voxed or telepathic code word (Blood of Martyrs 13190-13196; Disciples of the Dark Gods 2761-2768). The engine fights the active combat profile, and no fight sends or blocks trigger words."),
+    ("wh40krp_trait", BC, "Unnatural Fellowship"): (
+        "no combat effect: it raises the Fellowship Bonus and adds Degrees of Success on Fellowship Tests, and no engine fight action or effect tests Fellowship (abilities.py 1071 only lists fel). If a Fellowship-based aura is built later, it should read this bonus."),
+    ("wh40krp_trait", DW, "Unnatural Fellowship"): (
+        "no combat effect: it multiplies the Fellowship Bonus, which only social tests use, and no engine fight action tests Fellowship."),
+    ("wh40krp_trait", DH, "Unnatural Intelligence"): (
+        "no combat effect: only the Intelligence Bonus changes. In the fight engine, the only reader of intb is COMBAT_FORMATION (translate.py 1963-1966), and that is wired only for OW and BC. For DH, Combat Formation is an allies-only gap (line 2079). unnatural_multipliers accepts only s and t (abilities.py 3095-3099), and no Intelligence test is rolled in a fight."),
+    ("wh40krp_trait", DW, "Unnatural Intelligence"): (
+        "no combat effect: Intelligence-based Skill Tests and Opposed Intelligence Tests (Tech-Use, Lore, Logic) are never rolled in a fight. The one intb reader, Combat Formation, is a gap for DW (translate.py 2080), so nothing reads the doubled bonus."),
+    ("wh40krp_trait", RT, "Unnatural Intelligence"): (
+        "no combat effect: the engine rolls no Intelligence or Opposed Intelligence test in a fight. For RT, Combat Formation is an allies-only gap (translate.py 2079), so nothing on an RT card reads intb."),
+    ("wh40krp_trait", BC, "Unnatural Perception"): (
+        "needs primitive: statblock.parse 'unnatural' must also read Perception ('+X'), so perb gives Combat Sense (translate.py 1960) the raised bonus. The rule is in BC core 21488-21497. Correction: the Tome of Blood Asphodel Kroot blocks cited (7687, 7765) print 'Unnatural Perception (+2)' but list no Combat Sense (Talents: Counter-Attack, Furious Assault, Lightning Reflexes...), so on those cards nothing changes. The fix matters only for a block that has both. Bonus Degrees on Perception tests have no fight reader."),
+    ("wh40krp_trait", DH, "Unnatural Perception"): (
+        "needs primitive: statblock.parse 'unnatural' must also read Perception, taking xN, with a bare '(N)' read as xN in this line, so that the Combat Sense initiative (translate.py 1960, '={-min(0,agb-perb)}') uses the multiplied Perception Bonus. The rule is in DH core 41255-41262. That is the only fight effect: d100 Perception tests use the unchanged characteristic."),
+    ("wh40krp_trait", DW, "Unnatural Perception"): (
+        "needs primitive: statblock.parse reads 'unnatural' only for s, t and ag (codex_wh40krp_lib/statblock.py 332-333), so card_talents' bonus_of('per') (codex_wh40krp.py 685-692) returns the plain tens digit. Add ('per', 'Perception'). Also, statblock.unnatural (statblock.py 76-85) reads a bare '(2)' as '+2', but in the DW, DH and RT lines it means x2. The only fight reader of perb is COMBAT_SENSE '={-min(0,agb-perb)}' (translate.py 1960). Mark of the Xenos 1765-1773: the Kroot Shaper has Combat Sense together with Unnatural Perception (x2). The rule itself is in DW core 14028-14040. d100 Perception tests roll against the characteristic, which the trait does not change."),
+    ("wh40krp_trait", OW, "Unnatural Perception"): (
+        "needs primitive: statblock.parse 'unnatural' must also read Perception in the '+X' form, which it already parses for S, T and Ag, so card_talents' perb = Per//10 + X for Combat Sense (translate.py 1960). The rule is in OW core 17394-17405. The bonus Degrees of Success (half X) do nothing in a fight: the only Per test kind, night_visual_perception (abilities.py 5659-5660), is pass/fail."),
+    ("wh40krp_trait", RT, "Unnatural Perception"): (
+        "needs primitive: statblock.parse 'unnatural' (statblock.py 332-333) must also read Perception as xN, with a bare '(N)' meaning xN, so card_talents' perb gives Combat Sense its multiplied bonus. The rule is in RT core 39272-39289. The 1.4 errata adds the multiplier to Degrees of Success on Opposed Characteristic Tests, but no fight runs an opposed Perception test. d100 Perception tests use the unchanged characteristic."),
+    ("wh40krp_trait", DH, "Unnatural Speed"): (
+        "already applied: DH core 41321-41336 doubles Agility Bonus for movement only (after size); 41256-41302 Unnatural Characteristic does not modify movement. Printed Movement in stat blocks already includes the doubling, and codex_wh40krp.py creature_card line 582 sets speed = idioms.speed(s['move'][1]) from that Movement. Caveat: a block with no Movement line gets the 30 ft default (line 580-581 omitted note) and the trait is then not reflected."),
+    ("wh40krp_trait", DW, "Unnatural Speed"): (
+        "already applied: DW core 14089-14092 (header lost in OCR, text confirmed): double AB for movement only. Printed Movement already includes it; creature_card reads speed from Movement (codex_wh40krp.py 582)."),
+    ("wh40krp_trait", RT, "Unnatural Speed"): (
+        "already applied: RT core 39294-39297 confirmed (double AB for movement, after size and other traits). Printed Movement already includes it; creature_card converts Movement to speed (codex_wh40krp.py 582)."),
+    ("wh40krp_trait", DH, "Unnatural Willpower"): (
+        "no combat effect: . Re-read DH core 41256-41302: Dark Heresy's Unnatural Characteristic only doubles the bonus (x3, x4 per extra selection) and does not modify movement. It has NO opposed-test Degrees-of-Success rule; that rule is Deathwatch core 14062-14082, so the proposed primitive is borrowed from the wrong line. Ascension 14307-14313 is only a GM warning about psykers. In a fight, Willpower Bonus is read only as the caster's wpb in power rows (translate.py 990 power_roll and others; abilities.py reads wpb nowhere for a target), and creature cards cast no powers. Fear and Pinning are Willpower characteristic tests, which the bonus does not change."),
+    ("wh40krp_trait", DW, "Unnatural Willpower"): (
+        "needs primitive: DW core 14062-14082 confirmed: on a success in an opposed characteristic test, add the multiplier to Degrees of Success; on a tie the side without the trait loses. An opposed Willpower test does reach a fight: psychic power rows test wp opposed by the target's wp (e.g. translate.py 1058-1059 Chaos Mind), so a PC psyker casting on the creature triggers it. Needed: unnatural_multipliers to accept 'wp' (abilities.py 3097 limits it to s, t), statblock.unnatural to read Willpower (statblock.py 332-333 parses only s, t, ag), and the opposed branch of the d100 test (abilities.py 6070-6082) to add N to the holder's degrees on success and give it ties instead of the higher-Bonus tie-break. Out of scope: skill-difficulty step (no WP skill test in a fight). Not reachable: +N Psy Rating (creature cards cast no powers)."),
+    ("wh40krp_trait", BC, "Warp Instability"): (
+        "needs primitive: warp-instability tracker; WP test, failure deals (1d5 + DoF) x2 HP ignoring DR, banished at the Wounds line. Verified BC 21505-21515."),
+    ("wh40krp_trait", DH, "Warp Instability"): (
+        "needs primitive: warp-instability tracker; WP test, (1 + DoF) x2 HP, banished at the Wounds line. Verified DH 41337-41346."),
+    ("wh40krp_trait", DW, "Warp Instability"): (
+        "needs primitive: warp-instability tracker. After being damaged, if the creature deals no damage by the end of its next turn, d100 WP test (+0); failure deals (1 + DoF) x2 HP; at or past Wounds (the critical_damage line) it is banished as slain. No 'dealt damage since' tracking and no non-initial card_traits shape. Insanity never arises. Verified DW 14094-14103."),
+    ("wh40krp_trait", RT, "Warp Instability"): (
+        "needs primitive: warp-instability tracker; WP test, (1 + DoF) x2 HP, banished at the Wounds line."),
+    ("wh40krp_trait", BC, "Warp Shroud"): (
+        "needs primitive: rolled extra armour that can be lost. Source: BC Tome of Fate 7726-7732, plus Table 3-3 at 7826-7845, read again. Each strike adds +2d10 Armour Points (x1 scale, rolled per strike) on top of the card's DR. It does not apply against Blessed, Sanctified or Force weapons, or against psychic powers: the same bypass the card's daemonic_toughness uses. It is lost for the rest of the fight on Critical Damage as follows. Crit result 01-03: lost on 1d10 <= 6. 04-06: lost on 1d10 <= 8. 9: lost automatically. 7-8: kept. 10: the engine is destroyed anyway. creature_card DR is fixed (AP + TB). force_field is a single d100 Protection roll, and ap_loss only strips points. None of these can add rolled armour that a critical can remove. Carriers: Aether Ray (7695), Mirrorfiend (7810), Auruntaur (7940)."),
+    ("wh40krp_trait", BC, "Warp Weapon"): (
+        "needs primitive: profile key ignore_armour 'mundane' on profile strikes. Black Crusade core 21516-21521: natural weapons and attacks ignore physical armour unless psychoactive or warded against the warp; force fields still work; TB is kept. The engine has this only on Focus Power ffg_hit packets (abilities.py 2395-2397 validation, 4003-4006 applied: ap = 0 unless armour.warp_warded). Profile strikes' location_armour (abilities.py 6519-6540) has no such key, and dr_bypass cannot stand in for it because it drops the whole card DR (AP + TB together, dr_parts 4045-4061). Once added: kind 'natural profile' with profile {'ignore_armour': 'mundane'} (the trait covers all the creature's attacks, so its other weapon profiles too). Matches translate.py WARP_WEAPON (1445) and codex_wh40krp.py 196."),
+    ("wh40krp_trait", DH, "Warp Weapon"): (
+        "needs primitive: profile key ignore_armour 'mundane' on profile strikes (today only on Focus Power ffg_hit, abilities.py 4003-4006). Dark Heresy - Core Rulebook.pdf.md 41347-41353: ignores physical armour unless psychoactive or Holy; force fields work. Target Armour Points count as 0 unless armour.warp_warded is true; the TB part of DR and force fields still apply. Then kind 'natural profile' with profile {'ignore_armour': 'mundane'}. Same text as DW/RT."),
+    ("wh40krp_trait", DW, "Warp Weapon"): (
+        "needs primitive: profile key ignore_armour 'mundane' on profile strikes (today only on Focus Power ffg_hit, abilities.py 4003-4006). Deathwatch core 14104-14110: ignores physical armour unless psychoactive or Holy; force fields work. Then kind 'natural profile' with profile {'ignore_armour': 'mundane'}. Power Field immunity is already met for natural weapons (abilities.py 5500 skips natural/unarmed). Omitted: Blood Loss on Space Marines (no Blood Loss in the engine)."),
+    ("wh40krp_trait", RT, "Warp Weapon"): (
+        "needs primitive: profile key ignore_armour 'mundane' on profile strikes (today only on Focus Power ffg_hit, abilities.py 4003-4006). Rogue Trader core (1.4 errata) 39308-39314: same text as DH/DW. Then kind 'natural profile' with profile {'ignore_armour': 'mundane'}."),
+    ("wh40krp_trait", DH, "Weaken Veil"): (
+        "needs primitive: a sustained 30 m area that adds +2 to the Power Rolls of every psyker inside it (both sides) and makes Psychic Phenomena happen on any 8, 9 or 10; Overbleed +10 m per 5 points. Psychic Phenomena and Perils of the Warp have no primitive yet (translate.py PHENOMENA, line 1100). The cast can use the existing POWER_ROLL op. Core Threshold is 9 (Dark Heresy - Core Rulebook.pdf.md lines 25299-25316); Solace's sorcery listing is (11) (Disciples of The Dark Gods line 10768). Matches the existing GAPS entry (translate.py lines 1911-1912)."),
+    ("wh40krp_trait", RT, "Wraithsight"): (
+        "needs primitive: confirmed at Koronus Bestiary.md 5808-5820. While no friendly Eldar psyker is in line of sight, which is every Round in a one-on-one fight, the creature makes a Challenging (+0) Perception Test each Round. On a failure it drifts at its normal Move in a random direction and takes no other actions until the next Round (mod 'skip' until end of turn; the drift has no effect in the pair engine). A pass lets it act normally that Round and it tests again next Round. card_traits accepts only 'initial' rules, while a per-turn test needs time 'start' (FIGHT_ENGINE_REFERENCE.md 41 shows start rules exist). The existing retest stops after the first pass, but the book tests every Round."),
+})
+
+
 def verdict(family, book, name):
     for (fam, prefix, n), gap in GAPS.items():
         if fam == family and fold(book).startswith(fold(prefix)) and fold(name) == fold(n):
@@ -2534,6 +3069,16 @@ def build(rows, digest):
             out[key] = dict(sha256=digest(r["full"]),
                             gap=verdict(r["fam"], r["book"], r["name"])
                             or classify(r["fam"], r["name"], " ".join(r["full"].split())))
+    # Traits have no Codex entries: their rows come from the tables alone,
+    # keyed by the core book whose Traits chapter (or supplement) the row
+    # cites, with the sha256 of the row itself.
+    for table, field in ((TRANSLATIONS, None), (GAPS, "gap")):
+        for (fam, book, name), entry in table.items():
+            if fam != "wh40krp_trait":
+                continue
+            row = dict(entry) if field is None else {field: entry}
+            out[f"{fam}|{book}|{name}"] = dict(
+                sha256=digest(json.dumps(row, sort_keys=True)), **row)
     return dict(sorted(out.items()))
 
 

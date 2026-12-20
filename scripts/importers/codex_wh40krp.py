@@ -60,11 +60,11 @@ import tempfile
 
 if __package__:
     from . import _source_repair
-    from .codex_wh40krp_lib import hand, idioms, statblock, tabletop, vehicles
+    from .codex_wh40krp_lib import hand, idioms, statblock, tabletop, translate, vehicles
 else:  # pragma: no cover - script use
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import _source_repair
-    from codex_wh40krp_lib import hand, idioms, statblock, tabletop, vehicles
+    from codex_wh40krp_lib import hand, idioms, statblock, tabletop, translate, vehicles
 
 NAME = "codex_wh40krp"
 EDITION = "wh40k roleplay"
@@ -649,6 +649,7 @@ def creature_card(entry):
         else:
             card["omitted"].append("Daemonic Toughness rank conflicts with printed Total TB")
     card_talents(card, entry, ch)
+    card_traits(card, entry)
     # The printed melee damage holds the Strength Bonus (ranged does not), on
     # the card's x2 damage scale: a Strength change moves it (abilities
     # characteristic_damage).
@@ -792,7 +793,123 @@ def card_talents(card, entry, ch):
     card["omitted"] = [x for x in card["omitted"] if not x.startswith("talents, traits")]
     if left:
         card["omitted"].append("talents not applied: " + ", ".join(left))
-    card["omitted"].append("traits, psychic powers and special rules not listed above are not applied")
+    card["omitted"].append("psychic powers and special rules not listed above are not applied")
+
+
+# Spellings of one trait across the books ("Dark-sight", "Flier", "Natural
+# Weapon"): the translator table's name.
+TRAIT_ALIAS = {"dark sight": "Dark Sight", "darksight": "Dark Sight", "flier": "Flyer",
+               "the stuff of nightmares": "Stuff of Nightmares", "mutations": "Mutation",
+               "warp weapons": "Warp Weapon", "eaters of the dead": "Eater of the Dead",
+               "swarm": "Swarm Creature", "fear rating": "Fear", "psy rating": "Psyker",
+               "natural weapon": "Natural Weapons",
+               "improved natural weapon": "Improved Natural Weapons",
+               "deadly natural weapon": "Deadly Natural Weapons"}
+# Traits the card already carries from the stat block (creature_card).
+CARD_TRAITS = {"unnatural strength", "unnatural toughness", "unnatural agility", "natural armour"}
+
+
+def trait_number(choice):
+    """The number in a trait's brackets: "6", "Hulking" (Size), "1d5+3" (its
+    average, rounded), "100 meters", "x2"; None if there is none."""
+    text = fold(choice)
+    if text in translate.SIZE_NUMBER:
+        return translate.SIZE_NUMBER[text]
+    dice = re.fullmatch(r"(\d*)d(\d+)(?:\+(\d+))?", choice.lower().replace(" ", ""))
+    if dice:
+        count = int(dice[1] or 1)
+        return round(count * (int(dice[2]) + 1) / 2 + int(dice[3] or 0))
+    number = re.search(r"\d+", text)
+    return int(number[0]) if number else None
+
+
+def merge_card(card, extra):
+    """Add a trait's card keys: lists gain new items, mappings merge (a sense
+    keeps the longer range), other values are set."""
+    for k, v in extra.items():
+        have = card.get(k)
+        if isinstance(v, list):
+            card[k] = list(have or []) + [x for x in v if x not in (have or [])]
+        elif isinstance(v, dict) and isinstance(have, dict):
+            for kk, vv in v.items():
+                old = have.get(kk)
+                if isinstance(vv, dict) and isinstance(old, dict) and "range" in vv:
+                    have[kk] = vv if vv["range"] > old.get("range", 0) else old
+                else:
+                    have[kk] = vv
+        else:
+            card[k] = copy.deepcopy(v)
+
+
+def card_traits(card, entry):
+    """Attach every trait of the block from the translator table
+    (translate.py, family wh40krp_trait): an initial rule (Size, Flyer, Dark
+    Sight) is an initial ability; a "card" row sets card keys (From Beyond's
+    immunities, Machine's fire resistance, Unnatural Senses); a "melee
+    profile" row sets keys on every melee profile (Swift Attack). A trait with
+    no fight effect, or one the card already carries, is passed over; the
+    rest are named in the card's omitted list with their verdict."""
+    book = next((v for k, v in LINE_CORE.items() if fold(entry["book"]).startswith(k)), None)
+    traits = entry["stats"].get("traits") or []
+    names = {fold(t.partition("(")[0].strip()) for t in traits}
+    left = []
+    for trait in traits:
+        name, _, choice = trait.partition("(")
+        name, choice = name.strip().rstrip(".:"), choice.rstrip(") ").strip()
+        name = re.sub(r"\s+\d+$", "", name)
+        if name.lower().startswith("size:"):
+            name, choice = "Size", name[5:].strip()
+        key = fold(name)
+        if not key or key in CARD_TRAITS or key == "none":
+            continue
+        if key == "enormous" and "size" in names:
+            # Kaptin prints both Size (Hulking) and Enormous: one Size.
+            continue
+        name = TRAIT_ALIAS.get(key, name)
+        if name == "Size" and any(k.startswith("Size") for k in card["abilities"]):
+            # The Deathwatch Lictor prints Size (Hulking) and Size (Enormous)
+            # (Mark of the Xenos p. 42): the first one printed stands.
+            card["omitted"].append(f"{trait}: a second Size in the block, not applied")
+            continue
+        row = book and choice and _entry("wh40krp_trait", book, f"{name} ({choice})")
+        if row:
+            # A row for this one choice (Resistance (Poisons)).
+            name, choice = f"{name} ({choice})", ""
+        else:
+            row = book and _entry("wh40krp_trait", book, name)
+        if not row:
+            left.append(f"{trait} (untranslated)")
+            continue
+        if "gap" in row:
+            if not row["gap"].startswith(("no combat effect", "already applied")):
+                left.append(f"{trait} ({row['gap'].split(':')[0]})")
+            continue
+        params = {}
+        if "n" in row.get("params", []):
+            n = trait_number(choice) if choice else None
+            if n is None and name == "Unnatural Senses":
+                # "usually 15 metres" (DH core p. 368).
+                n = 15
+            if n is None:
+                left.append(f"{trait} (no number)")
+                continue
+            params["n"] = n
+        label = f"{name} ({choice})" if choice else name
+        if row.get("kind") == "card":
+            merge_card(card, instantiate(copy.deepcopy(row["card"]), params))
+        elif row.get("kind") == "melee profile":
+            extra = instantiate(copy.deepcopy(row["profile"]), params)
+            for rule in card["abilities"].values():
+                for e in rule["effects"]:
+                    if e["op"] == "profile" and not e.get("ranged") \
+                            and len(e.get("offsets", [0])) < len(extra.get("offsets", [])):
+                        e.update(copy.deepcopy(extra))
+        else:
+            rule, _ = compile_entry("wh40krp_trait", name, book, **params)
+            card["abilities"][label] = rule
+        card["omitted"] += list(row.get("omitted", []))
+    if left:
+        card["omitted"].append("traits not applied: " + ", ".join(left))
 
 
 def two_weapon_pairs(card, talents, left):
@@ -1696,7 +1813,8 @@ def instantiate(value, params):
 # psyker with Willpower 40, a Space Marine-grade sheet).
 SAMPLE = dict(pr=3, wp=40, ws=40, bs=40, sb=4, tb=4, wpb=4, wsb=4, bsb=4, accuracy=4,
               dice="2d10", bonus=6, max_range=100, kind="fear", skill="awareness", ag=40, agb=4,
-              per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4, sense="sight", ag10=4)
+              per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4, sense="sight", ag10=4,
+              n=4)
 
 
 def _validate(rule, pools=()):
