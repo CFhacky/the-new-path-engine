@@ -127,3 +127,25 @@ class ReactionTalents(unittest.TestCase):
                     self.assertIn("defended", parry)
                     seen += 1
         self.assertGreater(seen, 0)
+
+
+class VehicleChart(unittest.TestCase):
+    """DEATHWATCH Rites of Battle p. 170, Table 4-2."""
+
+    def test_chart_rows(self):
+        rows = abilities.vehicle_critical_table()
+        self.assertEqual([r["result"] for r in rows], list(range(1, 11)))
+        names = [r["name"] for r in rows]
+        self.assertEqual(names, ["Jarring Blow"] * 2 + ["Staggered", "Weapon Destroyed", "Drive Damaged",
+                                 "Penetrating Hit", "Fire"] + ["Destroyed"] * 2 + ["Explodes"])
+        self.assertTrue(all(rows[k].get("dies") for k in (7, 8, 9)))
+
+    def test_vehicles_take_the_chart(self):
+        seen = 0
+        for seed in range(1, 26):
+            lines = run(["--python", "predator-tank-40k", "land-raider-40k", "--seed", str(seed)]).splitlines()
+            hits = [l for l in lines if "takes Critical Damage" in l]
+            for l in hits:
+                self.assertIn(", hull)", l)
+            seen += len(hits)
+        self.assertGreater(seen, 0)

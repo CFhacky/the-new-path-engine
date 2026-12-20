@@ -1,0 +1,16 @@
+{
+  "_doc": "DEATHWATCH Rites of Battle p. 170, Table 4-2: Vehicle Critical Hit Chart. Damage past Structural Integrity is the cumulative result (p. 169). One row per result 1-10 (10 = 10+). Fields as reference/wh40k_critical_effects.json, plus immobile (pilot cannot drive: speed 0 for the rounds), speed_loss (metres of Tactical Speed lost for the fight), weapon_destroyed (a random weapon wrecked; cook_off percent chance its own damage, halved, hits the vehicle), explodes (radius and damage dice: anyone within the radius takes the damage as Explosive). Jarring Blow's crew Stun test and Penetrating Hit's passenger hits fall on unsecured crew and passengers: the hybrid's vehicle is its strapped-in pilot (owner ruling 2026-12-18), so they have no target.",
+  "source": "Deathwatch - Rites of Battle p. 170 (PDF page 170)",
+  "rows": [
+    {"result": 1, "name": "Jarring Blow", "test_penalty": {"value": -20, "rounds": 1, "tests": "ws_bs"}, "summary": "Jarring Blow: -20 to the vehicle's shooting next Round."},
+    {"result": 2, "name": "Jarring Blow", "test_penalty": {"value": -20, "rounds": 1, "tests": "ws_bs"}, "summary": "Jarring Blow: -20 to the vehicle's shooting next Round."},
+    {"result": 3, "name": "Staggered", "test": {"stat": "t", "modifier": 0, "fail": {"immobile": "1d5"}}, "summary": "Staggered: pilot Toughness Test or cannot drive for 1d5 Rounds."},
+    {"result": 4, "name": "Weapon Destroyed", "weapon_destroyed": {"cook_off": 25}, "summary": "Weapon Destroyed: a random weapon is wrecked; 25% its ammo cooks off (its damage, halved, against the vehicle)."},
+    {"result": 5, "name": "Drive Damaged", "speed_loss": "2d10", "summary": "Drive Damaged: Tactical Speed -2d10; immobilised at 0."},
+    {"result": 6, "name": "Penetrating Hit", "armour_loss": "half", "summary": "Penetrating Hit: Armour on this facing halved."},
+    {"result": 7, "name": "Fire", "test": {"stat": "ag", "modifier": -10, "fail": {"catch_fire": true}}, "death_chance": 20, "summary": "Fire: crew Difficult (-10) Agility Test or catch fire; 20% each Round the vehicle explodes."},
+    {"result": 8, "name": "Destroyed", "dies": true, "summary": "Destroyed: the vehicle is a shattered hulk."},
+    {"result": 9, "name": "Destroyed", "dies": true, "summary": "Destroyed: the vehicle is a shattered hulk."},
+    {"result": 10, "name": "Explodes", "dies": true, "explodes": {"radius": "2d10", "damage": "2d10"}, "summary": "Explodes: a raging fireball; 2d10 Explosive Damage to anyone within 2d10 metres."}
+  ]
+}
