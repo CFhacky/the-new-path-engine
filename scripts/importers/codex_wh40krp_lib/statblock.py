@@ -342,6 +342,8 @@ def parse(fields, full, *, black_crusade=False):
         natural_armour=bool(re.search(r"\bNatural Armou?r\b", traits, re.I)),
         enclosed_armour=bool(ENCLOSED.search((armour_text or "") + " " + (field(full, "Gear") or ""))),
         talents=talent_list(talents),
+        # The Traits line, split as talents are ("Fear (2)", "Flyer (6)").
+        traits=talent_list(traits),
     )
     if black_crusade:
         daemonic = re.search(r"\bDaemonic\s*\(\s*\+?\s*(\d+)\s*\)", traits, re.I)

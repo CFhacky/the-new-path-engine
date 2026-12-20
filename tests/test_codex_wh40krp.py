@@ -491,6 +491,11 @@ class Rows(unittest.TestCase):
                 rule, _ = c.compile_entry(family, name, book,
                                           **{p: c.SAMPLE[p] for p in entry["params"]})
                 self.assertTrue(rule["effects"])
+            elif entry.get("kind") in ("card", "melee profile"):
+                # A trait row that sets card or profile keys (card_traits).
+                keys = c.instantiate(entry.get("card") or entry["profile"],
+                                     {p: c.SAMPLE[p] for p in entry["params"]})
+                self.assertTrue(keys)
             else:
                 self.assertTrue(entry["gap"])
 
@@ -804,3 +809,38 @@ class KernelParity(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Traits(unittest.TestCase):
+    """Creature traits from the translator table (translate.py, family
+    wh40krp_trait), applied by card_traits."""
+
+    def card(self, fighter):
+        return c.creature_card(c.blocks()[c.creature_names()[fighter]])[0]
+
+    def test_size_flyer_and_immunities(self):
+        lictor = self.card("lictor-2-40k")
+        # Size (Hulking) is +10 to hit: AC -2. The second Size the block
+        # prints (Enormous) is not applied.
+        self.assertEqual(lictor["abilities"]["Size (Hulking)"]["effects"][0]["value"], -2)
+        self.assertNotIn("Size (Enormous)", lictor["abilities"])
+        # Tyranid: immune to pinning, poison, disease, mind-affecting powers.
+        self.assertLessEqual({"pinning", "poison", "disease", "mind_affecting"},
+                             set(lictor["effect_immunities"]))
+        self.assertIn("Fear 3 (Horrifying) (needs primitive)",
+                      next(x for x in lictor["omitted"] if x.startswith("traits not applied")))
+        flyer = next(k for k in self.card("avian-beast-40k")["abilities"] if k.startswith("Flyer"))
+        self.assertTrue(flyer)
+
+    def test_machine_and_from_beyond(self):
+        cards = [self.card(n) for n in c.creature_names() if n.endswith("-40k")]
+        machine = [k for k in cards if (k.get("resistance") or {}).get("fire")]
+        beyond = [k for k in cards if "fear" in k.get("effect_immunities", [])]
+        self.assertGreater(len(machine), 30)
+        self.assertGreater(len(beyond), 100)
+
+    def test_trait_number(self):
+        self.assertEqual(c.trait_number("Hulking"), 5)
+        self.assertEqual(c.trait_number("1d5+3"), 6)
+        self.assertEqual(c.trait_number("100 meters"), 100)
+        self.assertIsNone(c.trait_number("Lurk"))
