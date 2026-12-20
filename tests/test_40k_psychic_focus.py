@@ -48,6 +48,9 @@ class PsychicFocus(unittest.TestCase):
         else:
             guard, _ = codex_wh40krp.creature_report(source_target, reviewed=True)
             self.assertTrue(guard["ready"], guard["errors"])
+            # The tapes script the psychic hit alone, not the caster's Fear
+            # test (abilities.Turn.fear_upkeep).
+            guard["card"].pop("fear", None)
         actors = [dict(id="Psyker", team="a", position=[0, 0, 0]),
                   dict(id="Guard", team="b", position=[gap, 0, 0])]
         state = fight.r.start([caster, guard], actors, 0, scoped=True)

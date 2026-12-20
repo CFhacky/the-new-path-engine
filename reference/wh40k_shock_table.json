@@ -1,0 +1,16 @@
+{
+  "_doc": "40K Fear (DEATHWATCH core Table 9-6 Fear Test Difficulties and Table 9-7 The Shock Table, Deathwatch - Core Rulebook.md lines 28683-28752; the same table in the DH/RT/OW/BC cores). A creature with Fear (n) makes each foe that sees it take a Willpower Test at 0/-10/-20/-30 for Fear 1-4 (abilities.Turn.fear_test); a failure in combat rolls d100 + 10 per Degree of Failure here. Fields: half_actions (rounds, fight, or snap), penalty (-10 or -20 on all tests: test.all, the d20 attack and the d20 defenses; until fight, or snap: until a Willpower Test at the start of its Turn passes), no_approach (cannot willingly approach the Fear source; snap: until it snaps out), no_actions (rounds as dice, or snap), prone, drop_weapon, after (applied when it snaps out), wild (attacks the nearest creature of either side until it snaps out), catatonic (out of the fight), test (Toughness: fail dies, pass catatonic). A Battle-Brother (Space Marine Implants or And They Shall Know No Fear) never rolls: -10 per degree of Fear on Willpower Tests while the creature stands. Fleeing (81-100) is the book's own fallback for a creature prevented from fleeing (the engine has no rout move): Half Actions only and -20 on all tests until it snaps out, and it cannot approach the source.",
+  "rows": [
+    {"min": 1, "max": 20, "summary": "badly startled: a single Half Action next Turn", "half_actions": 1},
+    {"min": 21, "max": 40, "summary": "shakes and trembles: -10 on all tests until it snaps out", "penalty": {"value": -10, "until": "snap"}},
+    {"min": 41, "max": 60, "summary": "backs away: cannot approach, -10 on all tests", "no_approach": true, "penalty": {"value": -10, "until": "fight"}},
+    {"min": 61, "max": 80, "summary": "frozen by terror: no actions until it snaps out, then -10", "no_actions": "snap", "after": {"penalty": {"value": -10, "until": "fight"}}},
+    {"min": 81, "max": 100, "summary": "panics: cannot approach, Half Actions only and -20 until it snaps out", "no_approach": "snap", "half_actions": "snap", "penalty": {"value": -20, "until": "snap"}},
+    {"min": 101, "max": 120, "summary": "faints for 1d5 Rounds, then -10", "no_actions": "1d5", "prone": true, "penalty": {"value": -10, "until": "fight"}},
+    {"min": 121, "max": 130, "summary": "screams and vomits for 1d5 Rounds, drops its weapon, then Half Actions", "no_actions": "1d5", "drop_weapon": true, "half_actions": "fight"},
+    {"min": 131, "max": 140, "summary": "laughs hysterically and attacks anything near until it snaps out", "wild": "snap"},
+    {"min": 141, "max": 160, "summary": "crumples for 1d5+1 Rounds, then -20", "no_actions": "1d5+1", "penalty": {"value": -20, "until": "fight"}},
+    {"min": 161, "max": 170, "summary": "catatonic", "catatonic": true},
+    {"min": 171, "max": 9999, "summary": "heart stops: Toughness Test or die, else catatonic", "test": {"stat": "t", "modifier": 0, "fail": {"dies": true}, "pass": {"catatonic": true}}}
+  ]
+}

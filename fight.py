@@ -910,9 +910,13 @@ def approach(state, history):
     if not t.present(i):
         return [{}]  # a creature waiting to be summoned has no turn yet
     here = people[i]["position"]
+    # 40K Shock Table 131-140: a creature attacking wildly goes for the
+    # nearest creature of either side (abilities.Turn.shock_row).
+    wild = t.mod(i, "wild_attack") > 0
     enemies = [
         j for j in range(len(people))
-        if people[j]["team"] != people[i]["team"] and t.present(j) and t.sees(i, j)
+        if j != i and (wild or people[j]["team"] != people[i]["team"]) and t.present(j)
+        and t.sees(i, j)
     ]
     standing = [j for j in enemies if not t.disabled(j)] or enemies
     if not standing:

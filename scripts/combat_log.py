@@ -371,6 +371,9 @@ CHARACTERISTIC_NAMES = {"ws": "WS", "bs": "BS", "s": "S", "t": "T", "ag": "Ag", 
 
 
 def lasting(rounds):
+    if rounds == "snap":
+        # 40K Fear: until a Willpower Test at the start of its Turn passes.
+        return "until it snaps out of it"
     return "for the fight" if rounds == "fight" else f"for {rounds} round{'s' * (rounds != 1)}"
 
 
@@ -433,6 +436,21 @@ def critical_text(trace, e):
     if "wound_check" in e:
         hurt = f": {e['damage']} damage" if "damage" in e else ": nothing"
         return f"{who} open wound: d100 {e['roll']} vs {e['wound_check']}{hurt}"
+    if "battle_brother_fear" in e:
+        n = e["battle_brother_fear"]
+        if not n:
+            return f"{who} no longer faces Fear"
+        return f"{who} faces Fear {n}: {-10 * n:+d} on Willpower tests while it stands"
+    if "fear_death" in e:
+        return f"{who}'s heart stops: it dies of fright"
+    if "shock" in e:
+        return f"{who} rolls {e['shock']} on the Shock Table: {e['result']}"
+    if "shocked" in e:
+        text = {"no_actions": "can take no actions",
+                "wild": "attacks the nearest creature of either side"}[e["shocked"]]
+        return f"{who} {text} {lasting(e['rounds'])}"
+    if e.get("unconscious") == "catatonic":
+        return f"{who} falls catatonic, out of the fight"
     if "unconscious" in e and e.get("unconscious") == "fatigue":
         return f"{who} collapses unconscious ({e['fatigue']} levels of Fatigue)"
     return None
@@ -470,6 +488,8 @@ def line(trace, entry, bound=None):
             a = e["armour"]
             where = f"hits {a['location']}, " if a.get("location") else ""
             bits.append(f"{where}armour {a['points']}, DR {a['dr']}")
+            if a.get("daemonic_toughness_bypassed"):
+                bits.append(f"ignores {a['daemonic_toughness_bypassed']} Daemonic toughness")
         if not e.get("defended") and e.get("dr_overcome"):
             # DR the strike's properties overcome (abilities DR_BYPASS).
             bits.append("overcomes " + ", ".join(f"DR {x['dr']}/{x['bypass']}" for x in e["dr_overcome"]))
@@ -562,6 +582,10 @@ def line(trace, entry, bound=None):
         if e.get("fights_on"):
             bits.append("fights on in its enclosed armour")
         return f"{name(trace, e['actor'])} is on fire" + (": " + ", ".join(bits) if bits else "")
+    if "tester" in e and e.get("kind") == "fear" and e.get("result") in ("immune", "missing wp"):
+        # abilities.Turn.fear_tests: a Fear test the creature does not roll.
+        why = "is immune to Fear" if e["result"] == "immune" else "has no Willpower to test"
+        return f"{name(trace, e['tester'])} faces Fear {e['fear']}: {why}"
     if "tester" in e and "dc" in e and "save" in e and "target_number" not in e:
         # A 40K test taken as a d20 save (abilities TEST_SAVE).
         what = e["test"].upper() + (f" ({e['kind']})" if e.get("kind") else "")

@@ -8416,8 +8416,15 @@
   "gap": "needs primitive: . Tome of Blood 11778-11786: Daemon Engine (X) = From Beyond + The Stuff of Nightmares, plus +X TB negated by force, holy and direct-damage psychic powers (BC core has no entry). BC core 21051-21055 From Beyond: immune to Fear, Pinning, Insanity, mind-controlling powers. BC core 21417-21424 Stuff of Nightmares: immune to poison, disease, breathing, bleeding, stunning, AND ignores any critical result other than one that destroys it outright unless caused by a psychic power, force weapon or holy attack. The proposal missed bleeding immunity and the critical-ignore. Needed: one row that both sets card keys {'daemonic_toughness': {'bonus': '$n', 'source': ...}, 'effect_immunities': ['stun','poison','mind_affecting']} and adds initial mods test_pass.fear 1 / test_pass.pinning 1 until encounter (Fearless pattern, translate.py 138-148); shapes (a) and (b) are exclusive. Also: forty_k_critical must skip 'bleeding' (abilities.py 5892) and every non-lethal Critical Effect on this card unless the hit was psychic/force/holy; the critical-table 'stunned' path (abilities.py 5814-5818, apply_ffg_stun direct) must respect effect_immunities 'stun' (ffg_stun at 5690 does, the crit path does not). In practice Tome of Blood Table 3-8 Daemon Engine critical chart replaces the creature table (separate special rule). Printed Total TB already includes +X, so card DR already holds it. Not modelled: force and holy weapons negating X (only psychic hits bypass daemonic_toughness, abilities.py 4017). Out of scope: Insanity, Disease, breathing."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Daemonic": {
-  "sha256": "8af071e869b24e0f4a7c9e553bfad4ca5eef880313f1836dab320efff5c94d5c",
-  "gap": "needs primitive: the +X TB is already applied (statblock.py 346-349 reads the rank; creature_card sets daemonic_toughness, codex_wh40krp.py 645-650), and psychic Focus hits already strip it (abilities.py 4017-4021). Still missing: the bypass by force-weapon profiles, holy attacks and attackers whose card has daemonic_toughness; effect_immunities ['poison', 'disease'] (Toxic checks 'poison'); the psychic benefits for Daemonic psykers (40K psychic primitive)."
+  "sha256": "77391b991606b65083aaeafc69505bdcca0fa831084d34f442467b43ff2fb6c7",
+  "kind": "card",
+  "card": {
+   "effect_immunities": [
+    "poison",
+    "disease"
+   ]
+  },
+  "params": []
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Daemonic Presence": {
   "sha256": "bbed51c4572f36c489224542e37d1c95322fd1eaed1ae1d94699cf7ff115db64",
@@ -8449,8 +8456,17 @@
   "gap": "needs ruling: Does a Kroot start a fight already fed, holding bonus Wounds from a corpse eaten beforehand (Tome of Blood 7814-7823)? The book gives no action cost for eating mid-fight, and the bonus lasts TB hours. If yes, the rule is ready: an initial mod temp_hp = '={5*min(3,tb)}', params ['tb']. That assumes a typical corpse TB of 3, capped at the Kroot's TB, at x5 HP per Wound. temp_hp is an existing stat (abilities.py 385, 2528) and is lost first to damage, as the book says."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Fear": {
-  "sha256": "debe005eca4a7ff160597db81c68ff18293fbd28d392d75f19d5204fdc39e5ed",
-  "gap": "needs primitive: 40K Fear, the same primitive as the Deathwatch row: an opening Willpower test of kind \"fear\" at -10 x (n-1), then Table 8-4: Shock at d100 +10 per Degree of Failure, with Snap Out of It tests. A Black Crusade Heretic player-character opponent (card flag) uses the Heretic column (+10/0/-10/-20, i.e. -10 x (n-2)) and reduces the Shock roll by its Infamy (minimum 1). Only the highest Fear source is tested each Round."
+  "sha256": "28fa3aab30a64992b846b86b24e1cb2cd9af7034ab8c4a8909f761f16e6aad57",
+  "kind": "card",
+  "card": {
+   "fear": "$n"
+  },
+  "params": [
+   "n"
+  ],
+  "omitted": [
+   "Insanity Points (none in a fight)"
+  ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Flyer": {
   "sha256": "0b3a2bb9b941d53ee58220e4b41d5c5dd2bf3eaaeca8f611bdb8c5e3b431689d",
@@ -8822,8 +8838,15 @@
   "gap": "needs primitive: possession of the opponent. Source: Dark Heresy - Disciples of the Dark Gods 7869-7899, read again. The Cryptos must touch the target and spend a Full Action. Each round both make opposed Willpower tests (the existing D100_TEST opposed mode), and each side's Degrees of Success add up across rounds. When one side gets 5 ahead: if the Cryptos wins, the target is possessed and leaves the fight under its control, so its side loses a one-on-one fight. If the target wins, the Cryptos is Stunned for 1d10 rounds (existing ffg_stun) and cannot try that target again for 24 hours, which means not again this fight. For the already-possessed Cryptos Ministorum Preacher, the stat block is the possessed profile. Its remaining fight rule needs a card swap: on its first 40K Critical Damage, or a powerful electrical shock, the Cryptos is cast out, leaving the Cryptos Natural Form at 1 Wound. The engine has no card swap on a critical."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Daemonic": {
-  "sha256": "f4bdc43d90069b7e1c3527296f79865e9260f8bf6848085458381b3573abd44a",
-  "gap": "needs primitive: Daemonic toughness in Dark Heresy (core 40954-40959: TB doubled except against force weapons, Psychic Powers, holy attacks or other Daemonic creatures; immune to poison and disease). A bare 'Daemonic' block gets nothing from creature_card today (a 'Daemonic (TB N)' block gets the doubled TB in DR via statblock.total_tb but no daemonic_toughness). Needed: daemonic_toughness {bonus: base TB} in DR; the bypass for force weapons, holy attacks and Daemonic attackers, beyond psychic Focus hits (abilities.py 4017); effect_immunities ['poison', 'disease']."
+  "sha256": "77391b991606b65083aaeafc69505bdcca0fa831084d34f442467b43ff2fb6c7",
+  "kind": "card",
+  "card": {
+   "effect_immunities": [
+    "poison",
+    "disease"
+   ]
+  },
+  "params": []
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Daemonic Presence": {
   "sha256": "62c21f42b6471a5cbdc7dedf2751acc0045ec311f14b13a43d4521e091e38ab4",
@@ -8855,8 +8878,17 @@
   "gap": "no combat effect: Dark Heresy - Disciples of The Dark Gods.md lines 12238-12276 (Fydae Strain) set the incubation at 10 minutes to 5 days, so the hour of -30 to all Tests and the death never land inside a fight of a few Rounds. omitted=['50% infection on a damaging bite or wound, 75% on a Critical Wound, 5-30% by contact', 'Hard (-10) Toughness Test to resist', '10 minute to 5 day incubation, then -30 to all Tests for about an hour, then death and rising as a Plague Zombie', 'immunity for Daemonic, From Beyond, Machine (3+), Pure Faith, Rite of Pure Thought and Dark Pact; +20 from Unshakable Faith']. The Plague Zombie carries it as 'Diseased (Fydae Strain)' (line 12554). The Vile Savant's separate 'Diseased††' (lines 12628 and 12643-12646) is a different rule: it gives all of the Savant's attacks the Toxic quality, which does matter in a fight. It belongs on that creature's own weapons, not on this row. The Dark Heresy core has no Diseased trait."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Fear": {
-  "sha256": "ff16ee3b029d87833df00a9b285111819d7019922b47e01c499646e186aba796",
-  "gap": "needs primitive: 40K Fear, the same primitive as the Deathwatch row: an opening Willpower test of kind \"fear\" at -10 x (n-1) for each opponent (Will save by TEST_SAVE without characteristics), then Table 8-4 at d100 +10 per Degree of Failure, tiers 01-170 as on the Deathwatch row. Dark Heresy's 171+ (line 33229-33233) differs: acute hallucinations for 2d10 Rounds (treat as the 131-140 random-attack behaviour), then -20 to all tests for the encounter. Snap Out of It is a Willpower test each turn. Insanity Points and the 1d10 permanent Willpower damage have no fight effect. No Space Marine exception in this line."
+  "sha256": "28fa3aab30a64992b846b86b24e1cb2cd9af7034ab8c4a8909f761f16e6aad57",
+  "kind": "card",
+  "card": {
+   "fear": "$n"
+  },
+  "params": [
+   "n"
+  ],
+  "omitted": [
+   "Insanity Points (none in a fight)"
+  ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Fearful Aura": {
   "sha256": "f84c647e394d6f2fdbe7c5ef262ed3f096373febedc15830f49c3e684205337f",
@@ -9246,8 +9278,15 @@
   "gap": "needs primitive: (1) a resist Test for sense attacks (+20 to Tests to resist blinding flashes or deafening noises, DW core 18902-18917); the engine applies photon_flash/blinded with no resist Test, only an immunity check (abilities.py 4941-4946), so there is no test kind to modify. (2) the Heightened Senses half (+10 per sense) would be test.sight etc. via HEIGHTENED_SENSES (translate.py 427-431), but d100_roll sums only test.<characteristic> and test.<kind> (abilities.py 5655-5660), and the only Perception kind rolled is night_visual_perception, so test.sight never applies; a sight bonus would need to reach night_visual_perception. (3) Only Exceptional (Good/Superior) has any effect; the step needs the quality from the Implants line (both carriers: 'all Superior Quality', DW core 38722-38724, Jericho Reach 22366-22368). Dark Sight / Photo-Visor are separate rows."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Daemonic": {
-  "sha256": "0ca512bf4be068f568b096ffc5d04f35b63a822b9d1c2422ce9a60e051b0ce33",
-  "gap": "needs primitive: Daemonic toughness on Deathwatch cards. creature_card sets daemonic_toughness only for Black Crusade ranks (statblock.py 346-349), and DW blocks print bare 'Daemonic' with no multiplier (Daemon Prince, lines 36190-36210). The amount must come from the block's printed bracketed TB: Daemon Prince T 45 with Unnatural Toughness (x2) derives TB 8 but prints (12), so daemonic_toughness {bonus: printed TB - Unnatural-derived TB} = 4, added to the card's DR (today DR uses the derived 8 unless a Total TB line exists). Then: (2) the bypass extended beyond psychic Focus hits (abilities.py 4017-4021) to force-weapon profiles, holy (sanctified) attacks and attackers whose card has daemonic_toughness; (3) effect_immunities ['poison', 'disease'] (Toxic checks 'poison', abilities.py 5711). Item (3) alone fits the card shape."
+  "sha256": "77391b991606b65083aaeafc69505bdcca0fa831084d34f442467b43ff2fb6c7",
+  "kind": "card",
+  "card": {
+   "effect_immunities": [
+    "poison",
+    "disease"
+   ]
+  },
+  "params": []
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Daemonic Presence": {
   "sha256": "fc5f386f10988b543d9c01de6bd69948d7463804326fe1e0d95a986b469dc98d",
@@ -9279,8 +9318,17 @@
   "gap": "needs ruling: Does a Kroot start a fight already fed (Mark of the Xenos 1783-1810)? Eating has no stated action cost in a fight, and the bonus Wounds last TB hours. If yes: an initial mod temp_hp = '={5*min(3,tb)}', params ['tb'] (the book says the corpse TB is 'typically three'). The doubled natural healing is out of the fight. The +1 Wound per other healing would need a heal-amount modifier primitive."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Fear": {
-  "sha256": "4f69f011e736d6f847bd5f15048b030c5322572328141dcf599e421b7dbe2fcb",
-  "gap": "needs primitive: 40K Fear imposed on the opponent. Initial rules are self modifiers only (abilities.py 3554-3566), and the only existing fear pieces are the defender-side hooks test_pass.fear / test_reroll.fear (abilities.py 4898) and the 3.5e frighten op (roster.py 2764). Needed: at the fight's opening each opponent takes a Willpower test of kind \"fear\" at -10 x (n-1) (Table 9-6: 0/-10/-20/-30); a card without characteristics uses its Will save (TEST_SAVE). On a failure roll d100 +10 per Degree of Failure on Table 9-7 (lines 28700-28745): 01-20 one Half Action next turn; 21-40 -10 all tests (test.all -10, accuracy -2) until Snapped Out Of It; 41-60 cannot approach, -10 for the encounter; 61-80 no actions until snapped out, then -10; 81-100 flee, or if prevented Half Actions only at -20; 101-120 unconscious 1d5 rounds then -10; 121-130 helpless 1d5 rounds, drops held items, then one Half Action a turn; 131-140 attacks at random until snapped out; 141-160 helpless 1d5+1 rounds then -20; 161-170 catatonic (out of the fight); 171+ Challenging (+0) Toughness test or die, else catatonic. Snap Out of It: a Willpower test on its next turn where the row allows. A Battle-Brother (Space Marine) opponent does not roll: -10 per Degree of Fear on its Willpower tests while facing the creature (lines 28640-28665). Only the highest Fear source counts each round; a Horde counts one degree higher."
+  "sha256": "28fa3aab30a64992b846b86b24e1cb2cd9af7034ab8c4a8909f761f16e6aad57",
+  "kind": "card",
+  "card": {
+   "fear": "$n"
+  },
+  "params": [
+   "n"
+  ],
+  "omitted": [
+   "Insanity Points (none in a fight)"
+  ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Fieldcraft": {
   "sha256": "c4d4b5ba3c4b6a096bd7cefc2da7947e14f68d145b93bbdc19157e2a52e7aa86",
@@ -9667,8 +9715,15 @@
   ]
  },
  "wh40krp_trait|Only War Core Rulebook|Daemonic": {
-  "sha256": "3d48111eec1fa2b34134fb624ae02223c0ab05575190abb2bf27cf4c580a95ae",
-  "gap": "needs primitive: creature_card reads the Daemonic (X) rank only for Black Crusade (statblock.py 346-349), so an Only War 'Daemonic (4)' card (e.g. line 37850) gets no +X TB; a block printing 'Daemonic (TB 6)' (line 38322) gets it in DR via total_tb but no daemonic_toughness record. Needed: daemonic_toughness {bonus: X} in DR; a bypass by force weapons, holy attacks and Daemonic attackers, not only psychic Focus hits (abilities.py 4017); effect_immunities ['poison', 'disease']. The Chapter VII psychic benefits are part of the unbuilt 40K psychic primitive."
+  "sha256": "77391b991606b65083aaeafc69505bdcca0fa831084d34f442467b43ff2fb6c7",
+  "kind": "card",
+  "card": {
+   "effect_immunities": [
+    "poison",
+    "disease"
+   ]
+  },
+  "params": []
  },
  "wh40krp_trait|Only War Core Rulebook|Dark Sight": {
   "sha256": "b9a431853b5f07732197c3b33a5ec5224d411a524893b89512edb43f1189c5b1",
@@ -9696,8 +9751,17 @@
   "gap": "needs primitive: a once-per-encounter Full Action heal, which the card_traits shapes (initial, card, natural profile) cannot express. It removes 1d10 Damage, 5d10 HP by the Healer precedent (translate.py 98-103, 1d5 Damage = 5d5), clearing Critical Damage levels first. It needs raw flesh on hand: a corpse in the fight, or a ruling that the Kroot always carries meat."
  },
  "wh40krp_trait|Only War Core Rulebook|Fear": {
-  "sha256": "118830666487142aee0b8b9710d973af748ed746a81eac5ef518b016cd4eee9c",
-  "gap": "needs primitive: 40K Fear, the same primitive as the Deathwatch row: an opening Willpower test of kind \"fear\" at -10 x (n-1) (Will save by TEST_SAVE without characteristics), then Table 9-5 at d100 +10 per Degree of Failure with that table's rows (171+ = heart stops: Challenging (+0) Toughness test or die, else catatonic; line 33127), with Snap Out of It (a Willpower test each turn). The Comrade rule (follows its PC, counts as 81-100) applies only when a Comrade fights beside a PC."
+  "sha256": "28fa3aab30a64992b846b86b24e1cb2cd9af7034ab8c4a8909f761f16e6aad57",
+  "kind": "card",
+  "card": {
+   "fear": "$n"
+  },
+  "params": [
+   "n"
+  ],
+  "omitted": [
+   "Insanity Points (none in a fight)"
+  ]
  },
  "wh40krp_trait|Only War Core Rulebook|Flyer": {
   "sha256": "0b3a2bb9b941d53ee58220e4b41d5c5dd2bf3eaaeca8f611bdb8c5e3b431689d",
@@ -9941,8 +10005,15 @@
   "gap": "no combat effect: the engine rolls no Psychic Phenomena (PHENOMENA gap, translate.py 1100), so this immunity changes nothing now. Revisit if Phenomena is built."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Daemonic": {
-  "sha256": "d3c70d57234c75989557ae9f71a89bf94edb8b99f855032ca7b55bfea1127673",
-  "gap": "needs primitive: Rogue Trader blocks print 'Daemonic (TB N)' (e.g. line 40452), which statblock.total_tb reads into the card's DR (codex_wh40krp.py 417-420), so the doubled TB is in DR. But no daemonic_toughness is recorded, so even psychic Focus hits do not strip it. Needed: daemonic_toughness {bonus: N - base TB}; a bypass by force weapons, holy attacks and Daemonic attackers (beyond abilities.py 4017); effect_immunities ['poison', 'disease']."
+  "sha256": "77391b991606b65083aaeafc69505bdcca0fa831084d34f442467b43ff2fb6c7",
+  "kind": "card",
+  "card": {
+   "effect_immunities": [
+    "poison",
+    "disease"
+   ]
+  },
+  "params": []
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Daemonic Presence": {
   "sha256": "6530fe4a843a6f02764acbd7d8c44e65179939ba90b01afc49b3b6146501cc07",
@@ -9994,8 +10065,17 @@
   ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Fear": {
-  "sha256": "426963edacd6c119004be8666397bf9c01a6f54df57d3b498af9dfc4603cee54",
-  "gap": "needs primitive: 40K Fear, the same primitive as the Deathwatch row: an opening Willpower test of kind \"fear\" at -10 x (n-1), then Table 10-4 at d100 +10 per Degree of Failure. Its rows follow Dark Heresy Table 8-4, including 171+ = acute hallucinations 2d10 Rounds then -20 (RT line 32633-32640). Snap Out of It tests each turn. Insanity Points are omitted (no fight effect)."
+  "sha256": "28fa3aab30a64992b846b86b24e1cb2cd9af7034ab8c4a8909f761f16e6aad57",
+  "kind": "card",
+  "card": {
+   "fear": "$n"
+  },
+  "params": [
+   "n"
+  ],
+  "omitted": [
+   "Insanity Points (none in a fight)"
+  ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Fieldcraft": {
   "sha256": "353275b6271eb67ffeb31d76852acdc9197155bea414a7d3fe1d6b6a3b70dea7",

@@ -1555,6 +1555,10 @@ fn window(time: Option<&Value>) -> String {
 /// combat_log.lasting.
 fn lasting(rounds: Option<&Value>) -> String {
     let rounds = rounds.unwrap_or(&Value::Null);
+    if rounds == "snap" {
+        // 40K Fear: until a Willpower Test at the start of its Turn passes.
+        return "until it snaps out of it".to_string();
+    }
     if rounds == "fight" {
         return "for the fight".to_string();
     }
@@ -1672,6 +1676,29 @@ fn critical_text(ids: &[String], e: &Value) -> Option<String> {
         let hurt = if has("damage") { format!(": {} damage", text(e, "damage")) } else { ": nothing".to_string() };
         return Some(format!("{who} open wound: d100 {} vs {}{hurt}", text(e, "roll"), text(e, "wound_check")));
     }
+    if has("battle_brother_fear") {
+        let n = get("battle_brother_fear").and_then(Value::as_i64).unwrap_or(0);
+        if n == 0 {
+            return Some(format!("{who} no longer faces Fear"));
+        }
+        return Some(format!("{who} faces Fear {n}: {:+} on Willpower tests while it stands", -10 * n));
+    }
+    if has("fear_death") {
+        return Some(format!("{who}'s heart stops: it dies of fright"));
+    }
+    if has("shock") {
+        return Some(format!("{who} rolls {} on the Shock Table: {}", text(e, "shock"), text(e, "result")));
+    }
+    if has("shocked") {
+        let what = match get("shocked").and_then(Value::as_str) {
+            Some("no_actions") => "can take no actions",
+            _ => "attacks the nearest creature of either side",
+        };
+        return Some(format!("{who} {what} {}", lasting(get("rounds"))));
+    }
+    if get("unconscious") == Some(&json!("catatonic")) {
+        return Some(format!("{who} falls catatonic, out of the fight"));
+    }
     if get("unconscious") == Some(&json!("fatigue")) {
         return Some(format!("{who} collapses unconscious ({} levels of Fatigue)", text(e, "fatigue")));
     }
@@ -1725,6 +1752,9 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             let a = &e["armour"];
             let location = if truthy(a.get("location")) { format!("hits {}, ", text(a, "location")) } else { String::new() };
             bits.push(format!("{location}armour {}, DR {}", text(a, "points"), text(a, "dr")));
+            if truthy(a.get("daemonic_toughness_bypassed")) {
+                bits.push(format!("ignores {} Daemonic toughness", text(a, "daemonic_toughness_bypassed")));
+            }
         }
         if !defended && truthy(get("dr_overcome")) {
             // DR the strike's properties overcome (abilities DR_BYPASS).
@@ -1885,6 +1915,17 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
         }
         let tail = if bits.is_empty() { String::new() } else { format!(": {}", bits.join(", ")) };
         return Some(format!("{} is on fire{tail}", name(ids, get("actor"))));
+    }
+    if has("tester") && get("kind").and_then(Value::as_str) == Some("fear")
+        && matches!(get("result").and_then(Value::as_str), Some("immune" | "missing wp"))
+    {
+        // combat_log.line: a Fear test the creature does not roll.
+        let why = if get("result").and_then(Value::as_str) == Some("immune") {
+            "is immune to Fear"
+        } else {
+            "has no Willpower to test"
+        };
+        return Some(format!("{} faces Fear {}: {why}", name(ids, get("tester")), text(e, "fear")));
     }
     if has("tester") && has("dc") && has("save") && !has("target_number") {
         // combat_log.line: a 40K test taken as a d20 save (abilities TEST_SAVE).

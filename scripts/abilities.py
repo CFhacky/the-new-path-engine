@@ -354,6 +354,8 @@ MODS = {
     # grapple check).
     "charge_damage",
     "grapple_defense",
+    # 40K Shock Table 131-140: attacks the nearest creature of either side.
+    "wild_attack",
     "blind_fighting",
     "catfall",
     "natural_healing_rate",
@@ -1110,6 +1112,20 @@ def critical_table():
     return json.loads(path.read_text(encoding="utf8"))["tables"]
 
 
+def fear_modifier(rating):
+    """The Fear Test modifier: Table 9-6 (DEATHWATCH core) 0/-10/-20/-30 for
+    Fear 1-4; Fear 5 is -50 (The Jericho Reach, the Hierophant's Fear 5
+    (Paralyzing)), and each degree past it 10 more."""
+    return {1: 0, 2: -10, 3: -20, 4: -30}.get(rating, -50 - 10 * (rating - 5))
+
+
+@functools.lru_cache(maxsize=None)
+def shock_table():
+    """40K Fear: Table 9-7 The Shock Table (reference/wh40k_shock_table.json)."""
+    path = pathlib.Path(__file__).resolve().parent.parent / "reference" / "wh40k_shock_table.json"
+    return json.loads(path.read_text(encoding="utf8"))["rows"]
+
+
 @functools.lru_cache(maxsize=None)
 def vehicle_critical_table():
     """DEATHWATCH Rites of Battle p. 170, Table 4-2: one row per result 1-10."""
@@ -1574,6 +1590,8 @@ EXTRA = {
         "pen",
         "primitive",
         "primitive_pen_only",
+        # Force, Holy and Sanctified: ignores the target's Daemonic toughness.
+        "daemonic_bane",
         # 40K CRITICAL DAMAGE: the hit's damage type.
         "damage_type",
         "drop_lowest",
@@ -3094,6 +3112,13 @@ def validate(report):
                     and spec["hp_per_level"] >= 1
                     and type(c.get("hp")) is int and c["hp"] > spec["levels"] * spec["hp_per_level"],
                     "critical_damage needs levels 10, hp_per_level, and HP above the critical line")
+        if "fear" in c:
+            # 40K Fear (n): Fear Test Difficulties 1-4 (DEATHWATCH core Table 9-6).
+            # Table 9-6 stops at 4; a printed Fear 5 (the Hierophant's
+            # Paralyzing) is -50 (fear_modifier).
+            require(type(c["fear"]) is int and c["fear"] >= 1, "fear is a rating of 1 or more")
+        if "battle_brother" in c:
+            require(c["battle_brother"] is True, "battle_brother is true")
         if "damage_scale" in c:
             require(type(c["damage_scale"]) is int and c["damage_scale"] >= 1,
                     "damage_scale is an integer of at least 1")
@@ -3923,7 +3948,8 @@ class Turn:
         if k in ("accuracy", "check.str", "check.dex"):
             total += self.c[i].get("armor_nonproficiency", 0)
         if k in ("accuracy", "fort", "ref", "will", "skill.*", "check.*"):
-            if any(m["stat"] == "frightened_source" for m in self.u[i]["mods"]):
+            if any(m["stat"] == "frightened_source" and not m["group"].startswith("40k.shock")
+                   for m in self.u[i]["mods"]):
                 total -= 2
         return total
 
@@ -5990,6 +6016,161 @@ class Turn:
         times = self.c[j].get("unnatural_multipliers", {}).get("t", 1)
         return self.characteristic(j, "t") // 10 * times
 
+    def fear_upkeep(self, j):
+        """40K Fear (reference/wh40k_shock_table.json), at the start of j's
+        Turn: a shocked creature tries to Snap Out of It (a Willpower Test;
+        a pass ends the effects that last until then), then faces the most
+        fearsome foe it sees, once each degree of Fear: a Willpower Test at
+        0/-10/-20/-30, failed, rolls d100 + 10 per Degree of Failure on the
+        Shock Table. A Battle-Brother does not roll: -10 per degree of Fear
+        on his Willpower Tests while such a foe stands (DEATHWATCH core
+        pp. 277-278). Each roll faces the Fear source (roster.Turn.pair), so
+        a creature without characteristics saves against it."""
+        prior = getattr(self, "pair", None)
+        try:
+            self.fear_tests(j)
+        finally:
+            self.pair = prior
+
+    def snap_out(self, j):
+        """Snap Out of It (DEATHWATCH core p. 278): at the start of its Turn,
+        before it is known whether it can act, a shocked creature takes a
+        Willpower Test; a pass ends the effects that last until then and it
+        may act normally this Turn."""
+        u = self.u[j]
+        if not self.present(j) or self.done() or u.get("shock_turn") == u["turns"] or not any(
+                m["group"] == "40k.shock.snap" for m in u["mods"]):
+            return
+        prior = getattr(self, "pair", None)
+        try:
+            event = dict(actor=j, tester=j, test="wp", kind="snap_out", modifier=0)
+            source = u.get("shock_source", j)
+            self.pair = {j: source, source: j}
+            passed = (not self.testable(j, "wp")
+                      or self.d100_roll(j, "wp", "snap_out", 0, "tens", event)[0])
+            self.events.append(event)
+            if passed:
+                u["mods"] = [m for m in u["mods"] if m["group"] != "40k.shock.snap"]
+                self.sync_scores(j)
+                after = u.pop("shock_after", None)
+                if after:
+                    self.shock_row(j, source, after)
+        finally:
+            self.pair = prior
+
+    def fear_tests(self, j):
+        if not self.present(j) or self.done():
+            # Killed at this turn's start (critical_upkeep), or the fight
+            # is over: no Fear to face.
+            return
+        u = self.u[j]
+        sees = getattr(self, "sees", lambda a, b: True)
+        sources = [k for k in self.enemies(j) if self.present(k) and self.c[k].get("fear")
+                   and not self.d[k].incapacitated and sees(j, k)]
+        rating = max((self.c[k]["fear"] for k in sources), default=0)
+        if self.c[j].get("battle_brother"):
+            u["mods"] = [m for m in u["mods"] if m["group"] != "40k.fear.battle_brother"]
+            if rating:
+                u["mods"].append(dict(stat="test.wp", value=-10 * rating, until="encounter",
+                                      group="40k.fear.battle_brother", expiry=0))
+            if rating != u.get("fear_faced", 0):
+                u["fear_faced"] = rating
+                self.events.append(dict(actor=j, battle_brother_fear=rating))
+            return
+        if rating <= u.get("fear_faced", 0):
+            return
+        u["fear_faced"] = rating
+        source = min((k for k in sources if self.c[k]["fear"] == rating))
+        modifier = fear_modifier(rating)
+        event = dict(actor=source, tester=j, test="wp", kind="fear", modifier=modifier, fear=rating)
+        if "fear" in self.c[j].get("effect_immunities", []):
+            event["result"] = "immune"
+            self.events.append(event)
+            return
+        if not self.testable(j, "wp"):
+            event["result"] = "missing wp"
+            self.events.append(event)
+            return
+        self.pair = {j: source, source: j}
+        success, degrees, _, _ = self.d100_roll(j, "wp", "fear", modifier, "tens", event)
+        self.events.append(event)
+        if success:
+            return
+        roll = self.die(100) + 10 * degrees
+        row = next(r for r in shock_table() if r["min"] <= roll <= r["max"])
+        u.update(shock_turn=u["turns"], shock_source=source)
+        self.events.append(dict(actor=j, shock=roll, result=row["summary"]))
+        self.shock_row(j, source, row)
+
+    def shock_rounds(self, n):
+        """A Shock Table duration: rounds, or dice with a bonus ("1d5+1")."""
+        dice, _, plus = str(n).partition("+")
+        return self.critical_roll(dice) + int(plus or 0)
+
+    def shock_row(self, j, source, row):
+        """Apply one Shock Table result (or its "after" part) to j."""
+        u = self.u[j]
+        held = 0
+        if "half_actions" in row:
+            if row["half_actions"] == "snap":
+                u["mods"].append(dict(stat="half_actions", value=1, group="40k.shock.snap",
+                                      until="encounter", expiry=0))
+                self.events.append(dict(actor=j, half_actions="snap"))
+            else:
+                self.events.append(dict(actor=j, half_actions=self.critical_mod(
+                    j, "half_actions", 1, row["half_actions"])))
+        if "penalty" in row:
+            # -10 (or -20) on all tests: the d100 tests, the d20 attack and
+            # the d20 Parry and Dodge (the idiom table's steps).
+            value = row["penalty"]["value"]
+            group = "40k.shock.snap" if row["penalty"]["until"] == "snap" else "40k.shock"
+            for stat, v in (("test.all", value), ("accuracy", test_modifier_d20(value)),
+                            ("defense", value // 10), ("dodge", value // 10)):
+                u["mods"].append(dict(stat=stat, value=v, group=group, until="encounter", expiry=0))
+            self.sync_scores(j)
+            self.events.append(dict(actor=j, test_penalty=value, tests="all",
+                                    rounds=row["penalty"]["until"]))
+        if row.get("no_approach"):
+            # Cannot approach the source; the row's own penalty stands for
+            # the 3.5e frightened -2 (Turn.mod skips 40k.shock groups).
+            u["mods"].append(dict(stat="frightened_source", value=source, until="encounter",
+                                  group="40k.shock.snap" if row["no_approach"] == "snap" else "40k.shock",
+                                  expiry=0))
+        for key, stat in (("no_actions", "ffg_stunned"), ("wild", "wild_attack")):
+            if key not in row:
+                continue
+            if row[key] == "snap":
+                u["mods"].append(dict(stat=stat, value=1, group="40k.shock.snap",
+                                      until="encounter", expiry=0))
+                rounds = "snap"
+            else:
+                rounds = self.critical_mod(j, stat, 1, self.shock_rounds(row[key]))
+                if key == "no_actions":
+                    held = rounds
+            self.events.append(dict(actor=j, shocked=key, rounds=rounds))
+        if row.get("prone"):
+            u["prone"] = True
+            self.events.append(dict(actor=j, knocked_prone=True))
+        if row.get("drop_weapon"):
+            # Picking it up again takes the first Turn after it can act.
+            self.critical_mod(j, "weapon_dropped", 1, held + 1)
+            self.events.append(dict(actor=j, drops_weapon=True))
+        if "after" in row:
+            u["shock_after"] = row["after"]
+        if "test" in row:
+            spec = row["test"]
+            event = dict(actor=j, tester=j, test=spec["stat"], kind="shock", modifier=spec["modifier"])
+            passed = (not self.testable(j, spec["stat"])
+                      or self.d100_roll(j, spec["stat"], "shock", spec["modifier"], "tens", event)[0])
+            self.events.append(event)
+            self.shock_row(j, source, spec["pass" if passed else "fail"])
+        if row.get("catatonic") and not u["conceded"]:
+            u["conceded"] = True
+            self.events.append(dict(actor=j, unconscious="catatonic"))
+        if row.get("dies"):
+            self.d[j].hp = 0
+            self.events.append(dict(actor=j, fear_death=True))
+
     def critical_upkeep(self, j):
         """Start of j's turn: Blood Loss (10% death a Round, DEATHWATCH core
         p. 260) and the Critical Effects that risk death or more Damage while
@@ -6541,10 +6722,21 @@ class Turn:
                 loss = self.mod(j, "ap_loss." + (location or "body"))
                 if loss:
                     ap = max(0, ap - loss)
-                t.dr = divide_dr(max(0, standing_dr - reference + ap), divisor)
+                remaining = max(0, standing_dr - reference + ap)
+                # Daemonic: the added Toughness Bonus does not count against
+                # force, holy and sanctified weapons or a Daemonic attacker
+                # (DW core 13526-13528).
+                daemonic = c.get("daemonic_toughness")
+                bypass = 0
+                if daemonic is not None and (e.get("daemonic_bane") or "daemonic_toughness" in self.c[i]):
+                    bypass = min(daemonic["bonus"], remaining)
+                    remaining -= bypass
+                t.dr = divide_dr(remaining, divisor)
                 armour_hit = dict(points=ap, dr=t.dr)
                 if face is not None:
                     armour_hit.update(location=location, location_d100=face)
+                if bypass:
+                    armour_hit["daemonic_toughness_bypassed"] = bypass
 
             dropped = []
 
@@ -7227,6 +7419,7 @@ class Turn:
             for k, n in zip(owned, upkeep["pools"]):
                 u["left"][k] = n
             recharge_rolls(i, self.rules[i], u, self.events)
+            self.snap_out(i)
             cannot_act = (actor.begin_own_turn() or self.helpless(i, ignoring_snare=True)
                           or self.mod(i, "dazed") > 0 or self.mod(i, "ffg_stunned") > 0
                           or bool(self.mod(i, "forgo_turn")))
@@ -7288,6 +7481,7 @@ class Turn:
             self.dot_tick(i)
             self.retest_tick(i)
             self.critical_upkeep(i)
+            self.fear_upkeep(i)
             self.pin_engaged(i)
             if choice and not cannot_act and "snare" in u and not self.done():
                 self.snare_escape(i, choice)
