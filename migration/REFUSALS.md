@@ -589,6 +589,17 @@ abilities.unit/sync_tb_dr write tb_dr as an integer and abilities.validate_effec
 | `new` | `Toughness Bonus DR offset` | 1 | no |
 | `check_effects` | `sb_damage on {name}` | 1 | no |
 
+### 40k-critical-damage
+
+Scope: **input guard**.
+
+abilities.validate_effect requires a profile's damage_type to be one of CRITICAL_TYPES when the sheet compiles, and abilities.Turn.critical_roll unpacks every Critical Effect duration as an int or XdY dice, raising on anything else (tests/test_40k_critical_damage.py); the kernel refuses what the reference never accepts.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `damage_type on {name}` | 1 | no |
+| `critical_roll` | `critical roll {text}` | 2 | no |
+
 ### crit-riders
 
 Scope: **input guard**.
@@ -989,9 +1000,9 @@ A card whose deathblow names no ability with a melee profile strike (abilities D
 
 ## Totals
 
-Sites: 347.
+Sites: 350.
 
 - M2 explicit refusal: 16
-- input guard: 315
+- input guard: 318
 - per value: 5
 - reference failure: 11

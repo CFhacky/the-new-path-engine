@@ -5109,7 +5109,10 @@ class Turn:
             self.survive(j)
             if value and j != i:
                 self.s["score"][i] += 1
-            if d.hp <= 0 and not d.critical_immune and not self.form(j).get("critical_immune"):
+            if (d.hp <= 0 and not d.critical_immune and not self.form(j).get("critical_immune")
+                    and "critical_damage" not in self.c[j]):
+                # A 40K card's Critical Damage (forty_k_critical) replaces the
+                # location table.
                 if e.get("ffg_hit", {}).get("location") == "head" and not d.no_head:
                     loc = "Head"
                 else:
@@ -5847,6 +5850,9 @@ class Turn:
     def critical_roll(self, n):
         if isinstance(n, int):
             return n
+        if str(n).isdigit():
+            # A fixed duration written as text ("1").
+            return int(n)
         count, faces = (int(x) for x in str(n).split("d"))
         return sum(self.die(faces) for _ in range(count))
 
@@ -5900,20 +5906,23 @@ class Turn:
             if chance > 0:
                 face = self.die(100)
                 event = dict(actor=j, death_check=reason, chance=chance, roll=face)
+                if face <= chance:
+                    event["dies"] = True
                 self.events.append(event)
                 if face <= chance:
                     self.d[j].hp = 0
-                    event["dies"] = True
                     return
         spill = self.u[j].get("wound_chance")
         if spill:
             face = self.die(100)
             event = dict(actor=j, wound_check=spill["percent"], roll=face)
-            self.events.append(event)
+            dealt = 0
             if face <= spill["percent"]:
                 dice, faces = (int(x) for x in spill["damage"].split("d"))
                 dealt = CRITICAL_DAMAGE_SCALE * sum(self.die(faces) for _ in range(dice))
                 event["damage"] = dealt
+            self.events.append(event)
+            if dealt:
                 self.d[j].take_packet(dealt)
                 self.forty_k_critical(j, j, "rending", "body")
                 self.survive(j)

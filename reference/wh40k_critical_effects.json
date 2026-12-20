@@ -788,7 +788,7 @@
      "test_penalty": {
       "value": -10,
       "rounds": 1,
-      "tests": "ws,bs"
+      "tests": "ws_bs"
      },
      "summary": "Sees stars; 1 Fatigue and -10 to WS and BS Tests for 1 Round.",
      "source": "DW Core md line 26747 (Table 8-18, p.257)"
@@ -1093,7 +1093,7 @@
      "test_penalty": {
       "value": -10,
       "rounds": "1d10",
-      "tests": "ws,bs"
+      "tests": "ws_bs"
      },
      "fatigue": 1,
      "summary": "Scalp sliced, blood in eyes: -10 WS and BS for 1d10 Turns, 1 Fatigue.",

@@ -291,6 +291,8 @@ const CARD_KEYS: &[&str] = &[
     // modifier changes (Strength and Toughness Bonus deltas) and a d100
     // test rolls against (abilities.D100_TEST).
     "characteristics", "unnatural_toughness", "daemonic_toughness", "unnatural_multipliers", "damage_scale",
+    // abilities 40K CRITICAL DAMAGE (Turn.forty_k_critical).
+    "critical_damage",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -351,6 +353,8 @@ const UNIT_KEYS: &[&str] = &[
     // abilities.Turn.entangle: the entangled condition or a grapple by an effect.
     "entangled",
     "snare",
+    // abilities 40K CRITICAL DAMAGE (Turn.critical_upkeep): an open wound.
+    "wound_chance",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
     "con_hp",
     // abilities.sync_tb_dr: the DR offset an active Toughness Bonus change applied.
@@ -429,6 +433,8 @@ const PROFILE_KEYS: &[&str] = &[
     "pen",
     "primitive",
     "primitive_pen_only",
+    // abilities 40K CRITICAL DAMAGE: the hit's damage type.
+    "damage_type",
     "drop_lowest",
     "proven",
     "extra_hits",
@@ -456,6 +462,10 @@ const RULE_KEYS: &[&str] = &[
 /// modifiers when the encounter starts).
 const RULE_TIMES: &[&str] = &[
     "initial", "targeted", "pre_save", "opponent_end", "main", "swift", "start", "before", "hurt", "miss",
+    // abilities FOLLOW_UP and PARRIED (40K Furious Assault and Counter
+    // Attack, owner ruling 2026-12-19 (a)): free windows after a melee hit
+    // and after a Parry.
+    "hit", "parried",
     "save", "end",
 ];
 /// Modifier stats the slice reads (abilities.Turn.mod): turn suppression,
@@ -486,6 +496,10 @@ const MOD_STATS: &[&str] = &[
     "fate", "insanity", "corruption",
     // abilities.MODS SPEED_MOD: land and fly speed in feet.
     "speed", "speed.fly",
+    // abilities 40K CRITICAL DAMAGE (Turn.critical_effect): the
+    // "40k.critical" modifiers a Critical Effect leaves.
+    "weapon_dropped", "arm_useless", "blinded", "half_actions", "blood_loss", "death_chance",
+    "ap_loss.head", "ap_loss.arms", "ap_loss.body", "ap_loss.legs",
 ];
 /// terrain.OBSCURING, OBSCURED_REACH, OBSCURED_CHANCE, SOLID_FOG and
 /// SOLID_FOG_SPEED: fog that blocks sight beyond 5 feet and gives 20%
@@ -964,6 +978,41 @@ const MISSING_CHARACTERISTIC: &str = "missing base characteristic";
 const TEST_SAVE_DC: i64 = 15;
 /// abilities PINNED_ACCURACY: -20 BS on the d20.
 const PINNED_ACCURACY: i64 = -4;
+/// abilities 40K CRITICAL DAMAGE (Turn.forty_k_critical): the Deathwatch
+/// Critical Effect tables by damage type, the hit locations they read, the
+/// armour location of each table, and the Damage multiplier of 40K dice.
+const CRITICAL_TYPES: [&str; 4] = ["energy", "explosive", "impact", "rending"];
+fn critical_location(location: &str) -> Option<&'static str> {
+    match location {
+        "head" => Some("head"),
+        "arms" | "arm" => Some("arm"),
+        "body" => Some("body"),
+        "legs" | "leg" => Some("leg"),
+        _ => None,
+    }
+}
+fn critical_armour(location: &str) -> &'static str {
+    match location {
+        "head" => "head",
+        "arm" => "arms",
+        "leg" => "legs",
+        _ => "body",
+    }
+}
+const CRITICAL_DAMAGE_SCALE: i64 = 2;
+/// abilities.test_modifier_d20: a d100 test modifier on a d20 attack, 2 per 10.
+fn test_modifier_d20(percent: i64) -> i64 {
+    (percent * 2).div_euclid(10)
+}
+/// abilities.critical_table: reference/wh40k_critical_effects.json "tables".
+fn critical_table() -> &'static Value {
+    static TABLE: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    TABLE.get_or_init(|| {
+        let all: Value = serde_json::from_str(include_str!("../../reference/wh40k_critical_effects.json"))
+            .expect("the Critical Effect tables parse");
+        all["tables"].clone()
+    })
+}
 fn test_save(k: &str) -> Option<&'static str> {
     match k {
         "t" => Some("fort"),
@@ -2457,6 +2506,9 @@ struct Turn {
     charge_attack: Option<String>,
     /// abilities.Turn.fire: the rule whose effects run (POWER_FIELD).
     firing: Option<String>,
+    /// abilities.Turn.hit_location: focus_hit_soak's hit location, popped by
+    /// the energy op's 40K CRITICAL DAMAGE.
+    hit_location: Option<String>,
     /// The Tumble check under way for this move (roster `check`).
     tumbling: Tumbling,
     /// abilities.Turn.window: the open reaction window's facts.
@@ -3233,6 +3285,7 @@ impl Turn {
             moved: false,
             charge_attack: None,
             firing: None,
+            hit_location: None,
         })
     }
 
@@ -3417,6 +3470,14 @@ impl Turn {
             && card.get("armor_nonproficiency").map_or(true, is_int)
             && card.get("equipped_armour").map_or(true, Value::is_string)
             && card.get("damage_scale").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|n| n >= 1))
+            // abilities.validate: critical_damage {levels 10, hp_per_level}, HP above the line.
+            && card.get("critical_damage").map_or(true, |spec| {
+                spec.as_object().is_some_and(|o| o.len() == 2 && o.contains_key("levels") && o.contains_key("hp_per_level"))
+                    && spec["levels"].as_i64() == Some(10) && is_int(&spec["levels"])
+                    && is_int(&spec["hp_per_level"]) && spec["hp_per_level"].as_i64().is_some_and(|n| n >= 1)
+                    && is_int(&card["hp"])
+                    && card["hp"].as_i64().is_some_and(|hp| hp > 10 * spec["hp_per_level"].as_i64().unwrap_or(0))
+            })
             && card.get("unnatural_multipliers").map_or(true, |m| {
                 m.as_object().is_some_and(|m| {
                     m.iter().all(|(k, v)| matches!(k.as_str(), "s" | "t") && v.as_i64().is_some_and(|n| n >= 2) && is_int(v))
@@ -3604,7 +3665,10 @@ impl Turn {
             if rule.get("cast_concentration").is_some() && rule.get("seconds").is_none() {
                 return unsupported(format!("multi-second casting on {name}"));
             }
-            if !rule.get("time").and_then(Value::as_str).is_some_and(|t| RULE_TIMES.contains(&t)) {
+            if !rule.get("time").and_then(Value::as_str).is_some_and(|t| RULE_TIMES.contains(&t))
+                // abilities.validate: a follow-up after a hit or a Parry is free.
+                || (matches!(rule["time"].as_str(), Some("hit" | "parried")) && rule.get("free") != Some(&json!(true)))
+            {
                 return unsupported(format!("rule timing on {name}"));
             }
             if !rule.get("fatigue").map_or(true, |f| f.as_u64().is_some())
@@ -4142,6 +4206,9 @@ impl Turn {
             }
             if !e.get("sb_damage").map_or(true, Value::is_boolean) {
                 return unsupported(format!("sb_damage on {name}"));
+            }
+            if !e.get("damage_type").map_or(true, |v| v.as_str().is_some_and(|t| CRITICAL_TYPES.contains(&t))) {
+                return unsupported(format!("damage_type on {name}"));
             }
             // abilities.validate_effect: ability_terms names the attack and
             // damage abilities, with whole damage halves.
@@ -6249,6 +6316,7 @@ impl Turn {
         }
         self.dot_tick(i)?;
         self.retest_tick(i)?;
+        self.critical_upkeep(i)?;
         self.pin_engaged(i)?;
         if let Some(stat) = snare_choice {
             if let Some(rating) = self.s["units"][i]["snare"].as_i64() {
@@ -8192,6 +8260,19 @@ impl Turn {
             // abilities PINNED: half actions only.
             return no("pinned: half actions only");
         }
+        if truthy(&self.rule(k, name)["full_round"]) && self.mod_sum(k, "half_actions") > 0 {
+            // abilities 40K CRITICAL DAMAGE: "may only take Half Actions".
+            return no("critical injury: half actions only");
+        }
+        if self.mod_sum(k, "blinded") > 0
+            && effects.iter().any(|x| x["op"] == json!("profile") && truthy(&x["ranged"])) {
+            // abilities 40K CRITICAL DAMAGE: Blind fails all BS Tests.
+            return no("blinded: no ranged attacks");
+        }
+        if self.mod_sum(k, "weapon_dropped") > 0
+            && effects.iter().any(|x| x["requires_limb"] == json!("Arm/Weapon Hand")) {
+            return no("weapon dropped");
+        }
         let flag = |key: &str| rule.get(key).is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false)));
         let wflag = |t: &Turn, key: &str| t.window.get(key).is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false)));
         let crippled = self.nat(k, "crippled").clone();
@@ -9732,9 +9813,8 @@ impl Turn {
         let mut event = json!({"actor": j, "on_fire": true});
         let has_characteristics = self.sheets[j]["card"]["characteristics"].as_object().is_some_and(|c| !c.is_empty());
         if has_characteristics {
-            let fatigue = self.s["units"][j]["fatigue"].as_i64().unwrap_or(0) + 1;
-            self.s["units"][j]["fatigue"] = json!(fatigue);
-            event["fatigue"] = json!(fatigue);
+            self.add_fatigue(j, 1, false)?;
+            event["fatigue"] = self.s["units"][j]["fatigue"].clone();
         }
         if self.sheets[j]["card"]["enclosed_armour"] == json!(true) {
             event["fights_on"] = json!("enclosed armour");
@@ -9805,6 +9885,352 @@ impl Turn {
             }
         } else {
             mods.push(json!({"stat": "ffg_stunned", "value": 1, "group": "40k.stunned", "until": "end", "expiry": expiry}));
+        }
+        Ok(())
+    }
+
+    // ------------------------------------------------------------------
+    // abilities 40K CRITICAL DAMAGE (owner ruling 2026-12-19: 40K creatures
+    // fight on past 0 Wounds). A card with "critical_damage" {levels,
+    // hp_per_level} carries levels x hp_per_level HP above its Wounds; each
+    // hit below that line applies the Deathwatch Critical Effect for the
+    // level, hit location and damage type.
+    // ------------------------------------------------------------------
+
+    /// abilities.Turn.forty_k_critical.
+    fn forty_k_critical(&mut self, i: usize, j: usize, kind: &str, location: Option<&str>) -> R<()> {
+        let Some(spec) = self.sheets[j]["card"].get("critical_damage").cloned() else {
+            return Ok(());
+        };
+        let hp = self.ni(j, "hp");
+        if hp <= 0 {
+            return Ok(());
+        }
+        let levels = spec["levels"].as_i64().unwrap_or(10);
+        let per = spec["hp_per_level"].as_i64().unwrap_or(1);
+        let line = levels * per;
+        if hp >= line {
+            return Ok(());
+        }
+        let level = levels.min((line - hp + per - 1).div_euclid(per));
+        let kind = if CRITICAL_TYPES.contains(&kind) { kind } else { "impact" };
+        let mut face = None;
+        let location = match location.and_then(critical_location) {
+            Some(l) => l,
+            None => {
+                let roll = self.die(100)?;
+                face = Some(roll);
+                let table = [("head", 10), ("arms", 30), ("body", 70), ("legs", 100)];
+                let name = table.iter().find(|(_, top)| roll <= *top).map_or("legs", |(n, _)| *n);
+                critical_location(name).expect("40K hit location")
+            }
+        };
+        let row = critical_table()[kind][location][(level - 1) as usize].clone();
+        let mut event = json!({"actor": i, "target": j, "critical_damage": level, "damage_type": kind,
+                               "location": location, "critical_effect": row["summary"].clone()});
+        if let Some(face) = face {
+            event["location_d100"] = json!(face);
+        }
+        self.event(event);
+        self.critical_effect(i, j, &row, location)
+    }
+
+    /// abilities.Turn.critical_effect: one Critical Effect row, its fields
+    /// in a fixed order.
+    fn critical_effect(&mut self, i: usize, j: usize, row: &Value, location: &str) -> R<()> {
+        if row["dies"] == json!(true) {
+            self.set_nat(j, "hp", json!(0));
+            self.event(json!({"actor": j, "critical_death": true}));
+            return Ok(());
+        }
+        if let Some(spec) = row.get("test") {
+            let stat = spec["stat"].as_str().unwrap_or("t").to_string();
+            let modifier = spec["modifier"].as_i64().unwrap_or(0);
+            let mut event = json!({"actor": i, "tester": j, "test": stat, "kind": "critical_effect",
+                                   "modifier": modifier});
+            let passed = if self.testable(j, &stat) {
+                self.d100_roll(j, &stat, Some("critical_effect"), modifier, "tens", &mut event, "", 101)?.0
+            } else {
+                event["result"] = json!(format!("missing {stat}"));
+                true
+            };
+            self.event(event);
+            if let Some(branch) = spec.get(if passed { "pass" } else { "fail" }).filter(|b| truthy(b)) {
+                let mut branch = branch.clone();
+                branch["summary"] = json!("");
+                self.critical_effect(i, j, &branch, location)?;
+                if self.ni(j, "hp") <= 0 {
+                    return Ok(());
+                }
+            }
+        }
+        let armour = self.sheets[j]["card"].get("armour").cloned();
+        let at = critical_armour(location);
+        let mut points = 0;
+        if let Some(armour) = &armour {
+            let p = &armour["points"];
+            points = if p.is_object() { p[at].as_i64().unwrap_or(0) } else { p.as_i64().unwrap_or(0) };
+            points = (points - self.mod_sum(j, &format!("ap_loss.{at}"))).max(0);
+        }
+        for key in ["unarmoured", "armoured"] {
+            if let Some(sub) = row.get(key) {
+                if (points == 0) == (key == "unarmoured") {
+                    let mut sub = sub.clone();
+                    sub["summary"] = json!("");
+                    self.critical_effect(i, j, &sub, location)?;
+                }
+            }
+        }
+        if let (Some(spec), Some(_)) = (row.get("armour_loss"), &armour) {
+            let loss = if spec == "all" { points } else { points.min(spec.as_i64().unwrap_or(0)) };
+            if loss != 0 {
+                self.critical_mod(j, &format!("ap_loss.{at}"), loss, &json!("fight"))?;
+                self.event(json!({"actor": j, "armour_lost": loss, "location": location}));
+            }
+        }
+        if let Some(n) = row.get("stunned") {
+            let rounds = self.critical_roll(n)?;
+            self.apply_ffg_stun(j, rounds)?;
+            self.event(json!({"actor": j, "critical_stunned": rounds}));
+        }
+        if let Some(n) = row.get("knockback") {
+            let metres = self.critical_roll(n)?;
+            self.event(json!({"actor": j, "knocked_back_m": metres}));
+            self.displace_ground(i, j, (3 * metres) as f64, json!({"critical_knockback": metres}))?;
+            if let Some(per) = row.get("fatigue_per_metre").and_then(Value::as_i64) {
+                self.add_fatigue(j, metres * per, true)?;
+            }
+        }
+        if let Some(n) = row.get("fatigue") {
+            let n = self.critical_roll(n)?;
+            self.add_fatigue(j, n, true)?;
+        }
+        if truthy(&row["prone"]) {
+            self.s["units"][j]["prone"] = json!(true);
+            self.event(json!({"actor": j, "knocked_prone": true}));
+        }
+        if truthy(&row["drop_weapon"]) {
+            // It drops what it holds; picking it up again takes its next turn.
+            self.critical_mod(j, "weapon_dropped", 1, &json!(1))?;
+            self.event(json!({"actor": j, "drops_weapon": true}));
+        }
+        if let Some(n) = row.get("arm_useless") {
+            let rounds = self.critical_mod(j, "arm_useless", 1, n)?;
+            self.event(json!({"actor": j, "arm_useless": rounds}));
+        }
+        let speed = self.sheets[j]["card"].get("speed").and_then(Value::as_i64).unwrap_or(30);
+        if let Some(n) = row.get("leg_useless") {
+            // A lost leg: movement halved and no Dodge (DEATHWATCH core p. 260).
+            let rounds = self.critical_mod(j, "speed", -speed.div_euclid(2), n)?;
+            let dodge = self.sheets[j]["card"].get("dodge").and_then(Value::as_i64).unwrap_or(0);
+            self.critical_mod(j, "dodge", -dodge, &rounds)?;
+            self.event(json!({"actor": j, "leg_useless": rounds}));
+        }
+        if let (Some(n), None) = (row.get("speed_half"), row.get("leg_useless")) {
+            let rounds = self.critical_mod(j, "speed", -speed.div_euclid(2), n)?;
+            self.event(json!({"actor": j, "speed_halved": rounds}));
+        }
+        if let Some(n) = row.get("blinded") {
+            let rounds = self.critical_mod(j, "blinded", 1, n)?;
+            self.event(json!({"actor": j, "blinded": rounds}));
+        }
+        if let Some(n) = row.get("half_actions") {
+            let rounds = self.critical_mod(j, "half_actions", 1, n)?;
+            self.event(json!({"actor": j, "half_actions": rounds}));
+        }
+        // The table lists characteristics in abilities.CHARACTERISTICS order,
+        // the order the reference walks them.
+        for k in CHARACTERISTICS {
+            if let Some(n) = row["characteristic_damage"].get(k) {
+                if self.testable(j, k) {
+                    let lost = self.critical_roll(n)?;
+                    self.critical_mod(j, &format!("char.{k}"), -lost, &json!("fight"))?;
+                    self.event(json!({"actor": j, "critical_characteristic": k, "lost": lost}));
+                }
+            }
+        }
+        for k in CHARACTERISTICS {
+            if let Some(n) = row["characteristic_halved"].get(k) {
+                if self.testable(j, k) {
+                    let value = self.characteristic(j, k)?;
+                    let rounds = self.critical_mod(j, &format!("char.{k}"), -(value - value.div_euclid(2)), n)?;
+                    self.event(json!({"actor": j, "critical_characteristic": k, "halved": rounds}));
+                }
+            }
+        }
+        for k in CHARACTERISTICS {
+            if let Some(spec) = row["characteristic_mod"].get(k) {
+                if self.testable(j, k) {
+                    let value = spec["value"].as_i64().unwrap_or(0);
+                    let rounds = self.critical_mod(j, &format!("char.{k}"), value, &spec["rounds"])?;
+                    self.event(json!({"actor": j, "critical_characteristic": k, "changed": value, "rounds": rounds}));
+                }
+            }
+        }
+        if let Some(spec) = row.get("test_penalty") {
+            let value = spec["value"].as_i64().unwrap_or(0);
+            let tests = spec["tests"].as_str().unwrap_or("all").to_string();
+            let rounds = if tests == "ws_bs" {
+                self.critical_mod(j, "accuracy", test_modifier_d20(value), &spec["rounds"])?
+            } else {
+                self.critical_mod(j, &format!("test.{tests}"), value, &spec["rounds"])?
+            };
+            self.event(json!({"actor": j, "test_penalty": value, "tests": tests, "rounds": rounds}));
+        }
+        if truthy(&row["bleeding"]) && self.mod_sum(j, "blood_loss") <= 0 {
+            self.critical_mod(j, "blood_loss", 1, &json!("fight"))?;
+            self.event(json!({"actor": j, "blood_loss": true}));
+        }
+        if let Some(n) = row.get("death_chance").and_then(Value::as_i64) {
+            self.critical_mod(j, "death_chance", n, &json!("fight"))?;
+        }
+        if let Some(spec) = row.get("wound_chance") {
+            self.s["units"][j]["wound_chance"] = json!({"percent": spec["percent"], "dice": spec["dice"],
+                                                       "damage": spec["damage"]});
+        }
+        if truthy(&row["catch_fire"]) {
+            let old = self.pair;
+            self.pair = Some((i, j));
+            let result = self.effect(i, &json!({"op": "dot", "target": "other",
+                                                "value": format!("{CRITICAL_DAMAGE_SCALE}d10"),
+                                                "kind": "fire", "burning": true, "group": "on_fire"}));
+            self.pair = old;
+            result?;
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.critical_roll: an int, or "XdY" rolled.
+    fn critical_roll(&mut self, n: &Value) -> R<i64> {
+        if let Some(n) = n.as_i64() {
+            return Ok(n);
+        }
+        let text = n.as_str().unwrap_or("");
+        if let Ok(fixed) = text.trim().parse::<i64>() {
+            // A fixed duration written as text ("1").
+            return Ok(fixed);
+        }
+        let Some((count, faces)) = text.split_once('d') else {
+            // The reference's tuple unpacking refuses a bare number.
+            return unsupported(format!("critical roll {text}"));
+        };
+        let (Ok(count), Ok(faces)) = (count.trim().parse::<i64>(), faces.trim().parse::<i64>()) else {
+            return unsupported(format!("critical roll {text}"));
+        };
+        let mut total = 0;
+        for _ in 0..count {
+            total += self.die(faces)?;
+        }
+        Ok(total)
+    }
+
+    /// abilities.Turn.critical_mod: a "40k.critical" modifier for the fight
+    /// or for rolled rounds; the rounds ("fight" or the number).
+    fn critical_mod(&mut self, j: usize, stat: &str, value: i64, rounds: &Value) -> R<Value> {
+        let out = if rounds == "fight" {
+            if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
+                mods.push(json!({"stat": stat, "value": value, "group": "40k.critical",
+                                 "until": "encounter", "expiry": 0}));
+            }
+            json!("fight")
+        } else {
+            let rounds = self.critical_roll(rounds)?;
+            let expiry = self.op("mod_expiry", json!({"turns": self.s["units"][j]["turns"],
+                                                     "duration": rounds, "until": "end", "own_turn": j == self.i}))?;
+            if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
+                mods.push(json!({"stat": stat, "value": value, "group": "40k.critical",
+                                 "until": "end", "expiry": expiry}));
+            }
+            json!(rounds)
+        };
+        self.sync_scores(j)?;
+        Ok(out)
+    }
+
+    /// abilities.Turn.add_fatigue: 40K Fatigue (DEATHWATCH core p. 251).
+    fn add_fatigue(&mut self, j: usize, n: i64, report: bool) -> R<()> {
+        if n <= 0 {
+            return Ok(());
+        }
+        let fatigue = self.s["units"][j]["fatigue"].as_i64().unwrap_or(0) + n;
+        self.s["units"][j]["fatigue"] = json!(fatigue);
+        if report {
+            self.event(json!({"actor": j, "fatigue_gained": n, "fatigue": fatigue}));
+        }
+        if !self.sheets[j]["card"]["characteristics"].as_object().is_some_and(|c| !c.is_empty()) {
+            return Ok(());
+        }
+        let mods = self.s["units"][j]["mods"].as_array_mut().expect("validated unit modifiers");
+        if !mods.iter().any(|m| m["group"] == json!("40k.fatigue")) {
+            for (stat, value) in [("test.all", -10), ("accuracy", test_modifier_d20(-10))] {
+                mods.push(json!({"stat": stat, "value": value, "group": "40k.fatigue",
+                                 "until": "encounter", "expiry": 0}));
+            }
+        }
+        if self.testable(j, "t") {
+            self.characteristic(j, "t")?;
+            if fatigue > self.toughness_bonus(j)? && self.s["units"][j]["conceded"] != json!(true) {
+                self.s["units"][j]["conceded"] = json!(true);
+                self.event(json!({"actor": j, "unconscious": "fatigue", "fatigue": fatigue}));
+            }
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.toughness_bonus.
+    fn toughness_bonus(&self, j: usize) -> R<i64> {
+        let times = self.sheets[j]["card"]["unnatural_multipliers"]["t"].as_i64().unwrap_or(1);
+        Ok(self.characteristic(j, "t")?.div_euclid(10) * times)
+    }
+
+    /// abilities.Turn.critical_upkeep: start of j's turn, Blood Loss and the
+    /// Critical Effects that risk death or more Damage.
+    fn critical_upkeep(&mut self, j: usize) -> R<()> {
+        if !self.present(j) || self.done() || self.ni(j, "hp") <= 0 {
+            return Ok(());
+        }
+        for (stat, reason) in [("blood_loss", "blood loss"), ("death_chance", "critical injury")] {
+            let chance = if stat == "blood_loss" {
+                if self.mod_sum(j, stat) > 0 { 10 } else { 0 }
+            } else {
+                self.mod_sum(j, stat)
+            };
+            if chance > 0 {
+                let face = self.die(100)?;
+                let mut event = json!({"actor": j, "death_check": reason, "chance": chance, "roll": face});
+                if face <= chance {
+                    event["dies"] = json!(true);
+                }
+                self.event(event);
+                if face <= chance {
+                    self.set_nat(j, "hp", json!(0));
+                    return Ok(());
+                }
+            }
+        }
+        let spill = self.s["units"][j].get("wound_chance").cloned().filter(|v| truthy(v));
+        if let Some(spill) = spill {
+            let face = self.die(100)?;
+            let percent = spill["percent"].as_i64().unwrap_or(0);
+            let mut event = json!({"actor": j, "wound_check": spill["percent"], "roll": face});
+            if face > percent {
+                self.event(event);
+            } else {
+                let text = spill["damage"].as_str().unwrap_or("1d10");
+                let (dice, faces) = text.split_once('d').unwrap_or(("1", "10"));
+                let (dice, faces) = (dice.parse::<i64>().unwrap_or(1), faces.parse::<i64>().unwrap_or(10));
+                let mut sum = 0;
+                for _ in 0..dice {
+                    sum += self.die(faces)?;
+                }
+                let dealt = CRITICAL_DAMAGE_SCALE * sum;
+                event["damage"] = json!(dealt);
+                self.event(event);
+                let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": dealt}))?;
+                self.set_nat(j, "hp", hp);
+                self.forty_k_critical(j, j, "rending", Some("body"))?;
+                self.survive(j)?;
+            }
         }
         Ok(())
     }
@@ -10398,13 +10824,23 @@ impl Turn {
                 let taken = self.absorb(j, value);
                 let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": taken}))?;
                 self.set_nat(j, "hp", hp);
+                if value > 0 && (e.get("ffg_hit").is_some() || kind == "fire") {
+                    // abilities 40K CRITICAL DAMAGE: fire is Energy Damage
+                    // to the body (DEATHWATCH core p. 260).
+                    let location = self.hit_location.take().unwrap_or_else(|| "body".to_string());
+                    let kind = if kind == "fire" { "energy" } else { kind }.to_string();
+                    self.forty_k_critical(i, j, &kind, Some(&location))?;
+                }
                 self.survive(j)?;
                 if value != 0 && j != i {
                     let score = self.s["score"][i].as_i64().unwrap_or(0);
                     self.s["score"][i] = json!(score + 1);
                 }
                 let crit_immune = self.nb(j, "critical_immune") || truthy(&self.form(j)["critical_immune"]);
-                if self.ni(j, "hp") <= 0 && !crit_immune {
+                // A 40K card's Critical Damage (forty_k_critical) replaces the
+                // location table.
+                let forty_k = self.sheets[j]["card"].get("critical_damage").is_some();
+                if self.ni(j, "hp") <= 0 && !crit_immune && !forty_k {
                     let head_hit = e["ffg_hit"]["location"] == json!("head") && !self.nb(j, "no_head");
                     let table = self.critical_table(j, value, head_hit.then_some("Head"))?;
                     self.event(json!({"location": table["location"], "severity": table["severity_d6"],
@@ -11437,6 +11873,25 @@ impl Turn {
         } else {
             e
         };
+        // abilities 40K CRITICAL DAMAGE: Blind -30 WS; a useless weapon arm -20 WS.
+        let blind_e;
+        let e = if !truthy(&e["ranged"]) && self.mod_sum(i, "blinded") > 0 {
+            let mut x = e.clone();
+            x["accuracy"] = json!(x["accuracy"].as_i64().unwrap_or(0) + test_modifier_d20(-30));
+            blind_e = x;
+            &blind_e
+        } else {
+            e
+        };
+        let arm_e;
+        let e = if self.mod_sum(i, "arm_useless") > 0 && e["requires_limb"] == json!("Arm/Weapon Hand") {
+            let mut x = e.clone();
+            x["accuracy"] = json!(x["accuracy"].as_i64().unwrap_or(0) + test_modifier_d20(-20));
+            arm_e = x;
+            &arm_e
+        } else {
+            e
+        };
         self.end_ordinary_invisibility(i, "attack");
         if self.dream(i)["engaged"] != json!(true) && self.dream_rounds(i, j) >= 3 {
             self.set_dream(i, "active", json!(false));
@@ -12249,7 +12704,12 @@ impl Turn {
                                "primitive_weapon": e.get("primitive") == Some(&json!(true)),
                                "primitive_armour": primitive_armour}),
                     )?;
-                    let ap = hit["points"].as_i64().unwrap_or(0);
+                    let mut ap = hit["points"].as_i64().unwrap_or(0);
+                    // abilities 40K CRITICAL DAMAGE: armour a Critical Effect destroyed.
+                    let loss = self.mod_sum(j, &format!("ap_loss.{}", hit["location"].as_str().unwrap_or("body")));
+                    if loss != 0 {
+                        ap = (ap - loss).max(0);
+                    }
                     dr = divide_dr((standing - hit["reference"].as_i64().unwrap_or(0) + ap).max(0), divisor);
                     let mut record = json!({"points": ap, "dr": dr});
                     if let Some(face) = face {
@@ -12586,6 +13046,14 @@ impl Turn {
         let reply = self.window.get("reply").cloned().filter(|r| !r.is_null());
         self.window = old_window;
         self.event(Value::Object(x.clone()));
+        let hp_now = self.ni(j, "hp");
+        if hp_now < hp_before && hp_now > 0 && self.sheets[j]["card"].get("critical_damage").is_some() {
+            // abilities 40K CRITICAL DAMAGE.
+            let kind = e.get("damage_type").and_then(Value::as_str).unwrap_or("impact").to_string();
+            let location = x.get("armour").and_then(|a| a.get("location")).and_then(Value::as_str).map(String::from);
+            self.forty_k_critical(i, j, &kind, location.as_deref())?;
+            self.survive(j)?;
+        }
         if x.get("defense_rolled") == Some(&json!(true)) {
             if let Some(c) = self.s["units"][j].get_mut("casting") {
                 c["distracted"] = json!(true);
@@ -12757,6 +13225,24 @@ impl Turn {
                     }
                 }
             }
+        } else if x.get("defended") == Some(&json!(true)) && x.get("active_defense") == Some(&json!("Parry")) {
+            // abilities PARRIED (40K Counter Attack, owner ruling 2026-12-19
+            // (a)): the defender's window after it Parried the blow.
+            let old = std::mem::replace(&mut self.window, Map::new());
+            self.window.insert("melee_contact".into(), json!(!ranged));
+            self.fire(j, "parried", None)?;
+            self.window = old;
+        }
+        if x.get("hit_chassis") == Some(&json!(true)) && x.get("defended") != Some(&json!(true)) && !ranged
+            && !self.done() && !self.disabled(i)
+        {
+            // abilities FOLLOW_UP (40K Furious Assault, owner ruling
+            // 2026-12-19 (a)): the attacker's window after a melee hit that
+            // was not Dodged or Parried, damaging or not.
+            let old = std::mem::replace(&mut self.window, Map::new());
+            self.window.insert("melee_contact".into(), json!(true));
+            self.fire(i, "hit", None)?;
+            self.window = old;
         }
         Ok(!displaced)
     }
@@ -12797,6 +13283,11 @@ impl Turn {
                 event["armour_bypassed"] = json!(true);
                 ap = 0;
             }
+            // abilities 40K CRITICAL DAMAGE: armour a Critical Effect destroyed.
+            let loss = self.mod_sum(j, &format!("ap_loss.{}", result["location"].as_str().unwrap_or("body")));
+            if loss != 0 {
+                ap = (ap - loss).max(0);
+            }
             event["points"] = json!(ap);
             if let Some(face) = face {
                 event["location"] = result["location"].clone();
@@ -12809,6 +13300,7 @@ impl Turn {
         } else {
             event["points"] = json!(0);
         }
+        self.hit_location = event["location"].as_str().map(String::from);
         let mut other = (standing - reference).max(0);
         if hit["psychic"] == json!(true) {
             if let Some(bonus) = self.sheets[j]["card"]["daemonic_toughness"]["bonus"].as_i64() {
