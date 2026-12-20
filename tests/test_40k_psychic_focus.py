@@ -170,7 +170,8 @@ class PsychicFocus(unittest.TestCase):
         _, [hit] = self.observed(log)
         self.assertEqual((hit["points"], hit["dr"], hit["daemonic_toughness_bypassed"],
                           hit["unnatural_toughness_reduced"]), (1, 6, 2, 3))
-        self.assertEqual(final["units"][1]["native"]["hp"], 95)
+        # Wounds x 5 + 20 (the Critical Damage band, owner ruling 2026-12-19).
+        self.assertEqual(final["units"][1]["native"]["hp"], 115)
 
     def test_psychic_scream_editions_keep_distinct_damage_and_armour_bypass(self):
         armour = dict(head=8, arms=11, body=5, legs=9)
@@ -308,7 +309,8 @@ class PsychicFocus(unittest.TestCase):
         self.assertEqual((concussive["characteristic"], concussive["target_number"],
                           concussive["roll"], concussive["stunned_rounds"]), (48, 38, 57, 2))
         self.assertTrue(concussive["prone_check_unresolved"])
-        self.assertEqual(final["units"][1]["native"]["hp"], 139)
+        # Wounds x 5 + 20 (the Critical Damage band, owner ruling 2026-12-19).
+        self.assertEqual(final["units"][1]["native"]["hp"], 159)
         rest = {"main": "pass", "swift": "pass"}
         plans = (CAST, rest, rest, rest, rest, rest)
         trace, _, initial = fight.combat_log.record(
@@ -328,7 +330,8 @@ class PsychicFocus(unittest.TestCase):
         final, log = self.both(state)
         _, [hit] = self.observed(log)
         self.assertEqual((hit["location"], hit["points"], hit["dr"]), ("head", 8, 16))
-        self.assertEqual(final["units"][1]["native"]["hp"], 137)
+        # Wounds x 5 + 20 (the Critical Damage band, owner ruling 2026-12-19).
+        self.assertEqual(final["units"][1]["native"]["hp"], 157)
 
     def test_black_crusade_scream_critical_retains_the_fixed_head_location(self):
         tape = [[100, 50], [10, 3], [10, 5], [6, 5]]

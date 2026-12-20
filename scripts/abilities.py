@@ -5,9 +5,11 @@ Authority: Talent Catalog 37ce821484b081d3ab92fb245a10f9a1. Definitions are inpu
 import contextlib
 from copy import deepcopy
 from dataclasses import asdict
+import functools
 import hashlib
 import json
 import math
+import pathlib
 import random
 import re
 import secrets
@@ -35,6 +37,12 @@ TIMES = {
     "before",
     "miss",
     "hurt",
+    # FOLLOW_UP (40K Furious Assault, owner ruling 2026-12-19 (a)): the
+    # attacker's own window after one of its melee hits; its rules are free.
+    "hit",
+    # PARRIED (40K Counter Attack, same ruling): the defender's own window
+    # after it Parried a blow; its rules are free.
+    "parried",
     "end",
     "save",
 }
@@ -1076,6 +1084,27 @@ TEST_SAVE_DC = 15
 PINNED_ACCURACY = -4
 
 
+# 40K CRITICAL DAMAGE (Turn.forty_k_critical): the Deathwatch Critical Effect
+# tables, by damage type, location and level; a hit location from the 40K
+# table ("arms", "legs") reads the arm or leg table; the armour location of
+# each table. A d100 test modifier on a d20 attack is 2 per 10.
+CRITICAL_TYPES = ("energy", "explosive", "impact", "rending")
+CRITICAL_LOCATIONS = {"head": "head", "arms": "arm", "arm": "arm", "body": "body",
+                      "legs": "leg", "leg": "leg"}
+CRITICAL_ARMOUR = {"head": "head", "arm": "arms", "body": "body", "leg": "legs"}
+CRITICAL_DAMAGE_SCALE = 2
+
+
+def test_modifier_d20(percent):
+    return int(percent) * 2 // 10
+
+
+@functools.lru_cache(maxsize=1)
+def critical_table():
+    path = pathlib.Path(__file__).resolve().parent.parent / "reference" / "wh40k_critical_effects.json"
+    return json.loads(path.read_text(encoding="utf8"))["tables"]
+
+
 def characteristic_of(stat):
     """The characteristic a "char.<k>" (or "char.sb"/"char.tb") stat changes."""
     head, dot, tail = str(stat).partition(".")
@@ -1532,6 +1561,8 @@ EXTRA = {
         "pen",
         "primitive",
         "primitive_pen_only",
+        # 40K CRITICAL DAMAGE: the hit's damage type.
+        "damage_type",
         "drop_lowest",
         "proven",
         "extra_hits",
@@ -2665,6 +2696,8 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
                     or (type(d) is float and d in (0.5, 0.2, 0.1)), "invalid armor divisor")
             require("ray_cl" not in e and "damage_kind" not in e,
                     "an armor divisor acts on DR; this profile skips it")
+        if "damage_type" in e:
+            require(e["damage_type"] in CRITICAL_TYPES, "damage_type is energy, explosive, impact or rending")
         if "pen" in e or "primitive" in e or "primitive_pen_only" in e:
             # 40K Roleplay Penetration and the Primitive quality act on the
             # target card's "armour" (validate_armour), so not on a packet
@@ -3040,6 +3073,13 @@ def validate(report):
         if "equipped_armour" in c:
             require(isinstance(c["equipped_armour"], str) and bool(c["equipped_armour"].strip()),
                     "invalid equipped armour")
+        if "critical_damage" in c:
+            spec = c["critical_damage"]
+            require(isinstance(spec, dict) and set(spec) == {"levels", "hp_per_level"}
+                    and spec["levels"] == 10 and type(spec["hp_per_level"]) is int
+                    and spec["hp_per_level"] >= 1
+                    and type(c.get("hp")) is int and c["hp"] > spec["levels"] * spec["hp_per_level"],
+                    "critical_damage needs levels 10, hp_per_level, and HP above the critical line")
         if "damage_scale" in c:
             require(type(c["damage_scale"]) is int and c["damage_scale"] >= 1,
                     "damage_scale is an integer of at least 1")
@@ -3413,6 +3453,8 @@ def validate(report):
                 )
             integer(spec.get("fatigue", 0), 0)
             require(spec["time"] in TIMES, "invalid window")
+            require(spec["time"] not in ("hit", "parried") or spec.get("free") is True,
+                    "a follow-up after a hit or a Parry is free")
             if "melee_trigger" in spec:
                 require(
                     type(spec["melee_trigger"]) is bool or spec["melee_trigger"] == "any_reach",
@@ -3948,11 +3990,15 @@ class Turn:
             if mode == "all" or (mode == "mundane" and not armour.get("warp_warded")):
                 event["armour_bypassed"] = True
                 ap = 0
+            loss = self.mod(j, "ap_loss." + (location or "body"))
+            if loss:
+                ap = max(0, ap - loss)
             event["points"] = ap
             if face is not None:
                 event.update(location=location, location_d100=face)
             elif hit["location"] == "body":
                 event["location"] = "body"
+        self.hit_location = event.get("location")
         other = max(0, standing - reference)
         daemonic = self.c[j].get("daemonic_toughness")
         if hit.get("psychic") and daemonic is not None:
@@ -4298,6 +4344,17 @@ class Turn:
         if a.get("full_round") and self.mod(i, "pinned") > 0:
             # PINNED: "A Pinned character may only take Half Actions."
             return self.reject("pinned: half actions only")
+        if a.get("full_round") and self.mod(i, "half_actions") > 0:
+            # 40K CRITICAL DAMAGE: "may only take Half Actions".
+            return self.reject("critical injury: half actions only")
+        if self.mod(i, "blinded") > 0 and any(e.get("op") == "profile" and e.get("ranged")
+                                               for e in a["effects"]):
+            # Blind: "automatically fails all Ballistic Skill Tests"
+            # (DEATHWATCH core p. 260).
+            return self.reject("blinded: no ranged attacks")
+        if self.mod(i, "weapon_dropped") > 0 and any(
+                e.get("requires_limb") == "Arm/Weapon Hand" for e in a["effects"]):
+            return self.reject("weapon dropped")
         blocker = self.power_blocker(i, a)
         if blocker:
             return self.reject(blocker)
@@ -5045,10 +5102,17 @@ class Turn:
                 resistance = "immune"
             value = self.typed(j, e["kind"], value, resistance)
             d.take_packet(self.absorb(j, value))
+            if value > 0 and ("ffg_hit" in e or e["kind"] == "fire"):
+                # Fire is Energy Damage to the body (DEATHWATCH core p. 260).
+                self.forty_k_critical(i, j, "energy" if e["kind"] == "fire" else e["kind"],
+                                      self.__dict__.pop("hit_location", None) or "body")
             self.survive(j)
             if value and j != i:
                 self.s["score"][i] += 1
-            if d.hp <= 0 and not d.critical_immune and not self.form(j).get("critical_immune"):
+            if (d.hp <= 0 and not d.critical_immune and not self.form(j).get("critical_immune")
+                    and "critical_damage" not in self.c[j]):
+                # A 40K card's Critical Damage (forty_k_critical) replaces the
+                # location table.
                 if e.get("ffg_hit", {}).get("location") == "head" and not d.no_head:
                     loc = "Head"
                 else:
@@ -5438,7 +5502,7 @@ class Turn:
         card, u = self.c[j], self.u[j]
         event = dict(actor=j, on_fire=True)
         if card.get("characteristics"):
-            u["fatigue"] = u.get("fatigue", 0) + 1
+            self.add_fatigue(j, 1, report=False)
             event["fatigue"] = u["fatigue"]
         if card.get("enclosed_armour"):
             event["fights_on"] = "enclosed armour"
@@ -5638,6 +5702,234 @@ class Turn:
         if failed:
             self.effect(i, dict(op="energy", target="other", value=spec["value"], kind="toxic"))
 
+    # ------------------------------------------------------------------
+    # 40K CRITICAL DAMAGE (owner ruling 2026-12-19: 40K creatures fight on
+    # past 0 Wounds). A card with "critical_damage" {levels, hp_per_level}
+    # carries levels x hp_per_level HP above its Wounds; damage that takes
+    # it below that line is Critical Damage, level = ceil(HP below the line
+    # / hp_per_level), and each such hit applies the Deathwatch Critical
+    # Effect for the total level, hit location and damage type
+    # (reference/wh40k_critical_effects.json; DEATHWATCH core pp. 250-256).
+    # Level 10 kills on every table, and HP 0 is past it.
+    # ------------------------------------------------------------------
+
+    def forty_k_critical(self, i, j, kind, location):
+        spec = self.c[j].get("critical_damage")
+        d = self.d[j]
+        if spec is None or d.hp <= 0:
+            return
+        line = spec["levels"] * spec["hp_per_level"]
+        if d.hp >= line:
+            return
+        level = min(spec["levels"], -(-(line - d.hp) // spec["hp_per_level"]))
+        kind = kind if kind in CRITICAL_TYPES else "impact"
+        face = None
+        if location not in CRITICAL_LOCATIONS:
+            face = self.die(100)
+            location = next(name for name, top in f.HIT_LOCATION_TABLES["40k"] if face <= top)
+        location = CRITICAL_LOCATIONS[location]
+        row = critical_table()[kind][location][level - 1]
+        event = dict(actor=i, target=j, critical_damage=level, damage_type=kind,
+                     location=location, critical_effect=row["summary"])
+        if face is not None:
+            event["location_d100"] = face
+        self.events.append(event)
+        self.critical_effect(i, j, row, location)
+
+    def critical_effect(self, i, j, row, location):
+        """Apply one Critical Effect row (its fields, in a fixed order)."""
+        u, d = self.u[j], self.d[j]
+        if row.get("dies"):
+            d.hp = 0
+            self.events.append(dict(actor=j, critical_death=True))
+            return
+        if "test" in row:
+            spec = row["test"]
+            event = dict(actor=i, tester=j, test=spec["stat"], kind="critical_effect",
+                         modifier=spec["modifier"])
+            passed = (not self.testable(j, spec["stat"])
+                      or self.d100_roll(j, spec["stat"], "critical_effect", spec["modifier"],
+                                        "tens", event)[0])
+            if not self.testable(j, spec["stat"]):
+                event["result"] = "missing " + spec["stat"]
+            self.events.append(event)
+            branch = spec.get("pass" if passed else "fail")
+            if branch:
+                self.critical_effect(i, j, dict(branch, summary=""), location)
+                if d.hp <= 0:
+                    return
+        armour = self.c[j].get("armour")
+        points = 0
+        if armour is not None:
+            p = armour["points"]
+            points = p[CRITICAL_ARMOUR[location]] if isinstance(p, dict) else p
+            points = max(0, points - self.mod(j, "ap_loss." + CRITICAL_ARMOUR[location]))
+        for key in ("unarmoured", "armoured"):
+            if key in row and (points == 0) == (key == "unarmoured"):
+                self.critical_effect(i, j, dict(row[key], summary=""), location)
+        if "armour_loss" in row and armour is not None:
+            loss = points if row["armour_loss"] == "all" else min(points, row["armour_loss"])
+            if loss:
+                self.critical_mod(j, "ap_loss." + CRITICAL_ARMOUR[location], loss, "fight")
+                self.events.append(dict(actor=j, armour_lost=loss, location=location))
+        if "stunned" in row:
+            rounds = self.critical_roll(row["stunned"])
+            self.apply_ffg_stun(j, rounds)
+            self.events.append(dict(actor=j, critical_stunned=rounds))
+        if "knockback" in row:
+            metres = self.critical_roll(row["knockback"])
+            self.events.append(dict(actor=j, knocked_back_m=metres))
+            self.displace_ground(i, j, 3 * metres, {"critical_knockback": metres})
+            if "fatigue_per_metre" in row:
+                self.add_fatigue(j, metres * row["fatigue_per_metre"])
+        if "fatigue" in row:
+            self.add_fatigue(j, self.critical_roll(row["fatigue"]))
+        if row.get("prone"):
+            u["prone"] = True
+            self.events.append(dict(actor=j, knocked_prone=True))
+        if row.get("drop_weapon"):
+            # It drops what it holds; picking it up again takes its next
+            # turn: no wielded-weapon attack until that turn ends.
+            self.critical_mod(j, "weapon_dropped", 1, 1)
+            self.events.append(dict(actor=j, drops_weapon=True))
+        if "arm_useless" in row:
+            self.events.append(dict(actor=j, arm_useless=self.critical_mod(
+                j, "arm_useless", 1, row["arm_useless"])))
+        if "leg_useless" in row:
+            # A lost leg: movement halved and no Dodge (DEATHWATCH core p.260).
+            rounds = self.critical_mod(j, "speed", -(self.c[j].get("speed", 30) // 2),
+                                       row["leg_useless"])
+            self.critical_mod(j, "dodge", -self.c[j].get("dodge", 0), rounds)
+            self.events.append(dict(actor=j, leg_useless=rounds))
+        if "speed_half" in row and "leg_useless" not in row:
+            self.events.append(dict(actor=j, speed_halved=self.critical_mod(
+                j, "speed", -(self.c[j].get("speed", 30) // 2), row["speed_half"])))
+        if "blinded" in row:
+            self.events.append(dict(actor=j, blinded=self.critical_mod(
+                j, "blinded", 1, row["blinded"])))
+        if "half_actions" in row:
+            self.events.append(dict(actor=j, half_actions=self.critical_mod(
+                j, "half_actions", 1, row["half_actions"])))
+        for k, n in row.get("characteristic_damage", {}).items():
+            if self.testable(j, k):
+                lost = self.critical_roll(n)
+                self.critical_mod(j, "char." + k, -lost, "fight")
+                self.events.append(dict(actor=j, critical_characteristic=k, lost=lost))
+        for k, rounds in row.get("characteristic_halved", {}).items():
+            if self.testable(j, k):
+                value = self.characteristic(j, k)
+                self.events.append(dict(actor=j, critical_characteristic=k, halved=self.critical_mod(
+                    j, "char." + k, -(value - value // 2), rounds)))
+        for k, spec in row.get("characteristic_mod", {}).items():
+            if self.testable(j, k):
+                rounds = self.critical_mod(j, "char." + k, spec["value"], spec["rounds"])
+                self.events.append(dict(actor=j, critical_characteristic=k, changed=spec["value"],
+                                        rounds=rounds))
+        if "test_penalty" in row:
+            spec = row["test_penalty"]
+            if spec["tests"] == "ws_bs":
+                rounds = self.critical_mod(j, "accuracy", test_modifier_d20(spec["value"]),
+                                           spec["rounds"])
+            else:
+                rounds = self.critical_mod(j, "test." + spec["tests"], spec["value"], spec["rounds"])
+            self.events.append(dict(actor=j, test_penalty=spec["value"], tests=spec["tests"],
+                                    rounds=rounds))
+        if row.get("bleeding") and self.mod(j, "blood_loss") <= 0:
+            self.critical_mod(j, "blood_loss", 1, "fight")
+            self.events.append(dict(actor=j, blood_loss=True))
+        if "death_chance" in row:
+            self.critical_mod(j, "death_chance", row["death_chance"], "fight")
+        if "wound_chance" in row:
+            spec = row["wound_chance"]
+            u["wound_chance"] = dict(percent=spec["percent"], dice=spec["dice"], damage=spec["damage"])
+        if row.get("catch_fire"):
+            with self.paired(i, j):
+                self.effect(i, dict(op="dot", target="other", value=f"{CRITICAL_DAMAGE_SCALE}d10",
+                                    kind="fire", burning=True, group="on_fire"))
+
+    def critical_roll(self, n):
+        if isinstance(n, int):
+            return n
+        if str(n).isdigit():
+            # A fixed duration written as text ("1").
+            return int(n)
+        count, faces = (int(x) for x in str(n).split("d"))
+        return sum(self.die(faces) for _ in range(count))
+
+    def critical_mod(self, j, stat, value, rounds):
+        u = self.u[j]
+        if rounds == "fight":
+            u["mods"].append(dict(stat=stat, value=value, group="40k.critical",
+                                  until="encounter", expiry=0))
+        else:
+            rounds = self.critical_roll(rounds)
+            expiry = mod_expiry(u["turns"], rounds, "end", j == self.i)
+            u["mods"].append(dict(stat=stat, value=value, group="40k.critical",
+                                  until="end", expiry=expiry))
+        self.sync_scores(j)
+        return rounds
+
+    def add_fatigue(self, j, n, report=True):
+        """40K Fatigue (DEATHWATCH core p. 251): any level gives -10 to all
+        tests (-2 to attacks); more levels than the Toughness Bonus and the
+        creature collapses unconscious, out of the fight."""
+        u = self.u[j]
+        if n <= 0:
+            return
+        u["fatigue"] = u.get("fatigue", 0) + n
+        if report:
+            self.events.append(dict(actor=j, fatigue_gained=n, fatigue=u["fatigue"]))
+        if not self.c[j].get("characteristics"):
+            return
+        if not any(m["group"] == "40k.fatigue" for m in u["mods"]):
+            for stat, value in (("test.all", -10), ("accuracy", test_modifier_d20(-10))):
+                u["mods"].append(dict(stat=stat, value=value, group="40k.fatigue",
+                                      until="encounter", expiry=0))
+        toughness = self.characteristic(j, "t") if self.testable(j, "t") else None
+        if toughness is not None and u["fatigue"] > self.toughness_bonus(j) and not u["conceded"]:
+            u["conceded"] = True
+            self.events.append(dict(actor=j, unconscious="fatigue", fatigue=u["fatigue"]))
+
+    def toughness_bonus(self, j):
+        times = self.c[j].get("unnatural_multipliers", {}).get("t", 1)
+        return self.characteristic(j, "t") // 10 * times
+
+    def critical_upkeep(self, j):
+        """Start of j's turn: Blood Loss (10% death a Round, DEATHWATCH core
+        p. 260) and the Critical Effects that risk death or more Damage while
+        the creature keeps fighting (Impact Body 7, Rending Body 7)."""
+        if not self.present(j) or self.done() or self.d[j].hp <= 0:
+            return
+        for stat, reason in (("blood_loss", "blood loss"), ("death_chance", "critical injury")):
+            chance = 10 if stat == "blood_loss" and self.mod(j, stat) > 0 else (
+                self.mod(j, stat) if stat == "death_chance" else 0)
+            if chance > 0:
+                face = self.die(100)
+                event = dict(actor=j, death_check=reason, chance=chance, roll=face)
+                if face <= chance:
+                    event["dies"] = True
+                self.events.append(event)
+                if face <= chance:
+                    self.d[j].hp = 0
+                    return
+        spill = self.u[j].get("wound_chance")
+        if spill:
+            face = self.die(100)
+            event = dict(actor=j, wound_check=spill["percent"], roll=face)
+            dealt = 0
+            if face <= spill["percent"]:
+                dice, faces = (int(x) for x in spill["damage"].split("d"))
+                dealt = CRITICAL_DAMAGE_SCALE * sum(self.die(faces) for _ in range(dice))
+                event["damage"] = dealt
+            self.events.append(event)
+            if dealt:
+                self.d[j].take_packet(dealt)
+                self.forty_k_critical(j, j, "rending", "body")
+                self.survive(j)
+
+    def displace_ground(self, i, j, feet, details):
+        return False
+
     def apply_ffg_stun(self, j, rounds):
         if self.mod(j, "stun_resist") > 0:
             res = dict(actor=j, tester=j, test="t", kind="iron_jaw", modifier=0)
@@ -5833,6 +6125,13 @@ class Turn:
         if e.get("ranged") and self.mod(i, "pinned") > 0:
             # PINNED: -20 to Ballistic Skill Tests (DEATHWATCH core p. 248).
             e = dict(e, accuracy=e["accuracy"] + PINNED_ACCURACY)
+        if not e.get("ranged") and self.mod(i, "blinded") > 0:
+            # Blind: -30 to Weapon Skill Tests (DEATHWATCH core p. 260).
+            e = dict(e, accuracy=e["accuracy"] + test_modifier_d20(-30))
+        if self.mod(i, "arm_useless") > 0 and e.get("requires_limb") == "Arm/Weapon Hand":
+            # A lost or useless weapon arm: the other hand, -20 Weapon Skill
+            # (DEATHWATCH core p. 260, Lost Hand).
+            e = dict(e, accuracy=e["accuracy"] + test_modifier_d20(-20))
         if "only" in e or "except" in e or "by_type" in e:
             # Disrupt Undead tests the type before its touch attack
             # (TemplePlus Spell135); Searing Light picks its dice by type
@@ -6143,6 +6442,9 @@ class Turn:
                 pen = e.get("pen", 0) if primitive_armour or not e.get("primitive_pen_only") else 0
                 location, ap, reference = f.location_armour(
                     points, armour.get("table"), face, pen, bool(e.get("primitive")), primitive_armour)
+                loss = self.mod(j, "ap_loss." + (location or "body"))
+                if loss:
+                    ap = max(0, ap - loss)
                 t.dr = divide_dr(max(0, standing_dr - reference + ap), divisor)
                 armour_hit = dict(points=ap, dr=t.dr)
                 if face is not None:
@@ -6520,6 +6822,10 @@ class Turn:
             reply = self.window.get("reply")
             self.window = old
             self.events.append(event)
+            if t.hp < hp_before and t.hp > 0 and "critical_damage" in c:
+                self.forty_k_critical(i, j, e.get("damage_type", "impact"),
+                                      armour_hit.get("location") if armour_hit else None)
+                self.survive(j)
             if event.get("defense_rolled") and "casting" in self.u[j]:
                 self.u[j]["casting"]["distracted"] = True
             self.struck(i, j, event, e)
@@ -6640,6 +6946,22 @@ class Turn:
                         )
                     else:
                         self.profile(j, reply)
+            elif event.get("defended") and event.get("active_defense") == "Parry":
+                # PARRIED (40K Counter Attack, owner ruling 2026-12-19 (a)):
+                # the defender's window after it Parried the blow.
+                old_window = self.window
+                self.window = {"melee_contact": not e.get("ranged")}
+                self.fire(j, "parried")
+                self.window = old_window
+            if (event["hit_chassis"] and not event.get("defended") and not e.get("ranged")
+                    and not self.done() and not self.disabled(i)):
+                # FOLLOW_UP (40K Furious Assault, owner ruling 2026-12-19
+                # (a)): the attacker's window after any melee hit that was not
+                # Dodged or Parried, damaging or not.
+                old_window = self.window
+                self.window = {"melee_contact": True}
+                self.fire(i, "hit")
+                self.window = old_window
             if displaced:
                 break
 
@@ -6869,6 +7191,7 @@ class Turn:
                     self.effect(i, hold["pulse"])
             self.dot_tick(i)
             self.retest_tick(i)
+            self.critical_upkeep(i)
             self.pin_engaged(i)
             if choice and not cannot_act and "snare" in u and not self.done():
                 self.snare_escape(i, choice)

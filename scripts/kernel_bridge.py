@@ -226,6 +226,8 @@ _ZONE = dict.fromkeys(("min", "max", "tags", "start", "end", "radius", "owner", 
                         "drift", "away", "seek"))
 # abilities.Turn.fire builds a choice record (trace_choices) in this order.
 _DECISION = dict.fromkeys(("decision", "actor", "legal", "rejected", "reasons", "preferred"))
+_DOT_TICK = dict.fromkeys(("actor", "dot", "source", "left"))
+_FORCED = ("critical_knockback", "thunder_push", "telekinetic_knockback")
 
 
 class _Every(list):
@@ -388,6 +390,15 @@ def _events_like(value, plan, state=None):
         value = _decision_like(value, state)
         if "spell" in value and "roll" in value:
             return _like(value, _SPELL)
+        if "dot" in value and "source" in value:
+            # abilities.Turn ticks a damage-over-time effect in this order.
+            return _like(value, _DOT_TICK)
+        forced = next((k for k in _FORCED if k in value), None)
+        if forced and "origin" in value:
+            # roster.Turn.displace_ground: actor, target, origin, the push's
+            # own detail, then its outcome.
+            return _like(value, dict.fromkeys(("actor", "target", "origin", forced, "reason",
+                                               "destination")))
     return value
 
 

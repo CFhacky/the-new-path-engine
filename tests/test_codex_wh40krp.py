@@ -90,10 +90,13 @@ class StatBlock(unittest.TestCase):
         entry = dict(name="Test Trooper", book="Dark Heresy: Constructed", page=1, sha256="0" * 64,
                      stats=json.loads(json.dumps(statblock.parse(fields, self.BLOCK))))
         card, actor = c.creature_card(entry)
-        self.assertEqual(card["hp"], 60)
+        # 12 Wounds x 5, plus the ten Critical Damage levels (2 HP each).
+        self.assertEqual(card["hp"], 60 + 20)
+        self.assertEqual(card["critical_damage"], {"levels": 10, "hp_per_level": 2})
         self.assertEqual(card["dr"], 4 + 6)  # AP 4 + TB 3 x 2
         self.assertEqual(card["abilities"]["Lasgun"]["effects"][0],
                          dict(op="profile", accuracy=idioms.attack(40), dice="2d10", bonus=6,
+                              damage_type="energy", requires_limb="Arm/Weapon Hand",
                               ranged=True, max_range=328, sb_damage=False))
         # Melee damage holds the Strength Bonus on the x2 scale; a ranged
         # weapon's does not.
@@ -286,8 +289,8 @@ class HandRead(unittest.TestCase):
         rule, _ = c.compile_entry("wh40krp_talent", "Resistance", "Black Crusade Core Rulebook",
                                   kind="fear")
         self.assertEqual(rule["effects"][0]["stat"], "test.fear")
-        self.assertEqual(translate.verdict("wh40krp_talent", "Only War Core Rulebook", "Sidearm"),
-                         translate.TWO_WEAPON)
+        self.assertTrue(translate.verdict("wh40krp_talent", "Only War Core Rulebook", "Sidearm")
+                        .startswith("needs converter: Sidearm changes the two-weapon pair"))
         self.assertTrue(translate.verdict("wh40krp_talent", "Black Crusade Core Rulebook",
                                           "Weapon Training").startswith(translate.PROFICIENCY))
         self.assertTrue(translate.verdict("wh40krp_talent", "Only War Core Rulebook",
@@ -442,6 +445,8 @@ class Weapons(unittest.TestCase):
     def test_lasgun(self):
         rule, receipt = c.compile_weapon("Lasgun", characteristic=40, book="Dark Heresy — Core Rulebook")
         self.assertEqual(rule["effects"][0], dict(op="profile", accuracy=8, dice="2d10", bonus=6,
+                                                  damage_type="energy",
+                                                  requires_limb="Arm/Weapon Hand",
                                                   ranged=True, max_range=328))
         self.assertEqual(receipt["no_engine_effect"], ["reliable"])
 
@@ -646,7 +651,7 @@ class TabletopUnits(unittest.TestCase):
             self.assertIn(f"page {spec['pdf_page']} (text layer, profile box", entry["repair"]["source"])
             self.assertNotIn(key, c.adversaries())
             card, actor = c.creature_card(entry)
-            self.assertEqual(card["hp"], 5 * s["wounds"])
+            self.assertEqual(card["hp"], 5 * s["wounds"] + 20)
             self.assertEqual(card["dr"], s["armour"] + (s["total_tb"] or s["characteristics"]["t"] // 10))
             self.assertEqual(actor["speed"], idioms.speed(s["move"][1]))
         self.assertIn("hand correction: Movement: 4/8/12/24",
@@ -754,7 +759,12 @@ class KernelParity(unittest.TestCase):
             rule, _ = c.compile_entry(family, name, book, **params)
             report = self.compiled(sheet_with(rule, name))
             with self.subTest(row=entry["label"]):
-                if rule["time"] == "initial":
+                if rule["time"] in ("hit", "parried"):
+                    # A free follow-up (Furious Assault, Counter Attack)
+                    # waits in its window: the turn is the longsword's, and
+                    # the follow-up fires after a hit or a Parry.
+                    self.assertTrue(self.turn(report, {"main": "Longsword"})["events"])
+                elif rule["time"] == "initial":
                     # A passive talent applies at the start of the fight and
                     # is never fired: both engines take the same plain turn
                     # with it in force.

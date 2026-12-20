@@ -1,0 +1,1240 @@
+{
+ "_doc": "Deathwatch Core Rulebook Critical Effects tables (pp.252-256), one row per Critical Damage level 1-10, by damage type and hit location; paraphrased fields, converted from vendor/deathwatch-foundry critical-effects and checked against the book text. Read by abilities.Turn.forty_k_critical and native turn.rs.",
+ "tables": {
+  "energy": {
+   "arm": [
+    {
+     "test_penalty": {
+      "value": -30,
+      "rounds": 1,
+      "tests": "ws_bs"
+     },
+     "summary": "Arm numbed; Tests using that arm at -30 for 1 Round.",
+     "source": "Core Rulebook.md line 26371 (Table 8-8, p.252)"
+    },
+    {
+     "arm_useless": "1d5",
+     "fatigue": 1,
+     "summary": "Arm useless 1d5 Rounds; 1 Fatigue.",
+     "source": "Core Rulebook.md line 26373 (Table 8-8, p.252)"
+    },
+    {
+     "stunned": 1,
+     "fatigue": 2,
+     "arm_useless": "1d5",
+     "summary": "Arm burned: Stunned 1 Round, 2 Fatigue, arm useless 1d5 Rounds.",
+     "source": "Core Rulebook.md line 26375 (Table 8-8, p.252)"
+    },
+    {
+     "stunned": 1,
+     "fatigue": 3,
+     "arm_useless": "1d10",
+     "summary": "Target vomits: Stunned 1 Round, 3 Fatigue, arm useless 1d10 Rounds.",
+     "source": "Core Rulebook.md line 26378 (Table 8-8, p.252)"
+    },
+    {
+     "fatigue": "1d5",
+     "characteristic_halved": {
+      "ws": 1,
+      "bs": 1
+     },
+     "summary": "Superficial burns: WS and BS halved 1 Round; 1d5 Fatigue.",
+     "source": "Core Rulebook.md line 26381 (Table 8-8, p.252)"
+    },
+    {
+     "fatigue": "1d5",
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "arm_useless": "fight",
+       "drop_weapon": true
+      }
+     },
+     "characteristic_halved": {
+      "ws": "1d10",
+      "bs": "1d10"
+     },
+     "summary": "Fingers fused: WS/BS halved 1d10 Rounds, 1d5 Fatigue, T Test or lose hand.",
+     "source": "Core Rulebook.md line 26384 (Table 8-8, p.252)"
+    },
+    {
+     "arm_useless": "fight",
+     "drop_weapon": true,
+     "stunned": 1,
+     "fatigue": "1d5",
+     "summary": "Marrow boils, arm shatters: one arm until repaired, Stunned 1 Round, 1d5 Fatigue.",
+     "source": "Core Rulebook.md line 26388 (Table 8-8, p.252)"
+    },
+    {
+     "arm_useless": "fight",
+     "drop_weapon": true,
+     "fatigue": "1d10",
+     "bleeding": true,
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "stunned": 1
+      }
+     },
+     "summary": "Arm severed: T Test or Stunned 1 Round, 1d10 Fatigue, Blood Loss.",
+     "source": "Core Rulebook.md line 26392 (Table 8-8, p.252)"
+    },
+    {
+     "arm_useless": "fight",
+     "drop_weapon": true,
+     "fatigue": "1d10",
+     "stunned": 1,
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "dies": true
+      }
+     },
+     "summary": "Arm burned to bone: T Test or die of shock; else 1d10 Fatigue, Stunned 1.",
+     "source": "Core Rulebook.md line 26396 (Table 8-8, p.252)"
+    },
+    {
+     "dies": true,
+     "summary": "Arm reduced to ash; target dies immediately from shock.",
+     "source": "Core Rulebook.md line 26400 (Table 8-8, p.252)"
+    }
+   ],
+   "body": [
+    {
+     "half_actions": 1,
+     "summary": "Winded: only a Half Action next Turn.",
+     "source": "Core Rulebook.md line 26408 (Table 8-9, p.252)"
+    },
+    {
+     "fatigue": 1,
+     "summary": "Air punched out: 1 Fatigue.",
+     "source": "Core Rulebook.md line 26410 (Table 8-9, p.252)"
+    },
+    {
+     "fatigue": 2,
+     "stunned": 1,
+     "summary": "Chest cooked: 2 Fatigue, Stunned 1 Round.",
+     "source": "Core Rulebook.md line 26412 (Table 8-9, p.252)"
+    },
+    {
+     "fatigue": "1d10",
+     "summary": "Energy scorches whole body: 1d10 Fatigue.",
+     "source": "Core Rulebook.md line 26415 (Table 8-9, p.252)"
+    },
+    {
+     "prone": true,
+     "fatigue": "1d5",
+     "test": {
+      "stat": "ag",
+      "modifier": 0,
+      "fail": {
+       "catch_fire": true
+      }
+     },
+     "summary": "Knocked down, 1d5 Fatigue, Ag Test or catch fire.",
+     "source": "Core Rulebook.md line 26417 (Table 8-9, p.252)"
+    },
+    {
+     "prone": true,
+     "stunned": "1d10",
+     "fatigue": "1d5",
+     "test": {
+      "stat": "ag",
+      "modifier": 0,
+      "fail": {
+       "catch_fire": true
+      }
+     },
+     "summary": "Knocked down, Stunned 1d10 Rounds, 1d5 Fatigue, Ag Test or catch fire.",
+     "source": "Core Rulebook.md line 26421 (Table 8-9, p.252)"
+    },
+    {
+     "stunned": "2d10",
+     "characteristic_halved": {
+      "t": "fight"
+     },
+     "summary": "Organs cooked: Stunned 2d10 Rounds, Toughness halved.",
+     "source": "Core Rulebook.md line 26425 (Table 8-9, p.252)"
+    },
+    {
+     "stunned": "2d10",
+     "characteristic_halved": {
+      "s": "fight",
+      "t": "fight",
+      "ag": "fight"
+     },
+     "summary": "Skin blackens: Stunned 2d10, S/T/Ag halved, Fellowship permanently halved.",
+     "source": "Core Rulebook.md line 26428 (Table 8-9, p.252)"
+    },
+    {
+     "dies": true,
+     "summary": "Encased in fire; falls as a blackened corpse.",
+     "source": "Core Rulebook.md line 26432 (Table 8-9, p.252)"
+    },
+    {
+     "dies": true,
+     "summary": "Dies as above; carried ammo may explode, grenades detonate next round.",
+     "source": "Core Rulebook.md line 26435 (Table 8-9, p.252)"
+    }
+   ],
+   "head": [
+    {
+     "test_penalty": {
+      "value": -10,
+      "rounds": 1,
+      "tests": "all"
+     },
+     "summary": "Senses frazzled: -10 to all Tests except Toughness for 1 Round.",
+     "source": "Core Rulebook.md line 26449 (Table 8-10, p.253)"
+    },
+    {
+     "blinded": "1",
+     "summary": "Dazzled: blinded 1 Round.",
+     "source": "Core Rulebook.md line 26452 (Table 8-10, p.253)"
+    },
+    {
+     "stunned": 1,
+     "fatigue": 1,
+     "summary": "Ear cooked off: Stunned 1 Round, 1 Fatigue.",
+     "source": "Core Rulebook.md line 26454 (Table 8-10, p.253)"
+    },
+    {
+     "fatigue": 2,
+     "blinded": "1d5",
+     "summary": "Hair burned away: 2 Fatigue, blinded 1d5 Rounds.",
+     "source": "Core Rulebook.md line 26456 (Table 8-10, p.253)"
+    },
+    {
+     "blinded": "1d10",
+     "fatigue": 3,
+     "summary": "Face and hair burned: blinded 1d10 Rounds, 3 Fatigue.",
+     "source": "Core Rulebook.md line 26459 (Table 8-10, p.253)"
+    },
+    {
+     "characteristic_damage": {
+      "fel": "1d10"
+     },
+     "fatigue": "1d5",
+     "blinded": "fight",
+     "summary": "Face melted: blinded 1d10 hours, -1d10 Fel permanently, 1d5 Fatigue.",
+     "source": "Core Rulebook.md line 26462 (Table 8-10, p.253)"
+    },
+    {
+     "blinded": "fight",
+     "fatigue": "1d10",
+     "summary": "Flesh burned off head: permanently blind, 1d10 Fatigue, Fel becomes 1d10.",
+     "source": "Core Rulebook.md line 26465 (Table 8-10, p.253)"
+    },
+    {
+     "dies": true,
+     "summary": "Head destroyed in fire; target does not survive.",
+     "source": "Core Rulebook.md line 26469 (Table 8-10, p.253)"
+    },
+    {
+     "dies": true,
+     "summary": "Brain explodes; target is dead.",
+     "source": "Core Rulebook.md line 26471 (Table 8-10, p.253)"
+    },
+    {
+     "dies": true,
+     "summary": "Dies; burning headless body runs 2d10 m, may set others alight.",
+     "source": "Core Rulebook.md line 26474 (Table 8-10, p.253)"
+    }
+   ],
+   "leg": [
+    {
+     "fatigue": 1,
+     "summary": "Leg hit leaves target gasping: 1 Fatigue.",
+     "source": "Core Rulebook.md line 26482 (Table 8-11, p.253)"
+    },
+    {
+     "speed_half": 1,
+     "summary": "Grazed leg: movement halved 1 Round.",
+     "source": "Core Rulebook.md line 26484 (Table 8-11, p.253)"
+    },
+    {
+     "stunned": 1,
+     "speed_half": "1d5",
+     "summary": "Leg broken: Stunned 1 Round, movement halved 1d5 Rounds.",
+     "source": "Core Rulebook.md line 26486 (Table 8-11, p.253)"
+    },
+    {
+     "fatigue": "1d5",
+     "speed_half": "1d5",
+     "summary": "Agonising shock: 1d5 Fatigue, movement halved 1d5 Rounds.",
+     "source": "Core Rulebook.md line 26488 (Table 8-11, p.253)"
+    },
+    {
+     "fatigue": 1,
+     "speed_half": "2d10",
+     "summary": "Horrific leg burns: 1 Fatigue, half speed 2d10 Rounds.",
+     "source": "Core Rulebook.md line 26490 (Table 8-11, p.253)"
+    },
+    {
+     "fatigue": 2,
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "leg_useless": "fight"
+      },
+      "pass": {
+       "speed_half": "fight"
+      }
+     },
+     "summary": "Foot charred: 2 Fatigue; T Test or lose foot, else half move until treated.",
+     "source": "Core Rulebook.md line 26494 (Table 8-11, p.253)"
+    },
+    {
+     "leg_useless": "fight",
+     "fatigue": "1d5",
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "stunned": 1
+      }
+     },
+     "summary": "Leg fried: counts as lost until repaired, T Test or Stunned 1, 1d5 Fatigue.",
+     "source": "Core Rulebook.md line 26498 (Table 8-11, p.253)"
+    },
+    {
+     "leg_useless": "fight",
+     "fatigue": "1d10",
+     "bleeding": true,
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "stunned": 1
+      }
+     },
+     "summary": "Leg severed: T Test or Stunned 1 Round, 1d10 Fatigue, Blood Loss.",
+     "source": "Core Rulebook.md line 26502 (Table 8-11, p.253)"
+    },
+    {
+     "leg_useless": "fight",
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "dies": true
+      }
+     },
+     "summary": "Leg reduced to gristle and lost; Challenging (+0) T Test or die of shock.",
+     "source": "Core Rulebook.md line 26506 (Table 8-11, p.253)"
+    },
+    {
+     "dies": true,
+     "summary": "Leg immolates and fire consumes target; dies within seconds.",
+     "source": "Core Rulebook.md line 26509 (Table 8-11, p.253)"
+    }
+   ]
+  },
+  "explosive": {
+   "arm": [
+    {
+     "fatigue": 1,
+     "summary": "Limb jerked violently backwards; 1 level of Fatigue.",
+     "source": "Core Rulebook.md line 26520 (Table 8-12, p.254)"
+    },
+    {
+     "fatigue": 2,
+     "drop_weapon": true,
+     "summary": "Limb fractured; drops anything held in the hand, 2 Fatigue.",
+     "source": "Core Rulebook.md line 26522 (Table 8-12, p.254)"
+    },
+    {
+     "fatigue": 3,
+     "drop_weapon": true,
+     "summary": "Blast takes 1d5 fingers and destroys the held item; 3 Fatigue.",
+     "source": "Core Rulebook.md line 26524 (Table 8-12, p.254)"
+    },
+    {
+     "fatigue": "1d5",
+     "stunned": 1,
+     "arm_useless": "fight",
+     "summary": "Agonising blast: 1d5 Fatigue, Stunned 1 Round, arm useless until treated.",
+     "source": "Core Rulebook.md line 26527 (Table 8-12, p.254)"
+    },
+    {
+     "fatigue": "1d5",
+     "drop_weapon": true,
+     "arm_useless": "fight",
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "arm_useless": "fight"
+      }
+     },
+     "summary": "Hand shredded: Toughness Test or lose the hand; useless either way; 1d5 Fatigue.",
+     "source": "Core Rulebook.md line 26530 (Table 8-12, p.254)"
+    },
+    {
+     "fatigue": "1d5",
+     "arm_useless": "fight",
+     "bleeding": true,
+     "summary": "Arm shattered into a red ruin: broken, 1d5 Fatigue, Blood Loss.",
+     "source": "Core Rulebook.md line 26534 (Table 8-12, p.254)"
+    },
+    {
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "dies": true
+      }
+     },
+     "stunned": "1d10",
+     "fatigue": "1d10",
+     "bleeding": true,
+     "arm_useless": "fight",
+     "summary": "Arm blown apart: Challenging (+0) Toughness Test or die of shock.",
+     "source": "Core Rulebook.md line 26538 (Table 8-12, p.254)"
+    },
+    {
+     "dies": true,
+     "summary": "Arm, shoulder and chest disintegrate; target dies on the ground.",
+     "source": "Core Rulebook.md line 26542 (Table 8-12, p.254)"
+    },
+    {
+     "dies": true,
+     "summary": "Arm blasted off, killing instantly; held power weapon explodes.",
+     "source": "Core Rulebook.md line 26545 (Table 8-12, p.254)"
+    },
+    {
+     "dies": true,
+     "summary": "As 9, plus carried ammunition, grenades and missiles explode.",
+     "source": "Core Rulebook.md line 26549 (Table 8-12, p.254)"
+    }
+   ],
+   "body": [
+    {
+     "prone": true,
+     "knockback": "1d5",
+     "fatigue_per_metre": 1,
+     "summary": "Blown back 1d5 m, 1 Fatigue per metre, lands Prone.",
+     "source": "Core Rulebook.md line 26557 (Table 8-13, p.254)"
+    },
+    {
+     "knockback": "1d10",
+     "fatigue_per_metre": 1,
+     "summary": "Blown back 1d10 m, 1 Fatigue per metre, more if he hits something.",
+     "source": "Core Rulebook.md line 26559 (Table 8-13, p.254)"
+    },
+    {
+     "armoured": {
+      "armour_loss": "all"
+     },
+     "unarmoured": {
+      "knockback": "1d10",
+      "fatigue_per_metre": 2
+     },
+     "summary": "Body armour destroyed; unarmoured target blown back 1d10 m at 2 Fatigue/metre.",
+     "source": "Core Rulebook.md line 26562 (Table 8-13, p.254)"
+    },
+    {
+     "prone": true,
+     "fatigue": "1d5",
+     "stunned": 1,
+     "summary": "Sent sprawling: 1d5 Fatigue, Stunned 1 Round, Full Action to stand.",
+     "source": "Core Rulebook.md line 26565 (Table 8-13, p.254)"
+    },
+    {
+     "prone": true,
+     "stunned": 1,
+     "fatigue": "1d10",
+     "summary": "Concussion knocks target down: Stunned 1 Round, 1d10 Fatigue.",
+     "source": "Core Rulebook.md line 26568 (Table 8-13, p.254)"
+    },
+    {
+     "stunned": 1,
+     "fatigue": "1d10",
+     "bleeding": true,
+     "summary": "Flesh torn away: Stunned 1 Round, 1d10 Fatigue, Blood Loss.",
+     "source": "Core Rulebook.md line 26571 (Table 8-13, p.254)"
+    },
+    {
+     "prone": true,
+     "stunned": "1d10",
+     "fatigue": "1d10",
+     "bleeding": true,
+     "half_actions": "fight",
+     "summary": "Nervous system scrambled: down, Stunned 1d10, 1d10 Fatigue, Blood Loss, Half Actions only.",
+     "source": "Core Rulebook.md line 26574 (Table 8-13, p.254)"
+    },
+    {
+     "dies": true,
+     "summary": "Chest explodes outward, killing the target instantly.",
+     "source": "Core Rulebook.md line 26578 (Table 8-13, p.254)"
+    },
+    {
+     "dies": true,
+     "summary": "Torn into bloody gobbets; carried ammo and grenades explode.",
+     "source": "Core Rulebook.md line 26581 (Table 8-13, p.254)"
+    },
+    {
+     "dies": true,
+     "summary": "As 9, plus nearby creatures blinded by gore: Agility Test or -10 WS/BS.",
+     "source": "Core Rulebook.md line 26585 (Table 8-13, p.254)"
+    }
+   ],
+   "head": [
+    {
+     "fatigue": 1,
+     "half_actions": 1,
+     "summary": "Confused: Half Action only next Turn, 1 Fatigue.",
+     "source": "Core Rulebook.md line 26597 (Table 8-14, p.255)"
+    },
+    {
+     "blinded": "1",
+     "fatigue": 2,
+     "summary": "Flash and noise: blind and deaf for 1 Round, 2 Fatigue.",
+     "source": "Core Rulebook.md line 26599 (Table 8-14, p.255)"
+    },
+    {
+     "fatigue": 2,
+     "summary": "Face cut to a bloody ruin; 2 Fatigue.",
+     "source": "Core Rulebook.md line 26601 (Table 8-14, p.255)"
+    },
+    {
+     "prone": true,
+     "stunned": 1,
+     "fatigue": 2,
+     "summary": "Knocked to the ground, Stunned 1 Round, 2 Fatigue.",
+     "source": "Core Rulebook.md line 26603 (Table 8-14, p.255)"
+    },
+    {
+     "stunned": "1d10",
+     "fatigue": "1d5",
+     "characteristic_damage": {
+      "fel": "1d10"
+     },
+     "half_actions": "fight",
+     "summary": "Face flayed, eardrums burst: Stunned 1d10, deafened permanently, -1d10 Fellowship.",
+     "source": "Core Rulebook.md line 26605 (Table 8-14, p.255)"
+    },
+    {
+     "dies": true,
+     "summary": "Head explodes; instantly fatal.",
+     "source": "Core Rulebook.md line 26609 (Table 8-14, p.255)"
+    },
+    {
+     "dies": true,
+     "summary": "Head and body mangled, instant kill; carried ammo and grenades explode.",
+     "source": "Core Rulebook.md line 26612 (Table 8-14, p.255)"
+    },
+    {
+     "dies": true,
+     "summary": "Head and torso peel apart; gory spot trips anyone crossing it.",
+     "source": "Core Rulebook.md line 26616 (Table 8-14, p.255)"
+    },
+    {
+     "dies": true,
+     "summary": "Target reduced to crimson mist.",
+     "source": "Core Rulebook.md line 26619 (Table 8-14, p.255)"
+    },
+    {
+     "dies": true,
+     "summary": "As 9; nearby allies test Willpower or flee next Turn.",
+     "source": "Core Rulebook.md line 26622 (Table 8-14, p.255)"
+    }
+   ],
+   "leg": [
+    {
+     "knockback": "1",
+     "summary": "Glancing blast pushes the target back one metre.",
+     "source": "Core Rulebook.md line 26630 (Table 8-15, p.255)"
+    },
+    {
+     "prone": true,
+     "fatigue": 1,
+     "summary": "Feet blown out from under him: Prone, 1 Fatigue.",
+     "source": "Core Rulebook.md line 26632 (Table 8-15, p.255)"
+    },
+    {
+     "stunned": 1,
+     "speed_half": "1d5",
+     "fatigue": 1,
+     "summary": "Leg cracked: Stunned 1 Round, movement halved 1d5 Rounds, 1 Fatigue.",
+     "source": "Core Rulebook.md line 26634 (Table 8-15, p.255)"
+    },
+    {
+     "prone": true,
+     "speed_half": "1d10",
+     "knockback": "1d5",
+     "fatigue_per_metre": 1,
+     "summary": "Spun through the air 1d5 m; Full Action to stand, movement halved 1d10 Rounds.",
+     "source": "Core Rulebook.md line 26637 (Table 8-15, p.255)"
+    },
+    {
+     "fatigue": "1d5",
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "leg_useless": "fight"
+      },
+      "pass": {
+       "speed_half": "fight"
+      }
+     },
+     "summary": "Part of foot blown off: Toughness Test or lose the foot; 1d5 Fatigue.",
+     "source": "Core Rulebook.md line 26641 (Table 8-15, p.255)"
+    },
+    {
+     "fatigue": "1d10",
+     "leg_useless": "fight",
+     "bleeding": true,
+     "summary": "Leg bones shattered: broken leg, 1d10 Fatigue, Blood Loss.",
+     "source": "Core Rulebook.md line 26645 (Table 8-15, p.255)"
+    },
+    {
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "dies": true
+      }
+     },
+     "stunned": "1d10",
+     "fatigue": "1d10",
+     "bleeding": true,
+     "leg_useless": "fight",
+     "summary": "Leg reduced to smoking meat: Challenging (+0) Toughness Test or die of shock.",
+     "source": "Core Rulebook.md line 26649 (Table 8-15, p.255)"
+    },
+    {
+     "dies": true,
+     "summary": "Leg torn off in a geyser of gore; instantly fatal.",
+     "source": "Core Rulebook.md line 26653 (Table 8-15, p.255)"
+    },
+    {
+     "dies": true,
+     "summary": "Leg explodes, killing instantly; shrapnel hits everyone within 2 m.",
+     "source": "Core Rulebook.md line 26656 (Table 8-15, p.255)"
+    },
+    {
+     "dies": true,
+     "summary": "As 9, plus carried ammunition, grenades and missiles explode.",
+     "source": "Core Rulebook.md line 26659 (Table 8-15, p.255)"
+    }
+   ]
+  },
+  "impact": {
+   "arm": [
+    {
+     "drop_weapon": true,
+     "summary": "Limb numbed; drops anything held in that hand.",
+     "source": "DW Core md line 26672 (Table 8-16, p.256)"
+    },
+    {
+     "fatigue": 1,
+     "summary": "Deep bruise; 1 level of Fatigue.",
+     "source": "DW Core md line 26674 (Table 8-16, p.256)"
+    },
+    {
+     "fatigue": 1,
+     "drop_weapon": true,
+     "summary": "Crushing pain; 1 Fatigue and drops what is held in that hand.",
+     "source": "DW Core md line 26676 (Table 8-16, p.256)"
+    },
+    {
+     "stunned": 1,
+     "arm_useless": "1d5",
+     "fatigue": 1,
+     "summary": "Stunned 1 Round, arm useless 1d5 Rounds, 1 Fatigue.",
+     "source": "DW Core md line 26678 (Table 8-16, p.256)"
+    },
+    {
+     "fatigue": 1,
+     "test": {
+      "stat": "ag",
+      "modifier": 0,
+      "fail": {
+       "drop_weapon": true
+      }
+     },
+     "characteristic_halved": {
+      "ws": "1d10",
+      "bs": "1d10"
+     },
+     "summary": "WS and BS halved 1d10 Rounds, 1 Fatigue, Agility Test or drop held item.",
+     "source": "DW Core md line 26681 (Table 8-16, p.256)"
+    },
+    {
+     "fatigue": 1,
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "arm_useless": "fight"
+      }
+     },
+     "summary": "Hand crushed, 1d5 fingers broken, 1 Fatigue; Challenging Toughness Test or lose the hand's use.",
+     "source": "DW Core md line 26685 (Table 8-16, p.256)"
+    },
+    {
+     "arm_useless": "fight",
+     "fatigue": 2,
+     "summary": "Arm bone shattered; one arm until repaired, 2 Fatigue.",
+     "source": "DW Core md line 26689 (Table 8-16, p.256)"
+    },
+    {
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "dies": true
+      }
+     },
+     "stunned": "1d10",
+     "fatigue": "1d5",
+     "bleeding": true,
+     "arm_useless": "fight",
+     "summary": "Arm torn off; Challenging Toughness Test or die; survivors Stunned 1d10, 1d5 Fatigue, Blood Loss.",
+     "source": "DW Core md line 26692 (Table 8-16, p.256)"
+    },
+    {
+     "dies": true,
+     "summary": "Arm ripped off; target collapses and dies after a few seconds.",
+     "source": "DW Core md line 26696 (Table 8-16, p.256)"
+    },
+    {
+     "dies": true,
+     "summary": "As level 9; arm fragments hit everyone within 2 m for 1d5-3 Impact.",
+     "source": "DW Core md line 26699 (Table 8-16, p.256)"
+    }
+   ],
+   "body": [
+    {
+     "half_actions": 1,
+     "summary": "Winded; only a Half Action next Turn.",
+     "source": "DW Core md line 26707 (Table 8-17, p.256)"
+    },
+    {
+     "fatigue": 1,
+     "summary": "Air punched out; 1 level of Fatigue.",
+     "source": "DW Core md line 26709 (Table 8-17, p.256)"
+    },
+    {
+     "fatigue": 2,
+     "stunned": 1,
+     "summary": "Broken rib; 2 Fatigue and Stunned 1 Round.",
+     "source": "DW Core md line 26711 (Table 8-17, p.256)"
+    },
+    {
+     "fatigue": "1d5",
+     "stunned": 1,
+     "summary": "Ribs shattered; 1d5 Fatigue and Stunned 1 Round.",
+     "source": "DW Core md line 26713 (Table 8-17, p.256)"
+    },
+    {
+     "fatigue": "1d5",
+     "stunned": 2,
+     "summary": "Winded and doubled over; 1d5 Fatigue and Stunned 2 Rounds.",
+     "source": "DW Core md line 26715 (Table 8-17, p.256)"
+    },
+    {
+     "prone": true,
+     "fatigue": "1d5",
+     "stunned": 2,
+     "knockback": "1d5",
+     "summary": "Knocked 1d5 m and prone; 1d5 Fatigue, Stunned 2 Rounds.",
+     "source": "DW Core md line 26718 (Table 8-17, p.256)"
+    },
+    {
+     "fatigue": "1d5",
+     "death_chance": 20,
+     "summary": "1d5 ribs broken, 1d5 Fatigue; acting risks 20% death per Round until set.",
+     "source": "DW Core md line 26722 (Table 8-17, p.256)"
+    },
+    {
+     "prone": true,
+     "bleeding": true,
+     "fatigue": "1d10",
+     "summary": "Organs ruptured, knocked down; Blood Loss and 1d10 Fatigue.",
+     "source": "DW Core md line 26726 (Table 8-17, p.256)"
+    },
+    {
+     "dies": true,
+     "summary": "Spews blood and crumples dead.",
+     "source": "DW Core md line 26729 (Table 8-17, p.256)"
+    },
+    {
+     "dies": true,
+     "summary": "Dead and thrown 1d10 m; those in path Agility Test or Knocked Down.",
+     "source": "DW Core md line 26732 (Table 8-17, p.256)"
+    }
+   ],
+   "head": [
+    {
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "fatigue": 1
+      }
+     },
+     "summary": "Ringing head; Challenging Toughness Test or 1 Fatigue.",
+     "source": "DW Core md line 26744 (Table 8-18, p.257)"
+    },
+    {
+     "fatigue": 1,
+     "test_penalty": {
+      "value": -10,
+      "rounds": 1,
+      "tests": "ws_bs"
+     },
+     "summary": "Sees stars; 1 Fatigue and -10 to WS and BS Tests for 1 Round.",
+     "source": "DW Core md line 26747 (Table 8-18, p.257)"
+    },
+    {
+     "blinded": "1",
+     "fatigue": 2,
+     "summary": "Nose explodes; blinded 1 Round and 2 Fatigue.",
+     "source": "DW Core md line 26750 (Table 8-18, p.257)"
+    },
+    {
+     "fatigue": "1d5",
+     "summary": "Concussive strike; 1d5 Fatigue.",
+     "source": "DW Core md line 26752 (Table 8-18, p.257)"
+    },
+    {
+     "stunned": 1,
+     "summary": "Reeling in pain; Stunned 1 Round.",
+     "source": "DW Core md line 26754 (Table 8-18, p.257)"
+    },
+    {
+     "stunned": "1d5",
+     "fatigue": 2,
+     "summary": "Head snapped back; Stunned 1d5 Rounds and 2 Fatigue.",
+     "source": "DW Core md line 26756 (Table 8-18, p.257)"
+    },
+    {
+     "stunned": "1d10",
+     "speed_half": "fight",
+     "summary": "Fractured skull; Stunned 1d10 Rounds, movement halved 1d10 hours.",
+     "source": "DW Core md line 26759 (Table 8-18, p.257)"
+    },
+    {
+     "dies": true,
+     "summary": "Brain pulverised; target dies.",
+     "source": "DW Core md line 26762 (Table 8-18, p.257)"
+    },
+    {
+     "dies": true,
+     "summary": "Head bursts; dead; nearby within 4 m Agility Test or -10 WS/BS next Turn.",
+     "source": "DW Core md line 26765 (Table 8-18, p.257)"
+    },
+    {
+     "dies": true,
+     "summary": "As level 9; attacker gets an immediate free attack on another target.",
+     "source": "DW Core md line 26769 (Table 8-18, p.257)"
+    }
+   ],
+   "leg": [
+    {
+     "fatigue": 1,
+     "summary": "Light blow; 1 level of Fatigue.",
+     "source": "DW Core md line 26779 (Table 8-19, p.257)"
+    },
+    {
+     "speed_half": 1,
+     "fatigue": 1,
+     "summary": "Grazing strike; movement halved 1 Round, 1 Fatigue.",
+     "source": "DW Core md line 26781 (Table 8-19, p.257)"
+    },
+    {
+     "stunned": 1,
+     "speed_half": "1d5",
+     "fatigue": 1,
+     "summary": "Leg broken; Stunned 1 Round, movement halved 1d5 Rounds, 1 Fatigue.",
+     "source": "DW Core md line 26784 (Table 8-19, p.257)"
+    },
+    {
+     "fatigue": "1d5",
+     "speed_half": "1d5",
+     "summary": "Agony; 1d5 Fatigue, movement halved 1d5 Rounds.",
+     "source": "DW Core md line 26787 (Table 8-19, p.257)"
+    },
+    {
+     "fatigue": "1d5",
+     "characteristic_mod": {
+      "ag": {
+       "value": -20,
+       "rounds": "1d10"
+      }
+     },
+     "summary": "Micro-fractures; Agility -20 for 1d10 Rounds, 1d5 Fatigue.",
+     "source": "DW Core md line 26790 (Table 8-19, p.257)"
+    },
+    {
+     "fatigue": 2,
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "leg_useless": "fight"
+      },
+      "pass": {
+       "speed_half": "fight"
+      }
+     },
+     "summary": "Foot bones snap, 2 Fatigue; Toughness Test or lose foot permanently, else half move until treated.",
+     "source": "DW Core md line 26793 (Table 8-19, p.257)"
+    },
+    {
+     "prone": true,
+     "leg_useless": "fight",
+     "fatigue": 2,
+     "summary": "Leg broken, knocked down; one leg until repaired, 2 Fatigue.",
+     "source": "DW Core md line 26797 (Table 8-19, p.257)"
+    },
+    {
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "dies": true
+      }
+     },
+     "stunned": "1d10",
+     "fatigue": "1d5",
+     "bleeding": true,
+     "leg_useless": "fight",
+     "summary": "Lower leg torn off; Challenging Toughness Test or die; survivors Stunned 1d10, 1d5 Fatigue, Blood Loss.",
+     "source": "DW Core md line 26801 (Table 8-19, p.257)"
+    },
+    {
+     "dies": true,
+     "summary": "Leg flesh ripped apart; falls and dies in a pool of gore.",
+     "source": "DW Core md line 26805 (Table 8-19, p.257)"
+    },
+    {
+     "dies": true,
+     "summary": "As level 9; screams drown out speech within 2d10 m this Round.",
+     "source": "DW Core md line 26808 (Table 8-19, p.257)"
+    }
+   ]
+  },
+  "rending": {
+   "arm": [
+    {
+     "drop_weapon": true,
+     "summary": "Anything held in this arm is torn free.",
+     "source": "Core Rulebook.md line 26819 (Table 8-20, p.258)"
+    },
+    {
+     "drop_weapon": true,
+     "fatigue": 1,
+     "summary": "Deep cuts: drops held item, 1 Fatigue.",
+     "source": "Core Rulebook.md line 26821 (Table 8-20, p.258)"
+    },
+    {
+     "drop_weapon": true,
+     "fatigue": 2,
+     "summary": "Shredded arm: 2 Fatigue, drops what that hand held.",
+     "source": "Core Rulebook.md line 26823 (Table 8-20, p.258)"
+    },
+    {
+     "prone": true,
+     "fatigue": 2,
+     "arm_useless": "1d10",
+     "summary": "Skin flayed from arm: falls prone, 2 Fatigue, arm useless 1d10 Rounds.",
+     "source": "Core Rulebook.md line 26826 (Table 8-20, p.258)"
+    },
+    {
+     "fatigue": "1d5",
+     "drop_weapon": true,
+     "arm_useless": "fight",
+     "bleeding": true,
+     "summary": "Deep furrow: 1d5 Fatigue, drops item, arm useless until treated, Blood Loss.",
+     "source": "Core Rulebook.md line 26829 (Table 8-20, p.258)"
+    },
+    {
+     "fatigue": 3,
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "arm_useless": "fight",
+       "drop_weapon": true
+      }
+     },
+     "summary": "Hand mangled, 1d5 fingers lost, 3 Fatigue; T test or lose the hand.",
+     "source": "Core Rulebook.md line 26833 (Table 8-20, p.258)"
+    },
+    {
+     "fatigue": "1d5",
+     "arm_useless": "fight",
+     "drop_weapon": true,
+     "bleeding": true,
+     "summary": "Arm ruined and broken, 1d5 Fatigue, Blood Loss.",
+     "source": "Core Rulebook.md line 26837 (Table 8-20, p.258)"
+    },
+    {
+     "arm_useless": "fight",
+     "drop_weapon": true,
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "dies": true
+      }
+     },
+     "stunned": "1d10",
+     "bleeding": true,
+     "fatigue": "1d10",
+     "summary": "Arm torn off: T test or die of shock; else Stunned 1d10, Blood Loss, 1d10 Fatigue.",
+     "source": "Core Rulebook.md line 26841 (Table 8-20, p.258)"
+    },
+    {
+     "dies": true,
+     "summary": "Slices through arm into torso, killing the target instantly.",
+     "source": "Core Rulebook.md line 26845 (Table 8-20, p.258)"
+    },
+    {
+     "dies": true,
+     "summary": "Dies as level 9; spasming fingers may fire the held ranged weapon.",
+     "source": "Core Rulebook.md line 26848 (Table 8-20, p.258)"
+    }
+   ],
+   "body": [
+    {
+     "unarmoured": {
+      "fatigue": 1
+     },
+     "summary": "Painful laceration: 1 Fatigue if unarmoured, otherwise nothing.",
+     "source": "Core Rulebook.md line 26856 (Table 8-21, p.258)"
+    },
+    {
+     "fatigue": 1,
+     "armour_loss": 1,
+     "unarmoured": {
+      "stunned": 1
+     },
+     "summary": "Armour reduced by 1 AP, 1 Fatigue; Stunned 1 Round if unarmoured.",
+     "source": "Core Rulebook.md line 26859 (Table 8-21, p.258)"
+    },
+    {
+     "stunned": 1,
+     "fatigue": 2,
+     "summary": "Large patch of skin ripped off: Stunned 1 Round, 2 Fatigue.",
+     "source": "Core Rulebook.md line 26862 (Table 8-21, p.258)"
+    },
+    {
+     "fatigue": "1d5",
+     "summary": "Torrent of blood, 1d5 Fatigue; slick ground trips movers on failed Ag test.",
+     "source": "Core Rulebook.md line 26865 (Table 8-21, p.258)"
+    },
+    {
+     "fatigue": "1d5",
+     "summary": "Long torso wound doubles target over: 1d5 Fatigue.",
+     "source": "Core Rulebook.md line 26868 (Table 8-21, p.258)"
+    },
+    {
+     "prone": true,
+     "fatigue": "1d10",
+     "summary": "Sizeable chunk taken out: knocked Prone, 1d10 Fatigue.",
+     "source": "Core Rulebook.md line 26871 (Table 8-21, p.258)"
+    },
+    {
+     "fatigue": "1d5",
+     "bleeding": true,
+     "wound_chance": {
+      "percent": 20,
+      "damage": "1d10",
+      "dice": 2
+     },
+     "summary": "Abdomen cut open: 1d5 Fatigue, Blood Loss; hold guts with one arm or risk 2d10.",
+     "source": "Core Rulebook.md line 26874 (Table 8-21, p.258)"
+    },
+    {
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "dies": true
+      }
+     },
+     "characteristic_damage": {
+      "t": "1d10"
+     },
+     "fatigue": "1d10",
+     "bleeding": true,
+     "summary": "Chest skin torn away: T test or die; else lose 1d10 T, 1d10 Fatigue, Blood Loss.",
+     "source": "Core Rulebook.md line 26879 (Table 8-21, p.258)"
+    },
+    {
+     "dies": true,
+     "summary": "Cleaved gullet to groin; target is dead.",
+     "source": "Core Rulebook.md line 26883 (Table 8-21, p.258)"
+    },
+    {
+     "dies": true,
+     "summary": "Dies as level 9; gore around corpse trips anyone moving within 4 m.",
+     "source": "Core Rulebook.md line 26886 (Table 8-21, p.258)"
+    }
+   ],
+   "head": [
+    {
+     "unarmoured": {
+      "fatigue": 1
+     },
+     "summary": "Skin torn from face: 1 Fatigue unless helmeted.",
+     "source": "Core Rulebook.md line 26898 (Table 8-22, p.259)"
+    },
+    {
+     "test_penalty": {
+      "value": -10,
+      "rounds": "1d10",
+      "tests": "ws_bs"
+     },
+     "fatigue": 1,
+     "summary": "Scalp sliced, blood in eyes: -10 WS and BS for 1d10 Turns, 1 Fatigue.",
+     "source": "Core Rulebook.md line 26900 (Table 8-22, p.259)"
+    },
+    {
+     "armoured": {
+      "armour_loss": "all"
+     },
+     "unarmoured": {
+      "fatigue": 2
+     },
+     "summary": "Helmet torn away; if bareheaded, loses an ear and 2 Fatigue.",
+     "source": "Core Rulebook.md line 26904 (Table 8-22, p.259)"
+    },
+    {
+     "fatigue": "1d5",
+     "stunned": 1,
+     "summary": "Eye scooped out: 1d5 Fatigue, Stunned 1 Round.",
+     "source": "Core Rulebook.md line 26907 (Table 8-22, p.259)"
+    },
+    {
+     "stunned": "1d5",
+     "fatigue": "1d5",
+     "armour_loss": "all",
+     "summary": "Face opened up: Stunned 1d5 Rounds, 1d5 Fatigue, helmet knocked off.",
+     "source": "Core Rulebook.md line 26910 (Table 8-22, p.259)"
+    },
+    {
+     "bleeding": true,
+     "fatigue": "1d5",
+     "summary": "Facial feature ripped off (eye/nose/ear by 1d10), Blood Loss, 1d5 Fatigue.",
+     "source": "Core Rulebook.md line 26913 (Table 8-22, p.259)"
+    },
+    {
+     "blinded": "fight",
+     "bleeding": true,
+     "fatigue": "1d10",
+     "summary": "Most of face removed: permanently blind, Fel becomes 1d10, Blood Loss, 1d10 Fatigue.",
+     "source": "Core Rulebook.md line 26918 (Table 8-22, p.259)"
+    },
+    {
+     "dies": true,
+     "summary": "Blow slices into the head; dead before hitting the ground.",
+     "source": "Core Rulebook.md line 26922 (Table 8-22, p.259)"
+    },
+    {
+     "dies": true,
+     "summary": "Head cut off and flies 2d10 m; instantly slain.",
+     "source": "Core Rulebook.md line 26925 (Table 8-22, p.259)"
+    },
+    {
+     "dies": true,
+     "summary": "Dies as level 9; neck gushes blood, nearby foes may take -10 WS/BS for 1 Round.",
+     "source": "Core Rulebook.md line 26928 (Table 8-22, p.259)"
+    }
+   ],
+   "leg": [
+    {
+     "fatigue": 1,
+     "summary": "Leg jerked painfully backwards: 1 Fatigue.",
+     "source": "Core Rulebook.md line 26936 (Table 8-23, p.259)"
+    },
+    {
+     "test": {
+      "stat": "ag",
+      "modifier": 0,
+      "fail": {
+       "prone": true
+      }
+     },
+     "fatigue": 1,
+     "summary": "Kneecap split: Ag test or fall prone; 1 Fatigue regardless.",
+     "source": "Core Rulebook.md line 26938 (Table 8-23, p.259)"
+    },
+    {
+     "fatigue": 1,
+     "bleeding": true,
+     "summary": "Length of flesh ripped from leg: 1 Fatigue, Blood Loss.",
+     "source": "Core Rulebook.md line 26941 (Table 8-23, p.259)"
+    },
+    {
+     "fatigue": 2,
+     "speed_half": "fight",
+     "summary": "Kneecap ripped free: half speed until treated, 2 Fatigue.",
+     "source": "Core Rulebook.md line 26944 (Table 8-23, p.259)"
+    },
+    {
+     "fatigue": "1d5",
+     "speed_half": "fight",
+     "summary": "Leg opened to the bone: 1d5 Fatigue, movement halved for 1d10 hours.",
+     "source": "Core Rulebook.md line 26947 (Table 8-23, p.259)"
+    },
+    {
+     "fatigue": "1d5",
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "leg_useless": "fight"
+      },
+      "pass": {
+       "speed_half": "fight"
+      }
+     },
+     "summary": "End of foot sliced off: T test or lose the foot; else half move; 1d5 Fatigue.",
+     "source": "Core Rulebook.md line 26950 (Table 8-23, p.259)"
+    },
+    {
+     "leg_useless": "fight",
+     "bleeding": true,
+     "fatigue": "1d10",
+     "summary": "Leg broken, counts as one leg until repaired, Blood Loss, 1d10 Fatigue.",
+     "source": "Core Rulebook.md line 26954 (Table 8-23, p.259)"
+    },
+    {
+     "leg_useless": "fight",
+     "test": {
+      "stat": "t",
+      "modifier": 0,
+      "fail": {
+       "dies": true
+      }
+     },
+     "stunned": "1d10",
+     "fatigue": "1d10",
+     "bleeding": true,
+     "summary": "Leg lopped off: T test or die of shock; else Stunned 1d10, 1d10 Fatigue, Blood Loss.",
+     "source": "Core Rulebook.md line 26958 (Table 8-23, p.259)"
+    },
+    {
+     "dies": true,
+     "summary": "Leg chopped off at the hip; target falls and dies moments later.",
+     "source": "Core Rulebook.md line 26962 (Table 8-23, p.259)"
+    },
+    {
+     "dies": true,
+     "summary": "Dies as level 9; blood tide trips runners/chargers within 6 m.",
+     "source": "Core Rulebook.md line 26965 (Table 8-23, p.259)"
+    }
+   ]
+  }
+ }
+}

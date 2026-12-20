@@ -1315,6 +1315,8 @@ fn like<'a>(m: &'a Map<String, Value>, template: &[&str]) -> Vec<&'a String> {
 
 const READY: [&str; 4] = ["against", "when", "action", "within"];
 const SPELL: [&str; 5] = ["actor", "spell", "roll", "cl", "sr"];
+const DOT: [&str; 4] = ["actor", "dot", "source", "left"];
+const FORCED: [&str; 3] = ["actor", "target", "origin"];
 const DEFENSE: [&str; 4] = ["dodge", "parry", "prior_parries", "dodge_basis"];
 const ZONE: [&str; 13] =
     ["min", "max", "tags", "start", "end", "radius", "owner", "effects", "pulse", "enter", "drift", "away", "seek"];
@@ -1539,12 +1541,111 @@ fn window(time: Option<&Value>) -> String {
         Some("before") => "reaction to an attack roll",
         Some("miss") => "reaction to a miss",
         Some("hurt") => "reaction to being hurt",
+        Some("hit") => "after a hit",
+        Some("parried") => "after a Parry",
         Some("opponent_end") => "at the opponent's turn end",
         Some("save") => "on a save",
         Some("targeted") => "when targeted",
         _ => return py_str(time.unwrap_or(&Value::Null)),
     };
     known.to_string()
+}
+
+/// combat_log.lasting.
+fn lasting(rounds: Option<&Value>) -> String {
+    let rounds = rounds.unwrap_or(&Value::Null);
+    if rounds == "fight" {
+        return "for the fight".to_string();
+    }
+    let plural = if whole(rounds) == Some(1) { "" } else { "s" };
+    format!("for {} round{plural}", py_str(rounds))
+}
+
+/// combat_log.critical_text: abilities 40K CRITICAL DAMAGE events, or None.
+fn critical_text(ids: &[String], e: &Value) -> Option<String> {
+    let m = e.as_object()?;
+    let has = |k: &str| m.contains_key(k);
+    let get = |k: &str| m.get(k);
+    let who = if has("actor") { name(ids, get("actor")) } else { "None".to_string() };
+    if has("critical_damage") {
+        return Some(format!("{} takes Critical Damage {} ({}, {}): {}", name(ids, get("target")),
+                            text(e, "critical_damage"), text(e, "damage_type"), text(e, "location"),
+                            text(e, "critical_effect")));
+    }
+    if has("critical_death") {
+        return Some(format!("{who} dies of Critical Damage"));
+    }
+    if has("armour_lost") {
+        return Some(format!("{who} loses {} armour on the {}", text(e, "armour_lost"), text(e, "location")));
+    }
+    if has("critical_stunned") {
+        return Some(format!("{who} is Stunned {}", lasting(get("critical_stunned"))));
+    }
+    if has("knocked_back_m") {
+        return Some(format!("{who} is thrown back {} m", text(e, "knocked_back_m")));
+    }
+    if has("knocked_prone") {
+        return Some(format!("{who} is knocked prone"));
+    }
+    if has("drops_weapon") {
+        return Some(format!("{who} drops its weapon"));
+    }
+    for (key, label) in [("arm_useless", "a useless weapon arm"), ("leg_useless", "a useless leg"),
+                         ("speed_halved", "half speed"), ("blinded", "blinded"),
+                         ("half_actions", "only Half Actions")] {
+        if has(key) {
+            return Some(format!("{who}: {label} {}", lasting(get(key))));
+        }
+    }
+    if has("critical_characteristic") {
+        let raw = get("critical_characteristic").unwrap_or(&Value::Null);
+        let k = match raw.as_str() {
+            Some("ws") => "WS".to_string(),
+            Some("bs") => "BS".to_string(),
+            Some("s") => "S".to_string(),
+            Some("t") => "T".to_string(),
+            Some("ag") => "Ag".to_string(),
+            Some("int") => "Int".to_string(),
+            Some("per") => "Per".to_string(),
+            Some("wp") => "WP".to_string(),
+            Some("fel") => "Fel".to_string(),
+            _ => py_str(raw),
+        };
+        if has("lost") {
+            return Some(format!("{who} loses {} {k}", text(e, "lost")));
+        }
+        if has("halved") {
+            return Some(format!("{who}'s {k} is halved {}", lasting(get("halved"))));
+        }
+        return Some(format!("{who}'s {k} {} {}", signed(&e["changed"]), lasting(get("rounds"))));
+    }
+    if has("test_penalty") {
+        let tests = match get("tests").and_then(Value::as_str) {
+            Some("all") => "all".to_string(),
+            Some("ws_bs") => "WS and BS".to_string(),
+            _ => text(e, "tests"),
+        };
+        return Some(format!("{who} takes {} on {tests} tests {}", signed(&e["test_penalty"]), lasting(get("rounds"))));
+    }
+    if has("fatigue_gained") {
+        return Some(format!("{who} gains {} Fatigue ({} in all)", text(e, "fatigue_gained"), text(e, "fatigue")));
+    }
+    if has("blood_loss") {
+        return Some(format!("{who} suffers Blood Loss (10% chance of death each round)"));
+    }
+    if has("death_check") {
+        let outcome = if truthy(get("dies")) { "dies" } else { "lives" };
+        return Some(format!("{who} {}: d100 {} vs {}: {outcome}", text(e, "death_check"), text(e, "roll"),
+                            text(e, "chance")));
+    }
+    if has("wound_check") {
+        let hurt = if has("damage") { format!(": {} damage", text(e, "damage")) } else { ": nothing".to_string() };
+        return Some(format!("{who} open wound: d100 {} vs {}{hurt}", text(e, "roll"), text(e, "wound_check")));
+    }
+    if get("unconscious") == Some(&json!("fatigue")) {
+        return Some(format!("{who} collapses unconscious ({} levels of Fatigue)", text(e, "fatigue")));
+    }
+    None
 }
 
 /// The short line for one event, or None for bookkeeping events.
@@ -1710,6 +1811,9 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             text(e, "effect"),
             text(e, "value")
         ));
+    }
+    if let Some(critical) = critical_text(ids, e) {
+        return Some(critical);
     }
     if has("pinned_escaped") {
         // combat_log.line: abilities PINNED, free to act normally.
@@ -1890,7 +1994,17 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
         ));
     }
     // kernel_bridge._events_like: a spell resistance record keeps its own key order.
-    let order = if has("spell") && has("roll") { like(m, &SPELL) } else { m.keys().collect() };
+    // abilities.Turn.dot_tick: a damage-over-time tick in the reference's order.
+    let order = if has("spell") && has("roll") {
+        like(m, &SPELL)
+    } else if has("dot") && has("source") {
+        like(m, &DOT)
+    } else if has("origin") && ["critical_knockback", "thunder_push", "telekinetic_knockback"].iter().any(|k| has(k)) {
+        // roster.Turn.displace_ground: actor, target, origin, then the push.
+        like(m, &FORCED)
+    } else {
+        m.keys().collect()
+    };
     let shown: Vec<String> = order
         .into_iter()
         .filter(|k| k.as_str() != "actor")

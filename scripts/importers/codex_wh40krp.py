@@ -247,6 +247,10 @@ WEAPON_HAND = {
 }
 THROWN_RANGE = re.compile(r"^\s*SB\s*[x×]\s*(\d+)\s*$", re.I)
 
+# A damage cell's type letter (Impact, Rending, Energy, Explosive): the
+# Critical Effect table its hits read (abilities 40K CRITICAL DAMAGE). A
+# source naming no type is Impact (DEATHWATCH core p. 250).
+DAMAGE_TYPES = {"I": "impact", "R": "rending", "E": "energy", "X": "explosive"}
 DAMAGE_CELL = re.compile(r"^\s*(\d+)\s*[dD]\s*(\d+)\s*(?:\+\s*(\d+))?\s*([IREX])\s*$")
 
 
@@ -346,7 +350,9 @@ def compile_weapon(name, *, characteristic, book=None, strength_bonus=None):
     if gap:
         raise Unsupported(gap)
     d, b = idioms.damage(dice, faces, bonus)
-    effect = dict(op="profile", accuracy=idioms.attack(int(characteristic)), dice=d, bonus=b)
+    effect = dict(op="profile", accuracy=idioms.attack(int(characteristic)), dice=d, bonus=b,
+                  damage_type=DAMAGE_TYPES[DAMAGE_CELL.match(w["damage"])[4].upper()],
+                  requires_limb="Arm/Weapon Hand")
     if ranged:
         effect.update(ranged=True, max_range=idioms.feet(metres))
     _armour_terms(effect, pen, qualities)
@@ -469,7 +475,7 @@ def creature_card(entry):
                     parry_pct, attack_pct = parry_pct + pct[0], attack_pct + pct[1]
         extra, mode_pct, burst = weapon_terms(w)
         effect = dict(op="profile", accuracy=idioms.attack(stat + attack_pct + mode_pct), dice=d,
-                      bonus=b, **extra)
+                      bonus=b, damage_type=DAMAGE_TYPES.get(w.get("kind") or "I", "impact"), **extra)
         if ranged:
             if w.get("range"):
                 effect.update(ranged=True, max_range=idioms.feet(w["range"]))
@@ -494,6 +500,10 @@ def creature_card(entry):
         elif not ranged and NATURAL_WEAPON.search(w["name"]):
             # A Natural Weapon is immune to Power Field (abilities POWER_FIELD).
             effect["power_category"] = "natural"
+        if not NATURAL_WEAPON.search(w["name"]) and fold(w["name"]) != "unarmed":
+            # A wielded weapon: a lost or useless weapon arm (40K CRITICAL
+            # DAMAGE) leaves only the off hand.
+            effect["requires_limb"] = "Arm/Weapon Hand"
         if "toxic" in qualities:
             effect["toxic"] = dict(per_point=-5, scale=idioms.DAMAGE_SCALE,
                                    value=idioms.damage(1, 10, 0)[0])
@@ -579,7 +589,12 @@ def creature_card(entry):
                  "weapon damage through the 40K idiom table; everything else is listed "
                  "under omitted.",
         "reviewed": False,
-        "hp": idioms.hp(s["wounds"]),
+        # Wounds, plus the ten levels of 40K Critical Damage the creature
+        # fights on through (owner ruling 2026-12-19; abilities 40K
+        # CRITICAL DAMAGE): one level per point of 40K damage past Wounds,
+        # on the doubled damage scale.
+        "hp": idioms.hp(s["wounds"]) + 10 * idioms.DAMAGE_SCALE,
+        "critical_damage": {"levels": 10, "hp_per_level": idioms.DAMAGE_SCALE},
         "ac": idioms.AC,
         "touch": idioms.AC,
         "dr": ap + tb,
@@ -687,7 +702,17 @@ def card_talents(card, entry, ch):
             # Weapon Training: the profiles already roll without the
             # untrained -20 (the block's weapons are its trained ones).
             continue
+        tbook = book
         row = _entry("wh40krp_talent", book, name) if book else None
+        if row is None:
+            # A talent the core book lacks: its own book's row (a supplement).
+            line = next((k for k in LINE_CORE if fold(entry["book"]).startswith(k)), None)
+            same_line = [v for k, v in rules_table().items()
+                         if line and k.startswith(f"wh40krp_talent|{line}") and k.endswith("|" + fold(name))]
+            row = _entry("wh40krp_talent", entry["book"], name) or next(
+                (v for v in same_line if "rule" in v), same_line[0] if same_line else None)
+            if row is not None:
+                tbook = row["label"].split("|")[1]
         if row is not None and "rule" not in row and str(row.get("gap", "")).startswith(NO_FIGHT_EFFECT):
             # The translator table's verdict: nothing it does reaches a fight.
             continue
@@ -704,18 +729,41 @@ def card_talents(card, entry, ch):
                     values = dict(accuracy=e["accuracy"], dice=e["dice"], bonus=e["bonus"],
                                   max_range=e.get("max_range", 0), wsb=bonus_of("ws") or 0,
                                   bsb=bonus_of("bs") or 0)
-                    compiled, _ = compile_entry("wh40krp_talent", name, book,
+                    compiled, _ = compile_entry("wh40krp_talent", name, tbook,
                                                 **{p: values[p] for p in params})
                     e["bonus"] = compiled["effects"][0]["bonus"]
         elif kind == "unarmed attack" and ch.get("ws") is not None and ch.get("s") is not None:
-            rule, _ = compile_entry("wh40krp_talent", name, book,
+            rule, _ = compile_entry("wh40krp_talent", name, tbook,
                                     accuracy=idioms.attack(ch["ws"]), sb=bonus_of("s"))
             card["abilities"]["Unarmed"] = rule
             card["omitted"] = [x for x in card["omitted"] if not x.startswith("Unarmed: core")]
             card["omitted"] += list(row.get("omitted", []))
         elif kind == "disarm":
-            rule, _ = compile_entry("wh40krp_talent", name, book)
+            rule, _ = compile_entry("wh40krp_talent", name, tbook)
             card["abilities"][name] = rule
+        elif kind in ("melee follow-up", "parry counter"):
+            # Owner ruling 2026-12-19 (a): Furious Assault is one free extra
+            # melee attack after a melee hit, Counter Attack one after a
+            # Parry, each once a round. The strike is the creature's first
+            # melee weapon, whole (Pen, qualities, damage type), at the
+            # talent's accuracy change.
+            weapon = next((r["effects"][0] for r in card["abilities"].values()
+                           if r["time"] == "main" and len(r["effects"]) == 1
+                           and r["effects"][0]["op"] == "profile"
+                           and not r["effects"][0].get("ranged")), None)
+            if weapon is None:
+                left.append(talent)
+                continue
+            rule, _ = compile_entry("wh40krp_talent", name, tbook, accuracy=weapon["accuracy"],
+                                    dice=weapon["dice"], bonus=weapon["bonus"])
+            strike = copy.deepcopy(weapon)
+            strike.pop("offsets", None)
+            strike["accuracy"] = rule["effects"][0]["accuracy"]
+            rule = dict(rule, effects=[strike])
+            card["abilities"][name] = rule
+            pool = next(iter(rule["cost"]))
+            card["pools"] = dict(card.get("pools") or {}, **{pool: {"max": 1, "reset": "round"}})
+            card["omitted"] += list(row.get("omitted", []))
         elif row["rule"]["time"] == "initial" and set(params) <= {"kind", "sense", "skill"}:
             choices = [x for x in re.split(r",\s*", choice) if x] if params else [None]
             if params and not choices:
@@ -726,14 +774,14 @@ def card_talents(card, entry, ch):
                 if params:
                     test = RESISTANCE_KIND.get(fold(item), fold(item).replace(" ", "_"))
                     values = {params[0]: test}
-                rule, _ = compile_entry("wh40krp_talent", name, book, **values)
+                rule, _ = compile_entry("wh40krp_talent", name, tbook, **values)
                 card["abilities"][f"{name} ({item})" if item else name] = rule
             card["omitted"] += list(row.get("omitted", []))
         elif row["rule"]["time"] == "initial" and all(p.endswith(("b", "10")) for p in params) \
                 and all(ch.get(p[:-2] if p.endswith("10") else p[:-1]) is not None for p in params):
             # A characteristic's bonus (with its Unnatural trait), or its
             # bare tens digit ("ag10").
-            rule, _ = compile_entry("wh40krp_talent", name, book, **{
+            rule, _ = compile_entry("wh40krp_talent", name, tbook, **{
                 p: ch[p[:-2]] // 10 if p.endswith("10") else bonus_of(p[:-1]) for p in params})
             card["abilities"][name] = rule
             card["omitted"] += list(row.get("omitted", []))
@@ -1230,6 +1278,10 @@ def vehicle_card(entry):
     """(card, actor) for one committed vehicle profile."""
     v = entry["stats"]
     card, actor = creature_card(vehicle_block(entry))
+    # Vehicles roll the Vehicle Critical Hit Chart (DEATHWATCH Rites of
+    # Battle p. 188), not the creature Critical Damage tables.
+    card.pop("critical_damage", None)
+    card["hp"] = idioms.hp(v["si"])
     size = 0 if v.get("flickerfield") else vehicles.SIZE_TO_HIT[v["size"]]
     card["ac"] -= idioms.test_modifier(size)
     card["touch"] = card["ac"]

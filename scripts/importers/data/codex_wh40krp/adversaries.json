@@ -223,7 +223,7 @@
     "Iron Jaw",
     "Leap Up",
     "Lightning Attack",
-    "Lightning Reﬂ exes",
+    "Lightning Reflexes",
     "Preternatural Speed",
     "Psy Rating (6)",
     "Swift Attack"
@@ -563,7 +563,7 @@
     "Iron Jaw",
     "Leap Up",
     "Lightning Attack",
-    "Lightning Reﬂ exes",
+    "Lightning Reflexes",
     "Preternatural Speed",
     "Swift Attack",
     "Two Weapon Wielder (Melee)"
@@ -946,7 +946,7 @@
    "natural_armour": false,
    "enclosed_armour": false,
    "talents": [
-    "Lightning Reﬂ exes"
+    "Lightning Reflexes"
    ]
   }
  },
@@ -1250,7 +1250,7 @@
     "Hard Target",
     "Leap Up",
     "Lightning Attack",
-    "Lightning Reﬂ exes",
+    "Lightning Reflexes",
     "Sidearms",
     "Step Aside",
     "Swift Attack",
@@ -1534,7 +1534,7 @@
     "Hammer Blow",
     "Hard Target",
     "Leap Up",
-    "Lightning Reﬂ exes",
+    "Lightning Reflexes",
     "Pity the Weak",
     "Sure Strike",
     "Swift Attack"
@@ -1753,7 +1753,7 @@
     "Combat Master",
     "Hard Target",
     "Leap Up",
-    "Lightning Reﬂ exes",
+    "Lightning Reflexes",
     "Pity the Weak"
    ]
   }
@@ -1836,7 +1836,7 @@
     "Combat Master",
     "Hard Target",
     "Leap Up",
-    "Lightning Reﬂ exes",
+    "Lightning Reflexes",
     "Pity the Weak",
     "Swift Attack"
    ]
@@ -1915,14 +1915,7 @@
    "talents": [
     "Air of Authority",
     "Demagogue",
-    "Hatred (Chaos Space Marines",
-    "Daemons",
-    "Heretics",
-    "Mutants",
-    "Psykers",
-    "Renegades",
-    "Xenos [All]",
-    "Unshakable Faith (counts as Unshakable Will)"
+    "Hatred (Chaos Space Marines, Daemons, Heretics, Mutants, Psykers, Renegades, Xenos [All], Unshakable Faith (counts as Unshakable Will)"
    ]
   }
  },
@@ -2236,7 +2229,7 @@
     "Hard Target",
     "Leap Up",
     "Lightning Attack",
-    "Lightning Reﬂ exes",
+    "Lightning Reflexes",
     "Swift Attack",
     "Sidearms",
     "Two-Weapon Wielder (Ranged and Melee)"
@@ -2643,7 +2636,7 @@
     "Hard Target",
     "Leap Up",
     "Lightning Attack",
-    "Lightning Reﬂ exes",
+    "Lightning Reflexes",
     "Psy Rating 8",
     "Sidearms",
     "Step Aside",
@@ -2882,7 +2875,7 @@
     "Hard Target",
     "Leap Up",
     "Lightning Attack",
-    "Lightning Reﬂ exes",
+    "Lightning Reflexes",
     "Rapid Reaction",
     "Step Aside",
     "Swift Attack",
@@ -12511,21 +12504,11 @@
    "enclosed_armour": false,
    "talents": [
     "Decadence",
-    "Good Reputation (Enforcers",
-    "Hivers",
-    "Middle Class",
-    "PDF",
-    "Planet (Zweihan’s World),Workers) Nerves of Steel",
+    "Good Reputation (Enforcers, Hivers, Middle Class, PDF, Planet (Zweihan’s World),Workers)",
+    "Nerves of Steel",
     "Two Weapon Wielder (Ballistic)",
-    "Peer (Adeptus Arbites",
-    "Administratum",
-    "Enforcers",
-    "Government",
-    "Hivers",
-    "Middle Class",
-    "Nobility",
-    "PDF",
-    "Planet (Zweihan’s World), Workers) Pistol Training (Bolt, Las, Plasma, SP)",
+    "Peer (Adeptus Arbites, Administratum, Enforcers, Government, Hivers, Middle Class, Nobility, PDF, Planet (Zweihan’s World), Workers)",
+    "Pistol Training (Bolt, Las, Plasma, SP)",
     "Shadowlord",
     "Touched By the Fates (3 Fate Points)",
     "Voice of the Masses",
@@ -22017,7 +22000,8 @@
     "Melee Weapon Training (Primitive)",
     "Pistol Training (SP)",
     "Resistance (Disease, Poisons, Psychic)",
-    "Sorcery (effective Psy Rating 2) Strong Minded",
+    "Sorcery (effective Psy Rating 2)",
+    "Strong Minded",
     "Unshakeable Faith"
    ]
   }
@@ -27389,7 +27373,8 @@
     "Bolter Drill",
     "Die Hard",
     "Fearless",
-    "Hatred (Loyalist Space Marines) Heightened Senses (Sight, Sound, Smell, Touch)",
+    "Hatred (Loyalist Space Marines)",
+    "Heightened Senses (Sight, Sound, Smell, Touch)",
     "Jaded",
     "Quick Draw",
     "Rapid Reload",
@@ -27495,7 +27480,8 @@
     "Crippling Strike",
     "Die Hard",
     "Fearless",
-    "Hatred (Loyalist Space Marines) Heightened Senses (Sight, Sound, Smell, Touch)",
+    "Hatred (Loyalist Space Marines)",
+    "Heightened Senses (Sight, Sound, Smell, Touch)",
     "Jaded",
     "Quick Draw",
     "Rapid Reload",
@@ -27661,7 +27647,8 @@
     "Fearless",
     "Frenzy",
     "Furious Assault",
-    "Hatred (Loyalist Space Marines) Heightened Senses (Sight, Sound, Smell)",
+    "Hatred (Loyalist Space Marines)",
+    "Heightened Senses (Sight, Sound, Smell)",
     "Jaded",
     "Lightning Attack",
     "Quick Draw",
@@ -29563,7 +29550,8 @@
     "Fearless",
     "Frenzy",
     "Furious Assault",
-    "Hatred (Loyalist Space Marines) Heightened Senses (Sight, Sound, Smell)",
+    "Hatred (Loyalist Space Marines)",
+    "Heightened Senses (Sight, Sound, Smell)",
     "Jaded",
     "Lightning Attack",
     "Quick Draw",
@@ -29711,7 +29699,8 @@
    "enclosed_armour": false,
    "talents": [
     "Basic Weapon Training (SP, Primitive)",
-    "Exotic Weapon Training (Kroot Bolt Launcher, Kroot Bow, Kroot Gun, Kroot Hunting Rifle, Kroot Rifle) Furious Assault",
+    "Exotic Weapon Training (Kroot Bolt Launcher, Kroot Bow, Kroot Gun, Kroot Hunting Rifle, Kroot Rifle)",
+    "Furious Assault",
     "Hyperactive Nymune Organ",
     "Kroot Leap",
     "Leap Up",
@@ -29872,7 +29861,8 @@
    "talents": [
     "Basic Weapon Training (SP, Primitive)",
     "Combat Sense",
-    "Exotic Weapon Training (Kroot Rifle, Tau Pulse Weapons) Furious Assault",
+    "Exotic Weapon Training (Kroot Rifle, Tau Pulse Weapons)",
+    "Furious Assault",
     "Hyperactive Nymune Organ",
     "Kroot Leap",
     "Leap Up",
@@ -30620,7 +30610,8 @@
     "Diehard",
     "Fearless",
     "Feedback Screech",
-    "Hatred (Loyalist Space Marines) Heightened Senses (All)",
+    "Hatred (Loyalist Space Marines)",
+    "Heightened Senses (All)",
     "Jaded",
     "Lightning Reflexes",
     "Litany of Hate",
@@ -41246,7 +41237,7 @@
     "Crippling Strike",
     "Deadeye Shot",
     "Die Hard",
-    "Exotic Weapon Proﬁ ciency (Shuriken Catapult, Shuriken Pistol, Shuriken Cannon, Splinter Pistol, Splinter Riﬂ e, Splinter Cannon, Eldar Longriﬂ e, Eldar Lasblaster)"
+    "Exotic Weapon Proficiency (Shuriken Catapult, Shuriken Pistol, Shuriken Cannon, Splinter Pistol, Splinter Rifle, Splinter Cannon, Eldar Longrifle, Eldar Lasblaster)"
    ]
   }
  },
@@ -41344,7 +41335,8 @@
     "Meditation",
     "Melee Weapon Training (Primitive, Universal)",
     "Nerves of Steel",
-    "Peer (Adeptus Mechanicus, Inquisition, Middle Classes, Nobility, Void Born, Workers) Pistol Weapon Training (Universal)",
+    "Peer (Adeptus Mechanicus, Inquisition, Middle Classes, Nobility, Void Born, Workers)",
+    "Pistol Weapon Training (Universal)",
     "Quick Draw",
     "Renowned Warrant",
     "Resistance (Psychic Techniques)",
@@ -41780,11 +41772,11 @@
     "Basic Weapon Training (SP, Primitive)",
     "Combat Sense",
     "Crushing Blow",
-    "Exotic Weapon Training (Kroot Riﬂ e, Krootbow)",
+    "Exotic Weapon Training (Kroot Rifle, Krootbow)",
     "Furious Assault",
     "Kroot Leap",
     "Leap Up",
-    "Lightning Reﬂ exes",
+    "Lightning Reflexes",
     "Melee Weapon Training (Universal)",
     "Resistance (Fear)",
     "Sprint",
@@ -41792,9 +41784,9 @@
     "Touched by the Fates. Kroot Leap: When taking the Charge action",
     "the Kroot can ignore obstacles between him and his target by making a Running Vertical Jump (see page 266 of Rogue Trader). This Talent may only be used if there is room for the Kroot to land next to his target and if there is enough overhead space for KINDREDS AND KROOT EXPLORERS INTO THE STORM introduced the possibility of Kroot as player characters",
     "and this section details more information about the Kroot found in the Koronus Expanse. One option the Kroot players have in INTO THE STORM is to select their Kindred",
-    "or the type of clan they come from. These selections were intended to encompass different types of Kindreds the Kroot character might hail from. The four Kindreds presented here are speciﬁ c examples of some of the Kindreds a Kroot player could come from",
+    "or the type of clan they come from. These selections were intended to encompass different types of Kindreds the Kroot character might hail from. The four Kindreds presented here are specific examples of some of the Kindreds a Kroot player could come from",
     "and this sidebar indicates what Kindreds from INTO THE STORM can be found within their ranks. • Bloodhawk: This Kindred’s ongoing campaign against dangerous races in the Koronus Expanse means Bold Hunters and Headhunters are most likely to originate from it. • Windserpent: This Kindred’s Shapers direct their fellows to pursue the Stryxis",
-    "meaning a Kroot from this Kindred is likely to be a Cunning Hybrid. • Misthound: This Kindred prizes stealth and ﬁ eldcraft",
+    "meaning a Kroot from this Kindred is likely to be a Cunning Hybrid. • Misthound: This Kindred prizes stealth and fieldcraft",
     "and possesses an interest in the warp and creatures touched by it. a Kroot from this Kindred is likely to be a Stalker. • Tuskbreaker: The Tuskbreakers wage war against the Orks",
     "meaning Kroot from this Kindred are commonly Greenskin Hybrids",
     "or Bold Hunters"
@@ -42373,7 +42365,7 @@
     "Bulging Biceps",
     "Crippling Strike",
     "Crushing Blow",
-    "Exotic Weapon Proﬁ ciency (Any Ork weapon)",
+    "Exotic Weapon Proficiency (Any Ork weapon)",
     "Fearless",
     "Furious Assault",
     "Hardy",
@@ -43427,7 +43419,7 @@
     "Hypnotic Gaze",
     "Leap Up",
     "Lightning Attack",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Resistance (Psychic Powers, Cold, Poisons)",
     "Step Aside",
     "Swift Attack"
@@ -43613,12 +43605,12 @@
     "Deadeye Shot",
     "Decadence",
     "Disarm",
-    "Exotic Weapon Proﬁciency (Digi-Melta)",
+    "Exotic Weapon Proficiency (Digi-Melta)",
     "Heightened Senses (Sight)",
     "Into the Jaws of Hell",
     "Iron Discipline",
     "Lightning Attack",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Master & Commander",
     "Master Orator",
     "Melee Weapon Training (Universal)",
@@ -43859,7 +43851,7 @@
     "Hard Target",
     "Leap Up",
     "Lightning Attack",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Resistance (Psychic Powers, Cold, Poisons)",
     "Step Aside",
     "Swift Attack"
@@ -44153,7 +44145,7 @@
     "Gunslinger",
     "Hip Shooting",
     "Independent Targeting",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Marksman",
     "Nerves of Steel",
     "Pistol Weapon Training (Universal)",
@@ -44426,7 +44418,7 @@
     "Bulging Biceps",
     "Combat Master",
     "Crushing Blow",
-    "Exotic Weapon Proﬁciency (Ork)",
+    "Exotic Weapon Proficiency (Ork)",
     "Fearless",
     "Furious Assault",
     "Hardy",
@@ -44630,7 +44622,7 @@
     "Iron Jaw",
     "Leap Up",
     "Lightning Attack",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Melee Weapon Training (Universal)",
     "Pistol Weapon Training (Universal)",
     "Nerves of Steel",
@@ -44759,7 +44751,7 @@
    "natural_armour": false,
    "enclosed_armour": false,
    "talents": [
-    "Double Team or Lightning Reﬂexes or Step Aside"
+    "Double Team or Lightning Reflexes or Step Aside"
    ]
   }
  },
@@ -45075,7 +45067,7 @@
     "Bulging Biceps",
     "Combat Master",
     "Crushing Blow",
-    "Exotic Weapon Proﬁciency (Ork)",
+    "Exotic Weapon Proficiency (Ork)",
     "Fearless",
     "Furious Assault",
     "Hardy",
@@ -45198,7 +45190,7 @@
     "Hard Target",
     "Leap Up",
     "Lightning Attack",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Melee Weapon Training (Universal)",
     "Pistol Weapon Training (Universal)",
     "Sprint",
@@ -45681,7 +45673,7 @@
     "Die Hard",
     "Fearless",
     "Hard Target",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "True Grit",
     "Sprint",
     "Swift Attack"
@@ -46317,7 +46309,7 @@
    "natural_armour": false,
    "enclosed_armour": false,
    "talents": [
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Psy Rating 6",
     "Swift Attack"
    ]
@@ -47418,7 +47410,7 @@
     "Step Aside",
     "Swift Attack",
     "Two Weapon Wielder",
-    "Wall of Steel. T r a i t s : Unnatural Agility (x2)"
+    "Wall of Steel"
    ]
   }
  },
@@ -47969,7 +47961,7 @@
     "Hardy",
     "Iron Discipline",
     "Iron Jaw",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Master Chirurgeon",
     "True Grit"
    ]
@@ -48093,7 +48085,7 @@
    "talents": [
     "Fearless",
     "Hard Target",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Step Aside"
    ]
   }
@@ -48217,7 +48209,7 @@
     "Hardy",
     "Iron Discipline",
     "Iron Jaw",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Rapid Reload",
     "True Grit"
    ]
@@ -48403,7 +48395,7 @@
     "Hardy",
     "Iron Discipline",
     "Iron Jaw",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "True Grit"
    ]
   }
@@ -48725,7 +48717,7 @@
     "Frenzy",
     "Furious Assault",
     "Lightning Attack",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Step Aside",
     "Swift Attack"
    ]
@@ -48798,7 +48790,7 @@
     "Frenzy",
     "Hard Target",
     "Lightning Attack",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "True Grit",
     "Sprint",
     "Swift Attack"
@@ -50049,7 +50041,8 @@
    "enclosed_armour": false,
    "talents": [
     "Ambidextrous",
-    "Basic Weapons Training (Las) Heightened Senses (Sight)",
+    "Basic Weapons Training (Las)",
+    "Heightened Senses (Sight)",
     "Hard Target",
     "Hatred (Eldar or Rak’gol)",
     "Jaded",
@@ -51245,7 +51238,7 @@
     "Hard Target",
     "Heightened Senses (Hearing, Sight)",
     "Kabalite Weapon Training",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Mighty Shot",
     "Pity the Weak",
     "Sprint"
@@ -51418,7 +51411,7 @@
     "Berserk Charge",
     "Frenzy",
     "Heightened Senses (All)",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Melee Weapon Training (Primitive)",
     "Polyglot",
     "Sprint",
@@ -51800,7 +51793,7 @@
     "Hatred (Dark Eldar)",
     "Heightened Senses (Hearing, Sight)",
     "Jaded",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Melee Weapon Training (Primitive)",
     "Sprint",
     "Touched by the Bloody Hand"
@@ -52024,10 +52017,10 @@
     "Crippling Strike",
     "Dark Soul",
     "Dual Strike",
-    "Exotic Weapon Training (Splinter Pistol, Hydra Gauntlet, Razorﬂail, Wych Knife)",
+    "Exotic Weapon Training (Splinter Pistol, Hydra Gauntlet, Razorflail, Wych Knife)",
     "Hard Target",
     "Heightened Senses (Hearing, Sight)",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Pity the Weak",
     "Precise Blow",
     "Preternatural Speed",
@@ -52221,7 +52214,7 @@
     "Heightened Senses (Hearing, Sight)",
     "Hip Shooting",
     "Kabalite Weapon Training",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Mighty Shot",
     "Pity the Weak",
     "Sprint"
@@ -52685,7 +52678,7 @@
     "Hatred (Dark Eldar)",
     "Heightened Senses (Hearing, Sight)",
     "Jaded",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Melee Weapon Training (Universal)",
     "Resistance (Poison)",
     "Sprint",
@@ -52858,7 +52851,7 @@
     "Exotic Weapon Training (Splinter Pistol, Wych Knife)",
     "Hard Target",
     "Heightened Senses (Hearing, Sight)",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Pity the Weak",
     "Precise Blow",
     "Sprint",
@@ -53358,7 +53351,7 @@
     "Heightened Senses (Hearing, Sight)",
     "Iron Jaw",
     "Jaded",
-    "Lightning Reﬂexes",
+    "Lightning Reflexes",
     "Melee Weapon Training (Primitive)",
     "Pity the Weak",
     "Sprint",
