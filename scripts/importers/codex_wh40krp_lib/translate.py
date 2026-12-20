@@ -2536,7 +2536,15 @@ MANIPULATOR_MECHADENDRITE = _mods("manipulator-mechadendrite", ["test.s"], 20, "
 # Swift Attack printed under Traits (DH core 19519-19521, RT core 13149-13159,
 # DW core 13223-13233): two melee attacks as a Full Action.
 SWIFT_TRAIT = dict(kind="melee profile", profile={"offsets": [0, 0]}, params=[])
+# Regeneration (X): at the start of each turn a Toughness test (+0); a pass
+# removes X damage, 1 when unnumbered (DW core 13875-13879, DH core
+# 41178-41181, RT core 39150-39153, OW core 17275-17279, BC core
+# 21353-21357). 40K damage is doubled on the card (D).
+REGENERATION = dict(rule=dict(time="start", effects=[dict(
+    op="test", stat="t", kind="regeneration", modifier=0,
+    effects=[dict(op="heal", value=f"={{{D}*n}}")])]), params=["n"], kind="regeneration")
 TRANSLATIONS.update({
+    **{("wh40krp_trait", b, "Regeneration"): REGENERATION for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Size"): SIZE for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Dark Sight"): DARK_SIGHT for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "From Beyond"): FROM_BEYOND for b in [DH, RT, DW, OW, BC]},
@@ -2785,27 +2793,27 @@ GAPS.update({
     ("wh40krp_trait", BC, "Multiple Arms"): (
         "needs primitive: extend two_weapon_pairs so that with Two Weapon Wielder (Melee) and Multiple Arms (X) the best melee/natural weapon gives X//2 additional attacks in the Full Action at the two-weapon penalty. Random X ('1d5', '1d10') rolled at card build. Athletics never arises. Verified BC 21095-21105."),
     ("wh40krp_trait", DH, "Multiple Arms"): (
-        "needs primitive: creature_card step setting every melee profile's offsets to at least [0,0], keeping Lightning Attack's [0,0,0]. +10 T taken as printed. Verified DH 41042-41046."),
+        "already applied: creature_card gives the melee profiles two attacks (Deathwatch: one more than Swift or Lightning Attack); the +10 Toughness is in the printed characteristic"),
     ("wh40krp_trait", DW, "Multiple Arms"): (
-        "needs primitive: a creature_card melee-attack count step (codex_wh40krp.py 437 melee_offsets): [0,0] without Swift/Lightning, one more than the talent gives otherwise ([0,0,0] Swift, [0,0,0,0] Lightning), on every melee profile. A fixed natural-profile offsets list would be wrong with Swift/Lightning and miss wielded weapons. +10 T taken as already in printed T (engineering call). Climb/Swim never arises. Verified DW core 13753-13760."),
+        "already applied: creature_card gives the melee profiles two attacks (Deathwatch: one more than Swift or Lightning Attack); the +10 Toughness is in the printed characteristic"),
     ("wh40krp_trait", OW, "Multiple Arms"): (
         "needs primitive: extend two_weapon_pairs (codex_wh40krp.py 798) so that, with Two-Weapon Wielder (Melee) and Multiple Arms (X), the creature's best melee/natural weapon may fill the extra attacks: X//2 additional melee attacks in the Full Action at the two-weapon penalty (-20, -10 with Ambidextrous), even with only one weapon profile. Random X ('1d10') rolled at card build. Athletics +10 never arises. Verified OW 17149-17159."),
     ("wh40krp_trait", RT, "Multiple Arms"): (
-        "needs primitive: creature_card step setting melee offsets to at least [0,0], keeping Lightning's [0,0,0]. +10 T taken as printed. Verified RT 39075-39079."),
+        "already applied: creature_card gives the melee profiles two attacks (Deathwatch: one more than Swift or Lightning Attack); the +10 Toughness is in the printed characteristic"),
     ("wh40krp_trait", DH, "Mutation"): (
         "needs primitive: Tables 12-3 and 12-4 (DH core 41377-41390, Corpulent at 41519-41522) translated as rows, plus a step at card build that applies the result the block names, or a seeded roll on the table, re-rolling duplicates, when the block says 'any one' or gives a percentage chance. Example: Corpulent is +5 Wounds (+25 HP), Unnatural Toughness (x2) (unnatural_multipliers t=2, which raises TB and so DR) and no Run. The Mutation trait carries no numbers of its own, and its effects depend on the existing hp and TB, so no card, initial or profile row can express it."),
     ("wh40krp_trait", RT, "Mutation"): (
         "needs primitive: Table 14-3 (RT core 39329-39350; the Mutant Outcast block at 39683-39715 misprints it as 'table 14-2') as rows, plus a seeded table roll at card build. The Mutant Outcast rolls once and re-rolls results over 50; duplicates are re-rolled. Each result applies its own changes: characteristic changes, +Wounds at +5 HP each, Unnatural Toughness as unnatural_multipliers t (raising DR through TB), and granted traits such as Fear, Flyer or Phase. No single fixed row expresses it."),
     ("wh40krp_trait", BC, "Natural Weapons"): (
-        "needs primitive: (1) No Parry with natural weapons: the converter gate on the Deathwatch row. (2) The Primitive (7) damage die cap (BC 21174-21175; unbuilt, codex_wh40krp.py 493-496). Damage, WS attacks and Power Field immunity are already applied."),
+        "needs primitive: the Primitive (7) damage die cap (each die above 7 counts as 7); creature_card already keeps natural weapons from parrying"),
     ("wh40krp_trait", DH, "Natural Weapons"): (
-        "needs primitive: no Parry with natural weapons, the same converter gate as the Deathwatch row (skip power_category natural when choosing the parrying weapon; a natural-only creature has no Parry). Also: primitive: true on natural profiles printed without it unless the creature has Improved Natural Weapons (shape (c) would carry this part), and flag the named weapon natural. Damage, WS attacks and Power Field immunity are already applied."),
+        "already applied: creature_card does not parry with natural weapons and makes them Primitive unless the block has Improved or Deadly Natural Weapons"),
     ("wh40krp_trait", DW, "Natural Weapons"): (
-        "needs primitive: no Parry with natural weapons. creature_card picks the parrying weapon as the first non-Unwieldy melee profile, natural ones included (codex_wh40krp.py 561-578), and card 'defense' = max(dodge, parry); no card key or param lets card_traits recompute it. The gate must skip power_category natural profiles, so a natural-only creature defends with its Dodge. The 1d10+SB WS attack and 'counts as armed' are the printed profile; Power Field immunity is applied (power_category natural, codex_wh40krp.py 500-502). Also: 'always count as Primitive' (DW 13775) - natural profiles printed without the Primitive quality need primitive: true unless the creature has Improved Natural Weapons (this part alone would fit shape (c) {\"primitive\": true}); flag the weapon named in 'Natural Weapon(s) (X)' as natural when the NATURAL_WEAPON regex misses it. Disarm is an actor-side roster option (disarm_profiles) that 40K cards do not set, so no disarm change is needed today."),
+        "already applied: creature_card does not parry with natural weapons and makes them Primitive unless the block has Improved or Deadly Natural Weapons"),
     ("wh40krp_trait", OW, "Natural Weapons"): (
-        "needs primitive: (1) No Parry with natural weapons: the converter gate on the Deathwatch row. (2) Primitive (7) (OW 17178-17179): each damage die above 7 counts as 7; the engine lacks this die cap (codex_wh40krp.py 493-496 drops Primitive (X) with an omitted note), so natural profiles roll uncapped unless the profile states otherwise. Damage 1d10+SB, WS attacks and Power Field immunity (OW 17175-17177, power_category natural) are already applied. Also flag the named weapon natural."),
+        "needs primitive: the Primitive (7) damage die cap (each die above 7 counts as 7); creature_card already keeps natural weapons from parrying"),
     ("wh40krp_trait", RT, "Natural Weapons"): (
-        "needs primitive: no Parry with natural weapons, the same converter gate as the Deathwatch row. Also primitive: true on natural profiles printed without it unless the creature has Improved Natural Weapons, and the named-weapon natural flag. Damage and Power Field immunity are already applied."),
+        "already applied: creature_card does not parry with natural weapons and makes them Primitive unless the block has Improved or Deadly Natural Weapons"),
     ("wh40krp_trait", DH, "Overwhelming"): (
         "needs primitive: extra melee attacks on distinct targets. With a Standard Attack, the swarm makes floor(current Wounds / 10) extra natural-weapon melee strikes, each against a different foe (none against the first target or each other). Current Wounds = (HP - 20) / 5 on the card. It adds nothing in a one-on-one fight; against several foes the engine needs multi-target melee slots. Source: Dark Heresy - Creatures Anathema 4549-4552."),
     ("wh40krp_trait", DW, "Overwhelming"): (
@@ -2842,16 +2850,6 @@ GAPS.update({
         "already applied: creature_card speed from the printed Movement line, which already includes Quadruped and extra-leg additions."),
     ("wh40krp_trait", RT, "Quadruped"): (
         "already applied: creature_card speed from the printed Movement line, which already includes Quadruped."),
-    ("wh40krp_trait", BC, "Regeneration"): (
-        "needs primitive: 'start' rule, d100 T test +0, heal 2X (X = 1 unnumbered). Verified BC 21353-21357."),
-    ("wh40krp_trait", DH, "Regeneration"): (
-        "needs primitive: 'start' rule, d100 T test +0, heal 2 HP (2X when numbered). Verified DH 41178-41181."),
-    ("wh40krp_trait", DW, "Regeneration"): (
-        "needs primitive: a time 'start' rule {op: test, target: self, stat: t, modifier: 0, kind: 'regeneration', effects: [{op: heal, value: 2X}]}. 'start', op test and op heal exist (abilities.py TIMES 29-49, heal 1513), but card_traits applies only initial rules; roster 'regeneration' (2533-2542) is a flat heal with no Toughness test. Bare spelling X = 1. Verified DW 13875-13879."),
-    ("wh40krp_trait", OW, "Regeneration"): (
-        "needs primitive: 'start' rule, d100 T test +0, heal 2X. Verified OW 17275-17279."),
-    ("wh40krp_trait", RT, "Regeneration"): (
-        "needs primitive: 'start' rule, d100 T test +0, heal 2 (2X numbered). Verified RT 39150-39153."),
     ("wh40krp_trait", RT, "Resistance"): (
         "no combat effect: Resistance (Cold, Heat, Radiation) is the only spelling Rogue Trader creatures print under Traits. Carriers: Ork Freebooter (RT core 40331), Kaptin (Koronus Bestiary 7565), Hostile Acquisitions 23231, Navis Primer 17896/17978/18174. It gives +10 on environmental cold, heat and radiation Toughness tests, which the engine never rolls. The engine's fire rules use Agility and Willpower tests, and 'cold'/'fire' in abilities.py are D&D energy kinds, not tests. Talent-listed Resistance (Poisons, Fear) is already applied by codex_wh40krp.card_talents through RESISTANCE_KIND (lines 670, 776)."),
     ("wh40krp_trait", BC, "Runes of the Blood God"): (
@@ -2873,13 +2871,13 @@ GAPS.update({
     ("wh40krp_trait", DW, "Stampede"): (
         "needs primitive: a forced stampede state on any failed wp test (Deathwatch core 13964-13973, one constant shared with the DH and BC rows): each turn a full-speed straight charge with no chosen actions; the opponent in its path takes the natural-weapon hit (or 1d5+SB Impact, x2); it lasts until the danger is no longer visible or 1d10 minutes, whichever is later. Omitted: spreading to other creatures in sight."),
     ("wh40krp_trait", BC, "Strange Physiology"): (
-        "needs primitive: same as DH/RT/DW. Confirmed no BC definition: grep finds only stat blocks (BC core 52426, Tome of Fate 9954); uses the identical DH/RT/DW text."),
+        "already applied: creature_card gives the card no Critical Damage (it dies at 0 Wounds) and armour without hit locations"),
     ("wh40krp_trait", DH, "Strange Physiology"): (
-        "needs primitive: hp = Wounds x5 without critical_damage, Body-only armour. Verified DH 41227-41230."),
+        "already applied: creature_card gives the card no Critical Damage (it dies at 0 Wounds) and armour without hit locations"),
     ("wh40krp_trait", DW, "Strange Physiology"): (
-        "needs primitive: with this trait creature_card emits hp = idioms.hp(Wounds) with no critical_damage key (dies at Wounds; the trait's own exception to the 2026-12-19 ruling) and Body-only armour (no 40K location table). Card shape (b) can't delete critical_damage or recompute hp (codex_wh40krp.py 590-596). Verified DW 13975-13978."),
+        "already applied: creature_card gives the card no Critical Damage (it dies at 0 Wounds) and armour without hit locations"),
     ("wh40krp_trait", RT, "Strange Physiology"): (
-        "needs primitive: hp = Wounds x5 without critical_damage, Body-only armour."),
+        "already applied: creature_card gives the card no Critical Damage (it dies at 0 Wounds) and armour without hit locations"),
     ("wh40krp_trait", DW, "Strong Minded"): (
         "needs primitive: one shared test kind on every Willpower test a target makes to resist a mind-affecting psychic power. The DW talent table (Core Rulebook 11732-11734) summarises the rule as re-rolling failed WP Tests to resist Psychic Powers. The full Dark Heresy entry (Core Rulebook.pdf.md 19493-19504) limits it to powers that affect the mind: 'Psychic Powers that have a physical effect, such as Telekinesis, are unaffected'. The kind must therefore go only on mind-affecting resistance tests. CORRECTION to the engine reasoning: Fire Bolt's 'psychic_bolt' test (translate.py 1022-1026, 1326) is the caster's own test to hit, not the target's resistance. The real resistance tests in the rows are Inflict Pain's target-side WP test (translate.py 1367-1368, no kind) and the opposed WP of Chaos Mind (translate.py 1056-1059, opposed with no kind; abilities.py 1969-1977 and 6071-6075 allow an opposed 'kind'). Psychic Crush is opposed by Toughness, a physical effect that Strong Minded does not cover. test_reroll.<kind> already works (abilities.py 5657 and 5671 check names [k, kind], and the opposed roll passes o.get('kind')). test_reroll.wp would wrongly also re-roll Fear and Pinning. After the mind-affecting resistance tests carry kind 'psychic_power' (target-side test kind and opposed.kind), the row is an initial mod: test_reroll.psychic_power = 1, until encounter, group 'strong-minded.test_reroll.psychic_power'."),
     ("wh40krp_trait", BC, "Stuff of Nightmares"): (

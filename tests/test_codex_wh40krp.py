@@ -769,6 +769,10 @@ class KernelParity(unittest.TestCase):
                     # waits in its window: the turn is the longsword's, and
                     # the follow-up fires after a hit or a Parry.
                     self.assertTrue(self.turn(report, {"main": "Longsword"})["events"])
+                elif rule["time"] == "start":
+                    # A trait that acts at the start of each turn
+                    # (Regeneration) fires on its own in a plain turn.
+                    self.assertTrue(self.turn(report, {}, hurt=True)["events"])
                 elif rule["time"] == "initial":
                     # A passive talent applies at the start of the fight and
                     # is never fired: both engines take the same plain turn
@@ -844,3 +848,32 @@ class Traits(unittest.TestCase):
         self.assertEqual(c.trait_number("1d5+3"), 6)
         self.assertEqual(c.trait_number("100 meters"), 100)
         self.assertIsNone(c.trait_number("Lurk"))
+
+
+class ConverterTraits(unittest.TestCase):
+    """Traits creature_card applies itself: Natural Weapons, Multiple Arms,
+    Strange Physiology; and Regeneration's start-of-turn test."""
+
+    def card(self, fighter):
+        return c.creature_card(c.blocks()[c.creature_names()[fighter]])[0]
+
+    def test_natural_weapons_neither_parry_nor_escape_primitive(self):
+        squig = self.card("attack-squig-2-40k")
+        natural = [e for r in squig["abilities"].values() for e in r["effects"]
+                   if e.get("power_category") == "natural"]
+        self.assertTrue(natural and all(e.get("primitive") for e in natural))
+        # Only natural melee weapons: the creature defends with its Dodge.
+        self.assertEqual(squig["defense"], squig["dodge"])
+
+    def test_multiple_arms_and_strange_physiology(self):
+        lictor = self.card("lictor-2-40k")
+        # Deathwatch: one more attack than Lightning Attack's three.
+        self.assertEqual(lictor["abilities"]["Scything Talons"]["effects"][0]["offsets"], [0, 0, 0, 0])
+        strange = [n for n in c.creature_names() if n.endswith("-40k")
+                   and "critical_damage" not in self.card(n)]
+        self.assertGreater(len(strange), 20)
+
+    def test_regeneration_heals_on_a_toughness_test(self):
+        rule = self.card("carnifex-40k")["abilities"]["Regeneration (5)"]
+        self.assertEqual(rule["time"], "start")
+        self.assertEqual(rule["effects"][0]["effects"], [{"op": "heal", "value": 10}])
