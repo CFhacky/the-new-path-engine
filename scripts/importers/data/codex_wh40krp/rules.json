@@ -8521,8 +8521,23 @@
   ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Hoverer": {
-  "sha256": "ff20f4b9a45ba91dd1cbd84b1b06dd2a63b43951bf61298e67f38ddda10510b3",
-  "gap": "needs primitive: hover-only flight capped at 2 m (BC core 21061-21065: X replaces the Agility Bonus for Movement). Fly speed = feet(2X) rounded to 5. BC core 53727-53744 prints Movement 6/12/18/36 with Hoverer (6), giving 40 ft, the speed creature_card already sets. It must land unharmed when it stops flying."
+  "sha256": "e739a25b9385f7e94c42180be397e50b6e1bb9ea9774062346d558032b83c8cc",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": "={5*((feet(2*n)+2)//5)}",
+     "until": "encounter",
+     "group": "hoverer.flight"
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "flight"
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Improved Natural Weapons": {
   "sha256": "099faee711fad2a03b191824c7ca45e45c0629664a285ac721c0132c634c57ab",
@@ -8997,8 +9012,23 @@
   "gap": "needs primitive: confirmed at DH Core 18786-18795. Whenever the bearer Charges or Runs, all opponents take -20 BS to hit it with ranged weapons until the start of its next Turn: -4 accuracy, ranged only, against the bearer. The engine has no Run action and no incoming ranged-only modifier (no such stat in MODS; RANGED_VS_BEARER at translate.py 1111). This is the same gap as the talent row at translate.py 2314."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Hoverer": {
-  "sha256": "fb0d3b8089ee444eaa3236a116a1d5bfe6c4d39e460a471d84790b91ab1bea0c",
-  "gap": "needs primitive: hover-only flight capped at 2 m (about 5 ft) (DH core 41029-41032), since the 'flight' mod allows any height. Fly speed = feet(2X) rounded to 5, the same as the printed Movement. A bare 'Hoverer' uses the card's speed. It must land unharmed when it stops flying."
+  "sha256": "e739a25b9385f7e94c42180be397e50b6e1bb9ea9774062346d558032b83c8cc",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": "={5*((feet(2*n)+2)//5)}",
+     "until": "encounter",
+     "group": "hoverer.flight"
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "flight"
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Improved Natural Weapons": {
   "sha256": "bf6a051f474f766e716139bc7287c086d7cfc355eb1db2d69dda7f32c3d1a3c4",
@@ -9484,8 +9514,23 @@
   ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Hoverer": {
-  "sha256": "7a0f78505178b5bdbef37501aca6fdd96edbadefb05876737790d03bf5cf8589",
-  "gap": "needs primitive: hover-only flight capped at 2 m (about 5 ft) above the ground (DW core 13681-13685, 22146-22186). The 'flight' mod (roster.py 1356-1361) has no ceiling, and route(fly=True) (terrain.py 196-205) climbs over obstacle tops. Fly speed = feet(2X) rounded to 5, which equals idioms.speed(2X) and the printed Movement. feet is in the converter's FUNCTIONS (codex_wh40krp.py 1636). terrain.cost already skips rough off the ground. The engine also needs an unharmed landing when it stops flying (check_landing applies a fall). The Python is the flight half, to use only once the cap exists. A bare 'Hoverer' uses the card's speed."
+  "sha256": "e739a25b9385f7e94c42180be397e50b6e1bb9ea9774062346d558032b83c8cc",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": "={5*((feet(2*n)+2)//5)}",
+     "until": "encounter",
+     "group": "hoverer.flight"
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "flight"
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Improved Natural Weapons": {
   "sha256": "f633beaf1c9c362ce3d656d7ce0693ae960e3de6a355b9f813244dcf58426947",
@@ -9963,6 +10008,25 @@
    "Insanity Points (none in a fight)"
   ]
  },
+ "wh40krp_trait|Only War Core Rulebook|Hoverer": {
+  "sha256": "e739a25b9385f7e94c42180be397e50b6e1bb9ea9774062346d558032b83c8cc",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": "={5*((feet(2*n)+2)//5)}",
+     "until": "encounter",
+     "group": "hoverer.flight"
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "flight"
+ },
  "wh40krp_trait|Only War Core Rulebook|Hyperactive Nymune Organ": {
   "sha256": "3d248bc168884acfc31b6893f56b50a136f6877cb33ea2cf60668fd68b7e6df3",
   "gap": "no combat effect: once per Round the creature takes one level of Fatigue for one more Reaction (OW Enemies of the Imperium 9391-9395). The hybrid keeps GURPS active defenses, which already allow a defense against every attack (owner ruling 2026-12-19 (a), translate.py REACTION_ONLY), so neither the extra Reaction nor its Fatigue cost ever comes up."
@@ -10350,8 +10414,23 @@
   "gap": "needs primitive: confirmed at RT Core 12456-12463 (Charge or Run Actions; -20 to BS Tests to hit with a ranged weapon until the start of the Explorer's next Turn), i.e. -4 accuracy on ranged attacks against the bearer. The engine has no Run action and no incoming ranged-only modifier. This is the same gap as translate.py 2317. The Rak'Gol (Koronus Bestiary 9452) carry this talent."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Hoverer": {
-  "sha256": "de9968f58406aa6b02c0fd0452ee63e69e65975ac8785a6b9cecfced45508d28",
-  "gap": "needs primitive: hover-only flight capped at 2 m above the ground (RT core 38923-38926), since the engine 'flight' mod has no ceiling. Fly speed = feet(2X) rounded to 5, matching the printed Movement. It must land unharmed when it stops flying."
+  "sha256": "e739a25b9385f7e94c42180be397e50b6e1bb9ea9774062346d558032b83c8cc",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": "={5*((feet(2*n)+2)//5)}",
+     "until": "encounter",
+     "group": "hoverer.flight"
+    }
+   ]
+  },
+  "params": [
+   "n"
+  ],
+  "kind": "flight"
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Hunting Frenzy": {
   "sha256": "1fb2e2bc05437f96c7ec4cbe539e118735ba9bb360312da6d2055a40eddde96c",

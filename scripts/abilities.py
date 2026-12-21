@@ -3140,6 +3140,8 @@ def validate(report):
                     "toxic_retaliation is {modifier, value}")
         if "crawler" in c:
             require(c["crawler"] is True, "crawler is true")
+        if "hover_ceiling" in c:
+            integer(c["hover_ceiling"], 1, 100)
         if "mob_rule" in c:
             m = c["mob_rule"]
             require(isinstance(m, dict) and set(m) == {"kin", "range_ft", "bonus"}

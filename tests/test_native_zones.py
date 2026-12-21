@@ -140,6 +140,15 @@ class KernelZones(unittest.TestCase):
                 self.assertTrue(all(f == 15.0 for f in feet), feet)
         self.assertGreater(moved, 0)
 
+    def test_a_hoverer_stays_under_its_ceiling(self):
+        # 40K Hoverer: flight only up to 2 metres (7 ft) above the ground.
+        def hovering(state):
+            for sheet in state["sheets"]:
+                sheet["card"]["hover_ceiling"] = 7
+        state = at_evoker(0, hovering)
+        for plan in ({"move": [-15, 0, 10]}, {"path": [[-5, 0, 5], [-15, 0, 10]]}, {"toward": [-15, 0, 10]}):
+            self.refused(state, plan, "a hoverer flies no higher than its ceiling")
+
     def test_occupied_passage(self):
         def occupied(state):
             state["actors"][1]["occupied_half"] = [2.5, 2.5, 2.5]

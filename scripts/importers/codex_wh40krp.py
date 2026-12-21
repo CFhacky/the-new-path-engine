@@ -775,6 +775,10 @@ def creature_card(entry):
             card["armour"] = {"points": card["armour"]["points"]["body"]}
     card_talents(card, entry, ch)
     card_traits(card, entry)
+    if any(t.startswith("hoverer") for t in traits):
+        # Hoverer: flight only up to 2 metres above the ground (DW core
+        # 13681-13685; roster.Turn.under_ceiling).
+        card["hover_ceiling"] = idioms.feet(2)
     fate = touched_by_the_fates(entry)
     if fate:
         card["fate"] = max(card.get("fate", 0), fate)
@@ -1111,6 +1115,9 @@ def card_traits(card, entry):
             n = trait_number(choice) if choice else None
             if n is None and name in TRAIT_DEFAULT:
                 n = TRAIT_DEFAULT[name]
+            if n is None and fold(name) == "hoverer" and entry["stats"].get("move"):
+                # A bare Hoverer moves at its printed Half Move.
+                n = round(entry["stats"]["move"][0])
             if n is None:
                 left.append(f"{trait} (no number)")
                 continue

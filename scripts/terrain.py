@@ -195,8 +195,9 @@ def visible(zones, x, y, optical_range=0):
     return distance <= x.get("sight", math.inf) and clear(zones, a, b, blocked)
 
 
-def route(zones, start, end, waypoints=(), clearance=0.5, fly=False):
-    """Shortest legal polyline on supplied points and padded box corners."""
+def route(zones, start, end, waypoints=(), clearance=0.5, fly=False, ceiling=None):
+    """Shortest legal polyline on supplied points and padded box corners; a
+    flier never climbs above ``ceiling`` (40K Hoverer)."""
     import heapq, itertools
 
     require(clearance > 0, "positive clearance required")
@@ -205,7 +206,9 @@ def route(zones, start, end, waypoints=(), clearance=0.5, fly=False):
         if not set(z["tags"]).intersection({"solid", "barrier", "rough"}):
             continue
         bounds = [(l - clearance, h + clearance) for l, h in zip(z["min"], z["max"])]
-        bounds[2] = sorted(set([start[2], end[2]] + ([z["max"][2] + clearance] if fly else [])))
+        over = z["max"][2] + clearance
+        bounds[2] = sorted(set([start[2], end[2]] + ([over] if fly and (ceiling is None or over <= ceiling)
+                                                     else [])))
         points.extend(list(p) for p in itertools.product(*bounds))
     queue = [(0, 0, [])]
     seen = set()
@@ -224,9 +227,9 @@ def route(zones, start, end, waypoints=(), clearance=0.5, fly=False):
     raise ValueError("no route on supplied graph")
 
 
-def advance(zones, start, end, speed, fly=0):
+def advance(zones, start, end, speed, fly=0, ceiling=None):
     """Return the legal prefix for one movement allowance, including terrain costs."""
-    path = route(zones, start, end, fly=bool(fly))
+    path = route(zones, start, end, fly=bool(fly), ceiling=ceiling)
     remaining = 1.0
     result = []
     for dest in path:
