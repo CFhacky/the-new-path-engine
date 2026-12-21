@@ -134,6 +134,12 @@ Owner ruling 2026-12-19: a 40K creature fights on past 0 Wounds. Card key `criti
 
 40K Daemonic Presence: card key `daemonic_presence` `{range_ft, modifier, tests, enemies}`, each block's own radius (feet; null for the whole fight), penalty and tests (`wp`, `t`), and whether only the creature's enemies or all creatures suffer it. A d100 test of one of those characteristics made within the radius takes the worst such penalty (`abilities.Turn.presence`; event key `daemonic_presence`).
 
+40K Touched by the Fates: `codex_wh40krp.touched_by_the_fates` reads the trait or talent into the card's `fate` (the bracketed number; bare, half the Willpower Bonus rounding up). A Fate Point re-rolls a failed test.
+
+40K Crawler: card key `crawler: true`. Rough ground adds nothing to the creature's movement cost (`terrain.cost` `rough=False`) and does not obstruct its charge.
+
+40K Mob Rule: card key `mob_rule` `{kin, range_ft, bonus}` (`ork` or `gretchin`, 33 ft, +10). A Willpower Test of kind `fear`, `snap_out`, `pinning` or `pinning_escape` gains the bonus for every other present, non-hostile creature of the same kin within range (`abilities.Turn.mob_bonus`; event key `mob_rule`).
+
 40K Bestial: card key `bestial: true`. At the end of any step in which the creature lost hit points, and after it fails a Fear test, it takes a Willpower Test (+0); failed, it flees and is out of the fight (`abilities.Turn.bestial_test`).
 
 40K The Stuff of Nightmares: card key `stuff_of_nightmares: true`. A Critical Damage result applies only when it kills the creature outright, and it is immune to Stun, unless the hit came from a psychic power (`ffg_hit` `psychic`) or a force, holy or sanctified weapon (profile `daemonic_bane`) (`abilities.nightmare_bane`).

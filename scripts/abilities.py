@@ -1112,6 +1112,11 @@ def critical_table():
     return json.loads(path.read_text(encoding="utf8"))["tables"]
 
 
+# MOB_RULE: the Willpower Tests that resist Fear (with Snap Out of It) and
+# Pinning.
+MOB_KINDS = ("fear", "snap_out", "pinning", "pinning_escape")
+
+
 def nightmare_bane(e):
     """STUFF_OF_NIGHTMARES: a psychic power's hit (ffg_hit psychic), or a
     force, holy or sanctified weapon (profile daemonic_bane)."""
@@ -3120,6 +3125,13 @@ def validate(report):
                     "critical_damage needs levels 10, hp_per_level, and HP above the critical line")
         if "bestial" in c:
             require(c["bestial"] is True, "bestial is true")
+        if "crawler" in c:
+            require(c["crawler"] is True, "crawler is true")
+        if "mob_rule" in c:
+            m = c["mob_rule"]
+            require(isinstance(m, dict) and set(m) == {"kin", "range_ft", "bonus"}
+                    and m["kin"] in ("ork", "gretchin") and type(m["range_ft"]) is int
+                    and type(m["bonus"]) is int, "mob_rule is {kin, range_ft, bonus}")
         if "daemonic_presence" in c:
             p = c["daemonic_presence"]
             require(isinstance(p, dict) and set(p) == {"range_ft", "modifier", "tests", "enemies"}
@@ -5711,6 +5723,10 @@ class Turn:
         if aura:
             modifier += aura
             event[prefix + "daemonic_presence"] = aura
+        mob = self.mob_bonus(j, kind)
+        if mob:
+            modifier += mob
+            event[prefix + "mob_rule"] = mob
         if self.translated(j, k):
             passed, degrees = self.translated_test(j, k, modifier, style, event, prefix)
             return passed, degrees, None, None
@@ -6110,6 +6126,20 @@ class Turn:
                 continue
             worst = min(worst, p["modifier"])
         return worst
+
+    def mob_bonus(self, j, kind):
+        """MOB_RULE (OW core 39239-39247; DH, RT and DW the same): +10 on a
+        Willpower Test to resist Fear or Pinning for every other allied Ork
+        (for a Gretchin, every other Gretchin) within 10 m."""
+        spec = self.c[j].get("mob_rule")
+        if not spec or kind not in MOB_KINDS:
+            return 0
+        foes = self.enemies(j)
+        return spec["bonus"] * sum(
+            1 for s, card in enumerate(self.c)
+            if s != j and s not in foes and self.present(s)
+            and (card.get("mob_rule") or {}).get("kin") == spec["kin"]
+            and self.pair_distance(j, s) <= spec["range_ft"])
 
     def bestial_test(self, j, why):
         """BESTIAL (BC core 20775-20782; DH, RT, DW and OW the same): unless

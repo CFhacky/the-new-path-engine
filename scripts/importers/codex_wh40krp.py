@@ -744,6 +744,9 @@ def creature_card(entry):
             card["armour"] = {"points": card["armour"]["points"]["body"]}
     card_talents(card, entry, ch)
     card_traits(card, entry)
+    fate = touched_by_the_fates(entry)
+    if fate:
+        card["fate"] = max(card.get("fate", 0), fate)
     if any(t.startswith("space marine implants") for t in traits) or any(
             fold(t).startswith("and they shall know no fear") for t in s.get("talents") or []):
         # A Battle-Brother: Fear only costs -10 per degree on Willpower Tests
@@ -771,7 +774,26 @@ RESISTANCE_KIND = {"fear": "fear", "poisons": "toxic", "poison": "toxic", "toxin
 # Translator-table verdicts for a talent with nothing to do in a fight.
 NO_FIGHT_EFFECT = ("no combat effect", "no engine effect", "source: no combat rule")
 # Talents the stat-block reader applies itself (statblock.parse flags).
-READ_TALENTS = {"swift attack", "lightning attack"}
+READ_TALENTS = {"swift attack", "lightning attack", "touched by the fates"}
+
+
+def touched_by_the_fates(entry):
+    """Touched by the Fates (X), a trait or a talent: X Fate Points (DW core
+    13991-13996, "(3)" or "(3 Fate Points)"); bare, half the Willpower Bonus
+    rounding up (Dark Heresy: Ascension 21063-21071, Rogue Trader: Hostile
+    Acquisitions 23250-23259). 0 without it. Its Righteous Fury is the
+    campaign's Fury, which every creature already has (fused engine)."""
+    s = entry["stats"]
+    best = 0
+    for t in (s.get("traits") or []) + (s.get("talents") or []):
+        # Some lists run two talents into one item ("Unshakeable Faith.
+        # Touched by the Fates (2 Fate Points)").
+        found = re.search(r"touched by the fates(\s*\(\s*(\d+))?", t, re.I)
+        if not found:
+            continue
+        wp = s["characteristics"].get("wp") or 0
+        best = max(best, int(found[2]) if found[2] else -(-(wp // 10) // 2))
+    return best
 
 
 def card_talents(card, entry, ch):
@@ -781,7 +803,11 @@ def card_talents(card, entry, ch):
     rule (Fearless, Nerves of Steel, Combat Sense...) is an initial ability,
     once per chosen kind, sense or skill. The rest are named in the card's
     omitted list."""
-    talents = entry["stats"].get("talents") or []
+    # A list item that runs several talents together ("Unshakeable Faith.
+    # Touched by the Fates (2 Fate Points), Pure Faith") is split at full
+    # stops and at commas outside brackets.
+    talents = [part.strip() for t in entry["stats"].get("talents") or []
+               for part in re.split(r"\.\s+(?=[A-Z])|,\s*(?![^()]*\))", t) if part.strip()]
     unnatural = entry["stats"].get("unnatural") or {}
     book = next((v for k, v in LINE_CORE.items() if fold(entry["book"]).startswith(k)), None)
 
@@ -1037,6 +1063,9 @@ def card_traits(card, entry):
                 left.append(f"{trait} ({row['gap'].split(':')[0]})")
             continue
         params = {}
+        if "kin" in row.get("params", []):
+            # Mob Rule: Gretchin count Gretchin, Orks count Orks.
+            params["kin"] = "gretchin" if "gretchin" in fold(entry["name"]) else "ork"
         if "presence" in row.get("params", []):
             # Daemonic Presence: each block's own radius and penalty
             # (adversaries.json stats.daemonic_presence, from its footnote).
@@ -1975,7 +2004,7 @@ def instantiate(value, params):
 SAMPLE = dict(pr=3, wp=40, ws=40, bs=40, sb=4, tb=4, wpb=4, wsb=4, bsb=4, accuracy=4,
               dice="2d10", bonus=6, max_range=100, kind="fear", skill="awareness", ag=40, agb=4,
               per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4, sense="sight", ag10=4,
-              n=4, presence=dict(range_ft=66, modifier=-10, tests=["wp"], enemies=False))
+              n=4, presence=dict(range_ft=66, modifier=-10, tests=["wp"], enemies=False), kin="ork")
 
 
 def _validate(rule, pools=()):

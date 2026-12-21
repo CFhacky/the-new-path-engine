@@ -1479,7 +1479,8 @@ class Turn(a.Turn):
         )
         require(
             "entangled" not in self.u[i] and not any("Leg" in limb for limb in self.d[i].crippled)
-            and terrain.clear(self.zones, origin, dest, {"solid", "barrier", "rough", "solid_fog"}),
+            and terrain.clear(self.zones, origin, dest, {"solid", "barrier", "solid_fog"}
+                              | (set() if self.c[i].get("crawler") else {"rough"})),
             "charge path is obstructed",
         )
         for k, person in enumerate(self.people):
@@ -1627,7 +1628,7 @@ class Turn(a.Turn):
             provoked = set(passages)
             checked = set()
             route_distance = sum(
-                terrain.cost(self.zones, a, b)
+                terrain.cost(self.zones, a, b, rough=not self.c[i].get("crawler"))
                 for a, b in zip([origin, *route[:-1]], route)
             )
             order = plan.get("tumble_order", [])
@@ -1662,7 +1663,7 @@ class Turn(a.Turn):
                 if "entangled" in self.u[i]:
                     speed = speed / 2
                 speed = self.fogbound(prev, speed)
-                feet = terrain.cost(self.zones, prev, dest)
+                feet = terrain.cost(self.zones, prev, dest, rough=not self.c[i].get("crawler"))
                 require(speed or not feet, "unavailable movement")
                 budget += feet / (speed or 1)
                 distance += feet
