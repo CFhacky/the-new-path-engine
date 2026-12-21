@@ -146,6 +146,8 @@ Owner ruling 2026-12-19: a 40K creature fights on past 0 Wounds. Card key `criti
 
 40K Power Through Pain: card key `power_through_pain` `{range_ft}` (Perception Bonus in metres). `abilities.Turn.pain_scan` runs after the turn's upkeep and at its end: a holder gains one Pain Token (unit key `pain_tokens`) when, since the last scan, a living creature (not `non_living`: Machine, Daemonic, From Beyond; not a 3.5 undead or construct) other than itself within range was killed, Stunned, took Critical Damage, suffered Blood Loss or failed a Fear or Pinning test. Eight tokens become a Fate Point (a `fate` modifier, group `pain.fate`).
 
+40K Daemon Engine: From Beyond and The Stuff of Nightmares together (immune to Fear, Pinning, stunning, poison, disease and mind control), and its +X Toughness Bonus is `daemonic_toughness`, which Force, Holy and Sanctified weapons and psychic hits ignore; where the printed Total TB holds less than X, the printed part.
+
 40K Crawler: card key `crawler: true`. Rough ground adds nothing to the creature's movement cost (`terrain.cost` `rough=False`) and does not obstruct its charge.
 
 40K Mob Rule: card key `mob_rule` `{kin, range_ft, bonus}` (`ork` or `gretchin`, 33 ft, +10). A Willpower Test of kind `fear`, `snap_out`, `pinning` or `pinning_escape` gains the bonus for every other present, non-hostile creature of the same kin within range (`abilities.Turn.mob_bonus`; event key `mob_rule`).

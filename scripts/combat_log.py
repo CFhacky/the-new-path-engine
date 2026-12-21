@@ -442,6 +442,9 @@ def critical_text(trace, e):
         if not n:
             return f"{who} no longer faces Fear"
         return f"{who} faces Fear {n}: {-10 * n:+d} on Willpower tests while it stands"
+    if e.get("reroll_miss"):
+        # abilities REROLL_MISSES.
+        return f"{who} re-rolls the miss: d20 {e['old_d20']} -> {e['d20']}"
     if "pain_tokens" in e:
         # abilities POWER THROUGH PAIN.
         return f"{who} feeds on the pain: Pain Token {e['pain_tokens']} of 8"

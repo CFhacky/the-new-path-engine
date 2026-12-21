@@ -759,6 +759,16 @@ def creature_card(entry):
             "source": card["source"],
         }
     daemonic = s.get("daemonic_rank", 0)
+    engine = next((int(m[1]) for t in traits if (m := re.fullmatch(r"daemon engine (\d+)", t))), None)
+    if engine and not daemonic_bonus and not daemonic and tb > derived_tb:
+        # Daemon Engine (X) (Black Crusade: Tome of Blood 11778-11784): a
+        # Toughness Bonus of X "which like the Daemonic Trait, can be negated
+        # by force weapons, holy/sanctified weapons, or direct damage
+        # psychic powers"; the printed Total TB already holds it, and where
+        # it holds less, the printed part is what DR and the bane remove.
+        daemonic = min(engine, tb - derived_tb)
+        if daemonic < engine:
+            card["omitted"].append(f"Daemon Engine ({engine}): the printed Total TB holds {daemonic} of it")
     if daemonic_bonus:
         card["daemonic_toughness"] = {"bonus": daemonic_bonus, "source": card["source"]}
     elif daemonic > 0:
@@ -775,7 +785,7 @@ def creature_card(entry):
             card["armour"] = {"points": card["armour"]["points"]["body"]}
     card_talents(card, entry, ch)
     card_traits(card, entry)
-    if any(t.startswith(("machine", "daemonic", "from beyond")) for t in traits):
+    if any(t.startswith(("machine", "daemonic", "from beyond", "daemon engine")) for t in traits):
         # Not a living creature for Power Through Pain (Soul Reaver 9372-9374:
         # "not machines, daemonic, or otherwise non-living").
         card["non_living"] = True
