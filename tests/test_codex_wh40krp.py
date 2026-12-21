@@ -113,7 +113,7 @@ class StatBlock(unittest.TestCase):
         # their Primitive weapons do not double Armour Points.
         other, _ = c.creature_card(dict(entry, book="Black Crusade: Constructed"))
         self.assertNotIn("primitive", other["abilities"]["Knife"]["effects"][0])
-        self.assertIn("Knife: Primitive (X) damage die cap not applied", other["omitted"])
+        self.assertIn("Knife: Primitive without its number in the block", other["omitted"])
         self.assertEqual(card["dodge"], idioms.defense(40))
         self.assertEqual(actor, dict(speed=20))
 
@@ -1034,6 +1034,24 @@ class Fear(unittest.TestCase):
         fear = run_fight(["--python", "termagant-40k", "zoanthrope-40k", "vs", "bloodletter-2-40k",
                           "--seed", "1", "--gap", "300"])
         self.assertIn("Round 1, Termagant: Termagant tests WP (fear): passes unrolled", fear)
+
+    def test_primitive_caps_each_damage_die(self):
+        import fight
+        claw = self.card("daemonette-40k")["abilities"]["Pincer Claw"]["effects"][0]   # Natural Weapons
+        self.assertEqual(claw["die_cap"], 7)
+        barb = self.card("mutant-devotee-40k")["abilities"]["Venamous Barb"]["effects"][0]
+        self.assertEqual(barb["die_cap"], 8)                    # "Primitive [8] Toxic", its own X
+        self.assertNotIn("die_cap", self.card("bloodthirster-40k")["abilities"]["Axe of Khorne"]["effects"][0])
+        seen = []
+        for seed in range(1, 21):
+            state, _ = fight.build(["daemonette-40k"], ["imperial-guardsman-40k"], seed)
+            state.update(order=[0, 1])
+            ref = r.step(copy.deepcopy(state), {"main": "Pincer Claw"})
+            seen += [d for e in ref[1]["events"] if e.get("attacker") == "Daemonette" for d in e.get("dmg_rolls", [])]
+            if NATIVE and seed <= 3:
+                os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
+                self.assertEqual(bridge.default_step(copy.deepcopy(state), {"main": "Pincer Claw"}), ref)
+        self.assertTrue(seen and max(seen) == 7)
 
     def test_multiple_arms_with_two_weapon_wielder(self):
         def pairs(name):

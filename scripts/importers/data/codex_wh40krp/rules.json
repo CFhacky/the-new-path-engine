@@ -8608,8 +8608,8 @@
   "gap": "already applied: with Two-Weapon Wielder (Melee), creature_card.two_weapon_pairs gives the melee Half Action X // 2 more attacks with the best melee weapon at the two-weapon penalty (no second weapon profile needed); without the talent the trait gives no attack, as the book says. The Athletics bonus never arises in a fight."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Natural Weapons": {
-  "sha256": "cb8bd1b1de00764376fbea1c79afe6ba8594256be5b8022b4e06f8e58ed6473d",
-  "gap": "needs primitive: the Primitive (7) damage die cap (each die above 7 counts as 7); creature_card already keeps natural weapons from parrying"
+  "sha256": "5499d7cdf77f0bc220ed8facb4dca492a4023a87eab0f54bee1233326ff62876",
+  "gap": "already applied: creature_card does not parry with natural weapons and gives them Primitive (7), each damage die above 7 counting as 7 (die_cap), unless the block has Deadly or Improved Natural Weapons or the profile prints its own Primitive (X)"
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Phase": {
   "sha256": "832682d7f95de98051f567a549acc252dda98fba94959d3e3cff063530937a1b",
@@ -10138,8 +10138,8 @@
   "gap": "already applied: with Two-Weapon Wielder (Melee), creature_card.two_weapon_pairs gives the melee Half Action X // 2 more attacks with the best melee weapon at the two-weapon penalty (no second weapon profile needed); without the talent the trait gives no attack, as the book says. The Athletics bonus never arises in a fight."
  },
  "wh40krp_trait|Only War Core Rulebook|Natural Weapons": {
-  "sha256": "cb8bd1b1de00764376fbea1c79afe6ba8594256be5b8022b4e06f8e58ed6473d",
-  "gap": "needs primitive: the Primitive (7) damage die cap (each die above 7 counts as 7); creature_card already keeps natural weapons from parrying"
+  "sha256": "5499d7cdf77f0bc220ed8facb4dca492a4023a87eab0f54bee1233326ff62876",
+  "gap": "already applied: creature_card does not parry with natural weapons and gives them Primitive (7), each damage die above 7 counting as 7 (die_cap), unless the block has Deadly or Improved Natural Weapons or the profile prints its own Primitive (X)"
  },
  "wh40krp_trait|Only War Core Rulebook|Phase": {
   "sha256": "a73f13fdab5de49f7f1e657fd0fa3887d4619957489c65a5eb3c837d8f350259",

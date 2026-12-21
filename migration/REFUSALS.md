@@ -657,11 +657,12 @@ abilities.validate_extra_dice checks a profile's extra_dice (EXTRA_DICE, owner r
 
 Scope: **input guard**.
 
-Shapes abilities.py validation rejects before a fight: a profile's proven (1 to 10, only on an ordinary damage roll), its extra_hits record (per and max 0 to 20, both or neither, twin and storm booleans, an ordinary weapon damage roll: abilities EXTRA_HITS, tests/test_40k_vehicles.py), a hit's stun_test record and snare (0 to 10000) (abilities.py validate_effect, tests/test_weapon_qualities.py), and the unit's miss_reroll_used flag the reference writes only as true; the kernel refuses a profile or state the reference never produces.
+Shapes abilities.py validation rejects before a fight: a profile's proven and die_cap (1 to 10, only on an ordinary damage roll), its extra_hits record (per and max 0 to 20, both or neither, twin and storm booleans, an ordinary weapon damage roll: abilities EXTRA_HITS, tests/test_40k_vehicles.py), a hit's stun_test record and snare (0 to 10000) (abilities.py validate_effect, tests/test_weapon_qualities.py), and the unit's miss_reroll_used flag the reference writes only as true; the kernel refuses a profile or state the reference never produces.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `check_effects` | `proven dice on {name}` | 1 | no |
+| `check_effects` | `capped dice on {name}` | 1 | no |
 | `check_effects` | `extra hits on {name}` | 1 | no |
 | `check_effects` | `stun_test on {name}` | 1 | no |
 | `check_effects` | `snare on {name}` | 1 | no |
@@ -1010,9 +1011,9 @@ A card whose deathblow names no ability with a melee profile strike (abilities D
 
 ## Totals
 
-Sites: 352.
+Sites: 353.
 
 - M2 explicit refusal: 16
-- input guard: 318
+- input guard: 319
 - per value: 5
 - reference failure: 13
