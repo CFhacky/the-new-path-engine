@@ -162,10 +162,13 @@ def clear(zones, a, b, blocked):
     return not any(blocked.intersection(z["tags"]) and interval(a, b, z) for z in zones)
 
 
-def cost(zones, a, b):
+def cost(zones, a, b, rough=True):
+    """The feet a->b costs: rough ground adds its overlap, unless the mover
+    ignores it (``rough=False``: 40K Crawler, "not penalised for difficult
+    terrain")."""
     require(clear(zones, a, b, {"solid", "barrier"}), "blocked segment")
     length = math.dist(a, b)
-    if a[2] or b[2]:
+    if a[2] or b[2] or not rough:
         return length
     spans = sorted(t for z in zones if "rough" in z["tags"] and (t := interval(a, b, z)))
     end = extra = 0.0

@@ -1970,11 +1970,14 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
         } else {
             String::new()
         };
-        let aura = if has("daemonic_presence") {
+        let mut aura = if has("daemonic_presence") {
             format!(" (Daemonic Presence {})", text(e, "daemonic_presence"))
         } else {
             String::new()
         };
+        if let Some(mob) = get("mob_rule").and_then(Value::as_i64) {
+            aura.push_str(&format!(" (Mob Rule {mob:+})"));
+        }
         let verdict = if get("result").and_then(Value::as_str) == Some("success") { "succeeds" } else { "fails" };
         return Some(format!("{head} {} vs {}{aura}{reroll}: {verdict}", text(e, "roll"), text(e, "target_number")));
     }

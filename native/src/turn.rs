@@ -304,6 +304,10 @@ const CARD_KEYS: &[&str] = &[
     "bestial",
     // abilities DAEMONIC_PRESENCE.
     "daemonic_presence",
+    // abilities MOB_RULE.
+    "mob_rule",
+    // roster/terrain: 40K Crawler ignores rough ground.
+    "crawler",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -5605,14 +5609,15 @@ impl Turn {
     fn clear(&self, a: &Value, b: &Value, blocked: &[&str]) -> bool {
         !self.zones().into_iter().any(|z| zone_has(z, blocked) && zone_span(a, b, z).is_some())
     }
-    /// terrain.cost: the feet a→b costs (rough ground adds its overlap).
-    fn cost(&self, a: &Value, b: &Value) -> R<f64> {
+    /// terrain.cost: the feet a→b costs (rough ground adds its overlap,
+    /// unless the mover ignores it: 40K Crawler).
+    fn cost(&self, a: &Value, b: &Value, rough: bool) -> R<f64> {
         if !self.clear(a, b, &["solid", "barrier"]) {
             return reject("blocked segment");
         }
         let (pa, pb) = (coords(a).unwrap_or_default(), coords(b).unwrap_or_default());
         let length = dist(pa, pb);
-        if pa[2] != 0.0 || pb[2] != 0.0 {
+        if pa[2] != 0.0 || pb[2] != 0.0 || !rough {
             return Ok(length);
         }
         let mut spans: Vec<(f64, f64)> =
@@ -7133,7 +7138,12 @@ impl Turn {
         });
         if self.s["units"][i]["statuses"].as_array().is_some_and(|s| s.contains(&json!("entangled")))
             || lame || !self.clear(
-            &self.s["actors"][i]["position"], &plan["move"], &["solid", "barrier", "rough", "solid_fog"],
+            &self.s["actors"][i]["position"], &plan["move"],
+            if truthy(&self.sheets[i]["card"]["crawler"]) {
+                &["solid", "barrier", "solid_fog"][..]
+            } else {
+                &["solid", "barrier", "rough", "solid_fog"][..]
+            },
         ) {
             return reject("charge path is obstructed");
         }
@@ -7381,7 +7391,7 @@ impl Turn {
             let mut costs = Vec::new();
             let mut prev = origin.clone();
             for p in &route {
-                costs.push((self.cost(&prev, p)?, false));
+                costs.push((self.cost(&prev, p, !truthy(&self.sheets[i]["card"]["crawler"]))?, false));
                 prev = p.clone();
             }
             let route_distance = pysum(&costs);
@@ -7431,7 +7441,7 @@ impl Turn {
                 let kinds_se = (kinds(&from), kinds(dest));
                 let fly = end[2] != 0.0 || start[2] != 0.0;
                 let speed = self.fogbound(&from, self.travel(i, fly));
-                let feet = self.cost(&from, dest)?;
+                let feet = self.cost(&from, dest, !truthy(&self.sheets[i]["card"]["crawler"]))?;
                 if speed == 0.0 && feet != 0.0 {
                     return reject("unavailable movement");
                 }
@@ -9762,9 +9772,13 @@ impl Turn {
     fn d100_roll(&mut self, j: usize, k: &str, kind: Option<&str>, modifier: i64, style: &str, event: &mut Value,
                  prefix: &str, fail_on: i64) -> R<(bool, i64, Option<i64>)> {
         let aura = self.presence(j, k);
-        let modifier = modifier + aura;
+        let mob = self.mob_bonus(j, kind);
+        let modifier = modifier + aura + mob;
         if aura != 0 {
             event[format!("{prefix}daemonic_presence")] = json!(aura);
+        }
+        if mob != 0 {
+            event[format!("{prefix}mob_rule")] = json!(mob);
         }
         if self.translated(j, k) {
             let (passed, degrees) = self.translated_test(j, k, modifier, style, event, prefix)?;
@@ -10467,6 +10481,26 @@ impl Turn {
             worst = worst.min(p["modifier"].as_i64().unwrap_or(0));
         }
         worst
+    }
+
+    /// abilities.Turn.mob_bonus: 40K Mob Rule, +10 a Fear or Pinning test for
+    /// every other allied creature of j's kin within 10 m.
+    fn mob_bonus(&self, j: usize, kind: Option<&str>) -> i64 {
+        let spec = &self.sheets[j]["card"]["mob_rule"];
+        if !spec.is_object() || !kind.is_some_and(|k| ["fear", "snap_out", "pinning", "pinning_escape"].contains(&k)) {
+            return 0;
+        }
+        let foes = self.enemies(j);
+        let range = spec["range_ft"].as_f64().unwrap_or(0.0);
+        let units = self.s["units"].as_array().map_or(0, Vec::len);
+        let count = (0..units)
+            .filter(|&s| {
+                s != j && !foes.contains(&s) && self.present(s)
+                    && self.sheets[s]["card"]["mob_rule"]["kin"] == spec["kin"]
+                    && self.same_plane(j, s) && self.dist(j, s) <= range
+            })
+            .count() as i64;
+        spec["bonus"].as_i64().unwrap_or(0) * count
     }
 
     /// abilities.Turn.bestial_test: 40K Bestial, a Willpower Test when

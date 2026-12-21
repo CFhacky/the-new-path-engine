@@ -2284,9 +2284,9 @@ BATCH_GAPS = {
     ("wh40krp_talent", DW, "Iron Discipline"): "needs primitive: effects on allies (up to Willpower Bonus followers who can see the holder re-roll failed Willpower Tests against Fear and Pinning)",
     ("wh40krp_talent", OW, "Iron Discipline"): "needs primitive: Only War Comrades and Orders (the holder's Comrade fails a Fear or Pinning Test only on a roll of doubles)",
     ("wh40krp_talent", BC, "Iron Discipline"): "needs primitive: effects on allies (followers who can see the holder re-roll failed Willpower Tests against Fear and Pinning)",
-    ("wh40krp_talent", DW, "Touched by the Fates"): "needs primitive: the parenthesised Fate Point count of the trait Touched by the Fates (X) read into the card (X Fate Points through the existing fate stat). card_talents passes a parenthesised choice only as kind/sense/skill text, never as a number, and traits are not applied at all. Also needed: 40K Righteous Fury for the NPC.",
-    ("wh40krp_talent", OW, "Touched by the Fates"): "needs primitive: the parenthesised Fate Point count of the trait Touched by the Fates (X) read into the card (X Fate Points through the existing fate stat; traits are not applied and parenthesised choices pass only as kind/sense/skill text). Also needed: 40K Righteous Fury for the creature.",
-    ("wh40krp_talent", BC, "Touched by the Fates"): "needs primitive: the parenthesised Fate Point count of the trait Touched by the Fates (X) read into the card (X Fate Points through the existing fate stat; traits are not applied and parenthesised choices pass only as kind/sense/skill text). Also needed: Black Crusade Zealous Hatred for the creature.",
+    ("wh40krp_talent", DW, "Touched by the Fates"): "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature.",
+    ("wh40krp_talent", OW, "Touched by the Fates"): "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature.",
+    ("wh40krp_talent", BC, "Touched by the Fates"): "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature.",
     ("wh40krp_talent", BC, "Crack Shot"): "needs primitive: 40K Critical Damage (+2 Damage, +4 on the engine's x2 scale, added only when a ranged hit causes Critical Damage, i.e. damage past 0 Wounds; owner ruled 2026-12-19 that 40K creatures fight on past 0, but the engine has no Critical Damage primitive yet)",
     ("wh40krp_talent", DH, "Crack Shot"): "needs primitive: 40K Critical Damage (+2 Damage, +4 on the engine's x2 scale, added only when a ranged hit causes Critical Damage)",
     ("wh40krp_talent", RT, "Crack Shot"): "needs primitive: 40K Critical Damage (+2 Damage, +4 on the engine's x2 scale, added only when a ranged hit causes Critical Damage)",
@@ -2397,8 +2397,7 @@ TOUCHED_BY_THE_FATES = dict(
                                            until="encounter",
                                            group="touched-by-the-fates.fate")]),
     params=["wpb"], kind="fate point",
-    omitted=["burning a Fate Point to survive death",
-             "Righteous Fury for the NPC (needs primitive: 40K Righteous Fury)"])
+    omitted=["burning a Fate Point to survive death (it leaves the fight either way)"])
 TRANSLATIONS.update({
     **{("wh40krp_talent", b, "Paranoia"): PARANOIA for b in [RT, OW, BC]},
     ("wh40krp_talent", BC, "Battle Rage"): BATTLE_RAGE_REROLL,
@@ -2590,7 +2589,20 @@ BESTIAL = dict(kind="card", card={"bestial": True}, params=[],
 # Toughness Tests for the Great Unclean One); the numbers are in
 # adversaries.json stats.daemonic_presence (abilities.Turn.presence).
 DAEMONIC_PRESENCE = dict(kind="card", card={"daemonic_presence": "$presence"}, params=["presence"])
+# Mob Rule (OW core 39239-39247; DH, RT and DW the same): +10 on Willpower
+# Tests to resist Fear and Pinning for every other Ork within 10 m (a
+# Gretchin counts Gretchin) (abilities MOB_RULE). The Horde rules have no
+# Hordes in a fight.
+MOB_RULE = dict(kind="card", card={"mob_rule": {"kin": "$kin", "range_ft": 33, "bonus": 10}},
+                params=["kin"])
+# Crawler (DW core 13513-13517; DH, RT, OW and BC the same): half the
+# Agility Bonus as base move (already in the printed Movement) and no penalty
+# for difficult terrain: rough ground costs it nothing extra and does not
+# stop its charge (terrain.cost rough=False, roster charge check).
+CRAWLER = dict(kind="card", card={"crawler": True}, params=[])
 TRANSLATIONS.update({
+    **{("wh40krp_trait", b, "Crawler"): CRAWLER for b in [DH, RT, DW, OW, BC]},
+    **{("wh40krp_trait", b, "Mob Rule"): MOB_RULE for b in [DH, RT, DW, OW]},
     **{("wh40krp_trait", b, "Daemonic Presence"): DAEMONIC_PRESENCE for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Bestial"): BESTIAL for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Stuff of Nightmares"): STUFF_OF_NIGHTMARES for b in [DH, RT, DW, OW, BC]},
@@ -2684,14 +2696,6 @@ GAPS.update({
         "no combat effect: Dark Heresy - Creatures Anathema.md 3987-3990 and 4024-4027 (Skin Taker footnote) give only -30 on Awareness Tests to discover the creature. There is no to-hit penalty and no miss chance once it is found. The engine has no visual hide-or-spot step. roster.py has only an auditory Listen against Move Silently check (roster.py 942-978, sensing.listen_dc), and the pair engine's concealment() reads only concealment mods (abilities.py 4217-4219). So neither 'concealment' nor 'invisible' is a faithful translation. The psychic power Chameleon (translate.py 1226) is a different rule."),
     ("wh40krp_trait", DH, "Collar of Khorne"): (
         "needs primitive: confirmed at Creatures Anathema.md 7895-7900. (1) Psychic Powers used against the Flesh Hound have their Threshold raised by 10. The engine's power_roll threshold is a fixed integer inside the power's own effect (abilities.py 1987-1992, checked at 6102), and nothing on the target can modify it. This needs a defender-side card key, e.g. 'psychic_threshold_vs': 10, added to the threshold of any power_roll aimed at this card. (2) and (3) are no extra damage from a force weapon wielder's Psy Rating, and Daemonic is ignored only after the wielder passes a Difficult (-10) Willpower Test. Both need force weapons, which the engine lacks: codex_wh40krp.py 238 marks 'Special' as the force weapon rule, a gap, and abilities.py has no force-weapon code. The psychic-hit bypass of daemonic_toughness (abilities.py 4018-4021) is for psychic hits, not force weapons, and stays unchanged."),
-    ("wh40krp_trait", BC, "Crawler"): (
-        "needs primitive: rough-terrain immunity (BC core 20846-20851). Needed: a holder mod that makes terrain.cost drop the rough extra and lets the charge check (roster.py 1478) cross 'rough'. The halved move (rounded up) is already in the printed Movement that creature_card (codex_wh40krp.py 582) turns into speed."),
-    ("wh40krp_trait", DH, "Crawler"): (
-        "needs primitive: rough-terrain immunity (DH core 40949-40952). Today terrain.cost adds the rough extra to every ground move, and roster.py 1478 refuses a charge that crosses 'rough'. Needed: a holder mod that removes both. The halved move is already applied, since creature_card (codex_wh40krp.py 582) reads speed from the printed Movement."),
-    ("wh40krp_trait", DW, "Crawler"): (
-        "needs primitive: immunity to rough terrain. The book (DW core 13513-13517) gives half the Agility Bonus as base move and no penalty for difficult terrain. The engine has no mod stat for ignoring rough ground: MODS (abilities.py 349-420) has none, terrain.cost (terrain.py 165-175) always adds the extra cost for 'rough' spans on the ground, and roster.py 1476-1479 refuses any charge whose path crosses a 'rough' zone. Needed: a holder mod such as 'ignore_rough' that makes cost() skip the rough extra and lets the charge-path check ignore 'rough' zones. The halved move is already applied: the printed Movement is already halved, and creature_card (codex_wh40krp.py 582) turns it into speed with idioms.speed."),
-    ("wh40krp_trait", RT, "Crawler"): (
-        "needs primitive: rough-terrain immunity (RT core 38906-38909: half Agility Bonus rounded up, no penalty for difficult terrain). Needed: a holder mod that makes terrain.cost (terrain.py 165-175) drop the rough extra and lets the charge check (roster.py 1478) cross 'rough'. The halved move is already in the printed Movement that creature_card turns into speed."),
     ("wh40krp_trait", DH, "Creature of the Warp"): (
         "no combat effect: the engine never rolls Psychic Phenomena or Perils of the Warp (PHENOMENA gap, translate.py 1100), so the creature already never invokes them. Revisit if Phenomena is built."),
     ("wh40krp_trait", RT, "Creature of the Warp"): (
@@ -2790,14 +2794,6 @@ GAPS.update({
         "no combat effect: . Source: DH core 27197-27240, a Touch-range Extended Action power, Threshold 23. Over several rounds of opposed Willpower tests it reads the target's thoughts and memories. It deals no damage and sets no modifier or condition. The carriers' 'Mind Scan (25)' is the power's Threshold in a Sorcery list, which the parser read as a trait."),
     ("wh40krp_trait", RT, "Mind Scan"): (
         "no combat effect: . Source: RT core 19769-19800, a telepathic technique with range 250 m x Psy Rating. It senses the number, location, relative strength and psyker status of minds in range, and opens Mind Probe at 4 Degrees of Success. It gives nothing to damage, accuracy or defense, and sets no condition in a one-on-one fight. It is a psychic technique the parser read as a trait."),
-    ("wh40krp_trait", DH, "Mob Rule"): (
-        "needs primitive: an ally-count test modifier: +10 on test.fear, test.pinning and test.pinning_escape for each other allied Ork (for Gretchin, each allied Ork) within 10 m (33 ft), recounted when the test is rolled; 0 with no allied Orks. Initial mods are fixed values, so no shape can count allies."),
-    ("wh40krp_trait", DW, "Mob Rule"): (
-        "needs primitive: ally-count modifier: test.fear, test.pinning and test.pinning_escape +10 per other allied Ork within 10 m (33 ft), counted when tested; Horde immunity needs Hordes. 0 when alone."),
-    ("wh40krp_trait", OW, "Mob Rule"): (
-        "needs primitive: ally-count modifier: test.fear, test.pinning and test.pinning_escape +10 per other allied creature of the same kind (Orks for Orks, Gretchin for Gretchin) within 10 m (33 ft), counted when tested; 0 when alone."),
-    ("wh40krp_trait", RT, "Mob Rule"): (
-        "needs primitive: ally-count modifier: test.fear, test.pinning and test.pinning_escape +10 per other allied Ork within 10 m (33 ft), counted when the test is rolled; 0 when the Ork fights alone."),
     ("wh40krp_trait", BC, "Multiple Arms"): (
         "needs primitive: extend two_weapon_pairs so that with Two Weapon Wielder (Melee) and Multiple Arms (X) the best melee/natural weapon gives X//2 additional attacks in the Full Action at the two-weapon penalty. Random X ('1d5', '1d10') rolled at card build. Athletics never arises. Verified BC 21095-21105."),
     ("wh40krp_trait", DH, "Multiple Arms"): (
@@ -2897,15 +2893,15 @@ GAPS.update({
     ("wh40krp_trait", DW, "Synapse Creature"): (
         "needs primitive: effects on allies (the translator's ALLIES constant, translate.py 1107). Deathwatch core 13954-13963: grants Fearless to all OTHER Tyranids in the encounter and suppresses their Instinctive Behaviour; range WPB x 10 m if needed. Nothing applies to the synapse creature itself, so one-on-one it does nothing; in a few-on-few fight each allied Tyranid within WPB x 10 m (x3.28 ft, rounded to 5) would get the existing Fearless row effects (test_pass.fear and test_pass.pinning, until encounter) and lose its Instinctive Behaviour. Correct as proposed."),
     ("wh40krp_trait", BC, "Touched by the Fates"): (
-        "needs primitive: Black Crusade Zealous Hatred (BC core 36248-36262). On a natural 10 on a damage die, when the hit dealt damage past armour and TB, roll 1d5 on the Critical Hit table for type and location, not counted as a Critical Hit. The trait text is at BC core 21426-21430 (checked). The Fate half is ready as card {'fate': '$n'}."),
+        "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."),
     ("wh40krp_trait", DH, "Touched by the Fates"): (
-        "needs primitive: 40K Righteous Fury, which the hybrid Fury in fused_round.py 873-891 is not. The DH core has no entry. Ascension 21063-21071 defines Touched by the Fates as a Talent, with half the Willpower Bonus (rounding up). Printed numbers appear in Ascension blocks such as 21560 and 21736 ('Touched by the Fates (3)') and 22331 ('(4)'), so card {'fate': '$n'} is right when X is printed. A bare 'Touched by the Fates' has no n: card_traits must fall back to the existing TOUCHED_BY_THE_FATES row (translate.py 2395-2401, half(wpb+1)) and not fail on a missing $n. Burning Fate to survive death is the GM's call."),
+        "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."),
     ("wh40krp_trait", DW, "Touched by the Fates"): (
-        "needs primitive: 40K Righteous Fury for the NPC (DW core 13991-13996; the Righteous Fury rule is at 25644-25656): a natural 10 on a damage die, then a confirming attack roll, adds a further damage roll, chained on more 10s. The engine has only the hybrid's own Fury (fused_round.py 873-891: all base dice maxed adds one more base die). It already fires for every card, this trait or not, so it is not 40K Righteous Fury. Burning a Fate Point to survive death is left to the GM. The Fate half is ready: card key 'fate' (abilities.py 3106-3108). Correction: the engine spends 'fate' only to re-roll failed d100 tests (fate_left, d100_roll 5671-5676). Fate recovery fires only when the card has an ability with fate_recovery, which this row does not add."),
+        "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."),
     ("wh40krp_trait", OW, "Touched by the Fates"): (
-        "needs primitive: Only War Righteous Fury (OW core 28156-28172). On a natural 10 on any damage die (a 10 on a d5 counts), when the hit dealt damage past Armour and TB, roll 1d5 on the Critical Hit table for the damage type and location and apply its effects without adding Critical Damage. The effects do not stack. The engine has the tables (abilities.py 1103 critical_table, 5732 forty_k_critical), but nothing triggers this. The Fate half is ready as card {'fate': '$n'} (OW core 17474-17480), which gives d100 re-rolls only."),
+        "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."),
     ("wh40krp_trait", RT, "Touched by the Fates"): (
-        "needs primitive: 40K Righteous Fury (RT core 27521-27533), which is not the hybrid Fury. The RT core has no entry. Hostile Acquisitions 23250-23259 gives half the Willpower Bonus (rounding up). Printed X appears in Edge of the Abyss 9709 and Stars of Inequity 13666/13749/14089/14595/14668. A bare one appears in The Navis Primer 15566 ('Traits: ... Touched by the Fates.'), so card_traits must fall back to TOUCHED_BY_THE_FATES (translate.py 2395, half(wpb+1)) when no number is printed. Burning Fate to survive death is the GM's call."),
+        "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."),
     ("wh40krp_trait", BC, "Toxic"): (
         "needs primitive: a retaliatory toxin. Anyone who deals damage to the holder makes a Toughness test at -10 x X ('plus_one' degrees, kind 'toxic'). On failure it takes 1d10 (2d10 at x2) of the attacking weapon's type, with no armour and no TB. The text sets no melee limit. The 'hurt' window (abilities.py 92, 7023) could carry this as a reaction, but card_traits allows only initial rules, cards and natural profiles. A profile's 'contact' (6933) belongs to the attacker's own strike, not the defender. Needed: a card key such as 'toxic_retaliation': {'per_point_x': -10, 'value': '2d10'}. Bare 'Toxic' means X = 0. This is not the natural-weapon toxin of the other lines."),
     ("wh40krp_trait", DH, "Toxic"): (

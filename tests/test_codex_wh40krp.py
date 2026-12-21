@@ -985,6 +985,25 @@ class Fear(unittest.TestCase):
         far = run_fight(["--python", "bloodletter-2-40k", "imperial-guardsman-40k", "--seed", "2", "--gap", "40"])
         self.assertIn("Imperial Guardsman tests WP (fear) 67 vs 15: fails", far)
 
+    def test_touched_by_the_fates_gives_fate_points(self):
+        self.assertEqual(self.card("bloodthirster-40k")["fate"], 3)
+        self.assertEqual(self.card("vaiuri-m-atua-40k")["fate"], 6)
+        # Run into another talent: "Unshakeable Faith. Touched by the Fates
+        # (2 Fate Points), Pure Faith, ...".
+        card = self.card("legatine-sister-vespasia-40k")
+        self.assertEqual(card["fate"], 2)
+        self.assertFalse([o for o in card["omitted"] if "Touched" in o])
+        log = run_fight(["--python", "legatine-sister-vespasia-40k", "vs", "bloodletter-2-40k", "--seed", "5"])
+        self.assertIn("(re-rolled 38, fate): succeeds", log)
+
+    def test_mob_rule_counts_the_mob(self):
+        self.assertEqual(self.card("ork-boy-2-40k")["mob_rule"], dict(kin="ork", range_ft=33, bonus=10))
+        self.assertEqual(self.card("gretchin-40k")["mob_rule"]["kin"], "gretchin")
+        log = run_fight(["--python", "ork-boy-2-40k", "ork-boy-2-40k", "ork-boy-2-40k", "vs", "lictor-2-40k",
+                         "--seed", "1", "--gap", "30"])
+        self.assertIn("Ork Boy 3 tests WP (fear) 38 vs 25 (Mob Rule +20): fails", log)
+        self.assertIn("Ork Boy 2 tests WP (fear) 80 vs 15 (Mob Rule +10): fails", log)
+
     def test_shock_rows_follow_the_book(self):
         import abilities
         rows = {r["min"]: r for r in abilities.shock_table()}

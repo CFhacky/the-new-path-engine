@@ -122,6 +122,24 @@ class KernelZones(unittest.TestCase):
         self.refused(at_evoker(0, wall), {"move": [-15, 0, 0]}, "blocked segment")
         self.refused(at_evoker(0, wall), {"path": [[-5, 0, 0], [-15, 0, 0]]}, "blocked segment")
 
+    def test_a_crawler_ignores_rough_ground(self):
+        # 40K Crawler: "not penalised for difficult terrain" (DW core
+        # 13513-13517): the same 15 ft through 5 ft of rough costs 15.
+        rough = zoned(box([-10, -1, -1], [-5, 1, 1], "rough"))
+
+        def crawling(state):
+            rough(state)
+            for sheet in state["sheets"]:
+                sheet["card"]["crawler"] = True
+        moved = 0
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                logs = self.parity(opening(seed, crawling), [{"main": "pass"}, {"move": [-15, 0, 0]}, {}] + [{}, {}])
+                feet = [e["feet"] for e in self.events(logs) if "feet" in e and "move" in e]
+                moved += bool(feet)
+                self.assertTrue(all(f == 15.0 for f in feet), feet)
+        self.assertGreater(moved, 0)
+
     def test_occupied_passage(self):
         def occupied(state):
             state["actors"][1]["occupied_half"] = [2.5, 2.5, 2.5]
