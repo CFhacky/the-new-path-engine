@@ -425,10 +425,12 @@ def critical_text(trace, e):
             return f"{who}'s {k} is halved {lasting(e['halved'])}"
         return f"{who}'s {k} {e['changed']:+d} {lasting(e['rounds'])}"
     if "test_penalty" in e:
-        tests = {"all": "all", "ws_bs": "WS and BS"}.get(e["tests"], e["tests"])
+        tests = {"all": "all", "ws_bs": "WS and BS", "bs": "BS"}.get(e["tests"], e["tests"])
         return f"{who} takes {e['test_penalty']:+d} on {tests} tests {lasting(e['rounds'])}"
     if "fatigue_gained" in e:
         return f"{who} gains {e['fatigue_gained']} Fatigue ({e['fatigue']} in all)"
+    if "khorne_ignores" in e:
+        return f"{who} ignores {e['khorne_ignores']} (Blood for the Blood God)"
     if "blood_loss" in e:
         return f"{who} suffers Blood Loss (10% chance of death each round)"
     if "death_check" in e:

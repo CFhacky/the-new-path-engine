@@ -2656,7 +2656,20 @@ MECHANICUS_IMPLANTS = dict(kind="test modifier", rule={"time": "initial", "effec
     {"op": "mod", "stat": "test.gas", "value": 20, "until": "encounter",
      "group": "mechanicus-implants.test.gas"}]}, params=[],
     omitted=["the electoo inductors, cranial circuitry, autosanguine and other implants (no fight rule)"])
+# Blood for the Blood God: "gore" (Black Crusade core 52041-52044; Dark
+# Heresy: Creatures Anathema 7891-7894, 7970-7973): no penalties from gore and
+# blood, so Blood Loss and the rending head blood-in-the-eyes penalty skip the
+# holder. "damage" (Rogue Trader: The Koronus Bestiary 12965-12968): "Blood
+# Loss, falling down due to damage, or penalties to Weapon Skill Tests do not
+# apply", so also critical knock-downs, WS halving and the WS half of a WS/BS
+# penalty, and a useless arm's -20 (abilities BLOOD FOR THE BLOOD GOD).
+# Stunning, Fatigue, lost limbs and death still apply.
+BLOOD_GOD_GORE = dict(kind="card", card={"blood_for_the_blood_god": "gore"}, params=[])
+BLOOD_GOD_DAMAGE = dict(kind="card", card={"blood_for_the_blood_god": "damage"}, params=[])
 TRANSLATIONS.update({
+    ("wh40krp_trait", BC, "Blood for the Blood God"): BLOOD_GOD_GORE,
+    ("wh40krp_trait", DH, "Blood for the Blood God"): BLOOD_GOD_GORE,
+    ("wh40krp_trait", RT, "Blood for the Blood God"): BLOOD_GOD_DAMAGE,
     **{("wh40krp_trait", b, "Mechanicus Implants"): MECHANICUS_IMPLANTS for b in [DH, RT, DW, BC]},
     ("wh40krp_trait", BC, "Daemon Engine"): DAEMON_ENGINE,
     ("wh40krp_trait", RT, "Power Through Pain"): POWER_THROUGH_PAIN,
@@ -2741,12 +2754,6 @@ GAPS.update({
         "needs primitive: DW core 13486-13490 confirmed (header lost in OCR). Register 'blinded' in MODS; existing effects match (abilities.py 4364, 6217); add -30 to Parry (defense -3)."),
     ("wh40krp_trait", RT, "Blind"): (
         "needs primitive: RT core 38888-38892 confirmed. Register 'blinded' in MODS for an encounter-long grant; existing no-ranged and -30 melee already match; add -30 to Parry (defense -3)."),
-    ("wh40krp_trait", BC, "Blood for the Blood God"): (
-        "needs primitive: BC core 52041-52044 confirmed (Bloodletter; 52567-52570 Juggernaut): no penalties from gore and blood; critical effects involving gore and blood do not apply. Needed: a card flag that makes forty_k_critical skip, on the holder, 'bleeding' (abilities.py 5892, death roll at 5992) and the 'blood in eyes' test_penalty (rending head row 2: -10 WS/BS for 1d10 turns, handled at abilities.py 5883-5890); the rest of each row (Fatigue, Stunned, limbs, death) still applies. The engine has no modifier or immunity tag for this. Note: the slick-blood Agility tests in the critical tables (rending body summaries) fall on other movers and are summary text only, so they need nothing in a one-on-one fight."),
-    ("wh40krp_trait", DH, "Blood for the Blood God"): (
-        "needs primitive: Creatures Anathema 7891-7894 (Flesh Hound) confirmed, same gore-and-blood text as Black Crusade. Same card flag: forty_k_critical skips 'bleeding' / Blood Loss (abilities.py 5892, 5992) and the blood-in-eyes test_penalty (rending head 2) on the holder; the rest of each row applies."),
-    ("wh40krp_trait", RT, "Blood for the Blood God"): (
-        "needs primitive: Koronus Bestiary 12965-12968 confirmed (not in RT core): no penalties from physical damage; Blood Loss, falling down due to damage and Weapon Skill penalties do not apply. Needed: a card flag (its own value, wider than the gore-and-blood wording) making forty_k_critical ignore on the holder 'bleeding' (abilities.py 5892), 'prone' (5828-5830), WS parts of 'test_penalty' (5883-5890) and the 'arm_useless' -20 WS (abilities.py 6220-6223). Stunned, Fatigue, lost limbs and death still apply."),
     ("wh40krp_trait", BC, "Burrower"): (
         "no combat effect: BC core 20835-20845 confirmed: movement through soil/rock/sand at speed X, tunnel usable by one size smaller, 50% collapse per round. No attack, defence or damage; no 'burrow' anywhere in abilities.py, roster.py, terrain.py or FIGHT_ENGINE_REFERENCE.md, and the fight has no diggable ground."),
     ("wh40krp_trait", DH, "Burrower"): (
