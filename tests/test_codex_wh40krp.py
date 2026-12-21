@@ -1038,6 +1038,35 @@ class Fear(unittest.TestCase):
                           "--seed", "1", "--gap", "300"])
         self.assertIn("Round 1, Termagant: Termagant tests WP (fear): passes unrolled", fear)
 
+    def test_blind_costs_weapon_skill_and_parry(self):
+        import fight
+        state, _ = fight.build(["space-marine-40k"], ["tyrant-guard-40k"], 1)
+        self.assertIn("Blind", self.card("tyrant-guard-40k")["abilities"])
+        seeing = copy.deepcopy(state)
+        seeing["units"][1]["mods"] = [m for m in seeing["units"][1]["mods"] if m["stat"] != "blinded"]
+        notes, to_hit = [], []
+        for s in (state, seeing):
+            s = copy.deepcopy(s)
+            s.update(order=[0, 1])
+            ref = r.step(copy.deepcopy(s), {"main": "Astartes Combat Knife"})
+            notes += [e["defense_note"] for e in ref[1]["events"] if "defense_note" in e]
+            if NATIVE:
+                os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
+                self.assertEqual(bridge.default_step(copy.deepcopy(s), {"main": "Astartes Combat Knife"}), ref)
+            s.update(order=[1, 0])
+            ref = r.step(copy.deepcopy(s), {})
+            to_hit += [e["to_hit_mod"] for e in ref[1]["events"] if e.get("attacker") == "Tyrant Guard"][:1]
+            if NATIVE:
+                self.assertEqual(bridge.default_step(copy.deepcopy(s), {}), ref)
+        # Parry 10 less 3 ties the Dodge of 7; -30 Weapon Skill is -6 to hit.
+        self.assertEqual(notes, ["Dodge 7 (2+3+2) vs target 7 -> DEFENDED",
+                                 "Parry 7 (2+3+2) vs target 10 -> DEFENDED"])
+        self.assertEqual(to_hit, [10, 16])
+        for name in ("voltrasse-40k", "beast-of-solomon-40k"):     # their own rules cancel it
+            card = self.card(name)
+            self.assertNotIn("Blind", card["abilities"])
+            self.assertTrue([o for o in card["omitted"] if "cancels the Blind penalties" in o])
+
     def test_armoury_primitive_caps_each_damage_die(self):
         from scripts.importers import translated
         rule, _ = c.compile_weapon("Crossbow", characteristic=40, book="Only War — Core Rulebook")
