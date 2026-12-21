@@ -442,6 +442,13 @@ def critical_text(trace, e):
         if not n:
             return f"{who} no longer faces Fear"
         return f"{who} faces Fear {n}: {-10 * n:+d} on Willpower tests while it stands"
+    if e.get("instinct"):
+        # abilities INSTINCTIVE BEHAVIOUR.
+        if e.get("synapse"):
+            return f"{who} is under Synapse control again"
+        if e.get("flees"):
+            return f"{who} flees for shelter (Instinctive Behaviour: Lurk)"
+        return f"{who} is Frenzied (Instinctive Behaviour: Feed)"
     if e.get("flees"):
         return f"{who} flees the fight"
     if "warp_banished" in e:

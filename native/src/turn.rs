@@ -312,6 +312,10 @@ const CARD_KEYS: &[&str] = &[
     "toxic_retaliation",
     // roster.Turn.under_ceiling: 40K Hoverer.
     "hover_ceiling",
+    // abilities SYNAPSE, INSTINCTIVE BEHAVIOUR.
+    "tyranid",
+    "synapse",
+    "instinct",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -509,7 +513,7 @@ const MOD_STATS: &[&str] = &[
     "optical_darkvision", "optical_infravision", "night_visual_spot", "night_visual_vision",
     "sealed_toxin_disease_ht", "olfactory_fright_will",
     "night_visual_percentile", "photon_flash_immune",
-    "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage", "pinned", "reroll_miss_per_round",
+    "max_hp", "stun_resist", "frenzied_no_parry", "accuracy.melee", "accuracy.ranged", "stun_immune", "battle_rage", "pinned", "reroll_miss_per_round",
     // abilities.MODS REROLL_MISSES.
     "reroll_misses", "reroll_misses_faster",
     // abilities.MODS SR_MOD and TEMP_HP: spell resistance and temporary hit points.
@@ -6410,6 +6414,7 @@ impl Turn {
         self.dot_tick(i)?;
         self.retest_tick(i)?;
         self.critical_upkeep(i)?;
+        self.instinct_upkeep(i)?;
         self.fear_upkeep(i)?;
         self.pin_engaged(i)?;
         if let Some(stat) = snare_choice {
@@ -9821,7 +9826,9 @@ impl Turn {
         let target = value + total;
         event[format!("{prefix}characteristic")] = json!(value);
         event[format!("{prefix}target_number")] = json!(target);
-        if names.iter().any(|n| self.mod_sum(j, &format!("test_pass.{n}")) > 0) {
+        if names.iter().any(|n| self.mod_sum(j, &format!("test_pass.{n}")) > 0)
+            || (kind.is_some_and(|k| ["fear", "pinning", "pinning_escape"].contains(&k)) && self.synapse(j))
+        {
             event[format!("{prefix}result")] = json!("passed");
             return Ok((true, 0, None));
         }
@@ -9853,6 +9860,7 @@ impl Turn {
             event["prone_check_unresolved"] = json!(true);
         }
         if self.sheets[j]["card"]["effect_immunities"].as_array().is_some_and(|xs| xs.contains(&json!("stun")))
+            || self.mod_sum(j, "stun_immune") > 0
             || truthy(&self.sheets[j]["card"]["stuff_of_nightmares"]) && !bane
         {
             event["result"] = json!("immune");
@@ -10552,6 +10560,68 @@ impl Turn {
 
     /// abilities.Turn.bestial_test: 40K Bestial, a Willpower Test when
     /// frightened or injured; failed, it flees, out of the fight.
+    /// abilities.Turn.synapse: a Tyranid within range of another present,
+    /// non-hostile Synapse Creature.
+    fn synapse(&self, j: usize) -> bool {
+        if !truthy(&self.sheets[j]["card"]["tyranid"]) {
+            return false;
+        }
+        let foes = self.enemies(j);
+        let units = self.s["units"].as_array().map_or(0, Vec::len);
+        (0..units).any(|s| {
+            let synapse = &self.sheets[s]["card"]["synapse"];
+            s != j && !foes.contains(&s) && self.present(s) && synapse.is_object()
+                && self.same_plane(j, s)
+                && self.dist(j, s) <= synapse["range_ft"].as_f64().unwrap_or(0.0)
+        })
+    }
+
+    /// abilities.Turn.instinct_upkeep (INSTINCTIVE BEHAVIOUR).
+    fn instinct_upkeep(&mut self, j: usize) -> R<()> {
+        let Some(instinct) = self.sheets[j]["card"]["instinct"].as_str().map(str::to_string) else {
+            return Ok(());
+        };
+        if !self.present(j) || self.done() {
+            return Ok(());
+        }
+        let frenzied = self.s["units"][j]["mods"].as_array()
+            .is_some_and(|ms| ms.iter().any(|m| m["group"] == "instinct.feed"));
+        if self.synapse(j) {
+            if frenzied {
+                if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
+                    mods.retain(|m| m["group"] != "instinct.feed");
+                }
+                self.sync_scores(j)?;
+                self.event(json!({"actor": j, "instinct": instinct, "synapse": true}));
+            }
+            return Ok(());
+        }
+        if instinct == "lurk" {
+            self.s["units"][j]["conceded"] = json!(true);
+            self.event(json!({"actor": j, "instinct": "lurk", "flees": true}));
+        } else if !frenzied {
+            let have = self.sheets[j]["card"]["characteristics"].clone();
+            if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
+                for (stat, v) in [("accuracy.melee", 2), ("char.ws", 10), ("char.s", 10), ("char.t", 10),
+                                  ("char.wp", 10), ("accuracy.ranged", -4), ("char.bs", -20), ("char.int", -20),
+                                  ("frenzied_no_parry", 1), ("test_pass.fear", 1), ("test_pass.pinning", 1),
+                                  ("test_pass.pinning_escape", 1), ("stun_immune", 1)] {
+                    // A characteristic the creature lacks stays absent.
+                    if let Some(k) = stat.strip_prefix("char.") {
+                        if !have[k].is_i64() {
+                            continue;
+                        }
+                    }
+                    mods.push(json!({"stat": stat, "value": v, "group": "instinct.feed", "until": "encounter",
+                                     "expiry": 0}));
+                }
+            }
+            self.sync_scores(j)?;
+            self.event(json!({"actor": j, "instinct": "feed", "frenzied": true}));
+        }
+        Ok(())
+    }
+
     fn bestial_test(&mut self, j: usize, why: &str) -> R<()> {
         if !truthy(&self.sheets[j]["card"]["bestial"]) || !self.present(j) || self.done() {
             return Ok(());
@@ -12889,7 +12959,9 @@ impl Turn {
         let strength_damage = if substituted { 0 } else { self.ability_damage(i, e)? + self.characteristic_damage(i, e)? };
         let ability_attack = self.ability_attack(i, e)?;
         let bonus = e.get("_cleave_bonus").and_then(Value::as_i64).unwrap_or(
-            close + accuracy - exchange - expertise + delta + self.mod_sum(i, "accuracy") + ability_attack - penalty
+            close + accuracy - exchange - expertise + delta + self.mod_sum(i, "accuracy")
+                + self.mod_sum(i, if e.get("ranged") == Some(&json!(true)) { "accuracy.ranged" } else { "accuracy.melee" })
+                + ability_attack - penalty
                 - beyond_close as i64 - melee_penalty,
         );
         let punishing = !ranged && !substituted && self.s["units"][i]["mods"].as_array()

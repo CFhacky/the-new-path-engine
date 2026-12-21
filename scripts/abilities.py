@@ -410,6 +410,11 @@ MODS = {
     "max_hp",
     "stun_resist",
     "frenzied_no_parry",
+    # FRENZIED (40K Instinctive Behaviour (Feed)): accuracy for melee or for
+    # ranged profiles only, and immunity to stunning.
+    "accuracy.melee",
+    "accuracy.ranged",
+    "stun_immune",
     # PINNED (Turn.pin_escape): a 40K Pinning test failed.
     "pinned",
     "battle_rage",
@@ -1112,6 +1117,15 @@ def critical_table():
     return json.loads(path.read_text(encoding="utf8"))["tables"]
 
 
+# SYNAPSE: the tests a Fearless Tyranid passes unrolled.
+SYNAPSE_KINDS = ("fear", "pinning", "pinning_escape")
+# FRENZIED (DW core, Frenzy talent): WS +10 (melee accuracy +2), S, T and WP
+# +10, BS -20 (ranged accuracy -4), Int -20, no Parry, immune to Fear,
+# Pinning and stunning (the Fatigue immunity has nothing to act on).
+FRENZIED = (("accuracy.melee", 2), ("char.ws", 10), ("char.s", 10), ("char.t", 10),
+            ("char.wp", 10), ("accuracy.ranged", -4), ("char.bs", -20), ("char.int", -20),
+            ("frenzied_no_parry", 1), ("test_pass.fear", 1), ("test_pass.pinning", 1),
+            ("test_pass.pinning_escape", 1), ("stun_immune", 1))
 # MOB_RULE: the Willpower Tests that resist Fear (with Snap Out of It) and
 # Pinning.
 MOB_KINDS = ("fear", "snap_out", "pinning", "pinning_escape")
@@ -2556,7 +2570,7 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
                          "optical_darkvision", "optical_infravision", "night_visual_spot",
                          "sealed_toxin_disease_ht", "olfactory_fright_will",
                          "night_visual_vision", "night_visual_percentile", "photon_flash_immune",
-                         "max_hp", "stun_resist", "frenzied_no_parry", "battle_rage", "pinned",
+                         "max_hp", "stun_resist", "frenzied_no_parry", "stun_immune", "battle_rage", "pinned",
                          "reroll_miss_per_round", "reroll_misses", "reroll_misses_faster"):
             integer(e["value"], 1)
         if e["stat"] in ("force_field", "field_overload", "field_ranged_only"):
@@ -3142,6 +3156,13 @@ def validate(report):
             require(c["crawler"] is True, "crawler is true")
         if "hover_ceiling" in c:
             integer(c["hover_ceiling"], 1, 100)
+        if "tyranid" in c:
+            require(c["tyranid"] is True, "tyranid is true")
+        if "synapse" in c:
+            require(isinstance(c["synapse"], dict) and set(c["synapse"]) == {"range_ft"}
+                    and type(c["synapse"]["range_ft"]) is int, "synapse is {range_ft}")
+        if "instinct" in c:
+            require(c["instinct"] in ("feed", "lurk"), "instinct is feed or lurk")
         if "mob_rule" in c:
             m = c["mob_rule"]
             require(isinstance(m, dict) and set(m) == {"kin", "range_ft", "bonus"}
@@ -5753,7 +5774,8 @@ class Turn:
         target = value + total
         event[prefix + "characteristic"] = value
         event[prefix + "target_number"] = target
-        if any(self.mod(j, "test_pass." + n) > 0 for n in names):
+        if any(self.mod(j, "test_pass." + n) > 0 for n in names) or (
+                kind in SYNAPSE_KINDS and self.synapse(j)):
             event[prefix + "result"] = "passed"
             return True, 0, target, None
         face = self.die(100)
@@ -5778,7 +5800,7 @@ class Turn:
         event = dict(actor=i, tester=j, test="t", kind=kind, modifier=spec["modifier"])
         if kind == "concussive" and damage > 0:
             event["prone_check_unresolved"] = True
-        if ("stun" in self.c[j].get("effect_immunities", [])
+        if ("stun" in self.c[j].get("effect_immunities", []) or self.mod(j, "stun_immune") > 0
                 or self.c[j].get("stuff_of_nightmares") and not bane):
             event["result"] = "immune"
         elif not self.testable(j, "t"):
@@ -6177,6 +6199,47 @@ class Turn:
             if s != j and s not in foes and self.present(s)
             and (card.get("mob_rule") or {}).get("kin") == spec["kin"]
             and self.pair_distance(j, s) <= spec["range_ft"])
+
+    def synapse(self, j):
+        """SYNAPSE (DW core 13954-13962): a Tyranid within Willpower Bonus x
+        10 metres of another present, non-hostile Synapse Creature is
+        Fearless and free of its Instinctive Behaviour."""
+        if not self.c[j].get("tyranid"):
+            return False
+        foes = self.enemies(j)
+        return any(
+            s != j and s not in foes and self.present(s) and "synapse" in card
+            and self.pair_distance(j, s) <= card["synapse"]["range_ft"]
+            for s, card in enumerate(self.c))
+
+    def instinct_upkeep(self, j):
+        """INSTINCTIVE BEHAVIOUR (DW core 13706-13741), at the start of j's
+        Turn. Without Synapse, Feed is Fearless and Frenzied (FRENZIED);
+        Lurk flees to find shelter. Under Synapse, the Frenzy ends."""
+        instinct = self.c[j].get("instinct")
+        if not instinct or not self.present(j) or self.done():
+            return
+        u = self.u[j]
+        frenzied = any(m["group"] == "instinct.feed" for m in u["mods"])
+        if self.synapse(j):
+            if frenzied:
+                u["mods"] = [m for m in u["mods"] if m["group"] != "instinct.feed"]
+                self.sync_scores(j)
+                self.events.append(dict(actor=j, instinct=instinct, synapse=True))
+            return
+        if instinct == "lurk":
+            u["conceded"] = True
+            self.events.append(dict(actor=j, instinct="lurk", flees=True))
+        elif not frenzied:
+            have = self.c[j].get("characteristics", {})
+            for stat, value in FRENZIED:
+                # A characteristic the creature lacks ("-") stays absent.
+                if stat.startswith("char.") and type(have.get(stat[5:])) is not int:
+                    continue
+                u["mods"].append(dict(stat=stat, value=value, group="instinct.feed",
+                                      until="encounter", expiry=0))
+            self.sync_scores(j)
+            self.events.append(dict(actor=j, instinct="feed", frenzied=True))
 
     def bestial_test(self, j, why):
         """BESTIAL (BC core 20775-20782; DH, RT, DW and OW the same): unless
@@ -7045,6 +7108,7 @@ class Turn:
                 - self.u[i].get("expertise", 0)
                 + delta
                 + self.mod(i, "accuracy")
+                + self.mod(i, "accuracy.ranged" if e.get("ranged") else "accuracy.melee")
                 + self.ability_attack(i, e)
                 - penalty
                 - int(beyond_close)
@@ -7675,6 +7739,7 @@ class Turn:
             self.dot_tick(i)
             self.retest_tick(i)
             self.critical_upkeep(i)
+            self.instinct_upkeep(i)
             self.fear_upkeep(i)
             self.pin_engaged(i)
             if choice and not cannot_act and "snare" in u and not self.done():

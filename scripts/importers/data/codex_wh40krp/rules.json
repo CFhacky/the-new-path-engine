@@ -9541,8 +9541,15 @@
   "gap": "needs primitive: 40K Incorporeal on a card (card key \"incorporeal\"). Strikes against it deal 0 damage unless they come from an incorporeal or Daemonic/warp attacker, a psychic power (kind \"psychic\") or a force-weapon profile. Its own strikes deal 0 damage to non-incorporeal targets unless the ability is marked material-affecting. Ruling needed: whether the Revenant's Warp Weapon touch (1d10+5 E, Warp Weapon) counts as a 'suitable special ability'. Omitted: concealment, silence, walls, Gellar Field. Source: DW core 13686-13705."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Instinctive Behaviour": {
-  "sha256": "caa0dae78237a40dc16696cca9b87571ec4f7db2f430af1c4bd8d36adf7eac54",
-  "gap": "needs primitive: a condition on whether an allied Synapse Creature is present, plus a parenthesised choice (Feed/Lurk/Stalk) passed as text. Shape (a) passes only numbers and characteristics. Source: DW core 13706-13741. Feed without synapse: Fearless (test_pass.fear) plus the Frenzied state, which is still a gap in DW Frenzy. Lurk: an AI flee-unless-cornered policy. Stalk: Stealth +10 has no fight effect, but attacking only when outnumbering the foe needs the same AI hook."
+  "sha256": "e2ceaed474175076af1c23d8249c2d7ece80a33275f6fc7faf670ec34f9c78d9",
+  "kind": "card",
+  "card": {
+   "instinct": "$instinct",
+   "tyranid": true
+  },
+  "params": [
+   "instinct"
+  ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Kroot Physiology": {
   "sha256": "b90735719f7b7667c1ea436730004d48d6dc8a834ae44382a61f6732e12aab6f",
@@ -9773,8 +9780,17 @@
   "params": []
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Synapse Creature": {
-  "sha256": "46ec3801226377bc412d37dd5698dd397f016a16862f52fc0b399e4b5011d5ea",
-  "gap": "needs primitive: effects on allies (the translator's ALLIES constant, translate.py 1107). Deathwatch core 13954-13963: grants Fearless to all OTHER Tyranids in the encounter and suppresses their Instinctive Behaviour; range WPB x 10 m if needed. Nothing applies to the synapse creature itself, so one-on-one it does nothing; in a few-on-few fight each allied Tyranid within WPB x 10 m (x3.28 ft, rounded to 5) would get the existing Fearless row effects (test_pass.fear and test_pass.pinning, until encounter) and lose its Instinctive Behaviour. Correct as proposed."
+  "sha256": "381fa92eba20c6efad58e7f9c4879d8eada0e2ac455cf5b781de66d483198487",
+  "kind": "card",
+  "card": {
+   "synapse": {
+    "range_ft": "$synapse"
+   },
+   "tyranid": true
+  },
+  "params": [
+   "synapse"
+  ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Touched by the Fates": {
   "sha256": "ba17a0f40a8920becc1b2bcca1156766ed8a976897226f215d3951040ded6cb7",
