@@ -136,6 +136,8 @@ Owner ruling 2026-12-19: a 40K creature fights on past 0 Wounds. Card key `criti
 
 40K Touched by the Fates: `codex_wh40krp.touched_by_the_fates` reads the trait or talent into the card's `fate` (the bracketed number; bare, half the Willpower Bonus rounding up). A Fate Point re-rolls a failed test.
 
+40K Heavy weapons and Auto-Stabilised: a creature's Heavy weapon (`heavy` in its stat block) is fired braced, a full round in place, unless the creature is Auto-Stabilised. A Semi-Auto or Full Auto Burst is a full round in Dark Heresy, Rogue Trader and Deathwatch, and a half action in Only War and Black Crusade.
+
 40K Crawler: card key `crawler: true`. Rough ground adds nothing to the creature's movement cost (`terrain.cost` `rough=False`) and does not obstruct its charge.
 
 40K Mob Rule: card key `mob_rule` `{kin, range_ft, bonus}` (`ork` or `gretchin`, 33 ft, +10). A Willpower Test of kind `fear`, `snap_out`, `pinning` or `pinning_escape` gains the bonus for every other present, non-hostile creature of the same kin within range (`abilities.Turn.mob_bonus`; event key `mob_rule`).

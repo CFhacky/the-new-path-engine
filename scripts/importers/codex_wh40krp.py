@@ -604,8 +604,16 @@ def creature_card(entry):
         while label in abilities:
             label += " (again)"
         abilities[label] = dict(time="main", effects=[effect])
-        if burst:
-            # A Semi-Auto or Full Auto Burst is a Full Action.
+        if burst and not fold(entry["book"]).startswith(("only war", "black crusade")):
+            # A Semi-Auto or Full Auto Burst is a Full Action in Dark
+            # Heresy, Rogue Trader (core 26887-26888) and Deathwatch (core
+            # 24794-24795); a Half Action in Only War (core 27620-27621)
+            # and Black Crusade (core 35406-35407).
+            abilities[label]["full_round"] = True
+        if w.get("heavy") and not any(t.startswith("auto stabili") for t in traits):
+            # Heavy: fired braced, and "once braced the firer cannot move"
+            # (Dark Heresy core, Bracing): a full round in place. Auto-
+            # Stabilised "always counts as braced" (DW core 16914-16918).
             abilities[label]["full_round"] = True
         if not ranged and "unwieldy" in qualities:
             unwieldy.add(label)

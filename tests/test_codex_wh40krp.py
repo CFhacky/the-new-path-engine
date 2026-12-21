@@ -996,6 +996,15 @@ class Fear(unittest.TestCase):
         log = run_fight(["--python", "legatine-sister-vespasia-40k", "vs", "bloodletter-2-40k", "--seed", "5"])
         self.assertIn("(re-rolled 38, fate): succeeds", log)
 
+    def test_heavy_weapons_are_braced_unless_auto_stabilised(self):
+        main = lambda n: {k: v.get("full_round", False) for k, v in self.card(n)["abilities"].items()}
+        self.assertTrue(main("mekboy-40k")["Rokkit launcha"])
+        # Auto-Stabilised: always counts as braced.
+        self.assertFalse(main("destroyer-40k")["Heavy Gauss Cannon"])
+        # A burst is a Full Action in Deathwatch, a Half Action in Black Crusade.
+        self.assertTrue(main("redemption-servitor-40k")["Techxorcism Cannon and Plasma Cutters"])
+        self.assertFalse(main("soul-grinder-40k")["Mawcannon spittle fire"])
+
     def test_mob_rule_counts_the_mob(self):
         self.assertEqual(self.card("ork-boy-2-40k")["mob_rule"], dict(kin="ork", range_ft=33, bonus=10))
         self.assertEqual(self.card("gretchin-40k")["mob_rule"]["kin"], "gretchin")

@@ -8359,8 +8359,8 @@
   "gap": "no combat effect: +10 Stealth Tests (Free Action even while observed) and forests/jungles count as open terrain (Black Crusade - Tome of Blood.md 7825-7829). Stealth exists only in noncombat.py, not in the fight engine, and the fight engine has no forest/jungle terrain (grep forest/jungle/stealth in fight code: no hits)."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Auto-Stabilised": {
-  "sha256": "aea86632ced4dd1704aa07b1dd2051b4d083cf7aa1d6db5d409f7c164dfa9792",
-  "gap": "needs primitive: a card flag the converter reads to drop full_round from the creature's Heavy and Semi/Full Auto Burst abilities (fire without Brace, may move and fire, no unbraced penalty)."
+  "sha256": "9c5a48fb746310cec1b2d5c94fb00c0880fbc11d4f4e85a7a9e7d13a7854f934",
+  "gap": "already applied: creature_card fires a Heavy weapon (marked from its printed class) braced, a full round in place, unless the creature is Auto-Stabilised, which always counts as braced (DW core 16914-16918)."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Bellow of Khorne": {
   "sha256": "5c06af85b40781b384b4bb555f4d4305d250cf6b045837925d6a4be645f7ed3a",
@@ -8810,8 +8810,8 @@
   "gap": "already applied: Do not add a +2 row. The printed armour already sums Machine (4) and plating 2 = 6 (DH core 40917-40919 trait; Combat Servitor 41774-41778 'Carapace ... 6'; Gun Servitor 41922-41927 'None (Head 6, ...)'), and creature_card turns the printed value into armour.points and dr = AP + TB (codex_wh40krp.py 423-434, 600). Separate parser defect, outside this trait row: statblock.body_armour and location_armour treat 'None (Head 6, Arms 6, Body 6, Legs 6)' as 0, so the Gun Servitor's card gets AP 0. They should read the parenthesised per-location values after 'None'. A +2 row would not fix that; it would only double-count for every other plated creature."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Auto-Stabilised": {
-  "sha256": "57e107b052e545d6fa64d5e013e55c444842ed94c0b9719b74b73d2f73c1e95a",
-  "gap": "needs primitive: a card flag making Semi/Full Auto Burst and Heavy abilities Half Actions (drop full_round set at codex_wh40krp.py 526-528 / 361-364), no Brace needed."
+  "sha256": "9c5a48fb746310cec1b2d5c94fb00c0880fbc11d4f4e85a7a9e7d13a7854f934",
+  "gap": "already applied: creature_card fires a Heavy weapon (marked from its printed class) braced, a full round in place, unless the creature is Auto-Stabilised, which always counts as braced (DW core 16914-16918)."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Bestial": {
   "sha256": "28af0907368e848189072459489ed275a53d4ac2d100e084855eb1757bbc2e51",
@@ -9305,8 +9305,8 @@
   "gap": "no combat effect: implanted auspex (Half Action and concentration; Exceptional allows re-rolls on Perception Tests made with its functions, DW core 18848-18855). The fight engine rolls no auspex/Awareness Tests; its concealment is the target's miss chance (abilities.py 6675-6692) that no sensor removes; no stated limb location for the +2 cybernetic TB."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Auto-Stabilised": {
-  "sha256": "28c165be42c2a1c8b1132060b4e04f865eb9b000d58ab0601948c85abd6e26e1",
-  "gap": "needs primitive: a card flag dropping full_round from burst and Heavy abilities (Half Action, may move and fire, never the -30 unbraced penalty)."
+  "sha256": "9c5a48fb746310cec1b2d5c94fb00c0880fbc11d4f4e85a7a9e7d13a7854f934",
+  "gap": "already applied: creature_card fires a Heavy weapon (marked from its printed class) braced, a full round in place, unless the creature is Auto-Stabilised, which always counts as braced (DW core 16914-16918)."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Bestial": {
   "sha256": "28af0907368e848189072459489ed275a53d4ac2d100e084855eb1757bbc2e51",
@@ -9813,8 +9813,8 @@
   "gap": "needs primitive: profile key ignore_armour 'mundane' on profile strikes (today only on Focus Power ffg_hit, abilities.py 4003-4006). Deathwatch core 14104-14110: ignores physical armour unless psychoactive or Holy; force fields work. Then kind 'natural profile' with profile {'ignore_armour': 'mundane'}. Power Field immunity is already met for natural weapons (abilities.py 5500 skips natural/unarmed). Omitted: Blood Loss on Space Marines (no Blood Loss in the engine)."
  },
  "wh40krp_trait|Only War Core Rulebook|Auto-Stabilised": {
-  "sha256": "f836d81f816296636a49a6f1eb53a1d431d7bf02da62d6edc4cd5d5d891ef2ba",
-  "gap": "needs primitive: a card flag dropping full_round from heavy and burst abilities. creature_card marks every burst full_round (526-528), and no shape can remove it."
+  "sha256": "9c5a48fb746310cec1b2d5c94fb00c0880fbc11d4f4e85a7a9e7d13a7854f934",
+  "gap": "already applied: creature_card fires a Heavy weapon (marked from its printed class) braced, a full round in place, unless the creature is Auto-Stabilised, which always counts as braced (DW core 16914-16918)."
  },
  "wh40krp_trait|Only War Core Rulebook|Bestial": {
   "sha256": "28af0907368e848189072459489ed275a53d4ac2d100e084855eb1757bbc2e51",
@@ -10142,8 +10142,8 @@
   "gap": "already applied: The RT core has no creature-trait entry for Armour Plating; the Pyrexia block (RT core 41754-41780) prints 'Armour (Machine): All 6' = Machine (4) + plating 2. statblock.field matches 'Armour (Machine):' (its label regex allows up to 40 characters before the colon), body_armour('All 6') = 6, and creature_card sets dr = AP + TB. The trait is already counted."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Auto-Stabilised": {
-  "sha256": "433bc899386dfdcb5ece7266eee3ff88c2faefa1c2c7fb2d55e9ed5bea6b87bf",
-  "gap": "needs primitive: a card flag dropping full_round from burst and Heavy abilities (Half Action, may move and fire, no move-and-fire penalty, no Brace)."
+  "sha256": "9c5a48fb746310cec1b2d5c94fb00c0880fbc11d4f4e85a7a9e7d13a7854f934",
+  "gap": "already applied: creature_card fires a Heavy weapon (marked from its printed class) braced, a full round in place, unless the creature is Auto-Stabilised, which always counts as braced (DW core 16914-16918)."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Bestial": {
   "sha256": "28af0907368e848189072459489ed275a53d4ac2d100e084855eb1757bbc2e51",
