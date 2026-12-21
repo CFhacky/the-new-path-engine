@@ -2572,7 +2572,15 @@ DAEMONIC = dict(kind="card", card={"effect_immunities": ["poison", "disease"]}, 
 # Wounds (abilities.Turn.warp_upkeep).
 WARP_INSTABILITY = dict(kind="card", card={"warp_instability": {"dice": "1"}}, params=[],
                         omitted=["Insanity Points dealt (none in a fight)"])
+# The Stuff of Nightmares (BC core 21417-21425, OW core 17463; DH, RT and
+# DW the same): immune to poison, disease, bleeding and stunning, and only a
+# Critical result that destroys it outright counts, unless the hit came from
+# a psychic power, force weapon or holy attack (abilities STUFF_OF_NIGHTMARES).
+STUFF_OF_NIGHTMARES = dict(kind="card", card={"stuff_of_nightmares": True,
+                                              "effect_immunities": ["poison", "disease"]},
+                           params=[], omitted=["need to breathe and environmental hazards (none in a fight)"])
 TRANSLATIONS.update({
+    **{("wh40krp_trait", b, "Stuff of Nightmares"): STUFF_OF_NIGHTMARES for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Warp Instability"): WARP_INSTABILITY for b in [DH, RT, DW, OW]},
     ("wh40krp_trait", BC, "Warp Instability"): dict(WARP_INSTABILITY, card={"warp_instability": {"dice": "1d5"}}),
     **{("wh40krp_trait", b, "Daemonic"): DAEMONIC for b in [DH, RT, DW, OW, BC]},
@@ -2885,16 +2893,6 @@ GAPS.update({
         "already applied: creature_card gives the card no Critical Damage (it dies at 0 Wounds) and armour without hit locations"),
     ("wh40krp_trait", DW, "Strong Minded"): (
         "needs primitive: one shared test kind on every Willpower test a target makes to resist a mind-affecting psychic power. The DW talent table (Core Rulebook 11732-11734) summarises the rule as re-rolling failed WP Tests to resist Psychic Powers. The full Dark Heresy entry (Core Rulebook.pdf.md 19493-19504) limits it to powers that affect the mind: 'Psychic Powers that have a physical effect, such as Telekinesis, are unaffected'. The kind must therefore go only on mind-affecting resistance tests. CORRECTION to the engine reasoning: Fire Bolt's 'psychic_bolt' test (translate.py 1022-1026, 1326) is the caster's own test to hit, not the target's resistance. The real resistance tests in the rows are Inflict Pain's target-side WP test (translate.py 1367-1368, no kind) and the opposed WP of Chaos Mind (translate.py 1056-1059, opposed with no kind; abilities.py 1969-1977 and 6071-6075 allow an opposed 'kind'). Psychic Crush is opposed by Toughness, a physical effect that Strong Minded does not cover. test_reroll.<kind> already works (abilities.py 5657 and 5671 check names [k, kind], and the opposed roll passes o.get('kind')). test_reroll.wp would wrongly also re-roll Fear and Pinning. After the mind-affecting resistance tests carry kind 'psychic_power' (target-side test kind and opposed.kind), the row is an initial mod: test_reroll.psychic_power = 1, until encounter, group 'strong-minded.test_reroll.psychic_power'."),
-    ("wh40krp_trait", BC, "Stuff of Nightmares"): (
-        "needs primitive: a critical_damage flag (e.g. lethal_only) under which forty_k_critical applies only a killing row and skips every other row part (stun, fatigue, prone, knockback, dropped weapon, useless limbs, blinding, characteristic loss, armour loss, bleeding/blood_loss, fire, death/wound chances), plus stun/poison/disease immunity, all lifted when the hit came from a psychic power, force weapon or holy attack (an attack-source tag the engine lacks)."),
-    ("wh40krp_trait", DH, "Stuff of Nightmares"): (
-        "needs primitive: lethal-only Critical Damage (only a killing row applies; blood_loss and critical-row stuns skipped), plus stun/poison/disease immunity, all lifted for psychic-power, force-weapon or holy-attack damage (no attack-source tag exists)."),
-    ("wh40krp_trait", DW, "Stuff of Nightmares"): (
-        "needs primitive: a critical_damage 'lethal_only' mode in forty_k_critical/critical_effect (only a 'dies' row takes effect; all non-lethal parts ignored), stun and poison immunity including critical-row stuns (apply_ffg_stun has no immunity check), all bypassed by a psychic-power, force-weapon or holy attack source tag."),
-    ("wh40krp_trait", OW, "Stuff of Nightmares"): (
-        "needs primitive: lethal-only Critical Damage and stun/bleeding/poison immunity, bypassed by damage from a psychic power, force weapon or holy attack (no source tag exists)."),
-    ("wh40krp_trait", RT, "Stuff of Nightmares"): (
-        "needs primitive: lethal-only Critical Damage plus stun/bleeding/poison immunity, lifted for psychic-power, force-weapon and holy-attack damage (needs an attack-source tag); critical-row stuns bypass effect_immunities today (apply_ffg_stun 6022 has no immunity check)."),
     ("wh40krp_trait", BC, "Swarm Creature"): (
         "needs primitive: half damage from physical profile strikes. Black Crusade core 21404-21415 (trait 'Swarm'): attacks without Blast, Flame, Spray or Scatter deal half Damage; it cannot be Grappled, Knocked Down or Pinned; its attacks roll a variable Penetration each time they land. The card key half_damage accepts only RESIST_ENERGIES (abilities.py 654, 3697-3699), and profiles have no Blast/Spray/Scatter flag (FIGHT_ENGINE_REFERENCE.md 97). Also needed: immunity to grapple/entangle holds and knockdown. Only the Pinning immunity can be written today (test_pass.pinning, until encounter, same as the Fearless rows). The 'variable Penetration' gives no die and needs an owner ruling. Omitted: pouring through vents, no Jump."),
     ("wh40krp_trait", DH, "Swarm Creature"): (

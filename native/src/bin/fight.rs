@@ -1573,7 +1573,8 @@ fn critical_text(ids: &[String], e: &Value) -> Option<String> {
     let get = |k: &str| m.get(k);
     let who = if has("actor") { name(ids, get("actor")) } else { "None".to_string() };
     if has("critical_damage") {
-        return Some(format!("{} takes Critical Damage {} ({}, {}): {}", name(ids, get("target")),
+        let ignored = if truthy(get("nightmare_ignored")) { " (ignored: The Stuff of Nightmares)" } else { "" };
+        return Some(format!("{} takes Critical Damage {} ({}, {}): {}{ignored}", name(ids, get("target")),
                             text(e, "critical_damage"), text(e, "damage_type"), text(e, "location"),
                             text(e, "critical_effect")));
     }

@@ -1112,6 +1112,12 @@ def critical_table():
     return json.loads(path.read_text(encoding="utf8"))["tables"]
 
 
+def nightmare_bane(e):
+    """STUFF_OF_NIGHTMARES: a psychic power's hit (ffg_hit psychic), or a
+    force, holy or sanctified weapon (profile daemonic_bane)."""
+    return bool(e.get("ffg_hit", {}).get("psychic") or e.get("daemonic_bane"))
+
+
 def fear_modifier(rating):
     """The Fear Test modifier: Table 9-6 (DEATHWATCH core) 0/-10/-20/-30 for
     Fear 1-4; Fear 5 is -50 (The Jericho Reach, the Hierophant's Fear 5
@@ -3112,6 +3118,8 @@ def validate(report):
                     and spec["hp_per_level"] >= 1
                     and type(c.get("hp")) is int and c["hp"] > spec["levels"] * spec["hp_per_level"],
                     "critical_damage needs levels 10, hp_per_level, and HP above the critical line")
+        if "stuff_of_nightmares" in c:
+            require(c["stuff_of_nightmares"] is True, "stuff_of_nightmares is true")
         if "warp_instability" in c:
             require(c["warp_instability"] in ({"dice": "1"}, {"dice": "1d5"}),
                     "warp_instability is {dice: 1 or 1d5}")
@@ -5157,7 +5165,8 @@ class Turn:
             if value > 0 and ("ffg_hit" in e or e["kind"] == "fire"):
                 # Fire is Energy Damage to the body (DEATHWATCH core p. 260).
                 self.forty_k_critical(i, j, "energy" if e["kind"] == "fire" else e["kind"],
-                                      self.__dict__.pop("hit_location", None) or "body")
+                                      self.__dict__.pop("hit_location", None) or "body",
+                                      nightmare_bane(e))
             self.survive(j)
             if value and j != i:
                 self.s["score"][i] += 1
@@ -5281,7 +5290,7 @@ class Turn:
             if "snare" in hit:
                 self.snare(i, j, hit["snare"])
             if "stun_test" in hit:
-                self.ffg_stun(i, j, hit["stun_test"], value)
+                self.ffg_stun(i, j, hit["stun_test"], value, nightmare_bane(e))
         if (op == "energy" and e.get("condition") == "stomp" and d.hp <= 0
                 and "deathblow" in self.c[j] and not u.get("deathblow_used")):
             # DEATHBLOW: a Stomp that slays it lets it strike back too.
@@ -5719,13 +5728,14 @@ class Turn:
         event[prefix + "degrees"] = degrees
         return success, degrees, target, face
 
-    def ffg_stun(self, i, j, spec, damage):
+    def ffg_stun(self, i, j, spec, damage, bane=False):
         """A source Toughness test that suppresses actions and active defenses."""
         kind = spec["kind"]
         event = dict(actor=i, tester=j, test="t", kind=kind, modifier=spec["modifier"])
         if kind == "concussive" and damage > 0:
             event["prone_check_unresolved"] = True
-        if "stun" in self.c[j].get("effect_immunities", []):
+        if ("stun" in self.c[j].get("effect_immunities", [])
+                or self.c[j].get("stuff_of_nightmares") and not bane):
             event["result"] = "immune"
         elif not self.testable(j, "t"):
             event["result"] = "missing Toughness"
@@ -5767,7 +5777,7 @@ class Turn:
     # Level 10 kills on every table, and HP 0 is past it.
     # ------------------------------------------------------------------
 
-    def forty_k_critical(self, i, j, kind, location):
+    def forty_k_critical(self, i, j, kind, location, bane=False):
         spec = self.c[j].get("critical_damage")
         d = self.d[j]
         if spec is None or d.hp <= 0:
@@ -5795,7 +5805,18 @@ class Turn:
                      location=location, critical_effect=row["summary"])
         if face is not None:
             event["location_d100"] = face
+        nightmare = self.c[j].get("stuff_of_nightmares") and not bane
+        if nightmare:
+            # STUFF_OF_NIGHTMARES (BC core 21417-21425): only a result that
+            # would destroy it outright counts, unless the hit came from a
+            # psychic power, force weapon or holy attack (nightmare_bane).
+            event["nightmare_ignored"] = not row.get("dies")
         self.events.append(event)
+        if nightmare:
+            if row.get("dies"):
+                d.hp = 0
+                self.events.append(dict(actor=j, critical_death=True))
+            return
         self.critical_effect(i, j, row, location)
 
     def critical_effect(self, i, j, row, location):
@@ -7161,7 +7182,8 @@ class Turn:
             self.events.append(event)
             if t.hp < hp_before and t.hp > 0 and "critical_damage" in c:
                 self.forty_k_critical(i, j, e.get("damage_type", "impact"),
-                                      armour_hit.get("location") if armour_hit else None)
+                                      armour_hit.get("location") if armour_hit else None,
+                                      nightmare_bane(e))
                 self.survive(j)
             if event.get("defense_rolled") and "casting" in self.u[j]:
                 self.u[j]["casting"]["distracted"] = True
@@ -7188,7 +7210,7 @@ class Turn:
                 if "snare" in e:
                     self.snare(i, j, e["snare"])
                 if "stun_test" in e and (not e["stun_test"].get("on_damage") or damaging):
-                    self.ffg_stun(i, j, e["stun_test"], dealt_total)
+                    self.ffg_stun(i, j, e["stun_test"], dealt_total, nightmare_bane(e))
                 if "toxic" in e and damaging:
                     # TOXIC: one test for each hit that dealt damage.
                     extra = [h["damage"] for h in event.get("extra_hits", [])]
