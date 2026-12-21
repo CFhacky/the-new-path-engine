@@ -775,6 +775,10 @@ def creature_card(entry):
             card["armour"] = {"points": card["armour"]["points"]["body"]}
     card_talents(card, entry, ch)
     card_traits(card, entry)
+    if any(t.startswith(("machine", "daemonic", "from beyond")) for t in traits):
+        # Not a living creature for Power Through Pain (Soul Reaver 9372-9374:
+        # "not machines, daemonic, or otherwise non-living").
+        card["non_living"] = True
     if any(t.startswith("hoverer") for t in traits):
         # Hoverer: flight only up to 2 metres above the ground (DW core
         # 13681-13685; roster.Turn.under_ceiling).
@@ -1104,6 +1108,9 @@ def card_traits(card, entry):
             if params["instinct"] not in ("feed", "lurk"):
                 left.append(f"{trait} (no Feed or Lurk)")
                 continue
+        if "pain" in row.get("params", []):
+            # "a number of metres equal to his Perception Bonus".
+            params["pain"] = idioms.feet((entry["stats"]["characteristics"].get("per") or 0) // 10)
         if "synapse" in row.get("params", []):
             # "the creature's Willpower Bonus x10 metres" (DW core 13961-13962).
             wp = entry["stats"]["characteristics"].get("wp") or 0
@@ -2053,7 +2060,7 @@ SAMPLE = dict(pr=3, wp=40, ws=40, bs=40, sb=4, tb=4, wpb=4, wsb=4, bsb=4, accura
               dice="2d10", bonus=6, max_range=100, kind="fear", skill="awareness", ag=40, agb=4,
               per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4, sense="sight", ag10=4,
               n=4, presence=dict(range_ft=66, modifier=-10, tests=["wp"], enemies=False), kin="ork",
-              instinct="feed", synapse=131)
+              instinct="feed", synapse=131, pain=13)
 
 
 def _validate(rule, pools=()):

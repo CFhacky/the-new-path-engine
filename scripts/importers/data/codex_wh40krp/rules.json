@@ -10544,8 +10544,16 @@
   "gap": "needs primitive: the 40K Incorporeal state, switched on or off by a Half Action (RT core 39095-39103; Incorporeal 38928-38949, no Hoverer in RT). While on, hits deal no damage unless the attacker is a daemon, a Warp creature or another incorporeal creature, or the hit is psychic or from a force weapon. The creature deals no damage to non-incorporeal targets. A policy chooses when to switch. The 'phase' stat is a percentage miss chance, not immunity. The Concealment and Silent Move parts have no fight effect."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Power Through Pain": {
-  "sha256": "aa04df6da082098cdf186c90f11c4c70a990d80f3a7dfce3a7531c31ed3922a1",
-  "gap": "needs primitive: a Pain Token counter. Source is not the RT core (0 hits) but Rogue Trader - The Soul Reaver.md 9365-9399. Each time one or more living creatures (not machines or daemonic) within PerB metres (x3.28 ft, rounded to 5) are killed, Stunned (ffg_stunned), take non-lethal Critical Damage, suffer Blood Loss, or fail a fear or pinning test, the card gains 1 token (at most one per Action or event). At 8 tokens it spends them for +1 fate (the existing 'fate' modifier, MODS line 415, read by fate_left at abilities.py 5618: one Fate re-roll of a failed d100 test, until encounter). Omitted: 1d5 Willpower Damage at session end, the Fate Point vanishing at session end, and the 'otherwise subjected to excruciating pain' GM-timed clause. CORRECTION to the Altered Physique hook (Soul Reaver 13061-13064: regain 1d5 lost Wounds per token): the Wounds-to-HP scale is x5 (idioms.HP_PER_WOUND = 5, as in Seal Wounds, translate.py 1641), not x2, so that is a heal of 5d5 HP per token."
+  "sha256": "1d2bc2be7adc47d8e88a91b33dc241214d034c18607719b854b6a65d051f396f",
+  "kind": "card",
+  "card": {
+   "power_through_pain": {
+    "range_ft": "$pain"
+   }
+  },
+  "params": [
+   "pain"
+  ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Quadruped": {
   "sha256": "15e2c4ba53adf889948b23a9b7d6fc6a139c422fabe87b0f4faa1126c5c78893",

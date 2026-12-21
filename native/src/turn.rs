@@ -312,6 +312,9 @@ const CARD_KEYS: &[&str] = &[
     "toxic_retaliation",
     // roster.Turn.under_ceiling: 40K Hoverer.
     "hover_ceiling",
+    // abilities POWER THROUGH PAIN.
+    "power_through_pain",
+    "non_living",
     // abilities SYNAPSE, INSTINCTIVE BEHAVIOUR.
     "tyranid",
     "synapse",
@@ -380,7 +383,7 @@ const UNIT_KEYS: &[&str] = &[
     "wound_chance",
     // abilities.Turn.fear_upkeep (40K Fear): the highest Fear faced, and the
     // Shock Table result's turn, source and part applied on snapping out.
-    "fear_faced", "shock_turn", "shock_source", "shock_after", "warp_pending",
+    "fear_faced", "shock_turn", "shock_source", "shock_after", "warp_pending", "pain_tokens", "pain_fate",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
     "con_hp",
     // abilities.sync_tb_dr: the DR offset an active Toughness Bonus change applied.
@@ -5975,6 +5978,9 @@ impl Turn {
         // abilities WARP_INSTABILITY: hit points at the start of this step.
         let units = self.s["units"].as_array().map_or(0, Vec::len);
         let hp_start: Vec<i64> = (0..units).map(|k| self.ni(k, "hp")).collect();
+        // abilities POWER THROUGH PAIN: the events and HP the next scan
+        // looks past (the step's, from its start).
+        let mut pain: (usize, Vec<i64>) = (0, hp_start.clone());
         self.moved = false;
         self.charge_attack = None;
         // roster.Turn.run: declaration checks, in the reference order.
@@ -6416,6 +6422,7 @@ impl Turn {
         self.critical_upkeep(i)?;
         self.instinct_upkeep(i)?;
         self.fear_upkeep(i)?;
+        pain = self.pain_scan(&pain)?;
         self.pin_engaged(i)?;
         if let Some(stat) = snare_choice {
             if let Some(rating) = self.s["units"][i]["snare"].as_i64() {
@@ -6472,6 +6479,7 @@ impl Turn {
         self.pin_escape(i)?;
         self.end_own_turn(i)?;
         self.warp_upkeep(i, &hp_start)?;
+        self.pain_scan(&pain)?;
         let index = self.s["index"].as_u64().unwrap_or(0);
         self.s["index"] = json!(index + 1);
         self.close_turn(i, json!({"actor": i, "skipped": skipped}), skipped)
@@ -10560,6 +10568,64 @@ impl Turn {
 
     /// abilities.Turn.bestial_test: 40K Bestial, a Willpower Test when
     /// frightened or injured; failed, it flees, out of the fight.
+    /// abilities.Turn.pain_scan (POWER THROUGH PAIN): one Pain Token for each
+    /// holder near a living creature hurt since the mark; eight buy a Fate
+    /// Point. Returns the next mark.
+    fn pain_scan(&mut self, mark: &(usize, Vec<i64>)) -> R<(usize, Vec<i64>)> {
+        let (start, hp) = mark;
+        let mut hurt = std::collections::BTreeSet::new();
+        for e in &self.events[*start..] {
+            if let Some(t) = e.get("critical_damage").and(e.get("target")).and_then(Value::as_u64) {
+                hurt.insert(t as usize);
+            }
+            if e.get("critical_stunned").is_some() || e.get("blood_loss").is_some() {
+                if let Some(a) = e["actor"].as_u64() {
+                    hurt.insert(a as usize);
+                }
+            }
+            let failed_test = matches!(e.get("kind").and_then(Value::as_str), Some("fear" | "pinning"))
+                && e.get("result") == Some(&json!("failure"));
+            if e.get("stunned_rounds").is_some() || failed_test {
+                if let Some(t) = e.get("tester").and_then(Value::as_u64) {
+                    hurt.insert(t as usize);
+                }
+            }
+        }
+        for (k, &was) in hp.iter().enumerate() {
+            if was > 0 && self.ni(k, "hp") <= 0 {
+                hurt.insert(k);
+            }
+        }
+        let hurt: Vec<usize> = hurt.into_iter()
+            .filter(|&k| living(&self.sheets[k]["card"]) && !truthy(&self.sheets[k]["card"]["non_living"]))
+            .collect();
+        for h in 0..self.ids.len() {
+            let spec = &self.sheets[h]["card"]["power_through_pain"];
+            if !spec.is_object() || !self.present(h) {
+                continue;
+            }
+            let range = spec["range_ft"].as_f64().unwrap_or(0.0);
+            if !hurt.iter().any(|&k| k != h && self.same_plane(h, k) && self.dist(h, k) <= range) {
+                continue;
+            }
+            let tokens = self.s["units"][h]["pain_tokens"].as_i64().unwrap_or(0) + 1;
+            self.s["units"][h]["pain_tokens"] = json!(tokens);
+            self.event(json!({"actor": h, "pain_tokens": tokens}));
+            if tokens >= 8 {
+                self.s["units"][h]["pain_tokens"] = json!(tokens - 8);
+                let fate = self.s["units"][h]["pain_fate"].as_i64().unwrap_or(0) + 1;
+                self.s["units"][h]["pain_fate"] = json!(fate);
+                if let Some(mods) = self.s["units"][h]["mods"].as_array_mut() {
+                    mods.retain(|m| m["group"] != "pain.fate");
+                    mods.push(json!({"stat": "fate", "value": fate, "group": "pain.fate", "until": "encounter",
+                                     "expiry": 0}));
+                }
+                self.event(json!({"actor": h, "pain_fate": fate}));
+            }
+        }
+        Ok((self.events.len(), (0..hp.len()).map(|k| self.ni(k, "hp")).collect()))
+    }
+
     /// abilities.Turn.synapse: a Tyranid within range of another present,
     /// non-hostile Synapse Creature.
     fn synapse(&self, j: usize) -> bool {

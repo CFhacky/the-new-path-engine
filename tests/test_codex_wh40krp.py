@@ -1032,6 +1032,17 @@ class Fear(unittest.TestCase):
                           "--seed", "1", "--gap", "300"])
         self.assertIn("Round 1, Termagant: Termagant tests WP (fear): passes unrolled", fear)
 
+    def test_power_through_pain(self):
+        self.assertEqual(self.card("wych-2-40k")["power_through_pain"], dict(range_ft=13))   # PerB 4 m
+        self.assertTrue(self.card("bloodletter-2-40k")["non_living"])                       # Daemonic
+        log = run_fight(["--python", "wych-2-40k", "kabalite-warrior-2-40k", "vs", "imperial-guardsman-40k",
+                         "imperial-guardsman-40k", "--seed", "1"])
+        self.assertIn("Round 2, Wych: Wych feeds on the pain: Pain Token 1 of 8\n"
+                      "Round 2, Wych: Kabalite Warrior feeds on the pain: Pain Token 1 of 8", log)
+        log = run_fight(["--python", "wych-2-40k", "kabalite-warrior-2-40k", "hellion-2-40k", "vs"]
+                        + ["imperial-guardsman-40k"] * 4 + ["--seed", "2"])
+        self.assertIn("Round 9, Kabalite Warrior: Wych spends 8 Pain Tokens on a Fate Point", log)
+
     def test_mob_rule_counts_the_mob(self):
         self.assertEqual(self.card("ork-boy-2-40k")["mob_rule"], dict(kin="ork", range_ft=33, bonus=10))
         self.assertEqual(self.card("gretchin-40k")["mob_rule"]["kin"], "gretchin")
