@@ -296,9 +296,12 @@ class HandRead(unittest.TestCase):
                         .startswith("needs converter: Sidearm changes the two-weapon pair"))
         self.assertTrue(translate.verdict("wh40krp_talent", "Black Crusade Core Rulebook",
                                           "Weapon Training").startswith(translate.PROFICIENCY))
-        self.assertTrue(translate.verdict("wh40krp_talent", "Only War Core Rulebook",
-                                          "Unarmed Warrior").startswith(
-            "needs primitive: damage die cap (Primitive X)"))
+        # Unarmed Warrior (OW, BC): the Natural Weapon trait, 1d10+SB, Primitive (7).
+        rule, receipt = c.compile_entry("wh40krp_talent", "Unarmed Warrior", "Only War Core Rulebook",
+                                        accuracy=3, sb=4)
+        p = rule["effects"][0]
+        self.assertEqual((p["dice"], p["bonus"], p.get("primitive"), p["die_cap"]), ("2d10", 8, None, 7))
+        self.assertRegex(receipt["text_sha256"], r"^[0-9a-f]{64}$")
 
     def test_batch_four_rows(self):
         # Bio-lightning: the Dark Heresy Power Roll (Psy Rating d10 + WP Bonus
@@ -1034,6 +1037,19 @@ class Fear(unittest.TestCase):
         fear = run_fight(["--python", "termagant-40k", "zoanthrope-40k", "vs", "bloodletter-2-40k",
                           "--seed", "1", "--gap", "300"])
         self.assertIn("Round 1, Termagant: Termagant tests WP (fear): passes unrolled", fear)
+
+    def test_armoury_primitive_caps_each_damage_die(self):
+        from scripts.importers import translated
+        rule, _ = c.compile_weapon("Crossbow", characteristic=40, book="Only War — Core Rulebook")
+        self.assertEqual(rule["effects"][0]["die_cap"], 7)
+        rule, _ = c.compile_weapon("Armoured Gauntlet", characteristic=40, book="Black Crusade — Core Rulebook",
+                                   strength_bonus=4)
+        self.assertEqual(rule["effects"][0]["die_cap"], 6)
+        catalog = json.loads((ROOT / "scripts/importers/data/translated/40k-weapons-batch1.json")
+                             .read_text(encoding="utf8"))
+        bow = catalog["wh40krp_weapon|Black Crusade — Core Rulebook|Crossbow"]
+        self.assertEqual(translated.weapon_rule(bow, attack=5, strength_bonus=2)["effects"][0]["die_cap"], 7)
+        self.assertFalse([o for o in bow["omitted"] if "die cap" in o])
 
     def test_primitive_caps_each_damage_die(self):
         import fight

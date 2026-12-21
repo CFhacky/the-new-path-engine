@@ -729,12 +729,15 @@ def _mods(name, stats, value, kind, **extra):
         params=[], kind=kind, **extra)
 
 
-def _unarmed(primitive, bonus, **extra):
-    """An unarmed profile: 1d10 + bonus (on the Wounds scale, doubled)."""
+def _unarmed(primitive, bonus, die_cap=None, **extra):
+    """An unarmed profile: 1d10 + bonus (on the Wounds scale, doubled);
+    ``die_cap`` is Only War and Black Crusade's Primitive (X)."""
     effect = dict(op="profile", accuracy="$accuracy", dice=f"{D}d10", bonus=bonus,
                   power_category="unarmed")
     if primitive:
         effect["primitive"] = True
+    if die_cap:
+        effect["die_cap"] = die_cap
     return dict(rule=dict(time="main", effects=[effect]), params=["accuracy", "sb"],
                 kind="unarmed attack", **extra)
 
@@ -797,6 +800,17 @@ TRANSLATIONS.update({
         text_source=_OW_MD + " lines 17116-17120, 17167-17179 (OCR: Deadly Natural Weapons "
                              "and Natural Weapons traits)",
         text_sha256="6cb14faee35e9b6cab4c8275f1035af6e348c2b69870875413db61828b392b18"),
+    # Unarmed Warrior (OW, BC): the Natural Weapon trait, unarmed attacks
+    # "from 1d5-3 to 1d10 Primitive (7)" (the trait adds the Strength Bonus).
+    ("wh40krp_talent", "Only War Core Rulebook", "Unarmed Warrior"): _unarmed(
+        False, f"={{{D}*sb}}", die_cap=7, omitted=NATURAL_OMITTED,
+        text_source=_OW_MD + " lines 16828-16835, 17167-17179 (OCR: Unarmed Warrior and the "
+                             "Natural Weapons trait)",
+        text_sha256="9ba767de6fe25145b5788d56e86f8271094b919cfe04d78aabc8f45bc330cd47"),
+    ("wh40krp_talent", "Black Crusade Core Rulebook", "Unarmed Warrior"): _unarmed(
+        False, f"={{{D}*sb}}", die_cap=7, omitted=NATURAL_OMITTED,
+        text_source=_BC_MD + " lines 19817-19824 (OCR)",
+        text_sha256="538f90a17bbc833e6ca87501c89516b8b6b967f6b5d361e97caba258b4b80507"),
     ("wh40krp_talent", "Black Crusade Core Rulebook", "Unarmed Master"): _unarmed(
         False, f"={{{D}*sb}}", omitted=NATURAL_OMITTED,
         text_source=_BC_MD + " lines 21056-21060, 21163-21175 (OCR: Deadly Natural Weapons "
@@ -918,9 +932,6 @@ GAPS.update({
               "needs primitive: an attack modifier against one declared enemy (+10 Weapon Skill) "
               "and effects on allies"),
     **_talent("Two-Weapon Wielder", [DH, RT, DW, OW, BC], TWO_WEAPON),
-    **_talent("Unarmed Warrior", [OW, BC],
-              "needs primitive: damage die cap (Primitive X): the Natural Weapons trait the "
-              "talent grants is 1d10+SB, Primitive (7)"),
     **_talent("Unholy Devotion", [BC],
               "needs primitive: minions who take hits for the character (an Agility Test within "
               "Agility Bonus metres)"),

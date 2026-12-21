@@ -254,6 +254,7 @@ def parry_points(family, kept):
 # give Primitive armour no halving rule.
 PRIMITIVE_AP_LINES = ("dark heresy", "rogue trader", "deathwatch")
 PRIMITIVE_CAP = re.compile(r"\bprimitive\s*[(\[]\s*\d", re.I)
+PRIMITIVE_NUMBER = re.compile(r"\bprimitive\s*[(\[]\s*(\d+)", re.I)
 # A weapon's description paragraph that states a rule of its own (a test, a
 # penalty or bonus imposed, a quality granted, an effect ignored).
 WEAPON_SIDE_RULE = re.compile(
@@ -461,8 +462,16 @@ def forty_k_weapon(row):
     # "Class:" line shows but the special cell lacks (an OCR split) applies.
     missing = [q for q in text_qualities(row) if q not in _split_joined(named, FORTY_K_QUALITY)]
     kept += _check_qualities(missing, FORTY_K_QUALITY)
-    if "primitive" in kept and (not primitive_ap_line(row) or PRIMITIVE_CAP.search(
-            clean(f.get("special")) + " " + _entry_block(row))):
+    die_cap = None
+    if "primitive" in kept and not primitive_ap_line(row):
+        # Only War and Black Crusade: Primitive (X) caps each damage die
+        # (abilities die_cap); the X is in the cell or the entry's text.
+        caps = {int(n) for n in PRIMITIVE_NUMBER.findall(clean(f.get("special")) + " " + _entry_block(row))}
+        if len(caps) != 1:
+            raise Unsupported("source: Primitive without one printed number", clean(f.get("special")))
+        die_cap = caps.pop()
+        kept = [q for q in kept if q != "primitive"]
+    elif "primitive" in kept and PRIMITIVE_CAP.search(clean(f.get("special")) + " " + _entry_block(row)):
         raise Unsupported("needs primitive: damage die cap (Primitive X)", clean(f.get("special")))
     side = weapon_side_rule(row)
     if side:
@@ -475,7 +484,7 @@ def forty_k_weapon(row):
     out = dict(dice=f"{int(m[1])}d{int(m[2])}", bonus=bonus, kept=kept,
                damage_type=(m[5] or "").upper() or None, pen=int(pen),
                primitive="primitive" in kept, braced=klass == "heavy",
-               drop_lowest=int("tearing" in kept))
+               drop_lowest=int("tearing" in kept), **({"die_cap": die_cap} if die_cap else {}))
     rng = clean(f.get("rng"))
     if klass == "melee" or (klass == "exotic" and rng in ("", "-")):
         out.update(ranged=False, strength_bonus=True)
@@ -553,6 +562,8 @@ def _profile(parsed, attack, strength_bonus):
         effect["pen"] = parsed["pen"]
     if parsed.get("primitive"):
         effect["primitive"] = True
+    if parsed.get("die_cap"):
+        effect["die_cap"] = parsed["die_cap"]
     if parsed.get("drop_lowest"):
         effect["drop_lowest"] = parsed["drop_lowest"]
     if parsed["ranged"]:

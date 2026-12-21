@@ -4295,7 +4295,8 @@
       "strength": 1,
       "critical": 20,
       "multiplier": 2,
-      "ranged": false
+      "ranged": false,
+      "die_cap": 6
     },
     "gurps": {
       "trait": "40K Weapon: Shield",
@@ -4305,9 +4306,7 @@
     "basis": [
       "Arms queue rank 407. Black Crusade — Core Rulebook, PDF p. 166. Source profile 1d10+0 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
-    "omitted": [
-      "Primitive (6) damage die cap"
-    ],
+    "omitted": [],
     "rules": {
       "Shield Defense": {
         "time": "initial",
@@ -4420,7 +4419,8 @@
       "strength": 1,
       "critical": 20,
       "multiplier": 2,
-      "ranged": false
+      "ranged": false,
+      "die_cap": 6
     },
     "gurps": {
       "trait": "40K Weapon: Shields",
@@ -4431,7 +4431,6 @@
       "Arms queue rank 410. Only War — Core Rulebook, PDF p. 186. Source profile 1d5+0 I Pen 0; converted to 3.5e weapon profile (1d6+0) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (6) damage die cap",
       "Footnote (†) weapon rule"
     ],
     "rules": {
@@ -5124,7 +5123,8 @@
       "critical": 20,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 49
+      "max_range": 49,
+      "die_cap": 5
     },
     "gurps": {
       "trait": "40K Weapon: Sling",
@@ -5135,7 +5135,6 @@
       "Arms queue rank 433. Only War — Core Rulebook, PDF p. 176. Source profile 1d10-2 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (5) damage die cap",
       "Clip 1, Reload Full"
     ]
   },
@@ -5211,7 +5210,8 @@
       "strength": 1,
       "critical": 19,
       "multiplier": 2,
-      "ranged": false
+      "ranged": false,
+      "die_cap": 8
     },
     "gurps": {
       "trait": "40K Weapon: Spear",
@@ -5221,9 +5221,7 @@
     "basis": [
       "Arms queue rank 436. Only War — Core Rulebook, PDF p. 186. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
-    "omitted": [
-      "Primitive (8) damage die cap"
-    ]
+    "omitted": []
   },
   "wh40krp_weapon|Dark Heresy — The Inquisitor's Handbook|Spectre": {
     "sha256": [
@@ -5405,7 +5403,8 @@
       "strength": 1,
       "critical": 20,
       "multiplier": 2,
-      "ranged": false
+      "ranged": false,
+      "die_cap": 7
     },
     "gurps": {
       "trait": "40K Weapon: Staff",
@@ -5415,9 +5414,7 @@
     "basis": [
       "Arms queue rank 442. Only War — Core Rulebook, PDF p. 186. Source profile 1d10+0 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
-    "omitted": [
-      "Primitive (7) damage die cap"
-    ],
+    "omitted": [],
     "rules": {
       "Staff Defense": {
         "time": "initial",
@@ -6135,7 +6132,8 @@
       "multiplier": 2,
       "ranged": true,
       "max_range": 394,
-      "drop_lowest": 1
+      "drop_lowest": 1,
+      "die_cap": 8
     },
     "gurps": {
       "trait": "40K Weapon: Thresher Support Gun",
@@ -6146,7 +6144,6 @@
       "Arms queue rank 466. Black Crusade — Tome of Blood, PDF p. 38. Source profile 1d10+5 R Pen 0; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (8) damage die cap",
       "40K quality: Crippling (2)",
       "40K quality: Special",
       "RoF -/-/6, Clip 200, Reload 2Full"
@@ -6412,7 +6409,8 @@
       "strength": 1,
       "critical": 20,
       "multiplier": 2,
-      "ranged": false
+      "ranged": false,
+      "die_cap": 7
     },
     "gurps": {
       "trait": "40K Weapon: Truncheon",
@@ -6422,9 +6420,7 @@
     "basis": [
       "Arms queue rank 474. Only War — Core Rulebook, PDF p. 186. Source profile 1d10+0 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
-    "omitted": [
-      "Primitive (7) damage die cap"
-    ]
+    "omitted": []
   },
   "wh40krp_weapon|Only War — Hammer of the Emperor|Tube Charge": {
     "sha256": [
@@ -6742,7 +6738,8 @@
       "critical": 20,
       "multiplier": 2,
       "ranged": false,
-      "pen": 1
+      "pen": 1,
+      "die_cap": 8
     },
     "gurps": {
       "trait": "40K Weapon: Warhammer",
@@ -6753,7 +6750,6 @@
       "Arms queue rank 485. Only War — Core Rulebook, PDF p. 186. Source profile 1d10+2 I Pen 1; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (8) damage die cap",
       "Special text in cell: †† Provides Armour 2 to the Body and Arm wielding the Shield."
     ]
   },

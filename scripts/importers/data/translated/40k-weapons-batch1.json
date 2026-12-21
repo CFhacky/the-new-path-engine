@@ -149,7 +149,8 @@
       "strength": 1,
       "critical": 20,
       "multiplier": 2,
-      "ranged": false
+      "ranged": false,
+      "die_cap": 6
     },
     "gurps": {
       "trait": "40K Weapon: Armoured Gauntlet",
@@ -159,9 +160,7 @@
     "basis": [
       "Arms queue rank 44. Black Crusade — Core Rulebook, PDF p. 166. Source profile 1d5+1 I Pen 0; converted to 3.5e weapon profile (1d6+0) and GURPS 4e Ultra-Tech."
     ],
-    "omitted": [
-      "Primitive (6) damage die cap"
-    ]
+    "omitted": []
   },
   "wh40krp_weapon|Deathwatch — First Founding|Artifcer Omnissian Axe": {
     "sha256": [
@@ -1240,7 +1239,8 @@
       "critical": 20,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 66
+      "max_range": 66,
+      "die_cap": 7
     },
     "gurps": {
       "trait": "40K Weapon: Boiler Cannon",
@@ -1251,7 +1251,6 @@
       "Arms queue rank 80. Black Crusade — Tome of Blood, PDF p. 38. Source profile 3d10+0 E Pen 0; converted to 3.5e weapon profile (3d10+0) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (7) damage die cap",
       "40K quality: Overheats",
       "40K quality: Spray",
       "40K quality: Toxic (3)",
@@ -1459,7 +1458,8 @@
       "critical": 19,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 131
+      "max_range": 131,
+      "die_cap": 6
     },
     "gurps": {
       "trait": "40K Weapon: Bow",
@@ -1470,7 +1470,6 @@
       "Arms queue rank 87. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (6) damage die cap",
       "Clip 1"
     ]
   },
@@ -1487,7 +1486,8 @@
       "critical": 19,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 98
+      "max_range": 98,
+      "die_cap": 6
     },
     "gurps": {
       "trait": "40K Weapon: Bow",
@@ -1498,7 +1498,6 @@
       "Arms queue rank 88. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (6) damage die cap",
       "Clip 1"
     ]
   },
@@ -1651,7 +1650,8 @@
       "critical": 19,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 98
+      "max_range": 98,
+      "die_cap": 7
     },
     "gurps": {
       "trait": "40K Weapon: Buzza Bomb",
@@ -1662,7 +1662,6 @@
       "Arms queue rank 93. Black Crusade — Tome of Blood, PDF p. 84. Source profile 1d10+5 R Pen 0; converted to 3.5e weapon profile (1d10+2) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (7) damage die cap",
       "40K quality: Blast (4)",
       "40K quality: Crippling (1)",
       "40K quality: Devastating (1)",
@@ -2468,7 +2467,8 @@
       "critical": 19,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 98
+      "max_range": 98,
+      "die_cap": 7
     },
     "gurps": {
       "trait": "40K Weapon: Crossbow",
@@ -2479,7 +2479,6 @@
       "Arms queue rank 118. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+1 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (7) damage die cap",
       "Clip 1, Reload 2 Full"
     ]
   },
@@ -2496,7 +2495,8 @@
       "critical": 19,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 98
+      "max_range": 98,
+      "die_cap": 7
     },
     "gurps": {
       "trait": "40K Weapon: Crossbow",
@@ -2507,7 +2507,6 @@
       "Arms queue rank 119. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (7) damage die cap",
       "Clip 1, Reload 2Full"
     ]
   },
@@ -4000,7 +3999,8 @@
       "critical": 20,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 98
+      "max_range": 98,
+      "die_cap": 8
     },
     "gurps": {
       "trait": "40K Weapon: Flintlock Musket",
@@ -4011,7 +4011,6 @@
       "Arms queue rank 169. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+3 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (8) damage die cap",
       "40K quality: Unreliable",
       "Clip 1, Reload 5 Full"
     ]
@@ -4029,7 +4028,8 @@
       "critical": 20,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 98
+      "max_range": 98,
+      "die_cap": 8
     },
     "gurps": {
       "trait": "40K Weapon: Flintlock Musket",
@@ -4040,7 +4040,6 @@
       "Arms queue rank 170. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+3 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (8) damage die cap",
       "40K quality: Unreliable",
       "Clip 1, Reload 5 Full"
     ]
@@ -4058,7 +4057,8 @@
       "critical": 20,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 49
+      "max_range": 49,
+      "die_cap": 8
     },
     "gurps": {
       "trait": "40K Weapon: Flintlock Pistol",
@@ -4069,7 +4069,6 @@
       "Arms queue rank 171. Black Crusade — Core Rulebook, PDF p. 155. Source profile 1d10+2 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (8) damage die cap",
       "40K quality: Unreliable",
       "Clip 1, Reload 3 Full"
     ]
@@ -4116,7 +4115,8 @@
       "critical": 20,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 49
+      "max_range": 49,
+      "die_cap": 8
     },
     "gurps": {
       "trait": "40K Weapon: Flintlock Pistol",
@@ -4127,7 +4127,6 @@
       "Arms queue rank 173. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+2 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (8) damage die cap",
       "40K quality: Unreliable",
       "Clip 1, Reload 3 Full"
     ]
@@ -5385,7 +5384,8 @@
       "critical": 19,
       "multiplier": 2,
       "ranged": false,
-      "drop_lowest": 1
+      "drop_lowest": 1,
+      "die_cap": 6
     },
     "gurps": {
       "trait": "40K Weapon: Groxwhip",
@@ -5396,7 +5396,6 @@
       "Arms queue rank 210. Only War — Core Rulebook, PDF p. 186. Source profile 1d10+3 R Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (6) damage die cap",
       "40K quality: Flexible"
     ]
   },
@@ -5539,7 +5538,8 @@
       "strength": 1,
       "critical": 20,
       "multiplier": 2,
-      "ranged": false
+      "ranged": false,
+      "die_cap": 9
     },
     "gurps": {
       "trait": "40K Weapon: Hammer",
@@ -5549,9 +5549,7 @@
     "basis": [
       "Arms queue rank 215. Black Crusade — Core Rulebook, PDF p. 166. Source profile 1d10+1 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
-    "omitted": [
-      "Primitive (9) damage die cap"
-    ],
+    "omitted": [],
     "rules": {
       "Hammer Defense": {
         "time": "initial",
@@ -5580,7 +5578,8 @@
       "critical": 19,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 49
+      "max_range": 49,
+      "die_cap": 5
     },
     "gurps": {
       "trait": "40K Weapon: Hand Bow",
@@ -5591,7 +5590,6 @@
       "Arms queue rank 217. Only War — Core Rulebook, PDF p. 176. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (5) damage die cap",
       "Clip 1, Reload Full"
     ]
   },
@@ -5815,7 +5813,8 @@
       "multiplier": 2,
       "ranged": true,
       "max_range": 131,
-      "snare": 1
+      "snare": 1,
+      "die_cap": 9
     },
     "gurps": {
       "trait": "40K Weapon: Harpoon Gun",
@@ -5826,7 +5825,6 @@
       "Arms queue rank 225. Black Crusade — Core Rulebook, PDF p. 155. Source profile 2d10+2 R Pen 0; converted to 3.5e weapon profile (2d10+1) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (9) damage die cap",
       "40K quality: Crippling (5)",
       "Clip 1, Reload 4 Full",
       "Weapon text rule (can be used as)"
@@ -6614,7 +6612,8 @@
       "strength": 1,
       "critical": 20,
       "multiplier": 2,
-      "ranged": false
+      "ranged": false,
+      "die_cap": 7
     },
     "gurps": {
       "trait": "40K Weapon: Improvised",
@@ -6625,7 +6624,6 @@
       "Arms queue rank 251. Black Crusade — Core Rulebook, PDF p. 166. Source profile 1d10+0 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (7) damage die cap",
       "Special text in cell: Varies Plentiful",
       "Special text in cell: Knife",
       "Special text in cell: Melee/",
@@ -6741,7 +6739,8 @@
       "critical": 20,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 16
+      "max_range": 16,
+      "die_cap": 7
     },
     "gurps": {
       "trait": "40K Weapon: Improvised",
@@ -6752,7 +6751,6 @@
       "Arms queue rank 254. Only War — Core Rulebook, PDF p. 186. Source profile 1d10-2 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (7) damage die cap",
       "Weapon text rule (counts as)"
     ],
     "rules": {
@@ -7000,7 +6998,8 @@
       "critical": 20,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 98
+      "max_range": 98,
+      "die_cap": 8
     },
     "gurps": {
       "trait": "40K Weapon: Kroot Flintlock",
@@ -7011,7 +7010,6 @@
       "Arms queue rank 262. Black Crusade — Tome of Blood, PDF p. 80. Source profile 1d10+3 I Pen 0; converted to 3.5e weapon profile (1d10+1) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (8) damage die cap",
       "40K quality: Special",
       "40K quality: Unreliable",
       "Clip 1, Reload 2 Full"
@@ -7030,7 +7028,8 @@
       "critical": 19,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 98
+      "max_range": 98,
+      "die_cap": 8
     },
     "gurps": {
       "trait": "40K Weapon: Kroot Shortbow",
@@ -7041,7 +7040,6 @@
       "Arms queue rank 263. Black Crusade — Tome of Blood, PDF p. 80. Source profile 1d10+0 R Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (8) damage die cap",
       "40K quality: Special",
       "40K quality: Toxic (2)",
       "Clip 1",
@@ -7061,7 +7059,8 @@
       "critical": 20,
       "multiplier": 2,
       "ranged": true,
-      "max_range": 10
+      "max_range": 10,
+      "die_cap": 6
     },
     "gurps": {
       "trait": "40K Weapon: Kursian",
@@ -7072,7 +7071,6 @@
       "Arms queue rank 264. Black Crusade — Tome of Blood, PDF p. 39. Source profile 1d10+0 I Pen 0; converted to 3.5e weapon profile (1d10+0) and GURPS 4e Ultra-Tech."
     ],
     "omitted": [
-      "Primitive (6) damage die cap",
       "40K quality: Unwieldy"
     ]
   },

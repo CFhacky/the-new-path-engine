@@ -3584,7 +3584,29 @@
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Unarmed Warrior": {
   "sha256": "4b1f89d3d2d220396a5db3114ae54b9d1a93598a635fe165ac78eeb4ac0a3c75",
-  "gap": "needs primitive: damage die cap (Primitive X): the Natural Weapons trait the talent grants is 1d10+SB, Primitive (7)"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "2d10",
+     "bonus": "={2*sb}",
+     "power_category": "unarmed",
+     "die_cap": 7
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "sb"
+  ],
+  "kind": "unarmed attack",
+  "omitted": [
+   "no Parry with natural weapons, cannot be disarmed, immune to Power Field (no such rules on the card)"
+  ],
+  "text_source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Core Rulebook.md lines 19817-19824 (OCR)",
+  "text_sha256": "538f90a17bbc833e6ca87501c89516b8b6b967f6b5d361e97caba258b4b80507"
  },
  "wh40krp_talent|Black Crusade Core Rulebook|Unholy Devotion": {
   "sha256": "b2457bf874be43fdcd60cfc3f101cad9b2fdce1e2e4b74d95cd63ee27e79709b",
@@ -6980,7 +7002,29 @@
  },
  "wh40krp_talent|Only War Core Rulebook|Unarmed Warrior": {
   "sha256": "d6772387f32f463c3268cc5f1a8405627cbec024e8bda6e0953e6145fa02d7ab",
-  "gap": "needs primitive: damage die cap (Primitive X): the Natural Weapons trait the talent grants is 1d10+SB, Primitive (7)"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "2d10",
+     "bonus": "={2*sb}",
+     "power_category": "unarmed",
+     "die_cap": 7
+    }
+   ]
+  },
+  "params": [
+   "accuracy",
+   "sb"
+  ],
+  "kind": "unarmed attack",
+  "omitted": [
+   "no Parry with natural weapons, cannot be disarmed, immune to Power Field (no such rules on the card)"
+  ],
+  "text_source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Core Rulebook.md lines 16828-16835, 17167-17179 (OCR: Unarmed Warrior and the Natural Weapons trait)",
+  "text_sha256": "9ba767de6fe25145b5788d56e86f8271094b919cfe04d78aabc8f45bc330cd47"
  },
  "wh40krp_talent|Only War Core Rulebook|Unremarkable": {
   "sha256": "f68a3458d252c163dc1275ebd5aa27ae0ec310422d5bf82a532b0e4c70c4b14b",

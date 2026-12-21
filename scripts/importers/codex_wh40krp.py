@@ -262,7 +262,6 @@ WEAPON_HAND = {
         dict(gap="needs primitive: psychic channelling (Force)"),
     "wh40krp_weapon|black crusade tome of fate|heavy gauss cannon":
         dict(gap="needs primitive: minimum damage die (Proven (4)) and the Gauss quality"),
-    "wh40krp_weapon|black crusade tome of blood|kursian": dict(gap=PRIMITIVE_CAP_GAP),
     # Rogue Trader core p.128: the row prints Blast (4), which the index's
     # Special cell lost.
     "wh40krp_weapon|rogue trader core rulebook|frag": dict(gap=QUALITY_GAPS["blast"]),
@@ -307,18 +306,26 @@ def weapon_profile(w, strength_bonus=None):
         if klass not in ("thrown",) and not rof.startswith(("S", "1")):
             raise Unsupported("needs primitive: automatic fire (degrees of success)", rof)
     qualities = []
+    die_cap = None
     for q in re.split(r",\s*", w.get("special") or ""):
         base = fold(re.sub(r"\s*[\(\[].*", "", q))
         if not base or (base == "special" and "special" in hand_entry):
             continue
-        if base == "primitive" and (re.search(r"[\(\[]\s*\d", q)
-                                    or not primitive_ap_line(w.get("book"))):
+        number = re.search(r"[\(\[]\s*(\d+)", q)
+        if base == "primitive" and not primitive_ap_line(w.get("book")):
+            # Only War and Black Crusade: Primitive (X) caps each damage die
+            # (abilities die_cap).
+            if not number:
+                raise Unsupported("source: Primitive without its number", q.strip())
+            die_cap = int(number[1])
+            continue
+        if base == "primitive" and number:
             raise Unsupported(PRIMITIVE_CAP_GAP, q.strip())
         if base in NO_ENGINE_EFFECT or base in APPLIED_QUALITIES:
             qualities.append(base)
             continue
         raise Unsupported(QUALITY_GAPS.get(base, "source: weapon quality " + base), q.strip())
-    return int(m[1]), int(m[2]), int(m[3] or 0), ranged, metres, qualities, int(pen)
+    return int(m[1]), int(m[2]), int(m[3] or 0), ranged, metres, qualities, int(pen), die_cap
 
 
 def _armour_terms(effect, pen, qualities):
@@ -339,7 +346,7 @@ def _recovered_module():
     return codex_recovered_warhammer
 
 
-def full_text_gap(book, name):
+def full_text_gap(book, name, die_cap=None):
     """A gap the weapon's full text shows but its index cells miss (an OCR
     shift can leave the Special cell empty): a quality named in its table row
     that the engine lacks, Primitive (X), or a rule stated in its description.
@@ -353,8 +360,13 @@ def full_text_gap(book, name):
         for q in names:
             if q in gaps:
                 return gaps[q]
-        if "primitive" in names and (not primitive_ap_line(book) or rw.PRIMITIVE_CAP.search(
-                rw.clean(row["f"].get("special")) + " " + rw._entry_block(row))):
+        text = rw.clean(row["f"].get("special")) + " " + rw._entry_block(row)
+        if "primitive" in names and not primitive_ap_line(book):
+            # Primitive (X): applied when the cells' X is the one the text
+            # prints (die_cap); a text-only or differing X is a gap.
+            if not die_cap or {int(n) for n in rw.PRIMITIVE_NUMBER.findall(text)} != {die_cap}:
+                return PRIMITIVE_CAP_GAP
+        elif "primitive" in names and rw.PRIMITIVE_CAP.search(text):
             return PRIMITIVE_CAP_GAP
         if rw.weapon_side_rule(row):
             return "needs primitive: weapon side rule in its text"
@@ -367,8 +379,8 @@ def compile_weapon(name, *, characteristic, book=None, strength_bonus=None):
     wielder's Strength Bonus is the sheet's to add (and sets a thrown
     weapon's "SBxN" range)."""
     w = _weapon_record(name, book)
-    dice, faces, bonus, ranged, metres, qualities, pen = weapon_profile(w, strength_bonus)
-    gap = full_text_gap(w["book"], w["name"])
+    dice, faces, bonus, ranged, metres, qualities, pen, die_cap = weapon_profile(w, strength_bonus)
+    gap = full_text_gap(w["book"], w["name"], die_cap)
     if gap:
         raise Unsupported(gap)
     d, b = idioms.damage(dice, faces, bonus)
@@ -377,6 +389,8 @@ def compile_weapon(name, *, characteristic, book=None, strength_bonus=None):
                   requires_limb="Arm/Weapon Hand")
     if ranged:
         effect.update(ranged=True, max_range=idioms.feet(metres))
+    if die_cap:
+        effect["die_cap"] = die_cap
     _armour_terms(effect, pen, qualities)
     effect.update(WEAPON_HAND.get(row_key("wh40krp_weapon", w["book"], w["name"]), {}).get("special", {}))
     rule = dict(time="main", effects=[effect])
