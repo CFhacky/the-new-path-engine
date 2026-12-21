@@ -1,0 +1,264 @@
+{
+  "system": "35",
+  "coin": 300,
+  "king": 5000,
+  "water": 91800,
+  "flags": [
+    "paid",
+    "key",
+    "workers",
+    "allies",
+    "joined",
+    "relief",
+    "horse",
+    "frost",
+    "closed",
+    "laundry"
+  ],
+  "dead": 6,
+  "refugees": 0,
+  "turns": [
+    {
+      "watch": "pits",
+      "choice": "B",
+      "move": "Give Bors the song",
+      "gates": [],
+      "dice": [],
+      "events": [
+        "Bors buries the tooth."
+      ],
+      "after": {
+        "coin": 100,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "gate",
+      "choice": "C",
+      "move": "Climb the grate",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "3.5e",
+          "label": "Stenn climbs",
+          "dc": 20,
+          "modifier": 10,
+          "roll_d20": 15,
+          "total": 25,
+          "success": true,
+          "critical": false,
+          "fumble": false,
+          "header": "═══ SKILL CHECK: Stenn climbs (3.5e) ═══\nd20 roll: 15 + modifier +10 = 25  vs DC 20\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [],
+      "after": {
+        "coin": 100,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "key"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "glass",
+      "choice": "C",
+      "move": "Empty the bench",
+      "gates": [],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 100,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "key",
+        "workers",
+        "allies"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "kiln",
+      "choice": "A",
+      "move": "Share the watch",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "3.5e",
+          "label": "Union",
+          "dc": 30,
+          "modifier": 24,
+          "roll_d20": 18,
+          "total": 42,
+          "success": true,
+          "critical": false,
+          "fumble": false,
+          "header": "═══ SKILL CHECK: Union (3.5e) ═══\nd20 roll: 18 + modifier +24 = 42  vs DC 30\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "Stenn sits until seven."
+      ],
+      "after": {
+        "coin": 100,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "key",
+        "workers",
+        "allies",
+        "joined",
+        "relief"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "barracks",
+      "choice": "C",
+      "move": "Follow Vey",
+      "gates": [
+        "rescue"
+      ],
+      "dice": [],
+      "events": [
+        "Beg Sava to bring daylight",
+        "6 sleepers rescued."
+      ],
+      "after": {
+        "coin": 100,
+        "king": 5000,
+        "water": 91800,
+        "dead": 6,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "key",
+        "workers",
+        "allies",
+        "joined",
+        "relief",
+        "horse"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "ridge",
+      "choice": "B",
+      "move": "Smash the winter bell",
+      "gates": [
+        "rescue",
+        "answer"
+      ],
+      "dice": [],
+      "events": [
+        "0 displaced. Sava delivered alive."
+      ],
+      "after": {
+        "coin": 300,
+        "king": 5000,
+        "water": 91800,
+        "dead": 6,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "key",
+        "workers",
+        "allies",
+        "joined",
+        "relief",
+        "horse",
+        "frost"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "lamp",
+      "choice": "C",
+      "move": "Keep the gate",
+      "gates": [
+        "rescue",
+        "answer"
+      ],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 300,
+        "king": 5000,
+        "water": 91800,
+        "dead": 6,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "key",
+        "workers",
+        "allies",
+        "joined",
+        "relief",
+        "horse",
+        "frost",
+        "closed"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "spring",
+      "choice": "C",
+      "move": "Leave the tongue alone",
+      "gates": [
+        "rescue",
+        "answer"
+      ],
+      "dice": [],
+      "events": [
+        "Nara and nine others lodged.",
+        "The guild pours by hand."
+      ],
+      "after": {
+        "coin": 300,
+        "king": 5000,
+        "water": 91800,
+        "dead": 6,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "key",
+        "workers",
+        "allies",
+        "joined",
+        "relief",
+        "horse",
+        "frost",
+        "closed",
+        "laundry"
+      ],
+      "backend": "rust"
+    }
+  ]
+}

@@ -1,0 +1,7621 @@
+{
+ "1": [
+  {
+   "job": 1,
+   "initial": 13,
+   "carrier": "Vara",
+   "hand": "Dorn",
+   "hand_hp": 14,
+   "init": {
+    "Vara": [
+     3,
+     3,
+     3862861725
+    ],
+    "Dorn": [
+     11,
+     1,
+     813556675
+    ],
+    "Bow": [
+     18,
+     2,
+     2897324708
+    ],
+    "Mage": [
+     2,
+     1,
+     2191956063
+    ]
+   },
+   "order": [
+    "Bow",
+    "Dorn",
+    "Vara",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Bow",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Dorn",
+     "hold rope",
+     0
+    ],
+    [
+     1,
+     "Vara",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Mage",
+     "stone pier",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "stone pier",
+     20
+    ],
+    [
+     2,
+     "Dorn",
+     "hold rope",
+     20
+    ],
+    [
+     2,
+     "Vara",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 13,
+   "position": 40,
+   "arrows": 3,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  },
+  {
+   "job": 1,
+   "initial": 13,
+   "carrier": "Vara",
+   "hand": "Dorn",
+   "hand_hp": 14,
+   "init": {
+    "Vara": [
+     3,
+     3,
+     3862861725
+    ],
+    "Dorn": [
+     11,
+     1,
+     813556675
+    ],
+    "Bow": [
+     18,
+     2,
+     2897324708
+    ],
+    "Mage": [
+     2,
+     1,
+     2191956063
+    ]
+   },
+   "order": [
+    "Bow",
+    "Dorn",
+    "Vara",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Bow",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Dorn",
+     "drop shutter",
+     0
+    ],
+    [
+     1,
+     "Vara",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Mage",
+     "stone pier",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "stone pier",
+     20
+    ],
+    [
+     2,
+     "Dorn",
+     "hold rope",
+     20
+    ],
+    [
+     2,
+     "Vara",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 13,
+   "position": 40,
+   "arrows": 3,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  }
+ ],
+ "2": [
+  {
+   "job": 2,
+   "initial": 11,
+   "carrier": "Leth",
+   "hand": "Bran",
+   "hand_hp": 18,
+   "init": {
+    "Leth": [
+     10,
+     1,
+     1914853159
+    ],
+    "Bran": [
+     17,
+     1,
+     4065392908
+    ],
+    "Bow": [
+     3,
+     2,
+     4174017386
+    ],
+    "Mage": [
+     1,
+     1,
+     3058674754
+    ]
+   },
+   "order": [
+    "Bran",
+    "Leth",
+    "Bow",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Bran",
+     "hold rope",
+     0
+    ],
+    [
+     1,
+     "Leth",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Bow",
+     "Leth",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Leth",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 5,
+      "d20_total": 9,
+      "target_ac": 16,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     11
+    ],
+    [
+     1,
+     "Mage",
+     "Leth",
+     20,
+     {
+      "damage": 8,
+      "dice": [
+       2,
+       4
+      ]
+     },
+     3
+    ],
+    [
+     2,
+     "Bran",
+     "hold rope",
+     20
+    ],
+    [
+     2,
+     "Leth",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 3,
+   "position": 40,
+   "arrows": 2,
+   "slots": 0,
+   "receipt": "lost",
+   "safe": true
+  },
+  {
+   "job": 2,
+   "initial": 11,
+   "carrier": "Leth",
+   "hand": "Bran",
+   "hand_hp": 18,
+   "init": {
+    "Leth": [
+     10,
+     1,
+     1914853159
+    ],
+    "Bran": [
+     17,
+     1,
+     4065392908
+    ],
+    "Bow": [
+     3,
+     2,
+     4174017386
+    ],
+    "Mage": [
+     1,
+     1,
+     3058674754
+    ]
+   },
+   "order": [
+    "Bran",
+    "Leth",
+    "Bow",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Bran",
+     "drop shutter",
+     0
+    ],
+    [
+     1,
+     "Leth",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Bow",
+     "Leth",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Leth",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 5,
+      "d20_total": 9,
+      "target_ac": 16,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     11
+    ],
+    [
+     2,
+     "Bran",
+     "hold rope",
+     20
+    ],
+    [
+     2,
+     "Leth",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 11,
+   "position": 40,
+   "arrows": 2,
+   "slots": 1,
+   "receipt": "lost",
+   "safe": true
+  }
+ ],
+ "3": [
+  {
+   "job": 3,
+   "initial": 18,
+   "carrier": "Senn",
+   "hand": "Moss",
+   "hand_hp": 4,
+   "init": {
+    "Senn": [
+     19,
+     1,
+     2929321862
+    ],
+    "Moss": [
+     19,
+     1,
+     3987798540
+    ],
+    "Bow": [
+     15,
+     2,
+     2766071348
+    ],
+    "Mage": [
+     12,
+     1,
+     3908865382
+    ]
+   },
+   "order": [
+    "Moss",
+    "Senn",
+    "Bow",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Moss",
+     "hold rope",
+     0
+    ],
+    [
+     1,
+     "Senn",
+     "cross",
+     10
+    ],
+    [
+     1,
+     "Bow",
+     "Senn",
+     10,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 5,
+      "d20_total": 9,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     18
+    ],
+    [
+     1,
+     "Mage",
+     "Senn",
+     10,
+     {
+      "damage": 6,
+      "dice": [
+       3,
+       1
+      ]
+     },
+     12
+    ],
+    [
+     2,
+     "Moss",
+     "hold rope",
+     10
+    ],
+    [
+     2,
+     "Senn",
+     "cross",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "stone pier",
+     20
+    ],
+    [
+     2,
+     "Mage",
+     "stone pier",
+     20
+    ],
+    [
+     3,
+     "Moss",
+     "hold rope",
+     20
+    ],
+    [
+     3,
+     "Senn",
+     "cross",
+     30
+    ],
+    [
+     3,
+     "Bow",
+     "Senn",
+     30,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 3,
+      "d20_total": 7,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     12
+    ],
+    [
+     4,
+     "Moss",
+     "hold rope",
+     30
+    ],
+    [
+     4,
+     "Senn",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 12,
+   "position": 40,
+   "arrows": 1,
+   "slots": 0,
+   "receipt": "full",
+   "safe": true
+  },
+  {
+   "job": 3,
+   "initial": 18,
+   "carrier": "Senn",
+   "hand": "Moss",
+   "hand_hp": 4,
+   "init": {
+    "Senn": [
+     19,
+     1,
+     2929321862
+    ],
+    "Moss": [
+     19,
+     1,
+     3987798540
+    ],
+    "Bow": [
+     15,
+     2,
+     2766071348
+    ],
+    "Mage": [
+     12,
+     1,
+     3908865382
+    ]
+   },
+   "order": [
+    "Moss",
+    "Senn",
+    "Bow",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Moss",
+     "drop shutter",
+     0
+    ],
+    [
+     1,
+     "Senn",
+     "cross",
+     10
+    ],
+    [
+     1,
+     "Bow",
+     "Senn",
+     10,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 5,
+      "d20_total": 9,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     18
+    ],
+    [
+     2,
+     "Moss",
+     "hold rope",
+     10
+    ],
+    [
+     2,
+     "Senn",
+     "cross",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "stone pier",
+     20
+    ],
+    [
+     2,
+     "Mage",
+     "stone pier",
+     20
+    ],
+    [
+     3,
+     "Moss",
+     "hold rope",
+     20
+    ],
+    [
+     3,
+     "Senn",
+     "cross",
+     30
+    ],
+    [
+     3,
+     "Bow",
+     "Senn",
+     30,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 3,
+      "d20_total": 7,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     18
+    ],
+    [
+     4,
+     "Moss",
+     "hold rope",
+     30
+    ],
+    [
+     4,
+     "Senn",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 18,
+   "position": 40,
+   "arrows": 1,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  }
+ ],
+ "4": [
+  {
+   "job": 4,
+   "initial": 8,
+   "carrier": "Harl",
+   "hand": "Bess",
+   "hand_hp": 6,
+   "init": {
+    "Harl": [
+     1,
+     2,
+     3646199719
+    ],
+    "Bess": [
+     2,
+     1,
+     2743389846
+    ],
+    "Bow": [
+     5,
+     2,
+     596155311
+    ],
+    "Mage": [
+     9,
+     1,
+     3527458264
+    ]
+   },
+   "order": [
+    "Mage",
+    "Bow",
+    "Harl",
+    "Bess"
+   ],
+   "events": [
+    [
+     1,
+     "Mage",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Bow",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Harl",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Bess",
+     "hold rope",
+     20
+    ],
+    [
+     2,
+     "Mage",
+     "Harl",
+     20,
+     {
+      "damage": 8,
+      "dice": [
+       3,
+       3
+      ]
+     },
+     0
+    ]
+   ],
+   "hp": 0,
+   "position": 20,
+   "arrows": 3,
+   "slots": 0,
+   "receipt": "stranded",
+   "safe": false
+  },
+  {
+   "job": 4,
+   "initial": 8,
+   "carrier": "Harl",
+   "hand": "Bess",
+   "hand_hp": 6,
+   "init": {
+    "Harl": [
+     1,
+     2,
+     3646199719
+    ],
+    "Bess": [
+     2,
+     1,
+     2743389846
+    ],
+    "Bow": [
+     5,
+     2,
+     596155311
+    ],
+    "Mage": [
+     9,
+     1,
+     3527458264
+    ]
+   },
+   "order": [
+    "Mage",
+    "Bow",
+    "Harl",
+    "Bess"
+   ],
+   "events": [
+    [
+     1,
+     "Mage",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Bow",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Harl",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Bess",
+     "drop shutter",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "Harl",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Harl",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 20,
+      "d20_total": 24,
+      "target_ac": 18,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": true,
+      "confirm_modifier": 4,
+      "confirm_raw": 14,
+      "confirm_total": 18,
+      "confirmed_crit": true,
+      "defense_note": "Confirmed crit — undefendable, no 3d6 rolled.",
+      "defense_rolled": false,
+      "defense_total": null,
+      "defense_rolls": null,
+      "defense_target": null,
+      "defended": false,
+      "dmg_rolls": [
+       3
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 3,
+      "dr_applied": 1,
+      "damage_after_dr": 2,
+      "multiplier": 2,
+      "multiplier_source": "confirmed crit x2",
+      "damage_dealt": 4,
+      "target_hp_after": 4,
+      "crit_table": {
+       "location_rolls_d10": [
+        1
+       ],
+       "location_d10": 1,
+       "location": "Head",
+       "severity_d6": 1,
+       "strike_to_injure_bonus": 0,
+       "severity_total": 1,
+       "severity": "Light — no lasting effect, GM narrates the graze",
+       "consequence": {
+        "effect": "wound",
+        "note": "no Critical result"
+       }
+      },
+      "result": "HIT — damage dealt",
+      "damage": 4
+     },
+     4
+    ],
+    [
+     2,
+     "Harl",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 4,
+   "position": 40,
+   "arrows": 2,
+   "slots": 1,
+   "receipt": "short",
+   "safe": true
+  }
+ ],
+ "5": [
+  {
+   "job": 5,
+   "initial": 13,
+   "carrier": "Vara",
+   "hand": "Dorn",
+   "hand_hp": 18,
+   "init": {
+    "Vara": [
+     19,
+     3,
+     1224373616
+    ],
+    "Dorn": [
+     20,
+     1,
+     2593743939
+    ],
+    "Bow": [
+     18,
+     2,
+     2387857396
+    ],
+    "Mage": [
+     4,
+     1,
+     3883673228
+    ]
+   },
+   "order": [
+    "Vara",
+    "Dorn",
+    "Bow",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Vara",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Dorn",
+     "hold rope",
+     20
+    ],
+    [
+     1,
+     "Bow",
+     "stone pier",
+     20
+    ],
+    [
+     1,
+     "Mage",
+     "stone pier",
+     20
+    ],
+    [
+     2,
+     "Vara",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 13,
+   "position": 40,
+   "arrows": 3,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  },
+  {
+   "job": 5,
+   "initial": 13,
+   "carrier": "Vara",
+   "hand": "Dorn",
+   "hand_hp": 18,
+   "init": {
+    "Vara": [
+     19,
+     3,
+     1224373616
+    ],
+    "Dorn": [
+     20,
+     1,
+     2593743939
+    ],
+    "Bow": [
+     18,
+     2,
+     2387857396
+    ],
+    "Mage": [
+     4,
+     1,
+     3883673228
+    ]
+   },
+   "order": [
+    "Vara",
+    "Dorn",
+    "Bow",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Vara",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Dorn",
+     "drop shutter",
+     20
+    ],
+    [
+     1,
+     "Bow",
+     "stone pier",
+     20
+    ],
+    [
+     1,
+     "Mage",
+     "stone pier",
+     20
+    ],
+    [
+     2,
+     "Vara",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 13,
+   "position": 40,
+   "arrows": 3,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  }
+ ],
+ "6": [
+  {
+   "job": 6,
+   "initial": 18,
+   "carrier": "Senn",
+   "hand": "Moss-relief",
+   "hand_hp": 3,
+   "init": {
+    "Senn": [
+     16,
+     1,
+     287656466
+    ],
+    "Moss-relief": [
+     6,
+     1,
+     1955688650
+    ],
+    "Bow": [
+     5,
+     2,
+     2850525666
+    ],
+    "Mage": [
+     3,
+     1,
+     2885741937
+    ]
+   },
+   "order": [
+    "Senn",
+    "Bow",
+    "Moss-relief",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Senn",
+     "cross",
+     10
+    ],
+    [
+     1,
+     "Bow",
+     "Senn",
+     10,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 4,
+      "d20_total": 8,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     18
+    ],
+    [
+     1,
+     "Moss-relief",
+     "hold rope",
+     10
+    ],
+    [
+     1,
+     "Mage",
+     "Senn",
+     10,
+     {
+      "damage": 8,
+      "dice": [
+       3,
+       3
+      ]
+     },
+     10
+    ],
+    [
+     2,
+     "Senn",
+     "cross",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "Senn",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 9,
+      "d20_total": 13,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     10
+    ],
+    [
+     2,
+     "Moss-relief",
+     "hold rope",
+     20
+    ],
+    [
+     3,
+     "Senn",
+     "cross",
+     30
+    ],
+    [
+     3,
+     "Bow",
+     "Senn",
+     30,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 2,
+      "d20_total": 6,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     10
+    ],
+    [
+     3,
+     "Moss-relief",
+     "hold rope",
+     30
+    ],
+    [
+     4,
+     "Senn",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 10,
+   "position": 40,
+   "arrows": 0,
+   "slots": 0,
+   "receipt": "full",
+   "safe": true
+  },
+  {
+   "job": 6,
+   "initial": 18,
+   "carrier": "Senn",
+   "hand": "Moss-relief",
+   "hand_hp": 3,
+   "init": {
+    "Senn": [
+     16,
+     1,
+     287656466
+    ],
+    "Moss-relief": [
+     6,
+     1,
+     1955688650
+    ],
+    "Bow": [
+     5,
+     2,
+     2850525666
+    ],
+    "Mage": [
+     3,
+     1,
+     2885741937
+    ]
+   },
+   "order": [
+    "Senn",
+    "Bow",
+    "Moss-relief",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Senn",
+     "cross",
+     10
+    ],
+    [
+     1,
+     "Bow",
+     "Senn",
+     10,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 4,
+      "d20_total": 8,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     18
+    ],
+    [
+     1,
+     "Moss-relief",
+     "drop shutter",
+     10
+    ],
+    [
+     2,
+     "Senn",
+     "cross",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "Senn",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 9,
+      "d20_total": 13,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     18
+    ],
+    [
+     2,
+     "Moss-relief",
+     "hold rope",
+     20
+    ],
+    [
+     3,
+     "Senn",
+     "cross",
+     30
+    ],
+    [
+     3,
+     "Bow",
+     "Senn",
+     30,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 2,
+      "d20_total": 6,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     18
+    ],
+    [
+     3,
+     "Moss-relief",
+     "hold rope",
+     30
+    ],
+    [
+     4,
+     "Senn",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 18,
+   "position": 40,
+   "arrows": 0,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  }
+ ],
+ "7": [
+  {
+   "job": 7,
+   "initial": 7,
+   "carrier": "Leth",
+   "hand": "Bran",
+   "hand_hp": 16,
+   "init": {
+    "Leth": [
+     10,
+     1,
+     2219728009
+    ],
+    "Bran": [
+     5,
+     1,
+     824838894
+    ],
+    "Bow": [
+     10,
+     2,
+     1102763116
+    ],
+    "Mage": [
+     20,
+     1,
+     1441718846
+    ]
+   },
+   "order": [
+    "Mage",
+    "Bow",
+    "Leth",
+    "Bran"
+   ],
+   "events": [
+    [
+     1,
+     "Mage",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Bow",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Leth",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Bran",
+     "hold rope",
+     20
+    ],
+    [
+     2,
+     "Mage",
+     "stone pier",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "stone pier",
+     20
+    ],
+    [
+     2,
+     "Leth",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 7,
+   "position": 40,
+   "arrows": 3,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  },
+  {
+   "job": 7,
+   "initial": 7,
+   "carrier": "Leth",
+   "hand": "Bran",
+   "hand_hp": 16,
+   "init": {
+    "Leth": [
+     10,
+     1,
+     2219728009
+    ],
+    "Bran": [
+     5,
+     1,
+     824838894
+    ],
+    "Bow": [
+     10,
+     2,
+     1102763116
+    ],
+    "Mage": [
+     20,
+     1,
+     1441718846
+    ]
+   },
+   "order": [
+    "Mage",
+    "Bow",
+    "Leth",
+    "Bran"
+   ],
+   "events": [
+    [
+     1,
+     "Mage",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Bow",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Leth",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Bran",
+     "drop shutter",
+     20
+    ],
+    [
+     2,
+     "Mage",
+     "stone pier",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "stone pier",
+     20
+    ],
+    [
+     2,
+     "Leth",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 7,
+   "position": 40,
+   "arrows": 3,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  }
+ ],
+ "8": [
+  {
+   "job": 8,
+   "initial": 14,
+   "carrier": "Harl",
+   "hand": "Bess-relief",
+   "hand_hp": 17,
+   "init": {
+    "Harl": [
+     1,
+     2,
+     996233540
+    ],
+    "Bess-relief": [
+     18,
+     1,
+     1766561425
+    ],
+    "Bow": [
+     16,
+     2,
+     209471675
+    ],
+    "Mage": [
+     1,
+     1,
+     3403808471
+    ]
+   },
+   "order": [
+    "Bess-relief",
+    "Bow",
+    "Harl",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Bess-relief",
+     "hold rope",
+     0
+    ],
+    [
+     1,
+     "Bow",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Harl",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Mage",
+     "Harl",
+     20,
+     {
+      "damage": 5,
+      "dice": [
+       1,
+       2
+      ]
+     },
+     9
+    ],
+    [
+     2,
+     "Bess-relief",
+     "hold rope",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "Harl",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Harl",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 19,
+      "d20_total": 23,
+      "target_ac": 18,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": true,
+      "confirm_modifier": 4,
+      "confirm_raw": 17,
+      "confirm_total": 21,
+      "confirmed_crit": true,
+      "defense_note": "Confirmed crit — undefendable, no 3d6 rolled.",
+      "defense_rolled": false,
+      "defense_total": null,
+      "defense_rolls": null,
+      "defense_target": null,
+      "defended": false,
+      "dmg_rolls": [
+       4
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 4,
+      "dr_applied": 1,
+      "damage_after_dr": 3,
+      "multiplier": 2,
+      "multiplier_source": "confirmed crit x2",
+      "damage_dealt": 6,
+      "target_hp_after": 3,
+      "crit_table": {
+       "location_rolls_d10": [
+        5
+       ],
+       "location_d10": 5,
+       "location": "Torso",
+       "severity_d6": 3,
+       "strike_to_injure_bonus": 0,
+       "severity_total": 3,
+       "severity": "Serious — bleeding/penalty, GM narrates the wound",
+       "consequence": {
+        "effect": "wound",
+        "note": "no Critical result"
+       }
+      },
+      "result": "HIT — damage dealt",
+      "damage": 6
+     },
+     3
+    ],
+    [
+     2,
+     "Harl",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 3,
+   "position": 40,
+   "arrows": 2,
+   "slots": 0,
+   "receipt": "full",
+   "safe": true
+  },
+  {
+   "job": 8,
+   "initial": 14,
+   "carrier": "Harl",
+   "hand": "Bess-relief",
+   "hand_hp": 17,
+   "init": {
+    "Harl": [
+     1,
+     2,
+     996233540
+    ],
+    "Bess-relief": [
+     18,
+     1,
+     1766561425
+    ],
+    "Bow": [
+     16,
+     2,
+     209471675
+    ],
+    "Mage": [
+     1,
+     1,
+     3403808471
+    ]
+   },
+   "order": [
+    "Bess-relief",
+    "Bow",
+    "Harl",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Bess-relief",
+     "drop shutter",
+     0
+    ],
+    [
+     1,
+     "Bow",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Harl",
+     "cross",
+     20
+    ],
+    [
+     2,
+     "Bess-relief",
+     "hold rope",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "Harl",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Harl",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 19,
+      "d20_total": 23,
+      "target_ac": 18,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": true,
+      "confirm_modifier": 4,
+      "confirm_raw": 17,
+      "confirm_total": 21,
+      "confirmed_crit": true,
+      "defense_note": "Confirmed crit — undefendable, no 3d6 rolled.",
+      "defense_rolled": false,
+      "defense_total": null,
+      "defense_rolls": null,
+      "defense_target": null,
+      "defended": false,
+      "dmg_rolls": [
+       4
+      ],
+      "dmg_mod": 0,
+      "mighty_blow_applied": false,
+      "raw_damage_before_dr": 4,
+      "dr_applied": 1,
+      "damage_after_dr": 3,
+      "multiplier": 2,
+      "multiplier_source": "confirmed crit x2",
+      "damage_dealt": 6,
+      "target_hp_after": 8,
+      "crit_table": {
+       "location_rolls_d10": [
+        5
+       ],
+       "location_d10": 5,
+       "location": "Torso",
+       "severity_d6": 3,
+       "strike_to_injure_bonus": 0,
+       "severity_total": 3,
+       "severity": "Serious — bleeding/penalty, GM narrates the wound",
+       "consequence": {
+        "effect": "wound",
+        "note": "no Critical result"
+       }
+      },
+      "result": "HIT — damage dealt",
+      "damage": 6
+     },
+     8
+    ],
+    [
+     2,
+     "Harl",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 8,
+   "position": 40,
+   "arrows": 2,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  }
+ ],
+ "pressFalse": {
+  "init": {
+   "Ilen": [
+    5,
+    8,
+    264514048
+   ],
+   "Pike": [
+    18,
+    1,
+    3041473316
+   ],
+   "Bow": [
+    17,
+    4,
+    2777368433
+   ],
+   "Mage": [
+    14,
+    3,
+    423496038
+   ],
+   "Widow": [
+    7,
+    1,
+    3836795888
+   ],
+   "Boy": [
+    16,
+    2,
+    2932314615
+   ]
+  },
+  "order": [
+   "Bow",
+   "Pike",
+   "Boy",
+   "Mage",
+   "Ilen",
+   "Widow"
+  ],
+  "events": [
+   [
+    1,
+    "Bow",
+    "crossbow",
+    "Ilen",
+    {
+     "d20": 8,
+     "bonus": 11,
+     "ac": 30,
+     "damage": 0,
+     "hp": 230
+    }
+   ],
+   [
+    1,
+    "Pike",
+    "iron club",
+    "Ilen",
+    {
+     "d20": 20,
+     "bonus": 14,
+     "ac": 30,
+     "damage": 8,
+     "confirm": 2,
+     "critical": false,
+     "dice": [
+      1
+     ],
+     "hp": 222
+    }
+   ],
+   [
+    1,
+    "Boy",
+    "run",
+    20
+   ],
+   [
+    1,
+    "Mage",
+    "Polar",
+    "Ilen",
+    {
+     "penetration": 8,
+     "damage": 0,
+     "hp": 222
+    }
+   ],
+   [
+    1,
+    "Ilen",
+    "Sunray",
+    "Mage",
+    {
+     "d20": 12,
+     "bonus": 24,
+     "ac": 13,
+     "damage": 22,
+     "dice": [
+      1,
+      1,
+      1,
+      5,
+      2,
+      5,
+      1,
+      2,
+      4
+     ],
+     "hp": 39
+    }
+   ],
+   [
+    1,
+    "Widow",
+    "run",
+    15
+   ],
+   [
+    2,
+    "Bow",
+    "crossbow",
+    "Ilen",
+    {
+     "d20": 8,
+     "bonus": 11,
+     "ac": 30,
+     "damage": 0,
+     "hp": 222
+    }
+   ],
+   [
+    2,
+    "Pike",
+    "iron club",
+    "Ilen",
+    {
+     "d20": 4,
+     "bonus": 14,
+     "ac": 30,
+     "damage": 0,
+     "hp": 222
+    }
+   ],
+   [
+    2,
+    "Boy",
+    "run",
+    30
+   ],
+   [
+    2,
+    "Mage",
+    "Cone",
+    "Pike",
+    {
+     "dice": [
+      2,
+      3,
+      1,
+      5,
+      1,
+      4,
+      3,
+      1,
+      1,
+      2,
+      6,
+      3,
+      2,
+      2,
+      3
+     ],
+     "reflex": 14,
+     "passed": false,
+     "damage": 39,
+     "hp": 29
+    }
+   ],
+   [
+    2,
+    "Mage",
+    "Cone",
+    "Ilen",
+    {
+     "penetration": 12,
+     "dice": [
+      2,
+      3,
+      1,
+      5,
+      1,
+      4,
+      3,
+      1,
+      1,
+      2,
+      6,
+      3,
+      2,
+      2,
+      3
+     ],
+     "reflex": 3,
+     "passed": true,
+     "damage": 19,
+     "hp": 203
+    }
+   ],
+   [
+    2,
+    "Ilen",
+    "Sunray",
+    "Mage",
+    {
+     "d20": 20,
+     "bonus": 24,
+     "ac": 13,
+     "damage": 54,
+     "confirm": 4,
+     "critical": true,
+     "dice": [
+      5,
+      1,
+      3,
+      2,
+      2,
+      2,
+      4,
+      4,
+      6,
+      5,
+      3,
+      2,
+      2,
+      6,
+      1,
+      2,
+      1,
+      3
+     ],
+     "hp": -15
+    }
+   ],
+   [
+    2,
+    "Widow",
+    "run",
+    25
+   ],
+   [
+    3,
+    "Bow",
+    "crossbow",
+    "Ilen",
+    {
+     "d20": 5,
+     "bonus": 11,
+     "ac": 30,
+     "damage": 0,
+     "hp": 203
+    }
+   ],
+   [
+    3,
+    "Pike",
+    "iron club",
+    "Ilen",
+    {
+     "d20": 5,
+     "bonus": 14,
+     "ac": 30,
+     "damage": 0,
+     "hp": 203
+    }
+   ],
+   [
+    3,
+    "Boy",
+    "run",
+    40
+   ],
+   [
+    3,
+    "Ilen",
+    "Sunray",
+    "Pike",
+    {
+     "d20": 9,
+     "bonus": 24,
+     "ac": 12,
+     "damage": 28,
+     "dice": [
+      3,
+      4,
+      3,
+      2,
+      2,
+      4,
+      3,
+      1,
+      6
+     ],
+     "hp": 1
+    }
+   ],
+   [
+    3,
+    "Widow",
+    "run",
+    35
+   ],
+   [
+    4,
+    "Bow",
+    "crossbow",
+    "Ilen",
+    {
+     "d20": 3,
+     "bonus": 11,
+     "ac": 30,
+     "damage": 0,
+     "hp": 203
+    }
+   ],
+   [
+    4,
+    "Pike",
+    "iron club",
+    "Ilen",
+    {
+     "d20": 20,
+     "bonus": 14,
+     "ac": 30,
+     "damage": 15,
+     "confirm": 14,
+     "critical": false,
+     "dice": [
+      8
+     ],
+     "hp": 188
+    }
+   ],
+   [
+    4,
+    "Boy",
+    "run",
+    50
+   ],
+   [
+    4,
+    "Ilen",
+    "bar door"
+   ]
+  ],
+  "state": {
+   "Ilen": {
+    "hp": 188,
+    "fort": 15,
+    "ref": 18,
+    "ac": 30,
+    "touch": 14,
+    "sr": 25,
+    "fire": 0
+   },
+   "Pike": {
+    "hp": 1,
+    "ac": 20,
+    "touch": 12,
+    "fort": 9,
+    "ref": 6,
+    "fire": 0
+   },
+   "Bow": {
+    "hp": 44,
+    "ac": 17,
+    "touch": 14,
+    "fort": 6,
+    "ref": 8,
+    "fire": 0
+   },
+   "Mage": {
+    "hp": -15,
+    "ac": 16,
+    "touch": 13,
+    "fort": 7,
+    "ref": 8,
+    "fire": 0
+   },
+   "Widow": {
+    "hp": 6,
+    "ac": 11,
+    "touch": 11,
+    "fort": 1,
+    "ref": 1,
+    "fire": 0
+   },
+   "Boy": {
+    "hp": 8,
+    "ac": 12,
+    "touch": 12,
+    "fort": 1,
+    "ref": 2,
+    "fire": 0
+   }
+  },
+  "dist": {
+   "Widow": 35,
+   "Boy": 50,
+   "Pike": 5
+  },
+  "safe": true,
+  "slots": [
+   "Missile"
+  ],
+  "arrows": 0,
+  "daybreak": false
+ },
+ "pressTrue": {
+  "init": {
+   "Ilen": [
+    5,
+    8,
+    264514048
+   ],
+   "Pike": [
+    18,
+    1,
+    3041473316
+   ],
+   "Bow": [
+    17,
+    4,
+    2777368433
+   ],
+   "Mage": [
+    14,
+    3,
+    423496038
+   ],
+   "Widow": [
+    7,
+    1,
+    3836795888
+   ],
+   "Boy": [
+    16,
+    2,
+    2932314615
+   ]
+  },
+  "order": [
+   "Bow",
+   "Pike",
+   "Boy",
+   "Mage",
+   "Ilen",
+   "Widow"
+  ],
+  "events": [
+   [
+    1,
+    "Bow",
+    "crossbow",
+    "Ilen",
+    {
+     "d20": 8,
+     "bonus": 11,
+     "ac": 30,
+     "damage": 0,
+     "hp": 230
+    }
+   ],
+   [
+    1,
+    "Pike",
+    "iron club",
+    "Ilen",
+    {
+     "d20": 20,
+     "bonus": 14,
+     "ac": 30,
+     "damage": 8,
+     "confirm": 2,
+     "critical": false,
+     "dice": [
+      1
+     ],
+     "hp": 222
+    }
+   ],
+   [
+    1,
+    "Boy",
+    "run",
+    20
+   ],
+   [
+    1,
+    "Mage",
+    "Polar",
+    "Ilen",
+    {
+     "penetration": 8,
+     "damage": 0,
+     "hp": 222
+    }
+   ],
+   [
+    1,
+    "Ilen",
+    "Daybreak",
+    {
+     "dice": [
+      3,
+      1,
+      1,
+      1,
+      5,
+      2,
+      5,
+      1,
+      2,
+      4,
+      5,
+      2
+     ],
+     "dc": 24,
+     "hits": {
+      "Widow": {
+       "reflex": 7,
+       "passed": false,
+       "damage": 32,
+       "hp": -26
+      },
+      "Boy": {
+       "reflex": 16,
+       "passed": false,
+       "damage": 32,
+       "hp": -24
+      },
+      "Pike": {
+       "reflex": 18,
+       "passed": true,
+       "damage": 16,
+       "hp": 52
+      }
+     }
+    }
+   ],
+   [
+    2,
+    "Bow",
+    "crossbow",
+    "Ilen",
+    {
+     "d20": 8,
+     "bonus": 11,
+     "ac": 30,
+     "damage": 0,
+     "hp": 222
+    }
+   ],
+   [
+    2,
+    "Pike",
+    "iron club",
+    "Ilen",
+    {
+     "d20": 4,
+     "bonus": 14,
+     "ac": 30,
+     "damage": 0,
+     "hp": 222
+    }
+   ],
+   [
+    2,
+    "Mage",
+    "Cone",
+    "Pike",
+    {
+     "dice": [
+      2,
+      3,
+      1,
+      5,
+      1,
+      4,
+      3,
+      1,
+      1,
+      2,
+      6,
+      3,
+      2,
+      2,
+      3
+     ],
+     "reflex": 14,
+     "passed": false,
+     "damage": 39,
+     "hp": 13
+    }
+   ],
+   [
+    2,
+    "Mage",
+    "Cone",
+    "Ilen",
+    {
+     "penetration": 12,
+     "dice": [
+      2,
+      3,
+      1,
+      5,
+      1,
+      4,
+      3,
+      1,
+      1,
+      2,
+      6,
+      3,
+      2,
+      2,
+      3
+     ],
+     "reflex": 3,
+     "passed": true,
+     "damage": 19,
+     "hp": 203
+    }
+   ],
+   [
+    2,
+    "Ilen",
+    "Sunray",
+    "Mage",
+    {
+     "d20": 20,
+     "bonus": 24,
+     "ac": 13,
+     "damage": 54,
+     "confirm": 4,
+     "critical": true,
+     "dice": [
+      5,
+      1,
+      3,
+      2,
+      2,
+      2,
+      4,
+      4,
+      6,
+      5,
+      3,
+      2,
+      2,
+      6,
+      1,
+      2,
+      1,
+      3
+     ],
+     "massive": [
+      8,
+      true
+     ],
+     "hp": 7
+    }
+   ],
+   [
+    3,
+    "Bow",
+    "crossbow",
+    "Ilen",
+    {
+     "d20": 5,
+     "bonus": 11,
+     "ac": 30,
+     "damage": 0,
+     "hp": 203
+    }
+   ],
+   [
+    3,
+    "Pike",
+    "iron club",
+    "Ilen",
+    {
+     "d20": 5,
+     "bonus": 14,
+     "ac": 30,
+     "damage": 0,
+     "hp": 203
+    }
+   ],
+   [
+    3,
+    "Mage",
+    "Missile",
+    "Ilen",
+    {
+     "damage": 15,
+     "penetration": 18,
+     "dice": [
+      1,
+      2,
+      3,
+      3,
+      1
+     ],
+     "hp": 188
+    }
+   ],
+   [
+    3,
+    "Ilen",
+    "Sunray",
+    "Mage",
+    {
+     "d20": 9,
+     "bonus": 24,
+     "ac": 13,
+     "damage": 28,
+     "dice": [
+      3,
+      4,
+      3,
+      2,
+      2,
+      4,
+      3,
+      1,
+      6
+     ],
+     "hp": -21
+    }
+   ],
+   [
+    4,
+    "Bow",
+    "crossbow",
+    "Ilen",
+    {
+     "d20": 3,
+     "bonus": 11,
+     "ac": 30,
+     "damage": 0,
+     "hp": 188
+    }
+   ],
+   [
+    4,
+    "Pike",
+    "iron club",
+    "Ilen",
+    {
+     "d20": 20,
+     "bonus": 14,
+     "ac": 30,
+     "damage": 15,
+     "confirm": 14,
+     "critical": false,
+     "dice": [
+      8
+     ],
+     "hp": 173
+    }
+   ],
+   [
+    4,
+    "Ilen",
+    "Sunray",
+    "Pike",
+    {
+     "d20": 8,
+     "bonus": 24,
+     "ac": 12,
+     "damage": 42,
+     "dice": [
+      2,
+      5,
+      5,
+      4,
+      6,
+      6,
+      3,
+      6,
+      5
+     ],
+     "hp": -29
+    }
+   ],
+   [
+    5,
+    "Ilen",
+    "Sunray",
+    "Bow",
+    {
+     "d20": 9,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 38,
+     "dice": [
+      5,
+      5,
+      5,
+      2,
+      1,
+      5,
+      5,
+      5,
+      5
+     ],
+     "hp": 6
+    }
+   ],
+   [
+    6,
+    "Ilen",
+    "Sunray",
+    "Bow",
+    {
+     "d20": 2,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 31,
+     "dice": [
+      4,
+      3,
+      5,
+      4,
+      1,
+      3,
+      5,
+      4,
+      2
+     ],
+     "hp": -25
+    }
+   ]
+  ],
+  "state": {
+   "Ilen": {
+    "hp": 173,
+    "fort": 15,
+    "ref": 18,
+    "ac": 30,
+    "touch": 14,
+    "sr": 25,
+    "fire": 0
+   },
+   "Pike": {
+    "hp": -29,
+    "ac": 20,
+    "touch": 12,
+    "fort": 9,
+    "ref": 6,
+    "fire": 0
+   },
+   "Bow": {
+    "hp": -25,
+    "ac": 17,
+    "touch": 14,
+    "fort": 6,
+    "ref": 8,
+    "fire": 0
+   },
+   "Mage": {
+    "hp": -21,
+    "ac": 16,
+    "touch": 13,
+    "fort": 7,
+    "ref": 8,
+    "fire": 0
+   },
+   "Widow": {
+    "hp": -26,
+    "ac": 11,
+    "touch": 11,
+    "fort": 1,
+    "ref": 1,
+    "fire": 0
+   },
+   "Boy": {
+    "hp": -24,
+    "ac": 12,
+    "touch": 12,
+    "fort": 1,
+    "ref": 2,
+    "fire": 0
+   }
+  },
+  "dist": {
+   "Widow": 5,
+   "Boy": 20,
+   "Pike": 5
+  },
+  "safe": false,
+  "slots": [],
+  "arrows": 0,
+  "daybreak": true
+ },
+ "6 HD False": {
+  "a": 0,
+  "b": 0,
+  "close": false,
+  "init": {
+   "Enhanced fire ray": [
+    12,
+    6,
+    911423291
+   ],
+   "Reinforced armour": [
+    9,
+    6,
+    2671256979
+   ]
+  },
+  "order": [
+   "Enhanced fire ray",
+   "Reinforced armour"
+  ],
+  "events": [
+   [
+    1,
+    "Enhanced fire ray",
+    {
+     "d20": 15,
+     "bonus": 8,
+     "ac": 12,
+     "damage": 24,
+     "dice": [
+      3,
+      5,
+      4,
+      5,
+      3,
+      4
+     ],
+     "hp": 21
+    }
+   ],
+   [
+    1,
+    "Reinforced armour",
+    {
+     "d20": 1,
+     "bonus": 8,
+     "ac": 12,
+     "damage": 0,
+     "hp": 45
+    }
+   ],
+   [
+    2,
+    "Enhanced fire ray",
+    {
+     "d20": 16,
+     "bonus": 8,
+     "ac": 12,
+     "damage": 21,
+     "dice": [
+      1,
+      5,
+      6,
+      2,
+      2,
+      5
+     ],
+     "hp": 0
+    }
+   ]
+  ],
+  "state": {
+   "Enhanced fire ray": {
+    "hp": 45,
+    "fort": 7,
+    "ref": 7,
+    "ac": 18,
+    "touch": 12,
+    "sr": 0,
+    "fire": 0
+   },
+   "Reinforced armour": {
+    "hp": 0,
+    "fort": 7,
+    "ref": 7,
+    "ac": 22,
+    "touch": 12,
+    "sr": 0,
+    "fire": 0
+   }
+  },
+  "winner": "Enhanced fire ray"
+ },
+ "14 HD False": {
+  "a": 1,
+  "b": 1,
+  "close": false,
+  "init": {
+   "Enhanced fire ray": [
+    6,
+    7,
+    312546992
+   ],
+   "Reinforced armour": [
+    3,
+    7,
+    1840256501
+   ]
+  },
+  "order": [
+   "Enhanced fire ray",
+   "Reinforced armour"
+  ],
+  "events": [
+   [
+    1,
+    "Enhanced fire ray",
+    {
+     "d20": 15,
+     "bonus": 17,
+     "ac": 13,
+     "damage": 29,
+     "dice": [
+      3,
+      3,
+      2,
+      5,
+      5,
+      2,
+      3,
+      3,
+      3
+     ],
+     "hp": 104
+    }
+   ],
+   [
+    1,
+    "Reinforced armour",
+    {
+     "d20": 8,
+     "bonus": 17,
+     "ac": 13,
+     "damage": 29,
+     "dice": [
+      5,
+      4,
+      5,
+      6,
+      3,
+      6
+     ],
+     "hp": 104
+    }
+   ],
+   [
+    2,
+    "Enhanced fire ray",
+    {
+     "d20": 18,
+     "bonus": 17,
+     "ac": 13,
+     "damage": 28,
+     "dice": [
+      4,
+      1,
+      2,
+      4,
+      1,
+      3,
+      6,
+      6,
+      1
+     ],
+     "hp": 76
+    }
+   ],
+   [
+    2,
+    "Reinforced armour",
+    {
+     "d20": 12,
+     "bonus": 17,
+     "ac": 13,
+     "damage": 23,
+     "dice": [
+      4,
+      2,
+      3,
+      2,
+      6,
+      6
+     ],
+     "hp": 81
+    }
+   ],
+   [
+    3,
+    "Enhanced fire ray",
+    {
+     "d20": 3,
+     "bonus": 17,
+     "ac": 13,
+     "damage": 27,
+     "dice": [
+      1,
+      2,
+      5,
+      6,
+      2,
+      1,
+      3,
+      2,
+      5
+     ],
+     "hp": 49
+    }
+   ],
+   [
+    3,
+    "Reinforced armour",
+    {
+     "d20": 5,
+     "bonus": 17,
+     "ac": 13,
+     "damage": 18,
+     "dice": [
+      2,
+      1,
+      4,
+      4,
+      6,
+      1
+     ],
+     "hp": 63
+    }
+   ],
+   [
+    4,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 17,
+     "ac": 13,
+     "damage": 38,
+     "dice": [
+      4,
+      3,
+      5,
+      4,
+      5,
+      6,
+      3,
+      4,
+      4
+     ],
+     "hp": 11
+    }
+   ],
+   [
+    4,
+    "Reinforced armour",
+    {
+     "d20": 17,
+     "bonus": 17,
+     "ac": 13,
+     "damage": 25,
+     "dice": [
+      1,
+      4,
+      6,
+      3,
+      5,
+      6
+     ],
+     "hp": 38
+    }
+   ],
+   [
+    5,
+    "Enhanced fire ray",
+    {
+     "d20": 19,
+     "bonus": 17,
+     "ac": 13,
+     "damage": 42,
+     "dice": [
+      5,
+      5,
+      6,
+      6,
+      4,
+      6,
+      4,
+      3,
+      3
+     ],
+     "hp": -31
+    }
+   ]
+  ],
+  "state": {
+   "Enhanced fire ray": {
+    "hp": 38,
+    "fort": 11,
+    "ref": 14,
+    "ac": 23,
+    "touch": 13,
+    "sr": 0,
+    "fire": 0
+   },
+   "Reinforced armour": {
+    "hp": -31,
+    "fort": 11,
+    "ref": 14,
+    "ac": 27,
+    "touch": 13,
+    "sr": 0,
+    "fire": 0
+   }
+  },
+  "winner": "Enhanced fire ray"
+ },
+ "20 HD False": {
+  "a": 2,
+  "b": 2,
+  "close": false,
+  "init": {
+   "Enhanced fire ray": [
+    14,
+    8,
+    1058961579
+   ],
+   "Reinforced armour": [
+    4,
+    8,
+    1520100469
+   ]
+  },
+  "order": [
+   "Enhanced fire ray",
+   "Reinforced armour"
+  ],
+  "events": [
+   [
+    1,
+    "Enhanced fire ray",
+    {
+     "d20": 13,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 42,
+     "dice": [
+      5,
+      5,
+      1,
+      3,
+      2,
+      1,
+      2,
+      4,
+      6,
+      6,
+      3,
+      4
+     ],
+     "hp": 188
+    }
+   ],
+   [
+    1,
+    "Reinforced armour",
+    {
+     "d20": 3,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 25,
+     "dice": [
+      3,
+      1,
+      3,
+      3,
+      4,
+      3,
+      3,
+      1,
+      4
+     ],
+     "hp": 205
+    }
+   ],
+   [
+    2,
+    "Enhanced fire ray",
+    {
+     "d20": 6,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 41,
+     "dice": [
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      5,
+      6,
+      4,
+      3,
+      4,
+      4
+     ],
+     "hp": 147
+    }
+   ],
+   [
+    2,
+    "Reinforced armour",
+    {
+     "d20": 4,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 28,
+     "dice": [
+      3,
+      3,
+      1,
+      5,
+      2,
+      6,
+      4,
+      1,
+      3
+     ],
+     "hp": 177
+    }
+   ],
+   [
+    3,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 47,
+     "dice": [
+      4,
+      1,
+      5,
+      3,
+      2,
+      4,
+      3,
+      4,
+      5,
+      6,
+      4,
+      6
+     ],
+     "hp": 100
+    }
+   ],
+   [
+    3,
+    "Reinforced armour",
+    {
+     "d20": 13,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 37,
+     "dice": [
+      5,
+      4,
+      1,
+      1,
+      5,
+      6,
+      5,
+      6,
+      4
+     ],
+     "hp": 140
+    }
+   ],
+   [
+    4,
+    "Enhanced fire ray",
+    {
+     "d20": 9,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 48,
+     "dice": [
+      6,
+      5,
+      4,
+      4,
+      2,
+      5,
+      5,
+      3,
+      3,
+      5,
+      3,
+      3
+     ],
+     "hp": 52
+    }
+   ],
+   [
+    4,
+    "Reinforced armour",
+    {
+     "d20": 3,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 30,
+     "dice": [
+      5,
+      1,
+      5,
+      3,
+      2,
+      6,
+      1,
+      2,
+      5
+     ],
+     "hp": 110
+    }
+   ],
+   [
+    5,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 46,
+     "dice": [
+      5,
+      4,
+      2,
+      3,
+      5,
+      5,
+      3,
+      1,
+      2,
+      6,
+      5,
+      5
+     ],
+     "hp": 6
+    }
+   ],
+   [
+    5,
+    "Reinforced armour",
+    {
+     "d20": 9,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 27,
+     "dice": [
+      1,
+      2,
+      5,
+      3,
+      5,
+      5,
+      3,
+      2,
+      1
+     ],
+     "hp": 83
+    }
+   ],
+   [
+    6,
+    "Enhanced fire ray",
+    {
+     "d20": 18,
+     "bonus": 24,
+     "ac": 14,
+     "damage": 47,
+     "dice": [
+      3,
+      6,
+      2,
+      2,
+      2,
+      2,
+      5,
+      6,
+      3,
+      5,
+      5,
+      6
+     ],
+     "hp": -41
+    }
+   ]
+  ],
+  "state": {
+   "Enhanced fire ray": {
+    "hp": 83,
+    "fort": 15,
+    "ref": 18,
+    "ac": 30,
+    "touch": 14,
+    "sr": 25,
+    "fire": 0
+   },
+   "Reinforced armour": {
+    "hp": -41,
+    "fort": 15,
+    "ref": 18,
+    "ac": 34,
+    "touch": 14,
+    "sr": 25,
+    "fire": 0
+   }
+  },
+  "winner": "Enhanced fire ray"
+ },
+ "28 HD False": {
+  "a": 3,
+  "b": 3,
+  "close": false,
+  "init": {
+   "Enhanced fire ray": [
+    10,
+    10,
+    3518564234
+   ],
+   "Reinforced armour": [
+    2,
+    10,
+    1342740074
+   ]
+  },
+  "order": [
+   "Enhanced fire ray",
+   "Reinforced armour"
+  ],
+  "events": [
+   [
+    1,
+    "Enhanced fire ray",
+    {
+     "d20": 13,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 43,
+     "dice": [
+      1,
+      3,
+      6,
+      4,
+      4,
+      1,
+      1,
+      2,
+      6,
+      5,
+      2,
+      2,
+      4,
+      1,
+      1
+     ],
+     "hp": 335
+    }
+   ],
+   [
+    1,
+    "Reinforced armour",
+    {
+     "d20": 10,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 43,
+     "dice": [
+      1,
+      4,
+      5,
+      4,
+      1,
+      3,
+      3,
+      5,
+      4,
+      5,
+      2,
+      6
+     ],
+     "hp": 335
+    }
+   ],
+   [
+    2,
+    "Enhanced fire ray",
+    {
+     "d20": 13,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 53,
+     "dice": [
+      6,
+      3,
+      1,
+      3,
+      5,
+      4,
+      2,
+      1,
+      4,
+      2,
+      3,
+      4,
+      5,
+      5,
+      5
+     ],
+     "massive": [
+      19,
+      true
+     ],
+     "hp": 282
+    }
+   ],
+   [
+    2,
+    "Reinforced armour",
+    {
+     "d20": 10,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 31,
+     "dice": [
+      4,
+      1,
+      1,
+      4,
+      2,
+      4,
+      3,
+      6,
+      2,
+      2,
+      1,
+      1
+     ],
+     "hp": 304
+    }
+   ],
+   [
+    3,
+    "Enhanced fire ray",
+    {
+     "d20": 17,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 57,
+     "dice": [
+      2,
+      2,
+      5,
+      6,
+      2,
+      5,
+      5,
+      2,
+      2,
+      3,
+      2,
+      6,
+      6,
+      3,
+      6
+     ],
+     "massive": [
+      20,
+      true
+     ],
+     "hp": 225
+    }
+   ],
+   [
+    3,
+    "Reinforced armour",
+    {
+     "d20": 10,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 51,
+     "dice": [
+      4,
+      3,
+      4,
+      5,
+      5,
+      4,
+      5,
+      6,
+      1,
+      4,
+      5,
+      5
+     ],
+     "massive": [
+      3,
+      true
+     ],
+     "hp": 253
+    }
+   ],
+   [
+    4,
+    "Enhanced fire ray",
+    {
+     "d20": 10,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 54,
+     "dice": [
+      5,
+      3,
+      4,
+      4,
+      2,
+      2,
+      5,
+      1,
+      6,
+      6,
+      4,
+      5,
+      4,
+      2,
+      1
+     ],
+     "massive": [
+      6,
+      true
+     ],
+     "hp": 171
+    }
+   ],
+   [
+    4,
+    "Reinforced armour",
+    {
+     "d20": 15,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 44,
+     "dice": [
+      6,
+      5,
+      5,
+      6,
+      2,
+      5,
+      3,
+      2,
+      1,
+      1,
+      2,
+      6
+     ],
+     "hp": 209
+    }
+   ],
+   [
+    5,
+    "Enhanced fire ray",
+    {
+     "d20": 16,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 48,
+     "dice": [
+      3,
+      1,
+      3,
+      2,
+      3,
+      1,
+      6,
+      5,
+      5,
+      5,
+      5,
+      5,
+      1,
+      2,
+      1
+     ],
+     "hp": 123
+    }
+   ],
+   [
+    5,
+    "Reinforced armour",
+    {
+     "d20": 12,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 38,
+     "dice": [
+      1,
+      5,
+      1,
+      1,
+      1,
+      4,
+      6,
+      4,
+      4,
+      6,
+      1,
+      4
+     ],
+     "hp": 171
+    }
+   ],
+   [
+    6,
+    "Enhanced fire ray",
+    {
+     "d20": 9,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 53,
+     "dice": [
+      4,
+      3,
+      6,
+      2,
+      6,
+      2,
+      5,
+      2,
+      3,
+      5,
+      2,
+      3,
+      3,
+      5,
+      2
+     ],
+     "massive": [
+      8,
+      true
+     ],
+     "hp": 70
+    }
+   ],
+   [
+    6,
+    "Reinforced armour",
+    {
+     "d20": 8,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 45,
+     "dice": [
+      2,
+      5,
+      3,
+      6,
+      1,
+      3,
+      6,
+      2,
+      1,
+      4,
+      6,
+      6
+     ],
+     "hp": 126
+    }
+   ],
+   [
+    7,
+    "Enhanced fire ray",
+    {
+     "d20": 3,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 52,
+     "dice": [
+      4,
+      2,
+      2,
+      2,
+      1,
+      6,
+      1,
+      6,
+      5,
+      2,
+      6,
+      4,
+      4,
+      5,
+      2
+     ],
+     "massive": [
+      10,
+      true
+     ],
+     "hp": 18
+    }
+   ],
+   [
+    7,
+    "Reinforced armour",
+    {
+     "d20": 10,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 40,
+     "dice": [
+      6,
+      1,
+      5,
+      2,
+      6,
+      2,
+      2,
+      6,
+      3,
+      3,
+      3,
+      1
+     ],
+     "hp": 86
+    }
+   ],
+   [
+    8,
+    "Enhanced fire ray",
+    {
+     "d20": 8,
+     "bonus": 34,
+     "ac": 16,
+     "damage": 57,
+     "dice": [
+      5,
+      4,
+      2,
+      2,
+      4,
+      5,
+      5,
+      4,
+      5,
+      4,
+      3,
+      4,
+      3,
+      4,
+      3
+     ],
+     "hp": -39
+    }
+   ]
+  ],
+  "state": {
+   "Enhanced fire ray": {
+    "hp": 86,
+    "fort": 20,
+    "ref": 24,
+    "ac": 36,
+    "touch": 16,
+    "sr": 30,
+    "fire": 0
+   },
+   "Reinforced armour": {
+    "hp": -39,
+    "fort": 20,
+    "ref": 24,
+    "ac": 40,
+    "touch": 16,
+    "sr": 30,
+    "fire": 0
+   }
+  },
+  "winner": "Enhanced fire ray"
+ },
+ "34 HD False": {
+  "a": 4,
+  "b": 4,
+  "close": false,
+  "init": {
+   "Enhanced fire ray": [
+    16,
+    12,
+    1138887339
+   ],
+   "Reinforced armour": [
+    15,
+    12,
+    3655080423
+   ]
+  },
+  "order": [
+   "Enhanced fire ray",
+   "Reinforced armour"
+  ],
+  "events": [
+   [
+    1,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 56,
+     "dice": [
+      3,
+      1,
+      4,
+      2,
+      6,
+      3,
+      2,
+      5,
+      3,
+      2,
+      5,
+      4,
+      5,
+      4,
+      2,
+      2,
+      1,
+      2
+     ],
+     "massive": [
+      12,
+      true
+     ],
+     "hp": 471
+    }
+   ],
+   [
+    1,
+    "Reinforced armour",
+    {
+     "d20": 1,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 0,
+     "hp": 527
+    }
+   ],
+   [
+    2,
+    "Enhanced fire ray",
+    {
+     "d20": 15,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 59,
+     "dice": [
+      4,
+      4,
+      2,
+      3,
+      2,
+      3,
+      3,
+      2,
+      5,
+      1,
+      5,
+      2,
+      4,
+      2,
+      5,
+      6,
+      2,
+      4
+     ],
+     "massive": [
+      7,
+      true
+     ],
+     "hp": 412
+    }
+   ],
+   [
+    2,
+    "Reinforced armour",
+    {
+     "d20": 11,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 63,
+     "dice": [
+      6,
+      4,
+      6,
+      3,
+      1,
+      4,
+      5,
+      6,
+      5,
+      3,
+      2,
+      3,
+      5,
+      4,
+      6
+     ],
+     "massive": [
+      4,
+      true
+     ],
+     "hp": 464
+    }
+   ],
+   [
+    3,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 67,
+     "dice": [
+      6,
+      4,
+      5,
+      3,
+      5,
+      4,
+      5,
+      1,
+      5,
+      2,
+      2,
+      1,
+      2,
+      5,
+      4,
+      6,
+      3,
+      4
+     ],
+     "massive": [
+      14,
+      true
+     ],
+     "hp": 345
+    }
+   ],
+   [
+    3,
+    "Reinforced armour",
+    {
+     "d20": 8,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 49,
+     "dice": [
+      2,
+      6,
+      2,
+      3,
+      6,
+      1,
+      2,
+      5,
+      3,
+      3,
+      6,
+      1,
+      1,
+      5,
+      3
+     ],
+     "hp": 415
+    }
+   ],
+   [
+    4,
+    "Enhanced fire ray",
+    {
+     "d20": 1,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 0,
+     "hp": 345
+    }
+   ],
+   [
+    4,
+    "Reinforced armour",
+    {
+     "d20": 19,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 59,
+     "dice": [
+      4,
+      6,
+      1,
+      6,
+      1,
+      5,
+      5,
+      3,
+      2,
+      4,
+      5,
+      6,
+      6,
+      3,
+      2
+     ],
+     "massive": [
+      19,
+      true
+     ],
+     "hp": 356
+    }
+   ],
+   [
+    5,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 66,
+     "dice": [
+      2,
+      3,
+      4,
+      1,
+      3,
+      4,
+      3,
+      6,
+      6,
+      4,
+      3,
+      2,
+      2,
+      6,
+      4,
+      3,
+      6,
+      4
+     ],
+     "massive": [
+      17,
+      true
+     ],
+     "hp": 279
+    }
+   ],
+   [
+    5,
+    "Reinforced armour",
+    {
+     "d20": 2,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 53,
+     "dice": [
+      3,
+      2,
+      1,
+      2,
+      5,
+      1,
+      5,
+      6,
+      6,
+      6,
+      6,
+      2,
+      4,
+      1,
+      3
+     ],
+     "massive": [
+      17,
+      true
+     ],
+     "hp": 303
+    }
+   ],
+   [
+    6,
+    "Enhanced fire ray",
+    {
+     "d20": 13,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 52,
+     "dice": [
+      3,
+      3,
+      1,
+      1,
+      2,
+      4,
+      6,
+      3,
+      3,
+      2,
+      4,
+      2,
+      6,
+      3,
+      2,
+      3,
+      2,
+      2
+     ],
+     "massive": [
+      15,
+      true
+     ],
+     "hp": 227
+    }
+   ],
+   [
+    6,
+    "Reinforced armour",
+    {
+     "d20": 8,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 55,
+     "dice": [
+      3,
+      6,
+      4,
+      2,
+      5,
+      3,
+      1,
+      6,
+      2,
+      5,
+      6,
+      3,
+      3,
+      5,
+      1
+     ],
+     "massive": [
+      10,
+      true
+     ],
+     "hp": 248
+    }
+   ],
+   [
+    7,
+    "Enhanced fire ray",
+    {
+     "d20": 9,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 61,
+     "dice": [
+      5,
+      5,
+      1,
+      2,
+      6,
+      5,
+      4,
+      2,
+      3,
+      6,
+      4,
+      3,
+      4,
+      2,
+      2,
+      1,
+      2,
+      4
+     ],
+     "massive": [
+      3,
+      true
+     ],
+     "hp": 166
+    }
+   ],
+   [
+    7,
+    "Reinforced armour",
+    {
+     "d20": 16,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 60,
+     "dice": [
+      5,
+      3,
+      4,
+      2,
+      4,
+      6,
+      2,
+      4,
+      4,
+      6,
+      4,
+      4,
+      3,
+      5,
+      4
+     ],
+     "massive": [
+      6,
+      true
+     ],
+     "hp": 188
+    }
+   ],
+   [
+    8,
+    "Enhanced fire ray",
+    {
+     "d20": 10,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 63,
+     "dice": [
+      6,
+      1,
+      5,
+      6,
+      1,
+      1,
+      4,
+      2,
+      4,
+      6,
+      3,
+      2,
+      2,
+      3,
+      2,
+      6,
+      3,
+      6
+     ],
+     "massive": [
+      10,
+      true
+     ],
+     "hp": 103
+    }
+   ],
+   [
+    8,
+    "Reinforced armour",
+    {
+     "d20": 5,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 40,
+     "dice": [
+      1,
+      1,
+      1,
+      2,
+      5,
+      3,
+      1,
+      1,
+      3,
+      4,
+      5,
+      4,
+      2,
+      2,
+      5
+     ],
+     "hp": 148
+    }
+   ],
+   [
+    9,
+    "Enhanced fire ray",
+    {
+     "d20": 15,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 68,
+     "dice": [
+      6,
+      4,
+      2,
+      4,
+      6,
+      2,
+      1,
+      3,
+      5,
+      6,
+      3,
+      2,
+      6,
+      4,
+      2,
+      6,
+      3,
+      3
+     ],
+     "massive": [
+      7,
+      true
+     ],
+     "hp": 35
+    }
+   ],
+   [
+    9,
+    "Reinforced armour",
+    {
+     "d20": 5,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 54,
+     "dice": [
+      4,
+      3,
+      2,
+      6,
+      3,
+      3,
+      5,
+      4,
+      3,
+      2,
+      1,
+      5,
+      2,
+      5,
+      6
+     ],
+     "massive": [
+      10,
+      true
+     ],
+     "hp": 94
+    }
+   ],
+   [
+    10,
+    "Enhanced fire ray",
+    {
+     "d20": 1,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 0,
+     "hp": 35
+    }
+   ],
+   [
+    10,
+    "Reinforced armour",
+    {
+     "d20": 20,
+     "bonus": 42,
+     "ac": 18,
+     "damage": 96,
+     "confirm": 6,
+     "critical": true,
+     "dice": [
+      2,
+      6,
+      1,
+      2,
+      6,
+      4,
+      2,
+      1,
+      3,
+      3,
+      3,
+      1,
+      3,
+      3,
+      4,
+      5,
+      1,
+      5,
+      5,
+      5,
+      6,
+      1,
+      3,
+      2,
+      2,
+      2,
+      6,
+      1,
+      3,
+      5
+     ],
+     "massive": [
+      16,
+      true
+     ],
+     "hp": -2
+    }
+   ]
+  ],
+  "state": {
+   "Enhanced fire ray": {
+    "hp": -2,
+    "fort": 24,
+    "ref": 29,
+    "ac": 43,
+    "touch": 18,
+    "sr": 35,
+    "fire": 0
+   },
+   "Reinforced armour": {
+    "hp": 35,
+    "fort": 24,
+    "ref": 29,
+    "ac": 47,
+    "touch": 18,
+    "sr": 35,
+    "fire": 0
+   }
+  },
+  "winner": "Reinforced armour"
+ },
+ "6 HD True": {
+  "a": 0,
+  "b": 0,
+  "close": true,
+  "init": {
+   "Enhanced fire ray": [
+    12,
+    6,
+    911423291
+   ],
+   "Reinforced armour": [
+    9,
+    6,
+    2671256979
+   ]
+  },
+  "order": [
+   "Enhanced fire ray",
+   "Reinforced armour"
+  ],
+  "events": [
+   [
+    1,
+    "Enhanced fire ray",
+    {
+     "d20": 15,
+     "bonus": 10,
+     "ac": 22,
+     "damage": 9,
+     "dice": [
+      3
+     ],
+     "hp": 36
+    }
+   ],
+   [
+    1,
+    "Reinforced armour",
+    {
+     "d20": 1,
+     "bonus": 10,
+     "ac": 18,
+     "damage": 0,
+     "hp": 45
+    }
+   ],
+   [
+    2,
+    "Enhanced fire ray",
+    {
+     "d20": 16,
+     "bonus": 10,
+     "ac": 22,
+     "damage": 7,
+     "dice": [
+      1
+     ],
+     "hp": 29
+    }
+   ],
+   [
+    2,
+    "Reinforced armour",
+    {
+     "d20": 14,
+     "bonus": 10,
+     "ac": 18,
+     "damage": 7,
+     "dice": [
+      1
+     ],
+     "hp": 38
+    }
+   ],
+   [
+    3,
+    "Enhanced fire ray",
+    {
+     "d20": 17,
+     "bonus": 10,
+     "ac": 22,
+     "damage": 7,
+     "dice": [
+      1
+     ],
+     "hp": 22
+    }
+   ],
+   [
+    3,
+    "Reinforced armour",
+    {
+     "d20": 3,
+     "bonus": 10,
+     "ac": 18,
+     "damage": 0,
+     "hp": 38
+    }
+   ],
+   [
+    4,
+    "Enhanced fire ray",
+    {
+     "d20": 13,
+     "bonus": 10,
+     "ac": 22,
+     "damage": 10,
+     "dice": [
+      4
+     ],
+     "hp": 12
+    }
+   ],
+   [
+    4,
+    "Reinforced armour",
+    {
+     "d20": 9,
+     "bonus": 10,
+     "ac": 18,
+     "damage": 10,
+     "dice": [
+      4
+     ],
+     "hp": 28
+    }
+   ],
+   [
+    5,
+    "Enhanced fire ray",
+    {
+     "d20": 18,
+     "bonus": 10,
+     "ac": 22,
+     "damage": 7,
+     "dice": [
+      1
+     ],
+     "hp": 5
+    }
+   ],
+   [
+    5,
+    "Reinforced armour",
+    {
+     "d20": 5,
+     "bonus": 10,
+     "ac": 18,
+     "damage": 0,
+     "hp": 28
+    }
+   ],
+   [
+    6,
+    "Enhanced fire ray",
+    {
+     "d20": 20,
+     "bonus": 10,
+     "ac": 22,
+     "damage": 8,
+     "confirm": 3,
+     "critical": false,
+     "dice": [
+      2
+     ],
+     "hp": -3
+    }
+   ]
+  ],
+  "state": {
+   "Enhanced fire ray": {
+    "hp": 28,
+    "fort": 7,
+    "ref": 7,
+    "ac": 18,
+    "touch": 12,
+    "sr": 0,
+    "fire": 0
+   },
+   "Reinforced armour": {
+    "hp": -3,
+    "fort": 7,
+    "ref": 7,
+    "ac": 22,
+    "touch": 12,
+    "sr": 0,
+    "fire": 0
+   }
+  },
+  "winner": "Enhanced fire ray"
+ },
+ "14 HD True": {
+  "a": 1,
+  "b": 1,
+  "close": true,
+  "init": {
+   "Enhanced fire ray": [
+    6,
+    7,
+    312546992
+   ],
+   "Reinforced armour": [
+    3,
+    7,
+    1840256501
+   ]
+  },
+  "order": [
+   "Enhanced fire ray",
+   "Reinforced armour"
+  ],
+  "events": [
+   [
+    1,
+    "Enhanced fire ray",
+    {
+     "d20": 15,
+     "bonus": 21,
+     "ac": 27,
+     "damage": 16,
+     "dice": [
+      3,
+      3
+     ],
+     "hp": 117
+    }
+   ],
+   [
+    1,
+    "Reinforced armour",
+    {
+     "d20": 8,
+     "bonus": 21,
+     "ac": 23,
+     "damage": 19,
+     "dice": [
+      5,
+      4
+     ],
+     "hp": 114
+    }
+   ],
+   [
+    2,
+    "Enhanced fire ray",
+    {
+     "d20": 18,
+     "bonus": 21,
+     "ac": 27,
+     "damage": 15,
+     "dice": [
+      4,
+      1
+     ],
+     "hp": 102
+    }
+   ],
+   [
+    2,
+    "Reinforced armour",
+    {
+     "d20": 12,
+     "bonus": 21,
+     "ac": 23,
+     "damage": 16,
+     "dice": [
+      4,
+      2
+     ],
+     "hp": 98
+    }
+   ],
+   [
+    3,
+    "Enhanced fire ray",
+    {
+     "d20": 3,
+     "bonus": 21,
+     "ac": 27,
+     "damage": 0,
+     "hp": 102
+    }
+   ],
+   [
+    3,
+    "Reinforced armour",
+    {
+     "d20": 5,
+     "bonus": 21,
+     "ac": 23,
+     "damage": 13,
+     "dice": [
+      2,
+      1
+     ],
+     "hp": 85
+    }
+   ],
+   [
+    4,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 21,
+     "ac": 27,
+     "damage": 17,
+     "dice": [
+      4,
+      3
+     ],
+     "hp": 85
+    }
+   ],
+   [
+    4,
+    "Reinforced armour",
+    {
+     "d20": 17,
+     "bonus": 21,
+     "ac": 23,
+     "damage": 15,
+     "dice": [
+      1,
+      4
+     ],
+     "hp": 70
+    }
+   ],
+   [
+    5,
+    "Enhanced fire ray",
+    {
+     "d20": 19,
+     "bonus": 21,
+     "ac": 27,
+     "damage": 20,
+     "dice": [
+      5,
+      5
+     ],
+     "hp": 65
+    }
+   ],
+   [
+    5,
+    "Reinforced armour",
+    {
+     "d20": 19,
+     "bonus": 21,
+     "ac": 23,
+     "damage": 18,
+     "dice": [
+      4,
+      4
+     ],
+     "hp": 52
+    }
+   ],
+   [
+    6,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 21,
+     "ac": 27,
+     "damage": 18,
+     "dice": [
+      6,
+      2
+     ],
+     "hp": 47
+    }
+   ],
+   [
+    6,
+    "Reinforced armour",
+    {
+     "d20": 2,
+     "bonus": 21,
+     "ac": 23,
+     "damage": 18,
+     "dice": [
+      5,
+      3
+     ],
+     "hp": 34
+    }
+   ],
+   [
+    7,
+    "Enhanced fire ray",
+    {
+     "d20": 1,
+     "bonus": 21,
+     "ac": 27,
+     "damage": 0,
+     "hp": 47
+    }
+   ],
+   [
+    7,
+    "Reinforced armour",
+    {
+     "d20": 8,
+     "bonus": 21,
+     "ac": 23,
+     "damage": 17,
+     "dice": [
+      1,
+      6
+     ],
+     "hp": 17
+    }
+   ],
+   [
+    8,
+    "Enhanced fire ray",
+    {
+     "d20": 14,
+     "bonus": 21,
+     "ac": 27,
+     "damage": 15,
+     "dice": [
+      3,
+      2
+     ],
+     "hp": 32
+    }
+   ],
+   [
+    8,
+    "Reinforced armour",
+    {
+     "d20": 7,
+     "bonus": 21,
+     "ac": 23,
+     "damage": 17,
+     "dice": [
+      2,
+      5
+     ],
+     "hp": 0
+    }
+   ]
+  ],
+  "state": {
+   "Enhanced fire ray": {
+    "hp": 0,
+    "fort": 11,
+    "ref": 14,
+    "ac": 23,
+    "touch": 13,
+    "sr": 0,
+    "fire": 0
+   },
+   "Reinforced armour": {
+    "hp": 32,
+    "fort": 11,
+    "ref": 14,
+    "ac": 27,
+    "touch": 13,
+    "sr": 0,
+    "fire": 0
+   }
+  },
+  "winner": "Reinforced armour"
+ },
+ "20 HD True": {
+  "a": 2,
+  "b": 2,
+  "close": true,
+  "init": {
+   "Enhanced fire ray": [
+    14,
+    8,
+    1058961579
+   ],
+   "Reinforced armour": [
+    4,
+    8,
+    1520100469
+   ]
+  },
+  "order": [
+   "Enhanced fire ray",
+   "Reinforced armour"
+  ],
+  "events": [
+   [
+    1,
+    "Enhanced fire ray",
+    {
+     "d20": 13,
+     "bonus": 30,
+     "ac": 34,
+     "damage": 26,
+     "dice": [
+      5,
+      5,
+      1
+     ],
+     "hp": 204
+    }
+   ],
+   [
+    1,
+    "Reinforced armour",
+    {
+     "d20": 3,
+     "bonus": 30,
+     "ac": 30,
+     "damage": 22,
+     "dice": [
+      3,
+      1,
+      3
+     ],
+     "hp": 208
+    }
+   ],
+   [
+    2,
+    "Enhanced fire ray",
+    {
+     "d20": 6,
+     "bonus": 30,
+     "ac": 34,
+     "damage": 24,
+     "dice": [
+      3,
+      3,
+      3
+     ],
+     "hp": 180
+    }
+   ],
+   [
+    2,
+    "Reinforced armour",
+    {
+     "d20": 4,
+     "bonus": 30,
+     "ac": 30,
+     "damage": 22,
+     "dice": [
+      3,
+      3,
+      1
+     ],
+     "hp": 186
+    }
+   ],
+   [
+    3,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 30,
+     "ac": 34,
+     "damage": 25,
+     "dice": [
+      4,
+      1,
+      5
+     ],
+     "hp": 155
+    }
+   ],
+   [
+    3,
+    "Reinforced armour",
+    {
+     "d20": 13,
+     "bonus": 30,
+     "ac": 30,
+     "damage": 25,
+     "dice": [
+      5,
+      4,
+      1
+     ],
+     "hp": 161
+    }
+   ],
+   [
+    4,
+    "Enhanced fire ray",
+    {
+     "d20": 9,
+     "bonus": 30,
+     "ac": 34,
+     "damage": 30,
+     "dice": [
+      6,
+      5,
+      4
+     ],
+     "hp": 125
+    }
+   ],
+   [
+    4,
+    "Reinforced armour",
+    {
+     "d20": 3,
+     "bonus": 30,
+     "ac": 30,
+     "damage": 26,
+     "dice": [
+      5,
+      1,
+      5
+     ],
+     "hp": 135
+    }
+   ],
+   [
+    5,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 30,
+     "ac": 34,
+     "damage": 26,
+     "dice": [
+      5,
+      4,
+      2
+     ],
+     "hp": 99
+    }
+   ],
+   [
+    5,
+    "Reinforced armour",
+    {
+     "d20": 9,
+     "bonus": 30,
+     "ac": 30,
+     "damage": 23,
+     "dice": [
+      1,
+      2,
+      5
+     ],
+     "hp": 112
+    }
+   ],
+   [
+    6,
+    "Enhanced fire ray",
+    {
+     "d20": 18,
+     "bonus": 30,
+     "ac": 34,
+     "damage": 26,
+     "dice": [
+      3,
+      6,
+      2
+     ],
+     "hp": 73
+    }
+   ],
+   [
+    6,
+    "Reinforced armour",
+    {
+     "d20": 11,
+     "bonus": 30,
+     "ac": 30,
+     "damage": 26,
+     "dice": [
+      4,
+      2,
+      5
+     ],
+     "hp": 86
+    }
+   ],
+   [
+    7,
+    "Enhanced fire ray",
+    {
+     "d20": 7,
+     "bonus": 30,
+     "ac": 34,
+     "damage": 24,
+     "dice": [
+      1,
+      4,
+      4
+     ],
+     "hp": 49
+    }
+   ],
+   [
+    7,
+    "Reinforced armour",
+    {
+     "d20": 17,
+     "bonus": 30,
+     "ac": 30,
+     "damage": 27,
+     "dice": [
+      4,
+      6,
+      2
+     ],
+     "hp": 59
+    }
+   ],
+   [
+    8,
+    "Enhanced fire ray",
+    {
+     "d20": 10,
+     "bonus": 30,
+     "ac": 34,
+     "damage": 24,
+     "dice": [
+      4,
+      4,
+      1
+     ],
+     "hp": 25
+    }
+   ],
+   [
+    8,
+    "Reinforced armour",
+    {
+     "d20": 11,
+     "bonus": 30,
+     "ac": 30,
+     "damage": 24,
+     "dice": [
+      2,
+      1,
+      6
+     ],
+     "hp": 35
+    }
+   ],
+   [
+    9,
+    "Enhanced fire ray",
+    {
+     "d20": 19,
+     "bonus": 30,
+     "ac": 34,
+     "damage": 22,
+     "dice": [
+      2,
+      2,
+      3
+     ],
+     "hp": 3
+    }
+   ],
+   [
+    9,
+    "Reinforced armour",
+    {
+     "d20": 11,
+     "bonus": 30,
+     "ac": 30,
+     "damage": 20,
+     "dice": [
+      1,
+      3,
+      1
+     ],
+     "hp": 15
+    }
+   ],
+   [
+    10,
+    "Enhanced fire ray",
+    {
+     "d20": 3,
+     "bonus": 30,
+     "ac": 34,
+     "damage": 0,
+     "hp": 3
+    }
+   ],
+   [
+    10,
+    "Reinforced armour",
+    {
+     "d20": 12,
+     "bonus": 30,
+     "ac": 30,
+     "damage": 28,
+     "dice": [
+      4,
+      6,
+      3
+     ],
+     "hp": -13
+    }
+   ]
+  ],
+  "state": {
+   "Enhanced fire ray": {
+    "hp": -13,
+    "fort": 15,
+    "ref": 18,
+    "ac": 30,
+    "touch": 14,
+    "sr": 25,
+    "fire": 0
+   },
+   "Reinforced armour": {
+    "hp": 3,
+    "fort": 15,
+    "ref": 18,
+    "ac": 34,
+    "touch": 14,
+    "sr": 25,
+    "fire": 0
+   }
+  },
+  "winner": "Reinforced armour"
+ },
+ "28 HD True": {
+  "a": 3,
+  "b": 3,
+  "close": true,
+  "init": {
+   "Enhanced fire ray": [
+    10,
+    10,
+    3518564234
+   ],
+   "Reinforced armour": [
+    2,
+    10,
+    1342740074
+   ]
+  },
+  "order": [
+   "Enhanced fire ray",
+   "Reinforced armour"
+  ],
+  "events": [
+   [
+    1,
+    "Enhanced fire ray",
+    {
+     "d20": 13,
+     "bonus": 42,
+     "ac": 40,
+     "damage": 35,
+     "dice": [
+      1,
+      3,
+      6,
+      4
+     ],
+     "hp": 343
+    }
+   ],
+   [
+    1,
+    "Reinforced armour",
+    {
+     "d20": 10,
+     "bonus": 42,
+     "ac": 36,
+     "damage": 35,
+     "dice": [
+      1,
+      4,
+      5,
+      4
+     ],
+     "hp": 343
+    }
+   ],
+   [
+    2,
+    "Enhanced fire ray",
+    {
+     "d20": 13,
+     "bonus": 42,
+     "ac": 40,
+     "damage": 34,
+     "dice": [
+      6,
+      3,
+      1,
+      3
+     ],
+     "hp": 309
+    }
+   ],
+   [
+    2,
+    "Reinforced armour",
+    {
+     "d20": 10,
+     "bonus": 42,
+     "ac": 36,
+     "damage": 31,
+     "dice": [
+      4,
+      1,
+      1,
+      4
+     ],
+     "hp": 312
+    }
+   ],
+   [
+    3,
+    "Enhanced fire ray",
+    {
+     "d20": 17,
+     "bonus": 42,
+     "ac": 40,
+     "damage": 36,
+     "dice": [
+      2,
+      2,
+      5,
+      6
+     ],
+     "hp": 273
+    }
+   ],
+   [
+    3,
+    "Reinforced armour",
+    {
+     "d20": 10,
+     "bonus": 42,
+     "ac": 36,
+     "damage": 37,
+     "dice": [
+      4,
+      3,
+      4,
+      5
+     ],
+     "hp": 275
+    }
+   ],
+   [
+    4,
+    "Enhanced fire ray",
+    {
+     "d20": 10,
+     "bonus": 42,
+     "ac": 40,
+     "damage": 37,
+     "dice": [
+      5,
+      3,
+      4,
+      4
+     ],
+     "hp": 236
+    }
+   ],
+   [
+    4,
+    "Reinforced armour",
+    {
+     "d20": 15,
+     "bonus": 42,
+     "ac": 36,
+     "damage": 43,
+     "dice": [
+      6,
+      5,
+      5,
+      6
+     ],
+     "hp": 232
+    }
+   ],
+   [
+    5,
+    "Enhanced fire ray",
+    {
+     "d20": 16,
+     "bonus": 42,
+     "ac": 40,
+     "damage": 30,
+     "dice": [
+      3,
+      1,
+      3,
+      2
+     ],
+     "hp": 206
+    }
+   ],
+   [
+    5,
+    "Reinforced armour",
+    {
+     "d20": 12,
+     "bonus": 42,
+     "ac": 36,
+     "damage": 29,
+     "dice": [
+      1,
+      5,
+      1,
+      1
+     ],
+     "hp": 203
+    }
+   ],
+   [
+    6,
+    "Enhanced fire ray",
+    {
+     "d20": 9,
+     "bonus": 42,
+     "ac": 40,
+     "damage": 36,
+     "dice": [
+      4,
+      3,
+      6,
+      2
+     ],
+     "hp": 170
+    }
+   ],
+   [
+    6,
+    "Reinforced armour",
+    {
+     "d20": 8,
+     "bonus": 42,
+     "ac": 36,
+     "damage": 37,
+     "dice": [
+      2,
+      5,
+      3,
+      6
+     ],
+     "hp": 166
+    }
+   ],
+   [
+    7,
+    "Enhanced fire ray",
+    {
+     "d20": 3,
+     "bonus": 42,
+     "ac": 40,
+     "damage": 31,
+     "dice": [
+      4,
+      2,
+      2,
+      2
+     ],
+     "hp": 139
+    }
+   ],
+   [
+    7,
+    "Reinforced armour",
+    {
+     "d20": 10,
+     "bonus": 42,
+     "ac": 36,
+     "damage": 35,
+     "dice": [
+      6,
+      1,
+      5,
+      2
+     ],
+     "hp": 131
+    }
+   ],
+   [
+    8,
+    "Enhanced fire ray",
+    {
+     "d20": 8,
+     "bonus": 42,
+     "ac": 40,
+     "damage": 34,
+     "dice": [
+      5,
+      4,
+      2,
+      2
+     ],
+     "hp": 105
+    }
+   ],
+   [
+    8,
+    "Reinforced armour",
+    {
+     "d20": 5,
+     "bonus": 42,
+     "ac": 36,
+     "damage": 33,
+     "dice": [
+      2,
+      3,
+      3,
+      4
+     ],
+     "hp": 98
+    }
+   ],
+   [
+    9,
+    "Enhanced fire ray",
+    {
+     "d20": 20,
+     "bonus": 42,
+     "ac": 40,
+     "damage": 64,
+     "confirm": 17,
+     "critical": true,
+     "dice": [
+      3,
+      5,
+      1,
+      2,
+      4,
+      2,
+      2,
+      3
+     ],
+     "massive": [
+      5,
+      true
+     ],
+     "hp": 41
+    }
+   ],
+   [
+    9,
+    "Reinforced armour",
+    {
+     "d20": 2,
+     "bonus": 42,
+     "ac": 36,
+     "damage": 38,
+     "dice": [
+      3,
+      6,
+      2,
+      6
+     ],
+     "hp": 60
+    }
+   ],
+   [
+    10,
+    "Enhanced fire ray",
+    {
+     "d20": 18,
+     "bonus": 42,
+     "ac": 40,
+     "damage": 39,
+     "dice": [
+      5,
+      3,
+      5,
+      5
+     ],
+     "hp": 2
+    }
+   ],
+   [
+    10,
+    "Reinforced armour",
+    {
+     "d20": 20,
+     "bonus": 42,
+     "ac": 36,
+     "damage": 72,
+     "confirm": 6,
+     "critical": true,
+     "dice": [
+      4,
+      1,
+      1,
+      5,
+      6,
+      5,
+      3,
+      5
+     ],
+     "hp": -12
+    }
+   ]
+  ],
+  "state": {
+   "Enhanced fire ray": {
+    "hp": -12,
+    "fort": 20,
+    "ref": 24,
+    "ac": 36,
+    "touch": 16,
+    "sr": 30,
+    "fire": 0
+   },
+   "Reinforced armour": {
+    "hp": 2,
+    "fort": 20,
+    "ref": 24,
+    "ac": 40,
+    "touch": 16,
+    "sr": 30,
+    "fire": 0
+   }
+  },
+  "winner": "Reinforced armour"
+ },
+ "34 HD True": {
+  "a": 4,
+  "b": 4,
+  "close": true,
+  "init": {
+   "Enhanced fire ray": [
+    16,
+    12,
+    1138887339
+   ],
+   "Reinforced armour": [
+    15,
+    12,
+    3655080423
+   ]
+  },
+  "order": [
+   "Enhanced fire ray",
+   "Reinforced armour"
+  ],
+  "events": [
+   [
+    1,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 43,
+     "dice": [
+      3,
+      1,
+      4,
+      2,
+      6
+     ],
+     "hp": 484
+    }
+   ],
+   [
+    1,
+    "Reinforced armour",
+    {
+     "d20": 1,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 0,
+     "hp": 527
+    }
+   ],
+   [
+    2,
+    "Enhanced fire ray",
+    {
+     "d20": 15,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 42,
+     "dice": [
+      4,
+      4,
+      2,
+      3,
+      2
+     ],
+     "hp": 442
+    }
+   ],
+   [
+    2,
+    "Reinforced armour",
+    {
+     "d20": 11,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 47,
+     "dice": [
+      6,
+      4,
+      6,
+      3,
+      1
+     ],
+     "hp": 480
+    }
+   ],
+   [
+    3,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 50,
+     "dice": [
+      6,
+      4,
+      5,
+      3,
+      5
+     ],
+     "massive": [
+      16,
+      true
+     ],
+     "hp": 392
+    }
+   ],
+   [
+    3,
+    "Reinforced armour",
+    {
+     "d20": 8,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 46,
+     "dice": [
+      2,
+      6,
+      2,
+      3,
+      6
+     ],
+     "hp": 434
+    }
+   ],
+   [
+    4,
+    "Enhanced fire ray",
+    {
+     "d20": 1,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 0,
+     "hp": 392
+    }
+   ],
+   [
+    4,
+    "Reinforced armour",
+    {
+     "d20": 19,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 45,
+     "dice": [
+      4,
+      6,
+      1,
+      6,
+      1
+     ],
+     "hp": 389
+    }
+   ],
+   [
+    5,
+    "Enhanced fire ray",
+    {
+     "d20": 12,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 40,
+     "dice": [
+      2,
+      3,
+      4,
+      1,
+      3
+     ],
+     "hp": 352
+    }
+   ],
+   [
+    5,
+    "Reinforced armour",
+    {
+     "d20": 2,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 40,
+     "dice": [
+      3,
+      2,
+      1,
+      2,
+      5
+     ],
+     "hp": 349
+    }
+   ],
+   [
+    6,
+    "Enhanced fire ray",
+    {
+     "d20": 13,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 37,
+     "dice": [
+      3,
+      3,
+      1,
+      1,
+      2
+     ],
+     "hp": 315
+    }
+   ],
+   [
+    6,
+    "Reinforced armour",
+    {
+     "d20": 8,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 47,
+     "dice": [
+      3,
+      6,
+      4,
+      2,
+      5
+     ],
+     "hp": 302
+    }
+   ],
+   [
+    7,
+    "Enhanced fire ray",
+    {
+     "d20": 9,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 46,
+     "dice": [
+      5,
+      5,
+      1,
+      2,
+      6
+     ],
+     "hp": 269
+    }
+   ],
+   [
+    7,
+    "Reinforced armour",
+    {
+     "d20": 16,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 45,
+     "dice": [
+      5,
+      3,
+      4,
+      2,
+      4
+     ],
+     "hp": 257
+    }
+   ],
+   [
+    8,
+    "Enhanced fire ray",
+    {
+     "d20": 10,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 46,
+     "dice": [
+      6,
+      1,
+      5,
+      6,
+      1
+     ],
+     "hp": 223
+    }
+   ],
+   [
+    8,
+    "Reinforced armour",
+    {
+     "d20": 5,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 37,
+     "dice": [
+      1,
+      1,
+      1,
+      2,
+      5
+     ],
+     "hp": 220
+    }
+   ],
+   [
+    9,
+    "Enhanced fire ray",
+    {
+     "d20": 15,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 49,
+     "dice": [
+      6,
+      4,
+      2,
+      4,
+      6
+     ],
+     "hp": 174
+    }
+   ],
+   [
+    9,
+    "Reinforced armour",
+    {
+     "d20": 5,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 45,
+     "dice": [
+      4,
+      3,
+      2,
+      6,
+      3
+     ],
+     "hp": 175
+    }
+   ],
+   [
+    10,
+    "Enhanced fire ray",
+    {
+     "d20": 1,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 0,
+     "hp": 174
+    }
+   ],
+   [
+    10,
+    "Reinforced armour",
+    {
+     "d20": 20,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 84,
+     "confirm": 6,
+     "critical": true,
+     "dice": [
+      2,
+      6,
+      1,
+      2,
+      6,
+      4,
+      2,
+      1,
+      3,
+      3
+     ],
+     "massive": [
+      9,
+      true
+     ],
+     "hp": 91
+    }
+   ],
+   [
+    11,
+    "Enhanced fire ray",
+    {
+     "d20": 10,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 55,
+     "dice": [
+      6,
+      6,
+      6,
+      6,
+      4
+     ],
+     "massive": [
+      9,
+      true
+     ],
+     "hp": 119
+    }
+   ],
+   [
+    11,
+    "Reinforced armour",
+    {
+     "d20": 3,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 44,
+     "dice": [
+      4,
+      3,
+      2,
+      6,
+      2
+     ],
+     "hp": 47
+    }
+   ],
+   [
+    12,
+    "Enhanced fire ray",
+    {
+     "d20": 15,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 43,
+     "dice": [
+      2,
+      4,
+      3,
+      1,
+      6
+     ],
+     "hp": 76
+    }
+   ],
+   [
+    12,
+    "Reinforced armour",
+    {
+     "d20": 2,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 41,
+     "dice": [
+      4,
+      1,
+      6,
+      2,
+      1
+     ],
+     "hp": 6
+    }
+   ],
+   [
+    13,
+    "Enhanced fire ray",
+    {
+     "d20": 6,
+     "bonus": 52,
+     "ac": 47,
+     "damage": 40,
+     "dice": [
+      5,
+      3,
+      1,
+      1,
+      3
+     ],
+     "hp": 36
+    }
+   ],
+   [
+    13,
+    "Reinforced armour",
+    {
+     "d20": 20,
+     "bonus": 52,
+     "ac": 43,
+     "damage": 85,
+     "confirm": 2,
+     "critical": true,
+     "dice": [
+      3,
+      5,
+      4,
+      2,
+      2,
+      1,
+      5,
+      4,
+      3,
+      2
+     ],
+     "hp": -79
+    }
+   ]
+  ],
+  "state": {
+   "Enhanced fire ray": {
+    "hp": -79,
+    "fort": 24,
+    "ref": 29,
+    "ac": 43,
+    "touch": 18,
+    "sr": 35,
+    "fire": 0
+   },
+   "Reinforced armour": {
+    "hp": 36,
+    "fort": 24,
+    "ref": 29,
+    "ac": 47,
+    "touch": 18,
+    "sr": 35,
+    "fire": 0
+   }
+  },
+  "winner": "Reinforced armour"
+ },
+ "breach1": [
+  {
+   "job": 1,
+   "initial": 13,
+   "carrier": "Vara",
+   "hand": "Dorn",
+   "hand_hp": 14,
+   "init": {
+    "Vara": [
+     3,
+     3,
+     3862861725
+    ],
+    "Dorn": [
+     11,
+     1,
+     813556675
+    ],
+    "Bow": [
+     18,
+     2,
+     2897324708
+    ],
+    "Mage": [
+     2,
+     1,
+     2191956063
+    ]
+   },
+   "order": [
+    "Bow",
+    "Dorn",
+    "Vara",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Bow",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Dorn",
+     "hold rope",
+     0
+    ],
+    [
+     1,
+     "Vara",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Mage",
+     "Vara",
+     20,
+     {
+      "damage": 8,
+      "dice": [
+       3,
+       3
+      ]
+     },
+     5
+    ],
+    [
+     2,
+     "Bow",
+     "Vara",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Vara",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 17,
+      "d20_total": 21,
+      "target_ac": 18,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Dodge 8 (1+4+3) vs target 10 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 8,
+      "defense_rolls": [
+       1,
+       4,
+       3
+      ],
+      "defense_target": 10,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     5
+    ],
+    [
+     2,
+     "Dorn",
+     "hold rope",
+     20
+    ],
+    [
+     2,
+     "Vara",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 5,
+   "position": 40,
+   "arrows": 2,
+   "slots": 0,
+   "receipt": "full",
+   "safe": true
+  },
+  {
+   "job": 1,
+   "initial": 13,
+   "carrier": "Vara",
+   "hand": "Dorn",
+   "hand_hp": 14,
+   "init": {
+    "Vara": [
+     3,
+     3,
+     3862861725
+    ],
+    "Dorn": [
+     11,
+     1,
+     813556675
+    ],
+    "Bow": [
+     18,
+     2,
+     2897324708
+    ],
+    "Mage": [
+     2,
+     1,
+     2191956063
+    ]
+   },
+   "order": [
+    "Bow",
+    "Dorn",
+    "Vara",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Bow",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Dorn",
+     "drop shutter",
+     0
+    ],
+    [
+     1,
+     "Vara",
+     "cross",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "Vara",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Vara",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 17,
+      "d20_total": 21,
+      "target_ac": 18,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Dodge 8 (1+4+3) vs target 10 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 8,
+      "defense_rolls": [
+       1,
+       4,
+       3
+      ],
+      "defense_target": 10,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     13
+    ],
+    [
+     2,
+     "Dorn",
+     "hold rope",
+     20
+    ],
+    [
+     2,
+     "Vara",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 13,
+   "position": 40,
+   "arrows": 2,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  }
+ ],
+ "breach3": [
+  {
+   "job": 3,
+   "initial": 18,
+   "carrier": "Senn",
+   "hand": "Moss",
+   "hand_hp": 4,
+   "init": {
+    "Senn": [
+     19,
+     1,
+     2929321862
+    ],
+    "Moss": [
+     19,
+     1,
+     3987798540
+    ],
+    "Bow": [
+     15,
+     2,
+     2766071348
+    ],
+    "Mage": [
+     12,
+     1,
+     3908865382
+    ]
+   },
+   "order": [
+    "Moss",
+    "Senn",
+    "Bow",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Moss",
+     "hold rope",
+     0
+    ],
+    [
+     1,
+     "Senn",
+     "cross",
+     10
+    ],
+    [
+     1,
+     "Bow",
+     "Senn",
+     10,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 5,
+      "d20_total": 9,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     18
+    ],
+    [
+     1,
+     "Mage",
+     "Senn",
+     10,
+     {
+      "damage": 6,
+      "dice": [
+       3,
+       1
+      ]
+     },
+     12
+    ],
+    [
+     2,
+     "Moss",
+     "hold rope",
+     10
+    ],
+    [
+     2,
+     "Senn",
+     "cross",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "Senn",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 1,
+      "d20_total": 5,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     12
+    ],
+    [
+     3,
+     "Moss",
+     "hold rope",
+     20
+    ],
+    [
+     3,
+     "Senn",
+     "cross",
+     30
+    ],
+    [
+     3,
+     "Bow",
+     "Senn",
+     30,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 3,
+      "d20_total": 7,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     12
+    ],
+    [
+     4,
+     "Moss",
+     "hold rope",
+     30
+    ],
+    [
+     4,
+     "Senn",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 12,
+   "position": 40,
+   "arrows": 0,
+   "slots": 0,
+   "receipt": "full",
+   "safe": true
+  },
+  {
+   "job": 3,
+   "initial": 18,
+   "carrier": "Senn",
+   "hand": "Moss",
+   "hand_hp": 4,
+   "init": {
+    "Senn": [
+     19,
+     1,
+     2929321862
+    ],
+    "Moss": [
+     19,
+     1,
+     3987798540
+    ],
+    "Bow": [
+     15,
+     2,
+     2766071348
+    ],
+    "Mage": [
+     12,
+     1,
+     3908865382
+    ]
+   },
+   "order": [
+    "Moss",
+    "Senn",
+    "Bow",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Moss",
+     "drop shutter",
+     0
+    ],
+    [
+     1,
+     "Senn",
+     "cross",
+     10
+    ],
+    [
+     1,
+     "Bow",
+     "Senn",
+     10,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 5,
+      "d20_total": 9,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     18
+    ],
+    [
+     2,
+     "Moss",
+     "hold rope",
+     10
+    ],
+    [
+     2,
+     "Senn",
+     "cross",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "Senn",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 1,
+      "d20_total": 5,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     18
+    ],
+    [
+     3,
+     "Moss",
+     "hold rope",
+     20
+    ],
+    [
+     3,
+     "Senn",
+     "cross",
+     30
+    ],
+    [
+     3,
+     "Bow",
+     "Senn",
+     30,
+     {
+      "attacker": "Bow",
+      "target": "Senn",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 3,
+      "d20_total": 7,
+      "target_ac": 19,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     18
+    ],
+    [
+     4,
+     "Moss",
+     "hold rope",
+     30
+    ],
+    [
+     4,
+     "Senn",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 18,
+   "position": 40,
+   "arrows": 0,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  }
+ ],
+ "breach5": [
+  {
+   "job": 5,
+   "initial": 13,
+   "carrier": "Vara",
+   "hand": "Dorn",
+   "hand_hp": 18,
+   "init": {
+    "Vara": [
+     19,
+     3,
+     1224373616
+    ],
+    "Dorn": [
+     20,
+     1,
+     2593743939
+    ],
+    "Bow": [
+     18,
+     2,
+     2387857396
+    ],
+    "Mage": [
+     4,
+     1,
+     3883673228
+    ]
+   },
+   "order": [
+    "Vara",
+    "Dorn",
+    "Bow",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Vara",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Dorn",
+     "hold rope",
+     20
+    ],
+    [
+     1,
+     "Bow",
+     "Vara",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Vara",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 16,
+      "d20_total": 20,
+      "target_ac": 18,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Dodge 7 (3+1+3) vs target 10 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 7,
+      "defense_rolls": [
+       3,
+       1,
+       3
+      ],
+      "defense_target": 10,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     13
+    ],
+    [
+     1,
+     "Mage",
+     "Vara",
+     20,
+     {
+      "damage": 6,
+      "dice": [
+       3,
+       1
+      ]
+     },
+     7
+    ],
+    [
+     2,
+     "Vara",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 7,
+   "position": 40,
+   "arrows": 2,
+   "slots": 0,
+   "receipt": "full",
+   "safe": true
+  },
+  {
+   "job": 5,
+   "initial": 13,
+   "carrier": "Vara",
+   "hand": "Dorn",
+   "hand_hp": 18,
+   "init": {
+    "Vara": [
+     19,
+     3,
+     1224373616
+    ],
+    "Dorn": [
+     20,
+     1,
+     2593743939
+    ],
+    "Bow": [
+     18,
+     2,
+     2387857396
+    ],
+    "Mage": [
+     4,
+     1,
+     3883673228
+    ]
+   },
+   "order": [
+    "Vara",
+    "Dorn",
+    "Bow",
+    "Mage"
+   ],
+   "events": [
+    [
+     1,
+     "Vara",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Dorn",
+     "drop shutter",
+     20
+    ],
+    [
+     1,
+     "Bow",
+     "Vara",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Vara",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 16,
+      "d20_total": 20,
+      "target_ac": 18,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "defense_note": "Dodge 7 (3+1+3) vs target 10 -> DEFENDED",
+      "defense_rolled": true,
+      "defense_total": 7,
+      "defense_rolls": [
+       3,
+       1,
+       3
+      ],
+      "defense_target": 10,
+      "defended": true,
+      "result": "DEFENDED (GURPS contest)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     13
+    ],
+    [
+     2,
+     "Vara",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 13,
+   "position": 40,
+   "arrows": 2,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  }
+ ],
+ "breach7": [
+  {
+   "job": 7,
+   "initial": 7,
+   "carrier": "Leth",
+   "hand": "Bran",
+   "hand_hp": 16,
+   "init": {
+    "Leth": [
+     10,
+     1,
+     2219728009
+    ],
+    "Bran": [
+     5,
+     1,
+     824838894
+    ],
+    "Bow": [
+     10,
+     2,
+     1102763116
+    ],
+    "Mage": [
+     20,
+     1,
+     1441718846
+    ]
+   },
+   "order": [
+    "Mage",
+    "Bow",
+    "Leth",
+    "Bran"
+   ],
+   "events": [
+    [
+     1,
+     "Mage",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Bow",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Leth",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Bran",
+     "hold rope",
+     20
+    ],
+    [
+     2,
+     "Mage",
+     "Leth",
+     20,
+     {
+      "damage": 7,
+      "dice": [
+       1,
+       4
+      ]
+     },
+     0
+    ]
+   ],
+   "hp": 0,
+   "position": 20,
+   "arrows": 3,
+   "slots": 0,
+   "receipt": "stranded",
+   "safe": false
+  },
+  {
+   "job": 7,
+   "initial": 7,
+   "carrier": "Leth",
+   "hand": "Bran",
+   "hand_hp": 16,
+   "init": {
+    "Leth": [
+     10,
+     1,
+     2219728009
+    ],
+    "Bran": [
+     5,
+     1,
+     824838894
+    ],
+    "Bow": [
+     10,
+     2,
+     1102763116
+    ],
+    "Mage": [
+     20,
+     1,
+     1441718846
+    ]
+   },
+   "order": [
+    "Mage",
+    "Bow",
+    "Leth",
+    "Bran"
+   ],
+   "events": [
+    [
+     1,
+     "Mage",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Bow",
+     "stone pier",
+     0
+    ],
+    [
+     1,
+     "Leth",
+     "cross",
+     20
+    ],
+    [
+     1,
+     "Bran",
+     "drop shutter",
+     20
+    ],
+    [
+     2,
+     "Bow",
+     "Leth",
+     20,
+     {
+      "attacker": "Bow",
+      "target": "Leth",
+      "label": "Iterative @ +2",
+      "to_hit_mod": 4,
+      "d20_raw": 7,
+      "d20_total": 11,
+      "target_ac": 16,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
+      "confirm_modifier": 4,
+      "confirm_raw": null,
+      "confirm_total": null,
+      "confirmed_crit": false,
+      "result": "MISS (chassis)",
+      "damage_dealt": 0,
+      "damage": 0
+     },
+     7
+    ],
+    [
+     2,
+     "Leth",
+     "cross",
+     40
+    ]
+   ],
+   "hp": 7,
+   "position": 40,
+   "arrows": 2,
+   "slots": 1,
+   "receipt": "full",
+   "safe": true
+  }
+ ],
+ "failed63": {
+  "init": {
+   "Ilen": [
+    12,
+    8,
+    1111157371
+   ],
+   "Pike": [
+    13,
+    1,
+    1345067486
+   ],
+   "Bow": [
+    9,
+    4,
+    739661270
+   ],
+   "Mage": [
+    15,
+    3,
+    1062943528
+   ],
+   "Widow": [
+    13,
+    1,
+    361428007
+   ],
+   "Boy": [
+    18,
+    2,
+    4167567366
+   ]
+  },
+  "order": [
+   "Ilen",
+   "Boy",
+   "Mage",
+   "Pike",
+   "Widow",
+   "Bow"
+  ],
+  "events": [
+   [
+    1,
+    "Ilen",
+    "Sunray",
+    "Mage",
+    {
+     "d20": 6,
+     "bonus": 24,
+     "ac": 13,
+     "damage": 38,
+     "dice": [
+      5,
+      5,
+      2,
+      6,
+      4,
+      1,
+      6,
+      5,
+      4
+     ],
+     "hp": 23
+    }
+   ],
+   [
+    1,
+    "Boy",
+    "run",
+    20
+   ],
+   [
+    1,
+    "Mage",
+    "Polar",
+    "Ilen",
+    {
+     "d20": 8,
+     "bonus": 12,
+     "ac": 14,
+     "damage": 53,
+     "dice": [
+      5,
+      4,
+      2,
+      5,
+      2,
+      6,
+      5,
+      4,
+      1,
+      2,
+      2,
+      3,
+      6,
+      2,
+      4
+     ],
+     "penetration": 15,
+     "massive": [
+      1,
+      false
+     ],
+     "hp": -10
+    }
+   ]
+  ],
+  "state": {
+   "Ilen": {
+    "hp": -10,
+    "fort": 15,
+    "ref": 18,
+    "ac": 30,
+    "touch": 14,
+    "sr": 25,
+    "fire": 0
+   },
+   "Pike": {
+    "hp": 68,
+    "ac": 20,
+    "touch": 12,
+    "fort": 9,
+    "ref": 6,
+    "fire": 0
+   },
+   "Bow": {
+    "hp": 44,
+    "ac": 17,
+    "touch": 14,
+    "fort": 6,
+    "ref": 8,
+    "fire": 0
+   },
+   "Mage": {
+    "hp": 23,
+    "ac": 16,
+    "touch": 13,
+    "fort": 7,
+    "ref": 8,
+    "fire": 0
+   },
+   "Widow": {
+    "hp": 6,
+    "ac": 11,
+    "touch": 11,
+    "fort": 1,
+    "ref": 1,
+    "fire": 0
+   },
+   "Boy": {
+    "hp": 8,
+    "ac": 12,
+    "touch": 12,
+    "fort": 1,
+    "ref": 2,
+    "fire": 0
+   }
+  },
+  "dist": {
+   "Widow": 5,
+   "Boy": 20,
+   "Pike": 15
+  },
+  "safe": false,
+  "slots": [
+   "Cone",
+   "Missile"
+  ],
+  "arrows": 4,
+  "daybreak": false
+ },
+ "failed197": {
+  "init": {
+   "Ilen": [
+    3,
+    8,
+    2573042046
+   ],
+   "Pike": [
+    19,
+    1,
+    1482944409
+   ],
+   "Bow": [
+    1,
+    4,
+    2847998786
+   ],
+   "Mage": [
+    12,
+    3,
+    1342460730
+   ],
+   "Widow": [
+    14,
+    1,
+    324428169
+   ],
+   "Boy": [
+    14,
+    2,
+    3718882362
+   ]
+  },
+  "order": [
+   "Pike",
+   "Boy",
+   "Mage",
+   "Widow",
+   "Ilen",
+   "Bow"
+  ],
+  "events": [
+   [
+    1,
+    "Pike",
+    "iron club",
+    "Ilen",
+    {
+     "d20": 11,
+     "bonus": 14,
+     "ac": 30,
+     "damage": 0,
+     "hp": 230
+    }
+   ],
+   [
+    1,
+    "Boy",
+    "run",
+    20
+   ],
+   [
+    1,
+    "Mage",
+    "Polar",
+    "Ilen",
+    {
+     "d20": 7,
+     "bonus": 12,
+     "ac": 14,
+     "damage": 62,
+     "dice": [
+      3,
+      5,
+      6,
+      3,
+      6,
+      3,
+      2,
+      3,
+      6,
+      5,
+      4,
+      1,
+      5,
+      4,
+      6
+     ],
+     "penetration": 16,
+     "massive": [
+      1,
+      false
+     ],
+     "hp": -10
+    }
+   ]
+  ],
+  "state": {
+   "Ilen": {
+    "hp": -10,
+    "fort": 15,
+    "ref": 18,
+    "ac": 30,
+    "touch": 14,
+    "sr": 25,
+    "fire": 0
+   },
+   "Pike": {
+    "hp": 68,
+    "ac": 20,
+    "touch": 12,
+    "fort": 9,
+    "ref": 6,
+    "fire": 0
+   },
+   "Bow": {
+    "hp": 44,
+    "ac": 17,
+    "touch": 14,
+    "fort": 6,
+    "ref": 8,
+    "fire": 0
+   },
+   "Mage": {
+    "hp": 61,
+    "ac": 16,
+    "touch": 13,
+    "fort": 7,
+    "ref": 8,
+    "fire": 0
+   },
+   "Widow": {
+    "hp": 6,
+    "ac": 11,
+    "touch": 11,
+    "fort": 1,
+    "ref": 1,
+    "fire": 0
+   },
+   "Boy": {
+    "hp": 8,
+    "ac": 12,
+    "touch": 12,
+    "fort": 1,
+    "ref": 2,
+    "fire": 0
+   }
+  },
+  "dist": {
+   "Widow": 5,
+   "Boy": 20,
+   "Pike": 5
+  },
+  "safe": false,
+  "slots": [
+   "Cone",
+   "Missile"
+  ],
+  "arrows": 4,
+  "daybreak": false
+ }
+}

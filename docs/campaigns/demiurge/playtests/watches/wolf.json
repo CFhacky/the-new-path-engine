@@ -1,0 +1,369 @@
+{
+  "scope": "Demiurge • Wolf campaign • isolated preview",
+  "sources": {
+    "pits": {
+      "url": "Demiurge_Wolf.md#pits",
+      "locator": "The skin of a god"
+    },
+    "gate": {
+      "url": "Demiurge_Wolf.md#gate",
+      "locator": "The gate of hungry wives"
+    },
+    "glass": {
+      "url": "Demiurge_Wolf.md#glass",
+      "locator": "The bride of the furnace"
+    },
+    "kiln": {
+      "url": "Demiurge_Wolf.md#kiln",
+      "locator": "When the wolf stands upright"
+    },
+    "barracks": {
+      "url": "Demiurge_Wolf.md#barracks",
+      "locator": "The price of obedience"
+    },
+    "ridge": {
+      "url": "Demiurge_Wolf.md#ridge",
+      "locator": "The sun in the wolf’s belly"
+    },
+    "lamp": {
+      "url": "Demiurge_Wolf.md#lamp",
+      "locator": "The son outside the wall"
+    },
+    "spring": {
+      "url": "Demiurge_Wolf.md#spring",
+      "locator": "The thirst of a god"
+    }
+  },
+  "scenes": {
+    "pits": {
+      "name": "The skin of a god",
+      "actors": [
+        "Sal"
+      ],
+      "status": "locked_prep",
+      "source": "pits",
+      "after": [],
+      "moves": [
+        "Track the heat",
+        "Give Bors the song",
+        "Feed Mayor"
+      ]
+    },
+    "gate": {
+      "name": "The gate of hungry wives",
+      "actors": [
+        "Kit"
+      ],
+      "status": "locked_prep",
+      "source": "gate",
+      "after": [
+        "pits"
+      ],
+      "moves": [
+        "Offer a face",
+        "Feed Kit’s house",
+        "Climb the grate"
+      ]
+    },
+    "glass": {
+      "name": "The bride of the furnace",
+      "actors": [
+        "Doss"
+      ],
+      "status": "locked_prep",
+      "source": "glass",
+      "after": [
+        "gate"
+      ],
+      "moves": [
+        "Catch the mirror",
+        "Buy Doss",
+        "Empty the bench"
+      ]
+    },
+    "kiln": {
+      "name": "When the wolf stands upright",
+      "actors": [
+        "Sava"
+      ],
+      "status": "locked_prep",
+      "source": "kiln",
+      "after": [
+        "glass"
+      ],
+      "moves": [
+        "Share the watch",
+        "Force the wolf",
+        "Break the chalk"
+      ]
+    },
+    "barracks": {
+      "name": "The price of obedience",
+      "actors": [
+        "Mor"
+      ],
+      "status": "locked_prep",
+      "source": "barracks",
+      "after": [
+        "kiln"
+      ],
+      "moves": [
+        "Bring out the sleepers",
+        "Pay the bath women",
+        "Follow Vey"
+      ]
+    },
+    "ridge": {
+      "name": "The sun in the wolf’s belly",
+      "actors": [
+        "Sava"
+      ],
+      "status": "locked_prep",
+      "source": "ridge",
+      "after": [
+        "barracks"
+      ],
+      "moves": [
+        "Sing the dawn",
+        "Smash the winter bell",
+        "Give Vey the summer"
+      ]
+    },
+    "lamp": {
+      "name": "The son outside the wall",
+      "actors": [
+        "Iven"
+      ],
+      "status": "locked_prep",
+      "source": "lamp",
+      "after": [
+        "ridge"
+      ],
+      "moves": [
+        "Carry the warning",
+        "Break the wall",
+        "Keep the gate"
+      ]
+    },
+    "spring": {
+      "name": "The thirst of a god",
+      "actors": [
+        "Neme"
+      ],
+      "status": "locked_prep",
+      "source": "spring",
+      "after": [
+        "lamp"
+      ],
+      "moves": [
+        "Ordinary working",
+        "Buy the best incense",
+        "Leave the tongue alone"
+      ]
+    },
+    "call": {
+      "source": "barracks",
+      "status": "locked_prep",
+      "actors": [
+        "Mor"
+      ],
+      "after": [
+        "kiln"
+      ],
+      "name": "The king whistles",
+      "requires": {
+        "bound": true
+      }
+    },
+    "reflection": {
+      "source": "barracks",
+      "status": "locked_prep",
+      "actors": [
+        "Mor"
+      ],
+      "after": [
+        "kiln"
+      ],
+      "name": "Turn the sun",
+      "requires": {
+        "mirror": true
+      }
+    },
+    "hymn": {
+      "source": "ridge",
+      "status": "locked_prep",
+      "actors": [
+        "Sava"
+      ],
+      "after": [
+        "barracks"
+      ],
+      "name": "Kit sings through the scar",
+      "requires": {
+        "song": true
+      }
+    },
+    "opening": {
+      "source": "lamp",
+      "status": "locked_prep",
+      "actors": [
+        "Iven"
+      ],
+      "after": [
+        "ridge"
+      ],
+      "name": "The mistress opens a mirror",
+      "requires": {
+        "path": true
+      }
+    },
+    "rescue": {
+      "source": "barracks",
+      "status": "locked_prep",
+      "actors": [
+        "Mor"
+      ],
+      "after": [
+        "kiln"
+      ],
+      "name": "The women unbar the flue",
+      "requires": {
+        "allies": true
+      }
+    },
+    "answer": {
+      "source": "ridge",
+      "status": "locked_prep",
+      "actors": [
+        "Sava"
+      ],
+      "after": [
+        "barracks"
+      ],
+      "name": "Sava bears the sun",
+      "requires": {
+        "joined": true
+      }
+    },
+    "relay": {
+      "source": "spring",
+      "status": "locked_prep",
+      "actors": [
+        "Neme"
+      ],
+      "after": [
+        "lamp"
+      ],
+      "name": "The water sellers prepare",
+      "requires": {
+        "warned": true
+      }
+    }
+  },
+  "facts": {
+    "bound": {
+      "source": "barracks",
+      "status": "unknown",
+      "value": null
+    },
+    "mirror": {
+      "source": "barracks",
+      "status": "unknown",
+      "value": null
+    },
+    "song": {
+      "source": "ridge",
+      "status": "unknown",
+      "value": null
+    },
+    "path": {
+      "source": "lamp",
+      "status": "unknown",
+      "value": null
+    },
+    "allies": {
+      "source": "barracks",
+      "status": "unknown",
+      "value": null
+    },
+    "joined": {
+      "source": "ridge",
+      "status": "unknown",
+      "value": null
+    },
+    "warned": {
+      "source": "spring",
+      "status": "unknown",
+      "value": null
+    }
+  },
+  "npcs": {
+    "Vey": {
+      "constraints": {
+        "desire": {
+          "value": "A permanent summer in his capital",
+          "source": "ridge"
+        }
+      },
+      "beliefs": {},
+      "moves": [
+        {
+          "move": "Whistle for the wolf",
+          "requires": {
+            "bound": true
+          },
+          "cost": "Spend the yoke",
+          "abandon_if": "Sava is outside a hundred yards",
+          "basis": "Keep the capital warm",
+          "priority": 1,
+          "source": "barracks"
+        },
+        {
+          "move": "Beg Sava to bring daylight",
+          "requires": {
+            "joined": true
+          },
+          "cost": "Kneel before the ranks",
+          "abandon_if": "The bearer leaves",
+          "basis": "Keep the capital warm",
+          "priority": 2,
+          "source": "barracks"
+        },
+        {
+          "move": "Flee to the winter bell",
+          "requires": {},
+          "cost": "Abandon the barracks",
+          "abandon_if": "The road is closed",
+          "basis": "Keep the capital warm",
+          "priority": 3,
+          "source": "barracks"
+        }
+      ]
+    }
+  },
+  "channels": [
+    {
+      "from": "Mor",
+      "to": "Iven",
+      "source": "barracks",
+      "channel": "charcoal road on foot",
+      "minimum_delay": 120,
+      "clock": "minutes",
+      "facts": [
+        "flight"
+      ]
+    }
+  ],
+  "continuity": [
+    {
+      "entity": "Stenn",
+      "source": "kiln",
+      "start": 0,
+      "end": 60,
+      "kind": "presence",
+      "place": "kiln",
+      "status": "locked_prep",
+      "clock": "relief"
+    }
+  ]
+}

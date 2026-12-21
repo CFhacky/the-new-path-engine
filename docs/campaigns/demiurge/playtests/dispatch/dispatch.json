@@ -1,0 +1,3010 @@
+[
+  {
+    "order": {
+      "status": "ready",
+      "context": {
+        "universe": "fiction",
+        "lane": "author",
+        "id": "Serrat"
+      },
+      "clock": "bell",
+      "at": 1,
+      "preview": true,
+      "order": "job",
+      "issuer": "House",
+      "subordinate": "Vara",
+      "objective": "Recover evidence",
+      "starts_at": 1,
+      "deadline": 500,
+      "constraints": [
+        "No blood price"
+      ],
+      "source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "1",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "grant_source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "1",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "brief": {
+        "order": "job",
+        "issuer": "House",
+        "subordinate": "Vara",
+        "objective": "Recover evidence",
+        "starts_at": 1,
+        "deadline": 500,
+        "constraints": [
+          "No blood price"
+        ],
+        "required": [
+          {
+            "action": "recover",
+            "target": "cargo",
+            "id": "a",
+            "instruction": "Take custody",
+            "authorized": true,
+            "reason": null
+          }
+        ],
+        "discretionary": []
+      },
+      "required": [
+        {
+          "action": "recover",
+          "target": "cargo",
+          "id": "a",
+          "instruction": "Take custody",
+          "authorized": true,
+          "reason": null
+        }
+      ],
+      "discretionary": [
+        {
+          "action": "pledge",
+          "target": "house",
+          "id": "b",
+          "instruction": "Give surety",
+          "authorized": false,
+          "reason": "decision reserved to the principal"
+        }
+      ],
+      "delegable_power_receipts": {},
+      "delivery": "unrequested",
+      "delivery_receipt_sha256": null,
+      "writes": 0,
+      "receipt_sha256": "92c9582498cedec414afb98db158319d137b069a1e883d923f8528aea627e412"
+    },
+    "checks": [
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 40,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": []
+        },
+        "writes": 0,
+        "receipt_sha256": "95677aeb19832d918281b8f1b1f7fdcc299509885e46743fb3962dc5e990ed42"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 41,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Vara",
+              "at": 41,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "1",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "5ff459af294ecde5ef614386e6d511ebdf6bb9b729b6e01291f0b0c9600fa877"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 42,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Vara",
+              "at": 41,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "1",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 42,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "1",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "2a678153a6bd7d52aa66029add3ad771c7eb976673778ff7a3a24c231de99653"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 43,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Vara",
+              "at": 41,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "1",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 42,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "1",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 43,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "1",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "5ef97fdd358b72a398a8c32d9ab7921f3c618ca1b2acbc7205c4f4b9d5a5381a"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 44,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": true,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Vara",
+              "at": 41,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "1",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 42,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "1",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 43,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "1",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "4",
+              "kind": "read",
+              "actor": "Factor",
+              "at": 44,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "1",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ],
+          "read_receipt": {
+            "at": 44,
+            "source": {
+              "id": "ledger",
+              "kind": "fixture",
+              "url": "fixture://Serrat/trial",
+              "locator": "1",
+              "context": {
+                "universe": "fiction",
+                "lane": "author",
+                "id": "Serrat"
+              }
+            }
+          },
+          "content": "Report 1"
+        },
+        "writes": 0,
+        "receipt_sha256": "b1b6f2f90a5dd0d05e7f5a40c53650feeb52c81a1c7106fd16e115ada3685ec6"
+      }
+    ]
+  },
+  {
+    "order": {
+      "status": "ready",
+      "context": {
+        "universe": "fiction",
+        "lane": "author",
+        "id": "Serrat"
+      },
+      "clock": "bell",
+      "at": 1,
+      "preview": true,
+      "order": "job",
+      "issuer": "House",
+      "subordinate": "Leth",
+      "objective": "Recover evidence",
+      "starts_at": 1,
+      "deadline": 500,
+      "constraints": [
+        "No blood price"
+      ],
+      "source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "2",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "grant_source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "2",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "brief": {
+        "order": "job",
+        "issuer": "House",
+        "subordinate": "Leth",
+        "objective": "Recover evidence",
+        "starts_at": 1,
+        "deadline": 500,
+        "constraints": [
+          "No blood price"
+        ],
+        "required": [
+          {
+            "action": "recover",
+            "target": "cargo",
+            "id": "a",
+            "instruction": "Take custody",
+            "authorized": true,
+            "reason": null
+          }
+        ],
+        "discretionary": []
+      },
+      "required": [
+        {
+          "action": "recover",
+          "target": "cargo",
+          "id": "a",
+          "instruction": "Take custody",
+          "authorized": true,
+          "reason": null
+        }
+      ],
+      "discretionary": [
+        {
+          "action": "pledge",
+          "target": "house",
+          "id": "b",
+          "instruction": "Give surety",
+          "authorized": false,
+          "reason": "decision reserved to the principal"
+        }
+      ],
+      "delegable_power_receipts": {},
+      "delivery": "unrequested",
+      "delivery_receipt_sha256": null,
+      "writes": 0,
+      "receipt_sha256": "8fbee80fe03ad7bf0a82420623f2c4c858871b636e985d31aee15d6daca87cc3"
+    },
+    "checks": [
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 40,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": []
+        },
+        "writes": 0,
+        "receipt_sha256": "95677aeb19832d918281b8f1b1f7fdcc299509885e46743fb3962dc5e990ed42"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 41,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Leth",
+              "at": 41,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "2",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "c0c810a1ea020a31284a61054eb15eabd193fa1259c8e4fe88f0c60d77e53843"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 42,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Leth",
+              "at": 41,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "2",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 42,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "2",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "281fe50ecac03dadf6ddb771b1c8cb78cb6cd026c5a3dc9c268927818dd2d2ff"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 43,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Leth",
+              "at": 41,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "2",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 42,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "2",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 43,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "2",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "297ed9cb3811eab262631a97c8c63f8f512a436b25e0b20927583c62af0bdcab"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 44,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": true,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Leth",
+              "at": 41,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "2",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 42,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "2",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 43,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "2",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "4",
+              "kind": "read",
+              "actor": "Factor",
+              "at": 44,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "2",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ],
+          "read_receipt": {
+            "at": 44,
+            "source": {
+              "id": "ledger",
+              "kind": "fixture",
+              "url": "fixture://Serrat/trial",
+              "locator": "2",
+              "context": {
+                "universe": "fiction",
+                "lane": "author",
+                "id": "Serrat"
+              }
+            }
+          },
+          "content": "Report 2"
+        },
+        "writes": 0,
+        "receipt_sha256": "0325522e5e12a0d8fab2ee98790666772c8b03c9b3a8d53e0cdc65698fec5f36"
+      }
+    ]
+  },
+  {
+    "order": {
+      "status": "ready",
+      "context": {
+        "universe": "fiction",
+        "lane": "author",
+        "id": "Serrat"
+      },
+      "clock": "bell",
+      "at": 1,
+      "preview": true,
+      "order": "job",
+      "issuer": "House",
+      "subordinate": "Senn",
+      "objective": "Recover evidence",
+      "starts_at": 1,
+      "deadline": 500,
+      "constraints": [
+        "No blood price"
+      ],
+      "source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "3",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "grant_source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "3",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "brief": {
+        "order": "job",
+        "issuer": "House",
+        "subordinate": "Senn",
+        "objective": "Recover evidence",
+        "starts_at": 1,
+        "deadline": 500,
+        "constraints": [
+          "No blood price"
+        ],
+        "required": [
+          {
+            "action": "recover",
+            "target": "cargo",
+            "id": "a",
+            "instruction": "Take custody",
+            "authorized": true,
+            "reason": null
+          }
+        ],
+        "discretionary": []
+      },
+      "required": [
+        {
+          "action": "recover",
+          "target": "cargo",
+          "id": "a",
+          "instruction": "Take custody",
+          "authorized": true,
+          "reason": null
+        }
+      ],
+      "discretionary": [
+        {
+          "action": "pledge",
+          "target": "house",
+          "id": "b",
+          "instruction": "Give surety",
+          "authorized": false,
+          "reason": "decision reserved to the principal"
+        }
+      ],
+      "delegable_power_receipts": {},
+      "delivery": "unrequested",
+      "delivery_receipt_sha256": null,
+      "writes": 0,
+      "receipt_sha256": "4041332ab0ab22b8bfae38891e14cb620bc718ba46fbf78466c21226a32c4f98"
+    },
+    "checks": [
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 110,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": []
+        },
+        "writes": 0,
+        "receipt_sha256": "37c52508f2df25f51bb419b86f29af9070066d8ab1d1884b07cbcd809f577e49"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 111,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Senn",
+              "at": 111,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "3",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "3b698d810d37395b437de8a928e048e9c332f57821c307a42376d19368c906f9"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 112,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Senn",
+              "at": 111,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "3",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 112,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "3",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "82a6ba491b7cca05463305e58de8d02708aec8d412416c4b4822f5bafbf9c5dd"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 113,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Senn",
+              "at": 111,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "3",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 112,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "3",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 113,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "3",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "5b3d2334e61cd721c299bddab45036a52614d221e5fcac23a95e134f759ede85"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 114,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": true,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Senn",
+              "at": 111,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "3",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 112,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "3",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 113,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "3",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "4",
+              "kind": "read",
+              "actor": "Factor",
+              "at": 114,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "3",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ],
+          "read_receipt": {
+            "at": 114,
+            "source": {
+              "id": "ledger",
+              "kind": "fixture",
+              "url": "fixture://Serrat/trial",
+              "locator": "3",
+              "context": {
+                "universe": "fiction",
+                "lane": "author",
+                "id": "Serrat"
+              }
+            }
+          },
+          "content": "Report 3"
+        },
+        "writes": 0,
+        "receipt_sha256": "a015c8d2d5ec69f5f1a4e51f08aafd994bdaf24ef35af7904d395d0e896cca5d"
+      }
+    ]
+  },
+  {
+    "order": {
+      "status": "ready",
+      "context": {
+        "universe": "fiction",
+        "lane": "author",
+        "id": "Serrat"
+      },
+      "clock": "bell",
+      "at": 1,
+      "preview": true,
+      "order": "job",
+      "issuer": "House",
+      "subordinate": "Brothers",
+      "objective": "Recover evidence",
+      "starts_at": 1,
+      "deadline": 500,
+      "constraints": [
+        "No blood price"
+      ],
+      "source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "4",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "grant_source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "4",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "brief": {
+        "order": "job",
+        "issuer": "House",
+        "subordinate": "Brothers",
+        "objective": "Recover evidence",
+        "starts_at": 1,
+        "deadline": 500,
+        "constraints": [
+          "No blood price"
+        ],
+        "required": [
+          {
+            "action": "recover",
+            "target": "cargo",
+            "id": "a",
+            "instruction": "Take custody",
+            "authorized": true,
+            "reason": null
+          }
+        ],
+        "discretionary": []
+      },
+      "required": [
+        {
+          "action": "recover",
+          "target": "cargo",
+          "id": "a",
+          "instruction": "Take custody",
+          "authorized": true,
+          "reason": null
+        }
+      ],
+      "discretionary": [
+        {
+          "action": "pledge",
+          "target": "house",
+          "id": "b",
+          "instruction": "Give surety",
+          "authorized": false,
+          "reason": "decision reserved to the principal"
+        }
+      ],
+      "delegable_power_receipts": {},
+      "delivery": "unrequested",
+      "delivery_receipt_sha256": null,
+      "writes": 0,
+      "receipt_sha256": "e414b4ae08ddb68e36ad4448b340c04b9c30267dc0d1836b597979e568fb67b5"
+    },
+    "checks": [
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 40,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": []
+        },
+        "writes": 0,
+        "receipt_sha256": "95677aeb19832d918281b8f1b1f7fdcc299509885e46743fb3962dc5e990ed42"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 41,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Brothers",
+              "at": 41,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "4",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "2326bfa0b75b7bc8b1f3912edd6276581b4c3def794b07de5d7880634d1ecc78"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 42,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Brothers",
+              "at": 41,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "4",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 42,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "4",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "3778e80883d4aa77b126084b122df1348a55ef449c0a99248cc807396466c0db"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 43,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Brothers",
+              "at": 41,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "4",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 42,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "4",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 43,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "4",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "89dd453828854d08da29283fe7ea17d61a28330bc106d066d92c125d44c29c50"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 44,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": true,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Brothers",
+              "at": 41,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "4",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 42,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "4",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 43,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "4",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "4",
+              "kind": "read",
+              "actor": "Factor",
+              "at": 44,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "4",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ],
+          "read_receipt": {
+            "at": 44,
+            "source": {
+              "id": "ledger",
+              "kind": "fixture",
+              "url": "fixture://Serrat/trial",
+              "locator": "4",
+              "context": {
+                "universe": "fiction",
+                "lane": "author",
+                "id": "Serrat"
+              }
+            }
+          },
+          "content": "Report 4"
+        },
+        "writes": 0,
+        "receipt_sha256": "9b69f903991d6d091001d0b6154944d7c7668eccfdba61c3e9c519e8c458fa6d"
+      }
+    ]
+  },
+  {
+    "order": {
+      "status": "ready",
+      "context": {
+        "universe": "fiction",
+        "lane": "author",
+        "id": "Serrat"
+      },
+      "clock": "bell",
+      "at": 1,
+      "preview": true,
+      "order": "job",
+      "issuer": "House",
+      "subordinate": "Vara",
+      "objective": "Recover evidence",
+      "starts_at": 1,
+      "deadline": 500,
+      "constraints": [
+        "No blood price"
+      ],
+      "source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "5",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "grant_source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "5",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "brief": {
+        "order": "job",
+        "issuer": "House",
+        "subordinate": "Vara",
+        "objective": "Recover evidence",
+        "starts_at": 1,
+        "deadline": 500,
+        "constraints": [
+          "No blood price"
+        ],
+        "required": [
+          {
+            "action": "recover",
+            "target": "cargo",
+            "id": "a",
+            "instruction": "Take custody",
+            "authorized": true,
+            "reason": null
+          }
+        ],
+        "discretionary": []
+      },
+      "required": [
+        {
+          "action": "recover",
+          "target": "cargo",
+          "id": "a",
+          "instruction": "Take custody",
+          "authorized": true,
+          "reason": null
+        }
+      ],
+      "discretionary": [
+        {
+          "action": "pledge",
+          "target": "house",
+          "id": "b",
+          "instruction": "Give surety",
+          "authorized": false,
+          "reason": "decision reserved to the principal"
+        }
+      ],
+      "delegable_power_receipts": {},
+      "delivery": "unrequested",
+      "delivery_receipt_sha256": null,
+      "writes": 0,
+      "receipt_sha256": "afdd226b50947373a49b79b79448379ab1cada76eab47eb69395d86bb650a5d2"
+    },
+    "checks": [
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 250,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": []
+        },
+        "writes": 0,
+        "receipt_sha256": "5b28e7e369e00669ac6794432cc8e8f5ee0df632b7393bec8a22dc40135f2ef3"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 251,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Vara",
+              "at": 251,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "5",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "2dc8522e356bc73d66e9fb18ed7af5bedc4e14f8f5bd8e680a79677bfa8a516a"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 252,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Vara",
+              "at": 251,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "5",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 252,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "5",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "e137edc416bc74b9e891f0cd075f32439921775d6e5fd4858280cdd09e59e4cf"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 253,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Vara",
+              "at": 251,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "5",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 252,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "5",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 253,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "5",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "0c432d238d635a6c22777738ab29fdde8a228fb8f1c49bdd29496db00e1f4bd7"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 254,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": true,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Vara",
+              "at": 251,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "5",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 252,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "5",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 253,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "5",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "4",
+              "kind": "read",
+              "actor": "Factor",
+              "at": 254,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "5",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ],
+          "read_receipt": {
+            "at": 254,
+            "source": {
+              "id": "ledger",
+              "kind": "fixture",
+              "url": "fixture://Serrat/trial",
+              "locator": "5",
+              "context": {
+                "universe": "fiction",
+                "lane": "author",
+                "id": "Serrat"
+              }
+            }
+          },
+          "content": "Report 5"
+        },
+        "writes": 0,
+        "receipt_sha256": "343218de6283755ff08ffde4b0e3912da9cf4d578b1de06eb6944178d170834e"
+      }
+    ]
+  },
+  {
+    "order": {
+      "status": "ready",
+      "context": {
+        "universe": "fiction",
+        "lane": "author",
+        "id": "Serrat"
+      },
+      "clock": "bell",
+      "at": 1,
+      "preview": true,
+      "order": "job",
+      "issuer": "House",
+      "subordinate": "Senn",
+      "objective": "Recover evidence",
+      "starts_at": 1,
+      "deadline": 500,
+      "constraints": [
+        "No blood price"
+      ],
+      "source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "6",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "grant_source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "6",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "brief": {
+        "order": "job",
+        "issuer": "House",
+        "subordinate": "Senn",
+        "objective": "Recover evidence",
+        "starts_at": 1,
+        "deadline": 500,
+        "constraints": [
+          "No blood price"
+        ],
+        "required": [
+          {
+            "action": "recover",
+            "target": "cargo",
+            "id": "a",
+            "instruction": "Take custody",
+            "authorized": true,
+            "reason": null
+          }
+        ],
+        "discretionary": []
+      },
+      "required": [
+        {
+          "action": "recover",
+          "target": "cargo",
+          "id": "a",
+          "instruction": "Take custody",
+          "authorized": true,
+          "reason": null
+        }
+      ],
+      "discretionary": [
+        {
+          "action": "pledge",
+          "target": "house",
+          "id": "b",
+          "instruction": "Give surety",
+          "authorized": false,
+          "reason": "decision reserved to the principal"
+        }
+      ],
+      "delegable_power_receipts": {},
+      "delivery": "unrequested",
+      "delivery_receipt_sha256": null,
+      "writes": 0,
+      "receipt_sha256": "e5aa4644f046b565741fa8166d129d482af925c1f0c9fcaee1ed73f6bb964be8"
+    },
+    "checks": [
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 990,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": []
+        },
+        "writes": 0,
+        "receipt_sha256": "06cae0b9d4989139320961d37f2a9240583f7046edd6fa7c654f7c1ba72851c4"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 991,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Senn",
+              "at": 991,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "6",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "fdc77ff38a84fd55e745cf57083a10ef0d531c84c2a1baecd3b97d5c8865f099"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 992,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Senn",
+              "at": 991,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "6",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 992,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "6",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "2c8981148ce03ade26ed40568bad51b54b697faf2371b996fc3c9ed4613cce54"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 993,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Senn",
+              "at": 991,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "6",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 992,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "6",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 993,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "6",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "c6fcef71780c21e67336032297ebe1d14ab7a67068a91cfa0e897efbf9dbd4bd"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 994,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": true,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Senn",
+              "at": 991,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "6",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 992,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "6",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 993,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "6",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "4",
+              "kind": "read",
+              "actor": "Factor",
+              "at": 994,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "6",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ],
+          "read_receipt": {
+            "at": 994,
+            "source": {
+              "id": "ledger",
+              "kind": "fixture",
+              "url": "fixture://Serrat/trial",
+              "locator": "6",
+              "context": {
+                "universe": "fiction",
+                "lane": "author",
+                "id": "Serrat"
+              }
+            }
+          },
+          "content": "Report 6"
+        },
+        "writes": 0,
+        "receipt_sha256": "c35df3e0d32aaf8b982d1eb944dab843aae77862a9b1ff21679dd08f0ff146dc"
+      }
+    ]
+  },
+  {
+    "order": {
+      "status": "ready",
+      "context": {
+        "universe": "fiction",
+        "lane": "author",
+        "id": "Serrat"
+      },
+      "clock": "bell",
+      "at": 1,
+      "preview": true,
+      "order": "job",
+      "issuer": "House",
+      "subordinate": "Leth",
+      "objective": "Recover evidence",
+      "starts_at": 1,
+      "deadline": 500,
+      "constraints": [
+        "No blood price"
+      ],
+      "source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "7",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "grant_source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "7",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "brief": {
+        "order": "job",
+        "issuer": "House",
+        "subordinate": "Leth",
+        "objective": "Recover evidence",
+        "starts_at": 1,
+        "deadline": 500,
+        "constraints": [
+          "No blood price"
+        ],
+        "required": [
+          {
+            "action": "recover",
+            "target": "cargo",
+            "id": "a",
+            "instruction": "Take custody",
+            "authorized": true,
+            "reason": null
+          }
+        ],
+        "discretionary": []
+      },
+      "required": [
+        {
+          "action": "recover",
+          "target": "cargo",
+          "id": "a",
+          "instruction": "Take custody",
+          "authorized": true,
+          "reason": null
+        }
+      ],
+      "discretionary": [
+        {
+          "action": "pledge",
+          "target": "house",
+          "id": "b",
+          "instruction": "Give surety",
+          "authorized": false,
+          "reason": "decision reserved to the principal"
+        }
+      ],
+      "delegable_power_receipts": {},
+      "delivery": "unrequested",
+      "delivery_receipt_sha256": null,
+      "writes": 0,
+      "receipt_sha256": "040d1d0cf88cfbe636409217cbabd349c568d51f57c0e3adedaf315eb5b6ff97"
+    },
+    "checks": [
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 270,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": []
+        },
+        "writes": 0,
+        "receipt_sha256": "afdad490342c4351ea3d2e9af8c3a28a042df48d99030e85e87cb38213773999"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 271,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Leth",
+              "at": 271,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "7",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "d411ff6d405f860a26dd2b4d32a9c130689bee822b5e9cfe317787a7fa4c0c27"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 272,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Leth",
+              "at": 271,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "7",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 272,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "7",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "d6918f4f486704ebcbb52d3305a967b23b089a8877f6eae5a572f52f9630934c"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 273,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Leth",
+              "at": 271,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "7",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 272,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "7",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 273,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "7",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "978b9b36fd454a4880863be658684843017c6f6abf7647bd43e9f889e779a990"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 274,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": true,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Leth",
+              "at": 271,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "7",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 272,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "7",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 273,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "7",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "4",
+              "kind": "read",
+              "actor": "Factor",
+              "at": 274,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "7",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ],
+          "read_receipt": {
+            "at": 274,
+            "source": {
+              "id": "ledger",
+              "kind": "fixture",
+              "url": "fixture://Serrat/trial",
+              "locator": "7",
+              "context": {
+                "universe": "fiction",
+                "lane": "author",
+                "id": "Serrat"
+              }
+            }
+          },
+          "content": "Report 7"
+        },
+        "writes": 0,
+        "receipt_sha256": "9647785890e5425b14e43611d3661dd805adef02c82c5e5aca45d40cd5c3755d"
+      }
+    ]
+  },
+  {
+    "order": {
+      "status": "ready",
+      "context": {
+        "universe": "fiction",
+        "lane": "author",
+        "id": "Serrat"
+      },
+      "clock": "bell",
+      "at": 1,
+      "preview": true,
+      "order": "job",
+      "issuer": "House",
+      "subordinate": "Brothers",
+      "objective": "Recover evidence",
+      "starts_at": 1,
+      "deadline": 500,
+      "constraints": [
+        "No blood price"
+      ],
+      "source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "8",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "grant_source": {
+        "id": "ledger",
+        "kind": "fixture",
+        "url": "fixture://Serrat/trial",
+        "locator": "8",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        }
+      },
+      "brief": {
+        "order": "job",
+        "issuer": "House",
+        "subordinate": "Brothers",
+        "objective": "Recover evidence",
+        "starts_at": 1,
+        "deadline": 500,
+        "constraints": [
+          "No blood price"
+        ],
+        "required": [
+          {
+            "action": "recover",
+            "target": "cargo",
+            "id": "a",
+            "instruction": "Take custody",
+            "authorized": true,
+            "reason": null
+          }
+        ],
+        "discretionary": []
+      },
+      "required": [
+        {
+          "action": "recover",
+          "target": "cargo",
+          "id": "a",
+          "instruction": "Take custody",
+          "authorized": true,
+          "reason": null
+        }
+      ],
+      "discretionary": [
+        {
+          "action": "pledge",
+          "target": "house",
+          "id": "b",
+          "instruction": "Give surety",
+          "authorized": false,
+          "reason": "decision reserved to the principal"
+        }
+      ],
+      "delegable_power_receipts": {},
+      "delivery": "unrequested",
+      "delivery_receipt_sha256": null,
+      "writes": 0,
+      "receipt_sha256": "23d47d8c41224cd1f3dd3a954e8ff54c08f9afb89ca7eac35dd19b28b880a49c"
+    },
+    "checks": [
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 190,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": []
+        },
+        "writes": 0,
+        "receipt_sha256": "91dbfe5eb8075b83fa76b88ec4a19cf719dd6eb2a00c3269c766439f4510b58a"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 191,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Brothers",
+              "at": 191,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "8",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "0c15a586006d9bd18f35e8faed260178c5e1fb7e8b6903731da4aeb622f74f01"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 192,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Brothers",
+              "at": 191,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "8",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 192,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "8",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "d89fe0aaba3333175a00bbcd123eff73cb62c70646c1153110c9bf71a4d095b1"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 193,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": false,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Brothers",
+              "at": 191,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "8",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 192,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "8",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 193,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "8",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ]
+        },
+        "writes": 0,
+        "receipt_sha256": "35b858eba24aea3110061c865fd5c783f344c5ef0e5039145556db00cd78cd54"
+      },
+      {
+        "status": "traced",
+        "context": {
+          "universe": "fiction",
+          "lane": "author",
+          "id": "Serrat"
+        },
+        "clock": "bell",
+        "at": 194,
+        "dispatch": "letter",
+        "viewer": "Factor",
+        "knowledge": {
+          "read": true,
+          "observations": [
+            {
+              "id": "1",
+              "kind": "custody",
+              "actor": "Brothers",
+              "at": 191,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "8",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              },
+              "to": "Factor"
+            },
+            {
+              "id": "2",
+              "kind": "received",
+              "actor": "Factor",
+              "at": 192,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "8",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "3",
+              "kind": "opened",
+              "actor": "Factor",
+              "at": 193,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "8",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            },
+            {
+              "id": "4",
+              "kind": "read",
+              "actor": "Factor",
+              "at": 194,
+              "source": {
+                "id": "ledger",
+                "kind": "fixture",
+                "url": "fixture://Serrat/trial",
+                "locator": "8",
+                "context": {
+                  "universe": "fiction",
+                  "lane": "author",
+                  "id": "Serrat"
+                }
+              }
+            }
+          ],
+          "read_receipt": {
+            "at": 194,
+            "source": {
+              "id": "ledger",
+              "kind": "fixture",
+              "url": "fixture://Serrat/trial",
+              "locator": "8",
+              "context": {
+                "universe": "fiction",
+                "lane": "author",
+                "id": "Serrat"
+              }
+            }
+          },
+          "content": "Report 8"
+        },
+        "writes": 0,
+        "receipt_sha256": "32f31fa099919f2c846b18efae84d224f36129734bfeb6b24b5ca1a6bc92f3c4"
+      }
+    ]
+  }
+]

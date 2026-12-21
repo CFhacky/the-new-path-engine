@@ -1,0 +1,292 @@
+{
+  "system": "hybrid",
+  "coin": 240,
+  "king": 5000,
+  "water": 91800,
+  "flags": [
+    "paid",
+    "song",
+    "ring",
+    "mirror",
+    "joined",
+    "relief",
+    "report",
+    "frost",
+    "warned"
+  ],
+  "dead": 0,
+  "refugees": 0,
+  "turns": [
+    {
+      "watch": "pits",
+      "choice": "B",
+      "move": "Give Bors the song",
+      "gates": [],
+      "dice": [],
+      "events": [
+        "Bors buries the tooth."
+      ],
+      "after": {
+        "coin": 100,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "gate",
+      "choice": "B",
+      "move": "Feed Kit’s house",
+      "gates": [],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 80,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "song"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "glass",
+      "choice": "B",
+      "move": "Buy Doss",
+      "gates": [],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 40,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "song",
+        "ring",
+        "mirror"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "kiln",
+      "choice": "A",
+      "move": "Share the watch",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "3.5e",
+          "label": "Union",
+          "dc": 30,
+          "modifier": 24,
+          "roll_d20": 11,
+          "total": 35,
+          "success": true,
+          "critical": false,
+          "fumble": false,
+          "header": "═══ SKILL CHECK: Union (3.5e) ═══\nd20 roll: 11 + modifier +24 = 35  vs DC 30\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "Stenn sits until seven."
+      ],
+      "after": {
+        "coin": 40,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "song",
+        "ring",
+        "mirror",
+        "joined",
+        "relief"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "barracks",
+      "choice": "A",
+      "move": "Bring out the sleepers",
+      "gates": [
+        "reflection"
+      ],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Nel, smoke",
+          "skill": 12,
+          "modifier": 0,
+          "effective_skill": 12,
+          "roll_3d6": 9,
+          "rolls": [
+            2,
+            1,
+            6
+          ],
+          "margin": 3,
+          "success": true,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Nel, smoke (GURPS) ═══\n3d6 roll: [2, 1, 6] = 9  vs target 12 (skill +0 applied)\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "Beg Sava to bring daylight",
+        "Mor’s runner reaches Iven in 120 minutes.",
+        "12 sleepers rescued."
+      ],
+      "after": {
+        "coin": 40,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "song",
+        "ring",
+        "mirror",
+        "joined",
+        "relief",
+        "report"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "ridge",
+      "choice": "B",
+      "move": "Smash the winter bell",
+      "gates": [
+        "reflection",
+        "hymn",
+        "answer"
+      ],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Stenn on frame",
+          "skill": 12,
+          "modifier": 0,
+          "effective_skill": 12,
+          "roll_3d6": 11,
+          "rolls": [
+            3,
+            3,
+            5
+          ],
+          "margin": 1,
+          "success": true,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Stenn on frame (GURPS) ═══\n3d6 roll: [3, 3, 5] = 11  vs target 12 (skill +0 applied)\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "0 displaced. Sava delivered alive."
+      ],
+      "after": {
+        "coin": 240,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "song",
+        "ring",
+        "mirror",
+        "joined",
+        "relief",
+        "report",
+        "frost"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "lamp",
+      "choice": "A",
+      "move": "Carry the warning",
+      "gates": [
+        "reflection",
+        "hymn",
+        "answer"
+      ],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 240,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "song",
+        "ring",
+        "mirror",
+        "joined",
+        "relief",
+        "report",
+        "frost",
+        "warned"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "spring",
+      "choice": "C",
+      "move": "Leave the tongue alone",
+      "gates": [
+        "reflection",
+        "hymn",
+        "answer",
+        "relay"
+      ],
+      "dice": [],
+      "events": [
+        "The guild pours by hand."
+      ],
+      "after": {
+        "coin": 240,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "paid",
+        "song",
+        "ring",
+        "mirror",
+        "joined",
+        "relief",
+        "report",
+        "frost",
+        "warned"
+      ],
+      "backend": "rust"
+    }
+  ]
+}

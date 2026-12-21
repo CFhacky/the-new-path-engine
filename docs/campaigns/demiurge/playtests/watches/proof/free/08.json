@@ -1,0 +1,328 @@
+{
+  "system": "gurps",
+  "coin": 240,
+  "king": 5000,
+  "water": 81800,
+  "flags": [
+    "hound",
+    "song",
+    "mirror",
+    "allies",
+    "king-backlash",
+    "loose",
+    "report",
+    "frost",
+    "warned",
+    "breach",
+    "neme"
+  ],
+  "dead": 0,
+  "refugees": 0,
+  "turns": [
+    {
+      "watch": "pits",
+      "choice": "C",
+      "move": "Feed Mayor",
+      "gates": [],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 60,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "hound"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "gate",
+      "choice": "B",
+      "move": "Feed Kit’s house",
+      "gates": [],
+      "dice": [],
+      "events": [],
+      "after": {
+        "coin": 40,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "hound",
+        "song"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "glass",
+      "choice": "A",
+      "move": "Catch the mirror",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Bel at the wheel",
+          "skill": 15,
+          "modifier": 0,
+          "effective_skill": 15,
+          "roll_3d6": 10,
+          "rolls": [
+            1,
+            3,
+            6
+          ],
+          "margin": 5,
+          "success": true,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Bel at the wheel (GURPS) ═══\n3d6 roll: [1, 3, 6] = 10  vs target 15 (skill +0 applied)\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [],
+      "after": {
+        "coin": 40,
+        "king": 10000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "hound",
+        "song",
+        "mirror",
+        "allies"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "kiln",
+      "choice": "A",
+      "move": "Share the watch",
+      "gates": [],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Union",
+          "skill": 12,
+          "modifier": 0,
+          "effective_skill": 12,
+          "roll_3d6": 13,
+          "rolls": [
+            4,
+            5,
+            4
+          ],
+          "margin": -1,
+          "success": false,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Union (GURPS) ═══\n3d6 roll: [4, 5, 4] = 13  vs target 12 (skill +0 applied)\nRESULT: FAILURE"
+        },
+        {
+          "d12": 4
+        }
+      ],
+      "events": [
+        "One mishap VI.4 row 4. Seven days of backlash for this circle."
+      ],
+      "after": {
+        "coin": 40,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "hound",
+        "song",
+        "mirror",
+        "allies",
+        "king-backlash",
+        "loose"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "barracks",
+      "choice": "A",
+      "move": "Bring out the sleepers",
+      "gates": [
+        "reflection",
+        "rescue"
+      ],
+      "dice": [],
+      "events": [
+        "Flee to the winter bell",
+        "Mor’s runner reaches Iven in 120 minutes.",
+        "12 sleepers rescued."
+      ],
+      "after": {
+        "coin": 40,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "hound",
+        "song",
+        "mirror",
+        "allies",
+        "king-backlash",
+        "loose",
+        "report"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "ridge",
+      "choice": "B",
+      "move": "Smash the winter bell",
+      "gates": [
+        "reflection",
+        "hymn",
+        "rescue"
+      ],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Stenn on frame",
+          "skill": 12,
+          "modifier": 0,
+          "effective_skill": 12,
+          "roll_3d6": 11,
+          "rolls": [
+            1,
+            6,
+            4
+          ],
+          "margin": 1,
+          "success": true,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Stenn on frame (GURPS) ═══\n3d6 roll: [1, 6, 4] = 11  vs target 12 (skill +0 applied)\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "0 displaced. Sava delivered alive."
+      ],
+      "after": {
+        "coin": 240,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "hound",
+        "song",
+        "mirror",
+        "allies",
+        "king-backlash",
+        "loose",
+        "report",
+        "frost"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "lamp",
+      "choice": "B",
+      "move": "Break the wall",
+      "gates": [
+        "reflection",
+        "hymn",
+        "rescue"
+      ],
+      "dice": [],
+      "events": [
+        "Iven remains at the oil."
+      ],
+      "after": {
+        "coin": 240,
+        "king": 5000,
+        "water": 91800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "hound",
+        "song",
+        "mirror",
+        "allies",
+        "king-backlash",
+        "loose",
+        "report",
+        "frost",
+        "warned",
+        "breach"
+      ],
+      "backend": "rust"
+    },
+    {
+      "watch": "spring",
+      "choice": "B",
+      "move": "Buy the best incense",
+      "gates": [
+        "reflection",
+        "hymn",
+        "rescue",
+        "relay"
+      ],
+      "dice": [
+        {
+          "mode": "check",
+          "system": "GURPS",
+          "label": "Union",
+          "skill": 13,
+          "modifier": 0,
+          "effective_skill": 13,
+          "roll_3d6": 11,
+          "rolls": [
+            3,
+            5,
+            3
+          ],
+          "margin": 2,
+          "success": true,
+          "critical_success": false,
+          "critical_failure": false,
+          "header": "═══ SKILL CHECK: Union (GURPS) ═══\n3d6 roll: [3, 5, 3] = 11  vs target 13 (skill +0 applied)\nRESULT: SUCCESS"
+        }
+      ],
+      "events": [
+        "Cover the brass. No name revealed.",
+        "Neme carries the first plea."
+      ],
+      "after": {
+        "coin": 240,
+        "king": 5000,
+        "water": 81800,
+        "dead": 0,
+        "refugees": 0
+      },
+      "flags": [
+        "hound",
+        "song",
+        "mirror",
+        "allies",
+        "king-backlash",
+        "loose",
+        "report",
+        "frost",
+        "warned",
+        "breach",
+        "neme"
+      ],
+      "backend": "rust"
+    }
+  ]
+}
