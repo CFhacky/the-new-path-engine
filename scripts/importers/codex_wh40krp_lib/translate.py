@@ -2655,15 +2655,15 @@ GAPS.update({
     ("wh40krp_trait", DW, "Auger Arrays"): (
         "no combat effect: implanted auspex (Half Action and concentration; Exceptional allows re-rolls on Perception Tests made with its functions, DW core 18848-18855). The fight engine rolls no auspex/Awareness Tests; its concealment is the target's miss chance (abilities.py 6675-6692) that no sensor removes; no stated limb location for the +2 cybernetic TB."),
     ("wh40krp_trait", BC, "Auto-Stabilised"): (
-        "needs primitive: a card flag the converter reads to drop full_round from the creature's Heavy and Semi/Full Auto Burst abilities (fire without Brace, may move and fire, no unbraced penalty)."),
+        "already applied: creature_card fires a Heavy weapon (marked from its printed class) braced, a full round in place, unless the creature is Auto-Stabilised, which always counts as braced (DW core 16914-16918)."),
     ("wh40krp_trait", DH, "Auto-Stabilised"): (
-        "needs primitive: a card flag making Semi/Full Auto Burst and Heavy abilities Half Actions (drop full_round set at codex_wh40krp.py 526-528 / 361-364), no Brace needed."),
+        "already applied: creature_card fires a Heavy weapon (marked from its printed class) braced, a full round in place, unless the creature is Auto-Stabilised, which always counts as braced (DW core 16914-16918)."),
     ("wh40krp_trait", DW, "Auto-Stabilised"): (
-        "needs primitive: a card flag dropping full_round from burst and Heavy abilities (Half Action, may move and fire, never the -30 unbraced penalty)."),
+        "already applied: creature_card fires a Heavy weapon (marked from its printed class) braced, a full round in place, unless the creature is Auto-Stabilised, which always counts as braced (DW core 16914-16918)."),
     ("wh40krp_trait", OW, "Auto-Stabilised"): (
-        "needs primitive: a card flag dropping full_round from heavy and burst abilities. creature_card marks every burst full_round (526-528), and no shape can remove it."),
+        "already applied: creature_card fires a Heavy weapon (marked from its printed class) braced, a full round in place, unless the creature is Auto-Stabilised, which always counts as braced (DW core 16914-16918)."),
     ("wh40krp_trait", RT, "Auto-Stabilised"): (
-        "needs primitive: a card flag dropping full_round from burst and Heavy abilities (Half Action, may move and fire, no move-and-fire penalty, no Brace)."),
+        "already applied: creature_card fires a Heavy weapon (marked from its printed class) braced, a full round in place, unless the creature is Auto-Stabilised, which always counts as braced (DW core 16914-16918)."),
     ("wh40krp_trait", BC, "Bellow of Khorne"): (
         "needs primitive: an activated area Fear test (a Full Action, time main), which the initial-only card_traits shapes cannot express. Source: BC Tome of Blood 11792-11795, read again. Every living creature within 100 m (330 ft) in the engine's front arc makes an immediate 40K Fear test, counting the engine as one rank higher than its base rating. A creature that fails is Pinned (the existing 'pinned' mod, released by pin_escape) for 1d5 turns, as well as taking the normal Fear failure (the BC core Shock table, 40852-40866: Fear 1 +0, Fear 2 -10, Fear 3 -20, Fear 4 -30). The engine has no 40K Fear (X) test yet. abilities.py has only test_pass.fear and test_reroll.fear modifiers (4898) and no rating-based test. Checked carriers: Brass Scorpion (Tome of Blood 11981-11983) and Doom Blaster (12042-12044). Neither has a Fear trait: they carry Daemon Engine (7)/(8), which grants Fear immunity, not a rating. So 'one rank higher' reads as Fear (1), a +0 Willpower test. That reading is an assumption to record. Machines and daemons are not living and are unaffected."),
     ("wh40krp_trait", DW, "Bionic Locomotion"): (

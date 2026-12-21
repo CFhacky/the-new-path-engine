@@ -17,12 +17,14 @@ entry's source and omissions on the adversary.
 """
 
 
-def weapon(name, dice, faces, bonus, kind, pen=0, *, range=None, single=None, qualities=()):
+def weapon(name, dice, faces, bonus, kind, pen=0, *, range=None, single=None, qualities=(),
+           heavy=False):
     """One weapon in statblock.weapon form; melee when no range is given."""
     return dict(name=name, dice=dice, faces=faces, bonus=bonus, kind=kind, pen=pen,
                 range=float(range) if range is not None else None,
                 single=single if range is not None else None,
-                melee=range is None, qualities=sorted(qualities))
+                melee=range is None, qualities=sorted(qualities),
+                **({"heavy": True} if heavy else {}))
 
 
 def unarmed(source, *omitted):
@@ -111,7 +113,7 @@ HAND = {
         stats=dict(total_tb=14,
                    weapons=[weapon("Daemonblade", 5, 10, 19, "E", 12, qualities=["warp weapon"]),
                             weapon("Arm Spines", 2, 10, 12, "R", 5, qualities=["rending"]),
-                            weapon("Flamer arm", 4, 10, 9, "E", 6, range=200, single=True,
+                            weapon("Flamer arm", 4, 10, 9, "E", 6, range=200, single=True, heavy=True,
                                    qualities=["flame", "other quality", "recharge", "spray"])])),
     # Black Crusade: Tome of Excess p.96 (PDF text layer): the row took its
     # Wounds from a neighbouring block and lost the Weapons line.

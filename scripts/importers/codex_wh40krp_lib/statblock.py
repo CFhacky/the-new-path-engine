@@ -211,6 +211,8 @@ def weapon(item):
         single=None if melee or not rof else rof[1] in ("S", "1"),
         melee=melee,
         qualities=sorted({quality(q) for q in qualities}),
+        # A Heavy weapon is fired braced (see codex_wh40krp.creature_card).
+        **({"heavy": True} if not melee and re.match(r"\s*heavy\b", head) else {}),
     )
 
 
