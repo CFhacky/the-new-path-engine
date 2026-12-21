@@ -2565,7 +2565,16 @@ FEAR = dict(kind="card", card={"fear": "$n"}, params=["n"],
 # against force weapons, psychic powers, holy attacks and Daemonic attackers
 # (abilities.Turn daemonic bypass); immune to poison and disease.
 DAEMONIC = dict(kind="card", card={"effect_immunities": ["poison", "disease"]}, params=[])
+# Warp Instability (DW core 14094-14103, OW core 17411-17421, BC core
+# 21505-21515; DH and RT the same): Damage taken and none dealt by the end of
+# its next Turn, a Willpower Test; failed, 1 Damage (BC: 1d5, past armour and
+# Toughness) plus 1 a Degree of Failure, cast back into the warp at its
+# Wounds (abilities.Turn.warp_upkeep).
+WARP_INSTABILITY = dict(kind="card", card={"warp_instability": {"dice": "1"}}, params=[],
+                        omitted=["Insanity Points dealt (none in a fight)"])
 TRANSLATIONS.update({
+    **{("wh40krp_trait", b, "Warp Instability"): WARP_INSTABILITY for b in [DH, RT, DW, OW]},
+    ("wh40krp_trait", BC, "Warp Instability"): dict(WARP_INSTABILITY, card={"warp_instability": {"dice": "1d5"}}),
     **{("wh40krp_trait", b, "Daemonic"): DAEMONIC for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Fear"): FEAR for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Brutal Charge"): BRUTAL_CHARGE for b in [DH, RT, DW, OW, BC]},
@@ -2944,14 +2953,6 @@ GAPS.update({
         "no combat effect: . Re-read DH core 41256-41302: Dark Heresy's Unnatural Characteristic only doubles the bonus (x3, x4 per extra selection) and does not modify movement. It has NO opposed-test Degrees-of-Success rule; that rule is Deathwatch core 14062-14082, so the proposed primitive is borrowed from the wrong line. Ascension 14307-14313 is only a GM warning about psykers. In a fight, Willpower Bonus is read only as the caster's wpb in power rows (translate.py 990 power_roll and others; abilities.py reads wpb nowhere for a target), and creature cards cast no powers. Fear and Pinning are Willpower characteristic tests, which the bonus does not change."),
     ("wh40krp_trait", DW, "Unnatural Willpower"): (
         "needs primitive: DW core 14062-14082 confirmed: on a success in an opposed characteristic test, add the multiplier to Degrees of Success; on a tie the side without the trait loses. An opposed Willpower test does reach a fight: psychic power rows test wp opposed by the target's wp (e.g. translate.py 1058-1059 Chaos Mind), so a PC psyker casting on the creature triggers it. Needed: unnatural_multipliers to accept 'wp' (abilities.py 3097 limits it to s, t), statblock.unnatural to read Willpower (statblock.py 332-333 parses only s, t, ag), and the opposed branch of the d100 test (abilities.py 6070-6082) to add N to the holder's degrees on success and give it ties instead of the higher-Bonus tie-break. Out of scope: skill-difficulty step (no WP skill test in a fight). Not reachable: +N Psy Rating (creature cards cast no powers)."),
-    ("wh40krp_trait", BC, "Warp Instability"): (
-        "needs primitive: warp-instability tracker; WP test, failure deals (1d5 + DoF) x2 HP ignoring DR, banished at the Wounds line. Verified BC 21505-21515."),
-    ("wh40krp_trait", DH, "Warp Instability"): (
-        "needs primitive: warp-instability tracker; WP test, (1 + DoF) x2 HP, banished at the Wounds line. Verified DH 41337-41346."),
-    ("wh40krp_trait", DW, "Warp Instability"): (
-        "needs primitive: warp-instability tracker. After being damaged, if the creature deals no damage by the end of its next turn, d100 WP test (+0); failure deals (1 + DoF) x2 HP; at or past Wounds (the critical_damage line) it is banished as slain. No 'dealt damage since' tracking and no non-initial card_traits shape. Insanity never arises. Verified DW 14094-14103."),
-    ("wh40krp_trait", RT, "Warp Instability"): (
-        "needs primitive: warp-instability tracker; WP test, (1 + DoF) x2 HP, banished at the Wounds line."),
     ("wh40krp_trait", BC, "Warp Shroud"): (
         "needs primitive: rolled extra armour that can be lost. Source: BC Tome of Fate 7726-7732, plus Table 3-3 at 7826-7845, read again. Each strike adds +2d10 Armour Points (x1 scale, rolled per strike) on top of the card's DR. It does not apply against Blessed, Sanctified or Force weapons, or against psychic powers: the same bypass the card's daemonic_toughness uses. It is lost for the rest of the fight on Critical Damage as follows. Crit result 01-03: lost on 1d10 <= 6. 04-06: lost on 1d10 <= 8. 9: lost automatically. 7-8: kept. 10: the engine is destroyed anyway. creature_card DR is fixed (AP + TB). force_field is a single d100 Protection roll, and ap_loss only strips points. None of these can add rolled armour that a critical can remove. Carriers: Aether Ray (7695), Mirrorfiend (7810), Auruntaur (7940)."),
     ("wh40krp_trait", BC, "Warp Weapon"): (

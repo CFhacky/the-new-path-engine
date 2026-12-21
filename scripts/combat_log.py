@@ -441,6 +441,11 @@ def critical_text(trace, e):
         if not n:
             return f"{who} no longer faces Fear"
         return f"{who} faces Fear {n}: {-10 * n:+d} on Willpower tests while it stands"
+    if "warp_banished" in e:
+        return f"{who} fails to hold its form: {e['warp_banished']} Damage casts it back into the warp"
+    if "warp_damage" in e:
+        return (f"{who} loses its hold on reality: {e['warp_damage']} Damage, {e['damage']} HP "
+                f"({who} {e['hp']} HP)")
     if "fear_death" in e:
         return f"{who}'s heart stops: it dies of fright"
     if "shock" in e:

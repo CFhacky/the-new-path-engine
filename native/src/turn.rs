@@ -296,6 +296,8 @@ const CARD_KEYS: &[&str] = &[
     // abilities.Turn.fear_upkeep: 40K Fear (n) and the Battle-Brother's
     // Fear.
     "fear", "battle_brother",
+    // abilities.Turn.warp_upkeep: 40K Warp Instability.
+    "warp_instability",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -360,7 +362,7 @@ const UNIT_KEYS: &[&str] = &[
     "wound_chance",
     // abilities.Turn.fear_upkeep (40K Fear): the highest Fear faced, and the
     // Shock Table result's turn, source and part applied on snapping out.
-    "fear_faced", "shock_turn", "shock_source", "shock_after",
+    "fear_faced", "shock_turn", "shock_source", "shock_after", "warp_pending",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
     "con_hp",
     // abilities.sync_tb_dr: the DR offset an active Toughness Bonus change applied.
@@ -5930,6 +5932,9 @@ impl Turn {
 
     fn turn(&mut self, mut plan: Map<String, Value>) -> R<Value> {
         let i = self.i;
+        // abilities WARP_INSTABILITY: hit points at the start of this step.
+        let units = self.s["units"].as_array().map_or(0, Vec::len);
+        let hp_start: Vec<i64> = (0..units).map(|k| self.ni(k, "hp")).collect();
         self.moved = false;
         self.charge_attack = None;
         // roster.Turn.run: declaration checks, in the reference order.
@@ -6425,6 +6430,7 @@ impl Turn {
         self.expire(i, "end")?;
         self.pin_escape(i)?;
         self.end_own_turn(i)?;
+        self.warp_upkeep(i, &hp_start)?;
         let index = self.s["index"].as_u64().unwrap_or(0);
         self.s["index"] = json!(index + 1);
         self.close_turn(i, json!({"actor": i, "skipped": skipped}), skipped)
@@ -10376,6 +10382,64 @@ impl Turn {
         let out = self.fear_tests(j);
         self.pair = prior;
         out
+    }
+
+    /// abilities.Turn.warp_upkeep: 40K Warp Instability, at the end of each
+    /// step (whoever lost hit points took Damage; another creature's loss in
+    /// i's step is Damage i dealt).
+    fn warp_upkeep(&mut self, i: usize, hp_start: &[i64]) -> R<()> {
+        let lost: Vec<usize> = (0..hp_start.len()).filter(|&k| self.ni(k, "hp") < hp_start[k]).collect();
+        let has = |t: &Self, k: usize| t.s["units"][k].get("warp_pending").is_some();
+        if has(self, i) && lost.iter().any(|&k| k != i) {
+            if let Some(u) = self.s["units"][i].as_object_mut() {
+                u.remove("warp_pending");
+            }
+        }
+        let spec = self.sheets[i]["card"]["warp_instability"].clone();
+        let turns = self.s["units"][i]["turns"].as_i64().unwrap_or(0);
+        if truthy(&spec) && self.s["units"][i]["warp_pending"].as_i64().unwrap_or(turns) < turns {
+            if let Some(u) = self.s["units"][i].as_object_mut() {
+                u.remove("warp_pending");
+            }
+            if self.present(i) && !self.done() {
+                self.warp_test(i, &spec)?;
+            }
+        }
+        for k in lost {
+            if truthy(&self.sheets[k]["card"]["warp_instability"]) && !has(self, k) && self.present(k) {
+                self.s["units"][k]["warp_pending"] = self.s["units"][k]["turns"].clone();
+            }
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.warp_test.
+    fn warp_test(&mut self, i: usize, spec: &Value) -> R<()> {
+        let mut event = json!({"actor": i, "tester": i, "test": "wp", "kind": "warp_instability", "modifier": 0});
+        if !self.testable(i, "wp") {
+            event["result"] = json!("missing wp");
+            self.event(event);
+            return Ok(());
+        }
+        let (passed, degrees, _) = self.d100_roll(i, "wp", Some("warp_instability"), 0, "tens", &mut event, "", 101)?;
+        self.event(event);
+        if passed {
+            return Ok(());
+        }
+        let wounds = self.critical_roll(&spec["dice"])? + degrees;
+        let card = &self.sheets[i]["card"];
+        let hp = wounds * card["damage_scale"].as_i64().unwrap_or(1);
+        let crit = &card["critical_damage"];
+        let line = crit["levels"].as_i64().unwrap_or(0) * crit["hp_per_level"].as_i64().unwrap_or(0);
+        let now = self.ni(i, "hp");
+        if hp >= now - line {
+            self.set_nat(i, "hp", json!(0));
+            self.event(json!({"actor": i, "warp_banished": wounds}));
+        } else {
+            self.set_nat(i, "hp", json!(now - hp));
+            self.event(json!({"actor": i, "warp_damage": wounds, "damage": hp, "hp": now - hp}));
+        }
+        Ok(())
     }
 
     /// abilities.Turn.snap_out: Snap Out of It at the start of j's turn,
