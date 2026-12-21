@@ -8584,8 +8584,24 @@
   "gap": "needs primitive: psychic powers on 40K cards. Unnatural Willpower (+1) adds 1 to the Willpower Bonus and Psy Rating goes up by 1 (BC core 12862-12866; Gift version 44885-44898, which also makes the bearer a Bound psyker). Both only feed psychic powers, through the wpb and pr parameters of the psychic rows (translate.py 101-112). Cards carry none (codex_wh40krp.py 795), and abilities has no Willpower Bonus mod (CHARACTERISTIC_BONUSES = sb, tb). Bound-psyker Perils also needs the Psychic Phenomena/Perils primitive."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Mechanicus Implants": {
-  "sha256": "8da04fe1dfc4f391ea68686660c50596429bdd18b4218521ffae47a785850b26",
-  "gap": "needs primitive: only the respirator has a fight rule (+20 to resist airborne toxins and gas weapons). No fight attack rolls a gas/airborne Toughness test: grep of abilities.py and the 40K importers finds no gas kind; exposure_gear.py routes inhaled_gas/airborne_contaminant serve scheduled exposure checks only; 'toxic' (abilities.py 5704-5719) is hit-delivered and the respirator does not cover it. Once a gas attack exists: initial {op: mod, stat: test.gas, value: 20, until: encounter} (test.<kind> validates via TEST_STATS)."
+  "sha256": "410ac433c81d85656c2a1893d313b289633222f1ac4308189927d3523d7c8d85",
+  "kind": "test modifier",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.gas",
+     "value": 20,
+     "until": "encounter",
+     "group": "mechanicus-implants.test.gas"
+    }
+   ]
+  },
+  "params": [],
+  "omitted": [
+   "the electoo inductors, cranial circuitry, autosanguine and other implants (no fight rule)"
+  ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Multiple Arms": {
   "sha256": "bdb304040c872f34729e9260d8037d666fb64a3c83059d0fda8af71b236d2c00",
@@ -9075,8 +9091,24 @@
   ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Mechanicus Implants": {
-  "sha256": "e32016297b65cd7169ee62388e90de1cee05108814dfa00ca6d87695633fca35",
-  "gap": "needs primitive: respirator +20 vs airborne toxins and gas weapons is the only fight rule; no gas Toughness test exists in the fight engine. Then initial test.gas +20 for the encounter."
+  "sha256": "410ac433c81d85656c2a1893d313b289633222f1ac4308189927d3523d7c8d85",
+  "kind": "test modifier",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.gas",
+     "value": 20,
+     "until": "encounter",
+     "group": "mechanicus-implants.test.gas"
+    }
+   ]
+  },
+  "params": [],
+  "omitted": [
+   "the electoo inductors, cranial circuitry, autosanguine and other implants (no fight rule)"
+  ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Mind Scan": {
   "sha256": "fbaaf99bb52d05c9c345cf530bb030df8dd71ba26b588def95715008f784bb0a",
@@ -9617,8 +9649,24 @@
   "kind": "test modifier"
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Mechanicus Implants": {
-  "sha256": "a571ec77b0e33da31a90915d7bd949f9d5951dd48c26129f2b45afbf3391411d",
-  "gap": "needs primitive: respirator +20 vs airborne toxins and gas weapons; no gas Toughness test exists in the fight engine (only hit-delivered 'toxic'). Then initial test.gas +20 for the encounter."
+  "sha256": "410ac433c81d85656c2a1893d313b289633222f1ac4308189927d3523d7c8d85",
+  "kind": "test modifier",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.gas",
+     "value": 20,
+     "until": "encounter",
+     "group": "mechanicus-implants.test.gas"
+    }
+   ]
+  },
+  "params": [],
+  "omitted": [
+   "the electoo inductors, cranial circuitry, autosanguine and other implants (no fight rule)"
+  ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Might Makes Right": {
   "sha256": "01c587c1ee43cb8fcba9f5e919e103097d1557aa5c40a0be6a99fedbda38ac5a",
@@ -10514,8 +10562,24 @@
   "kind": "test modifier"
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Mechanicus Implants": {
-  "sha256": "1759304da6eb99c56ae14151a573f95d4ac15519b89974052d8b82586beeb2fc",
-  "gap": "needs primitive: respirator +20% vs airborne toxins and gas weapons; no fight attack rolls such a test today. Then initial test.gas +20 for the encounter."
+  "sha256": "410ac433c81d85656c2a1893d313b289633222f1ac4308189927d3523d7c8d85",
+  "kind": "test modifier",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "test.gas",
+     "value": 20,
+     "until": "encounter",
+     "group": "mechanicus-implants.test.gas"
+    }
+   ]
+  },
+  "params": [],
+  "omitted": [
+   "the electoo inductors, cranial circuitry, autosanguine and other implants (no fight rule)"
+  ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Might Makes Right": {
   "sha256": "cb5221bd141e5bd329fc2e30bdae9e9e5dacbdc61ba57c2aa07584476f302b5d",

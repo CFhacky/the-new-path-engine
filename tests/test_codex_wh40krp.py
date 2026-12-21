@@ -1032,6 +1032,20 @@ class Fear(unittest.TestCase):
                           "--seed", "1", "--gap", "300"])
         self.assertIn("Round 1, Termagant: Termagant tests WP (fear): passes unrolled", fear)
 
+    def test_mechanicus_respirator_against_airborne_toxins(self):
+        import fight
+        grenade = self.card("svartling-warrior-40k")["abilities"]["Dust grenades"]["effects"][0]
+        self.assertTrue(grenade["toxic"]["airborne"])                       # Smoke + Toxic
+        state, _ = fight.build(["svartling-warrior-40k"], ["magos-benezek-40k"], 1)
+        state.update(order=[0, 1])
+        plan = {"main": "Dust grenades"}
+        ref = r.step(copy.deepcopy(state), plan)
+        test = next(e for e in ref[1]["events"] if e.get("kind") == "toxic")
+        self.assertEqual((test["modifier"], test["gas_protection"], test["target_number"]), (-20, 20, 43))
+        if NATIVE:
+            os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
+            self.assertEqual(bridge.default_step(copy.deepcopy(state), plan), ref)
+
     def test_daemon_engine(self):
         card = self.card("defiler-40k")
         self.assertEqual(card["daemonic_toughness"]["bonus"], 6)

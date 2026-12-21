@@ -1999,6 +1999,9 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
         if let Some(mob) = get("mob_rule").and_then(Value::as_i64) {
             aura.push_str(&format!(" (Mob Rule {mob:+})"));
         }
+        if let Some(gas) = get("gas_protection").and_then(Value::as_i64) {
+            aura.push_str(&format!(" (gas protection {gas:+})"));
+        }
         let verdict = if get("result").and_then(Value::as_str) == Some("success") { "succeeds" } else { "fails" };
         return Some(format!("{head} {} vs {}{aura}{reroll}: {verdict}", text(e, "roll"), text(e, "target_number")));
     }
