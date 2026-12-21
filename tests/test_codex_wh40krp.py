@@ -956,6 +956,35 @@ class Fear(unittest.TestCase):
         self.assertIn("Blood Wraith takes Critical Damage 3 (rending, leg): Length of flesh ripped from leg: "
                       "1 Fatigue, Blood Loss.\n", log)
 
+    def test_a_bestial_creature_flees_when_hurt(self):
+        self.assertIs(self.card("attack-squig-40k")["bestial"], True)
+        log = run_fight(["--python", "attack-squig-40k", "space-marine-40k", "--seed", "3"])
+        self.assertIn("Attack Squig tests WP (bestial) 10 vs 28: succeeds", log)
+        self.assertIn("Attack Squig tests WP (bestial) 47 vs 28: fails\n"
+                      "Round 3, Space Marine: Attack Squig flees the fight", log)
+        self.assertIn("Winner: Space Marine", log)
+
+    def test_daemonic_presence_reads_each_block(self):
+        self.assertEqual(self.card("bloodletter-2-40k")["daemonic_presence"],
+                         dict(range_ft=33, modifier=-10, tests=["wp"], enemies=True))
+        self.assertEqual(self.card("bloodthirster-2-40k")["daemonic_presence"]["modifier"], -20)
+        self.assertEqual(self.card("rakasya-40k")["daemonic_presence"]["range_ft"], 328)
+        self.assertIsNone(self.card("sadu-sen-daemon-40k")["daemonic_presence"]["range_ft"])
+
+    def test_footnotes_in_the_traits_line_give_their_traits(self):
+        # "The Stuff of Nightmares. Daemonic Presence: All enemies within 20
+        # metres ..." (Black Crusade core, Great Unclean One).
+        guo = self.card("great-unclean-one-40k")
+        self.assertIs(guo["stuff_of_nightmares"], True)
+        self.assertEqual(guo["daemonic_presence"]["tests"], ["wp", "t"])
+        self.assertIn("special rules not applied: Touched By Nurgle", guo["omitted"])
+
+    def test_daemonic_presence_within_its_radius(self):
+        near = run_fight(["--python", "bloodletter-2-40k", "imperial-guardsman-40k", "--seed", "2", "--gap", "20"])
+        self.assertIn("Imperial Guardsman tests WP (fear) 67 vs 5 (Daemonic Presence -10): fails", near)
+        far = run_fight(["--python", "bloodletter-2-40k", "imperial-guardsman-40k", "--seed", "2", "--gap", "40"])
+        self.assertIn("Imperial Guardsman tests WP (fear) 67 vs 15: fails", far)
+
     def test_shock_rows_follow_the_book(self):
         import abilities
         rows = {r["min"]: r for r in abilities.shock_table()}
@@ -965,19 +994,19 @@ class Fear(unittest.TestCase):
 
     def test_snapping_out_acts_that_turn(self):
         import re
-        for seed in range(1, 40):
-            log = run_fight(["--python", "bloodthirster-40k", "imperial-guardsman-40k", "--seed", str(seed),
+        for seed in range(15, 25):
+            log = run_fight(["--python", "genestealer-40k", "imperial-guardsman-40k", "--seed", str(seed),
                              "--gap", "30"])
             m = re.search(r"Round (\d+), Imperial Guardsman: Imperial Guardsman tests WP \(snap_out\)[^\n]*succeeds\n"
                           r"((?:Round \1, Imperial Guardsman: [^\n]*\n)*)", log)
             if m:
                 self.assertRegex(m[2], r"uses |moves ")
                 return
-        self.fail("no snap-out passed in 39 seeds")
+        self.fail("no snap-out passed in seeds 15-24")
 
     def test_a_wild_attacker_strikes_its_own_side(self):
         log = run_fight(["--python", "imperial-guardsman-40k", "imperial-guardsman-40k", "vs",
-                         "bloodthirster-40k", "--seed", "4", "--gap", "60"])
+                         "lictor-2-40k", "--seed", "7", "--gap", "60"])
         self.assertIn("attacks the nearest creature of either side", log)
         self.assertRegex(log, r"Imperial Guardsman 2 → Imperial Guardsman: attack|"
                               r"Imperial Guardsman → Imperial Guardsman 2: attack")

@@ -1199,7 +1199,16 @@
     "physical perfection comes as a distant second to mental and metaphysical perfection. Among all his servants",
     "the Lords of Change have most closely attained this wholly unattainable notion of perfection. Beings of overwhelming mental acumen",
     "com"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp",
+     "t"
+    ],
+    "enemies": true
+   }
   }
  },
  "wh40krp_adversary|black crusade core rulebook|grey knight space marine": {
@@ -3888,7 +3897,15 @@
     "Touched by the Fates (3)",
     "Warp Instability",
     "Warp Weapons"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 25,
+    "penalty": 20,
+    "tests": [
+     "wp"
+    ],
+    "enemies": true
+   }
   }
  },
  "wh40krp_adversary|black crusade tome of blood|brass harbinger": {
@@ -4925,7 +4942,15 @@
     "Unnatural Strength (+5)",
     "Unnatural Toughness (+4)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 15,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": true
+   }
   }
  },
  "wh40krp_adversary|black crusade tome of blood|gun thrall": {
@@ -5075,7 +5100,15 @@
     "Size (Hulking)",
     "Unnatural Strength (+4)",
     "Warp Instability. 87"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 10,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": true
+   }
   }
  },
  "wh40krp_adversary|black crusade tome of blood|kroot shaper": {
@@ -5989,7 +6022,15 @@
     "Unnatural Strength (+6)",
     "Unnatural Toughness (+2)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 15,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": true
+   }
   }
  },
  "wh40krp_adversary|black crusade tome of blood|svartling warrior": {
@@ -13858,7 +13899,15 @@
     "Servant of Slaughter",
     "Unnatural Strength (x2)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy ascension|house belasco armsmen": {
@@ -14423,7 +14472,15 @@
     "Unnatural Intelligence (x3)",
     "Unnatural Willpower (x2)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 25,
+    "penalty": 20,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy ascension|murderous cherubim": {
@@ -14723,7 +14780,15 @@
     "all living creatures take a –10 penalty to Willpower Tests. False Form: The Sadu’sen may assume the physical shape and voice of the last human they have physically devoured and will also retain their memories and basic skills (no advanced skills). If physically injured they must pass a Challenging (+0)",
     "Willpower test or transform into their true selves. Sadu’sen may be detected for what they are in the same way that a possessing sprit can be. Phase: Sadu’sen may become incorporeal at will (during which the daemon grows pale and seems to flicker). When incorporeal both consecrated barriers and energy fields designed to hold back the warp (such as a starship’s Gellar Field) block the passage the Sadu’sen and they are vulnerable to psychically charged or Holy attacks and powers. While incorporeal",
     "these entities may still attack through the use of their Ætheric fire"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": null,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy ascension|sira rabbas jenet": {
@@ -16114,7 +16179,15 @@
     "Natural Armour 6",
     "Natural Weapon (Teeth or Claws)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   },
   "repair": {
    "sha256": "039d42e6a63585ce79d58f1c0a0f7744e208e4e97692125c8ca5d86483a8aacc",
@@ -16466,7 +16539,15 @@
     "From Beyond",
     "Natural Weapon (Teeth or Claws)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|citizen": {
@@ -16930,7 +17011,15 @@
     "From Beyond",
     "Natural Weapon (Teeth or Claws)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|dispayres": {
@@ -16999,7 +17088,15 @@
     "From Beyond",
     "Natural Weapon (Teeth or Claws)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   },
   "repair": {
    "sha256": "378daca7a566356b4177248fee9f2059b68a2f279a98dd088d304d921ea79c0f",
@@ -17581,7 +17678,15 @@
     "From Beyond",
     "Natural Weapon (Teeth or Claws)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   },
   "repair": {
    "sha256": "18c1079c0f7a1746ebc73566ceb0ac00ffa4ece94192a5f230296364d89499c4",
@@ -18090,7 +18195,15 @@
     "From Beyond",
     "Natural Weapon (Teeth or Claws)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   },
   "repair": {
    "sha256": "bb4eb0908bbe44126f22ae8839e9c0f7d51554dcc59f82e82aef318f77b6a08f",
@@ -18806,7 +18919,15 @@
     "Natural Weapon (Teeth or Claws)",
     "Vomit¥",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   },
   "repair": {
    "sha256": "2e808b4b7ae779388c83ad70acd7eaba1c643027dcfafa0260094ec02b2e79b3",
@@ -19717,7 +19838,15 @@
     "Natural Weapon (Distended Hands)",
     "Unnatural Strength (×2)",
     "Regeneration"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   },
   "repair": {
    "sha256": "09c85181112cea2e22dc87dd087dc14a6a4db8fbfee741b93ed9951a870f924f",
@@ -20213,7 +20342,15 @@
     "From Beyond",
     "Natural Weapons (Claws)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy creatures anathema|attack squig": {
@@ -20524,7 +20661,15 @@
     "Warp Corrosion",
     "Warp Instability",
     "Warp Weapon. Daemonic Presence: All creatures within 20 meters suffer a -10 penalty to Willpower Tests"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy creatures anathema|dire avenger": {
@@ -20717,7 +20862,15 @@
     "Machine 4",
     "The Emperor Protects!",
     "Unnatural Strength (x2). Daemonic Presence: All creatures within 20 metres suffer a –10 penalty on Willpower Tests"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy creatures anathema|eldar ranger": {
@@ -21694,7 +21847,15 @@
     "Natural Weapon (Claws)",
     "Possession",
     "Warp Instability. Daemonic Presence: All creatures within 20 metres suffer a –10 penalty to Willpower Tests"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy creatures anathema|lictor": {
@@ -21862,7 +22023,15 @@
     "Unnatural Strength (x2)",
     "Warp Instability",
     "Warp Weapon"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 25,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy creatures anathema|lysee the murderess": {
@@ -22766,7 +22935,15 @@
     "Unnatural Strength (x2)",
     "Warp Instability",
     "Warp Weapon. Daemonic Presence: All Willpower tests are made at a –10 penalty within 20 metres of the daemon"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy creatures anathema|ripper whip": {
@@ -22932,7 +23109,15 @@
     "Slave to Refinement",
     "Unnatural Strength (x2)",
     "Warp Instability. Daemonic Presence: Lesser disturbing and pleasurable sensations of every variety afflict those near the daemon. All creatures within 20 metres suffer a –10 penalty to Willpower Tests"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy creatures anathema|schismatical convert": {
@@ -23290,7 +23475,15 @@
     "Possession",
     "The Stuff of Nightmares",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 25,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy creatures anathema|the burning one": {
@@ -23701,7 +23894,15 @@
     "Fear 2",
     "From Beyond",
     "Natural Weapon (Claws)"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy creatures anathema|warp tainted servitor": {
@@ -25461,7 +25662,15 @@
     "when it attacks its eyes become swollen",
     "bloody orbs and its flesh pales as the horror of what lurks within its skin radiates forth. Murderous: All Critical Wounds inflicted by a Blood Wraith in combat are increased by +3",
     "and its attacks may inflict Righteous Fury. Unhallowed: The Blood Wraith suffers double Damage from Holy and Blessed weapons and effects"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 25,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy disciples of the dark gods|blood wraith true form": {
@@ -25521,7 +25730,15 @@
     "nose",
     "and mouth. A victim possessed by a Blood Wraith is killed during the process",
     "which takes 1d5 Rounds until it is fully fused with its new body. Other details are identical to those presented in Dark Heresy"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 25,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy disciples of the dark gods|chantry guard": {
@@ -26076,7 +26293,15 @@
     "limits them to only a Half Action that Round. If the roll is failed by four or more degrees",
     "they may do nothing but stumble toward the beast",
     "smiling inanely. The effects of Soporific Musk are ignored by those who are immune to mind altering effects or who have no fleshy body to tempt"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy disciples of the dark gods|flesh parasite": {
@@ -26851,7 +27076,15 @@
     "and Natural Weapons in the form of long- nailed",
     "blackened claws that inflict 1d5+5 R Damage and have the Warp Weapon Quality. In this form",
     "she also is immune to the effects of fire and flame weapons"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   },
   "hand": {
    "source": "row text",
@@ -27371,7 +27604,15 @@
     "but they may not Jump. The swarm is counted as being destroyed once all its Wounds are lost. The swarm’s attacks have a variable Penetration value (roll each time an attack lands)",
     "representing its ability to engulf their victims and attack vulnerable areas. Because of its diffuse nature",
     "plague swarms suffer double Damage from Blessed attacks and the effects of warp instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy disciples of the dark gods|psychic abomination": {
@@ -27525,7 +27766,15 @@
     "filling the air with the stench of stagnant blood and carrion. All creatures within 100 metres take a –10 penalty to Willpower Tests. Ætheric Wings: Its blurring",
     "multi-phased wings and the rancorous mists it exudes make the Daemon hard to target effectively from a distance. Ranged attacks against it gain no bonus for the creature’s size and suffer a further –10 to hit. Hard to Control: The Daemon knows only insatiable hunger and inflicts an inherent additional –10 penalty to Daemonic Mastery Tests to control it",
     "and will always attempt to break Mastery if diverted from the opportunity to feast on its victims"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 100,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy disciples of the dark gods|renegade tech priest": {
@@ -28995,7 +29244,15 @@
     "the Vile Savant is replaced by a Plague Swarm. If the Vile Savant is destroyed by mundane weaponry",
     "this also has a 50% of occurring",
     "rather than the daemon being slain outright"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy disciples of the dark gods|vymer and quill": {
@@ -29175,7 +29432,15 @@
     "Incorporeal",
     "Psychic Storm",
     "Warp Instability. Daemonic Presence: All creatures within 20 metres of the blinding unwholesome light and hideous psychic"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|dark heresy disciples of the dark gods|whent": {
@@ -31145,7 +31410,15 @@
     "Strange Physiology",
     "Unnatural Strength (x2)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 10,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": true
+   }
   }
  },
  "wh40krp_adversary|deathwatch mark of the xenos|bloodthirster": {
@@ -31260,7 +31533,15 @@
     "Touched by the Fates (3)",
     "Warp Instability",
     "Warp Weapon"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 25,
+    "penalty": 20,
+    "tests": [
+     "wp"
+    ],
+    "enemies": true
+   }
   }
  },
  "wh40krp_adversary|deathwatch mark of the xenos|broadside battlesuit": {
@@ -31869,7 +32150,15 @@
     "Strange Physiology",
     "Unnatural Agility (x2)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 10,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": true
+   }
   }
  },
  "wh40krp_adversary|deathwatch mark of the xenos|dagon overlord": {
@@ -32486,7 +32775,15 @@
     "Unnatural Toughness (x2)",
     "Unnatural Willpower (x2)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 25,
+    "penalty": 20,
+    "tests": [
+     "wp"
+    ],
+    "enemies": true
+   }
   }
  },
  "wh40krp_adversary|deathwatch mark of the xenos|inquisitor hakk": {
@@ -32729,7 +33026,15 @@
     "Touched by the Fates (3)",
     "Warp Instability",
     "Warp Weapon"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 25,
+    "penalty": 20,
+    "tests": [
+     "wp"
+    ],
+    "enemies": true
+   }
   }
  },
  "wh40krp_adversary|deathwatch mark of the xenos|khorne berzerker": {
@@ -33703,7 +34008,15 @@
     "Unnatural Intelligence (x3)",
     "Unnatural Willpower (x2)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 25,
+    "penalty": 20,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|deathwatch mark of the xenos|loxatl mercenaries": {
@@ -34730,7 +35043,15 @@
     "Natural Weapons (Claws)",
     "Strange Physiology",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 10,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": true
+   }
   }
  },
  "wh40krp_adversary|deathwatch mark of the xenos|plague marine": {
@@ -34954,7 +35275,15 @@
     "Unnatural Strength (x2)",
     "Unnatural Toughness (x2)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 10,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": true
+   }
   }
  },
  "wh40krp_adversary|deathwatch mark of the xenos|pontifex guard": {
@@ -44471,7 +44800,15 @@
     "Unnatural Speed (×2)",
     "Warp Instability. Daemonic Presence: All creatures within 20 metres take a –10 penalty to Willpower Tests as the air seems to darken",
     "the temperature plunges and savage whispers echo from the shadows"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|rogue trader core rulebook|eldar corsair": {
@@ -47783,7 +48120,15 @@
     "Warp Instability. Daemonic Presence: All creatures within 35 metres take a –10 penalty to Willpower Tests as the walls weep blood",
     "metal corrodes",
     "vox systems scream with static and nightmarish visions plague the waking world"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 35,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|rogue trader edge of the abyss|winterscale": {
@@ -51239,7 +51584,15 @@
     "Sturdy",
     "Trail Of Slime",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|rogue trader the koronus bestiary|bomb squig": {
@@ -52170,7 +52523,15 @@
     "Unnatural Senses (30 metres)",
     "Unnatural Strength (x2)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|rogue trader the koronus bestiary|fossil horror": {
@@ -52319,7 +52680,15 @@
     "Improved Natural Weapons",
     "Size (Hulking)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|rogue trader the koronus bestiary|gretchin": {
@@ -52875,7 +53244,15 @@
     "Size (Enormous)",
     "Unnatural Agility (x2)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|rogue trader the koronus bestiary|killian s bane": {
@@ -54596,7 +54973,15 @@
     "Strange Physiology",
     "Unnatural Agility (x2)",
     "Warp Instability"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|rogue trader the koronus bestiary|shadow spectre": {
@@ -56163,7 +56548,15 @@
     "Unnatural Intelligence (x2)",
     "Warp Instability",
     "Warp Weapon"
-   ]
+   ],
+   "daemonic_presence": {
+    "metres": 20,
+    "penalty": 10,
+    "tests": [
+     "wp"
+    ],
+    "enemies": false
+   }
   }
  },
  "wh40krp_adversary|rogue trader the koronus bestiary|verminous swarm": {

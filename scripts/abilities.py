@@ -3118,6 +3118,15 @@ def validate(report):
                     and spec["hp_per_level"] >= 1
                     and type(c.get("hp")) is int and c["hp"] > spec["levels"] * spec["hp_per_level"],
                     "critical_damage needs levels 10, hp_per_level, and HP above the critical line")
+        if "bestial" in c:
+            require(c["bestial"] is True, "bestial is true")
+        if "daemonic_presence" in c:
+            p = c["daemonic_presence"]
+            require(isinstance(p, dict) and set(p) == {"range_ft", "modifier", "tests", "enemies"}
+                    and (p["range_ft"] is None or type(p["range_ft"]) is int and p["range_ft"] > 0)
+                    and type(p["modifier"]) is int and p["modifier"] < 0
+                    and p["tests"] and set(p["tests"]) <= {"wp", "t"} and type(p["enemies"]) is bool,
+                    "daemonic_presence is {range_ft, modifier, tests, enemies}")
         if "stuff_of_nightmares" in c:
             require(c["stuff_of_nightmares"] is True, "stuff_of_nightmares is true")
         if "warp_instability" in c:
@@ -5698,6 +5707,10 @@ class Turn:
 
     def d100_roll(self, j, k, kind, modifier, style, event, prefix="", fail_on=101):
         """One tester's d100 test (D100_TEST): (success, degrees, target, roll)."""
+        aura = self.presence(j, k)
+        if aura:
+            modifier += aura
+            event[prefix + "daemonic_presence"] = aura
         if self.translated(j, k):
             passed, degrees = self.translated_test(j, k, modifier, style, event, prefix)
             return passed, degrees, None, None
@@ -6080,6 +6093,41 @@ class Turn:
         for k in lost:
             if self.c[k].get("warp_instability") and "warp_pending" not in self.u[k] and self.present(k):
                 self.u[k]["warp_pending"] = self.u[k]["turns"]
+        for k in lost:
+            self.bestial_test(k, "injured")
+
+    def presence(self, j, k):
+        """DAEMONIC_PRESENCE: the worst penalty among the Daemonic Presences
+        j stands in for a k test (each block's own radius, penalty and tests;
+        "All enemies" or "All creatures"; the creature's own is not one)."""
+        worst = 0
+        for s, card in enumerate(self.c):
+            p = card.get("daemonic_presence")
+            if (not p or s == j or k not in p["tests"] or not self.present(s)
+                    or p["enemies"] and j not in self.enemies(s)):
+                continue
+            if p["range_ft"] is not None and self.pair_distance(j, s) > p["range_ft"]:
+                continue
+            worst = min(worst, p["modifier"])
+        return worst
+
+    def bestial_test(self, j, why):
+        """BESTIAL (BC core 20775-20782; DH, RT, DW and OW the same): unless
+        starving or desperate, a Willpower Test when frightened, startled or
+        injured; failed, it flees, out of the fight. Taken at the end of a
+        step in which it lost hit points, and after a failed Fear test."""
+        if not self.c[j].get("bestial") or not self.present(j) or self.done():
+            return
+        event = dict(actor=j, tester=j, test="wp", kind="bestial", modifier=0, bestial=why)
+        if not self.testable(j, "wp"):
+            event["result"] = "missing wp"
+            self.events.append(event)
+            return
+        passed = self.d100_roll(j, "wp", "bestial", 0, "tens", event)[0]
+        self.events.append(event)
+        if not passed:
+            self.u[j]["conceded"] = True
+            self.events.append(dict(actor=j, flees=True))
 
     def warp_test(self, i, spec):
         event = dict(actor=i, tester=i, test="wp", kind="warp_instability", modifier=0)
@@ -6171,6 +6219,7 @@ class Turn:
         u.update(shock_turn=u["turns"], shock_source=source)
         self.events.append(dict(actor=j, shock=roll, result=row["summary"]))
         self.shock_row(j, source, row)
+        self.bestial_test(j, "frightened")
 
     def shock_rounds(self, n):
         """A Shock Table duration: rounds, or dice with a bonus ("1d5+1")."""

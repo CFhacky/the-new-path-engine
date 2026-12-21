@@ -952,6 +952,42 @@ def merge_card(card, extra):
             card[k] = copy.deepcopy(v)
 
 
+NOTE_NAME = re.compile(r"(?:^|(?<=[\s.‡†*]))([A-Z][\w’'() ×-]{2,48}?)[‡†*]*:\s")
+
+
+def split_trait_notes(traits, book):
+    """(traits, special-rule names): a Traits line item that swallowed the
+    block's footnotes ("The Stuff of Nightmares. Daemonic Presence: All
+    enemies within 20 metres ...") becomes the traits it names: the item's
+    own leading name, and every "Name:" footnote whose name is a trait in the
+    line's table. Other "Name:" footnotes are the block's special rules."""
+    table = rules_table()
+    prefix = f"wh40krp_trait|{fold(book or '')}|"
+
+    def is_trait(name):
+        base = re.sub(r"\s*\(.*$|\s+\d+$", "", name).strip()
+        key = fold(TRAIT_ALIAS.get(fold(base), base))
+        return book is not None and (prefix + key) in table
+
+    out, notes = [], []
+    for t in traits:
+        if not re.search(r"[A-Z][\w’'() ×-]{2,48}?[‡†*]*:\s", t) or fold(t).startswith("size"):
+            out.append(t)
+            continue
+        head = re.split(r"\.\s+|[‡†*]", t, maxsplit=1)[0].strip()
+        if (re.fullmatch(r"[A-Z][\w’'() ×-]{1,44}", head) and ":" not in head
+                and len(head.split()) <= 6):
+            out.append(head)
+        for m in NOTE_NAME.finditer(t):
+            name = m.group(1).strip()
+            name = re.split(r"\.\s+", name)[-1]
+            if is_trait(name):
+                out.append(name)
+            elif name not in notes and len(name.split()) <= 6:
+                notes.append(name)
+    return list(dict.fromkeys(out)), notes
+
+
 def card_traits(card, entry):
     """Attach every trait of the block from the translator table
     (translate.py, family wh40krp_trait): an initial rule (Size, Flyer, Dark
@@ -961,7 +997,9 @@ def card_traits(card, entry):
     no fight effect, or one the card already carries, is passed over; the
     rest are named in the card's omitted list with their verdict."""
     book = next((v for k, v in LINE_CORE.items() if fold(entry["book"]).startswith(k)), None)
-    traits = entry["stats"].get("traits") or []
+    traits, notes = split_trait_notes(entry["stats"].get("traits") or [], book)
+    if notes:
+        card["omitted"].append("special rules not applied: " + ", ".join(notes))
     names = {fold(t.partition("(")[0].strip()) for t in traits}
     left = []
     for trait in traits:
@@ -999,6 +1037,16 @@ def card_traits(card, entry):
                 left.append(f"{trait} ({row['gap'].split(':')[0]})")
             continue
         params = {}
+        if "presence" in row.get("params", []):
+            # Daemonic Presence: each block's own radius and penalty
+            # (adversaries.json stats.daemonic_presence, from its footnote).
+            spec = entry["stats"].get("daemonic_presence")
+            if spec is None:
+                left.append(f"{trait} (no radius or penalty in the block)")
+                continue
+            params["presence"] = dict(
+                range_ft=idioms.feet(spec["metres"]) if spec["metres"] is not None else None,
+                modifier=-spec["penalty"], tests=spec["tests"], enemies=spec["enemies"])
         if "n" in row.get("params", []):
             n = trait_number(choice) if choice else None
             if n is None and name in TRAIT_DEFAULT:
@@ -1927,7 +1975,7 @@ def instantiate(value, params):
 SAMPLE = dict(pr=3, wp=40, ws=40, bs=40, sb=4, tb=4, wpb=4, wsb=4, bsb=4, accuracy=4,
               dice="2d10", bonus=6, max_range=100, kind="fear", skill="awareness", ag=40, agb=4,
               per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4, sense="sight", ag10=4,
-              n=4)
+              n=4, presence=dict(range_ft=66, modifier=-10, tests=["wp"], enemies=False))
 
 
 def _validate(rule, pools=()):

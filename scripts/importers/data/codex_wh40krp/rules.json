@@ -8370,8 +8370,15 @@
   "gap": "needs primitive: an activated area Fear test (a Full Action, time main), which the initial-only card_traits shapes cannot express. Source: BC Tome of Blood 11792-11795, read again. Every living creature within 100 m (330 ft) in the engine's front arc makes an immediate 40K Fear test, counting the engine as one rank higher than its base rating. A creature that fails is Pinned (the existing 'pinned' mod, released by pin_escape) for 1d5 turns, as well as taking the normal Fear failure (the BC core Shock table, 40852-40866: Fear 1 +0, Fear 2 -10, Fear 3 -20, Fear 4 -30). The engine has no 40K Fear (X) test yet. abilities.py has only test_pass.fear and test_reroll.fear modifiers (4898) and no rating-based test. Checked carriers: Brass Scorpion (Tome of Blood 11981-11983) and Doom Blaster (12042-12044). Neither has a Fear trait: they carry Daemon Engine (7)/(8), which grants Fear immunity, not a rating. So 'one rank higher' reads as Fear (1), a +0 Willpower test. That reading is an assumption to record. Machines and daemons are not living and are unaffected."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Bestial": {
-  "sha256": "30a3482aa48c00894944b6253db51cbec82368f9a5b53471ef3b45b9ff6a5514",
-  "gap": "needs primitive: flee trigger on injury/fright, d100 WP test +0, failure = flees. No flee state; no 'hurt' shape in card_traits."
+  "sha256": "28af0907368e848189072459489ed275a53d4ac2d100e084855eb1757bbc2e51",
+  "kind": "card",
+  "card": {
+   "bestial": true
+  },
+  "params": [],
+  "omitted": [
+   "Survival Tests in its natural habitat (none in a fight)"
+  ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Blind": {
   "sha256": "ff11830fbb89fcd08e3392e699f6cf1cd3c4aa24f40efaa238a09145315979ad",
@@ -8427,8 +8434,14 @@
   "params": []
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Daemonic Presence": {
-  "sha256": "bbed51c4572f36c489224542e37d1c95322fd1eaed1ae1d94699cf7ff115db64",
-  "gap": "needs primitive: an enemy aura carried by the bearer: every enemy within R metres (feet(R), moving with the bearer, re-checked when the test is rolled) takes test.wp -P on d100 Willpower tests (pinning, pinning_escape, critical-row WP tests, Fear tests once built); R and P read from the creature's own footnote (BC: 5 m/-5, 10 m/-10, 20 m/-10 plus test.t -10 for the first Great Unclean One, 20 m/-20). No card_traits shape can modify the opponent."
+  "sha256": "310a57b59e69e8642082a4aea2a552f00ceaeb513d121b4d570280bbcb529732",
+  "kind": "card",
+  "card": {
+   "daemonic_presence": "$presence"
+  },
+  "params": [
+   "presence"
+  ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Dark Sight": {
   "sha256": "b9a431853b5f07732197c3b33a5ec5224d411a524893b89512edb43f1189c5b1",
@@ -8732,8 +8745,8 @@
   "gap": "no combat effect: it raises the Fellowship Bonus and adds Degrees of Success on Fellowship Tests, and no engine fight action or effect tests Fellowship (abilities.py 1071 only lists fel). If a Fellowship-based aura is built later, it should read this bonus."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Unnatural Perception": {
-  "sha256": "0bc4a92c9c21f588f040c6af83e2847b28b98d9dbd28b8dfd1244b0ff1089410",
-  "gap": "needs primitive: statblock.parse 'unnatural' must also read Perception ('+X'), so perb gives Combat Sense (translate.py 1960) the raised bonus. The rule is in BC core 21488-21497. Correction: the Tome of Blood Asphodel Kroot blocks cited (7687, 7765) print 'Unnatural Perception (+2)' but list no Combat Sense (Talents: Counter-Attack, Furious Assault, Lightning Reflexes...), so on those cards nothing changes. The fix matters only for a block that has both. Bonus Degrees on Perception tests have no fight reader."
+  "sha256": "11c61f841797223adf3caffb01306fe827efffb2e01717a5a5e824fec13ce105",
+  "gap": "already applied: statblock.parse reads Unnatural Perception with Strength, Toughness and Agility (x N in DH, RT and DW; + N in OW and BC), so card_talents' Perception Bonus, the only fight reader of it (Combat Sense), is raised."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Unnatural Senses": {
   "sha256": "6473402d2ad2a86e574350e27da4f8c525fcf4b83e77a6e9ef8d5149ce632190",
@@ -8800,8 +8813,15 @@
   "gap": "needs primitive: a card flag making Semi/Full Auto Burst and Heavy abilities Half Actions (drop full_round set at codex_wh40krp.py 526-528 / 361-364), no Brace needed."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Bestial": {
-  "sha256": "647c6342cd1a9d238fc8a76a17341d18a81f3bfb119f480eee5fedcf9e30f256",
-  "gap": "needs primitive: flee trigger on injury/fright, d100 WP test +0 (kind 'bestial'), failure = flees. No flee state; card_traits has no 'hurt' shape."
+  "sha256": "28af0907368e848189072459489ed275a53d4ac2d100e084855eb1757bbc2e51",
+  "kind": "card",
+  "card": {
+   "bestial": true
+  },
+  "params": [],
+  "omitted": [
+   "Survival Tests in its natural habitat (none in a fight)"
+  ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Blind": {
   "sha256": "05f1a4dfc737b814f2346e885dc5922d8492e5120fd17141ab55629f75122bde",
@@ -8869,8 +8889,14 @@
   "params": []
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Daemonic Presence": {
-  "sha256": "62c21f42b6471a5cbdc7dedf2751acc0045ec311f14b13a43d4521e091e38ab4",
-  "gap": "needs primitive: an aura on the bearer: every other creature within R metres (feet(R), moving with the bearer) takes test.wp -10 on d100 Willpower tests; R from the block (20 m or 25 m; Daemonhost radius = half its Willpower in metres, since the book gives the diameter). The Daemonhost phenomena table is a separate table-resolved rule. Initial rules can only modify the bearer."
+  "sha256": "310a57b59e69e8642082a4aea2a552f00ceaeb513d121b4d570280bbcb529732",
+  "kind": "card",
+  "card": {
+   "daemonic_presence": "$presence"
+  },
+  "params": [
+   "presence"
+  ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Dark Pact": {
   "sha256": "8c31f79b31a9ec5aa32606838d9a75f5c89c1ee5841d8945f31625a0eddd218c",
@@ -9188,8 +9214,8 @@
   "gap": "no combat effect: only the Intelligence Bonus changes. In the fight engine, the only reader of intb is COMBAT_FORMATION (translate.py 1963-1966), and that is wired only for OW and BC. For DH, Combat Formation is an allies-only gap (line 2079). unnatural_multipliers accepts only s and t (abilities.py 3095-3099), and no Intelligence test is rolled in a fight."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Unnatural Perception": {
-  "sha256": "d7c64f34535f1df7c13c25a1ea538105d55278526ab8d897c3ae2ce03ccfc4a4",
-  "gap": "needs primitive: statblock.parse 'unnatural' must also read Perception, taking xN, with a bare '(N)' read as xN in this line, so that the Combat Sense initiative (translate.py 1960, '={-min(0,agb-perb)}') uses the multiplied Perception Bonus. The rule is in DH core 41255-41262. That is the only fight effect: d100 Perception tests use the unchanged characteristic."
+  "sha256": "11c61f841797223adf3caffb01306fe827efffb2e01717a5a5e824fec13ce105",
+  "gap": "already applied: statblock.parse reads Unnatural Perception with Strength, Toughness and Agility (x N in DH, RT and DW; + N in OW and BC), so card_talents' Perception Bonus, the only fight reader of it (Combat Sense), is raised."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Unnatural Senses": {
   "sha256": "6473402d2ad2a86e574350e27da4f8c525fcf4b83e77a6e9ef8d5149ce632190",
@@ -9268,8 +9294,15 @@
   "gap": "needs primitive: a card flag dropping full_round from burst and Heavy abilities (Half Action, may move and fire, never the -30 unbraced penalty)."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Bestial": {
-  "sha256": "2529b47f2e4a7d0547cc330785ccc4e3490f22011b74446e109098949a478e5e",
-  "gap": "needs primitive: a flee trigger. When injured (time 'hurt') or frightened, a d100 Willpower test (+0, kind 'bestial'); on failure the creature flees (leaves the fight / retreats, no attacks). No flee/rout state exists (grep flee/morale in abilities.py and roster.py: only the voluntary 'withdraw' move mode, roster.py 1600-1719; frightened_source only blocks approach). card_traits has no non-initial shape. 'Unless starving or desperate' defaults to the test applying. Survival is out of combat. Verified DW core 13478-13486."
+  "sha256": "28af0907368e848189072459489ed275a53d4ac2d100e084855eb1757bbc2e51",
+  "kind": "card",
+  "card": {
+   "bestial": true
+  },
+  "params": [],
+  "omitted": [
+   "Survival Tests in its natural habitat (none in a fight)"
+  ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Bionic Locomotion": {
   "sha256": "bed9405481c021ac0bcff30012ecd9b4f92044d87054075158b8de428aac0d90",
@@ -9329,8 +9362,14 @@
   "params": []
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Daemonic Presence": {
-  "sha256": "fc5f386f10988b543d9c01de6bd69948d7463804326fe1e0d95a986b469dc98d",
-  "gap": "needs primitive: an enemy aura on the bearer: enemies (for the Lord of Change, all other characters) within R metres (feet(R), moving with it) take test.wp -P on d100 Willpower tests; DW values 25 m/-20 (Greater Daemons) and 10 m/-10 (Bloodletter, Pink Horror). The parser must read 'Daemonic Presence (TB 12)' (MotX 10494) as Daemonic (TB 12)."
+  "sha256": "310a57b59e69e8642082a4aea2a552f00ceaeb513d121b4d570280bbcb529732",
+  "kind": "card",
+  "card": {
+   "daemonic_presence": "$presence"
+  },
+  "params": [
+   "presence"
+  ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Dark Sight": {
   "sha256": "b9a431853b5f07732197c3b33a5ec5224d411a524893b89512edb43f1189c5b1",
@@ -9701,8 +9740,8 @@
   "gap": "no combat effect: Intelligence-based Skill Tests and Opposed Intelligence Tests (Tech-Use, Lore, Logic) are never rolled in a fight. The one intb reader, Combat Formation, is a gap for DW (translate.py 2080), so nothing reads the doubled bonus."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Unnatural Perception": {
-  "sha256": "92b135be3ac850dbcc315b9e0af96b7f2856de93a08ad44048cd9aeb09cccd13",
-  "gap": "needs primitive: statblock.parse reads 'unnatural' only for s, t and ag (codex_wh40krp_lib/statblock.py 332-333), so card_talents' bonus_of('per') (codex_wh40krp.py 685-692) returns the plain tens digit. Add ('per', 'Perception'). Also, statblock.unnatural (statblock.py 76-85) reads a bare '(2)' as '+2', but in the DW, DH and RT lines it means x2. The only fight reader of perb is COMBAT_SENSE '={-min(0,agb-perb)}' (translate.py 1960). Mark of the Xenos 1765-1773: the Kroot Shaper has Combat Sense together with Unnatural Perception (x2). The rule itself is in DW core 14028-14040. d100 Perception tests roll against the characteristic, which the trait does not change."
+  "sha256": "11c61f841797223adf3caffb01306fe827efffb2e01717a5a5e824fec13ce105",
+  "gap": "already applied: statblock.parse reads Unnatural Perception with Strength, Toughness and Agility (x N in DH, RT and DW; + N in OW and BC), so card_talents' Perception Bonus, the only fight reader of it (Combat Sense), is raised."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Unnatural Senses": {
   "sha256": "6473402d2ad2a86e574350e27da4f8c525fcf4b83e77a6e9ef8d5149ce632190",
@@ -9749,8 +9788,15 @@
   "gap": "needs primitive: a card flag dropping full_round from heavy and burst abilities. creature_card marks every burst full_round (526-528), and no shape can remove it."
  },
  "wh40krp_trait|Only War Core Rulebook|Bestial": {
-  "sha256": "b5fbf82f8d099ceba8e700cd7e1a77bbe9ba662fd3176c33f4cab49d2d80cd68",
-  "gap": "needs primitive: flee trigger on injury/fright, Challenging (+0) d100 WP test, failure = flees. No flee state; no 'hurt' shape in card_traits."
+  "sha256": "28af0907368e848189072459489ed275a53d4ac2d100e084855eb1757bbc2e51",
+  "kind": "card",
+  "card": {
+   "bestial": true
+  },
+  "params": [],
+  "omitted": [
+   "Survival Tests in its natural habitat (none in a fight)"
+  ]
  },
  "wh40krp_trait|Only War Core Rulebook|Brutal Charge": {
   "sha256": "b894785acd5b82d3d8934b0c069fe53d1cf0f087a1b5a00999e53068cc4e05bb",
@@ -9784,6 +9830,16 @@
    ]
   },
   "params": []
+ },
+ "wh40krp_trait|Only War Core Rulebook|Daemonic Presence": {
+  "sha256": "310a57b59e69e8642082a4aea2a552f00ceaeb513d121b4d570280bbcb529732",
+  "kind": "card",
+  "card": {
+   "daemonic_presence": "$presence"
+  },
+  "params": [
+   "presence"
+  ]
  },
  "wh40krp_trait|Only War Core Rulebook|Dark Sight": {
   "sha256": "b9a431853b5f07732197c3b33a5ec5224d411a524893b89512edb43f1189c5b1",
@@ -9980,8 +10036,8 @@
   "gap": "needs primitive: Only War Righteous Fury (OW core 28156-28172). On a natural 10 on any damage die (a 10 on a d5 counts), when the hit dealt damage past Armour and TB, roll 1d5 on the Critical Hit table for the damage type and location and apply its effects without adding Critical Damage. The effects do not stack. The engine has the tables (abilities.py 1103 critical_table, 5732 forty_k_critical), but nothing triggers this. The Fate half is ready as card {'fate': '$n'} (OW core 17474-17480), which gives d100 re-rolls only."
  },
  "wh40krp_trait|Only War Core Rulebook|Unnatural Perception": {
-  "sha256": "49ac0a29c605c9a2bba3c1af8cc02c2462ee42ef883a12bf5aedcfa476cb9e06",
-  "gap": "needs primitive: statblock.parse 'unnatural' must also read Perception in the '+X' form, which it already parses for S, T and Ag, so card_talents' perb = Per//10 + X for Combat Sense (translate.py 1960). The rule is in OW core 17394-17405. The bonus Degrees of Success (half X) do nothing in a fight: the only Per test kind, night_visual_perception (abilities.py 5659-5660), is pass/fail."
+  "sha256": "11c61f841797223adf3caffb01306fe827efffb2e01717a5a5e824fec13ce105",
+  "gap": "already applied: statblock.parse reads Unnatural Perception with Strength, Toughness and Agility (x N in DH, RT and DW; + N in OW and BC), so card_talents' Perception Bonus, the only fight reader of it (Combat Sense), is raised."
  },
  "wh40krp_trait|Only War Core Rulebook|Warp Instability": {
   "sha256": "98c54aef984009b5f4ecac04cb0a9e0656e443b49467a25801223addfc2f593b",
@@ -10043,8 +10099,15 @@
   "gap": "needs primitive: a card flag dropping full_round from burst and Heavy abilities (Half Action, may move and fire, no move-and-fire penalty, no Brace)."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Bestial": {
-  "sha256": "30a3482aa48c00894944b6253db51cbec82368f9a5b53471ef3b45b9ff6a5514",
-  "gap": "needs primitive: flee trigger on injury/fright, d100 WP test +0, failure = flees. No flee state; no 'hurt' shape in card_traits."
+  "sha256": "28af0907368e848189072459489ed275a53d4ac2d100e084855eb1757bbc2e51",
+  "kind": "card",
+  "card": {
+   "bestial": true
+  },
+  "params": [],
+  "omitted": [
+   "Survival Tests in its natural habitat (none in a fight)"
+  ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Blind": {
   "sha256": "e009fbd7d5a848b7a00e1aaf39b8a9d14721bde4b80c98c14f95f3eba955a7bc",
@@ -10100,8 +10163,14 @@
   "params": []
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Daemonic Presence": {
-  "sha256": "6530fe4a843a6f02764acbd7d8c44e65179939ba90b01afc49b3b6146501cc07",
-  "gap": "needs primitive: an aura on the bearer: every creature within 20 m (feet(20) = 65 ft, moving with the bearer) takes test.wp -10 on d100 Willpower tests; plus a card flag for the RT talents that grant immunity to Daemonic Presence (11828, 12052-12059). Initial rules can only modify the bearer."
+  "sha256": "310a57b59e69e8642082a4aea2a552f00ceaeb513d121b4d570280bbcb529732",
+  "kind": "card",
+  "card": {
+   "daemonic_presence": "$presence"
+  },
+  "params": [
+   "presence"
+  ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Dark Pact": {
   "sha256": "535ea42cca033a2b11949fd0b674db7b48ee1d15eb8151aac84dcdf97ffc44a5",
@@ -10422,8 +10491,8 @@
   "gap": "no combat effect: the engine rolls no Intelligence or Opposed Intelligence test in a fight. For RT, Combat Formation is an allies-only gap (translate.py 2079), so nothing on an RT card reads intb."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Unnatural Perception": {
-  "sha256": "9168a509e7d2405b5f6f617c596132a6c3788340310ad6e5f4f622d7b43a23eb",
-  "gap": "needs primitive: statblock.parse 'unnatural' (statblock.py 332-333) must also read Perception as xN, with a bare '(N)' meaning xN, so card_talents' perb gives Combat Sense its multiplied bonus. The rule is in RT core 39272-39289. The 1.4 errata adds the multiplier to Degrees of Success on Opposed Characteristic Tests, but no fight runs an opposed Perception test. d100 Perception tests use the unchanged characteristic."
+  "sha256": "11c61f841797223adf3caffb01306fe827efffb2e01717a5a5e824fec13ce105",
+  "gap": "already applied: statblock.parse reads Unnatural Perception with Strength, Toughness and Agility (x N in DH, RT and DW; + N in OW and BC), so card_talents' Perception Bonus, the only fight reader of it (Combat Sense), is raised."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Unnatural Senses": {
   "sha256": "6473402d2ad2a86e574350e27da4f8c525fcf4b83e77a6e9ef8d5149ce632190",
