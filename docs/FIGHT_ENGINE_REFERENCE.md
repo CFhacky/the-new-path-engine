@@ -138,6 +138,8 @@ Owner ruling 2026-12-19: a 40K creature fights on past 0 Wounds. Card key `criti
 
 40K Heavy weapons and Auto-Stabilised: a creature's Heavy weapon (`heavy` in its stat block) is fired braced, a full round in place, unless the creature is Auto-Stabilised. A Semi-Auto or Full Auto Burst is a full round in Dark Heresy, Rogue Trader and Deathwatch, and a half action in Only War and Black Crusade.
 
+40K Toxic: on Dark Heresy, Rogue Trader and Deathwatch, each natural-weapon profile carries `toxic` with `on_hit` (a test for every hit) and `soak: "tb"` (the failure lands as a 40K hit that ignores armour, not Toughness). On Only War and Black Crusade, card key `toxic_retaliation` `{modifier, value}`: every hit that deals the creature damage has the attacker test Toughness at the modifier or take the value as its own weapon's damage type, unsoaked.
+
 40K Crawler: card key `crawler: true`. Rough ground adds nothing to the creature's movement cost (`terrain.cost` `rough=False`) and does not obstruct its charge.
 
 40K Mob Rule: card key `mob_rule` `{kin, range_ft, bonus}` (`ork` or `gretchin`, 33 ft, +10). A Willpower Test of kind `fear`, `snap_out`, `pinning` or `pinning_escape` gains the bonus for every other present, non-hostile creature of the same kin within range (`abilities.Turn.mob_bonus`; event key `mob_rule`).

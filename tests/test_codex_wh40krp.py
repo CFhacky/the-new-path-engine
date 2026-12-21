@@ -1005,6 +1005,18 @@ class Fear(unittest.TestCase):
         self.assertTrue(main("redemption-servitor-40k")["Techxorcism Cannon and Plasma Cutters"])
         self.assertFalse(main("soul-grinder-40k")["Mawcannon spittle fire"])
 
+    def test_toxic_trait_by_line(self):
+        # Dark Heresy: a natural-weapon hit tests Toughness; 1d10 past armour, not TB.
+        claws = self.card("lictor-40k")["abilities"]["Ripping claws"]["effects"][0]
+        self.assertEqual(claws["toxic"], dict(per_point=0, scale=2, value="2d10", on_hit=True, soak="tb"))
+        log = run_fight(["--python", "lictor-40k", "vs", "space-marine-40k", "--seed", "1"])
+        self.assertIn("Space Marine tests T (toxic) 93 vs 55: fails\n"
+                      "Round 1, Lictor: Lictor → Space Marine: impact hit 10 to the body, Pen 0; armour 0, DR 8", log)
+        # Black Crusade Toxic (2): whoever damages it tests at -20.
+        self.assertEqual(self.card("shade-mauler-40k")["toxic_retaliation"], dict(modifier=-20, value="2d10"))
+        log = run_fight(["--python", "shade-mauler-40k", "vs", "space-marine-40k", "--seed", "1"])
+        self.assertIn("Round 1, Space Marine: Space Marine tests T (toxic) 85 vs 15: fails", log)
+
     def test_mob_rule_counts_the_mob(self):
         self.assertEqual(self.card("ork-boy-2-40k")["mob_rule"], dict(kin="ork", range_ft=33, bonus=10))
         self.assertEqual(self.card("gretchin-40k")["mob_rule"]["kin"], "gretchin")
