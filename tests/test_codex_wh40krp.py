@@ -937,7 +937,7 @@ class Fear(unittest.TestCase):
         self.assertEqual(self.card("plaguebearer-40k")["warp_instability"], {"dice": "1d5"})  # Black Crusade
         self.assertEqual(self.card("daemonette-2-40k")["warp_instability"], {"dice": "1"})
         self.assertNotIn("warp_instability", self.card("imperial-guardsman-40k"))
-        log = run_fight(["plaguebearer-40k", "grey-knight-space-marine-40k", "--seed", "6", "--gap", "90"])
+        log = run_fight(["--python", "plaguebearer-40k", "grey-knight-space-marine-40k", "--seed", "6", "--gap", "90"])
         self.assertIn("Plaguebearer tests WP (warp_instability)", log)
         self.assertIn("casts it back into the warp", log)
         self.assertIn("Winner: Grey Knight Space Marine", log)
