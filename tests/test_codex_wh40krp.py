@@ -1032,6 +1032,15 @@ class Fear(unittest.TestCase):
                           "--seed", "1", "--gap", "300"])
         self.assertIn("Round 1, Termagant: Termagant tests WP (fear): passes unrolled", fear)
 
+    def test_daemon_engine(self):
+        card = self.card("defiler-40k")
+        self.assertEqual(card["daemonic_toughness"]["bonus"], 6)
+        self.assertTrue(card["stuff_of_nightmares"])
+        self.assertTrue({"fear", "pinning", "stun", "poison"} <= set(card["effect_immunities"]))
+        self.assertIn("Daemon Engine (7): the printed Total TB holds 6 of it", self.card("decimator-40k")["omitted"])
+        log = run_fight(["--python", "defiler-40k", "vs", "bloodthirster-40k", "--seed", "1"])
+        self.assertIn("armour 0, DR 6; ignores 6 Daemonic toughness; 87 damage (Defiler 173 HP)", log)
+
     def test_power_through_pain(self):
         self.assertEqual(self.card("wych-2-40k")["power_through_pain"], dict(range_ft=13))   # PerB 4 m
         self.assertTrue(self.card("bloodletter-2-40k")["non_living"])                       # Daemonic

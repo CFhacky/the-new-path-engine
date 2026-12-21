@@ -8420,8 +8420,24 @@
   "params": []
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Daemon Engine": {
-  "sha256": "1c08118b904b0d3075d2fe182fc116d62d1951a253b3595950a670a89e8c96fa",
-  "gap": "needs primitive: . Tome of Blood 11778-11786: Daemon Engine (X) = From Beyond + The Stuff of Nightmares, plus +X TB negated by force, holy and direct-damage psychic powers (BC core has no entry). BC core 21051-21055 From Beyond: immune to Fear, Pinning, Insanity, mind-controlling powers. BC core 21417-21424 Stuff of Nightmares: immune to poison, disease, breathing, bleeding, stunning, AND ignores any critical result other than one that destroys it outright unless caused by a psychic power, force weapon or holy attack. The proposal missed bleeding immunity and the critical-ignore. Needed: one row that both sets card keys {'daemonic_toughness': {'bonus': '$n', 'source': ...}, 'effect_immunities': ['stun','poison','mind_affecting']} and adds initial mods test_pass.fear 1 / test_pass.pinning 1 until encounter (Fearless pattern, translate.py 138-148); shapes (a) and (b) are exclusive. Also: forty_k_critical must skip 'bleeding' (abilities.py 5892) and every non-lethal Critical Effect on this card unless the hit was psychic/force/holy; the critical-table 'stunned' path (abilities.py 5814-5818, apply_ffg_stun direct) must respect effect_immunities 'stun' (ffg_stun at 5690 does, the crit path does not). In practice Tome of Blood Table 3-8 Daemon Engine critical chart replaces the creature table (separate special rule). Printed Total TB already includes +X, so card DR already holds it. Not modelled: force and holy weapons negating X (only psychic hits bypass daemonic_toughness, abilities.py 4017). Out of scope: Insanity, Disease, breathing."
+  "sha256": "b3036ae378c932f5ac4add5dcc321652814c58c10c47fff5d98becf4937f0284",
+  "kind": "card",
+  "card": {
+   "stuff_of_nightmares": true,
+   "effect_immunities": [
+    "fear",
+    "pinning",
+    "mind_affecting",
+    "mind_control",
+    "poison",
+    "disease",
+    "stun"
+   ]
+  },
+  "params": [],
+  "omitted": [
+   "Insanity Points (none in a fight)"
+  ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Daemonic": {
   "sha256": "77391b991606b65083aaeafc69505bdcca0fa831084d34f442467b43ff2fb6c7",

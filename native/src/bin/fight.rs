@@ -1684,6 +1684,10 @@ fn critical_text(ids: &[String], e: &Value) -> Option<String> {
         }
         return Some(format!("{who} faces Fear {n}: {:+} on Willpower tests while it stands", -10 * n));
     }
+    if e.get("reroll_miss") == Some(&json!(true)) {
+        // abilities REROLL_MISSES.
+        return Some(format!("{who} re-rolls the miss: d20 {} -> {}", text(e, "old_d20"), text(e, "d20")));
+    }
     if has("pain_tokens") {
         // abilities POWER THROUGH PAIN.
         return Some(format!("{who} feeds on the pain: Pain Token {} of 8", text(e, "pain_tokens")));
