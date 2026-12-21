@@ -156,10 +156,13 @@ class StatBlock(unittest.TestCase):
         # Deathwatch Lightning Reflexes: one more Agility Bonus (Ag 30: 3).
         self.assertEqual(dw["abilities"]["Lightning Reflexes"]["effects"][0]["value"], 3)
         duel["talents"] = ["Two-Weapon Wielder (Ballistic)", "Lightning Reflexes"]
+        # Black Crusade: a Half Action, -20 each and, without Ambidextrous,
+        # -20 more on the secondary hand's attack.
         bc2, _ = c.creature_card(dict(entry, book="Black Crusade: Constructed", stats=duel))
-        pair = next(r for k, r in bc2["abilities"].items() if r.get("full_round"))
-        self.assertEqual(sorted(e["accuracy"] for e in pair["effects"]),
-                         sorted(x + idioms.test_modifier(-20) for x in single))
+        pair = next(r for k, r in bc2["abilities"].items() if len(r["effects"]) == 2 and " and " in k)
+        self.assertNotIn("full_round", pair)
+        self.assertEqual([e["accuracy"] for e in pair["effects"]],
+                         [single[0] + idioms.test_modifier(-20), single[1] + idioms.test_modifier(-40)])
         self.assertEqual(bc2["abilities"]["Lightning Reflexes"]["effects"][0]["stat"],
                          "initiative_roll_twice")
         # Black Crusade: half the Weapon Skill Bonus (3 // 2 = 1), x2.
@@ -1031,6 +1034,24 @@ class Fear(unittest.TestCase):
         fear = run_fight(["--python", "termagant-40k", "zoanthrope-40k", "vs", "bloodletter-2-40k",
                           "--seed", "1", "--gap", "300"])
         self.assertIn("Round 1, Termagant: Termagant tests WP (fear): passes unrolled", fear)
+
+    def test_multiple_arms_with_two_weapon_wielder(self):
+        def pairs(name):
+            return {k: (v.get("full_round"), [(e["accuracy"], len(e.get("offsets", [0]))) for e in v["effects"]])
+                    for k, v in self.card(name)["abilities"].items() if len(v["effects"]) > 1}
+        # Black Crusade: a Half Action; four Lightning Attacks (Ambidextrous: -10 each).
+        self.assertEqual(pairs("cackling-abomination-40k"),
+                         {"Spindle Claws with both hands and 2 more arms": (None, [(12, 3)] * 4)})
+        # No Ambidextrous: every attack after the first takes the secondary hand's -20 more.
+        self.assertEqual(pairs("haemodryad-40k")["Thorns and branches with both hands and 2 more arms"],
+                         (None, [(5, 3)] + [(1, 3)] * 3))
+        # Six arms: three more; no Two-Weapon Wielder, no extra attacks.
+        self.assertIn("Claws and Whip Coils and 3 more arms", pairs("canoptek-wraith-40k"))
+        self.assertEqual(pairs("keeper-of-secrets-40k"), {})
+        # A reaction (Furious Assault, Counter Attack) is never the second weapon.
+        self.assertFalse([k for k in pairs("defiler-40k") if "Furious Assault" in k])
+        log = run_fight(["--python", "cackling-abomination-40k", "vs", "space-marine-40k", "--seed", "1"])
+        self.assertIn("Cackling Abomination uses Spindle Claws with both hands and 2 more arms (main action)", log)
 
     def test_mechanicus_respirator_against_airborne_toxins(self):
         import fight
