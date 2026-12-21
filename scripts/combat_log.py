@@ -624,6 +624,7 @@ def line(trace, entry, bound=None):
         reroll = f" (re-rolled {e['first_roll']}, {e['reroll']})" if "first_roll" in e else ""
         aura = f" (Daemonic Presence {e['daemonic_presence']})" if "daemonic_presence" in e else ""
         aura += f" (Mob Rule {e['mob_rule']:+d})" if "mob_rule" in e else ""
+        aura += f" (gas protection {e['gas_protection']:+d})" if "gas_protection" in e else ""
         verdict = "succeeds" if e.get("result") == "success" else "fails"
         return f"{head} {e['roll']} vs {e['target_number']}{aura}{reroll}: {verdict}"
     if "save" in e and {"roll", "bonus", "dc"} <= e.keys():

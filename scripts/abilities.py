@@ -2242,11 +2242,12 @@ EXTRA_FLAGS = ("living", "per_multiplier", "drain")
 def validate_toxic(e):
     t = e["toxic"]
     require(isinstance(t, dict) and {"per_point", "scale", "value"} <= set(t)
-            <= {"per_point", "scale", "value", "on_hit", "soak"}
+            <= {"per_point", "scale", "value", "on_hit", "soak", "airborne"}
             and type(t["per_point"]) is int and -50 <= t["per_point"] <= 0
             and type(t["scale"]) is int and 1 <= t["scale"] <= 10
             and isinstance(t["value"], str) and DICE.fullmatch(t["value"]) is not None
-            and t.get("on_hit", True) is True and t.get("soak", "tb") == "tb",
+            and t.get("on_hit", True) is True and t.get("soak", "tb") == "tb"
+            and t.get("airborne", True) is True,
             "invalid toxic")
 
 
@@ -5840,7 +5841,12 @@ class Turn:
         elif not self.testable(j, "t"):
             event["result"] = "missing Toughness"
         else:
-            failed = not self.d100_roll(j, "t", "toxic", modifier, "tens", event)[0]
+            gas = self.mod(j, "test.gas") if spec.get("airborne") else 0
+            if gas:
+                # An airborne toxin (a Smoke weapon's): gas protection, such
+                # as the Mechanicus Implants respirator, counts.
+                event["gas_protection"] = gas
+            failed = not self.d100_roll(j, "t", "toxic", modifier + gas, "tens", event)[0]
         self.events.append(event)
         if failed and spec.get("soak") == "tb":
             self.effect(i, dict(op="energy", target="other", value=spec["value"], kind="impact",

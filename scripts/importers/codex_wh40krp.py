@@ -609,7 +609,10 @@ def creature_card(entry):
             effect["daemonic_bane"] = True
         if "toxic" in qualities:
             effect["toxic"] = dict(per_point=-5, scale=idioms.DAMAGE_SCALE,
-                                   value=idioms.damage(1, 10, 0)[0])
+                                   value=idioms.damage(1, 10, 0)[0],
+                                   # A Smoke weapon's toxin is airborne
+                                   # (gas protection counts).
+                                   **({"airborne": True} if "smoke" in qualities else {}))
         if ranged and (w.get("melta") or MELTA_NAME.search(w["name"])):
             effect["extra_dice"] = [dict(value=idioms.damage(1, 10, 0)[0],
                                          within=idioms.feet(w["range"] / 2))]

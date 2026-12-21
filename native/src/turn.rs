@@ -4153,8 +4153,9 @@ impl Turn {
             // abilities.validate_toxic (TOXIC).
             if let Some(t) = e.get("toxic") {
                 let ok = t.as_object().is_some_and(|t| {
-                    t.keys().all(|k| ["per_point", "scale", "value", "on_hit", "soak"].contains(&k.as_str()))
+                    t.keys().all(|k| ["per_point", "scale", "value", "on_hit", "soak", "airborne"].contains(&k.as_str()))
                         && t.get("on_hit").is_none_or(|v| v == &json!(true))
+                        && t.get("airborne").is_none_or(|v| v == &json!(true))
                         && t.get("soak").is_none_or(|v| v == &json!("tb"))
                         && t.get("per_point").and_then(Value::as_i64).is_some_and(|n| (-50..=0).contains(&n))
                         && t.get("scale").and_then(Value::as_i64).is_some_and(|n| (1..=10).contains(&n))
@@ -9994,7 +9995,12 @@ impl Turn {
         } else if !self.testable(j, "t") {
             event["result"] = json!("missing Toughness");
         } else {
-            failed = !self.d100_roll(j, "t", Some("toxic"), modifier, "tens", &mut event, "", 101)?.0;
+            // abilities.Turn.toxic: an airborne toxin counts gas protection.
+            let gas = if truthy(&spec["airborne"]) { self.mod_sum(j, "test.gas") } else { 0 };
+            if gas != 0 {
+                event["gas_protection"] = json!(gas);
+            }
+            failed = !self.d100_roll(j, "t", Some("toxic"), modifier + gas, "tens", &mut event, "", 101)?.0;
         }
         self.event(event);
         if failed && spec.get("soak") == Some(&json!("tb")) {

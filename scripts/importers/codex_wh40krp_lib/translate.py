@@ -2637,7 +2637,16 @@ POWER_THROUGH_PAIN = dict(kind="card", card={"power_through_pain": {"range_ft": 
 DAEMON_ENGINE = dict(kind="card", card={"stuff_of_nightmares": True, "effect_immunities": [
     "fear", "pinning", "mind_affecting", "mind_control", "poison", "disease", "stun"]}, params=[],
     omitted=["Insanity Points (none in a fight)"])
+# Mechanicus Implants (Deathwatch core 13781-13795; DH, RT and BC the same): of the
+# implants, only the respirator has a fight rule, +20 to Toughness Tests
+# against airborne toxins and gas weapons (abilities.Turn.toxic: an airborne
+# toxin, a Smoke weapon's Toxic quality, adds test.gas).
+MECHANICUS_IMPLANTS = dict(kind="test modifier", rule={"time": "initial", "effects": [
+    {"op": "mod", "stat": "test.gas", "value": 20, "until": "encounter",
+     "group": "mechanicus-implants.test.gas"}]}, params=[],
+    omitted=["the electoo inductors, cranial circuitry, autosanguine and other implants (no fight rule)"])
 TRANSLATIONS.update({
+    **{("wh40krp_trait", b, "Mechanicus Implants"): MECHANICUS_IMPLANTS for b in [DH, RT, DW, BC]},
     ("wh40krp_trait", BC, "Daemon Engine"): DAEMON_ENGINE,
     ("wh40krp_trait", RT, "Power Through Pain"): POWER_THROUGH_PAIN,
     ("wh40krp_trait", DW, "Synapse Creature"): SYNAPSE_CREATURE,
@@ -2809,14 +2818,6 @@ GAPS.update({
         "already applied: codex_wh40krp.py creature_card 517-522: Unreliable is never applied (there is no jam primitive), and the weapon is kept, so the trait's effect already holds (Koronus Bestiary 7053-7054). Exempt the holders if jams are added."),
     ("wh40krp_trait", BC, "Mark of Tzeentch"): (
         "needs primitive: psychic powers on 40K cards. Unnatural Willpower (+1) adds 1 to the Willpower Bonus and Psy Rating goes up by 1 (BC core 12862-12866; Gift version 44885-44898, which also makes the bearer a Bound psyker). Both only feed psychic powers, through the wpb and pr parameters of the psychic rows (translate.py 101-112). Cards carry none (codex_wh40krp.py 795), and abilities has no Willpower Bonus mod (CHARACTERISTIC_BONUSES = sb, tb). Bound-psyker Perils also needs the Psychic Phenomena/Perils primitive."),
-    ("wh40krp_trait", BC, "Mechanicus Implants"): (
-        "needs primitive: only the respirator has a fight rule (+20 to resist airborne toxins and gas weapons). No fight attack rolls a gas/airborne Toughness test: grep of abilities.py and the 40K importers finds no gas kind; exposure_gear.py routes inhaled_gas/airborne_contaminant serve scheduled exposure checks only; 'toxic' (abilities.py 5704-5719) is hit-delivered and the respirator does not cover it. Once a gas attack exists: initial {op: mod, stat: test.gas, value: 20, until: encounter} (test.<kind> validates via TEST_STATS)."),
-    ("wh40krp_trait", DH, "Mechanicus Implants"): (
-        "needs primitive: respirator +20 vs airborne toxins and gas weapons is the only fight rule; no gas Toughness test exists in the fight engine. Then initial test.gas +20 for the encounter."),
-    ("wh40krp_trait", DW, "Mechanicus Implants"): (
-        "needs primitive: respirator +20 vs airborne toxins and gas weapons; no gas Toughness test exists in the fight engine (only hit-delivered 'toxic'). Then initial test.gas +20 for the encounter."),
-    ("wh40krp_trait", RT, "Mechanicus Implants"): (
-        "needs primitive: respirator +20% vs airborne toxins and gas weapons; no fight attack rolls such a test today. Then initial test.gas +20 for the encounter."),
     ("wh40krp_trait", DW, "Might Makes Right"): (
         "no combat effect: Intimidate substitutes for Command Tests among Orks; the engine rolls no Command test in a fight."),
     ("wh40krp_trait", RT, "Might Makes Right"): (
