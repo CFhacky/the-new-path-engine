@@ -142,6 +142,8 @@ Owner ruling 2026-12-19: a 40K creature fights on past 0 Wounds. Card key `criti
 
 40K Hoverer: the trait's flight speed is an initial `flight` mod (as Flyer), and card key `hover_ceiling` (7 ft, 2 m) refuses any move, path point or `toward` goal above it (`roster.Turn.under_ceiling`); a hovering route never climbs over a taller obstacle (`terrain.route` `ceiling`).
 
+40K Synapse and Instinctive Behaviour: card keys `tyranid`, `synapse` `{range_ft}` (Willpower Bonus x 10 m) and `instinct` (`feed` or `lurk`). A Tyranid within range of another present, non-hostile synapse creature passes Fear and Pinning tests unrolled (`abilities.Turn.synapse`). At the start of its turn without Synapse (`instinct_upkeep`), Feed becomes Frenzied (group `instinct.feed`: melee accuracy +2 and WS +10, S, T, WP +10, ranged accuracy -4 and BS -20, Int -20, no Parry, `test_pass` Fear and Pinning, `stun_immune`) until Synapse returns; Lurk flees the fight. New modifier stats: `accuracy.melee`, `accuracy.ranged`, `stun_immune`.
+
 40K Crawler: card key `crawler: true`. Rough ground adds nothing to the creature's movement cost (`terrain.cost` `rough=False`) and does not obstruct its charge.
 
 40K Mob Rule: card key `mob_rule` `{kin, range_ft, bonus}` (`ork` or `gretchin`, 33 ft, +10). A Willpower Test of kind `fear`, `snap_out`, `pinning` or `pinning_escape` gains the bonus for every other present, non-hostile creature of the same kin within range (`abilities.Turn.mob_bonus`; event key `mob_rule`).

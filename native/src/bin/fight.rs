@@ -1684,6 +1684,16 @@ fn critical_text(ids: &[String], e: &Value) -> Option<String> {
         }
         return Some(format!("{who} faces Fear {n}: {:+} on Willpower tests while it stands", -10 * n));
     }
+    if has("instinct") {
+        // abilities INSTINCTIVE BEHAVIOUR.
+        if truthy(get("synapse")) {
+            return Some(format!("{who} is under Synapse control again"));
+        }
+        if truthy(get("flees")) {
+            return Some(format!("{who} flees for shelter (Instinctive Behaviour: Lurk)"));
+        }
+        return Some(format!("{who} is Frenzied (Instinctive Behaviour: Feed)"));
+    }
     if truthy(get("flees")) {
         return Some(format!("{who} flees the fight"));
     }

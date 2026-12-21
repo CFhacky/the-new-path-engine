@@ -1098,6 +1098,16 @@ def card_traits(card, entry):
                 left.append(f"{trait} ({row['gap'].split(':')[0]})")
             continue
         params = {}
+        if "instinct" in row.get("params", []):
+            # Instinctive Behaviour (Feed|Lurk|Stalk).
+            params["instinct"] = fold(choice or "")
+            if params["instinct"] not in ("feed", "lurk"):
+                left.append(f"{trait} (no Feed or Lurk)")
+                continue
+        if "synapse" in row.get("params", []):
+            # "the creature's Willpower Bonus x10 metres" (DW core 13961-13962).
+            wp = entry["stats"]["characteristics"].get("wp") or 0
+            params["synapse"] = idioms.feet(wp // 10 * 10)
         if "kin" in row.get("params", []):
             # Mob Rule: Gretchin count Gretchin, Orks count Orks.
             params["kin"] = "gretchin" if "gretchin" in fold(entry["name"]) else "ork"
@@ -2042,7 +2052,8 @@ def instantiate(value, params):
 SAMPLE = dict(pr=3, wp=40, ws=40, bs=40, sb=4, tb=4, wpb=4, wsb=4, bsb=4, accuracy=4,
               dice="2d10", bonus=6, max_range=100, kind="fear", skill="awareness", ag=40, agb=4,
               per=40, perb=4, t=40, s=40, fel=40, felb=4, intb=4, sense="sight", ag10=4,
-              n=4, presence=dict(range_ft=66, modifier=-10, tests=["wp"], enemies=False), kin="ork")
+              n=4, presence=dict(range_ft=66, modifier=-10, tests=["wp"], enemies=False), kin="ork",
+              instinct="feed", synapse=131)
 
 
 def _validate(rule, pools=()):

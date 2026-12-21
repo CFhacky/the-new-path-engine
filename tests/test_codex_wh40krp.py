@@ -1017,13 +1017,28 @@ class Fear(unittest.TestCase):
         log = run_fight(["--python", "shade-mauler-40k", "vs", "space-marine-40k", "--seed", "1"])
         self.assertIn("Round 1, Space Marine: Space Marine tests T (toxic) 85 vs 15: fails", log)
 
+    def test_synapse_and_instinctive_behaviour(self):
+        self.assertEqual(self.card("zoanthrope-40k")["synapse"], dict(range_ft=197))
+        self.assertEqual(self.card("ravener-40k")["instinct"], "feed")
+        self.assertEqual(self.card("termagant-40k")["instinct"], "lurk")
+        alone = run_fight(["--python", "ravener-40k", "vs", "space-marine-40k", "--seed", "1"])
+        self.assertIn("Round 1, Ravener: Ravener is Frenzied (Instinctive Behaviour: Feed)", alone)
+        led = run_fight(["--python", "ravener-40k", "zoanthrope-40k", "vs", "space-marine-40k", "--seed", "1"])
+        self.assertNotIn("Frenzied", led)
+        lurk = run_fight(["--python", "termagant-40k", "vs", "space-marine-40k", "--seed", "1"])
+        self.assertIn("Round 1, Termagant: Termagant flees for shelter (Instinctive Behaviour: Lurk)", lurk)
+        # Synapse: a Fearless Tyranid.
+        fear = run_fight(["--python", "termagant-40k", "zoanthrope-40k", "vs", "bloodletter-2-40k",
+                          "--seed", "1", "--gap", "300"])
+        self.assertIn("Round 1, Termagant: Termagant tests WP (fear): passes unrolled", fear)
+
     def test_mob_rule_counts_the_mob(self):
         self.assertEqual(self.card("ork-boy-2-40k")["mob_rule"], dict(kin="ork", range_ft=33, bonus=10))
         self.assertEqual(self.card("gretchin-40k")["mob_rule"]["kin"], "gretchin")
-        log = run_fight(["--python", "ork-boy-2-40k", "ork-boy-2-40k", "ork-boy-2-40k", "vs", "lictor-2-40k",
+        log = run_fight(["--python", "ork-boy-2-40k", "ork-boy-2-40k", "ork-boy-2-40k", "vs", "bloodletter-2-40k",
                          "--seed", "1", "--gap", "30"])
-        self.assertIn("Ork Boy 3 tests WP (fear) 38 vs 25 (Mob Rule +20): fails", log)
-        self.assertIn("Ork Boy 2 tests WP (fear) 80 vs 15 (Mob Rule +10): fails", log)
+        self.assertIn("Ork Boy 3 tests WP (fear) 38 vs 25 (Daemonic Presence -10) (Mob Rule +20): fails", log)
+        self.assertIn("Ork Boy tests WP (fear) 8 vs 25 (Daemonic Presence -10) (Mob Rule +20): succeeds", log)
 
     def test_shock_rows_follow_the_book(self):
         import abilities

@@ -2614,7 +2614,18 @@ CRAWLER = dict(kind="card", card={"crawler": True}, params=[])
 TOXIC_RETALIATION = dict(kind="card", card={"toxic_retaliation": {"modifier": "={0-10*n}",
                                                                    "value": "2d10"}},
                          params=["n"])
+# Synapse Creature (DW core 13954-13962): other Tyranids within its
+# Willpower Bonus x10 metres are Fearless and free of Instinctive Behaviour;
+# Instinctive Behaviour (DW core 13706-13741) without Synapse: Feed is
+# Fearless and Frenzied, Lurk flees (abilities SYNAPSE, INSTINCTIVE
+# BEHAVIOUR). Stalk (Stealth, attacks only by surprise) has no fight form.
+SYNAPSE_CREATURE = dict(kind="card", card={"synapse": {"range_ft": "$synapse"}, "tyranid": True},
+                        params=["synapse"])
+INSTINCTIVE_BEHAVIOUR = dict(kind="card", card={"instinct": "$instinct", "tyranid": True},
+                             params=["instinct"])
 TRANSLATIONS.update({
+    ("wh40krp_trait", DW, "Synapse Creature"): SYNAPSE_CREATURE,
+    ("wh40krp_trait", DW, "Instinctive Behaviour"): INSTINCTIVE_BEHAVIOUR,
     **{("wh40krp_trait", b, "Toxic"): TOXIC_RETALIATION for b in [OW, BC]},
     **{("wh40krp_trait", b, "Crawler"): CRAWLER for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Mob Rule"): MOB_RULE for b in [DH, RT, DW, OW]},
@@ -2770,8 +2781,6 @@ GAPS.update({
         "needs primitive: 40K Incorporeal on a card (card key \"incorporeal\": true). (1) A strike against it deals 0 damage unless the attacker is itself incorporeal or Daemonic/a warp creature (card daemonic_toughness or a From Beyond/Daemonic tag), the strike is a psychic power (energy kind \"psychic\" / psychic_bolt), or the profile is a force weapon. (2) Its own strikes deal 0 damage to a target without the key unless the ability is marked as able to affect the material world. Ruling needed: whether the Warp Weapon quality on these creatures' attacks (Sadu'sen, Warp Spectre, Revenant; Alley Reaper's shears have none) counts as the 'suitable special ability'. Omitted: +30 Concealment, silent movement, passing through walls, Gellar fields (no terrain or stealth in a duel). Source: DH core 40964-40982."),
     ("wh40krp_trait", DW, "Incorporeal"): (
         "needs primitive: 40K Incorporeal on a card (card key \"incorporeal\"). Strikes against it deal 0 damage unless they come from an incorporeal or Daemonic/warp attacker, a psychic power (kind \"psychic\") or a force-weapon profile. Its own strikes deal 0 damage to non-incorporeal targets unless the ability is marked material-affecting. Ruling needed: whether the Revenant's Warp Weapon touch (1d10+5 E, Warp Weapon) counts as a 'suitable special ability'. Omitted: concealment, silence, walls, Gellar Field. Source: DW core 13686-13705."),
-    ("wh40krp_trait", DW, "Instinctive Behaviour"): (
-        "needs primitive: a condition on whether an allied Synapse Creature is present, plus a parenthesised choice (Feed/Lurk/Stalk) passed as text. Shape (a) passes only numbers and characteristics. Source: DW core 13706-13741. Feed without synapse: Fearless (test_pass.fear) plus the Frenzied state, which is still a gap in DW Frenzy. Lurk: an AI flee-unless-cornered policy. Stalk: Stealth +10 has no fight effect, but attacking only when outnumbering the foe needs the same AI hook."),
     ("wh40krp_trait", OW, "Kroot Leap"): (
         "needs primitive: an on-Charge-hit trigger running a free 40K Knock-Down (Only War - Enemies of the Imperium.md 9398-9411; OW core 27727-27741): Opposed Strength d100 Test at +10 (combined with a Charge); attacker wins -> target Prone (needs a Stand Action); attacker wins by 2+ DoS -> may add 1d5-3+SB Damage (x2 scale, Armour+TB apply) and 1 Fatigue; target wins by 2+ DoS -> attacker Prone. The engine's only prone-from-attack is the d20 trip op, and card_traits has no on-charge-hit shape; same gap already recorded for the DW line (translate.py 2181). Omitted: jumping intervening obstacles (open ground)."),
     ("wh40krp_trait", DW, "Kroot Physiology"): (
@@ -2898,8 +2907,6 @@ GAPS.update({
         "needs primitive: half damage from physical profile strikes. Dark Heresy - Core Rulebook.pdf.md 47324-47328 (Shale Crows: 'Swarm (Flock) Creature' defined on the stat block; the core has no general Swarm trait): weapons without Blast, Spray or Scatter deal only half the rolled Damage; it cannot be grappled, knocked down or pinned. No profile flags exist, and card half_damage covers energy kinds only (abilities.py 3697-3699). Pinning immunity alone is expressible (test_pass.pinning). DH leaves Flame out of the exception list."),
     ("wh40krp_trait", RT, "Swarm Creature"): (
         "needs primitive: half damage from physical profile strikes unless the attacking profile is Blast, Flame or Scatter. Not in the RT core. Rogue Trader - The Koronus Bestiary.md 14686-14696 (Swarm Creature footnote). Card half_damage covers energy kinds only (abilities.py 3697-3699). It cannot be Knocked Down, Grappled or Pinned (Pinning: test_pass.pinning, expressible). The variable Penetration of its own attacks has no die and needs a ruling. Omitted: pouring, no Jump. The Size Wounds (14675-14686) are already in the printed Wounds."),
-    ("wh40krp_trait", DW, "Synapse Creature"): (
-        "needs primitive: effects on allies (the translator's ALLIES constant, translate.py 1107). Deathwatch core 13954-13963: grants Fearless to all OTHER Tyranids in the encounter and suppresses their Instinctive Behaviour; range WPB x 10 m if needed. Nothing applies to the synapse creature itself, so one-on-one it does nothing; in a few-on-few fight each allied Tyranid within WPB x 10 m (x3.28 ft, rounded to 5) would get the existing Fearless row effects (test_pass.fear and test_pass.pinning, until encounter) and lose its Instinctive Behaviour. Correct as proposed."),
     ("wh40krp_trait", BC, "Touched by the Fates"): (
         "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."),
     ("wh40krp_trait", DH, "Touched by the Fates"): (
