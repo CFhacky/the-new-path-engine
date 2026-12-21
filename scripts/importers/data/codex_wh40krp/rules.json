@@ -8740,8 +8740,17 @@
   ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Warp Instability": {
-  "sha256": "50545cfd1d50e08731102c539e049d8ec682989581c15938e1004b3a57405b1d",
-  "gap": "needs primitive: warp-instability tracker; WP test, failure deals (1d5 + DoF) x2 HP ignoring DR, banished at the Wounds line. Verified BC 21505-21515."
+  "sha256": "afc2c5ba6c31f79128d61bd1e1fe9f8bb19d31397ac2d659abc55a96b4d62f77",
+  "kind": "card",
+  "card": {
+   "warp_instability": {
+    "dice": "1d5"
+   }
+  },
+  "params": [],
+  "omitted": [
+   "Insanity Points dealt (none in a fight)"
+  ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Warp Shroud": {
   "sha256": "836ca137357b56ddd12f9337b89150c1b9e94adb91b4edd2406b1e8100e83259",
@@ -9184,8 +9193,17 @@
   "gap": "no combat effect: . Re-read DH core 41256-41302: Dark Heresy's Unnatural Characteristic only doubles the bonus (x3, x4 per extra selection) and does not modify movement. It has NO opposed-test Degrees-of-Success rule; that rule is Deathwatch core 14062-14082, so the proposed primitive is borrowed from the wrong line. Ascension 14307-14313 is only a GM warning about psykers. In a fight, Willpower Bonus is read only as the caster's wpb in power rows (translate.py 990 power_roll and others; abilities.py reads wpb nowhere for a target), and creature cards cast no powers. Fear and Pinning are Willpower characteristic tests, which the bonus does not change."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Warp Instability": {
-  "sha256": "a26fa6ae8d14af5e6bac5dd3b2589292fad86781a5cc36747551756a9257b44f",
-  "gap": "needs primitive: warp-instability tracker; WP test, (1 + DoF) x2 HP, banished at the Wounds line. Verified DH 41337-41346."
+  "sha256": "98c54aef984009b5f4ecac04cb0a9e0656e443b49467a25801223addfc2f593b",
+  "kind": "card",
+  "card": {
+   "warp_instability": {
+    "dice": "1"
+   }
+  },
+  "params": [],
+  "omitted": [
+   "Insanity Points dealt (none in a fight)"
+  ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Warp Weapon": {
   "sha256": "d9e9d5d708c0ba54a43297d0663238c835f82c32d1b93af299f6743ce9641318",
@@ -9677,8 +9695,17 @@
   "gap": "needs primitive: DW core 14062-14082 confirmed: on a success in an opposed characteristic test, add the multiplier to Degrees of Success; on a tie the side without the trait loses. An opposed Willpower test does reach a fight: psychic power rows test wp opposed by the target's wp (e.g. translate.py 1058-1059 Chaos Mind), so a PC psyker casting on the creature triggers it. Needed: unnatural_multipliers to accept 'wp' (abilities.py 3097 limits it to s, t), statblock.unnatural to read Willpower (statblock.py 332-333 parses only s, t, ag), and the opposed branch of the d100 test (abilities.py 6070-6082) to add N to the holder's degrees on success and give it ties instead of the higher-Bonus tie-break. Out of scope: skill-difficulty step (no WP skill test in a fight). Not reachable: +N Psy Rating (creature cards cast no powers)."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Warp Instability": {
-  "sha256": "2e3bc70c629e35b38749387008d966abd63c757d458349007b18c5627d3429e6",
-  "gap": "needs primitive: warp-instability tracker. After being damaged, if the creature deals no damage by the end of its next turn, d100 WP test (+0); failure deals (1 + DoF) x2 HP; at or past Wounds (the critical_damage line) it is banished as slain. No 'dealt damage since' tracking and no non-initial card_traits shape. Insanity never arises. Verified DW 14094-14103."
+  "sha256": "98c54aef984009b5f4ecac04cb0a9e0656e443b49467a25801223addfc2f593b",
+  "kind": "card",
+  "card": {
+   "warp_instability": {
+    "dice": "1"
+   }
+  },
+  "params": [],
+  "omitted": [
+   "Insanity Points dealt (none in a fight)"
+  ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Warp Weapon": {
   "sha256": "3be49d36808ac30da9606aa707cf176bb6232e90a1bb7364f2fc5d07ecf7a4c3",
@@ -9911,6 +9938,19 @@
  "wh40krp_trait|Only War Core Rulebook|Unnatural Perception": {
   "sha256": "49ac0a29c605c9a2bba3c1af8cc02c2462ee42ef883a12bf5aedcfa476cb9e06",
   "gap": "needs primitive: statblock.parse 'unnatural' must also read Perception in the '+X' form, which it already parses for S, T and Ag, so card_talents' perb = Per//10 + X for Combat Sense (translate.py 1960). The rule is in OW core 17394-17405. The bonus Degrees of Success (half X) do nothing in a fight: the only Per test kind, night_visual_perception (abilities.py 5659-5660), is pass/fail."
+ },
+ "wh40krp_trait|Only War Core Rulebook|Warp Instability": {
+  "sha256": "98c54aef984009b5f4ecac04cb0a9e0656e443b49467a25801223addfc2f593b",
+  "kind": "card",
+  "card": {
+   "warp_instability": {
+    "dice": "1"
+   }
+  },
+  "params": [],
+  "omitted": [
+   "Insanity Points dealt (none in a fight)"
+  ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Altered Physique": {
   "sha256": "bb1693f1dd18d499fe5976ba20ada56f87973da5f0bad871fcc6fa7a2786483e",
@@ -10350,8 +10390,17 @@
   "gap": "already applied: RT core 39294-39297 confirmed (double AB for movement, after size and other traits). Printed Movement already includes it; creature_card converts Movement to speed (codex_wh40krp.py 582)."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Warp Instability": {
-  "sha256": "af3db47723334e4995c6be87be58cf718a3141480ad887d977d755b7c58c19af",
-  "gap": "needs primitive: warp-instability tracker; WP test, (1 + DoF) x2 HP, banished at the Wounds line."
+  "sha256": "98c54aef984009b5f4ecac04cb0a9e0656e443b49467a25801223addfc2f593b",
+  "kind": "card",
+  "card": {
+   "warp_instability": {
+    "dice": "1"
+   }
+  },
+  "params": [],
+  "omitted": [
+   "Insanity Points dealt (none in a fight)"
+  ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Warp Weapon": {
   "sha256": "30d392629f1a84d52f76fa9d14ed8222920db362430ff8c55beccbe5c3129d6b",

@@ -933,6 +933,15 @@ class Fear(unittest.TestCase):
         log = run_fight(["--python", "genestealer-40k", "owlbear", "--seed", "1", "--gap", "60"])
         self.assertIn("takes the WP (fear) test as its will save", log)
 
+    def test_warp_instability_banishes_a_daemon_that_cannot_strike_back(self):
+        self.assertEqual(self.card("plaguebearer-40k")["warp_instability"], {"dice": "1d5"})  # Black Crusade
+        self.assertEqual(self.card("daemonette-2-40k")["warp_instability"], {"dice": "1"})
+        self.assertNotIn("warp_instability", self.card("imperial-guardsman-40k"))
+        log = run_fight(["plaguebearer-40k", "grey-knight-space-marine-40k", "--seed", "6", "--gap", "90"])
+        self.assertIn("Plaguebearer tests WP (warp_instability)", log)
+        self.assertIn("casts it back into the warp", log)
+        self.assertIn("Winner: Grey Knight Space Marine", log)
+
     def test_shock_rows_follow_the_book(self):
         import abilities
         rows = {r["min"]: r for r in abilities.shock_table()}

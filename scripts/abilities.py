@@ -3112,6 +3112,9 @@ def validate(report):
                     and spec["hp_per_level"] >= 1
                     and type(c.get("hp")) is int and c["hp"] > spec["levels"] * spec["hp_per_level"],
                     "critical_damage needs levels 10, hp_per_level, and HP above the critical line")
+        if "warp_instability" in c:
+            require(c["warp_instability"] in ({"dice": "1"}, {"dice": "1d5"}),
+                    "warp_instability is {dice: 1 or 1d5}")
         if "fear" in c:
             # 40K Fear (n): Fear Test Difficulties 1-4 (DEATHWATCH core Table 9-6).
             # Table 9-6 stops at 4; a printed Fear 5 (the Hierophant's
@@ -3931,6 +3934,8 @@ class Turn:
         # TEMP_HP: the points each unit's temporary hit points absorbed this
         # step, for the measures of damage dealt that compare hit points.
         self.soaked = [0] * len(self.u)
+        # WARP_INSTABILITY: hit points at the start of this step.
+        self.hp_start = [d.hp for d in self.d]
         self.depth = 0
         self.swift = False
         self.lock = False
@@ -6032,6 +6037,50 @@ class Turn:
         finally:
             self.pair = prior
 
+    def warp_upkeep(self, i):
+        """WARP_INSTABILITY (DW core 14094-14103; DH, RT, OW and BC the same
+        trait): a creature that takes Damage and deals none to another
+        creature by the end of its next Turn makes a Willpower Test; failed,
+        it takes 1 Damage (1d5 in Black Crusade) plus 1 a Degree of Failure,
+        past armour and Toughness, at the card's damage scale, and is cast
+        back into the warp when that reaches its Wounds (the critical_damage
+        line). Taken at the end of each step: whoever lost hit points in it
+        took Damage; any other creature's loss in i's step is Damage i
+        dealt. The Test's own Damage is not counted again."""
+        lost = [k for k in range(len(self.d)) if self.d[k].hp < self.hp_start[k]]
+        u = self.u[i]
+        if "warp_pending" in u and any(k != i for k in lost):
+            del u["warp_pending"]
+        spec = self.c[i].get("warp_instability")
+        if spec and u.get("warp_pending", u["turns"]) < u["turns"]:
+            del u["warp_pending"]
+            if self.present(i) and not self.done():
+                self.warp_test(i, spec)
+        for k in lost:
+            if self.c[k].get("warp_instability") and "warp_pending" not in self.u[k] and self.present(k):
+                self.u[k]["warp_pending"] = self.u[k]["turns"]
+
+    def warp_test(self, i, spec):
+        event = dict(actor=i, tester=i, test="wp", kind="warp_instability", modifier=0)
+        if not self.testable(i, "wp"):
+            event["result"] = "missing wp"
+            self.events.append(event)
+            return
+        passed, degrees, _, _ = self.d100_roll(i, "wp", "warp_instability", 0, "tens", event)
+        self.events.append(event)
+        if passed:
+            return
+        wounds = self.critical_roll(spec["dice"]) + degrees
+        hp = wounds * self.c[i].get("damage_scale", 1)
+        crit = self.c[i].get("critical_damage")
+        line = crit["levels"] * crit["hp_per_level"] if crit else 0
+        if hp >= self.d[i].hp - line:
+            self.d[i].hp = 0
+            self.events.append(dict(actor=i, warp_banished=wounds))
+        else:
+            self.d[i].hp -= hp
+            self.events.append(dict(actor=i, warp_damage=wounds, damage=hp, hp=self.d[i].hp))
+
     def snap_out(self, j):
         """Snap Out of It (DEATHWATCH core p. 278): at the start of its Turn,
         before it is known whether it can act, a shocked creature takes a
@@ -7545,6 +7594,7 @@ class Turn:
             self.expire(i, "end")
             self.pin_escape(i)
             actor.end_own_turn()
+            self.warp_upkeep(i)
         for d, u in zip(self.d, self.u):
             u["native"] = asdict(d)
         self.s["index"] += 1

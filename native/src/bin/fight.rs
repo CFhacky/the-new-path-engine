@@ -1683,6 +1683,20 @@ fn critical_text(ids: &[String], e: &Value) -> Option<String> {
         }
         return Some(format!("{who} faces Fear {n}: {:+} on Willpower tests while it stands", -10 * n));
     }
+    if has("warp_banished") {
+        return Some(format!(
+            "{who} fails to hold its form: {} Damage casts it back into the warp",
+            text(e, "warp_banished")
+        ));
+    }
+    if has("warp_damage") {
+        return Some(format!(
+            "{who} loses its hold on reality: {} Damage, {} HP ({who} {} HP)",
+            text(e, "warp_damage"),
+            text(e, "damage"),
+            text(e, "hp")
+        ));
+    }
     if has("fear_death") {
         return Some(format!("{who}'s heart stops: it dies of fright"));
     }
