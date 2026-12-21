@@ -357,6 +357,8 @@ MODS = {
     # 40K Shock Table 131-140: attacks the nearest creature of either side.
     "wild_attack",
     "blind_fighting",
+    # 40K Blind: no ranged attacks, -30 Weapon Skill and Parry (BLIND_PENALTY).
+    "blinded",
     "catfall",
     "natural_healing_rate",
     "gurps_regeneration_interval",
@@ -1109,6 +1111,18 @@ CRITICAL_DAMAGE_SCALE = 2
 
 def test_modifier_d20(percent):
     return int(percent) * 2 // 10
+
+
+# BLIND_PENALTY: Blind is -30 to Weapon Skill Tests, Parry included (DH core
+# 40931-40935, RT core 38888-38892, DW core 13486-13490); Blind Fighting
+# makes it -15 (BC core 20829-20831). On the 3d6 Parry, -10 is -1, so -30
+# is -3 and -15 the nearer whole step, -1.
+def blind_penalty(training):
+    return -15 if training >= 1 else -30
+
+
+def blind_parry(training):
+    return 1 if training >= 1 else 3
 
 
 @functools.lru_cache(maxsize=1)
@@ -6742,8 +6756,9 @@ class Turn:
             # PINNED: -20 to Ballistic Skill Tests (DEATHWATCH core p. 248).
             e = dict(e, accuracy=e["accuracy"] + PINNED_ACCURACY)
         if not e.get("ranged") and self.mod(i, "blinded") > 0:
-            # Blind: -30 to Weapon Skill Tests (DEATHWATCH core p. 260).
-            e = dict(e, accuracy=e["accuracy"] + test_modifier_d20(-30))
+            # Blind: -30 to Weapon Skill Tests (DEATHWATCH core p. 260);
+            # Blind Fighting halves it (BLIND_PENALTY).
+            e = dict(e, accuracy=e["accuracy"] + test_modifier_d20(blind_penalty(self.mod(i, "blind_fighting"))))
         if (self.mod(i, "arm_useless") > 0 and e.get("requires_limb") == "Arm/Weapon Hand"
                 and self.c[i].get("blood_for_the_blood_god") != "damage"):
             # A lost or useless weapon arm: the other hand, -20 Weapon Skill
@@ -7010,6 +7025,12 @@ class Turn:
                 if e.get("ranged") or (form.get("unbalanced") and u.get("committed")):
                     primary = None
                 spare = None if (e.get("ranged") or no_parry) else form.get("spare_defense") or None
+                if self.mod(j, "blinded") > 0:
+                    # Parry is a Weapon Skill Test: Blind's -30 (BLIND_PENALTY)
+                    # on the 3d6 defense, -1 per 10.
+                    cut = blind_parry(self.mod(j, "blind_fighting"))
+                    primary = None if primary is None else primary - cut
+                    spare = None if spare is None else spare - cut
                 prior = u["parries"]
                 repeat = form.get("repeat", c.get("repeat", 0))
                 if base is None:

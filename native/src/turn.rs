@@ -12662,7 +12662,9 @@ impl Turn {
         let blind_e;
         let e = if !truthy(&e["ranged"]) && self.mod_sum(i, "blinded") > 0 {
             let mut x = e.clone();
-            x["accuracy"] = json!(x["accuracy"].as_i64().unwrap_or(0) + test_modifier_d20(-30));
+            // abilities BLIND_PENALTY: Blind Fighting makes it -15.
+            let penalty = if self.mod_sum(i, "blind_fighting") >= 1 { -15 } else { -30 };
+            x["accuracy"] = json!(x["accuracy"].as_i64().unwrap_or(0) + test_modifier_d20(penalty));
             blind_e = x;
             &blind_e
         } else {
@@ -13288,11 +13290,17 @@ impl Turn {
                     if ranged || (unbalanced && self.s["units"][j]["committed"] == json!(true)) {
                         primary = None;
                     }
-                    let spare = if ranged || no_parry {
+                    let mut spare = if ranged || no_parry {
                         None
                     } else {
                         form.get("spare_defense").and_then(Value::as_i64).filter(|v| *v != 0)
                     };
+                    if self.mod_sum(j, "blinded") > 0 {
+                        // abilities BLIND_PENALTY: Parry is a Weapon Skill Test.
+                        let cut = if self.mod_sum(j, "blind_fighting") >= 1 { 1 } else { 3 };
+                        primary = primary.map(|p| p - cut);
+                        spare = spare.map(|p| p - cut);
+                    }
                     let prior = self.s["units"][j]["parries"].as_i64().unwrap_or(0);
                     let card_repeat = card.get("repeat").and_then(Value::as_i64).unwrap_or(0);
                     let repeat = form.get("repeat").and_then(Value::as_i64).unwrap_or(card_repeat);

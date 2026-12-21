@@ -2664,9 +2664,16 @@ MECHANICUS_IMPLANTS = dict(kind="test modifier", rule={"time": "initial", "effec
 # apply", so also critical knock-downs, WS halving and the WS half of a WS/BS
 # penalty, and a useless arm's -20 (abilities BLOOD FOR THE BLOOD GOD).
 # Stunning, Fatigue, lost limbs and death still apply.
+# Blind (DH core 40931-40935, RT core 38888-38892, DW core 13486-13490, OW
+# core 16927-16936, BC core 20783-20785, 20821-20831): automatically fails Ballistic Skill Tests
+# (no ranged attacks) and takes -30 on Weapon Skill Tests, Parry included;
+# Blind Fighting makes that -15 (abilities BLIND_PENALTY).
+BLIND = _mods("blind", ["blinded"], 1, "condition",
+              omitted=["the vision-based tests outside the fight (Awareness, Search)"])
 BLOOD_GOD_GORE = dict(kind="card", card={"blood_for_the_blood_god": "gore"}, params=[])
 BLOOD_GOD_DAMAGE = dict(kind="card", card={"blood_for_the_blood_god": "damage"}, params=[])
 TRANSLATIONS.update({
+    **{("wh40krp_trait", b, "Blind"): BLIND for b in [DH, RT, DW, OW, BC]},
     ("wh40krp_trait", BC, "Blood for the Blood God"): BLOOD_GOD_GORE,
     ("wh40krp_trait", DH, "Blood for the Blood God"): BLOOD_GOD_GORE,
     ("wh40krp_trait", RT, "Blood for the Blood God"): BLOOD_GOD_DAMAGE,
@@ -2746,14 +2753,6 @@ GAPS.update({
         "needs primitive: (1) Sprint (already a GAP for DW in translate.py 2320 and _talent line 901: +Agility Bonus metres on a Full Move, a doubled Run for one Round, 1 Fatigue on two consecutive Turns); (2) a per-location Toughness Bonus (+2 TB on the leg hit locations, after Unnatural Toughness; DW core 18748-18750) - the card has per-location armour (abilities.py 1402-1407) but TB is one global figure, and adding 2 to leg AP would let Penetration cut it. Only Exceptional (Good/Superior Quality on the stat block) grants Sprint; Common restores movement only, so the step needs the quality from the Implants line. Omitted (never arises in a fight): +20 to jump/leap Tests. Checked DW core 18738-18759, 18884-18890; stat blocks DW core 38719, Jericho Reach 22363."),
     ("wh40krp_trait", DW, "Bionic Respiratory System"): (
         "needs primitive: a d100 test kind for Toughness Tests against airborne toxins and gas weapons (e.g. test.airborne, +20 at all qualities); the engine's only such test is kind 'toxic' (abilities.py 5704-5719), which every Toxic weapon including blades and needles forces, so test.toxic +20 would over-apply; the engine has no gas/smoke weapon at all (grep gas/airborne/smoke/inhal: no hits). Also per-location TB on Body (general +2 from robust cybernetics, DW core 18748; but Bionic Heart, an internal organ, gives only +1, 18866-18872, so an internal lung's figure is ambiguous) - no per-location TB in the engine. Omitted: life support when armour is breached, scan-proofing. Checked DW core 18891-18901; stat blocks 38720, Jericho Reach 22364."),
-    ("wh40krp_trait", BC, "Blind"): (
-        "needs primitive: BC core 20783-20785 + 20821-20827 confirmed: auto-fails sight tests and all BS tests, -30 WS and most vision tests, no substitute senses, Blind Fighting reduces WS penalty to -15. 'blinded' is not in MODS (abilities.py 349-420; only critical_mod writes it at 5862-5864), so an initial {op: mod, stat: blinded, value: 1, until: encounter} does not validate. Its existing effects match: no ranged attacks (abilities.py 4364-4368) and -30 melee accuracy (6217-6219). Still needed: -30 on the holder's Parry (WS test) = defense -3, and with a 'blind_fighting' modifier (already in MODS, abilities.py 352, used today only for concealment at 6677) the melee and Parry penalty becomes -15 (accuracy -3, defense -1.5 rounded). Arguable extra: Dodge as a vision-aided test is not covered by the proposal."),
-    ("wh40krp_trait", DH, "Blind"): (
-        "needs primitive: DH core 40931-40935 confirmed. Register 'blinded' in MODS so a trait rule can grant it for the encounter; the engine already applies no ranged attacks and -30 melee (abilities.py 4364, 6217). Also apply -30 to the holder's Parry: defense -3."),
-    ("wh40krp_trait", DW, "Blind"): (
-        "needs primitive: DW core 13486-13490 confirmed (header lost in OCR). Register 'blinded' in MODS; existing effects match (abilities.py 4364, 6217); add -30 to Parry (defense -3)."),
-    ("wh40krp_trait", RT, "Blind"): (
-        "needs primitive: RT core 38888-38892 confirmed. Register 'blinded' in MODS for an encounter-long grant; existing no-ranged and -30 melee already match; add -30 to Parry (defense -3)."),
     ("wh40krp_trait", BC, "Burrower"): (
         "no combat effect: BC core 20835-20845 confirmed: movement through soil/rock/sand at speed X, tunnel usable by one size smaller, 50% collapse per round. No attack, defence or damage; no 'burrow' anywhere in abilities.py, roster.py, terrain.py or FIGHT_ENGINE_REFERENCE.md, and the fight has no diggable ground."),
     ("wh40krp_trait", DH, "Burrower"): (

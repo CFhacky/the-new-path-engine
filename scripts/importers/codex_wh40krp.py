@@ -1123,6 +1123,13 @@ def card_traits(card, entry):
             # Kaptin prints both Size (Hulking) and Enormous: one Size.
             continue
         name = TRAIT_ALIAS.get(key, name)
+        if key == "blind" and (re.search(r"negated", choice, re.I) or re.search(
+                r"no penalties for being blind", " ".join(entry["stats"].get("traits") or []), re.I)):
+            # Voltrasse "Blind (penalty negated by Unnatural Senses)" (Edge of
+            # the Abyss); the Beast of Solomon "suffers no penalties for being
+            # blind" (Disciples of the Dark Gods): its own rule cancels it.
+            card["omitted"].append(f"{trait}: its own rule cancels the Blind penalties")
+            continue
         if name == "Size" and any(k.startswith("Size") for k in card["abilities"]):
             # The Deathwatch Lictor prints Size (Hulking) and Size (Enormous)
             # (Mark of the Xenos p. 42): the first one printed stands.

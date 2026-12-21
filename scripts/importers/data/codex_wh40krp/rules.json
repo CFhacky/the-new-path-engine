@@ -8422,8 +8422,24 @@
   ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Blind": {
-  "sha256": "ff11830fbb89fcd08e3392e699f6cf1cd3c4aa24f40efaa238a09145315979ad",
-  "gap": "needs primitive: BC core 20783-20785 + 20821-20827 confirmed: auto-fails sight tests and all BS tests, -30 WS and most vision tests, no substitute senses, Blind Fighting reduces WS penalty to -15. 'blinded' is not in MODS (abilities.py 349-420; only critical_mod writes it at 5862-5864), so an initial {op: mod, stat: blinded, value: 1, until: encounter} does not validate. Its existing effects match: no ranged attacks (abilities.py 4364-4368) and -30 melee accuracy (6217-6219). Still needed: -30 on the holder's Parry (WS test) = defense -3, and with a 'blind_fighting' modifier (already in MODS, abilities.py 352, used today only for concealment at 6677) the melee and Parry penalty becomes -15 (accuracy -3, defense -1.5 rounded). Arguable extra: Dodge as a vision-aided test is not covered by the proposal."
+  "sha256": "8a62804ba4272c7c6916b7c735ea6d253014baa0eafac67e4459084c8e1dbb60",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "blinded",
+     "value": 1,
+     "until": "encounter",
+     "group": "blind.blinded"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "condition",
+  "omitted": [
+   "the vision-based tests outside the fight (Awareness, Search)"
+  ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Blood for the Blood God": {
   "sha256": "12cd9347f34b232ceb696fb8699b90491fbe6689f4add267bcdc5a589b1c4510",
@@ -8929,8 +8945,24 @@
   ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Blind": {
-  "sha256": "05f1a4dfc737b814f2346e885dc5922d8492e5120fd17141ab55629f75122bde",
-  "gap": "needs primitive: DH core 40931-40935 confirmed. Register 'blinded' in MODS so a trait rule can grant it for the encounter; the engine already applies no ranged attacks and -30 melee (abilities.py 4364, 6217). Also apply -30 to the holder's Parry: defense -3."
+  "sha256": "8a62804ba4272c7c6916b7c735ea6d253014baa0eafac67e4459084c8e1dbb60",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "blinded",
+     "value": 1,
+     "until": "encounter",
+     "group": "blind.blinded"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "condition",
+  "omitted": [
+   "the vision-based tests outside the fight (Awareness, Search)"
+  ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Blood for the Blood God": {
   "sha256": "12cd9347f34b232ceb696fb8699b90491fbe6689f4add267bcdc5a589b1c4510",
@@ -9467,8 +9499,24 @@
   "gap": "needs primitive: a d100 test kind for Toughness Tests against airborne toxins and gas weapons (e.g. test.airborne, +20 at all qualities); the engine's only such test is kind 'toxic' (abilities.py 5704-5719), which every Toxic weapon including blades and needles forces, so test.toxic +20 would over-apply; the engine has no gas/smoke weapon at all (grep gas/airborne/smoke/inhal: no hits). Also per-location TB on Body (general +2 from robust cybernetics, DW core 18748; but Bionic Heart, an internal organ, gives only +1, 18866-18872, so an internal lung's figure is ambiguous) - no per-location TB in the engine. Omitted: life support when armour is breached, scan-proofing. Checked DW core 18891-18901; stat blocks 38720, Jericho Reach 22364."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Blind": {
-  "sha256": "dea18f36391a8871ef4ef559a4f1040029e1d2ddf90b89667612da2490d4f970",
-  "gap": "needs primitive: DW core 13486-13490 confirmed (header lost in OCR). Register 'blinded' in MODS; existing effects match (abilities.py 4364, 6217); add -30 to Parry (defense -3)."
+  "sha256": "8a62804ba4272c7c6916b7c735ea6d253014baa0eafac67e4459084c8e1dbb60",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "blinded",
+     "value": 1,
+     "until": "encounter",
+     "group": "blind.blinded"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "condition",
+  "omitted": [
+   "the vision-based tests outside the fight (Awareness, Search)"
+  ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Brutal Charge": {
   "sha256": "b894785acd5b82d3d8934b0c069fe53d1cf0f087a1b5a00999e53068cc4e05bb",
@@ -10013,6 +10061,26 @@
    "Survival Tests in its natural habitat (none in a fight)"
   ]
  },
+ "wh40krp_trait|Only War Core Rulebook|Blind": {
+  "sha256": "8a62804ba4272c7c6916b7c735ea6d253014baa0eafac67e4459084c8e1dbb60",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "blinded",
+     "value": 1,
+     "until": "encounter",
+     "group": "blind.blinded"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "condition",
+  "omitted": [
+   "the vision-based tests outside the fight (Awareness, Search)"
+  ]
+ },
  "wh40krp_trait|Only War Core Rulebook|Brutal Charge": {
   "sha256": "b894785acd5b82d3d8934b0c069fe53d1cf0f087a1b5a00999e53068cc4e05bb",
   "rule": {
@@ -10375,8 +10443,24 @@
   ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Blind": {
-  "sha256": "e009fbd7d5a848b7a00e1aaf39b8a9d14721bde4b80c98c14f95f3eba955a7bc",
-  "gap": "needs primitive: RT core 38888-38892 confirmed. Register 'blinded' in MODS for an encounter-long grant; existing no-ranged and -30 melee already match; add -30 to Parry (defense -3)."
+  "sha256": "8a62804ba4272c7c6916b7c735ea6d253014baa0eafac67e4459084c8e1dbb60",
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "blinded",
+     "value": 1,
+     "until": "encounter",
+     "group": "blind.blinded"
+    }
+   ]
+  },
+  "params": [],
+  "kind": "condition",
+  "omitted": [
+   "the vision-based tests outside the fight (Awareness, Search)"
+  ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Blood for the Blood God": {
   "sha256": "b7e4445b6e557b49509d9f688842d41ac6957e266fba93760a01cb8570edecac",
