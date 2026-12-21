@@ -7059,34 +7059,20 @@
     ]
   },
   "wh40krp_talent|Black Crusade Core Rulebook|Unarmed Warrior": {
-    "kind": "noncombat",
+    "kind": "weapon",
     "tier": 5,
     "sha256": [
       "4b1f89d3d2d220396a5db3114ae54b9d1a93598a635fe165ac78eeb4ac0a3c75"
     ],
-    "record": {
-      "name": "Unarmed Warrior",
-      "family": "wh40krp_talent",
-      "book": "Black Crusade Core Rulebook",
-      "page": "134",
-      "edition": "35",
-      "category": "test_modifier",
-      "verdict": [
-        "WH40K talent Unarmed Warrior (Black Crusade Core Rulebook p. 134; Prereq: Weapon Skill 35, Agility 35): converted to D&D 3.5e feat/class-feature equivalent (Tier 5)."
-      ],
-      "fields": {
-        "prerequisites_40k": "Weapon Skill 35, Agility 35",
-        "tier_40k": 1
-      },
-      "timing": {},
-      "effects": [],
-      "text": {
-        "export": "codex",
-        "family": "wh40krp_talent",
-        "book": "Black Crusade Core Rulebook",
-        "name": "Unarmed Warrior",
-        "sha256": "4b1f89d3d2d220396a5db3114ae54b9d1a93598a635fe165ac78eeb4ac0a3c75"
-      }
+    "weapon": {
+      "dice": "1d10",
+      "bonus": 0,
+      "strength": 1,
+      "critical": 20,
+      "multiplier": 2,
+      "ranged": false,
+      "power_category": "unarmed",
+      "die_cap": 7
     },
     "gurps": {
       "trait": "Talent/Advantage: Unarmed Warrior",
@@ -7094,41 +7080,27 @@
       "note": "GURPS 4e advantage/technique/perk equivalent (5 CP) for Unarmed Warrior (Black Crusade Core Rulebook p. 134)."
     },
     "basis": [
-      "Talent queue rank 509. Black Crusade Core Rulebook, PDF p. 134. Prerequisite: Weapon Skill 35, Agility 35. Converted per System Translator 40K-to-3.5e/GURPS talent workflow."
+      "Black Crusade Core Rulebook p. 134 (Black Crusade - Core Rulebook.md lines 19817-19824): the character gains the Natural Weapon trait, unarmed attacks from 1d5-3 to 1d10 + Strength Bonus, Primitive (7) (each damage die above 7 counts as 7)."
     ],
     "omitted": [
-      "Full situational/combat trigger mechanics of Unarmed Warrior (Black Crusade Core Rulebook p. 134)"
+      "counts as armed against armed opponents, no Parry with natural weapons and cannot be disarmed (no armed/unarmed or disarm rules in the engine)"
     ]
   },
   "wh40krp_talent|Only War Core Rulebook|Unarmed Warrior": {
-    "kind": "noncombat",
+    "kind": "weapon",
     "tier": 5,
     "sha256": [
       "d6772387f32f463c3268cc5f1a8405627cbec024e8bda6e0953e6145fa02d7ab"
     ],
-    "record": {
-      "name": "Unarmed Warrior",
-      "family": "wh40krp_talent",
-      "book": "Only War Core Rulebook",
-      "page": "154",
-      "edition": "35",
-      "category": "test_modifier",
-      "verdict": [
-        "WH40K talent Unarmed Warrior (Only War Core Rulebook p. 154; Prereq: Weapon Skill 35, Agility 35): converted to D&D 3.5e feat/class-feature equivalent (Tier 5)."
-      ],
-      "fields": {
-        "prerequisites_40k": "Weapon Skill 35, Agility 35",
-        "tier_40k": 1
-      },
-      "timing": {},
-      "effects": [],
-      "text": {
-        "export": "codex",
-        "family": "wh40krp_talent",
-        "book": "Only War Core Rulebook",
-        "name": "Unarmed Warrior",
-        "sha256": "d6772387f32f463c3268cc5f1a8405627cbec024e8bda6e0953e6145fa02d7ab"
-      }
+    "weapon": {
+      "dice": "1d10",
+      "bonus": 0,
+      "strength": 1,
+      "critical": 20,
+      "multiplier": 2,
+      "ranged": false,
+      "power_category": "unarmed",
+      "die_cap": 7
     },
     "gurps": {
       "trait": "Talent/Advantage: Unarmed Warrior",
@@ -7136,10 +7108,10 @@
       "note": "GURPS 4e advantage/technique/perk equivalent (5 CP) for Unarmed Warrior (Only War Core Rulebook p. 154)."
     },
     "basis": [
-      "Talent queue rank 510. Only War Core Rulebook, PDF p. 154. Prerequisite: Weapon Skill 35, Agility 35. Converted per System Translator 40K-to-3.5e/GURPS talent workflow."
+      "Only War Core Rulebook p. 154 (Only War - Core Rulebook.md lines 16828-16835, 17167-17179): the character gains the Natural Weapon trait, unarmed attacks from 1d5-3 to 1d10 + Strength Bonus, Primitive (7) (each damage die above 7 counts as 7)."
     ],
     "omitted": [
-      "Full situational/combat trigger mechanics of Unarmed Warrior (Only War Core Rulebook p. 154)"
+      "counts as armed against armed opponents, no Parry with natural weapons and cannot be disarmed (no armed/unarmed or disarm rules in the engine)"
     ]
   },
   "wh40krp_talent|Dark Heresy: Ascension|Unassailable Grace": {

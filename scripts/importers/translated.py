@@ -50,7 +50,8 @@ ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gu
 # (enhancement, masterwork); the wielder supplies the rest (weapon_rule).
 WEAPON_KEYS = {"dice", "bonus", "attack", "strength", "critical", "multiplier", "ranged", "max_range",
                "power_category", "enhancement", "overcomes", "aligned_dice", "extra_dice", "contact",
-               "pen", "primitive", "primitive_pen_only", "drop_lowest", "proven", "stun_test", "snare"}
+               "pen", "primitive", "primitive_pen_only", "drop_lowest", "proven", "die_cap", "stun_test",
+               "snare"}
 
 
 def _scripts(name):
