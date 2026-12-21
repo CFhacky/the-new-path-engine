@@ -630,6 +630,10 @@ def creature_card(entry):
             # added Toughness Bonus (DW core 13526-13528; abilities
             # daemonic_bane).
             effect["daemonic_bane"] = True
+        if "force" in qualities:
+            # INCORPOREAL: opponents armed with force weapons injure the
+            # insubstantial (DW core 13696-13697).
+            effect["force_weapon"] = True
         if "toxic" in qualities:
             effect["toxic"] = dict(per_point=-5, scale=idioms.DAMAGE_SCALE,
                                    value=idioms.damage(1, 10, 0)[0],
@@ -815,6 +819,10 @@ def creature_card(entry):
         # Not a living creature for Power Through Pain (Soul Reaver 9372-9374:
         # "not machines, daemonic, or otherwise non-living").
         card["non_living"] = True
+    if any(t.startswith(("daemonic", "from beyond", "daemon engine")) for t in traits):
+        # INCORPOREAL: "Daemons ... warp creatures" injure the insubstantial
+        # (DW core 13694-13697).
+        card["warp_creature"] = True
     if any(t.startswith("hoverer") for t in traits):
         # Hoverer: flight only up to 2 metres above the ground (DW core
         # 13681-13685; roster.Turn.under_ceiling).
@@ -1189,6 +1197,9 @@ def card_traits(card, entry):
         label = f"{name} ({choice})" if choice else name
         if row.get("kind") == "card":
             merge_card(card, instantiate(copy.deepcopy(row["card"]), params))
+            if "rule" in row:
+                # A card row's own rule (Black Crusade Phase's Hoverer).
+                card["abilities"][label], _ = compile_entry("wh40krp_trait", name, book, **params)
         elif row.get("kind") == "melee profile":
             extra = instantiate(copy.deepcopy(row["profile"]), params)
             for rule in card["abilities"].values():

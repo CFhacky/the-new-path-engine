@@ -314,6 +314,9 @@ const CARD_KEYS: &[&str] = &[
     "hover_ceiling",
     // abilities BLOOD FOR THE BLOOD GOD.
     "blood_for_the_blood_god",
+    // abilities INCORPOREAL, PHASE.
+    "incorporeal",
+    "warp_creature",
     // abilities POWER THROUGH PAIN.
     "power_through_pain",
     "non_living",
@@ -385,7 +388,7 @@ const UNIT_KEYS: &[&str] = &[
     "wound_chance",
     // abilities.Turn.fear_upkeep (40K Fear): the highest Fear faced, and the
     // Shock Table result's turn, source and part applied on snapping out.
-    "fear_faced", "shock_turn", "shock_source", "shock_after", "warp_pending", "pain_tokens", "pain_fate",
+    "fear_faced", "shock_turn", "shock_source", "shock_after", "warp_pending", "pain_tokens", "pain_fate", "solid", "phased", "hover_mods",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
     "con_hp",
     // abilities.sync_tb_dr: the DR offset an active Toughness Bonus change applied.
@@ -466,6 +469,9 @@ const PROFILE_KEYS: &[&str] = &[
     "primitive_pen_only",
     // abilities: Force, Holy and Sanctified ignore Daemonic toughness.
     "daemonic_bane",
+    // abilities INCORPOREAL.
+    "force_weapon",
+    "material",
     // abilities 40K CRITICAL DAMAGE: the hit's damage type.
     "damage_type",
     "drop_lowest",
@@ -6450,6 +6456,7 @@ impl Turn {
         if !skipped && !self.done() && self.s["units"][i].get("snare").is_none() && !fire_turn {
             let spent_main = self.prepare_action(&mut plan)?;
             let spent_main = self.transition(&plan, spent_main)?;
+            self.phase_start(i);
             self.fire(i, "start", None)?;
             for w in ["swift", "main"] {
                 if spent_main && w == "main" {
@@ -6480,6 +6487,7 @@ impl Turn {
                 self.casting_lost(i, "no concentration");
             }
             self.fire(i, "end", None)?;
+            self.phase_end(i);
         }
         // Opponents' end-of-turn windows.
         if self.present(i) {
@@ -8394,6 +8402,19 @@ impl Turn {
         if truthy(&self.rule(k, name)["full_round"]) && self.mod_sum(k, "half_actions") > 0 {
             // abilities 40K CRITICAL DAMAGE: "may only take Half Actions".
             return no("critical injury: half actions only");
+        }
+        if truthy(&self.rule(k, name)["full_round"]) && truthy(&self.s["units"][k]["phased"]) {
+            // abilities PHASE: turning solid spent a Half Action.
+            return no("phasing: half actions only");
+        }
+        if truthy(&self.sheets[k]["card"]["incorporeal"]) {
+            if let Some(t) = self.other(k) {
+                if effects.iter().any(|x| x["op"] == json!("profile")
+                    && self.passes_through(k, t, x) == Some("insubstantial attacker"))
+                {
+                    return no("insubstantial: cannot harm the solid");
+                }
+            }
         }
         if self.mod_sum(k, "blinded") > 0
             && effects.iter().any(|x| x["op"] == json!("profile") && truthy(&x["ranged"])) {
@@ -10605,6 +10626,95 @@ impl Turn {
     /// abilities.Turn.pain_scan (POWER THROUGH PAIN): one Pain Token for each
     /// holder near a living creature hurt since the mark; eight buy a Fate
     /// Point. Returns the next mark.
+    /// abilities INCORPOREAL: card "incorporeal" ("always" or "phase"); a
+    /// phasing creature is solid while its unit holds "solid".
+    fn insubstantial(&self, k: usize) -> bool {
+        truthy(&self.sheets[k]["card"]["incorporeal"]) && !truthy(&self.s["units"][k]["solid"])
+    }
+    fn passes_through(&self, i: usize, j: usize, e: &Value) -> Option<&'static str> {
+        let ci = &self.sheets[i]["card"];
+        if self.insubstantial(j)
+            && !(truthy(&ci["incorporeal"]) || truthy(&ci["warp_creature"]) || truthy(&e["force_weapon"])
+                || truthy(&e["ffg_hit"]["psychic"]))
+        {
+            return Some("insubstantial target");
+        }
+        if self.insubstantial(i) && !self.insubstantial(j) && !truthy(&e["material"]) {
+            return Some("insubstantial attacker");
+        }
+        None
+    }
+    /// abilities PHASE: a foe within reach of a main-action profile.
+    fn phase_reach(&self, i: usize) -> bool {
+        let Some(j) = self.other(i) else { return false };
+        if !self.present(j) || self.ni(j, "hp") <= 0 {
+            return false;
+        }
+        let distance = self.distance(i);
+        let reach = self.reach(i);
+        let Some(rules) = self.sheets[i]["rules"].as_object() else { return false };
+        rules.values().filter(|a| a["time"] == json!("main")).any(|a| {
+            a["effects"].as_array().is_some_and(|l| l.iter().any(|e| {
+                e["op"] == json!("profile") && !truthy(&e["material"]) && distance <= if truthy(&e["ranged"]) {
+                    e["max_range"].as_f64().unwrap_or(f64::INFINITY)
+                } else {
+                    reach
+                }
+            }))
+        })
+    }
+    /// abilities.Turn.phase_hover: Black Crusade's Hoverer (6) holds only
+    /// while insubstantial.
+    fn phase_hover(&mut self, i: usize, solid: bool) {
+        let u = &mut self.s["units"][i];
+        if solid {
+            let kept: Vec<Value> = u["mods"].as_array().map(|l| {
+                l.iter().filter(|m| m["group"] == json!("incorporeal.hover")).cloned().collect()
+            }).unwrap_or_default();
+            if !kept.is_empty() {
+                u["hover_mods"] = json!(kept);
+                if let Some(l) = u["mods"].as_array_mut() {
+                    l.retain(|m| m["group"] != json!("incorporeal.hover"));
+                }
+            }
+        } else if let Some(kept) = u.as_object_mut().and_then(|o| o.remove("hover_mods")) {
+            if let (Some(l), Some(k)) = (u["mods"].as_array_mut(), kept.as_array()) {
+                l.extend(k.iter().cloned());
+            }
+        }
+    }
+    fn phase_start(&mut self, i: usize) {
+        if self.sheets[i]["card"]["incorporeal"] != json!("phase") || truthy(&self.s["units"][i]["solid"])
+            || self.moved || self.disabled(i) || !self.phase_reach(i)
+        {
+            return;
+        }
+        self.s["units"][i]["solid"] = json!(true);
+        self.s["units"][i]["phased"] = json!(true);
+        self.phase_hover(i, true);
+        self.event(json!({"actor": i, "phase": "solid"}));
+    }
+    fn phase_end(&mut self, i: usize) {
+        if self.sheets[i]["card"]["incorporeal"] != json!("phase") {
+            return;
+        }
+        let phased = self.s["units"][i].as_object_mut().and_then(|o| o.remove("phased")).is_some();
+        if phased || !truthy(&self.s["units"][i]["solid"]) {
+            return;
+        }
+        let full = self.events.iter().any(|e| {
+            e["actor"] == json!(i) && e["time"] == json!("main")
+                && e["ability"].as_str().is_some_and(|n| truthy(&self.rule(i, n)["full_round"]))
+        });
+        if self.moved || self.disabled(i) || full {
+            return;
+        }
+        if let Some(o) = self.s["units"][i].as_object_mut() {
+            o.remove("solid");
+        }
+        self.phase_hover(i, false);
+        self.event(json!({"actor": i, "phase": "insubstantial"}));
+    }
     fn pain_scan(&mut self, mark: &(usize, Vec<i64>)) -> R<(usize, Vec<i64>)> {
         let (start, hp) = mark;
         let mut hurt = std::collections::BTreeSet::new();
@@ -13221,7 +13331,17 @@ impl Turn {
             }
             // phase_miss: a cancel, phase, then the concealment miss chance
             // (a Blind-Fight reroll in melee).
-            let mut phased = self.window.get("cancel") == Some(&json!(true));
+            // abilities INCORPOREAL: the blow passes through.
+            let incorporeal = crate::turn::truthy(&self.sheets[i]["card"]["incorporeal"]) || crate::turn::truthy(&self.sheets[j]["card"]["incorporeal"]);
+            let through = if incorporeal { self.passes_through(i, j, e) } else { None };
+            let mut phased = false;
+            if let Some(why) = through {
+                self.event(json!({"actor": i, "target": j, "passes_through": why}));
+                phased = true;
+            }
+            if !phased {
+                phased = self.window.get("cancel") == Some(&json!(true));
+            }
             if !phased && phase != 0 {
                 phased = self.die(100)? <= phase;
             }

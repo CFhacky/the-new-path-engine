@@ -1631,6 +1631,10 @@ EXTRA = {
         "primitive_pen_only",
         # Force, Holy and Sanctified: ignores the target's Daemonic toughness.
         "daemonic_bane",
+        # INCORPOREAL: a Force weapon hurts the insubstantial; a "material"
+        # attack of an incorporeal creature hurts the solid.
+        "force_weapon",
+        "material",
         # 40K CRITICAL DAMAGE: the hit's damage type.
         "damage_type",
         "drop_lowest",
@@ -2790,6 +2794,9 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
                     "an armor divisor acts on DR; this profile skips it")
         if "damage_type" in e:
             require(e["damage_type"] in CRITICAL_TYPES, "damage_type is energy, explosive, impact or rending")
+        for key in ("force_weapon", "material"):
+            if key in e:
+                require(e[key] is True, f"{key} is true")
         if "pen" in e or "primitive" in e or "primitive_pen_only" in e:
             # 40K Roleplay Penetration and the Primitive quality act on the
             # target card's "armour" (validate_armour), so not on a packet
@@ -3192,6 +3199,10 @@ def validate(report):
                     and type(c["synapse"]["range_ft"]) is int, "synapse is {range_ft}")
         if "instinct" in c:
             require(c["instinct"] in ("feed", "lurk"), "instinct is feed or lurk")
+        if "incorporeal" in c:
+            require(c["incorporeal"] in ("always", "phase"), "incorporeal is always or phase")
+        if "warp_creature" in c:
+            require(c["warp_creature"] is True, "warp_creature is true")
         if "blood_for_the_blood_god" in c:
             require(c["blood_for_the_blood_god"] in ("gore", "damage"),
                     "blood_for_the_blood_god is gore or damage")
@@ -4500,6 +4511,13 @@ class Turn:
         if a.get("full_round") and self.mod(i, "half_actions") > 0:
             # 40K CRITICAL DAMAGE: "may only take Half Actions".
             return self.reject("critical injury: half actions only")
+        if a.get("full_round") and u.get("phased"):
+            # PHASE: turning solid spent a Half Action.
+            return self.reject("phasing: half actions only")
+        if self.c[i].get("incorporeal") and self.other(i) is not None and any(
+                e.get("op") == "profile" and self.passes_through(i, self.other(i), e) == "insubstantial attacker"
+                for e in a["effects"]):
+            return self.reject("insubstantial: cannot harm the solid")
         if self.mod(i, "blinded") > 0 and any(e.get("op") == "profile" and e.get("ranged")
                                                for e in a["effects"]):
             # Blind: "automatically fails all Ballistic Skill Tests"
@@ -6193,6 +6211,74 @@ class Turn:
         times = self.c[j].get("unnatural_multipliers", {}).get("t", 1)
         return self.characteristic(j, "t") // 10 * times
 
+    # INCORPOREAL (DW core 13686-13705, DH core, RT core 38928-38949, BC core
+    # 21067-21081): an insubstantial creature is "immune to normal weapons";
+    # daemons, warp creatures (card warp_creature), other incorporeal
+    # creatures, psychic powers and force weapons hurt it. It "can't damage
+    # non-incorporeal opponents" (a profile marked "material" can). Card
+    # "incorporeal" is "always" or "phase"; a phasing creature is solid while
+    # its unit holds "solid".
+    def insubstantial(self, k):
+        return bool(self.c[k].get("incorporeal")) and not self.u[k].get("solid")
+
+    def passes_through(self, i, j, e):
+        if self.insubstantial(j) and not (
+                self.c[i].get("incorporeal") or self.c[i].get("warp_creature")
+                or e.get("force_weapon") or e.get("ffg_hit", {}).get("psychic")):
+            return "insubstantial target"
+        if self.insubstantial(i) and not self.insubstantial(j) and not e.get("material"):
+            return "insubstantial attacker"
+        return None
+
+    # PHASE (BC core 21176-21184, OW core 17180-17196, RT core 39095-39103):
+    # a Half Action turns it solid or insubstantial. Policy: an insubstantial
+    # phaser that has not moved and has a foe in reach turns solid and
+    # strikes (a Half Action each, so no Full Action that turn); a solid one
+    # that strikes without moving or a Full Action turns insubstantial again.
+    def phase_reach(self, i):
+        j = self.other(i)
+        if j is None or not self.present(j) or self.d[j].hp <= 0:
+            return False
+        distance = self.distance(i)
+        reach = self.s.get("actors", [{}] * len(self.u))[i].get("reach", 5)
+        return any(e.get("op") == "profile" and not e.get("material")
+                   and distance <= (e.get("max_range", math.inf) if e.get("ranged") else reach)
+                   for a in self.rules[i].values() if a.get("time") == "main" for e in a["effects"])
+
+    def phase_hover(self, i, solid):
+        """Black Crusade's Incorporeal grants Hoverer (6): its flight
+        modifier (group incorporeal.hover) holds only while insubstantial."""
+        u = self.u[i]
+        if solid:
+            kept = [m for m in u["mods"] if m.get("group") == "incorporeal.hover"]
+            if kept:
+                u["hover_mods"] = kept
+                u["mods"] = [m for m in u["mods"] if m.get("group") != "incorporeal.hover"]
+        else:
+            u["mods"].extend(u.pop("hover_mods", []))
+
+    def phase_start(self, i):
+        u = self.u[i]
+        if (self.c[i].get("incorporeal") != "phase" or u.get("solid") or getattr(self, "moved", False)
+                or self.disabled(i) or not self.phase_reach(i)):
+            return
+        u["solid"] = True
+        u["phased"] = True
+        self.phase_hover(i, True)
+        self.events.append(dict(actor=i, phase="solid"))
+
+    def phase_end(self, i):
+        u = self.u[i]
+        if self.c[i].get("incorporeal") != "phase" or u.pop("phased", False) or not u.get("solid"):
+            return
+        if getattr(self, "moved", False) or self.disabled(i) or any(
+                e.get("actor") == i and e.get("time") == "main"
+                and self.rules[i].get(e.get("ability"), {}).get("full_round") for e in self.events):
+            return
+        u.pop("solid")
+        self.phase_hover(i, False)
+        self.events.append(dict(actor=i, phase="insubstantial"))
+
     def fear_upkeep(self, j):
         """40K Fear (reference/wh40k_shock_table.json), at the start of j's
         Turn: a shocked creature tries to Snap Out of It (a Willpower Test;
@@ -7236,6 +7322,12 @@ class Turn:
             bonus = e.get("_cleave_bonus", bonus)
 
             def miss():
+                through = self.passes_through(i, j, e) if (
+                    self.c[i].get("incorporeal") or self.c[j].get("incorporeal")) else None
+                if through:
+                    # INCORPOREAL: the blow passes through.
+                    self.events.append(dict(actor=i, target=j, passes_through=through))
+                    return True
                 if self.window.get("cancel", False) or bool(phase and f.roll_die(100) <= phase):
                     return True
                 chance = self.concealment(i, j)
@@ -7906,6 +7998,7 @@ class Turn:
                         )
                     if not interrupted:
                         self.change(i, desired, "own turn")
+                self.phase_start(i)
                 self.fire(i, "start")
                 for w in ("swift", "main"):
                     if spent_main and w == "main":
@@ -7921,6 +8014,7 @@ class Turn:
                 if "casting" in u and u["casting"]["turn"] != u["turns"]:
                     self.casting_lost(i, "no concentration")
                 self.fire(i, "end")
+                self.phase_end(i)
             self.opposing_windows(i)
             self.expire(i, "end")
             self.pin_escape(i)

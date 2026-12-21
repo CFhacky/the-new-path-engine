@@ -1654,6 +1654,19 @@ fn critical_text(ids: &[String], e: &Value) -> Option<String> {
         }
         return Some(format!("{who}'s {k} {} {}", signed(&e["changed"]), lasting(get("rounds"))));
     }
+    if has("passes_through") {
+        // abilities INCORPOREAL.
+        let target = name(ids, get("target"));
+        return Some(if e["passes_through"] == json!("insubstantial target") {
+            format!("{who}'s blow passes through the insubstantial {target}")
+        } else {
+            format!("{who}, insubstantial, cannot touch the solid {target}")
+        });
+    }
+    if matches!(e.get("phase").and_then(Value::as_str), Some("solid" | "insubstantial")) {
+        // abilities PHASE.
+        return Some(format!("{who} turns {} (Phase, a Half Action)", text(e, "phase")));
+    }
     if has("khorne_ignores") {
         // abilities BLOOD FOR THE BLOOD GOD.
         return Some(format!("{who} ignores {} (Blood for the Blood God)", text(e, "khorne_ignores")));

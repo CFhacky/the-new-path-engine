@@ -1038,6 +1038,35 @@ class Fear(unittest.TestCase):
                           "--seed", "1", "--gap", "300"])
         self.assertIn("Round 1, Termagant: Termagant tests WP (fear): passes unrolled", fear)
 
+    def test_phase(self):
+        import fight
+        mandrake = self.card("mandrake-40k")
+        self.assertEqual((mandrake["incorporeal"], mandrake["hover_ceiling"]), ("phase", 7))   # Black Crusade
+        self.assertEqual(self.card("khymera-40k")["incorporeal"], "phase")
+        self.assertTrue(self.card("bloodletter-2-40k")["warp_creature"])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            fight.main(["--python", "mandrake-40k", "vs", "space-marine-40k", "--seed", "1"])
+        log = out.getvalue()
+        for line in ("Round 1, Space Marine: Space Marine's blow passes through the insubstantial Mandrake",
+                     "Round 1, Mandrake: Mandrake turns solid (Phase, a Half Action)",
+                     "Round 2, Mandrake: Mandrake turns insubstantial (Phase, a Half Action)"):
+            self.assertIn(line, log)
+        # A daemon hurts the insubstantial: no blow passes through.
+        state, _ = fight.build(["bloodletter-2-40k"], ["khymera-40k"], 2)
+        state.update(order=[0, 1])
+        self.assertFalse(state["units"][1].get("solid"))
+        ref = r.step(copy.deepcopy(state), {})
+        self.assertFalse([e for e in ref[1]["events"] if "passes_through" in e])
+        self.assertTrue([e for e in ref[1]["events"] if e.get("attacker") == "Bloodletter" and e.get("damage_dealt")])
+        state, _ = fight.build(["space-marine-40k"], ["mandrake-40k"], 1)
+        state.update(order=[0, 1])
+        ref = r.step(copy.deepcopy(state), {"main": "Astartes Combat Knife"})
+        self.assertIn("insubstantial target", [e.get("passes_through") for e in ref[1]["events"]])
+        if NATIVE:
+            os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
+            self.assertEqual(bridge.default_step(copy.deepcopy(state), {"main": "Astartes Combat Knife"}), ref)
+
     def test_blind_costs_weapon_skill_and_parry(self):
         import fight
         state, _ = fight.build(["space-marine-40k"], ["tyrant-guard-40k"], 1)

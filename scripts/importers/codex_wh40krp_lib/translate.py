@@ -2670,10 +2670,23 @@ MECHANICUS_IMPLANTS = dict(kind="test modifier", rule={"time": "initial", "effec
 # Blind Fighting makes that -15 (abilities BLIND_PENALTY).
 BLIND = _mods("blind", ["blinded"], 1, "condition",
               omitted=["the vision-based tests outside the fight (Awareness, Search)"])
+# Phase (BC core 21176-21184, OW core 17180-17196, RT core 39095-39103): the
+# Incorporeal trait (immune to normal weapons; harms only the insubstantial),
+# switched by a Half Action (abilities INCORPOREAL, PHASE). Black Crusade's
+# Incorporeal (21067-21081) adds Hoverer (6), held only while insubstantial.
+PHASE_OMITTED = ["the Stealth bonus, silence and passing through walls and barriers "
+                 "(no hiding or walls in the fight)"]
+PHASE = dict(kind="card", card={"incorporeal": "phase"}, params=[], omitted=PHASE_OMITTED)
+PHASE_HOVER = dict(kind="card", card={"incorporeal": "phase", "hover_ceiling": "={feet(2)}"},
+                   rule=dict(time="initial", effects=[dict(
+                       op="mod", stat="flight", value="={5*((feet(12)+2)//5)}", until="encounter",
+                       group="incorporeal.hover")]), params=[], omitted=PHASE_OMITTED)
 BLOOD_GOD_GORE = dict(kind="card", card={"blood_for_the_blood_god": "gore"}, params=[])
 BLOOD_GOD_DAMAGE = dict(kind="card", card={"blood_for_the_blood_god": "damage"}, params=[])
 TRANSLATIONS.update({
     **{("wh40krp_trait", b, "Blind"): BLIND for b in [DH, RT, DW, OW, BC]},
+    ("wh40krp_trait", BC, "Phase"): PHASE_HOVER,
+    **{("wh40krp_trait", b, "Phase"): PHASE for b in [OW, RT]},
     ("wh40krp_trait", BC, "Blood for the Blood God"): BLOOD_GOD_GORE,
     ("wh40krp_trait", DH, "Blood for the Blood God"): BLOOD_GOD_GORE,
     ("wh40krp_trait", RT, "Blood for the Blood God"): BLOOD_GOD_DAMAGE,
@@ -2873,12 +2886,6 @@ GAPS.update({
         "needs primitive: Hordes (Magnitude). While the horde's Magnitude is 20 or more, every melee hit adds +1d10 damage (x2 scale: +2d10), and the bonus is lost below Magnitude 20. The engine has no Horde or Magnitude (HORDES gap, translate.py 826; horde profiles are already gapped at codex_wh40krp.py 1455-1458). Source: DW core 13775-13779."),
     ("wh40krp_trait", RT, "Overwhelming"): (
         "needs primitive: extra melee attacks on distinct targets. With a Standard Attack, the swarm makes floor(current Wounds / 10) extra natural-weapon strikes, each against a foe different from the first target and from each other. It adds nothing one-on-one; against several foes it needs multi-target melee slots. Source: Rogue Trader - The Koronus Bestiary 14462-14466, 14675-14678."),
-    ("wh40krp_trait", BC, "Phase"): (
-        "needs primitive: the 40K Incorporeal state, switched on or off by a Half Action (BC core 21176-21184; Incorporeal 21067-21081). While it is on, hits deal no damage unless the attacker is a daemon, a warp creature or another incorporeal creature, or the hit is psychic or from a Force weapon. The creature's own attacks deal no damage to non-incorporeal targets, and it gains Hoverer (6). A policy chooses when to switch, for example solid to attack and insubstantial otherwise. The engine has no incorporeal primitive: translate.py's INCORPOREAL gap (line 1441) is the same need, and the 'phase' stat is only a percentage miss chance. The +30 Stealth and passing through barriers have no fight effect."),
-    ("wh40krp_trait", OW, "Phase"): (
-        "needs primitive: the 40K Incorporeal state, switched on or off by a Half Action (OW core 17180-17196). While on, the creature takes no damage except from daemons, warp creatures, other insubstantial creatures, psychic powers and Force weapons, and it deals none to solid targets. A policy chooses when to switch. The engine's 'phase' stat is only a percentage miss chance. The +30 Stealth and silence have no fight effect. This line's Phase text grants no Hoverer."),
-    ("wh40krp_trait", RT, "Phase"): (
-        "needs primitive: the 40K Incorporeal state, switched on or off by a Half Action (RT core 39095-39103; Incorporeal 38928-38949, no Hoverer in RT). While on, hits deal no damage unless the attacker is a daemon, a Warp creature or another incorporeal creature, or the hit is psychic or from a force weapon. The creature deals no damage to non-incorporeal targets. A policy chooses when to switch. The 'phase' stat is a percentage miss chance, not immunity. The Concealment and Silent Move parts have no fight effect."),
     ("wh40krp_trait", BC, "Possession"): (
         "needs primitive: a cumulative opposed possession attack. Black Crusade core 21191-21232: Full Action within a few metres (~5 ft); opposed wp test (plus_one Degrees) each round, the net Degrees adding up across rounds (D100_TEST, abilities.py 1875-1912, has one-roll opposed tests only, with alternative not cumulative tiers). At a net 5 for the entity the victim is possessed (fight won by the entity; if the body fights on it gets +10 S and T and 1d10+3 Wounds = 5d10+15 HP on the x5 Wounds scale, idioms.HP_PER_WOUND). At a net 5 for the victim the entity takes 1d10 damage (2d10 on the x2 damage scale) with no DR (BC: 'not reduced by armour or Toughness') and cannot retry this fight. Use test kind 'possession' so the existing Resist Possession row (test_reroll.possession, translate.py 452-456) applies to the victim's roll. CORRECTION: the proposal put the Wounds gain at x2 HP; the HP scale is x5. Omitted: memory recall (Int test), mutation, and survival characteristic damage and Insanity."),
     ("wh40krp_trait", DH, "Possession"): (
