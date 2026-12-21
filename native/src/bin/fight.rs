@@ -1684,6 +1684,9 @@ fn critical_text(ids: &[String], e: &Value) -> Option<String> {
         }
         return Some(format!("{who} faces Fear {n}: {:+} on Willpower tests while it stands", -10 * n));
     }
+    if truthy(get("flees")) {
+        return Some(format!("{who} flees the fight"));
+    }
     if has("warp_banished") {
         return Some(format!(
             "{who} fails to hold its form: {} Damage casts it back into the warp",
@@ -1967,8 +1970,13 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
         } else {
             String::new()
         };
+        let aura = if has("daemonic_presence") {
+            format!(" (Daemonic Presence {})", text(e, "daemonic_presence"))
+        } else {
+            String::new()
+        };
         let verdict = if get("result").and_then(Value::as_str) == Some("success") { "succeeds" } else { "fails" };
-        return Some(format!("{head} {} vs {}{reroll}: {verdict}", text(e, "roll"), text(e, "target_number")));
+        return Some(format!("{head} {} vs {}{aura}{reroll}: {verdict}", text(e, "roll"), text(e, "target_number")));
     }
     if has("save") && has("roll") && has("bonus") && has("dc") {
         let total = add(&e["roll"], &e["bonus"]);

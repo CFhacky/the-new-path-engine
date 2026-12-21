@@ -300,6 +300,10 @@ const CARD_KEYS: &[&str] = &[
     "warp_instability",
     // abilities STUFF_OF_NIGHTMARES.
     "stuff_of_nightmares",
+    // abilities BESTIAL.
+    "bestial",
+    // abilities DAEMONIC_PRESENCE.
+    "daemonic_presence",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -9757,6 +9761,11 @@ impl Turn {
 
     fn d100_roll(&mut self, j: usize, k: &str, kind: Option<&str>, modifier: i64, style: &str, event: &mut Value,
                  prefix: &str, fail_on: i64) -> R<(bool, i64, Option<i64>)> {
+        let aura = self.presence(j, k);
+        let modifier = modifier + aura;
+        if aura != 0 {
+            event[format!("{prefix}daemonic_presence")] = json!(aura);
+        }
         if self.translated(j, k) {
             let (passed, degrees) = self.translated_test(j, k, modifier, style, event, prefix)?;
             return Ok((passed, degrees, None));
@@ -10425,10 +10434,59 @@ impl Turn {
                 self.warp_test(i, &spec)?;
             }
         }
-        for k in lost {
+        for &k in &lost {
             if truthy(&self.sheets[k]["card"]["warp_instability"]) && !has(self, k) && self.present(k) {
                 self.s["units"][k]["warp_pending"] = self.s["units"][k]["turns"].clone();
             }
+        }
+        for &k in &lost {
+            self.bestial_test(k, "injured")?;
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.presence: the worst Daemonic Presence penalty j
+    /// stands in for a k test.
+    fn presence(&self, j: usize, k: &str) -> i64 {
+        let mut worst = 0;
+        let units = self.s["units"].as_array().map_or(0, Vec::len);
+        for s in 0..units {
+            let p = &self.sheets[s]["card"]["daemonic_presence"];
+            if !p.is_object() || s == j || !p["tests"].as_array().is_some_and(|t| t.contains(&json!(k)))
+                || !self.present(s)
+                || truthy(&p["enemies"]) && !self.enemies(s).contains(&j)
+            {
+                continue;
+            }
+            if let Some(range) = p["range_ft"].as_f64() {
+                let reach = if self.same_plane(j, s) { self.dist(j, s) } else { f64::INFINITY };
+                if reach > range {
+                    continue;
+                }
+            }
+            worst = worst.min(p["modifier"].as_i64().unwrap_or(0));
+        }
+        worst
+    }
+
+    /// abilities.Turn.bestial_test: 40K Bestial, a Willpower Test when
+    /// frightened or injured; failed, it flees, out of the fight.
+    fn bestial_test(&mut self, j: usize, why: &str) -> R<()> {
+        if !truthy(&self.sheets[j]["card"]["bestial"]) || !self.present(j) || self.done() {
+            return Ok(());
+        }
+        let mut event = json!({"actor": j, "tester": j, "test": "wp", "kind": "bestial", "modifier": 0,
+                               "bestial": why});
+        if !self.testable(j, "wp") {
+            event["result"] = json!("missing wp");
+            self.event(event);
+            return Ok(());
+        }
+        let (passed, _, _) = self.d100_roll(j, "wp", Some("bestial"), 0, "tens", &mut event, "", 101)?;
+        self.event(event);
+        if !passed {
+            self.s["units"][j]["conceded"] = json!(true);
+            self.event(json!({"actor": j, "flees": true}));
         }
         Ok(())
     }
@@ -10557,7 +10615,8 @@ impl Turn {
         self.s["units"][j]["shock_turn"] = self.s["units"][j]["turns"].clone();
         self.s["units"][j]["shock_source"] = json!(source);
         self.event(json!({"actor": j, "shock": roll, "result": row["summary"]}));
-        self.shock_row(j, source, &row)
+        self.shock_row(j, source, &row)?;
+        self.bestial_test(j, "frightened")
     }
 
     /// abilities.Turn.shock_rounds: a Shock Table duration, rounds or dice

@@ -442,6 +442,8 @@ def critical_text(trace, e):
         if not n:
             return f"{who} no longer faces Fear"
         return f"{who} faces Fear {n}: {-10 * n:+d} on Willpower tests while it stands"
+    if e.get("flees"):
+        return f"{who} flees the fight"
     if "warp_banished" in e:
         return f"{who} fails to hold its form: {e['warp_banished']} Damage casts it back into the warp"
     if "warp_damage" in e:
@@ -605,8 +607,9 @@ def line(trace, entry, bound=None):
         if e.get("result") == "passed":
             return f"{head}: passes unrolled"
         reroll = f" (re-rolled {e['first_roll']}, {e['reroll']})" if "first_roll" in e else ""
+        aura = f" (Daemonic Presence {e['daemonic_presence']})" if "daemonic_presence" in e else ""
         verdict = "succeeds" if e.get("result") == "success" else "fails"
-        return f"{head} {e['roll']} vs {e['target_number']}{reroll}: {verdict}"
+        return f"{head} {e['roll']} vs {e['target_number']}{aura}{reroll}: {verdict}"
     if "save" in e and {"roll", "bonus", "dc"} <= e.keys():
         verdict = "succeeds" if e["roll"] + e["bonus"] >= e["dc"] else "fails"
         return (f"{name(trace, e['actor'])} {e['save']} save {e['roll']}{e['bonus']:+d}="
