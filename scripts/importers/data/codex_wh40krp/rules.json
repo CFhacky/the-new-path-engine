@@ -8604,8 +8604,8 @@
   ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Multiple Arms": {
-  "sha256": "bdb304040c872f34729e9260d8037d666fb64a3c83059d0fda8af71b236d2c00",
-  "gap": "needs primitive: extend two_weapon_pairs so that with Two Weapon Wielder (Melee) and Multiple Arms (X) the best melee/natural weapon gives X//2 additional attacks in the Full Action at the two-weapon penalty. Random X ('1d5', '1d10') rolled at card build. Athletics never arises. Verified BC 21095-21105."
+  "sha256": "b062dac04bc6d1d896b9bbd07102ec84b010e37d619a7dfb34d38575ddee9f61",
+  "gap": "already applied: with Two-Weapon Wielder (Melee), creature_card.two_weapon_pairs gives the melee Half Action X // 2 more attacks with the best melee weapon at the two-weapon penalty (no second weapon profile needed); without the talent the trait gives no attack, as the book says. The Athletics bonus never arises in a fight."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Natural Weapons": {
   "sha256": "cb8bd1b1de00764376fbea1c79afe6ba8594256be5b8022b4e06f8e58ed6473d",
@@ -10134,8 +10134,8 @@
   ]
  },
  "wh40krp_trait|Only War Core Rulebook|Multiple Arms": {
-  "sha256": "3c3756d3c4fa6d50be14f9da92a81a79e716321bd502e417fb9d8a52d1273b83",
-  "gap": "needs primitive: extend two_weapon_pairs (codex_wh40krp.py 798) so that, with Two-Weapon Wielder (Melee) and Multiple Arms (X), the creature's best melee/natural weapon may fill the extra attacks: X//2 additional melee attacks in the Full Action at the two-weapon penalty (-20, -10 with Ambidextrous), even with only one weapon profile. Random X ('1d10') rolled at card build. Athletics +10 never arises. Verified OW 17149-17159."
+  "sha256": "b062dac04bc6d1d896b9bbd07102ec84b010e37d619a7dfb34d38575ddee9f61",
+  "gap": "already applied: with Two-Weapon Wielder (Melee), creature_card.two_weapon_pairs gives the melee Half Action X // 2 more attacks with the best melee weapon at the two-weapon penalty (no second weapon profile needed); without the talent the trait gives no attack, as the book says. The Athletics bonus never arises in a fight."
  },
  "wh40krp_trait|Only War Core Rulebook|Natural Weapons": {
   "sha256": "cb8bd1b1de00764376fbea1c79afe6ba8594256be5b8022b4e06f8e58ed6473d",

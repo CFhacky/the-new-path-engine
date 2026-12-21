@@ -966,7 +966,11 @@ def card_talents(card, entry, ch):
             card["omitted"] += list(row.get("omitted", []))
         else:
             left.append(talent)
-    two_weapon_pairs(card, talents, left)
+    line = next((k for k in LINE_CORE if fold(entry.get("book") or "").startswith(k)), None)
+    arms = next((int(m[1]) for t in entry["stats"].get("traits") or []
+                 if (m := re.fullmatch(r"multiple arms (\d+)", fold(t)))), 0)
+    two_weapon_pairs(card, talents, left, arms if line not in MULTIPLE_ARMS_LINES else 0,
+                     half_action=line in ("only war", "black crusade"))
     card["omitted"] = [x for x in card["omitted"] if not x.startswith("talents, traits")]
     if left:
         card["omitted"].append("talents not applied: " + ", ".join(left))
@@ -1170,7 +1174,7 @@ def card_traits(card, entry):
         card["omitted"].append("traits not applied: " + ", ".join(left))
 
 
-def two_weapon_pairs(card, talents, left):
+def two_weapon_pairs(card, talents, left, arms=0, half_action=False):
     """Two-Weapon Wielder (DEATHWATCH core p. 136): "When armed with two
     weapons of the same type, the character may spend a Full Action to
     attack with both", each test at -20; with Ambidextrous (p. 116) "the
@@ -1178,7 +1182,25 @@ def two_weapon_pairs(card, talents, left):
     (Ballistic) the best two ranged; a bare Two-Weapon Wielder is both. A
     weapon that already strikes more than once (offsets) is not paired.
     Ambidextrous alone removes the off-hand -20, which no attack here takes
-    (each is made with the creature's best hand)."""
+    (each is made with the creature's best hand).
+
+    Multiple Arms (X) on Only War and Black Crusade (OW core 17149-17159,
+    BC core 21095-21105): "for each pair of arms it has ... it may make an
+    additional attack as if wielding multiple melee weapons", which "still
+    requires Two-Weapon Wielder (Melee)": the melee Full Action gains X // 2
+    more attacks with the best melee weapon at the same penalty, and needs
+    no second weapon profile.
+
+    Only War and Black Crusade write Two-Weapon Wielder as a Half Action
+    (OW core 16684-16697, BC core 19732-19742): "after making a Half Action
+    Attack (this can be a Single Attack, a Swift Attack, or a Lightning
+    Attack with a melee weapon, or a single shot, semi-auto burst, or full
+    auto burst with a ranged weapon), he may make a single additional Half
+    Action Attack following the same restrictions with the other weapon",
+    both at -20; and without Ambidextrous the secondary hand takes "an
+    additional -20" (BC core 36441-36447). With ``half_action`` the pair is
+    a Half Action of two Swift or Lightning profiles as printed, and every
+    attack after the first is a secondary hand's."""
     wielder = [t for t in talents if fold(t).startswith("two weapon wielder")]
     ambidextrous = any(fold(t) == "ambidextrous" for t in talents)
     left[:] = [t for t in left if t not in wielder and fold(t) != "ambidextrous"]
@@ -1191,16 +1213,26 @@ def two_weapon_pairs(card, talents, left):
     abilities = card["abilities"]
     single = [k for k, r in abilities.items()
               if len(r["effects"]) == 1 and r["effects"][0]["op"] == "profile"
-              and "offsets" not in r["effects"][0] and not r.get("full_round")]
+              and (half_action or "offsets" not in r["effects"][0]) and not r.get("full_round")
+              # A weapon's own attack, not a reaction borrowing one
+              # (Furious Assault, Counter Attack).
+              and r.get("time") == "main" and "uses_weapon" not in r]
     step = idioms.test_modifier(-10 if ambidextrous else -20)
+    off_hand = 0 if ambidextrous or not half_action else idioms.test_modifier(-20)
     pairs = {}
     for kind in ("melee", "ballistic"):
         group = [k for k in single if bool(abilities[k]["effects"][0].get("ranged")) == (kind == "ballistic")]
-        if kind in kinds and len(group) > 1:
-            effects = [copy.deepcopy(abilities[k]["effects"][0]) for k in group[:2]]
-            for e in effects:
-                e["accuracy"] += step
-            pairs[f"{group[0]} and {group[1]}"] = dict(time="main", effects=effects, full_round=True)
+        extra = arms // 2 if kind == "melee" else 0
+        if kind in kinds and (len(group) > 1 or group and extra):
+            names = (group[:2] if len(group) > 1 else group * 2) + [group[0]] * extra
+            effects = [copy.deepcopy(abilities[k]["effects"][0]) for k in names]
+            for n, e in enumerate(effects):
+                e["accuracy"] += step + (off_hand if n else 0)
+            label = f"{group[0]} and {group[1]}" if len(group) > 1 else f"{group[0]} with both hands"
+            if extra:
+                label += f" and {extra} more arm{'s' * (extra > 1)}"
+            pairs[label] = dict(time="main", effects=effects,
+                                **({} if half_action else {"full_round": True}))
     if pairs:
         card["abilities"] = dict(sorted({**abilities, **pairs}.items(),
                                         key=lambda kv: rule_worth(kv[1]), reverse=True))

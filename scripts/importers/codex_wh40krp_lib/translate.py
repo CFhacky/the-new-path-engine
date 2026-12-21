@@ -2827,13 +2827,13 @@ GAPS.update({
     ("wh40krp_trait", RT, "Mind Scan"): (
         "no combat effect: . Source: RT core 19769-19800, a telepathic technique with range 250 m x Psy Rating. It senses the number, location, relative strength and psyker status of minds in range, and opens Mind Probe at 4 Degrees of Success. It gives nothing to damage, accuracy or defense, and sets no condition in a one-on-one fight. It is a psychic technique the parser read as a trait."),
     ("wh40krp_trait", BC, "Multiple Arms"): (
-        "needs primitive: extend two_weapon_pairs so that with Two Weapon Wielder (Melee) and Multiple Arms (X) the best melee/natural weapon gives X//2 additional attacks in the Full Action at the two-weapon penalty. Random X ('1d5', '1d10') rolled at card build. Athletics never arises. Verified BC 21095-21105."),
+        "already applied: with Two-Weapon Wielder (Melee), creature_card.two_weapon_pairs gives the melee Half Action X // 2 more attacks with the best melee weapon at the two-weapon penalty (no second weapon profile needed); without the talent the trait gives no attack, as the book says. The Athletics bonus never arises in a fight."),
     ("wh40krp_trait", DH, "Multiple Arms"): (
         "already applied: creature_card gives the melee profiles two attacks (Deathwatch: one more than Swift or Lightning Attack); the +10 Toughness is in the printed characteristic"),
     ("wh40krp_trait", DW, "Multiple Arms"): (
         "already applied: creature_card gives the melee profiles two attacks (Deathwatch: one more than Swift or Lightning Attack); the +10 Toughness is in the printed characteristic"),
     ("wh40krp_trait", OW, "Multiple Arms"): (
-        "needs primitive: extend two_weapon_pairs (codex_wh40krp.py 798) so that, with Two-Weapon Wielder (Melee) and Multiple Arms (X), the creature's best melee/natural weapon may fill the extra attacks: X//2 additional melee attacks in the Full Action at the two-weapon penalty (-20, -10 with Ambidextrous), even with only one weapon profile. Random X ('1d10') rolled at card build. Athletics +10 never arises. Verified OW 17149-17159."),
+        "already applied: with Two-Weapon Wielder (Melee), creature_card.two_weapon_pairs gives the melee Half Action X // 2 more attacks with the best melee weapon at the two-weapon penalty (no second weapon profile needed); without the talent the trait gives no attack, as the book says. The Athletics bonus never arises in a fight."),
     ("wh40krp_trait", RT, "Multiple Arms"): (
         "already applied: creature_card gives the melee profiles two attacks (Deathwatch: one more than Swift or Lightning Attack); the +10 Toughness is in the printed characteristic"),
     ("wh40krp_trait", DH, "Mutation"): (
