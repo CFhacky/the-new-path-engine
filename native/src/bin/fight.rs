@@ -1684,6 +1684,13 @@ fn critical_text(ids: &[String], e: &Value) -> Option<String> {
         }
         return Some(format!("{who} faces Fear {n}: {:+} on Willpower tests while it stands", -10 * n));
     }
+    if has("pain_tokens") {
+        // abilities POWER THROUGH PAIN.
+        return Some(format!("{who} feeds on the pain: Pain Token {} of 8", text(e, "pain_tokens")));
+    }
+    if has("pain_fate") {
+        return Some(format!("{who} spends 8 Pain Tokens on a Fate Point"));
+    }
     if has("instinct") {
         // abilities INSTINCTIVE BEHAVIOUR.
         if truthy(get("synapse")) {

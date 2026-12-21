@@ -2623,7 +2623,15 @@ SYNAPSE_CREATURE = dict(kind="card", card={"synapse": {"range_ft": "$synapse"}, 
                         params=["synapse"])
 INSTINCTIVE_BEHAVIOUR = dict(kind="card", card={"instinct": "$instinct", "tyranid": True},
                              params=["instinct"])
+# Power Through Pain (Rogue Trader: The Soul Reaver 9365-9393): a Pain
+# Token whenever living creatures within the Perception Bonus in metres are
+# killed, Stunned, take Critical Damage, suffer Blood Loss or fail a Fear or
+# Pinning Test, one per Action; eight buy a Fate Point (abilities POWER
+# THROUGH PAIN). The session-end Willpower Damage has no fight form.
+POWER_THROUGH_PAIN = dict(kind="card", card={"power_through_pain": {"range_ft": "$pain"}},
+                          params=["pain"])
 TRANSLATIONS.update({
+    ("wh40krp_trait", RT, "Power Through Pain"): POWER_THROUGH_PAIN,
     ("wh40krp_trait", DW, "Synapse Creature"): SYNAPSE_CREATURE,
     ("wh40krp_trait", DW, "Instinctive Behaviour"): INSTINCTIVE_BEHAVIOUR,
     **{("wh40krp_trait", b, "Toxic"): TOXIC_RETALIATION for b in [OW, BC]},
@@ -2853,8 +2861,6 @@ GAPS.update({
         "needs primitive: a cumulative opposed possession attack. Dark Heresy - Core Rulebook.pdf.md 41124-41165: Full Action within ~5 ft; opposed wp test (tens Degrees) each round, the net Degrees adding up. At 5 for the entity the victim is controlled (fight won; body +10 S/T and 1d10 Wounds = 5d10 HP on the x5 Wounds scale). At 5 for the victim the entity takes 1d10 damage (2d10 on the x2 scale; DH does not say armour is ignored, so normal DR) and cannot retry this fight. Test kind 'possession' (Resist Possession, translate.py 452-456). CORRECTION: the Wounds gain is x5 HP, not x2. Omitted: memory recall, mutation, the 2d10 T/WP loss and 1d10 Insanity aftermath."),
     ("wh40krp_trait", DW, "Possession"): (
         "needs primitive: a cumulative opposed possession attack, identical to the DH row. Deathwatch core 13821-13866: Full Action within ~5 ft, opposed wp test (tens Degrees) each round with the net Degrees adding up. At 5 net for the entity the victim is controlled (fight won; +10 S/T, +1d10 Wounds = 5d10 HP on the x5 Wounds scale). At 5 net for the victim the entity takes 1d10 damage (2d10, normal DR) and cannot retry this fight. Test kind 'possession'. CORRECTION: the Wounds gain is x5 HP, not x2. Omitted: memory recall, mutation, aftermath damage and Insanity."),
-    ("wh40krp_trait", RT, "Power Through Pain"): (
-        "needs primitive: a Pain Token counter. Source is not the RT core (0 hits) but Rogue Trader - The Soul Reaver.md 9365-9399. Each time one or more living creatures (not machines or daemonic) within PerB metres (x3.28 ft, rounded to 5) are killed, Stunned (ffg_stunned), take non-lethal Critical Damage, suffer Blood Loss, or fail a fear or pinning test, the card gains 1 token (at most one per Action or event). At 8 tokens it spends them for +1 fate (the existing 'fate' modifier, MODS line 415, read by fate_left at abilities.py 5618: one Fate re-roll of a failed d100 test, until encounter). Omitted: 1d5 Willpower Damage at session end, the Fate Point vanishing at session end, and the 'otherwise subjected to excruciating pain' GM-timed clause. CORRECTION to the Altered Physique hook (Soul Reaver 13061-13064: regain 1d5 lost Wounds per token): the Wounds-to-HP scale is x5 (idioms.HP_PER_WOUND = 5, as in Seal Wounds, translate.py 1641), not x2, so that is a heal of 5d5 HP per token."),
     ("wh40krp_trait", DH, "Programmed Instinct"): (
         "no combat effect: not in the DH core; defined on each creature's page as a behaviour script. Rechecked: Blood of Martyrs.md 13197-13200 (arco-flagellant: frenzy, must Berserk Charge on first entering combat, then Lightning Attack, attacks only its assigned target), 13289-13294 (choir drone: won't attack unless commanded); The Lathe Worlds.md 7679-7690 (Velox: outside its patrol area it loses Lightning Reflexes and attacks the closest target). These decide whether and whom the creature fights and which of its own listed talents it opens with. In a staged one-on-one fight it already fights its one opponent, and the arco's Frenzy, Berserk Charge and Lightning Attack are its own talent rows. Non-combatant drones, cherubs and skulls should not be staged as combatants. The Velox clause is a scene condition."),
     ("wh40krp_trait", BC, "Psyker"): (

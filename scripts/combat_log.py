@@ -442,6 +442,11 @@ def critical_text(trace, e):
         if not n:
             return f"{who} no longer faces Fear"
         return f"{who} faces Fear {n}: {-10 * n:+d} on Willpower tests while it stands"
+    if "pain_tokens" in e:
+        # abilities POWER THROUGH PAIN.
+        return f"{who} feeds on the pain: Pain Token {e['pain_tokens']} of 8"
+    if "pain_fate" in e:
+        return f"{who} spends 8 Pain Tokens on a Fate Point"
     if e.get("instinct"):
         # abilities INSTINCTIVE BEHAVIOUR.
         if e.get("synapse"):

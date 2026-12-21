@@ -2269,6 +2269,13 @@ def living(card):
     return not card.get("type") or card["type"]["type"] not in ("undead", "construct")
 
 
+def suffers(card):
+    """POWER THROUGH PAIN's living creature: "things that are not machines,
+    daemonic, or otherwise 'non-living'" (a 40K card's non_living flag, a
+    3.5 undead or construct)."""
+    return living(card) and not card.get("non_living")
+
+
 def aligned_entries(e, mods):
     """The profile's aligned dice and those its wielder's modifiers grant."""
     entries = list(e.get("aligned_dice", []))
@@ -3163,6 +3170,12 @@ def validate(report):
                     and type(c["synapse"]["range_ft"]) is int, "synapse is {range_ft}")
         if "instinct" in c:
             require(c["instinct"] in ("feed", "lurk"), "instinct is feed or lurk")
+        if "power_through_pain" in c:
+            p = c["power_through_pain"]
+            require(isinstance(p, dict) and set(p) == {"range_ft"} and type(p["range_ft"]) is int,
+                    "power_through_pain is {range_ft}")
+        if "non_living" in c:
+            require(c["non_living"] is True, "non_living is true")
         if "mob_rule" in c:
             m = c["mob_rule"]
             require(isinstance(m, dict) and set(m) == {"kin", "range_ft", "bonus"}
@@ -6200,6 +6213,43 @@ class Turn:
             and (card.get("mob_rule") or {}).get("kin") == spec["kin"]
             and self.pair_distance(j, s) <= spec["range_ft"])
 
+    def pain_scan(self, mark):
+        """POWER THROUGH PAIN (Rogue Trader: The Soul Reaver 9365-9393):
+        each holder gains one Pain Token when, since ``mark`` (the event
+        count and every creature's HP), one or more living creatures within
+        its range were killed, Stunned, took Critical Damage, suffered Blood
+        Loss or failed a Fear or Pinning Test: at most one token for the
+        turn's upkeep and one for its actions. Eight tokens buy a Fate Point
+        (a re-roll) for the fight. Returns the next mark."""
+        start, hp = mark
+        hurt = set()
+        for e in self.events[start:]:
+            if "critical_damage" in e:
+                hurt.add(e["target"])
+            if "critical_stunned" in e or "blood_loss" in e:
+                hurt.add(e["actor"])
+            if "stunned_rounds" in e or (e.get("kind") in ("fear", "pinning")
+                                         and e.get("result") == "failure" and "tester" in e):
+                hurt.add(e["tester"])
+        hurt |= {k for k in range(len(self.d)) if hp[k] > 0 >= self.d[k].hp}
+        hurt = [k for k in sorted(hurt) if suffers(self.c[k])]
+        for h, card in enumerate(self.c):
+            spec = card.get("power_through_pain")
+            if not spec or not self.present(h) or not any(
+                    k != h and self.pair_distance(h, k) <= spec["range_ft"] for k in hurt):
+                continue
+            u = self.u[h]
+            u["pain_tokens"] = u.get("pain_tokens", 0) + 1
+            self.events.append(dict(actor=h, pain_tokens=u["pain_tokens"]))
+            if u["pain_tokens"] >= 8:
+                u["pain_tokens"] -= 8
+                u["pain_fate"] = u.get("pain_fate", 0) + 1
+                u["mods"] = [m for m in u["mods"] if m["group"] != "pain.fate"]
+                u["mods"].append(dict(stat="fate", value=u["pain_fate"], group="pain.fate",
+                                      until="encounter", expiry=0))
+                self.events.append(dict(actor=h, pain_fate=u["pain_fate"]))
+        return len(self.events), [d.hp for d in self.d]
+
     def synapse(self, j):
         """SYNAPSE (DW core 13954-13962): a Tyranid within Willpower Bonus x
         10 metres of another present, non-hostile Synapse Creature is
@@ -7602,6 +7652,9 @@ class Turn:
         u = self.u[i]
         actor = self.d[i]
         require(not self.done(), "encounter already over")
+        # POWER THROUGH PAIN: the events and HP the next scan looks past
+        # (the step's, from its start).
+        pain = (0, list(self.hp_start))
         if "escape_snare" in plan or "snare" in u:
             require("snare" in u, "no Snare to escape")
             require(all(k == "escape_snare" or (k in ("main", "swift") and v == "pass") for k, v in plan.items()),
@@ -7741,6 +7794,7 @@ class Turn:
             self.critical_upkeep(i)
             self.instinct_upkeep(i)
             self.fear_upkeep(i)
+            pain = self.pain_scan(pain)
             self.pin_engaged(i)
             if choice and not cannot_act and "snare" in u and not self.done():
                 self.snare_escape(i, choice)
@@ -7805,6 +7859,7 @@ class Turn:
             self.pin_escape(i)
             actor.end_own_turn()
             self.warp_upkeep(i)
+            self.pain_scan(pain)
         for d, u in zip(self.d, self.u):
             u["native"] = asdict(d)
         self.s["index"] += 1
