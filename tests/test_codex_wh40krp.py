@@ -942,6 +942,20 @@ class Fear(unittest.TestCase):
         self.assertIn("casts it back into the warp", log)
         self.assertIn("Winner: Grey Knight Space Marine", log)
 
+    def test_stuff_of_nightmares_takes_only_a_killing_critical(self):
+        wraith = self.card("blood-wraith-40k")
+        self.assertIs(wraith["stuff_of_nightmares"], True)
+        self.assertLessEqual({"poison", "disease"}, set(wraith["effect_immunities"]))
+        log = run_fight(["--python", "blood-wraith-40k", "space-marine-40k", "--seed", "3"])
+        self.assertIn("Leg jerked painfully backwards: 1 Fatigue. (ignored: The Stuff of Nightmares)", log)
+        self.assertNotIn("Blood Wraith gains", log)
+        self.assertIn("Blood Wraith dies of Critical Damage", log)
+
+    def test_a_force_weapon_lifts_the_stuff_of_nightmares(self):
+        log = run_fight(["--python", "grey-knight-space-marine-40k", "blood-wraith-40k", "--seed", "1"])
+        self.assertIn("Blood Wraith takes Critical Damage 3 (rending, leg): Length of flesh ripped from leg: "
+                      "1 Fatigue, Blood Loss.\n", log)
+
     def test_shock_rows_follow_the_book(self):
         import abilities
         rows = {r["min"]: r for r in abilities.shock_table()}

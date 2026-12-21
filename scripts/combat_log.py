@@ -381,8 +381,9 @@ def critical_text(trace, e):
     """abilities 40K CRITICAL DAMAGE events, or None."""
     who = name(trace, e["actor"]) if "actor" in e else None
     if "critical_damage" in e:
+        ignored = " (ignored: The Stuff of Nightmares)" if e.get("nightmare_ignored") else ""
         return (f"{name(trace, e['target'])} takes Critical Damage {e['critical_damage']} "
-                f"({e['damage_type']}, {e['location']}): {e['critical_effect']}")
+                f"({e['damage_type']}, {e['location']}): {e['critical_effect']}{ignored}")
     if "critical_death" in e:
         return f"{who} dies of Critical Damage"
     if "explodes_m" in e:

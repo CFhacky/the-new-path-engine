@@ -298,6 +298,8 @@ const CARD_KEYS: &[&str] = &[
     "fear", "battle_brother",
     // abilities.Turn.warp_upkeep: 40K Warp Instability.
     "warp_instability",
+    // abilities STUFF_OF_NIGHTMARES.
+    "stuff_of_nightmares",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -1023,6 +1025,11 @@ fn vehicle_critical_table() -> &'static Value {
             .expect("the Vehicle Critical Hit Chart parses");
         all["rows"].clone()
     })
+}
+/// abilities.nightmare_bane: a psychic power's hit or a force, holy or
+/// sanctified weapon lifts The Stuff of Nightmares.
+fn nightmare_bane(e: &Value) -> bool {
+    truthy(&e["ffg_hit"]["psychic"]) || truthy(&e["daemonic_bane"])
 }
 /// abilities.fear_modifier: Table 9-6 0/-10/-20/-30 for Fear 1-4; Fear 5
 /// -50 (The Jericho Reach, the Hierophant), 10 more each degree past it.
@@ -9793,14 +9800,16 @@ impl Turn {
         Ok((success, degrees, Some(face)))
     }
 
-    fn ffg_stun(&mut self, i: usize, j: usize, spec: &Value, damage: i64) -> R<()> {
+    fn ffg_stun(&mut self, i: usize, j: usize, spec: &Value, damage: i64, bane: bool) -> R<()> {
         let kind = spec["kind"].as_str().expect("validated FFG Stun kind");
         let modifier = spec["modifier"].as_i64().expect("validated FFG Stun modifier");
         let mut event = json!({"actor": i, "tester": j, "test": "t", "kind": kind, "modifier": modifier});
         if kind == "concussive" && damage > 0 {
             event["prone_check_unresolved"] = json!(true);
         }
-        if self.sheets[j]["card"]["effect_immunities"].as_array().is_some_and(|xs| xs.contains(&json!("stun"))) {
+        if self.sheets[j]["card"]["effect_immunities"].as_array().is_some_and(|xs| xs.contains(&json!("stun")))
+            || truthy(&self.sheets[j]["card"]["stuff_of_nightmares"]) && !bane
+        {
             event["result"] = json!("immune");
         } else if !self.testable(j, "t") {
             event["result"] = json!("missing Toughness");
@@ -9970,7 +9979,7 @@ impl Turn {
     // ------------------------------------------------------------------
 
     /// abilities.Turn.forty_k_critical.
-    fn forty_k_critical(&mut self, i: usize, j: usize, kind: &str, location: Option<&str>) -> R<()> {
+    fn forty_k_critical(&mut self, i: usize, j: usize, kind: &str, location: Option<&str>, bane: bool) -> R<()> {
         let Some(spec) = self.sheets[j]["card"].get("critical_damage").cloned() else {
             return Ok(());
         };
@@ -10011,6 +10020,17 @@ impl Turn {
         if let Some(face) = face {
             event["location_d100"] = json!(face);
         }
+        if truthy(&self.sheets[j]["card"]["stuff_of_nightmares"]) && !bane {
+            // abilities STUFF_OF_NIGHTMARES: only a killing result counts.
+            let dies = truthy(&row["dies"]);
+            event["nightmare_ignored"] = json!(!dies);
+            self.event(event);
+            if dies {
+                self.set_nat(j, "hp", json!(0));
+                self.event(json!({"actor": j, "critical_death": true}));
+            }
+            return Ok(());
+        }
         self.event(event);
         self.critical_effect(i, j, &row, location)
     }
@@ -10030,7 +10050,7 @@ impl Turn {
                 if dealt != 0 {
                     let hp = self.op("damage", json!({"hp": self.ni(i, "hp"), "amount": dealt}))?;
                     self.set_nat(i, "hp", hp);
-                    self.forty_k_critical(j, i, "explosive", None)?;
+                    self.forty_k_critical(j, i, "explosive", None, false)?;
                     self.survive(i)?;
                 }
             } else {
@@ -10283,7 +10303,7 @@ impl Turn {
             let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": dealt}))?;
             self.set_nat(j, "hp", hp);
             let kind = e.get("damage_type").and_then(Value::as_str).unwrap_or("explosive").to_string();
-            self.forty_k_critical(j, j, &kind, None)?;
+            self.forty_k_critical(j, j, &kind, None, false)?;
             self.survive(j)?;
         }
         Ok(())
@@ -10683,7 +10703,7 @@ impl Turn {
                 self.event(event);
                 let hp = self.op("damage", json!({"hp": self.ni(j, "hp"), "amount": dealt}))?;
                 self.set_nat(j, "hp", hp);
-                self.forty_k_critical(j, j, "rending", Some("body"))?;
+                self.forty_k_critical(j, j, "rending", Some("body"), false)?;
                 self.survive(j)?;
             }
         }
@@ -11284,7 +11304,7 @@ impl Turn {
                     // to the body (DEATHWATCH core p. 260).
                     let location = self.hit_location.take().unwrap_or_else(|| "body".to_string());
                     let kind = if kind == "fire" { "energy" } else { kind }.to_string();
-                    self.forty_k_critical(i, j, &kind, Some(&location))?;
+                    self.forty_k_critical(i, j, &kind, Some(&location), nightmare_bane(e))?;
                 }
                 self.survive(j)?;
                 if value != 0 && j != i {
@@ -11529,7 +11549,7 @@ impl Turn {
                     self.snare(i, j, rating)?;
                 }
                 if let Some(stun) = e["ffg_hit"].get("stun_test") {
-                    self.ffg_stun(i, j, stun, value)?;
+                    self.ffg_stun(i, j, stun, value, nightmare_bane(e))?;
                 }
             }
         }
@@ -13521,7 +13541,7 @@ impl Turn {
             // abilities 40K CRITICAL DAMAGE.
             let kind = e.get("damage_type").and_then(Value::as_str).unwrap_or("impact").to_string();
             let location = x.get("armour").and_then(|a| a.get("location")).and_then(Value::as_str).map(String::from);
-            self.forty_k_critical(i, j, &kind, location.as_deref())?;
+            self.forty_k_critical(i, j, &kind, location.as_deref(), nightmare_bane(e))?;
             self.survive(j)?;
         }
         if x.get("defense_rolled") == Some(&json!(true)) {
@@ -13565,7 +13585,7 @@ impl Turn {
             if let Some(stun) = e.get("stun_test") {
                 let on_damage = stun.get("on_damage").and_then(Value::as_bool).unwrap_or(false);
                 if !on_damage || damaging {
-                    self.ffg_stun(i, j, stun, dealt_total)?;
+                    self.ffg_stun(i, j, stun, dealt_total, nightmare_bane(e))?;
                 }
             }
             if let Some(toxic) = e.get("toxic") {

@@ -8667,8 +8667,19 @@
   "gap": "already applied: creature_card gives the card no Critical Damage (it dies at 0 Wounds) and armour without hit locations"
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Stuff of Nightmares": {
-  "sha256": "f46c395c32cc621e29c11ca6fb5de91462e900cbdbb4eb6a406e8f8b501de87a",
-  "gap": "needs primitive: a critical_damage flag (e.g. lethal_only) under which forty_k_critical applies only a killing row and skips every other row part (stun, fatigue, prone, knockback, dropped weapon, useless limbs, blinding, characteristic loss, armour loss, bleeding/blood_loss, fire, death/wound chances), plus stun/poison/disease immunity, all lifted when the hit came from a psychic power, force weapon or holy attack (an attack-source tag the engine lacks)."
+  "sha256": "274528819d8baa04aa3c7ad13dc726fd09b6e0d683a15bd21d5b7494e77f83f0",
+  "kind": "card",
+  "card": {
+   "stuff_of_nightmares": true,
+   "effect_immunities": [
+    "poison",
+    "disease"
+   ]
+  },
+  "params": [],
+  "omitted": [
+   "need to breathe and environmental hazards (none in a fight)"
+  ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Sturdy": {
   "sha256": "3cb47eee55591b9d98b6e7b94b453de01a8da94f4216ba60be33a87243e8ac70",
@@ -9097,8 +9108,19 @@
   "gap": "already applied: creature_card gives the card no Critical Damage (it dies at 0 Wounds) and armour without hit locations"
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Stuff of Nightmares": {
-  "sha256": "e9fbe49c92061a23a7eae637c36c6193d43716ab91c0d65a01ea2eb7782fdb75",
-  "gap": "needs primitive: lethal-only Critical Damage (only a killing row applies; blood_loss and critical-row stuns skipped), plus stun/poison/disease immunity, all lifted for psychic-power, force-weapon or holy-attack damage (no attack-source tag exists)."
+  "sha256": "274528819d8baa04aa3c7ad13dc726fd09b6e0d683a15bd21d5b7494e77f83f0",
+  "kind": "card",
+  "card": {
+   "stuff_of_nightmares": true,
+   "effect_immunities": [
+    "poison",
+    "disease"
+   ]
+  },
+  "params": [],
+  "omitted": [
+   "need to breathe and environmental hazards (none in a fight)"
+  ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Sturdy": {
   "sha256": "3cb47eee55591b9d98b6e7b94b453de01a8da94f4216ba60be33a87243e8ac70",
@@ -9583,8 +9605,19 @@
   "gap": "needs primitive: one shared test kind on every Willpower test a target makes to resist a mind-affecting psychic power. The DW talent table (Core Rulebook 11732-11734) summarises the rule as re-rolling failed WP Tests to resist Psychic Powers. The full Dark Heresy entry (Core Rulebook.pdf.md 19493-19504) limits it to powers that affect the mind: 'Psychic Powers that have a physical effect, such as Telekinesis, are unaffected'. The kind must therefore go only on mind-affecting resistance tests. CORRECTION to the engine reasoning: Fire Bolt's 'psychic_bolt' test (translate.py 1022-1026, 1326) is the caster's own test to hit, not the target's resistance. The real resistance tests in the rows are Inflict Pain's target-side WP test (translate.py 1367-1368, no kind) and the opposed WP of Chaos Mind (translate.py 1056-1059, opposed with no kind; abilities.py 1969-1977 and 6071-6075 allow an opposed 'kind'). Psychic Crush is opposed by Toughness, a physical effect that Strong Minded does not cover. test_reroll.<kind> already works (abilities.py 5657 and 5671 check names [k, kind], and the opposed roll passes o.get('kind')). test_reroll.wp would wrongly also re-roll Fear and Pinning. After the mind-affecting resistance tests carry kind 'psychic_power' (target-side test kind and opposed.kind), the row is an initial mod: test_reroll.psychic_power = 1, until encounter, group 'strong-minded.test_reroll.psychic_power'."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Stuff of Nightmares": {
-  "sha256": "d8627b6b978252b2742b08beab52a5ee26c861f399e6cd534ebfb3dee512b00e",
-  "gap": "needs primitive: a critical_damage 'lethal_only' mode in forty_k_critical/critical_effect (only a 'dies' row takes effect; all non-lethal parts ignored), stun and poison immunity including critical-row stuns (apply_ffg_stun has no immunity check), all bypassed by a psychic-power, force-weapon or holy attack source tag."
+  "sha256": "274528819d8baa04aa3c7ad13dc726fd09b6e0d683a15bd21d5b7494e77f83f0",
+  "kind": "card",
+  "card": {
+   "stuff_of_nightmares": true,
+   "effect_immunities": [
+    "poison",
+    "disease"
+   ]
+  },
+  "params": [],
+  "omitted": [
+   "need to breathe and environmental hazards (none in a fight)"
+  ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Sturdy": {
   "sha256": "3cb47eee55591b9d98b6e7b94b453de01a8da94f4216ba60be33a87243e8ac70",
@@ -9908,8 +9941,19 @@
   ]
  },
  "wh40krp_trait|Only War Core Rulebook|Stuff of Nightmares": {
-  "sha256": "8a3f348367bd5af1187d34267b4c6c22dd06b389f47beaa05b39453d6f8f5df9",
-  "gap": "needs primitive: lethal-only Critical Damage and stun/bleeding/poison immunity, bypassed by damage from a psychic power, force weapon or holy attack (no source tag exists)."
+  "sha256": "274528819d8baa04aa3c7ad13dc726fd09b6e0d683a15bd21d5b7494e77f83f0",
+  "kind": "card",
+  "card": {
+   "stuff_of_nightmares": true,
+   "effect_immunities": [
+    "poison",
+    "disease"
+   ]
+  },
+  "params": [],
+  "omitted": [
+   "need to breathe and environmental hazards (none in a fight)"
+  ]
  },
  "wh40krp_trait|Only War Core Rulebook|Sturdy": {
   "sha256": "3cb47eee55591b9d98b6e7b94b453de01a8da94f4216ba60be33a87243e8ac70",
@@ -10316,8 +10360,19 @@
   "gap": "already applied: creature_card gives the card no Critical Damage (it dies at 0 Wounds) and armour without hit locations"
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Stuff of Nightmares": {
-  "sha256": "b170a6526fc15dd09bd9dbfd1fb4ea016a790deee84d52237c60881981c39621",
-  "gap": "needs primitive: lethal-only Critical Damage plus stun/bleeding/poison immunity, lifted for psychic-power, force-weapon and holy-attack damage (needs an attack-source tag); critical-row stuns bypass effect_immunities today (apply_ffg_stun 6022 has no immunity check)."
+  "sha256": "274528819d8baa04aa3c7ad13dc726fd09b6e0d683a15bd21d5b7494e77f83f0",
+  "kind": "card",
+  "card": {
+   "stuff_of_nightmares": true,
+   "effect_immunities": [
+    "poison",
+    "disease"
+   ]
+  },
+  "params": [],
+  "omitted": [
+   "need to breathe and environmental hazards (none in a fight)"
+  ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Sturdy": {
   "sha256": "3cb47eee55591b9d98b6e7b94b453de01a8da94f4216ba60be33a87243e8ac70",
