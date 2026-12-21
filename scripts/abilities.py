@@ -2220,12 +2220,19 @@ EXTRA_FLAGS = ("living", "per_multiplier", "drain")
 # counts; on a failed test "value" lands as untyped "toxic" energy, no DR. A
 # creature without characteristics takes the test as a Fortitude save
 # (TEST_SAVE); a card listing "poison" under effect_immunities is immune.
+# The Toxic trait (DW core 13997-14006, RT core 39262-39270): "a target hit
+# by its natural weapons must make a Toughness Test ... 1d10 points of
+# damage, ignoring Armour Points": "on_hit" tests every hit, damaging or
+# not, and "soak": "tb" lands the value as a 40K hit that ignores armour
+# but not Toughness.
 def validate_toxic(e):
     t = e["toxic"]
-    require(isinstance(t, dict) and set(t) == {"per_point", "scale", "value"}
+    require(isinstance(t, dict) and {"per_point", "scale", "value"} <= set(t)
+            <= {"per_point", "scale", "value", "on_hit", "soak"}
             and type(t["per_point"]) is int and -50 <= t["per_point"] <= 0
             and type(t["scale"]) is int and 1 <= t["scale"] <= 10
-            and isinstance(t["value"], str) and DICE.fullmatch(t["value"]) is not None,
+            and isinstance(t["value"], str) and DICE.fullmatch(t["value"]) is not None
+            and t.get("on_hit", True) is True and t.get("soak", "tb") == "tb",
             "invalid toxic")
 
 
@@ -3125,6 +3132,12 @@ def validate(report):
                     "critical_damage needs levels 10, hp_per_level, and HP above the critical line")
         if "bestial" in c:
             require(c["bestial"] is True, "bestial is true")
+        if "toxic_retaliation" in c:
+            t = c["toxic_retaliation"]
+            require(isinstance(t, dict) and set(t) == {"modifier", "value"}
+                    and type(t["modifier"]) is int and -100 <= t["modifier"] <= 0
+                    and isinstance(t["value"], str) and DICE.fullmatch(t["value"]) is not None,
+                    "toxic_retaliation is {modifier, value}")
         if "crawler" in c:
             require(c["crawler"] is True, "crawler is true")
         if "mob_rule" in c:
@@ -5792,8 +5805,30 @@ class Turn:
         else:
             failed = not self.d100_roll(j, "t", "toxic", modifier, "tens", event)[0]
         self.events.append(event)
-        if failed:
+        if failed and spec.get("soak") == "tb":
+            self.effect(i, dict(op="energy", target="other", value=spec["value"], kind="impact",
+                                ffg_hit=dict(pen=0, location="body", ignore_armour="all")))
+        elif failed:
             self.effect(i, dict(op="energy", target="other", value=spec["value"], kind="toxic"))
+
+    def toxic_retaliation(self, i, j, kind):
+        """TOXIC_RETALIATION (Only War core 17380-17389, Black Crusade core
+        21432-21440): i, who dealt Damage to the Toxic creature j, tests
+        Toughness at the card's modifier; a failure takes the value "of the
+        same type as the weapon which inflicted the hit) not reduced by
+        Armour or Toughness"."""
+        spec = self.c[j]["toxic_retaliation"]
+        event = dict(actor=j, tester=i, test="t", kind="toxic", modifier=spec["modifier"])
+        failed = False
+        if "poison" in self.c[i].get("effect_immunities", []):
+            event["result"] = "immune"
+        elif not self.testable(i, "t"):
+            event["result"] = "missing Toughness"
+        else:
+            failed = not self.d100_roll(i, "t", "toxic", spec["modifier"], "tens", event)[0]
+        self.events.append(event)
+        if failed:
+            self.effect(j, dict(op="energy", target="other", value=spec["value"], kind=kind))
 
     # ------------------------------------------------------------------
     # 40K CRITICAL DAMAGE (owner ruling 2026-12-19: 40K creatures fight on
@@ -7290,12 +7325,19 @@ class Turn:
                     self.snare(i, j, e["snare"])
                 if "stun_test" in e and (not e["stun_test"].get("on_damage") or damaging):
                     self.ffg_stun(i, j, e["stun_test"], dealt_total, nightmare_bane(e))
-                if "toxic" in e and damaging:
-                    # TOXIC: one test for each hit that dealt damage.
+                if "toxic" in e and (damaging or e["toxic"].get("on_hit")):
+                    # TOXIC: one test for each hit that dealt damage (the
+                    # Toxic trait: for each hit).
+                    extra = [h["damage"] for h in event.get("extra_hits", [])]
+                    for dealt in [dealt_total - sum(extra)] + extra:
+                        if (dealt > 0 or e["toxic"].get("on_hit")) and not self.done():
+                            self.toxic(i, j, e["toxic"], dealt)
+                if "toxic_retaliation" in self.c[j] and damaging:
+                    # TOXIC_RETALIATION: each hit that dealt the creature Damage.
                     extra = [h["damage"] for h in event.get("extra_hits", [])]
                     for dealt in [dealt_total - sum(extra)] + extra:
                         if dealt > 0 and not self.done():
-                            self.toxic(i, j, e["toxic"], dealt)
+                            self.toxic_retaliation(i, j, e.get("damage_type", "impact"))
             if declared is not None and not damaging:
                 declared["no_trigger_reason"] = (
                     event.get("active_defense", "active defense")

@@ -8724,8 +8724,17 @@
   "gap": "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Toxic": {
-  "sha256": "cef1b6832391a66e5e359f6e0fd7d74756f3beb0680b1c3418663053d8f63108",
-  "gap": "needs primitive: a retaliatory toxin. Anyone who deals damage to the holder makes a Toughness test at -10 x X ('plus_one' degrees, kind 'toxic'). On failure it takes 1d10 (2d10 at x2) of the attacking weapon's type, with no armour and no TB. The text sets no melee limit. The 'hurt' window (abilities.py 92, 7023) could carry this as a reaction, but card_traits allows only initial rules, cards and natural profiles. A profile's 'contact' (6933) belongs to the attacker's own strike, not the defender. Needed: a card key such as 'toxic_retaliation': {'per_point_x': -10, 'value': '2d10'}. Bare 'Toxic' means X = 0. This is not the natural-weapon toxin of the other lines."
+  "sha256": "03d10e451c0723f6151b878c8d77c1958dfde0b7ca5fed42fc2cf9e63c501680",
+  "kind": "card",
+  "card": {
+   "toxic_retaliation": {
+    "modifier": "={0-10*n}",
+    "value": "2d10"
+   }
+  },
+  "params": [
+   "n"
+  ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Undying": {
   "sha256": "b8808603d19e6c56fcc18fb04cd3d3437f0542b6f46d26e55c19c4452ea457c0",
@@ -9203,8 +9212,8 @@
   "gap": "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Toxic": {
-  "sha256": "3bb3718a3da4ce176c3d0f81d3435d950c7d1432153056950407be74798f8e90",
-  "gap": "needs primitive: profile toxic that triggers on every natural-weapon hit, not only damaging ones (abilities.py 6944), and deals 1d10 (2d10 at x2) reduced by TB but not Armour. The engine's toxic energy ignores all DR. Toughness test +0 (per_point 0)."
+  "sha256": "3addc3edefc96d3364fb4dd85b2971f5e381b765810fc9b2d178b16be27ba1d7",
+  "gap": "already applied: creature_card gives each natural-weapon profile the Toxic trait's toxin (codex_wh40krp.toxic_trait): every hit, a Toughness Test or 1d10 (or the bracketed dice) ignoring Armour Points but not Toughness (abilities TOXIC on_hit, soak tb)."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Trigger Word": {
   "sha256": "223838a20cc7aca669848069d40eca6249f352d6a996198234809dd563e73ddf",
@@ -9727,8 +9736,8 @@
   "gap": "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Toxic": {
-  "sha256": "c0bd0562443e562e48f4af17351288ce425cac28774c456086653f1c40669c16",
-  "gap": "needs primitive: . The existing profile 'toxic' (abilities.py 2189-2195, 5704-5719, 6944-6949) differs in two ways. (1) It tests only hits that dealt damage. (2) It deals the value as untyped energy with no DR at all, where the trait's poison should still be reduced by TB. Needed: trigger on any natural-weapon hit, and 2d10 (x2) reduced by TB only. The test is Toughness +0 (per_point 0 is valid). The nearest current shape, natural profile {'toxic': {'per_point': 0, 'scale': 2, 'value': '2d10'}}, misses fully soaked hits and ignores TB. Note: a weapon printed with the Toxic quality is already applied separately (codex_wh40krp.py 507-509, per_point -5)."
+  "sha256": "3addc3edefc96d3364fb4dd85b2971f5e381b765810fc9b2d178b16be27ba1d7",
+  "gap": "already applied: creature_card gives each natural-weapon profile the Toxic trait's toxin (codex_wh40krp.toxic_trait): every hit, a Toughness Test or 1d10 (or the bracketed dice) ignoring Armour Points but not Toughness (abilities TOXIC on_hit, soak tb)."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Tyranid": {
   "sha256": "92ddac4c224243638b5a44bbe7541039add9c71717446b39c1265fbbf3f4de15",
@@ -10081,6 +10090,19 @@
  "wh40krp_trait|Only War Core Rulebook|Touched by the Fates": {
   "sha256": "ba17a0f40a8920becc1b2bcca1156766ed8a976897226f215d3951040ded6cb7",
   "gap": "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."
+ },
+ "wh40krp_trait|Only War Core Rulebook|Toxic": {
+  "sha256": "03d10e451c0723f6151b878c8d77c1958dfde0b7ca5fed42fc2cf9e63c501680",
+  "kind": "card",
+  "card": {
+   "toxic_retaliation": {
+    "modifier": "={0-10*n}",
+    "value": "2d10"
+   }
+  },
+  "params": [
+   "n"
+  ]
  },
  "wh40krp_trait|Only War Core Rulebook|Unnatural Perception": {
   "sha256": "11c61f841797223adf3caffb01306fe827efffb2e01717a5a5e824fec13ce105",
@@ -10544,8 +10566,8 @@
   "gap": "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Toxic": {
-  "sha256": "2b78a3c782bc6ebb833c387b8fb41d5dc44929ab60ab66816a4e2373bbc51b45",
-  "gap": "needs primitive: profile toxic on every natural-weapon hit, dealing 1d10 (2d10 at x2) reduced by TB but not Armour Points. The engine tests only damaging hits, and its toxic energy takes no DR. Toughness +0 (per_point 0)."
+  "sha256": "3addc3edefc96d3364fb4dd85b2971f5e381b765810fc9b2d178b16be27ba1d7",
+  "gap": "already applied: creature_card gives each natural-weapon profile the Toxic trait's toxin (codex_wh40krp.toxic_trait): every hit, a Toughness Test or 1d10 (or the bracketed dice) ignoring Armour Points but not Toughness (abilities TOXIC on_hit, soak tb)."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Unnatural Intelligence": {
   "sha256": "8616553b3173a492344e7ac9f3362b5717d2e60ac169ca013bcd9b0ed46c4e00",

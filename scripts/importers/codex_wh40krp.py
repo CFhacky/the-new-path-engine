@@ -140,7 +140,25 @@ DUEL_QUALITIES = {"blast": "Blast: in a one-on-one fight only the target stands 
 # Claws, teeth, talons and the like: Natural Weapons, which a Power Field
 # parry cannot destroy (DEATHWATCH core p. 145).
 NATURAL_WEAPON = re.compile(r"\b(?:claws?|talons?|teeth|tooth|bites?|fangs?|jaws?|maws?|horns?|tails?|"
-                            r"tentacles?|mandibles?|pincers?|stingers?|tusks?|hooves|beaks?)\b", re.I)
+                            r"tentacles?|mandibles?|pincers?|stingers?|stings?|barbs?|tusks?|hooves|beaks?)\b",
+                            re.I)
+
+
+def toxic_trait(traits, line):
+    """The Toxic trait's natural-weapon toxin on Dark Heresy, Rogue Trader
+    and Deathwatch (DW core 13997-14006, RT core 39262-39270): a target hit
+    by the creature's natural weapons tests Toughness (+0) or takes 1d10
+    ignoring Armour Points ("Toxic (1d10)" names its dice). None without the
+    trait, or on Only War and Black Crusade, where Toxic (X) harms whoever
+    damages the creature instead (translate TOXIC_RETALIATION)."""
+    if line not in ("dark heresy", "rogue trader", "deathwatch"):
+        return None
+    for t in traits:
+        m = re.fullmatch(r"toxic(?: (\d*)d(\d+))?(?: .*)?", t)
+        if m and not t.startswith("toxic miasma"):
+            dice = idioms.damage(int(m[1] or 1), int(m[2]), 0)[0] if m[2] else idioms.damage(1, 10, 0)[0]
+            return dict(per_point=0, scale=idioms.DAMAGE_SCALE, value=dice, on_hit=True, soak="tb")
+    return None
 MELTA_NAME = re.compile(r"\bastartes\b.*\bmelta|\bmulti-melta\b|\bmeltagun\b", re.I)
 # DEATHWATCH core: Twin-linked +20 to hit; a Semi-Auto Burst +10 and an
 # extra hit every two Degrees of Success, a Full Auto Burst +20 and one every
@@ -493,6 +511,7 @@ def creature_card(entry):
     melee_offsets = [0, 0, 0] if s.get("lightning_attack") else [0, 0] if s.get("swift_attack") else [0]
     traits = [fold(t) for t in s.get("traits") or []]
     line = next((k for k in LINE_CORE if fold(entry.get("book") or "").startswith(k)), None)
+    toxin = toxic_trait(traits, line)
     if any(t.startswith("multiple arms") for t in traits) and line in MULTIPLE_ARMS_LINES:
         # Multiple Arms: the Multiple Attack action gains two attacks; on
         # Deathwatch, one more than Swift or Lightning Attack gives (the
@@ -579,6 +598,10 @@ def creature_card(entry):
             # A wielded weapon: a lost or useless weapon arm (40K CRITICAL
             # DAMAGE) leaves only the off hand.
             effect["requires_limb"] = "Arm/Weapon Hand"
+        elif not ranged and toxin and "toxic" not in qualities:
+            # The Toxic trait's toxin on a natural weapon; a weapon printing
+            # its own Toxic quality keeps that one.
+            effect["toxic"] = dict(toxin)
         if DAEMON_BANE & set(qualities):
             # Force, Holy and Sanctified weapons ignore the Daemonic trait's
             # added Toughness Bonus (DW core 13526-13528; abilities
@@ -944,7 +967,7 @@ TRAIT_ALIAS = {"dark sight": "Dark Sight", "darksight": "Dark Sight", "flier": "
 # A trait printed without its number: Unnatural Senses "usually 15 metres"
 # (DH core 41314-41320), Regeneration 1 (BC core 21353-21357), Brutal Charge
 # the books' fixed 3 (DW core 13498-13502).
-TRAIT_DEFAULT = {"Unnatural Senses": 15, "Regeneration": 1, "Brutal Charge": 3}
+TRAIT_DEFAULT = {"Unnatural Senses": 15, "Regeneration": 1, "Brutal Charge": 3, "Toxic": 0}
 # Fear's degrees by name (DEATHWATCH core Table 9-6).
 FEAR_DEGREE = {"disturbing": 1, "frightening": 2, "horrifying": 3, "terrifying": 4,
                "paralyzing": 5}

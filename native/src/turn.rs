@@ -308,6 +308,8 @@ const CARD_KEYS: &[&str] = &[
     "mob_rule",
     // roster/terrain: 40K Crawler ignores rough ground.
     "crawler",
+    // abilities TOXIC_RETALIATION.
+    "toxic_retaliation",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -4142,7 +4144,9 @@ impl Turn {
             // abilities.validate_toxic (TOXIC).
             if let Some(t) = e.get("toxic") {
                 let ok = t.as_object().is_some_and(|t| {
-                    t.len() == 3
+                    t.keys().all(|k| ["per_point", "scale", "value", "on_hit", "soak"].contains(&k.as_str()))
+                        && t.get("on_hit").is_none_or(|v| v == &json!(true))
+                        && t.get("soak").is_none_or(|v| v == &json!("tb"))
                         && t.get("per_point").and_then(Value::as_i64).is_some_and(|n| (-50..=0).contains(&n))
                         && t.get("scale").and_then(Value::as_i64).is_some_and(|n| (1..=10).contains(&n))
                         && t.get("value").and_then(Value::as_str).is_some_and(plain_dice)
@@ -9959,8 +9963,33 @@ impl Turn {
             failed = !self.d100_roll(j, "t", Some("toxic"), modifier, "tens", &mut event, "", 101)?.0;
         }
         self.event(event);
-        if failed {
+        if failed && spec.get("soak") == Some(&json!("tb")) {
+            self.effect(i, &json!({"op": "energy", "target": "other", "value": spec["value"].clone(), "kind": "impact",
+                                   "ffg_hit": {"pen": 0, "location": "body", "ignore_armour": "all"}}))?;
+        } else if failed {
             self.effect(i, &json!({"op": "energy", "target": "other", "value": spec["value"].clone(), "kind": "toxic"}))?;
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.toxic_retaliation (TOXIC_RETALIATION): i, who dealt
+    /// the Toxic creature j Damage, tests Toughness or takes the value of
+    /// its weapon's type, no Armour or Toughness.
+    fn toxic_retaliation(&mut self, i: usize, j: usize, kind: &str) -> R<()> {
+        let spec = self.sheets[j]["card"]["toxic_retaliation"].clone();
+        let modifier = spec["modifier"].as_i64().unwrap_or(0);
+        let mut event = json!({"actor": j, "tester": i, "test": "t", "kind": "toxic", "modifier": modifier});
+        let mut failed = false;
+        if self.sheets[i]["card"]["effect_immunities"].as_array().is_some_and(|xs| xs.contains(&json!("poison"))) {
+            event["result"] = json!("immune");
+        } else if !self.testable(i, "t") {
+            event["result"] = json!("missing Toughness");
+        } else {
+            failed = !self.d100_roll(i, "t", Some("toxic"), modifier, "tens", &mut event, "", 101)?.0;
+        }
+        self.event(event);
+        if failed {
+            self.effect(j, &json!({"op": "energy", "target": "other", "value": spec["value"].clone(), "kind": kind}))?;
         }
         Ok(())
     }
@@ -13682,16 +13711,31 @@ impl Turn {
                 }
             }
             if let Some(toxic) = e.get("toxic") {
-                if damaging {
-                    // abilities TOXIC: one test for each hit that dealt damage.
+                let on_hit = truthy(toxic.get("on_hit"));
+                if damaging || on_hit {
+                    // abilities TOXIC: one test for each hit that dealt
+                    // damage (the Toxic trait: for each hit).
                     let extra: Vec<i64> = x.get("extra_hits").and_then(Value::as_array).into_iter().flatten()
                         .map(|h| h["damage"].as_i64().unwrap_or(0)).collect();
                     let mut hits = vec![dealt_total - extra.iter().sum::<i64>()];
                     hits.extend(extra);
                     for dealt in hits {
-                        if dealt > 0 && !self.done() {
+                        if (dealt > 0 || on_hit) && !self.done() {
                             self.toxic(i, j, toxic, dealt)?;
                         }
+                    }
+                }
+            }
+            if self.sheets[j]["card"]["toxic_retaliation"].is_object() && damaging {
+                // abilities TOXIC_RETALIATION: each hit that dealt Damage.
+                let extra: Vec<i64> = x.get("extra_hits").and_then(Value::as_array).into_iter().flatten()
+                    .map(|h| h["damage"].as_i64().unwrap_or(0)).collect();
+                let mut hits = vec![dealt_total - extra.iter().sum::<i64>()];
+                hits.extend(extra);
+                let kind = e.get("damage_type").and_then(Value::as_str).unwrap_or("impact").to_string();
+                for dealt in hits {
+                    if dealt > 0 && !self.done() {
+                        self.toxic_retaliation(i, j, &kind)?;
                     }
                 }
             }

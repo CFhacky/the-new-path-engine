@@ -2600,7 +2600,15 @@ MOB_RULE = dict(kind="card", card={"mob_rule": {"kin": "$kin", "range_ft": 33, "
 # for difficult terrain: rough ground costs it nothing extra and does not
 # stop its charge (terrain.cost rough=False, roster charge check).
 CRAWLER = dict(kind="card", card={"crawler": True}, params=[])
+# Toxic (X) on Only War (core 17380-17389) and Black Crusade (core
+# 21432-21440): anyone that deals the creature Damage tests Toughness at
+# -10 x X or takes 1d10 of its weapon's type, not reduced by Armour or
+# Toughness (abilities TOXIC_RETALIATION).
+TOXIC_RETALIATION = dict(kind="card", card={"toxic_retaliation": {"modifier": "={0-10*n}",
+                                                                   "value": "2d10"}},
+                         params=["n"])
 TRANSLATIONS.update({
+    **{("wh40krp_trait", b, "Toxic"): TOXIC_RETALIATION for b in [OW, BC]},
     **{("wh40krp_trait", b, "Crawler"): CRAWLER for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Mob Rule"): MOB_RULE for b in [DH, RT, DW, OW]},
     **{("wh40krp_trait", b, "Daemonic Presence"): DAEMONIC_PRESENCE for b in [DH, RT, DW, OW, BC]},
@@ -2902,14 +2910,12 @@ GAPS.update({
         "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."),
     ("wh40krp_trait", RT, "Touched by the Fates"): (
         "already applied: creature_card reads Touched by the Fates (X), trait or talent, into the card's Fate Points (codex_wh40krp.touched_by_the_fates; bare, half the Willpower Bonus rounding up). Its Righteous Fury is the campaign's Fury, which the fused engine gives every creature."),
-    ("wh40krp_trait", BC, "Toxic"): (
-        "needs primitive: a retaliatory toxin. Anyone who deals damage to the holder makes a Toughness test at -10 x X ('plus_one' degrees, kind 'toxic'). On failure it takes 1d10 (2d10 at x2) of the attacking weapon's type, with no armour and no TB. The text sets no melee limit. The 'hurt' window (abilities.py 92, 7023) could carry this as a reaction, but card_traits allows only initial rules, cards and natural profiles. A profile's 'contact' (6933) belongs to the attacker's own strike, not the defender. Needed: a card key such as 'toxic_retaliation': {'per_point_x': -10, 'value': '2d10'}. Bare 'Toxic' means X = 0. This is not the natural-weapon toxin of the other lines."),
     ("wh40krp_trait", DH, "Toxic"): (
-        "needs primitive: profile toxic that triggers on every natural-weapon hit, not only damaging ones (abilities.py 6944), and deals 1d10 (2d10 at x2) reduced by TB but not Armour. The engine's toxic energy ignores all DR. Toughness test +0 (per_point 0)."),
+        "already applied: creature_card gives each natural-weapon profile the Toxic trait's toxin (codex_wh40krp.toxic_trait): every hit, a Toughness Test or 1d10 (or the bracketed dice) ignoring Armour Points but not Toughness (abilities TOXIC on_hit, soak tb)."),
     ("wh40krp_trait", DW, "Toxic"): (
-        "needs primitive: . The existing profile 'toxic' (abilities.py 2189-2195, 5704-5719, 6944-6949) differs in two ways. (1) It tests only hits that dealt damage. (2) It deals the value as untyped energy with no DR at all, where the trait's poison should still be reduced by TB. Needed: trigger on any natural-weapon hit, and 2d10 (x2) reduced by TB only. The test is Toughness +0 (per_point 0 is valid). The nearest current shape, natural profile {'toxic': {'per_point': 0, 'scale': 2, 'value': '2d10'}}, misses fully soaked hits and ignores TB. Note: a weapon printed with the Toxic quality is already applied separately (codex_wh40krp.py 507-509, per_point -5)."),
+        "already applied: creature_card gives each natural-weapon profile the Toxic trait's toxin (codex_wh40krp.toxic_trait): every hit, a Toughness Test or 1d10 (or the bracketed dice) ignoring Armour Points but not Toughness (abilities TOXIC on_hit, soak tb)."),
     ("wh40krp_trait", RT, "Toxic"): (
-        "needs primitive: profile toxic on every natural-weapon hit, dealing 1d10 (2d10 at x2) reduced by TB but not Armour Points. The engine tests only damaging hits, and its toxic energy takes no DR. Toughness +0 (per_point 0)."),
+        "already applied: creature_card gives each natural-weapon profile the Toxic trait's toxin (codex_wh40krp.toxic_trait): every hit, a Toughness Test or 1d10 (or the bracketed dice) ignoring Armour Points but not Toughness (abilities TOXIC on_hit, soak tb)."),
     ("wh40krp_trait", DH, "Trigger Word"): (
         "no combat effect: it switches an arco-flagellant between its passive and active profiles by spoken, voxed or telepathic code word (Blood of Martyrs 13190-13196; Disciples of the Dark Gods 2761-2768). The engine fights the active combat profile, and no fight sends or blocks trigger words."),
     ("wh40krp_trait", BC, "Unnatural Fellowship"): (
