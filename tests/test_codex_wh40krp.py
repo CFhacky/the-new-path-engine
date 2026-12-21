@@ -1067,6 +1067,26 @@ class Fear(unittest.TestCase):
             os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
             self.assertEqual(bridge.default_step(copy.deepcopy(state), {"main": "Astartes Combat Knife"}), ref)
 
+    def test_incorporeal_attacks_hurt_the_solid(self):
+        # Owner ruling 2026-12-21: an always-incorporeal creature's printed
+        # attacks hurt solid targets; mundane blows pass through it.
+        import fight
+        reaper = self.card("the-alley-reaper-40k")
+        self.assertEqual(reaper["incorporeal"], "always")
+        self.assertTrue(reaper["abilities"]["Huge industrial shears"]["effects"][0]["material"])
+        state, _ = fight.build(["the-alley-reaper-40k"], ["imperial-guardsman-40k"], 1)
+        state.update(order=[0, 1])
+        ref = r.step(copy.deepcopy(state), {"main": "Huge industrial shears"})
+        self.assertFalse([e for e in ref[1]["events"] if "passes_through" in e])
+        state, _ = fight.build(["imperial-guardsman-40k"], ["the-alley-reaper-40k"], 1)
+        state.update(order=[0, 1])
+        ref = r.step(copy.deepcopy(state), {})
+        hits = [e for e in ref[1]["events"] if e.get("attacker") == "Imperial Guardsman"]
+        self.assertTrue(all(not e.get("damage_dealt") for e in hits))
+        if NATIVE:
+            os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
+            self.assertEqual(bridge.default_step(copy.deepcopy(state), {}), ref)
+
     def test_blind_costs_weapon_skill_and_parry(self):
         import fight
         state, _ = fight.build(["space-marine-40k"], ["tyrant-guard-40k"], 1)

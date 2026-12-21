@@ -9171,8 +9171,15 @@
   "gap": "already applied: Dark Heresy - Creatures Anathema.md lines 256-259 ('natural weapons no longer count as Primitive'). The card's natural profiles are Primitive only when the printed weapon states it (codex_wh40krp.py 302-309, 497). If the Natural Weapons primitive later forces Primitive on natural profiles, it must skip creatures with this trait."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Incorporeal": {
-  "sha256": "78700b46a7d6f0a10be937e7be3951609db0fa9ec22d11abe7086564e0dc732c",
-  "gap": "needs primitive: 40K Incorporeal on a card (card key \"incorporeal\": true). (1) A strike against it deals 0 damage unless the attacker is itself incorporeal or Daemonic/a warp creature (card daemonic_toughness or a From Beyond/Daemonic tag), the strike is a psychic power (energy kind \"psychic\" / psychic_bolt), or the profile is a force weapon. (2) Its own strikes deal 0 damage to a target without the key unless the ability is marked as able to affect the material world. Ruling needed: whether the Warp Weapon quality on these creatures' attacks (Sadu'sen, Warp Spectre, Revenant; Alley Reaper's shears have none) counts as the 'suitable special ability'. Omitted: +30 Concealment, silent movement, passing through walls, Gellar fields (no terrain or stealth in a duel). Source: DH core 40964-40982."
+  "sha256": "2633ca17b1ead03381ec1d8c37cda0c2eb689975805be43e571e09b911c88162",
+  "kind": "card",
+  "card": {
+   "incorporeal": "always"
+  },
+  "params": [],
+  "omitted": [
+   "the Concealment bonus, silence, passing through walls and the Gellar Field (no hiding or walls in the fight)"
+  ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Machine": {
   "sha256": "ed478ec3754f1e84561cf613fc547a3e583158d8f64bb0740a4becb44cd794d7",
@@ -9705,8 +9712,15 @@
   "gap": "already applied: creature_card sets primitive only when the printed weapon carries the Primitive quality (_armour_terms, codex_wh40krp.py 302-309, called at 497), and these blocks print none (e.g. DW Termagant 'Claws (1d10+3 R; Pen 3)', Hormagaunt 'Scything Talons (1d10+5 R; Pen 3)'), so the profiles are already non-Primitive. The inherited Natural Weapons restriction (no Parry) is the Natural Weapons row's primitive, which must treat this trait as having Natural Weapons and must not force Primitive on it."
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Incorporeal": {
-  "sha256": "36119f594190c84f215096e32e2a9b19835df493abb56fe2aacd7066e2e716be",
-  "gap": "needs primitive: 40K Incorporeal on a card (card key \"incorporeal\"). Strikes against it deal 0 damage unless they come from an incorporeal or Daemonic/warp attacker, a psychic power (kind \"psychic\") or a force-weapon profile. Its own strikes deal 0 damage to non-incorporeal targets unless the ability is marked material-affecting. Ruling needed: whether the Revenant's Warp Weapon touch (1d10+5 E, Warp Weapon) counts as a 'suitable special ability'. Omitted: concealment, silence, walls, Gellar Field. Source: DW core 13686-13705."
+  "sha256": "2633ca17b1ead03381ec1d8c37cda0c2eb689975805be43e571e09b911c88162",
+  "kind": "card",
+  "card": {
+   "incorporeal": "always"
+  },
+  "params": [],
+  "omitted": [
+   "the Concealment bonus, silence, passing through walls and the Gellar Field (no hiding or walls in the fight)"
+  ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Instinctive Behaviour": {
   "sha256": "e2ceaed474175076af1c23d8249c2d7ece80a33275f6fc7faf670ec34f9c78d9",
