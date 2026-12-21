@@ -1621,6 +1621,7 @@ EXTRA = {
         "damage_type",
         "drop_lowest",
         "proven",
+        "die_cap",
         "extra_hits",
         "stun_test",
         "snare",
@@ -2706,6 +2707,12 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
             integer(e["proven"], 1, 10)
             require("check_bonus" not in e and not e.get("best_pair"),
                     "proven dice need an ordinary damage roll")
+        if "die_cap" in e:
+            # 40K Primitive (X) (Only War, Black Crusade): each damage die
+            # above X counts as X.
+            integer(e["die_cap"], 1, 10)
+            require("check_bonus" not in e and not e.get("best_pair"),
+                    "capped dice need an ordinary damage roll")
         if "extra_hits" in e:
             # EXTRA_HITS (40K Semi-Auto and Full Auto Bursts, Twin-linked,
             # Storm): more damage rolls when the attack beats the AC by a
@@ -6685,6 +6692,10 @@ class Turn:
                 floored = [max(d, e["proven"]) for d in rolls]
                 total += sum(floored) - sum(rolls)
                 rolls = floored
+            if e.get("die_cap"):
+                capped = [min(d, e["die_cap"]) for d in rolls]
+                total += sum(capped) - sum(rolls)
+                rolls = capped
             total *= e.get("scale", 1)
             dr_applied, _, final = f.armor_damage(total, dr, False, 1)
             if self.mod(j, "sovereignty"):
@@ -7069,6 +7080,11 @@ class Turn:
                     floored = [max(d, floor) for d in dice]
                     total += sum(floored) - sum(dice)
                     dice = floored
+                if e.get("die_cap"):
+                    # 40K Primitive (X): each die above X counts as X.
+                    capped = [min(d, e["die_cap"]) for d in dice]
+                    total += sum(capped) - sum(dice)
+                    dice = capped
                 if precision_applies():
                     precision = roll(e["precision"])
                 if e.get("best_pair"):

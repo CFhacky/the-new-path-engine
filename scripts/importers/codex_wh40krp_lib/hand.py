@@ -18,13 +18,14 @@ entry's source and omissions on the adversary.
 
 
 def weapon(name, dice, faces, bonus, kind, pen=0, *, range=None, single=None, qualities=(),
-           heavy=False):
+           heavy=False, primitive_cap=None):
     """One weapon in statblock.weapon form; melee when no range is given."""
     return dict(name=name, dice=dice, faces=faces, bonus=bonus, kind=kind, pen=pen,
                 range=float(range) if range is not None else None,
                 single=single if range is not None else None,
                 melee=range is None, qualities=sorted(qualities),
-                **({"heavy": True} if heavy else {}))
+                **({"heavy": True} if heavy else {}),
+                **({"primitive_cap": primitive_cap} if primitive_cap else {}))
 
 
 def unarmed(source, *omitted):
@@ -150,10 +151,11 @@ HAND = {
                             weapon("Splinter pods", 1, 10, 2, "R", 3, range=75, single=True,
                                    qualities=["toxic"])])),
     # Black Crusade: Tome of Fate p.98: the claws' profile sits in a second
-    # bracket the reader takes for the label.
+    # bracket the reader takes for the label; Primitive (8).
     K + "black crusade tome of fate|korvaskan mutant": dict(
         source="row text", omitted=[],
-        stats=dict(weapons=[weapon("Natural Weapons", 1, 10, 4, "R", 0, qualities=["primitive"])])),
+        stats=dict(weapons=[weapon("Natural Weapons", 1, 10, 4, "R", 0, qualities=["primitive"],
+                                   primitive_cap=8)])),
     K + "black crusade tome of fate|proteyan strain mutant": dict(
         source="row text", omitted=["weapons the victim used not applied"],
         stats=dict(weapons=[weapon("Natural Weapons", 1, 10, 6, "R", 2)])),
@@ -232,7 +234,8 @@ HAND = {
 # Primitive (7); the row lost the Weapons line.
 HAND[K + "black crusade core rulebook|renkard copax"] = dict(
     source="PDF page 392 (text layer)", omitted=["psychic powers and ensorcelled ward not applied"],
-    stats=dict(weapons=[weapon("Staff of Office", 1, 10, 2, "E", 0, qualities=["balanced", "primitive"])]))
+    stats=dict(weapons=[weapon("Staff of Office", 1, 10, 2, "E", 0, qualities=["balanced", "primitive"],
+                               primitive_cap=7)]))
 
 # Black Crusade core p.362 (PDF word positions): the characteristic row
 # prints "3 8" under Per and "3 3" under Fel; each pair sits under one column

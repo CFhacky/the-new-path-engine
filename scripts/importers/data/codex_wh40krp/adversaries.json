@@ -2141,7 +2141,8 @@
      "melee": true,
      "qualities": [
       "primitive"
-     ]
+     ],
+     "primitive_cap": 9
     },
     {
      "name": "Venamous Barb",
@@ -2155,7 +2156,8 @@
      "melee": true,
      "qualities": [
       "primitive"
-     ]
+     ],
+     "primitive_cap": 8
     },
     {
      "name": "Shoddy Shotgun",
@@ -2568,7 +2570,8 @@
       "primitive",
       "tearing",
       "toxic"
-     ]
+     ],
+     "primitive_cap": 6
     },
     {
      "name": "Plague Sword",
@@ -2653,7 +2656,8 @@
      "qualities": [
       "balanced",
       "primitive"
-     ]
+     ],
+     "primitive_cap": 7
     }
    ],
    "dodge": null,
@@ -3398,7 +3402,8 @@
      "qualities": [
       "primitive",
       "toxic"
-     ]
+     ],
+     "primitive_cap": 8
     },
     {
      "name": "Kroot short-bow",
@@ -3414,7 +3419,8 @@
       "primitive",
       "reliable",
       "toxic"
-     ]
+     ],
+     "primitive_cap": 7
     },
     {
      "name": "claw net",
@@ -3616,7 +3622,8 @@
       "devastating",
       "other quality",
       "primitive"
-     ]
+     ],
+     "primitive_cap": 7
     }
    ],
    "dodge": null,
@@ -4829,7 +4836,8 @@
       "primitive",
       "snare"
      ],
-     "heavy": true
+     "heavy": true,
+     "primitive_cap": 9
     }
    ],
    "dodge": null,
@@ -5184,7 +5192,8 @@
       "inaccurate",
       "primitive",
       "unreliable"
-     ]
+     ],
+     "primitive_cap": 8
     },
     {
      "name": "hook staff",
@@ -5199,7 +5208,8 @@
      "qualities": [
       "primitive",
       "toxic"
-     ]
+     ],
+     "primitive_cap": 8
     },
     {
      "name": "claw net",
@@ -5475,7 +5485,8 @@
      "qualities": [
       "primitive",
       "unbalanced"
-     ]
+     ],
+     "primitive_cap": 7
     },
     {
      "name": "claws",
@@ -6391,7 +6402,8 @@
      "qualities": [
       "primitive",
       "toxic"
-     ]
+     ],
+     "primitive_cap": 6
     }
    ],
    "dodge": null,
@@ -6541,7 +6553,8 @@
      "melee": true,
      "qualities": [
       "primitive"
-     ]
+     ],
+     "primitive_cap": 8
     }
    ],
    "dodge": 0,
@@ -6611,7 +6624,8 @@
       "primitive",
       "shocking",
       "unbalanced"
-     ]
+     ],
+     "primitive_cap": 7
     },
     {
      "name": "bow",
@@ -6626,7 +6640,8 @@
      "qualities": [
       "primitive",
       "reliable"
-     ]
+     ],
+     "primitive_cap": 6
     }
    ],
    "dodge": 10,
@@ -10708,7 +10723,8 @@
       "flexible",
       "primitive",
       "snare"
-     ]
+     ],
+     "primitive_cap": 8
     }
    ],
    "dodge": 10,
@@ -11340,7 +11356,8 @@
      "qualities": [
       "primitive",
       "unbalanced"
-     ]
+     ],
+     "primitive_cap": 7
     }
    ],
    "dodge": null,
@@ -11406,7 +11423,8 @@
      "melee": true,
      "qualities": [
       "primitive"
-     ]
+     ],
+     "primitive_cap": 7
     }
    ],
    "dodge": 0,
@@ -11667,7 +11685,8 @@
      "melee": true,
      "qualities": [
       "primitive"
-     ]
+     ],
+     "primitive_cap": 8
     }
    ],
    "dodge": 10,
@@ -12067,7 +12086,8 @@
      "melee": true,
      "qualities": [
       "primitive"
-     ]
+     ],
+     "primitive_cap": 9
     }
    ],
    "dodge": null,
@@ -13030,7 +13050,8 @@
      "melee": true,
      "qualities": [
       "primitive"
-     ]
+     ],
+     "primitive_cap": 6
     }
    ],
    "dodge": null,
@@ -43115,7 +43136,8 @@
      "qualities": [
       "primitive",
       "unwieldy"
-     ]
+     ],
+     "primitive_cap": 7
     }
    ],
    "dodge": null,

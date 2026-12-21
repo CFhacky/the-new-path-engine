@@ -2841,13 +2841,13 @@ GAPS.update({
     ("wh40krp_trait", RT, "Mutation"): (
         "needs primitive: Table 14-3 (RT core 39329-39350; the Mutant Outcast block at 39683-39715 misprints it as 'table 14-2') as rows, plus a seeded table roll at card build. The Mutant Outcast rolls once and re-rolls results over 50; duplicates are re-rolled. Each result applies its own changes: characteristic changes, +Wounds at +5 HP each, Unnatural Toughness as unnatural_multipliers t (raising DR through TB), and granted traits such as Fear, Flyer or Phase. No single fixed row expresses it."),
     ("wh40krp_trait", BC, "Natural Weapons"): (
-        "needs primitive: the Primitive (7) damage die cap (each die above 7 counts as 7); creature_card already keeps natural weapons from parrying"),
+        "already applied: creature_card does not parry with natural weapons and gives them Primitive (7), each damage die above 7 counting as 7 (die_cap), unless the block has Deadly or Improved Natural Weapons or the profile prints its own Primitive (X)"),
     ("wh40krp_trait", DH, "Natural Weapons"): (
         "already applied: creature_card does not parry with natural weapons and makes them Primitive unless the block has Improved or Deadly Natural Weapons"),
     ("wh40krp_trait", DW, "Natural Weapons"): (
         "already applied: creature_card does not parry with natural weapons and makes them Primitive unless the block has Improved or Deadly Natural Weapons"),
     ("wh40krp_trait", OW, "Natural Weapons"): (
-        "needs primitive: the Primitive (7) damage die cap (each die above 7 counts as 7); creature_card already keeps natural weapons from parrying"),
+        "already applied: creature_card does not parry with natural weapons and gives them Primitive (7), each damage die above 7 counting as 7 (die_cap), unless the block has Deadly or Improved Natural Weapons or the profile prints its own Primitive (X)"),
     ("wh40krp_trait", RT, "Natural Weapons"): (
         "already applied: creature_card does not parry with natural weapons and makes them Primitive unless the block has Improved or Deadly Natural Weapons"),
     ("wh40krp_trait", DH, "Overwhelming"): (

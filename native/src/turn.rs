@@ -468,6 +468,7 @@ const PROFILE_KEYS: &[&str] = &[
     "damage_type",
     "drop_lowest",
     "proven",
+    "die_cap",
     "extra_hits",
     "stun_test",
     "snare",
@@ -4107,6 +4108,15 @@ impl Turn {
                     || e.get("best_pair").is_some_and(truthy)
                 {
                     return unsupported(format!("proven dice on {name}"));
+                }
+            }
+            // abilities.validate die_cap (40K Primitive (X)).
+            if let Some(p) = e.get("die_cap") {
+                if !p.as_i64().is_some_and(|n| (1..=10).contains(&n))
+                    || e.contains_key("check_bonus")
+                    || e.get("best_pair").is_some_and(truthy)
+                {
+                    return unsupported(format!("capped dice on {name}"));
                 }
             }
             // abilities.validate EXTRA_HITS (40K bursts, Twin-linked, Storm).
@@ -12791,6 +12801,13 @@ impl Turn {
                 }
                 total += rolls.iter().sum::<i64>() - before;
             }
+            if let Some(p) = e.get("die_cap").and_then(Value::as_i64).filter(|p| *p > 0) {
+                let before: i64 = rolls.iter().sum();
+                for r in &mut rolls {
+                    *r = (*r).min(p);
+                }
+                total += rolls.iter().sum::<i64>() - before;
+            }
             total *= scale;
             let armor = self.op("armor_damage", json!({"raw": total, "dr": dr, "ignores_armor": false, "multiplier": 1}))?;
             let mut damage = armor["final"].as_i64().unwrap_or(0);
@@ -13402,6 +13419,14 @@ impl Turn {
                         if *r < p {
                             *r = p;
                         }
+                    }
+                    dmg_total += dmg_rolls.iter().sum::<i64>() - before;
+                }
+                // abilities die_cap (40K Primitive (X)): each die above X counts as X.
+                if let Some(p) = e.get("die_cap").and_then(Value::as_i64).filter(|p| *p > 0) {
+                    let before: i64 = dmg_rolls.iter().sum();
+                    for r in &mut dmg_rolls {
+                        *r = (*r).min(p);
                     }
                     dmg_total += dmg_rolls.iter().sum::<i64>() - before;
                 }

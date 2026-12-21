@@ -521,12 +521,14 @@ def creature_card(entry):
         else:
             melee_offsets = melee_offsets if len(melee_offsets) > 1 else [0, 0]
     # Natural Weapons always count as Primitive unless Improved (the DW,
-    # DH and RT Traits chapters); Only War and Black Crusade's
-    # Primitive (7) caps the dice instead (not applied: see the trait row).
-    natural_primitive = (line in ("deathwatch", "dark heresy", "rogue trader")
-                         and any(t.startswith("natural weapon") for t in traits)
-                         and not any(t.startswith(("improved natural", "deadly natural"))
-                                     for t in traits))
+    # DH and RT Traits chapters); on Only War and Black Crusade they "have
+    # the Primitive (7) Special Quality, unless stated otherwise in the
+    # profile" (BC core 21174-21175, OW core 17178-17179), which Deadly
+    # (formerly Improved) Natural Weapons removes (BC core 21056-21060).
+    natural = (any(t.startswith("natural weapon") for t in traits)
+               and not any(t.startswith(("improved natural", "deadly natural")) for t in traits))
+    natural_primitive = natural and line in ("deathwatch", "dark heresy", "rogue trader")
+    natural_cap = 7 if natural and line in ("only war", "black crusade") else None
     has_melee = False
     weapon_parry = {}
     unwieldy = set()
@@ -583,9 +585,14 @@ def creature_card(entry):
                 effect["offsets"] = list(melee_offsets)
         qualities = list(w.get("qualities", []))
         if "primitive" in qualities and not ap_primitive:
-            # Only War and Black Crusade: Primitive (X) caps each damage die.
+            # Only War and Black Crusade: Primitive (X) caps each damage die
+            # (BC core 22134-22141: "any dice roll greater than the number in
+            # parenthesis (X) counts as that number").
             qualities.remove("primitive")
-            omitted.append(f"{label}: Primitive (X) damage die cap not applied")
+            if w.get("primitive_cap"):
+                effect["die_cap"] = w["primitive_cap"]
+            else:
+                omitted.append(f"{label}: Primitive without its number in the block")
         _armour_terms(effect, w.get("pen") or 0, qualities)
         if not ranged and "power field" in qualities:
             effect["power_field"] = True
@@ -594,6 +601,8 @@ def creature_card(entry):
             effect["power_category"] = "natural"
             if natural_primitive and "primitive" not in qualities:
                 effect["primitive"] = True
+            if natural_cap and "die_cap" not in effect:
+                effect["die_cap"] = natural_cap
         if not NATURAL_WEAPON.search(w["name"]) and fold(w["name"]) != "unarmed":
             # A wielded weapon: a lost or useless weapon arm (40K CRITICAL
             # DAMAGE) leaves only the off hand.

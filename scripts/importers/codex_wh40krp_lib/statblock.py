@@ -213,6 +213,10 @@ def weapon(item):
         qualities=sorted({quality(q) for q in qualities}),
         # A Heavy weapon is fired braced (see codex_wh40krp.creature_card).
         **({"heavy": True} if not melee and re.match(r"\s*heavy\b", head) else {}),
+        # Primitive (X): each damage die above X counts as X (Only War and
+        # Black Crusade; see codex_wh40krp.creature_card).
+        **{"primitive_cap": int(cap[1]) for q in qualities
+           if (cap := re.match(r"primitive\s*[\(\[]\s*(\d+)", q.strip(), re.I))},
     )
 
 
