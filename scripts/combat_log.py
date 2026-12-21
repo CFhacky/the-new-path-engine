@@ -429,6 +429,14 @@ def critical_text(trace, e):
         return f"{who} takes {e['test_penalty']:+d} on {tests} tests {lasting(e['rounds'])}"
     if "fatigue_gained" in e:
         return f"{who} gains {e['fatigue_gained']} Fatigue ({e['fatigue']} in all)"
+    if "passes_through" in e:
+        # abilities INCORPOREAL.
+        if e["passes_through"] == "insubstantial target":
+            return f"{who}'s blow passes through the insubstantial {name(trace, e['target'])}"
+        return f"{who}, insubstantial, cannot touch the solid {name(trace, e['target'])}"
+    if e.get("phase") in ("solid", "insubstantial"):
+        # abilities PHASE.
+        return f"{who} turns {e['phase']} (Phase, a Half Action)"
     if "khorne_ignores" in e:
         return f"{who} ignores {e['khorne_ignores']} (Blood for the Blood God)"
     if "blood_loss" in e:

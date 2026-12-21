@@ -8676,8 +8676,28 @@
   "gap": "already applied: creature_card does not parry with natural weapons and gives them Primitive (7), each damage die above 7 counting as 7 (die_cap), unless the block has Deadly or Improved Natural Weapons or the profile prints its own Primitive (X)"
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Phase": {
-  "sha256": "832682d7f95de98051f567a549acc252dda98fba94959d3e3cff063530937a1b",
-  "gap": "needs primitive: the 40K Incorporeal state, switched on or off by a Half Action (BC core 21176-21184; Incorporeal 21067-21081). While it is on, hits deal no damage unless the attacker is a daemon, a warp creature or another incorporeal creature, or the hit is psychic or from a Force weapon. The creature's own attacks deal no damage to non-incorporeal targets, and it gains Hoverer (6). A policy chooses when to switch, for example solid to attack and insubstantial otherwise. The engine has no incorporeal primitive: translate.py's INCORPOREAL gap (line 1441) is the same need, and the 'phase' stat is only a percentage miss chance. The +30 Stealth and passing through barriers have no fight effect."
+  "sha256": "2a388a863086fa7f8e98f245525ebbc943e6a73252bb69fd7fa172358543a40d",
+  "kind": "card",
+  "card": {
+   "incorporeal": "phase",
+   "hover_ceiling": "={feet(2)}"
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": "={5*((feet(12)+2)//5)}",
+     "until": "encounter",
+     "group": "incorporeal.hover"
+    }
+   ]
+  },
+  "params": [],
+  "omitted": [
+   "the Stealth bonus, silence and passing through walls and barriers (no hiding or walls in the fight)"
+  ]
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Possession": {
   "sha256": "5370883a3b7fb34f0c9fdc906f660cb373f79d8523dab6732a63be9bd2213752",
@@ -10262,8 +10282,15 @@
   "gap": "already applied: creature_card does not parry with natural weapons and gives them Primitive (7), each damage die above 7 counting as 7 (die_cap), unless the block has Deadly or Improved Natural Weapons or the profile prints its own Primitive (X)"
  },
  "wh40krp_trait|Only War Core Rulebook|Phase": {
-  "sha256": "a73f13fdab5de49f7f1e657fd0fa3887d4619957489c65a5eb3c837d8f350259",
-  "gap": "needs primitive: the 40K Incorporeal state, switched on or off by a Half Action (OW core 17180-17196). While on, the creature takes no damage except from daemons, warp creatures, other insubstantial creatures, psychic powers and Force weapons, and it deals none to solid targets. A policy chooses when to switch. The engine's 'phase' stat is only a percentage miss chance. The +30 Stealth and silence have no fight effect. This line's Phase text grants no Hoverer."
+  "sha256": "39106272d4ba944049107f5a02991ff2efeae9a1033827020e1468e177f36970",
+  "kind": "card",
+  "card": {
+   "incorporeal": "phase"
+  },
+  "params": [],
+  "omitted": [
+   "the Stealth bonus, silence and passing through walls and barriers (no hiding or walls in the fight)"
+  ]
  },
  "wh40krp_trait|Only War Core Rulebook|Quadruped": {
   "sha256": "89438523f2c187cdaa39608e4abc5ff205a70e88b04f81284002b1519df8b796",
@@ -10760,8 +10787,15 @@
   "gap": "needs primitive: extra melee attacks on distinct targets. With a Standard Attack, the swarm makes floor(current Wounds / 10) extra natural-weapon strikes, each against a foe different from the first target and from each other. It adds nothing one-on-one; against several foes it needs multi-target melee slots. Source: Rogue Trader - The Koronus Bestiary 14462-14466, 14675-14678."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Phase": {
-  "sha256": "cfc343c1652039c72fd5bf647a2c12c9b2cc5bbb16b9f999b9614e17bc4bff3d",
-  "gap": "needs primitive: the 40K Incorporeal state, switched on or off by a Half Action (RT core 39095-39103; Incorporeal 38928-38949, no Hoverer in RT). While on, hits deal no damage unless the attacker is a daemon, a Warp creature or another incorporeal creature, or the hit is psychic or from a force weapon. The creature deals no damage to non-incorporeal targets. A policy chooses when to switch. The 'phase' stat is a percentage miss chance, not immunity. The Concealment and Silent Move parts have no fight effect."
+  "sha256": "39106272d4ba944049107f5a02991ff2efeae9a1033827020e1468e177f36970",
+  "kind": "card",
+  "card": {
+   "incorporeal": "phase"
+  },
+  "params": [],
+  "omitted": [
+   "the Stealth bonus, silence and passing through walls and barriers (no hiding or walls in the fight)"
+  ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Power Through Pain": {
   "sha256": "1d2bc2be7adc47d8e88a91b33dc241214d034c18607719b854b6a65d051f396f",
