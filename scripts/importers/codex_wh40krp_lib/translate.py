@@ -2500,6 +2500,13 @@ FLYER = dict(rule=dict(time="initial", effects=[dict(
     op="mod", stat="flight", value="={5*((feet(2*n)+2)//5)}", until="encounter",
     group="flyer.flight")]), params=["n"], kind="flight",
     omitted=["altitude bands and falling (the engine's 3D positions stand in)"])
+# Hoverer (X) (DH core 41029-41032, RT core 38923-38926, DW core
+# 13681-13685, BC core 21061-21065): flies at X as its Agility Bonus for
+# Movement, only up to 2 metres above the ground; creature_card sets the
+# card's hover_ceiling (roster.Turn.under_ceiling).
+HOVERER = dict(rule=dict(time="initial", effects=[dict(
+    op="mod", stat="flight", value="={5*((feet(2*n)+2)//5)}", until="encounter",
+    group="hoverer.flight")]), params=["n"], kind="flight")
 # Unnatural Senses (X): perceives within X metres without sight, "usually 15
 # metres" (DH core 41314-41320, RT core 39288-39293, DW core 14084-14089, BC
 # core 21499-21503): blindsight.
@@ -2625,6 +2632,7 @@ TRANSLATIONS.update({
     **{("wh40krp_trait", b, "Dark Sight"): DARK_SIGHT for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "From Beyond"): FROM_BEYOND for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Flyer"): FLYER for b in [DH, RT, DW, OW, BC]},
+    **{("wh40krp_trait", b, "Hoverer"): HOVERER for b in [DH, RT, DW, OW, BC]},
     **{("wh40krp_trait", b, "Machine"): MACHINE for b in [DH, RT, DW, BC]},
     **{("wh40krp_trait", b, "Unnatural Senses"): UNNATURAL_SENSES for b in [DH, RT, DW, BC]},
     **{("wh40krp_trait", b, "Amorphous"): AMORPHOUS for b in [DH, RT, DW]},
@@ -2746,14 +2754,6 @@ GAPS.update({
         "needs primitive: confirmed at DH Core 18786-18795. Whenever the bearer Charges or Runs, all opponents take -20 BS to hit it with ranged weapons until the start of its next Turn: -4 accuracy, ranged only, against the bearer. The engine has no Run action and no incoming ranged-only modifier (no such stat in MODS; RANGED_VS_BEARER at translate.py 1111). This is the same gap as the talent row at translate.py 2314."),
     ("wh40krp_trait", RT, "Hard Target"): (
         "needs primitive: confirmed at RT Core 12456-12463 (Charge or Run Actions; -20 to BS Tests to hit with a ranged weapon until the start of the Explorer's next Turn), i.e. -4 accuracy on ranged attacks against the bearer. The engine has no Run action and no incoming ranged-only modifier. This is the same gap as translate.py 2317. The Rak'Gol (Koronus Bestiary 9452) carry this talent."),
-    ("wh40krp_trait", BC, "Hoverer"): (
-        "needs primitive: hover-only flight capped at 2 m (BC core 21061-21065: X replaces the Agility Bonus for Movement). Fly speed = feet(2X) rounded to 5. BC core 53727-53744 prints Movement 6/12/18/36 with Hoverer (6), giving 40 ft, the speed creature_card already sets. It must land unharmed when it stops flying."),
-    ("wh40krp_trait", DH, "Hoverer"): (
-        "needs primitive: hover-only flight capped at 2 m (about 5 ft) (DH core 41029-41032), since the 'flight' mod allows any height. Fly speed = feet(2X) rounded to 5, the same as the printed Movement. A bare 'Hoverer' uses the card's speed. It must land unharmed when it stops flying."),
-    ("wh40krp_trait", DW, "Hoverer"): (
-        "needs primitive: hover-only flight capped at 2 m (about 5 ft) above the ground (DW core 13681-13685, 22146-22186). The 'flight' mod (roster.py 1356-1361) has no ceiling, and route(fly=True) (terrain.py 196-205) climbs over obstacle tops. Fly speed = feet(2X) rounded to 5, which equals idioms.speed(2X) and the printed Movement. feet is in the converter's FUNCTIONS (codex_wh40krp.py 1636). terrain.cost already skips rough off the ground. The engine also needs an unharmed landing when it stops flying (check_landing applies a fall). The Python is the flight half, to use only once the cap exists. A bare 'Hoverer' uses the card's speed."),
-    ("wh40krp_trait", RT, "Hoverer"): (
-        "needs primitive: hover-only flight capped at 2 m above the ground (RT core 38923-38926), since the engine 'flight' mod has no ceiling. Fly speed = feet(2X) rounded to 5, matching the printed Movement. It must land unharmed when it stops flying."),
     ("wh40krp_trait", RT, "Hunting Frenzy"): (
         "needs primitive: confirmed at Koronus Bestiary.md 9452-9457 (Frenzy talent, entered at once as a Free Action) and RT Core 12376-12404 (+10 WS/S/T/WP; -20 BS/Int; attack the nearest enemy in melee; must use All-Out Attack in melee if possible; no Parry, retreat or flight; immune to Fear, Pinning, stunning and Fatigue; lasts the whole combat; no Psychic Techniques). Expressible as initial mods: char.s/char.t/char.wp +10 (these move damage and DR through the bonuses, abilities.py 1052-1070), char.int -20, frenzied_no_parry, test_pass.fear, test_pass.pinning. Missing: (1) melee-only +2 accuracy and ranged-only -4 accuracy. 'accuracy' is global, char.ws/char.bs touch only d100 tests, and Rak'Gol weapons are not natural profiles. (2) A forced All-Out Attack. abilities.py 6811-6816 sets all_out from frenzied_no_parry only when the defender has no dodge, and Rak'Gol have Dodge +10 (9449). (3) Stun immunity, which is a card key (effect_immunities 'stun'), not an initial mod; stun_resist is only a test. Omitted: Fatigue (not in the engine), psychic techniques (Rak'Gol have none), and nearest-enemy targeting (automatic one-on-one). The same open gap as the Frenzy talent rows at translate.py 2349-2351."),
     ("wh40krp_trait", OW, "Hyperactive Nymune Organ"): (

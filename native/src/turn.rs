@@ -310,6 +310,8 @@ const CARD_KEYS: &[&str] = &[
     "crawler",
     // abilities TOXIC_RETALIATION.
     "toxic_retaliation",
+    // roster.Turn.under_ceiling: 40K Hoverer.
+    "hover_ceiling",
     // noncombat.validate_noncombat: out-of-fight records; checked
     // (valid_noncombat) and echoed, never read by a turn.
     "noncombat",
@@ -5613,6 +5615,20 @@ impl Turn {
     fn clear(&self, a: &Value, b: &Value, blocked: &[&str]) -> bool {
         !self.zones().into_iter().any(|z| zone_has(z, blocked) && zone_span(a, b, z).is_some())
     }
+    /// roster.Turn.under_ceiling: 40K Hoverer flies no higher than the
+    /// card's hover_ceiling.
+    fn under_ceiling(&self, i: usize, points: &[Value]) -> R<()> {
+        let Some(ceiling) = self.sheets[i]["card"]["hover_ceiling"].as_f64() else {
+            return Ok(());
+        };
+        let above = points.iter().any(|p| {
+            p.as_array().is_some_and(|p| p.len() == 3 && p[2].as_f64().is_some_and(|z| z > ceiling))
+        });
+        if above {
+            return reject("a hoverer flies no higher than its ceiling");
+        }
+        Ok(())
+    }
     /// terrain.cost: the feet a→b costs (rough ground adds its overlap,
     /// unless the mover ignores it: 40K Crawler).
     fn cost(&self, a: &Value, b: &Value, rough: bool) -> R<f64> {
@@ -7243,6 +7259,7 @@ impl Turn {
             if immobile(unit) || unit.get("holding").is_some() || self.moved {
                 return reject("movement unavailable");
             }
+            self.under_ceiling(i, std::slice::from_ref(&toward))?;
             let speed = self.travel(i, false);
             let Some(end) = point(&toward) else {
                 return reject("expected finite [x,y,z]");
@@ -7379,6 +7396,7 @@ impl Turn {
                 Some(_) => return reject("empty route"),
                 None => vec![plan["move"].clone()],
             };
+            self.under_ceiling(i, &route)?;
             let origin = self.s["actors"][i]["position"].clone();
             // The route's length first (terrain.cost over math.dist). A point
             // that is not three numbers fails there in the reference with an

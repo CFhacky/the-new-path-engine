@@ -140,6 +140,8 @@ Owner ruling 2026-12-19: a 40K creature fights on past 0 Wounds. Card key `criti
 
 40K Toxic: on Dark Heresy, Rogue Trader and Deathwatch, each natural-weapon profile carries `toxic` with `on_hit` (a test for every hit) and `soak: "tb"` (the failure lands as a 40K hit that ignores armour, not Toughness). On Only War and Black Crusade, card key `toxic_retaliation` `{modifier, value}`: every hit that deals the creature damage has the attacker test Toughness at the modifier or take the value as its own weapon's damage type, unsoaked.
 
+40K Hoverer: the trait's flight speed is an initial `flight` mod (as Flyer), and card key `hover_ceiling` (7 ft, 2 m) refuses any move, path point or `toward` goal above it (`roster.Turn.under_ceiling`); a hovering route never climbs over a taller obstacle (`terrain.route` `ceiling`).
+
 40K Crawler: card key `crawler: true`. Rough ground adds nothing to the creature's movement cost (`terrain.cost` `rough=False`) and does not obstruct its charge.
 
 40K Mob Rule: card key `mob_rule` `{kin, range_ft, bonus}` (`ork` or `gretchin`, 33 ft, +10). A Willpower Test of kind `fear`, `snap_out`, `pinning` or `pinning_escape` gains the bonus for every other present, non-hostile creature of the same kin within range (`abilities.Turn.mob_bonus`; event key `mob_rule`).

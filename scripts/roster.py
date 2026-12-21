@@ -1364,6 +1364,16 @@ class Turn(a.Turn):
                                     self.u[i]["mods"])
         return travel
 
+    def under_ceiling(self, i, points):
+        """40K Hoverer: flight "only up to 2 metres" above the ground (DW
+        core 13681-13685): no point of the route above the card's
+        hover_ceiling (feet)."""
+        ceiling = self.c[i].get("hover_ceiling")
+        if ceiling is None:
+            return
+        require(not any(isinstance(p, list) and len(p) == 3 and isinstance(p[2], (int, float))
+                        and p[2] > ceiling for p in points), "a hoverer flies no higher than its ceiling")
+
     def land_speed(self, i, travel, haste=True):
         """The land speed after "speed" modifiers and haste (abilities.SPEED_MOD)."""
         x = self.people[i]
@@ -1547,12 +1557,14 @@ class Turn(a.Turn):
             if "entangled" in self.u[i]:
                 # SRD Entangled: half speed.
                 speed, fly = speed / 2, fly / 2
+            self.under_ceiling(i, [plan["toward"]])
             plan["path"] = terrain.advance(
                 self.zones,
                 x["position"],
                 point(plan["toward"]),
                 self.fogbound(x["position"], speed),
                 self.fogbound(x["position"], fly),
+                ceiling=self.c[i].get("hover_ceiling"),
             )
         stride = plan.get("stride")
         stride_used_for_route = False
@@ -1621,6 +1633,7 @@ class Turn(a.Turn):
                 require("tumble" in x or sheet_tumble(self.c[i]) is not None, "missing Tumble skill")
             route = plan.get("path", [plan.get("move")])
             require(isinstance(route, list) and route, "empty route")
+            self.under_ceiling(i, route)
             origin = x["position"]
             distance = budget = 0
             passages = self.occupied_passages(i, origin, route, tumble)
