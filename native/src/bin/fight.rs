@@ -1654,10 +1654,15 @@ fn critical_text(ids: &[String], e: &Value) -> Option<String> {
         }
         return Some(format!("{who}'s {k} {} {}", signed(&e["changed"]), lasting(get("rounds"))));
     }
+    if has("khorne_ignores") {
+        // abilities BLOOD FOR THE BLOOD GOD.
+        return Some(format!("{who} ignores {} (Blood for the Blood God)", text(e, "khorne_ignores")));
+    }
     if has("test_penalty") {
         let tests = match get("tests").and_then(Value::as_str) {
             Some("all") => "all".to_string(),
             Some("ws_bs") => "WS and BS".to_string(),
+            Some("bs") => "BS".to_string(),
             _ => text(e, "tests"),
         };
         return Some(format!("{who} takes {} on {tests} tests {}", signed(&e["test_penalty"]), lasting(get("rounds"))));

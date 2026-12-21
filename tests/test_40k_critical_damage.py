@@ -18,7 +18,7 @@ FIELDS = {"dies", "test", "stunned", "fatigue", "prone", "drop_weapon", "arm_use
           "leg_useless", "speed_half", "blinded", "bleeding", "catch_fire",
           "characteristic_damage", "characteristic_halved", "characteristic_mod",
           "test_penalty", "half_actions", "death_chance", "wound_chance", "unarmoured",
-          "armoured", "armour_loss", "knockback", "fatigue_per_metre", "summary", "source"}
+          "armoured", "armour_loss", "knockback", "fatigue_per_metre", "gore", "summary", "source"}
 PAIRS = (("genestealer-40k", "space-marine-40k"), ("space-marine-40k", "genestealer-40k"))
 
 
@@ -149,3 +149,35 @@ class VehicleChart(unittest.TestCase):
                 self.assertIn(", hull)", l)
             seen += len(hits)
         self.assertGreater(seen, 0)
+
+    def test_blood_for_the_blood_god(self):
+        # Gore and blood (Black Crusade core 52041-52044, Dark Heresy: Creatures
+        # Anathema 7891-7894): no Blood Loss, no blood in the eyes; a split
+        # kneecap still fells it. Physical damage (Rogue Trader: The Koronus
+        # Bestiary 12965-12968): no Blood Loss, no falling down from damage.
+        import copy
+        import os
+        import fight
+        import kernel_bridge as bridge
+        import roster as r
+        cases = (("flesh-hound-40k", 21, 14, "Blood Loss", None),
+                 ("flesh-hound-40k", 40, 64, "blood in the eyes", None),
+                 ("flesh-hound-40k", 40, 53, None, "knocked_prone"),
+                 ("flesh-hound-of-khorne-40k", 40, 102, "being knocked down", None))
+        for name, hp, seed, ignored, applied in cases:
+            state, _ = fight.build(["space-marine-40k"], [name], seed)
+            state["units"][1]["native"]["hp"] = hp
+            state.update(order=[0, 1])
+            ref = r.step(copy.deepcopy(state), {"main": "Astartes Combat Knife"})
+            events = ref[1]["events"]
+            self.assertTrue(any("critical_effect" in e for e in events), name)
+            self.assertFalse([e for e in events if e.get("blood_loss") and e.get("actor") == 1])
+            if ignored:
+                self.assertIn(ignored, [e.get("khorne_ignores") for e in events], (name, seed))
+            if applied:
+                self.assertTrue([e for e in events if e.get(applied) and e.get("actor") == 1], (name, seed))
+            if ignored == "being knocked down":
+                self.assertFalse([e for e in events if e.get("knocked_prone") and e.get("actor") == 1])
+            if NATIVE:
+                os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
+                self.assertEqual(bridge.default_step(copy.deepcopy(state), {"main": "Astartes Combat Knife"}), ref)

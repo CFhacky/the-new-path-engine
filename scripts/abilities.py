@@ -3178,6 +3178,9 @@ def validate(report):
                     and type(c["synapse"]["range_ft"]) is int, "synapse is {range_ft}")
         if "instinct" in c:
             require(c["instinct"] in ("feed", "lurk"), "instinct is feed or lurk")
+        if "blood_for_the_blood_god" in c:
+            require(c["blood_for_the_blood_god"] in ("gore", "damage"),
+                    "blood_for_the_blood_god is gore or damage")
         if "power_through_pain" in c:
             p = c["power_through_pain"]
             require(isinstance(p, dict) and set(p) == {"range_ft"} and type(p["range_ft"]) is int,
@@ -5998,7 +6001,15 @@ class Turn:
                 self.add_fatigue(j, metres * row["fatigue_per_metre"])
         if "fatigue" in row:
             self.add_fatigue(j, self.critical_roll(row["fatigue"]))
-        if row.get("prone"):
+        # BLOOD FOR THE BLOOD GOD: "gore" (Black Crusade core 52041-52044;
+        # Dark Heresy: Creatures Anathema) ignores the gore-and-blood effects,
+        # Blood Loss and blood in the eyes; "damage" (Rogue Trader: The
+        # Koronus Bestiary) ignores "Blood Loss, falling down due to damage,
+        # or penalties to Weapon Skill Tests".
+        khorne = self.c[j].get("blood_for_the_blood_god")
+        if row.get("prone") and khorne == "damage":
+            self.events.append(dict(actor=j, khorne_ignores="being knocked down"))
+        elif row.get("prone"):
             u["prone"] = True
             self.events.append(dict(actor=j, knocked_prone=True))
         if row.get("drop_weapon"):
@@ -6044,7 +6055,9 @@ class Turn:
                 self.critical_mod(j, "char." + k, -lost, "fight")
                 self.events.append(dict(actor=j, critical_characteristic=k, lost=lost))
         for k, rounds in row.get("characteristic_halved", {}).items():
-            if self.testable(j, k):
+            if k == "ws" and khorne == "damage":
+                self.events.append(dict(actor=j, khorne_ignores="Weapon Skill halved"))
+            elif self.testable(j, k):
                 value = self.characteristic(j, k)
                 self.events.append(dict(actor=j, critical_characteristic=k, halved=self.critical_mod(
                     j, "char." + k, -(value - value // 2), rounds)))
@@ -6053,16 +6066,26 @@ class Turn:
                 rounds = self.critical_mod(j, "char." + k, spec["value"], spec["rounds"])
                 self.events.append(dict(actor=j, critical_characteristic=k, changed=spec["value"],
                                         rounds=rounds))
-        if "test_penalty" in row:
+        if "test_penalty" in row and khorne and row.get("gore"):
+            self.events.append(dict(actor=j, khorne_ignores="blood in the eyes"))
+        elif "test_penalty" in row:
             spec = row["test_penalty"]
-            if spec["tests"] == "ws_bs":
+            tests = spec["tests"]
+            if tests == "ws_bs" and khorne == "damage":
+                # The Weapon Skill half does not apply: Ballistic Skill only.
+                tests = "bs"
+                rounds = self.critical_mod(j, "accuracy.ranged", test_modifier_d20(spec["value"]),
+                                           spec["rounds"])
+            elif tests == "ws_bs":
                 rounds = self.critical_mod(j, "accuracy", test_modifier_d20(spec["value"]),
                                            spec["rounds"])
             else:
-                rounds = self.critical_mod(j, "test." + spec["tests"], spec["value"], spec["rounds"])
-            self.events.append(dict(actor=j, test_penalty=spec["value"], tests=spec["tests"],
+                rounds = self.critical_mod(j, "test." + tests, spec["value"], spec["rounds"])
+            self.events.append(dict(actor=j, test_penalty=spec["value"], tests=tests,
                                     rounds=rounds))
-        if row.get("bleeding") and self.mod(j, "blood_loss") <= 0:
+        if row.get("bleeding") and khorne:
+            self.events.append(dict(actor=j, khorne_ignores="Blood Loss"))
+        elif row.get("bleeding") and self.mod(j, "blood_loss") <= 0:
             self.critical_mod(j, "blood_loss", 1, "fight")
             self.events.append(dict(actor=j, blood_loss=True))
         if "death_chance" in row:
@@ -6721,7 +6744,8 @@ class Turn:
         if not e.get("ranged") and self.mod(i, "blinded") > 0:
             # Blind: -30 to Weapon Skill Tests (DEATHWATCH core p. 260).
             e = dict(e, accuracy=e["accuracy"] + test_modifier_d20(-30))
-        if self.mod(i, "arm_useless") > 0 and e.get("requires_limb") == "Arm/Weapon Hand":
+        if (self.mod(i, "arm_useless") > 0 and e.get("requires_limb") == "Arm/Weapon Hand"
+                and self.c[i].get("blood_for_the_blood_god") != "damage"):
             # A lost or useless weapon arm: the other hand, -20 Weapon Skill
             # (DEATHWATCH core p. 260, Lost Hand).
             e = dict(e, accuracy=e["accuracy"] + test_modifier_d20(-20))

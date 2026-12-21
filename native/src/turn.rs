@@ -312,6 +312,8 @@ const CARD_KEYS: &[&str] = &[
     "toxic_retaliation",
     // roster.Turn.under_ceiling: 40K Hoverer.
     "hover_ceiling",
+    // abilities BLOOD FOR THE BLOOD GOD.
+    "blood_for_the_blood_god",
     // abilities POWER THROUGH PAIN.
     "power_through_pain",
     "non_living",
@@ -10232,7 +10234,14 @@ impl Turn {
             let n = self.critical_roll(n)?;
             self.add_fatigue(j, n, true)?;
         }
-        if truthy(&row["prone"]) {
+        // abilities BLOOD FOR THE BLOOD GOD: "gore" ignores Blood Loss and
+        // blood in the eyes; "damage" also being knocked down and Weapon
+        // Skill penalties.
+        let khorne = self.sheets[j]["card"]["blood_for_the_blood_god"].as_str().map(str::to_string);
+        let damage_only = khorne.as_deref() == Some("damage");
+        if truthy(&row["prone"]) && damage_only {
+            self.event(json!({"actor": j, "khorne_ignores": "being knocked down"}));
+        } else if truthy(&row["prone"]) {
             self.s["units"][j]["prone"] = json!(true);
             self.event(json!({"actor": j, "knocked_prone": true}));
         }
@@ -10298,7 +10307,9 @@ impl Turn {
         }
         for k in CHARACTERISTICS {
             if let Some(n) = row["characteristic_halved"].get(k) {
-                if self.testable(j, k) {
+                if k == "ws" && damage_only {
+                    self.event(json!({"actor": j, "khorne_ignores": "Weapon Skill halved"}));
+                } else if self.testable(j, k) {
                     let value = self.characteristic(j, k)?;
                     let rounds = self.critical_mod(j, &format!("char.{k}"), -(value - value.div_euclid(2)), n)?;
                     self.event(json!({"actor": j, "critical_characteristic": k, "halved": rounds}));
@@ -10314,17 +10325,24 @@ impl Turn {
                 }
             }
         }
-        if let Some(spec) = row.get("test_penalty") {
+        if row.get("test_penalty").is_some() && khorne.is_some() && truthy(&row["gore"]) {
+            self.event(json!({"actor": j, "khorne_ignores": "blood in the eyes"}));
+        } else if let Some(spec) = row.get("test_penalty") {
             let value = spec["value"].as_i64().unwrap_or(0);
-            let tests = spec["tests"].as_str().unwrap_or("all").to_string();
-            let rounds = if tests == "ws_bs" {
+            let mut tests = spec["tests"].as_str().unwrap_or("all").to_string();
+            let rounds = if tests == "ws_bs" && damage_only {
+                tests = "bs".into();
+                self.critical_mod(j, "accuracy.ranged", test_modifier_d20(value), &spec["rounds"])?
+            } else if tests == "ws_bs" {
                 self.critical_mod(j, "accuracy", test_modifier_d20(value), &spec["rounds"])?
             } else {
                 self.critical_mod(j, &format!("test.{tests}"), value, &spec["rounds"])?
             };
             self.event(json!({"actor": j, "test_penalty": value, "tests": tests, "rounds": rounds}));
         }
-        if truthy(&row["bleeding"]) && self.mod_sum(j, "blood_loss") <= 0 {
+        if truthy(&row["bleeding"]) && khorne.is_some() {
+            self.event(json!({"actor": j, "khorne_ignores": "Blood Loss"}));
+        } else if truthy(&row["bleeding"]) && self.mod_sum(j, "blood_loss") <= 0 {
             self.critical_mod(j, "blood_loss", 1, &json!("fight"))?;
             self.event(json!({"actor": j, "blood_loss": true}));
         }
@@ -12651,7 +12669,10 @@ impl Turn {
             e
         };
         let arm_e;
-        let e = if self.mod_sum(i, "arm_useless") > 0 && e["requires_limb"] == json!("Arm/Weapon Hand") {
+        let e = if self.mod_sum(i, "arm_useless") > 0
+            && e["requires_limb"] == json!("Arm/Weapon Hand")
+            && self.sheets[i]["card"]["blood_for_the_blood_god"] != json!("damage")
+        {
             let mut x = e.clone();
             x["accuracy"] = json!(x["accuracy"].as_i64().unwrap_or(0) + test_modifier_d20(-20));
             arm_e = x;

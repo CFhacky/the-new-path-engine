@@ -8426,8 +8426,12 @@
   "gap": "needs primitive: BC core 20783-20785 + 20821-20827 confirmed: auto-fails sight tests and all BS tests, -30 WS and most vision tests, no substitute senses, Blind Fighting reduces WS penalty to -15. 'blinded' is not in MODS (abilities.py 349-420; only critical_mod writes it at 5862-5864), so an initial {op: mod, stat: blinded, value: 1, until: encounter} does not validate. Its existing effects match: no ranged attacks (abilities.py 4364-4368) and -30 melee accuracy (6217-6219). Still needed: -30 on the holder's Parry (WS test) = defense -3, and with a 'blind_fighting' modifier (already in MODS, abilities.py 352, used today only for concealment at 6677) the melee and Parry penalty becomes -15 (accuracy -3, defense -1.5 rounded). Arguable extra: Dodge as a vision-aided test is not covered by the proposal."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Blood for the Blood God": {
-  "sha256": "b83c6771cb992cba684ff05dad4f25d123b653855b7b61d2b4199e70a5b15fe6",
-  "gap": "needs primitive: BC core 52041-52044 confirmed (Bloodletter; 52567-52570 Juggernaut): no penalties from gore and blood; critical effects involving gore and blood do not apply. Needed: a card flag that makes forty_k_critical skip, on the holder, 'bleeding' (abilities.py 5892, death roll at 5992) and the 'blood in eyes' test_penalty (rending head row 2: -10 WS/BS for 1d10 turns, handled at abilities.py 5883-5890); the rest of each row (Fatigue, Stunned, limbs, death) still applies. The engine has no modifier or immunity tag for this. Note: the slick-blood Agility tests in the critical tables (rending body summaries) fall on other movers and are summary text only, so they need nothing in a one-on-one fight."
+  "sha256": "12cd9347f34b232ceb696fb8699b90491fbe6689f4add267bcdc5a589b1c4510",
+  "kind": "card",
+  "card": {
+   "blood_for_the_blood_god": "gore"
+  },
+  "params": []
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Brutal Charge": {
   "sha256": "b894785acd5b82d3d8934b0c069fe53d1cf0f087a1b5a00999e53068cc4e05bb",
@@ -8929,8 +8933,12 @@
   "gap": "needs primitive: DH core 40931-40935 confirmed. Register 'blinded' in MODS so a trait rule can grant it for the encounter; the engine already applies no ranged attacks and -30 melee (abilities.py 4364, 6217). Also apply -30 to the holder's Parry: defense -3."
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Blood for the Blood God": {
-  "sha256": "726b605a675d49e0b8838a9696345847c103792d7f2e6903b131cda7c45f6205",
-  "gap": "needs primitive: Creatures Anathema 7891-7894 (Flesh Hound) confirmed, same gore-and-blood text as Black Crusade. Same card flag: forty_k_critical skips 'bleeding' / Blood Loss (abilities.py 5892, 5992) and the blood-in-eyes test_penalty (rending head 2) on the holder; the rest of each row applies."
+  "sha256": "12cd9347f34b232ceb696fb8699b90491fbe6689f4add267bcdc5a589b1c4510",
+  "kind": "card",
+  "card": {
+   "blood_for_the_blood_god": "gore"
+  },
+  "params": []
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Brutal Charge": {
   "sha256": "b894785acd5b82d3d8934b0c069fe53d1cf0f087a1b5a00999e53068cc4e05bb",
@@ -10371,8 +10379,12 @@
   "gap": "needs primitive: RT core 38888-38892 confirmed. Register 'blinded' in MODS for an encounter-long grant; existing no-ranged and -30 melee already match; add -30 to Parry (defense -3)."
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Blood for the Blood God": {
-  "sha256": "578780c208eb8be6a10020445786846011b5b4218b859c9229c5b0a67ddd87b1",
-  "gap": "needs primitive: Koronus Bestiary 12965-12968 confirmed (not in RT core): no penalties from physical damage; Blood Loss, falling down due to damage and Weapon Skill penalties do not apply. Needed: a card flag (its own value, wider than the gore-and-blood wording) making forty_k_critical ignore on the holder 'bleeding' (abilities.py 5892), 'prone' (5828-5830), WS parts of 'test_penalty' (5883-5890) and the 'arm_useless' -20 WS (abilities.py 6220-6223). Stunned, Fatigue, lost limbs and death still apply."
+  "sha256": "b7e4445b6e557b49509d9f688842d41ac6957e266fba93760a01cb8570edecac",
+  "kind": "card",
+  "card": {
+   "blood_for_the_blood_god": "damage"
+  },
+  "params": []
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Brutal Charge": {
   "sha256": "b894785acd5b82d3d8934b0c069fe53d1cf0f087a1b5a00999e53068cc4e05bb",
