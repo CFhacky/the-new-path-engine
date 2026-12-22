@@ -125,7 +125,7 @@ def slug(name):
 NO_ENGINE_EFFECT = {"reliable", "inaccurate", "innacurate", "accurate", "ogryn proof"}
 # Qualities a profile carries (abilities.py "primitive": the target's Armour
 # Points doubled unless its armour is Primitive too).
-APPLIED_QUALITIES = {"primitive"}
+APPLIED_QUALITIES = {"primitive", "warp weapon"}
 # Qualities a stat-block weapon carries into its card (creature_card,
 # weapon_terms): Tearing as dropped dice, Twin-linked and Storm as extra hits
 # (abilities EXTRA_HITS), Unwieldy as a weapon the creature cannot parry with.
@@ -211,7 +211,6 @@ QUALITY_GAPS = {
     "snare": "needs primitive: entangle on hit (Snare)",
     "maximal": "needs primitive: alternate fire mode (Maximal)",
     "overcharge": "needs primitive: alternate fire mode (Maximal)",
-    "warp weapon": "needs primitive: ignore mundane armour (Warp Weapon)",
     "devastating": "needs primitive: horde damage (Devastating)",
     "volatile": "needs primitive: extra damage on fury (Volatile)",
     "holy": "needs primitive: bonus damage against daemons (Holy)",
@@ -336,6 +335,10 @@ def _armour_terms(effect, pen, qualities):
         effect["pen"] = int(pen)
     if "primitive" in qualities:
         effect["primitive"] = True
+    if "warp weapon" in qualities:
+        # Warp Weapon: ignores physical armour unless warp-warded
+        # (abilities WARP_WEAPON).
+        effect["ignore_armour"] = "mundane"
 
 
 def _recovered_module():
@@ -1207,6 +1210,12 @@ def card_traits(card, entry):
             if "rule" in row:
                 # A card row's own rule (Black Crusade Phase's Hoverer).
                 card["abilities"][label], _ = compile_entry("wh40krp_trait", name, book, **params)
+        elif row.get("kind") == "all profiles":
+            # Every attack of the creature (Warp Weapon).
+            for rule in card["abilities"].values():
+                for e in rule["effects"]:
+                    if e["op"] == "profile":
+                        e.update(copy.deepcopy(row["profile"]))
         elif row.get("kind") == "melee profile":
             extra = instantiate(copy.deepcopy(row["profile"]), params)
             for rule in card["abilities"].values():

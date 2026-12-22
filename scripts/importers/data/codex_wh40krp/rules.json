@@ -8922,8 +8922,12 @@
   "gap": "needs primitive: rolled extra armour that can be lost. Source: BC Tome of Fate 7726-7732, plus Table 3-3 at 7826-7845, read again. Each strike adds +2d10 Armour Points (x1 scale, rolled per strike) on top of the card's DR. It does not apply against Blessed, Sanctified or Force weapons, or against psychic powers: the same bypass the card's daemonic_toughness uses. It is lost for the rest of the fight on Critical Damage as follows. Crit result 01-03: lost on 1d10 <= 6. 04-06: lost on 1d10 <= 8. 9: lost automatically. 7-8: kept. 10: the engine is destroyed anyway. creature_card DR is fixed (AP + TB). force_field is a single d100 Protection roll, and ap_loss only strips points. None of these can add rolled armour that a critical can remove. Carriers: Aether Ray (7695), Mirrorfiend (7810), Auruntaur (7940)."
  },
  "wh40krp_trait|Black Crusade Core Rulebook|Warp Weapon": {
-  "sha256": "ddd317d94ad9b9192f0779a45eced599ded032d54b3a30d14ed11d3d4ba19982",
-  "gap": "needs primitive: profile key ignore_armour 'mundane' on profile strikes. Black Crusade core 21516-21521: natural weapons and attacks ignore physical armour unless psychoactive or warded against the warp; force fields still work; TB is kept. The engine has this only on Focus Power ffg_hit packets (abilities.py 2395-2397 validation, 4003-4006 applied: ap = 0 unless armour.warp_warded). Profile strikes' location_armour (abilities.py 6519-6540) has no such key, and dr_bypass cannot stand in for it because it drops the whole card DR (AP + TB together, dr_parts 4045-4061). Once added: kind 'natural profile' with profile {'ignore_armour': 'mundane'} (the trait covers all the creature's attacks, so its other weapon profiles too). Matches translate.py WARP_WEAPON (1445) and codex_wh40krp.py 196."
+  "sha256": "af14b42fe9df6abbe86701b81edc6f50b533e81a04bc7d4e271e7e17a4ec1905",
+  "kind": "all profiles",
+  "profile": {
+   "ignore_armour": "mundane"
+  },
+  "params": []
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Amorphous": {
   "sha256": "ac0a41a8f9ac7c1ba491d14302a8ed3e686a9a060aefaa30de07993bd709b0eb",
@@ -9467,8 +9471,12 @@
   ]
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Warp Weapon": {
-  "sha256": "d9e9d5d708c0ba54a43297d0663238c835f82c32d1b93af299f6743ce9641318",
-  "gap": "needs primitive: profile key ignore_armour 'mundane' on profile strikes (today only on Focus Power ffg_hit, abilities.py 4003-4006). Dark Heresy - Core Rulebook.pdf.md 41347-41353: ignores physical armour unless psychoactive or Holy; force fields work. Target Armour Points count as 0 unless armour.warp_warded is true; the TB part of DR and force fields still apply. Then kind 'natural profile' with profile {'ignore_armour': 'mundane'}. Same text as DW/RT."
+  "sha256": "af14b42fe9df6abbe86701b81edc6f50b533e81a04bc7d4e271e7e17a4ec1905",
+  "kind": "all profiles",
+  "profile": {
+   "ignore_armour": "mundane"
+  },
+  "params": []
  },
  "wh40krp_trait|Dark Heresy Core Rulebook|Weaken Veil": {
   "sha256": "513a999d6544be4a27517b0e5d8802bf6af5bf714d147d8d4df24d20c12cb14d",
@@ -10077,8 +10085,12 @@
   ]
  },
  "wh40krp_trait|Deathwatch Core Rulebook|Warp Weapon": {
-  "sha256": "3be49d36808ac30da9606aa707cf176bb6232e90a1bb7364f2fc5d07ecf7a4c3",
-  "gap": "needs primitive: profile key ignore_armour 'mundane' on profile strikes (today only on Focus Power ffg_hit, abilities.py 4003-4006). Deathwatch core 14104-14110: ignores physical armour unless psychoactive or Holy; force fields work. Then kind 'natural profile' with profile {'ignore_armour': 'mundane'}. Power Field immunity is already met for natural weapons (abilities.py 5500 skips natural/unarmed). Omitted: Blood Loss on Space Marines (no Blood Loss in the engine)."
+  "sha256": "af14b42fe9df6abbe86701b81edc6f50b533e81a04bc7d4e271e7e17a4ec1905",
+  "kind": "all profiles",
+  "profile": {
+   "ignore_armour": "mundane"
+  },
+  "params": []
  },
  "wh40krp_trait|Only War Core Rulebook|Auto-Stabilised": {
   "sha256": "9c5a48fb746310cec1b2d5c94fb00c0880fbc11d4f4e85a7a9e7d13a7854f934",
@@ -10981,8 +10993,12 @@
   ]
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Warp Weapon": {
-  "sha256": "30d392629f1a84d52f76fa9d14ed8222920db362430ff8c55beccbe5c3129d6b",
-  "gap": "needs primitive: profile key ignore_armour 'mundane' on profile strikes (today only on Focus Power ffg_hit, abilities.py 4003-4006). Rogue Trader core (1.4 errata) 39308-39314: same text as DH/DW. Then kind 'natural profile' with profile {'ignore_armour': 'mundane'}."
+  "sha256": "af14b42fe9df6abbe86701b81edc6f50b533e81a04bc7d4e271e7e17a4ec1905",
+  "kind": "all profiles",
+  "profile": {
+   "ignore_armour": "mundane"
+  },
+  "params": []
  },
  "wh40krp_trait|Rogue Trader Core Rulebook|Wraithsight": {
   "sha256": "8588c55689f5604386db82636337e3c889d57ede6dac4c74c73590cdef51d935",

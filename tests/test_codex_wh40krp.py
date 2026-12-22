@@ -497,7 +497,7 @@ class Rows(unittest.TestCase):
                 rule, _ = c.compile_entry(family, name, book,
                                           **{p: c.SAMPLE[p] for p in entry["params"]})
                 self.assertTrue(rule["effects"])
-            elif entry.get("kind") in ("card", "melee profile"):
+            elif entry.get("kind") in ("card", "melee profile", "all profiles"):
                 # A trait row that sets card or profile keys (card_traits).
                 keys = c.instantiate(entry.get("card") or entry["profile"],
                                      {p: c.SAMPLE[p] for p in entry["params"]})
@@ -1087,6 +1087,20 @@ class Fear(unittest.TestCase):
             os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
             self.assertEqual(bridge.default_step(copy.deepcopy(state), {}), ref)
 
+    def test_warp_weapon_ignores_armour(self):
+        import fight
+        claws = [e for r in self.card("bloodletter-2-40k")["abilities"].values() for e in r["effects"]
+                 if e.get("op") == "profile" and e.get("ignore_armour") == "mundane"]
+        self.assertTrue(claws)
+        state, _ = fight.build(["bloodletter-2-40k"], ["space-marine-40k"], 1)
+        state.update(order=[0, 1])
+        ref = r.step(copy.deepcopy(state), {})
+        hits = [e["armour"] for e in ref[1]["events"] if e.get("attacker") == "Bloodletter" and e.get("armour")]
+        self.assertTrue(hits and all(a["points"] == 0 and a["armour_bypassed"] for a in hits))
+        if NATIVE:
+            os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
+            self.assertEqual(bridge.default_step(copy.deepcopy(state), {}), ref)
+
     def test_blind_costs_weapon_skill_and_parry(self):
         import fight
         state, _ = fight.build(["space-marine-40k"], ["tyrant-guard-40k"], 1)
@@ -1186,7 +1200,7 @@ class Fear(unittest.TestCase):
         self.assertTrue({"fear", "pinning", "stun", "poison"} <= set(card["effect_immunities"]))
         self.assertIn("Daemon Engine (7): the printed Total TB holds 6 of it", self.card("decimator-40k")["omitted"])
         log = run_fight(["--python", "defiler-40k", "vs", "bloodthirster-40k", "--seed", "1"])
-        self.assertIn("armour 0, DR 6; ignores 6 Daemonic toughness; 87 damage (Defiler 173 HP)", log)
+        self.assertIn("armour 0 (Warp Weapon), DR 6; ignores 6 Daemonic toughness; 87 damage (Defiler 173 HP)", log)
 
     def test_power_through_pain(self):
         self.assertEqual(self.card("wych-2-40k")["power_through_pain"], dict(range_ft=13))   # PerB 4 m
