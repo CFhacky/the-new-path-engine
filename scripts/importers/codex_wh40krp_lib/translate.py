@@ -2681,11 +2681,19 @@ PHASE_HOVER = dict(kind="card", card={"incorporeal": "phase", "hover_ceiling": "
                    rule=dict(time="initial", effects=[dict(
                        op="mod", stat="flight", value="={5*((feet(12)+2)//5)}", until="encounter",
                        group="incorporeal.hover")]), params=[], omitted=PHASE_OMITTED)
+# Incorporeal (DH core 40964-40982, DW core 13686-13705): always
+# insubstantial (abilities INCORPOREAL). Owner ruling 2026-12-21: the attacks
+# printed in such a creature's block are its "suitable special ability" and
+# hurt solid targets (creature_card marks them material).
+INCORPOREAL_ALWAYS = dict(kind="card", card={"incorporeal": "always"}, params=[], omitted=[
+    "the Concealment bonus, silence, passing through walls and the Gellar Field (no hiding or "
+    "walls in the fight)"])
 BLOOD_GOD_GORE = dict(kind="card", card={"blood_for_the_blood_god": "gore"}, params=[])
 BLOOD_GOD_DAMAGE = dict(kind="card", card={"blood_for_the_blood_god": "damage"}, params=[])
 TRANSLATIONS.update({
     **{("wh40krp_trait", b, "Blind"): BLIND for b in [DH, RT, DW, OW, BC]},
     ("wh40krp_trait", BC, "Phase"): PHASE_HOVER,
+    **{("wh40krp_trait", b, "Incorporeal"): INCORPOREAL_ALWAYS for b in [DH, DW]},
     **{("wh40krp_trait", b, "Phase"): PHASE for b in [OW, RT]},
     ("wh40krp_trait", BC, "Blood for the Blood God"): BLOOD_GOD_GORE,
     ("wh40krp_trait", DH, "Blood for the Blood God"): BLOOD_GOD_GORE,
@@ -2830,10 +2838,6 @@ GAPS.update({
         "already applied: creature_card sets primitive only when the printed weapon carries the Primitive quality (_armour_terms, codex_wh40krp.py 302-309, called at 497), and these blocks print none (e.g. DW Termagant 'Claws (1d10+3 R; Pen 3)', Hormagaunt 'Scything Talons (1d10+5 R; Pen 3)'), so the profiles are already non-Primitive. The inherited Natural Weapons restriction (no Parry) is the Natural Weapons row's primitive, which must treat this trait as having Natural Weapons and must not force Primitive on it."),
     ("wh40krp_trait", RT, "Improved Natural Weapons"): (
         "already applied: Rogue Trader - The Koronus Bestiary.md lines 233-237. Printed natural weapons on these blocks carry no Primitive quality and creature_card sets primitive only from the printed quality (codex_wh40krp.py 302-309, 497)."),
-    ("wh40krp_trait", DH, "Incorporeal"): (
-        "needs primitive: 40K Incorporeal on a card (card key \"incorporeal\": true). (1) A strike against it deals 0 damage unless the attacker is itself incorporeal or Daemonic/a warp creature (card daemonic_toughness or a From Beyond/Daemonic tag), the strike is a psychic power (energy kind \"psychic\" / psychic_bolt), or the profile is a force weapon. (2) Its own strikes deal 0 damage to a target without the key unless the ability is marked as able to affect the material world. Ruling needed: whether the Warp Weapon quality on these creatures' attacks (Sadu'sen, Warp Spectre, Revenant; Alley Reaper's shears have none) counts as the 'suitable special ability'. Omitted: +30 Concealment, silent movement, passing through walls, Gellar fields (no terrain or stealth in a duel). Source: DH core 40964-40982."),
-    ("wh40krp_trait", DW, "Incorporeal"): (
-        "needs primitive: 40K Incorporeal on a card (card key \"incorporeal\"). Strikes against it deal 0 damage unless they come from an incorporeal or Daemonic/warp attacker, a psychic power (kind \"psychic\") or a force-weapon profile. Its own strikes deal 0 damage to non-incorporeal targets unless the ability is marked material-affecting. Ruling needed: whether the Revenant's Warp Weapon touch (1d10+5 E, Warp Weapon) counts as a 'suitable special ability'. Omitted: concealment, silence, walls, Gellar Field. Source: DW core 13686-13705."),
     ("wh40krp_trait", OW, "Kroot Leap"): (
         "needs primitive: an on-Charge-hit trigger running a free 40K Knock-Down (Only War - Enemies of the Imperium.md 9398-9411; OW core 27727-27741): Opposed Strength d100 Test at +10 (combined with a Charge); attacker wins -> target Prone (needs a Stand Action); attacker wins by 2+ DoS -> may add 1d5-3+SB Damage (x2 scale, Armour+TB apply) and 1 Fatigue; target wins by 2+ DoS -> attacker Prone. The engine's only prone-from-attack is the d20 trip op, and card_traits has no on-charge-hit shape; same gap already recorded for the DW line (translate.py 2181). Omitted: jumping intervening obstacles (open ground)."),
     ("wh40krp_trait", DW, "Kroot Physiology"): (

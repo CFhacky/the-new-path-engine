@@ -819,6 +819,13 @@ def creature_card(entry):
         # Not a living creature for Power Through Pain (Soul Reaver 9372-9374:
         # "not machines, daemonic, or otherwise non-living").
         card["non_living"] = True
+    if card.get("incorporeal") == "always":
+        # INCORPOREAL, owner ruling 2026-12-21: an always-incorporeal
+        # creature's printed attacks hurt solid targets.
+        for rule in card["abilities"].values():
+            for e in rule["effects"]:
+                if e.get("op") == "profile":
+                    e["material"] = True
     if any(t.startswith(("daemonic", "from beyond", "daemon engine")) for t in traits):
         # INCORPOREAL: "Daemons ... warp creatures" injure the insubstantial
         # (DW core 13694-13697).
