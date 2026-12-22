@@ -520,7 +520,7 @@ def line(trace, entry, bound=None):
             # Armour Points at the hit (location, Pen and Primitive applied).
             a = e["armour"]
             where = f"hits {a['location']}, " if a.get("location") else ""
-            bits.append(f"{where}armour {a['points']}, DR {a['dr']}")
+            bits.append(f"{where}armour {a['points']}{' (Warp Weapon)' if a.get('armour_bypassed') else ''}, DR {a['dr']}")
             if a.get("daemonic_toughness_bypassed"):
                 bits.append(f"ignores {a['daemonic_toughness_bypassed']} Daemonic toughness")
         if not e.get("defended") and e.get("dr_overcome"):

@@ -1808,7 +1808,8 @@ fn line(ids: &[String], e: &Value, bound: Option<&(String, String)>) -> Option<S
             // Armour Points at the hit (location, Pen and Primitive applied).
             let a = &e["armour"];
             let location = if truthy(a.get("location")) { format!("hits {}, ", text(a, "location")) } else { String::new() };
-            bits.push(format!("{location}armour {}, DR {}", text(a, "points"), text(a, "dr")));
+            let warp = if truthy(a.get("armour_bypassed")) { " (Warp Weapon)" } else { "" };
+            bits.push(format!("{location}armour {}{warp}, DR {}", text(a, "points"), text(a, "dr")));
             if truthy(a.get("daemonic_toughness_bypassed")) {
                 bits.push(format!("ignores {} Daemonic toughness", text(a, "daemonic_toughness_bypassed")));
             }

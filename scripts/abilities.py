@@ -1635,6 +1635,8 @@ EXTRA = {
         # attack of an incorporeal creature hurts the solid.
         "force_weapon",
         "material",
+        # WARP_WEAPON: physical armour does not count.
+        "ignore_armour",
         # 40K CRITICAL DAMAGE: the hit's damage type.
         "damage_type",
         "drop_lowest",
@@ -2797,6 +2799,8 @@ def validate_effect(e, pools, depth=0, *, direct_cast=True):
         for key in ("force_weapon", "material"):
             if key in e:
                 require(e[key] is True, f"{key} is true")
+        if "ignore_armour" in e:
+            require(e["ignore_armour"] == "mundane", "a profile's ignore_armour is mundane")
         if "pen" in e or "primitive" in e or "primitive_pen_only" in e:
             # 40K Roleplay Penetration and the Primitive quality act on the
             # target card's "armour" (validate_armour), so not on a packet
@@ -7169,6 +7173,12 @@ class Turn:
                 loss = self.mod(j, "ap_loss." + (location or "body"))
                 if loss:
                     ap = max(0, ap - loss)
+                # WARP_WEAPON (DH core 41347-41353, DW core 14104-14110): the
+                # attack ignores physical armour unless it is warded against
+                # the warp; Toughness and force fields still count.
+                warp = e.get("ignore_armour") == "mundane" and not armour.get("warp_warded")
+                if warp:
+                    ap = 0
                 remaining = max(0, standing_dr - reference + ap)
                 # Daemonic: the added Toughness Bonus does not count against
                 # force, holy and sanctified weapons or a Daemonic attacker
@@ -7180,6 +7190,8 @@ class Turn:
                     remaining -= bypass
                 t.dr = divide_dr(remaining, divisor)
                 armour_hit = dict(points=ap, dr=t.dr)
+                if warp:
+                    armour_hit["armour_bypassed"] = True
                 if face is not None:
                     armour_hit.update(location=location, location_d100=face)
                 if bypass:

@@ -220,8 +220,9 @@ NO_ENGINE_EFFECT = {"reliable", "accurate", "inaccurate", "innacurate", "ogryn p
 # Qualities the profile carries (abilities.py "primitive"; Armour Piercing is
 # Penetration 1, "ignore 1 Armour Point", Old World Armoury p.37).
 APPLIED = {"primitive": ("primitive", True), "armour piercing": ("pen", 1),
-           "tearing": ("drop_lowest", 1), "impact": ("drop_lowest", 1)}
-FORTY_K_ONLY = {"primitive", "tearing"}
+           "tearing": ("drop_lowest", 1), "impact": ("drop_lowest", 1),
+           "warp weapon": ("ignore_armour", "mundane")}
+FORTY_K_ONLY = {"primitive", "tearing", "warp weapon"}
 # Qualities that change the wielder's own d100 Parry (and attack) test, as
 # (Parry %, attack %). 40K: Balanced "+10 to Parry", Unbalanced "-10 when used
 # to Parry", Defensive "+15 to Parry, -10 to attacks" (Dark Heresy core,
@@ -296,7 +297,6 @@ FORTY_K_QUALITY = {
     "snare": "needs primitive: entangle on hit (Snare)",
     "maximal": "needs primitive: alternate fire mode (Maximal)",
     "overcharge": "needs primitive: alternate fire mode (Maximal)",
-    "warp weapon": "needs primitive: ignore mundane armour (Warp Weapon)",
     "devastating": "needs primitive: horde damage (Devastating)",
     "volatile": "needs primitive: extra damage on Righteous Fury (Volatile)",
     "holy": "needs primitive: bonus damage against daemons (Holy)",
@@ -484,7 +484,8 @@ def forty_k_weapon(row):
     out = dict(dice=f"{int(m[1])}d{int(m[2])}", bonus=bonus, kept=kept,
                damage_type=(m[5] or "").upper() or None, pen=int(pen),
                primitive="primitive" in kept, braced=klass == "heavy",
-               drop_lowest=int("tearing" in kept), **({"die_cap": die_cap} if die_cap else {}))
+               drop_lowest=int("tearing" in kept), **({"die_cap": die_cap} if die_cap else {}),
+               **({"ignore_armour": "mundane"} if "warp weapon" in kept else {}))
     rng = clean(f.get("rng"))
     if klass == "melee" or (klass == "exotic" and rng in ("", "-")):
         out.update(ranged=False, strength_bonus=True)
@@ -564,6 +565,8 @@ def _profile(parsed, attack, strength_bonus):
         effect["primitive"] = True
     if parsed.get("die_cap"):
         effect["die_cap"] = parsed["die_cap"]
+    if parsed.get("ignore_armour"):
+        effect["ignore_armour"] = parsed["ignore_armour"]
     if parsed.get("drop_lowest"):
         effect["drop_lowest"] = parsed["drop_lowest"]
     if parsed["ranged"]:

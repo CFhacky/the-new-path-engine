@@ -472,6 +472,8 @@ const PROFILE_KEYS: &[&str] = &[
     // abilities INCORPOREAL.
     "force_weapon",
     "material",
+    // abilities WARP_WEAPON.
+    "ignore_armour",
     // abilities 40K CRITICAL DAMAGE: the hit's damage type.
     "damage_type",
     "drop_lowest",
@@ -13643,6 +13645,11 @@ impl Turn {
                     if loss != 0 {
                         ap = (ap - loss).max(0);
                     }
+                    // abilities WARP_WEAPON: physical armour unless warp-warded.
+                    let warp = e.get("ignore_armour") == Some(&json!("mundane")) && armour["warp_warded"] != json!(true);
+                    if warp {
+                        ap = 0;
+                    }
                     let mut remaining = (standing - hit["reference"].as_i64().unwrap_or(0) + ap).max(0);
                     // abilities Daemonic: force/holy/sanctified weapons and a
                     // Daemonic attacker ignore the added Toughness Bonus.
@@ -13657,6 +13664,9 @@ impl Turn {
                     }
                     dr = divide_dr(remaining, divisor);
                     let mut record = json!({"points": ap, "dr": dr});
+                    if warp {
+                        record["armour_bypassed"] = json!(true);
+                    }
                     if let Some(face) = face {
                         record["location"] = hit["location"].clone();
                         record["location_d100"] = json!(face);

@@ -2688,11 +2688,17 @@ PHASE_HOVER = dict(kind="card", card={"incorporeal": "phase", "hover_ceiling": "
 INCORPOREAL_ALWAYS = dict(kind="card", card={"incorporeal": "always"}, params=[], omitted=[
     "the Concealment bonus, silence, passing through walls and the Gellar Field (no hiding or "
     "walls in the fight)"])
+# Warp Weapon (DH core 41347-41353, RT core 39308-39314, DW core 14104-14110,
+# BC core 21516-21521): the creature's natural weapons and attacks ignore
+# physical armour unless it is psychoactive or warded; Toughness and force
+# fields still count (abilities WARP_WEAPON).
+WARP_WEAPON = dict(kind="all profiles", profile={"ignore_armour": "mundane"}, params=[])
 BLOOD_GOD_GORE = dict(kind="card", card={"blood_for_the_blood_god": "gore"}, params=[])
 BLOOD_GOD_DAMAGE = dict(kind="card", card={"blood_for_the_blood_god": "damage"}, params=[])
 TRANSLATIONS.update({
     **{("wh40krp_trait", b, "Blind"): BLIND for b in [DH, RT, DW, OW, BC]},
     ("wh40krp_trait", BC, "Phase"): PHASE_HOVER,
+    **{("wh40krp_trait", b, "Warp Weapon"): WARP_WEAPON for b in [DH, RT, DW, BC]},
     **{("wh40krp_trait", b, "Incorporeal"): INCORPOREAL_ALWAYS for b in [DH, DW]},
     **{("wh40krp_trait", b, "Phase"): PHASE for b in [OW, RT]},
     ("wh40krp_trait", BC, "Blood for the Blood God"): BLOOD_GOD_GORE,
@@ -2998,14 +3004,6 @@ GAPS.update({
         "needs primitive: DW core 14062-14082 confirmed: on a success in an opposed characteristic test, add the multiplier to Degrees of Success; on a tie the side without the trait loses. An opposed Willpower test does reach a fight: psychic power rows test wp opposed by the target's wp (e.g. translate.py 1058-1059 Chaos Mind), so a PC psyker casting on the creature triggers it. Needed: unnatural_multipliers to accept 'wp' (abilities.py 3097 limits it to s, t), statblock.unnatural to read Willpower (statblock.py 332-333 parses only s, t, ag), and the opposed branch of the d100 test (abilities.py 6070-6082) to add N to the holder's degrees on success and give it ties instead of the higher-Bonus tie-break. Out of scope: skill-difficulty step (no WP skill test in a fight). Not reachable: +N Psy Rating (creature cards cast no powers)."),
     ("wh40krp_trait", BC, "Warp Shroud"): (
         "needs primitive: rolled extra armour that can be lost. Source: BC Tome of Fate 7726-7732, plus Table 3-3 at 7826-7845, read again. Each strike adds +2d10 Armour Points (x1 scale, rolled per strike) on top of the card's DR. It does not apply against Blessed, Sanctified or Force weapons, or against psychic powers: the same bypass the card's daemonic_toughness uses. It is lost for the rest of the fight on Critical Damage as follows. Crit result 01-03: lost on 1d10 <= 6. 04-06: lost on 1d10 <= 8. 9: lost automatically. 7-8: kept. 10: the engine is destroyed anyway. creature_card DR is fixed (AP + TB). force_field is a single d100 Protection roll, and ap_loss only strips points. None of these can add rolled armour that a critical can remove. Carriers: Aether Ray (7695), Mirrorfiend (7810), Auruntaur (7940)."),
-    ("wh40krp_trait", BC, "Warp Weapon"): (
-        "needs primitive: profile key ignore_armour 'mundane' on profile strikes. Black Crusade core 21516-21521: natural weapons and attacks ignore physical armour unless psychoactive or warded against the warp; force fields still work; TB is kept. The engine has this only on Focus Power ffg_hit packets (abilities.py 2395-2397 validation, 4003-4006 applied: ap = 0 unless armour.warp_warded). Profile strikes' location_armour (abilities.py 6519-6540) has no such key, and dr_bypass cannot stand in for it because it drops the whole card DR (AP + TB together, dr_parts 4045-4061). Once added: kind 'natural profile' with profile {'ignore_armour': 'mundane'} (the trait covers all the creature's attacks, so its other weapon profiles too). Matches translate.py WARP_WEAPON (1445) and codex_wh40krp.py 196."),
-    ("wh40krp_trait", DH, "Warp Weapon"): (
-        "needs primitive: profile key ignore_armour 'mundane' on profile strikes (today only on Focus Power ffg_hit, abilities.py 4003-4006). Dark Heresy - Core Rulebook.pdf.md 41347-41353: ignores physical armour unless psychoactive or Holy; force fields work. Target Armour Points count as 0 unless armour.warp_warded is true; the TB part of DR and force fields still apply. Then kind 'natural profile' with profile {'ignore_armour': 'mundane'}. Same text as DW/RT."),
-    ("wh40krp_trait", DW, "Warp Weapon"): (
-        "needs primitive: profile key ignore_armour 'mundane' on profile strikes (today only on Focus Power ffg_hit, abilities.py 4003-4006). Deathwatch core 14104-14110: ignores physical armour unless psychoactive or Holy; force fields work. Then kind 'natural profile' with profile {'ignore_armour': 'mundane'}. Power Field immunity is already met for natural weapons (abilities.py 5500 skips natural/unarmed). Omitted: Blood Loss on Space Marines (no Blood Loss in the engine)."),
-    ("wh40krp_trait", RT, "Warp Weapon"): (
-        "needs primitive: profile key ignore_armour 'mundane' on profile strikes (today only on Focus Power ffg_hit, abilities.py 4003-4006). Rogue Trader core (1.4 errata) 39308-39314: same text as DH/DW. Then kind 'natural profile' with profile {'ignore_armour': 'mundane'}."),
     ("wh40krp_trait", DH, "Weaken Veil"): (
         "needs primitive: a sustained 30 m area that adds +2 to the Power Rolls of every psyker inside it (both sides) and makes Psychic Phenomena happen on any 8, 9 or 10; Overbleed +10 m per 5 points. Psychic Phenomena and Perils of the Warp have no primitive yet (translate.py PHENOMENA, line 1100). The cast can use the existing POWER_ROLL op. Core Threshold is 9 (Dark Heresy - Core Rulebook.pdf.md lines 25299-25316); Solace's sorcery listing is (11) (Disciples of The Dark Gods line 10768). Matches the existing GAPS entry (translate.py lines 1911-1912)."),
     ("wh40krp_trait", RT, "Wraithsight"): (
