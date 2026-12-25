@@ -20,7 +20,7 @@ Engine additions:
 Open, recorded on the sheets:
 - The pinned SRD Summon Monster I text carries no creature table. The fixture therefore declares the dire rat. The MM1 celestial and fiendish templates now apply through `scripts/creature_templates.py` (see [Creature templates](#creature-templates)); which template goes with which creature is still declared by the encounter.
 - Filth fever's incubation falls outside the encounter.
-- Dismissal, directing the creature and the spell's range limit on placement are not modelled.
+- Directing the creature and the spell's range limit on placement are not modelled. Dismissal is; see [Dismissal](#dismissal).
 
 ## Creature templates
 
@@ -168,4 +168,4 @@ A sheet ability with transcription `Dismiss Summon Monster I` and params `level`
 - **Rule.** A standard action (`main`) that does not provoke, has no cost and refunds nothing. It is manual, so the automatic controller never chooses it.
 - **Effect.** It ends the caster's first active creature, in summons order, from the named rule that is within range. The record becomes `dismissed` with `until` set to the current round, and the creature is absent from then on.
 - **Refused.** A dismissal naming no summoning rule is refused at start. Rejected with state unchanged: no active creature (before the casting, or after expiry), and a creature out of range.
-- **Kernel.** The kernel turn refuses the `dismiss` effect by name, so the default kernel entry points fail closed. The Python roster is the reference until the kernel port lands. [Tests](../tests/test_summon_dismissal.py)
+- **Kernel.** Since #181 the kernel turn resolves `dismiss`. Each Live scene and each rejection matches the Python reference turn by turn on the same dice. [Tests](../tests/test_summon_dismissal.py)
