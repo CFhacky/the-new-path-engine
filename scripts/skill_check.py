@@ -530,17 +530,22 @@ TREASURE_BY_EL = {
 }
 
 XP_AND_EL = {
-    "xp_for_4_pc_party_per_pc": {
-        "cr_equals_party_level": "300 x Party Level (e.g., L8 vs CR 8 = 2,400 XP; L12 vs CR 12 = 3,600 XP; L13 vs CR 13 = 3,900 XP)",
-        "cr_plus_1": "450 x Party Level (1.5x)",
-        "cr_plus_2": "600 x Party Level (2x)",
-        "cr_plus_3": "900 x Party Level (3x)",
-        "cr_plus_4": "1,200 x Party Level (4x)",
-        "cr_minus_1": "200 x Party Level (2/3x)",
-        "cr_minus_2": "150 x Party Level (1/2x)",
-        "cr_minus_3": "100 x Party Level (1/3x)",
-        "cr_minus_4": "75 x Party Level (1/4x)",
-        "party_size_rule": "Compute total XP for a 4-character party (4 x table value), then divide equally among actual participants.",
+    "xp_award_before_dividing": {
+        "cr_equals_party_level": "300 x character level (e.g., L8 vs CR 8 = 2,400 XP; L12 vs CR 12 = 3,600 XP; L13 vs CR 13 = 3,900 XP)",
+        "cr_plus_1": "450 x character level (1.5x)",
+        "cr_plus_2": "600 x character level (2x)",
+        "cr_plus_3": "900 x character level (3x)",
+        "cr_plus_4": "1,200 x character level (4x)",
+        "cr_minus_1": "200 x character level (2/3x)",
+        "cr_minus_2": "150 x character level (1/2x)",
+        "cr_minus_3": "100 x character level (1/3x)",
+        "cr_minus_4": "75 x character level (1/4x)",
+        "cr_minus_5": "50 x character level (1/6x)",
+        "cr_minus_6": "37.5 x character level (1/8x)",
+        "cr_minus_7": "25 x character level (1/12x)",
+        "cr_minus_8_or_lower": "Nothing",
+        "party_size_rule": "Look up each defeated creature on each character's own level, then divide by the number of characters who took part. Do not multiply by 4 first. Example: two level-15 characters who beat a CR 12 get 1,500 / 2 = 750 XP each.",
+        "low_levels": "Characters of level 1 to 3 all read the 3rd-level row.",
     },
     "el_pairing_rules": {
         "2_creatures": "CR + 2",

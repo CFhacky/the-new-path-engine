@@ -248,6 +248,10 @@ class DmScreenPanelsTests(unittest.TestCase):
         self.assertEqual(treas["table"]["average_gp_by_el"]["13"], 13000)
         xp = gm_dm_screen.lookup_dm_table(topic="xp_and_el", system="3.5e")
         self.assertIn("el_pairing_rules", xp["table"])
+        award = xp["table"]["xp_award_before_dividing"]
+        self.assertIn("divide by the number of characters", award["party_size_rule"])
+        self.assertNotIn("4 x table value", award["party_size_rule"])
+        self.assertEqual(award["cr_minus_8_or_lower"], "Nothing")
         wbl = gm_dm_screen.lookup_dm_table(topic="wealth_by_level", system="3.5e")
         self.assertEqual(wbl["table"]["npc_gear_gp"]["13"], 35000)
 
